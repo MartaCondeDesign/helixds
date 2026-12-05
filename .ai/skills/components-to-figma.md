@@ -729,6 +729,12 @@ There are **two Figma files and both must always match** (owner's rule 2026-10-2
 Every change made in the working file — a component, its variants or properties, its Propstar table, its doc card,
 tokens, styles, icons — is made **in the same step in the Community file too**: run the same `use_figma` script with
 `fileKey` set to `figmaCommunityFileKey`, check it the same way (audit / screenshot), and only then report the work done.
+**Run the audit (`audit-component.js`) in the Community file too and record it as `auditCommunity`** next to `audit` in
+`figma-sync.json` (same shape, same commit) — `scripts/figma-drift.ts` refuses the Figma ✓ without it for every audit
+dated 2026-12-05 or later. Why: until then only the working file was audited, and a fix made there (Select's
+`description.`/`errorMessage.` toggles, 2026-10-21) never reached the Community file — its selected variants kept
+toggles bound to a text inside a hidden frame, and nobody saw it. Audit checks 13 (toggles) and 14 (names) catch that
+kind of drift inside one file.
 Never leave one of the two behind — `scripts/claude-figma-mirror-hook.mjs` (PostToolUse on `use_figma`) reminds the
 agent after every script that changed the working file. The second file is edited through the Figma MCP connection
 signed in as martacondedieguez (`figma-community`, a user-level MCP server). The 4 layout components (AppShell, PageHeader, SideNav, TopBar) are in neither

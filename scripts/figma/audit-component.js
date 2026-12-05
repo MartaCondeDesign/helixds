@@ -32,6 +32,9 @@
  *  10 clip       in a variant that draws the focus ring (state=focus / open) every frame around the ring layer has
  *                Clip Content off (a clipping parent cuts the ring) and the ring layer keeps it on (Figma only draws a
  *                shadow's spread on a clipping frame) — contracts/figma-conversion.json → variants.focusClip
+ *  13 toggles    every BOOLEAN shows something: the layer it toggles isn't inside a hidden layer, nothing inside a
+ *                toggled part is hidden with no toggle of its own, and it toggles the same part in every variant
+ *  14 names      every variant's name lists the axes in the set's property order
  *  12 lists      contracts/figma-conversion.json → listCount: the count belongs to the component that draws the items.
  *                In a list set (a VARIANT named in listCount.props: Menu, CheckboxGroup…) every nested item instance
  *                rests at state=default — hover/press/selected are the item's own states (itemsAtRest). A component
@@ -56,7 +59,7 @@ const colById = Object.fromEntries(cols.map(c => [c.id, c]));
 const vars = await figma.variables.getLocalVariablesAsync();
 const varById = Object.fromEntries(vars.map(v => [v.id, v]));
 const theme = cols.find(c => c.name === 'Theme');
-const issues = { colors: [], spacing: [], spacers: [], states: [], parity: [], border: [], fallback: [], layout: [], binding: [], clip: [], propstar: [], lists: [], docCard: [] };
+const issues = { colors: [], spacing: [], spacers: [], states: [], parity: [], border: [], fallback: [], layout: [], binding: [], clip: [], propstar: [], lists: [], docCard: [], toggles: [], names: [] };
 const where = (variant, node) => `${variant.name} › ${node === variant ? '(root)' : node.name}`;
 
 function checkPaints(variant, node, key) {
@@ -325,6 +328,42 @@ if (EXPECTED.layout) {
       else if (!n.isExposedInstance) issues.lists.push(`${where(v, n)}: the ${to} instance isn't exposed — the designer can't pick its ${prop} count`);
     }
   }
+}
+
+// 13 toggles — every BOOLEAN shows something when switched on, the same way in every variant (Select's selected
+// variants once had description./errorMessage. bound to a text inside a hidden frame: toggling showed nothing)
+if (set.type === 'COMPONENT_SET') {
+  const defs = set.componentPropertyDefinitions;
+  const bools = Object.keys(defs).filter(k => defs[k].type === 'BOOLEAN');
+  const layerOf = {}; // property → layer names it toggles, per variant
+  // a layer hidden in some variants only is hidden by a variant on purpose (hideLabel=true hides the label and the
+  // required mark in it) — only a layer hidden in every variant swallows the toggle for good
+  const shownSomewhere = new Set();
+  for (const v of VARIANTS) for (const n of v.findAll(x => x.visible)) shownSomewhere.add(n.name);
+  for (const v of VARIANTS) {
+    for (const n of v.findAll(x => x.type !== 'INSTANCE' || x.parent?.type !== 'INSTANCE')) {
+      const ref = n.componentPropertyReferences?.visible;
+      if (ref) {
+        (layerOf[ref] ??= new Set()).add(n.name);
+        for (let a = n.parent; a && a !== v; a = a.parent) if (!a.visible && !shownSomewhere.has(a.name)) { issues.toggles.push(`${where(v, n)}: toggled by ${ref.split('#')[0]} but inside the hidden layer "${a.name}" — switching it on shows nothing; bind the toggle to "${a.name}"`); break; }
+      } else if (!n.visible) {
+        for (let a = n.parent; a && a !== v; a = a.parent) if (a.componentPropertyReferences?.visible) { issues.toggles.push(`${where(v, n)}: hidden with no toggle inside "${a.name}" (toggled by ${a.componentPropertyReferences.visible.split('#')[0]}) — switching it on shows an empty part`); break; }
+      }
+    }
+  }
+  for (const b of bools) {
+    const names = [...(layerOf[b] ?? [])];
+    if (!names.length) issues.toggles.push(`${b.split('#')[0]}: toggles no layer`);
+    else if (names.length > 1) issues.toggles.push(`${b.split('#')[0]}: toggles different layers across variants (${names.join(', ')}) — bind it to the same part in every variant`);
+  }
+}
+
+// 14 names — each variant's name lists the axes in the set's property order (a set whose names mix orders can't be
+// combined or matched by name: copying it as a template once dropped half its variants)
+if (set.type === 'COMPONENT_SET') {
+  const axes = Object.entries(set.componentPropertyDefinitions).filter(([, d]) => d.type === 'VARIANT').map(([k]) => k);
+  const off = VARIANTS.filter(v => v.name !== axes.map(a => `${a}=${v.variantProperties[a]}`).join(', '));
+  if (off.length) issues.names.push(`${off.length} variant name(s) not in the property order (${axes.join(', ')}), e.g. "${off[0].name}" — rename them`);
 }
 
 const counts = Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, v.length]));
