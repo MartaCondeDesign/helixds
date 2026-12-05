@@ -21,14 +21,18 @@ component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running).
 
-**`Dependencies.stories.tsx`** (Data/Dependencies) renders the dependency graph in `contracts/manifest.json` — for
-every component what it uses (instance ×N, `code` for an import it doesn't render, `slot · prop` from
-`figma.childProps`), what uses it, the other components' stories that show it, the Pages/Patterns that compose it and its
-**Impact**: every component a change to it reaches. Nothing is hand-written: `pnpm docs:manifest` regenerates the source
-(`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and **Graph** (one
-component in the middle, what it depends on to the left, what depends on it to the right, drawn as curves measured from
-the laid-out chips; each relationship has its own `chart.series-*` color *and* line pattern, never color alone; clicking
-a component moves the graph to it; its `component` arg picks the starting one).
+**`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
+(owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
+Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
+**Used by** — Components (directly), Indirect (through another component), Patterns (Pages/Patterns stories), In
+examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
+docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
+**Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
+measured from the laid-out chips with open arrowheads pointing at the component being used; each relationship has its
+own `chart.series-*` color *and* line pattern, never color alone, and its dot on the chip; chips show only ×N when more
+than once; the center card's 4 boxes are Uses · Used by · Impact · Patterns; the picker is a searchable select —
+Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
+starting one).
 
 **`contracts/figma-sync.json`** tracks, per component, whether it's modeled in the Figma file, whether its
 variants match the code, and whether its Figma variable bindings match `component.*` tokens — surfaced in

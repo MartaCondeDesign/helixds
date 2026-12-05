@@ -1,17 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type * as React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IconLayoutDashboard } from '@tabler/icons-react';
-import { Badge, Icon, Select, Tooltip } from '@helixds/react';
+import { IconChevronDown, IconLayoutDashboard, IconSearch } from '@tabler/icons-react';
+import { Badge, Icon, Input, Tooltip } from '@helixds/react';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
 
 const meta: Meta = {
-  title: 'Data/Dependencies',
+  title: 'Data/Usage',
   parameters: { layout: 'padded' },
 };
 // Overview (the table) and Graph (one component at a time, drawn) read the same manifest data.
+// One vocabulary on both: a component Uses (Subcomponents, Nested instances, Slots, In examples) and is
+// Used by (Components, Indirect, Patterns, In examples). Never "usage" or "dependencies" on their own.
 
 export default meta;
 type Story = StoryObj;
@@ -34,11 +36,11 @@ const categoryOf = new Map(rows.map(r => [r.name, r.category]));
 const STATUS_VARIANT: Record<string, BadgeVariant> = { stable: 'success', beta: 'warning', draft: 'neutral', deprecated: 'danger' };
 
 const LEGEND: { term: string; description: string }[] = [
-  { term: 'Uses', description: 'What its own code renders (instance, ×N times) or imports without rendering (code — a context or helper), plus what a prop of it takes as content (slot, from the contract’s figma.childProps).' },
-  { term: 'Used by', description: 'The same edges seen from the other side: the components whose code renders this one or take it in a slot.' },
-  { term: 'In examples', description: 'Other components’ stories that show it — documentation, not a dependency of the code.' },
-  { term: 'Pages', description: 'Pages and Patterns stories that compose it.' },
-  { term: 'Impact', description: 'Every component a change to this one reaches, following Used by transitively. A stable one drops to beta until re-verified (ADR-018).' },
+  { term: 'Uses', description: 'Nested instances — other components its own code renders (×N times) or imports without rendering (code: a context or helper) — and Slots: what a prop of it takes as content (from the contract’s figma.childProps).' },
+  { term: 'Used by', description: 'The other side: the components whose code renders this one or take it in a slot.' },
+  { term: 'In examples', description: 'Other components’ stories that show it — documentation, not a real use, so it isn’t counted in Uses or Used by.' },
+  { term: 'Patterns', description: 'Pages and Patterns stories that compose it.' },
+  { term: 'Impact', description: 'Every component a change to this one reaches: Used by, directly and indirectly (through another component). A stable one drops to beta until re-verified (ADR-018).' },
 ];
 
 // Same id sanitizer as the Status page: "{Components|Layout}/{Name}" → its docs page.
@@ -128,8 +130,8 @@ export const Overview: Story = {
     return (
       <div>
         <StoryHeader
-          title="Dependencies"
-          description={`Who uses whom across ${rows.length} components — read from the code, the contracts and the stories by pnpm docs:manifest (contracts/manifest.json), nothing here is hand-written. Before changing a component, check its Impact: those are the components the change reaches.`}
+          title="Usage"
+          description={`What each of the ${rows.length} components uses and what it is used by — read from the code, the contracts and the stories by pnpm docs:manifest (contracts/manifest.json), nothing here is hand-written. Before changing a component, check its Impact: those are the components the change reaches.`}
         />
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-2xs)', marginBottom: 'var(--helix-spacing-l)' }}>
@@ -204,14 +206,15 @@ export const Overview: Story = {
 // pattern (never color alone, WCAG 1.4.1); the colors are the categorical chart tokens, which meet 3:1 on the page
 // in both themes.
 
-type EdgeKind = 'instance' | 'slot' | 'example' | 'composition' | 'part';
+type EdgeKind = 'instance' | 'slot' | 'example' | 'composition' | 'part' | 'indirect';
 
 const EDGE: Record<EdgeKind, { label: string; color: string; dash?: string; description: string }> = {
-  instance:    { label: 'instance',    color: 'var(--helix-color-chart-series-1)', description: 'its code renders it or imports it' },
-  slot:        { label: 'slot',        color: 'var(--helix-color-chart-series-2)', dash: '10 4', description: 'a prop takes it as content (figma.childProps)' },
-  example:     { label: 'example',     color: 'var(--helix-color-chart-series-6)', dash: '4 4', description: 'shown in a story, not used by the code' },
-  composition: { label: 'composition', color: 'var(--helix-color-chart-series-3)', dash: '1 5', description: 'a Pages or Patterns story composes it' },
-  part:        { label: 'subcomponent', color: 'var(--helix-color-border-neutral-dark)', description: 'a part of it, not a component of its own' },
+  part:        { label: 'Subcomponent',     color: 'var(--helix-color-border-neutral-dark)', description: 'a part of it that only exists inside it' },
+  instance:    { label: 'Nested instance',  color: 'var(--helix-color-chart-series-1)', description: 'another component its code renders, or imports' },
+  slot:        { label: 'Slot',             color: 'var(--helix-color-chart-series-2)', dash: '10 4', description: 'a prop takes it as content (figma.childProps)' },
+  example:     { label: 'In examples',      color: 'var(--helix-color-chart-series-6)', dash: '4 4', description: 'shown in a story, not a real use' },
+  indirect:    { label: 'Indirect',         color: 'var(--helix-color-chart-series-4)', dash: '8 3 2 3', description: 'uses it through another component (Button → Modal → …)' },
+  composition: { label: 'Pattern',          color: 'var(--helix-color-chart-series-3)', dash: '1 5', description: 'a Pages or Patterns story composes it' },
 };
 
 type Node = { key: string; name: string; kind: EdgeKind; note?: string; detail?: string; link: boolean };
@@ -219,34 +222,46 @@ type Group = { title: string; nodes: Node[] };
 
 const byName = new Map(rows.map(r => [r.name, r]));
 
-/** Instance and slot edges to the same component become one node — drawn as instance when its code renders it.
- *  The chip shows only ×N; which props are slots goes in its title. */
+/** A component that is both rendered by the code and taken in a slot is one node, under Nested instances —
+ *  never twice. The chip shows only ×N; which props are slots goes in its title. */
 function codeNodes(side: string, instances: Edge[], slots: SlotEdge[]): Node[] {
   return merged(instances, slots).map(({ name }) => {
     const instance = instances.find(e => e.component === name);
     const props = slots.find(e => e.component === name)?.props ?? [];
-    // The chip only says how many times it's used, and only when it's more than once; the line says how.
     const note = instance && instance.count > 1 ? `×${instance.count}` : undefined;
     return { key: `${side}-${name}`, name, kind: instance ? 'instance' : 'slot', note, detail: props.length ? `slot: ${props.join(', ')}` : undefined, link: true };
   });
 }
 
+/** Indirect users: in Impact but not using it directly — with the direct user they go through. */
+function indirectNodes(r: Row): Node[] {
+  const direct = new Set([...r.dependents.instances, ...r.dependents.slots].map(e => e.component));
+  return r.impact.filter(n => !direct.has(n)).map(n => {
+    const via = r.impact.find(d => d !== n && (byName.get(d)?.impact ?? []).includes(n) && direct.has(d))
+      ?? r.impact.find(d => d !== n && (byName.get(d)?.impact ?? []).includes(n));
+    return { key: `indirect-${n}`, name: n, kind: 'indirect' as const, detail: via ? `through ${via}` : undefined, link: true };
+  });
+}
+
 function groupsFor(r: Row): { left: Group[]; right: Group[] } {
+  const code = codeNodes('uses', r.dependsOn.instances, r.dependsOn.slots);
   return {
     left: [
-      { title: 'Uses', nodes: codeNodes('uses', r.dependsOn.instances, r.dependsOn.slots) },
       { title: 'Subcomponents', nodes: r.subcomponents.map(name => ({ key: `part-${name}`, name, kind: 'part' as const, link: false })) },
-      { title: 'In its examples', nodes: r.dependsOn.examples.map(e => ({ key: `ex-${e.component}`, name: e.component, kind: 'example' as const, note: e.count > 1 ? `×${e.count}` : undefined, link: true })) },
+      { title: 'Nested instances', nodes: code.filter(n => n.kind === 'instance') },
+      { title: 'Slots', nodes: code.filter(n => n.kind === 'slot') },
+      { title: 'In examples', nodes: r.dependsOn.examples.map(e => ({ key: `ex-${e.component}`, name: e.component, kind: 'example' as const, note: e.count > 1 ? `×${e.count}` : undefined, link: true })) },
     ].filter(g => g.nodes.length),
     right: [
-      { title: 'Used by', nodes: codeNodes('usedby', r.dependents.instances, r.dependents.slots) },
-      { title: 'Shown in examples of', nodes: r.dependents.examples.map(e => ({ key: `shown-${e.component}`, name: e.component, kind: 'example' as const, link: true })) },
-      { title: 'In compositions', nodes: r.dependents.compositions.map(c => ({ key: `page-${c.title}`, name: c.title.replace(/^Pages\//, ''), kind: 'composition' as const, note: c.count > 1 ? `×${c.count}` : undefined, link: false })) },
+      { title: 'Components', nodes: codeNodes('usedby', r.dependents.instances, r.dependents.slots) },
+      { title: 'Indirect', nodes: indirectNodes(r) },
+      { title: 'Patterns', nodes: r.dependents.compositions.map(c => ({ key: `page-${c.title}`, name: c.title.replace(/^Pages\//, ''), kind: 'composition' as const, note: c.count > 1 ? `×${c.count}` : undefined, link: false })) },
+      { title: 'In examples', nodes: r.dependents.examples.map(e => ({ key: `shown-${e.component}`, name: e.component, kind: 'example' as const, link: true })) },
     ].filter(g => g.nodes.length),
   };
 }
 
-const graphHref = (name: string) => `/?path=/story/data-dependencies--graph&args=component:${name}`;
+const graphHref = (name: string) => `/?path=/story/data-usage--graph&args=component:${name}`;
 
 const CHIP_STYLE: React.CSSProperties = {
   display: 'inline-flex',
@@ -288,7 +303,7 @@ function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => 
       ref={refFor}
       href={graphHref(node.name)}
       target="_top"
-      title={`Show ${node.name}'s dependencies${node.detail ? ` (${node.detail})` : ''}`}
+      title={`Show what ${node.name} uses and is used by${node.detail ? ` (${node.detail})` : ''}`}
       style={style}
       onClick={e => { e.preventDefault(); onPick(node.name); }}
     >
@@ -307,13 +322,15 @@ const GROUP_TITLE_STYLE: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral)',
 };
 
-function Column({ groups, align, onPick, refFor, emptyText }: {
-  groups: Group[]; align: 'start' | 'end'; onPick: (name: string) => void;
+function Column({ heading, groups, align, onPick, refFor, emptyText }: {
+  heading: string; groups: Group[]; align: 'start' | 'end'; onPick: (name: string) => void;
   refFor: (key: string) => (el: HTMLElement | null) => void; emptyText: string;
 }) {
-  if (!groups.length) return <p style={{ margin: 0, fontSize: 13, color: 'var(--helix-color-text-neutral-light)', textAlign: align }}>{emptyText}</p>;
+  const title = <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--helix-color-text-neutral)', textAlign: align }}>{heading}</h2>;
+  if (!groups.length) return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-xs)' }}>{title}<p style={{ margin: 0, fontSize: 13, color: 'var(--helix-color-text-neutral-light)', textAlign: align }}>{emptyText}</p></div>;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
+      {title}
       {groups.map(g => (
         <section key={g.title} aria-label={`${g.title} (${g.nodes.length})`}>
           <h3 style={{ ...GROUP_TITLE_STYLE, textAlign: align }}>
@@ -328,9 +345,9 @@ function Column({ groups, align, onPick, refFor, emptyText }: {
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function Stat({ value, label, hint }: { value: number; label: string; hint: string }) {
   return (
-    <div>
+    <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
       <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)' }}>{label}</div>
     </div>
@@ -342,6 +359,8 @@ type Path = { key: string; d: string; kind: EdgeKind; arrow: boolean };
 function DependencyGraph({ initial }: { initial: string }) {
   const [name, setName] = useState(byName.has(initial) ? initial : rows[0]!.name);
   useEffect(() => { if (byName.has(initial)) setName(initial); }, [initial]);
+  const [query, setQuery] = useState(name);
+  useEffect(() => { setQuery(name); }, [name]);
   const r = byName.get(name)!;
   const { left, right } = groupsFor(r);
 
@@ -389,20 +408,38 @@ function DependencyGraph({ initial }: { initial: string }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--helix-spacing-m)', marginBottom: 'var(--helix-spacing-xl)' }}>
-        <Select
+        {/* Searchable select: type to filter, or click to pick from the list (a native <datalist>). The field
+            empties on focus so the whole list shows; the current component stays as the placeholder. */}
+        {/* Chrome draws its own datalist arrow next to the field's chevron — hide it, the chevron already says it. */}
+        <style>{'.usage-search input::-webkit-calendar-picker-indicator { display: none !important; }'}</style>
+        <Input
+          className="usage-search"
           label="Component"
-          value={name}
-          onChange={setName}
-          options={[...rows].sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ value: x.name, label: x.name }))}
+          icon={IconSearch}
+          iconEnd={IconChevronDown}
+          list="usage-components"
+          autoComplete="off"
+          placeholder={name}
+          value={query}
+          onFocus={() => setQuery('')}
+          onBlur={() => setQuery(name)}
+          onChange={e => {
+            setQuery(e.target.value);
+            const match = rows.find(x => x.name.toLowerCase() === e.target.value.trim().toLowerCase());
+            if (match) { setName(match.name); (e.target as HTMLInputElement).blur(); }
+          }}
         />
+        <datalist id="usage-components">
+          {[...rows].sort((a, b) => a.name.localeCompare(b.name)).map(x => <option key={x.name} value={x.name} />)}
+        </datalist>
       </div>
 
       <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
             {(Object.keys(EDGE) as EdgeKind[]).map(kind => (
-              <marker key={kind} id={`dep-arrow-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" style={{ fill: EDGE[kind].color }} />
+              <marker key={kind} id={`dep-arrow-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+                <path d="M 2 1 L 9 5 L 2 9" fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ stroke: EDGE[kind].color }} />
               </marker>
             ))}
           </defs>
@@ -420,7 +457,7 @@ function DependencyGraph({ initial }: { initial: string }) {
           ))}
         </svg>
 
-        <Column groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Depends on no other component." />
+        <Column heading="Uses" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Uses no other component." />
 
         <div ref={card} role="group" aria-label={`${r.name} — component`} style={{
           position: 'relative',
@@ -431,7 +468,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         }}>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--helix-color-text-neutral-light)' }}>Component</div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--helix-spacing-xs)', marginTop: 'var(--helix-spacing-2xs)' }}>
-            <a href={docsHref(r.name)} target="_top" title={`Open ${r.name}'s docs page`} style={{ ...LINK_STYLE, fontFamily: CHIP_STYLE.fontFamily, fontSize: 22, fontWeight: 700 }}>{r.name}</a>
+            <a href={docsHref(r.name)} target="_top" title={`Open ${r.name}'s docs page`} style={{ ...LINK_STYLE, textDecoration: 'none', fontFamily: CHIP_STYLE.fontFamily, fontSize: 22, fontWeight: 700 }}>{r.name}</a>
             <Badge variant={STATUS_VARIANT[r.status] ?? 'neutral'} label={r.status} />
           </div>
           {r.subcomponents.length > 0 && (
@@ -439,14 +476,15 @@ function DependencyGraph({ initial }: { initial: string }) {
               {r.subcomponents.length} subcomponent{r.subcomponents.length > 1 ? 's' : ''}
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-s)', marginTop: 'var(--helix-spacing-m)', paddingTop: 'var(--helix-spacing-m)', borderTop: '1px solid var(--helix-color-border-neutral-light)' }}>
-            <Stat value={uses} label="Uses" />
-            <Stat value={usedBy} label="Used by" />
-            <Stat value={r.impact.length} label="Impact" />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
+            <Stat value={uses} label="Uses" hint="Nested instances + Slots" />
+            <Stat value={usedBy} label="Used by" hint="Components that use it directly" />
+            <Stat value={r.impact.length} label="Impact" hint="Used by, directly and indirectly" />
+            <Stat value={r.dependents.compositions.length} label="Patterns" hint="Pages and Patterns stories that compose it" />
           </div>
         </div>
 
-        <Column groups={right} align="end" onPick={setName} refFor={refFor} emptyText="No other component, story or page uses it." />
+        <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="No other component, story or pattern uses it." />
       </div>
 
       {r.impact.length > 0 && (
@@ -501,8 +539,8 @@ export const Graph: Story = {
   render: ({ component }) => (
     <div>
       <StoryHeader
-        title="Dependency graph"
-        description="One component at a time: what it depends on to the left, what depends on it to the right. Pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
+        title="Usage graph"
+        description="One component at a time: what it uses to the left, what it is used by to the right. Search or pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
       />
       <DependencyGraph initial={component as string} />
     </div>
