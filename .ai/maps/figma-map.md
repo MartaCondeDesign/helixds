@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 232 code props match Figma exactly.**
+**Parity today: 233 of 234 code props match Figma exactly.**
 **Story coverage: 192 of 195 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -749,18 +749,24 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `page-header-root`, `page-header-title`, `page-header-description`, `page-header-actions`
 
-### Popover (`v0.1.0`, beta)
+### Popover (`v0.1.0`, stable)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `children` | `React.ReactNode` | `TEXT` `children` | exception, approved 2026-12-05 — the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern) | ✗ not in Figma |
-| `trigger` | `React.ReactElement` | `INSTANCE_SWAP` `trigger` | exception, approved 2026-12-05 — the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05) | ✗ not in Figma |
-| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `VARIANT` `placement` = `top` / `bottom` / `left` / `right` | same values as code · `union` | ✗ not in Figma |
-| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | exception, approved 2026-12-05 — drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05) | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `children` | `React.ReactNode` | `TEXT` `children` | exception, approved 2026-12-05 — the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern) | ✓ |
+| `trigger` | `React.ReactElement` | `INSTANCE_SWAP` `trigger` | exception, approved 2026-12-05 — the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05) | ✓ |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `VARIANT` `placement` = `top` / `bottom` / `left` / `right` | same values as code · `union` | ✓ |
+| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | exception, approved 2026-12-05 — drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05) | ✓ |
 | `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
 
 **Stories → Figma:** ✓ all 5 stories
 
@@ -1045,16 +1051,24 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `table`, `table-head`, `table-body`, `table-row`, `table-header-cell`, `table-cell`
 
-### Tabs (`v0.1.0`, beta)
+### Tabs (`v0.1.0`, stable)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `label` | `string` | — no Figma property | exception, approved 2026-12-05 — the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label) | — |
-| `options` | `TabsOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
+| `options` | `TabsOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✓ |
 | `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
+**Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 
 **Stories → Figma:** ✓ all 4 stories
 

@@ -593,7 +593,7 @@
       "variantsMatch": true,
       "tokensMatch": true,
       "lastChecked": "2026-12-05",
-      "notes": "BUILT + AUDITED 2026-12-05 (first time), like Tooltip (owner): placement top/bottom/left/right × expanded=true, plus top/expanded=false (trigger only); trigger INSTANCE_SWAP (Button/IconButton), label + children TEXT. Audit on the 4 open variants (.ai/figma-expected/Popover.json, expanded=true). Working file only — the Community file (figmaCommunityFileKey) was not reachable from this session: pending.",
+      "notes": "BUILT + AUDITED 2026-12-05 (first time), like Tooltip (owner): placement top/bottom/left/right × expanded=true, plus top/expanded=false (trigger only); trigger INSTANCE_SWAP (Button/IconButton), label + children TEXT. Audit on the 4 open variants (.ai/figma-expected/Popover.json, expanded=true). Mirrored to the Community file (figmaCommunityFileKey) the same day: page 769:2982, set 769:3041; audit passed there too.",
       "compSetId": "802:2123",
       "syncedCommit": "1da88f3ebdd03a9485f0093fc68082fd95e7fa50",
       "audit": {
@@ -843,7 +843,7 @@
       "variantsMatch": true,
       "tokensMatch": true,
       "lastChecked": "2026-12-05",
-      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Working file only — the Community file (figmaCommunityFileKey) was not reachable from this session: pending.",
+      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Mirrored to the Community file (figmaCommunityFileKey) the same day: page 767:136, TabsItem 767:168, Tabs 767:447; audit passed there too.",
       "compSetId": "801:457",
       "syncedCommit": "1da88f3ebdd03a9485f0093fc68082fd95e7fa50",
       "audit": {

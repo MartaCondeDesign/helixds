@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "Popover",
   "version": "0.1.0",
-  "status": "beta",
+  "status": "stable",
   "purpose": "Shows a small, non-modal panel of rich content — a title, text and actions — anchored to the control that opened it, without blocking the rest of the page.",
   "import": "import { Popover } from '@helixds/react';",
   "archetype": "overlays",

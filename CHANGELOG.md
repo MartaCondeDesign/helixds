@@ -96,7 +96,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Popover and Tabs in Figma: audit passed, sync recorded (latest commit)
+- 2026-12-05 — Popover and Tabs stable: mirrored to the Community Figma file (latest commit)
+- 2026-12-05 — Popover and Tabs in Figma: audit passed, sync recorded ([`2ef2971`](https://github.com/MartaCondeDesign/helixds/commit/2ef2971))
 - 2026-12-05 — Regenerate figma-map with Popover and Tabs ([`b4a37b8`](https://github.com/MartaCondeDesign/helixds/commit/b4a37b8))
 - 2026-12-05 — Archetypes: fix gap references and add the four remaining playbooks ([`1dfe061`](https://github.com/MartaCondeDesign/helixds/commit/1dfe061))
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
