@@ -99,7 +99,21 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Version Packages (#38) ([#38](https://github.com/MartaCondeDesign/helixds/pull/38))
+- 2026-12-05 — Approve the four proposed archetype rules (#46) ([#46](https://github.com/MartaCondeDesign/helixds/pull/46))
+  - Add archetype playbooks: one decision guide per component family
+  - Archetypes: fix gap references and add the four remaining playbooks
+  - Add Popover and Tabs components and close their archetype gaps
+  - Regenerate figma-map with Popover and Tabs
+  - Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl)
+  - Popover and Tabs in Figma: audit passed, sync recorded
+  - Popover and Tabs stable: mirrored to the Community Figma file
+  - Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox)
+  - Remove per-component ADRs; their decisions now live in each contract's rationale
+  - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
+  - Fix TS strings broken by possessive contract references (CI build)
+  - Consolidate ADRs: one per system-wide topic
+  - Approve the four proposed archetype rules; add the Popover and Tabs changeset
+- 2026-12-05 — Version Packages (#38) ([`5c16c00`](https://github.com/MartaCondeDesign/helixds/commit/5c16c00))
   - Version Packages
 - 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([`3c1dadf`](https://github.com/MartaCondeDesign/helixds/commit/3c1dadf))
   - Add archetype playbooks: one decision guide per component family

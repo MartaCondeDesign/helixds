@@ -39,7 +39,7 @@ Several actions in a row (page CTAs, toolbar, batch actions) → the action-bar 
 | Does | An action | An action | The view's main action | Goes to another view | Shows another section of the same page | [Button.purpose] [IconButton.purpose] [FAB.purpose] [NavItem.purpose] [Tabs.purpose] |
 | Element | `<button>` | `<button>` | `<button>` | `<a href>` | `role="tab"` buttons + a `tabpanel` | [NavItem.rationale] [Tabs.rationale] |
 | Visible text | Yes | No — label required in code | No (shortcut) | Yes | Yes | [IconButton.rationale] [Tabs.purpose] |
-| How many per view | Any, primary one at a time | Any | One at most | One per destination | ~6 tabs at most | [FAB.neverUseFor] [Tabs.neverUseFor] [proposed] |
+| How many per view | Any, primary one at a time | Any | One at most | One per destination | ~6 tabs at most | [FAB.neverUseFor] [Tabs.neverUseFor] |
 | Floats / shadow | No | No | Yes (ADR-005) | No | No | [FAB.rationale] |
 | Heights | s / m / l (ADR-004) | Same as `Button` | 48px | Nav row | 32px, fixed | [Button.rationale] [IconButton.rationale] [FAB.rationale] [Tabs.rationale] |
 
@@ -55,7 +55,7 @@ Several actions in a row (page CTAs, toolbar, batch actions) → the action-bar 
 - An action that only exists in the `FAB` → put it in the page's flow too. [FAB.neverUseFor]
 - A page's main action as a `Chip` → `Button`. [Chip.neverUseFor]
 - Primary navigation hidden in an `Accordion` → `SideNav` / `NavItem`. [Accordion.neverUseFor]
-- A mode switch drawn as a row of `Button`s → `SegmentedControl`. [SegmentedControl.purpose] [proposed]
+- A mode switch drawn as a row of `Button`s → `SegmentedControl`. [SegmentedControl.purpose]
 - Routing between pages with `Tabs` → `NavItem`. [Tabs.neverUseFor]
 - A row of `Tabs` with no panels → `SegmentedControl`. [Tabs.neverUseFor]
 - More than ~6 sections, or long labels, in `Tabs` → split the page, or a `Select`. [Tabs.neverUseFor]
