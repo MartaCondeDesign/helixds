@@ -100,6 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Usage graph: boxes side by side with the label under the number; the graph sits in one rounded card
   - Usage graph: document the card layout; keep the Combobox preview out of main
   - Usage graph: more space above the legend
+  - Usage graph: the graph card fills the viewport, the legend is a scroll away
 - 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([`7d30540`](https://github.com/MartaCondeDesign/helixds/commit/7d30540))
   - Usage graph: drop the icon on Pattern chips and in the legend
   - Usage graph: card boxes in one row, label (Uses / Used by) with its group underneath
