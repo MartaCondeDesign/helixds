@@ -16,6 +16,12 @@
   - tab "Settings" [selected]
 - tabpanel "Settings": "Settings: name, permissions and notifications."
 
+# Tabs Only
+- tablist "Project":
+  - tab "Overview" [selected]
+  - tab "Activity"
+  - tab "Settings"
+
 # With Disabled Tab
 - tablist "Project":
   - tab "Overview" [selected]
