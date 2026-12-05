@@ -31,6 +31,7 @@ import { requiredKeys } from './a11y-keys.ts';
 import { expectedRoles, rolesIn } from './aria-roles.ts';
 import path from 'path';
 import { execSync, spawnSync } from 'child_process';
+import { changedComponents, formatImpact, gitChangeSource, impactOf, loadManifest } from './check-impact';
 import { loadPrompts, scorePrompt } from './eval-lib';
 import { figmaCheck, type FigmaCheck } from './figma-drift';
 
@@ -277,6 +278,14 @@ const withAi = rows.filter(r => r.reviews.ai);
 console.log(`Reviews (not part of the status): screen reader by a person ${withHuman.length} of ${rows.length}` +
   `${withHuman.some(r => r.reviews.human!.result === 'issues') ? ` (${withHuman.filter(r => r.reviews.human!.result === 'issues').length} with issues)` : ''}` +
   ` · AI visual ${withAi.length} of ${rows.length}${withAi.length ? ` (${withAi.filter(r => r.reviews.ai!.findings.length).length} with findings to confirm)` : ''}`);
+
+// Impact (scripts/check-impact.ts): a component changed in the working tree reaches every component that
+// renders it — those rows above were checked in this run, but say which ones the change can affect.
+{
+  const components = loadManifest();
+  const impact = formatImpact(impactOf(changedComponents(gitChangeSource({}), components), components));
+  if (impact) console.log(`\n${impact}`);
+}
 
 if (args.includes('--details')) {
   for (const r of rows) for (const f of r.reviews.ai?.findings ?? []) console.log(`${r.name} · AI visual (to confirm): ${f}`);

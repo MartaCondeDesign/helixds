@@ -281,6 +281,11 @@ pnpm docs:manifest          regenerate contracts/manifest.json — the single in
                             figma.childProps · example in stories · composition in Pages/Patterns), subcomponents and
                             impact (every component a change can reach) — scripts/component-dependencies.ts
 pnpm test:dependencies      tests for that graph, on the real repo (fails if manifest.json is stale)
+pnpm check:impact           which components a change reaches: attributes what changed (code, component.* tokens, CSS on
+                            its anatomy parts, the contract's props/anatomy/sizing/states — not status or prose) to
+                            components and lists each one's impact from the manifest. --staged (pre-commit runs it,
+                            warning only, never blocks) · --base <ref> for a branch · --json. verify:stable prints it too
+pnpm test:impact            tests for it, with fake before/after sources (no git state needed)
 pnpm docs:changelog         regenerate .ai/maps/changelog.json (git-ignored) from `git log`, shown in Storybook's Changelog page
 pnpm docs:readme            sync component counts in README.md + the component lists in AGENTS.md and llms.txt
                             with contracts/manifest.json (auto-runs in pre-commit)
