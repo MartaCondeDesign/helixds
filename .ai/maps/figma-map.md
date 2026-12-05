@@ -426,7 +426,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `chip-group`
 
-### Combobox (`v0.1.0`, draft)
+### Combobox (`v0.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
