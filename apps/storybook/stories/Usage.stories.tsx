@@ -314,9 +314,7 @@ function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => 
 
 const GROUP_TITLE_STYLE: React.CSSProperties = {
   margin: 0,
-  paddingBottom: 'var(--helix-spacing-2xs)',
   marginBottom: 'var(--helix-spacing-xs)',
-  borderBottom: '1px solid var(--helix-color-border-neutral-light)',
   fontSize: 13,
   fontWeight: 600,
   color: 'var(--helix-color-text-neutral)',
