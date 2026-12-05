@@ -93,7 +93,19 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Usage page: Uses / Used by, stat boxes, open arrows, searchable picker (#39) ([#39](https://github.com/MartaCondeDesign/helixds/pull/39))
+- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([#40](https://github.com/MartaCondeDesign/helixds/pull/40))
+  - Usage graph: drop the icon on Pattern chips and in the legend
+  - Usage graph: card boxes in one row, label (Uses / Used by) with its group underneath
+  - Usage graph: chip color says what it is, line pattern says how it's related; Patterns → Compositions
+  - Usage graph: chips filled with their type's color — new chart.series-1/8/9-light tokens
+  - Usage graph: three line kinds only — instance, slot, example; the chip's color says what it is
+  - Usage graph: Used by on the left, counts in parentheses, self-explanatory card boxes
+  - Usage graph card: three boxes, compositions count as Used directly
+  - Usage graph: count outside the chip
+  - Usage graph card: boxes show the label only
+  - Usage graph: no count on group titles
+  - Usage graph: Uses on the left, Used by on the right
+- 2026-12-05 — Usage page: Uses / Used by, colored relationships, card mirrors Used by, searchable picker (#39) ([`0cdbdb3`](https://github.com/MartaCondeDesign/helixds/commit/0cdbdb3))
   - Dependency graph: legend as a term/description list with each line's dot, chips show only ×N
   - Usage page: Uses / Used by vocabulary, 4 stat boxes, open arrowheads, searchable component picker
   - Usage graph: drop the divider under each group title
