@@ -483,11 +483,10 @@ function DependencyGraph({ initial }: { initial: string }) {
             <a href={docsHref(r.name)} target="_top" title={`Open ${r.name}'s docs page`} style={{ ...LINK_STYLE, textDecoration: 'none', fontFamily: CHIP_STYLE.fontFamily, fontSize: 22, fontWeight: 700 }}>{r.name}</a>
             <Badge variant={STATUS_VARIANT[r.status] ?? 'neutral'} label={r.status} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
             {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
-            <Stat value={usedBy} label="Used directly" detail="by components" hint="Used by → Components" />
+            <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" detail="by components and compositions" hint="Used by → Components + Compositions" />
             <Stat value={r.impact.length - usedBy} label="Used indirectly" detail="via another component" hint="Used by → Indirect" />
-            <Stat value={r.dependents.compositions.length} label="In compositions" detail="pages and patterns" hint="Used by → Compositions" />
             <Stat value={uses} label="Uses" detail="parts inside it" hint="Uses → Subcomponents + Nested instances + Slots" />
           </div>
         </div>
