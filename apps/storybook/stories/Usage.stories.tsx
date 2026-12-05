@@ -354,12 +354,11 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
 }
 
 /** One box of the card: the number, the relationship (Uses / Used by) and, under it, which group it counts. */
-function Stat({ value, label, detail, hint }: { value: number; label: string; detail: string; hint: string }) {
+function Stat({ value, label, hint }: { value: number; label: string; hint: string }) {
   return (
     <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
       <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{label}</div>
-      <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)' }}>{detail}</div>
     </div>
   );
 }
@@ -486,9 +485,9 @@ function DependencyGraph({ initial }: { initial: string }) {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
             {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
-            <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" detail="by components and compositions" hint="Used by → Components + Compositions" />
-            <Stat value={r.impact.length - usedBy} label="Used indirectly" detail="via another component" hint="Used by → Indirect" />
-            <Stat value={uses} label="Uses" detail="parts inside it" hint="Uses → Subcomponents + Nested instances + Slots" />
+            <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" hint="Used by → Components + Compositions" />
+            <Stat value={r.impact.length - usedBy} label="Used indirectly" hint="Used by → Indirect" />
+            <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
           </div>
         </div>
 
