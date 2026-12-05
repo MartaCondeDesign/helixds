@@ -9,7 +9,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
-- 2026-10-25 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([#36](https://github.com/MartaCondeDesign/helixds/pull/36))
+- 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
 - 2026-10-21 — Remove the illustrations, keep their motion tokens (#25) ([`2299945`](https://github.com/MartaCondeDesign/helixds/commit/2299945))
@@ -93,6 +93,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([#37](https://github.com/MartaCondeDesign/helixds/pull/37))
+  - Add component dependency graph to the manifest
+  - Show the dependency graph in the MCP and in Storybook
+  - Warn which components a change reaches (check:impact)
+  - Add changeset for the component dependency graph
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)
