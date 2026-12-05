@@ -35,7 +35,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-05 — Approve the four proposed archetype rules; add the Popover and Tabs changeset (latest commit)
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -100,6 +99,20 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-05 — Approve proposed archetype rules; Popover and Tabs changeset (#46) ([#46](https://github.com/MartaCondeDesign/helixds/pull/46))
+  - Add archetype playbooks: one decision guide per component family
+  - Archetypes: fix gap references and add the four remaining playbooks
+  - Add Popover and Tabs components and close their archetype gaps
+  - Regenerate figma-map with Popover and Tabs
+  - Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl)
+  - Popover and Tabs in Figma: audit passed, sync recorded
+  - Popover and Tabs stable: mirrored to the Community Figma file
+  - Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox)
+  - Remove per-component ADRs; their decisions now live in each contract's rationale
+  - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
+  - Fix TS strings broken by possessive contract references (CI build)
+  - Consolidate ADRs: one per system-wide topic
+  - Approve the four proposed archetype rules; add the Popover and Tabs changeset
 - 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([`81e0fa7`](https://github.com/MartaCondeDesign/helixds/commit/81e0fa7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
