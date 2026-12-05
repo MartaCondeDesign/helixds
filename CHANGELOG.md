@@ -103,7 +103,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Fix TS strings broken by possessive contract references (CI build) (latest commit)
+- 2026-12-05 — Merge branch 'claude/admiring-rubin-cogor2' of https://github.com/MartaCondeDesign/helixds into claude/admiring-rubin-cogor2 (latest commit)
+- 2026-12-05 — Fix TS strings broken by possessive contract references (CI build) ([`19e30e8`](https://github.com/MartaCondeDesign/helixds/commit/19e30e8))
+- 2026-12-05 — Update CHANGELOG.md for #44 ([`268e247`](https://github.com/MartaCondeDesign/helixds/commit/268e247))
 - 2026-12-05 — Merge branch 'claude/admiring-rubin-cogor2' of https://github.com/MartaCondeDesign/helixds into claude/admiring-rubin-cogor2 ([`54ca495`](https://github.com/MartaCondeDesign/helixds/commit/54ca495))
 - 2026-12-05 — Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead ([`8fac692`](https://github.com/MartaCondeDesign/helixds/commit/8fac692))
 - 2026-12-05 — Update CHANGELOG.md for #44 ([`bae8111`](https://github.com/MartaCondeDesign/helixds/commit/bae8111))
