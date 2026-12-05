@@ -95,7 +95,7 @@ No component depends on Radix or any other primitive library — `Button` always
 
 Components with no native HTML equivalent (Dialog, Popover, Menu, Combobox, Tooltip, ...) are **out of
 scope** for this pattern — hand-rolling their keyboard/focus/ARIA behavior is high-risk. Each one needs
-its own ADR and an explicit primitive choice (Radix or otherwise) before implementation.
+its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation — no per-component ADR.
 
 ## Tailwind v4
 

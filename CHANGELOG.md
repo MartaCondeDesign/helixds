@@ -100,6 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 ### Changed & fixed
 
 - 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+- 2026-12-05 — Archetype playbooks, Popover and Tabs (code + Figma) (#44) ([#44](https://github.com/MartaCondeDesign/helixds/pull/44))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -115,6 +116,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Tabs in Figma (Community file): the panel is a native SLOT named children
   - Figma: 7w45 is the one file of record (owner); 8iTi retired
   - Rules: one Figma file (7w45), no more mirroring to a second file
+  - Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox)
+  - Remove per-component ADRs; their decisions now live in each contract's rationale
+  - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
+  - Fix TS strings broken by possessive contract references (CI build)
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off

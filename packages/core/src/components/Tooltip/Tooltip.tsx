@@ -5,11 +5,11 @@ import type { TooltipPlacement, TooltipProps } from './Tooltip.types';
 let idCounter = 0;
 
 // Keeps the tooltip content this many px clear of the viewport edge — "would clip" means "would land
-// inside this gutter", not just literal negative coordinates. See ADR-009.
+// inside this gutter", not just literal negative coordinates. See the Tooltip contract.
 const EDGE_GUTTER = 8;
 
 /**
- * Flip + clamp collision detection — see ADR-009. Runs regardless of hover/focus state: the content is
+ * Flip + clamp collision detection — see the Tooltip contract. Runs regardless of hover/focus state: the content is
  * always laid out (`visibility: hidden`, never `display: none`), so it's measurable before it's ever
  * shown. Recomputed on mount, on resize, and on any ancestor scroll (capture phase).
  */
@@ -85,7 +85,7 @@ const Tooltip = ({ label, children, placement = 'top', expanded, className }: To
   const { placement: resolvedPlacement, shift } = useAutoPlacement(rootRef, contentRef, placement);
 
   // `expanded` is undefined by default (normal :hover/:focus-within driven show/hide, no attribute
-  // set at all); true/false force it on/off regardless of interaction — see ADR-008.
+  // set at all); true/false force it on/off regardless of interaction — see the Tooltip contract.
   // Escape dismisses the tooltip but leaves focus on the trigger (WCAG 1.4.13 dismissible, 2.4.3 focus
   // order): blurring it instead would drop a keyboard user back to the top of the page. The dismissal
   // lasts until focus or the pointer leaves, so the next hover/focus shows it again.
@@ -93,9 +93,9 @@ const Tooltip = ({ label, children, placement = 'top', expanded, className }: To
   const forcedState = expanded !== undefined ? (expanded ? 'true' : 'false') : dismissed ? 'false' : undefined;
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>) => {
-    // The one piece of JS this component needs for show/hide (ADR-008) — CSS :hover/:focus-within
+    // The one piece of JS this component needs for show/hide (the Tooltip contract) — CSS :hover/:focus-within
     // can't hear a keypress. Visibility otherwise stays in CSS. (Auto-placement above is separate —
-    // see ADR-009 — and runs independently of show/hide.)
+    // see the Tooltip contract — and runs independently of show/hide.)
     if (event.key === 'Escape') setDismissed(true);
   };
   const reset = (event: React.FocusEvent<HTMLSpanElement> | React.MouseEvent<HTMLSpanElement>) => {

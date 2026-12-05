@@ -71,7 +71,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      never opacity; in Figma disabled has no hover/focus/invalid variants (`.ai/maps/patterns/disabled-state.md`).
 
    Token names live in `.ai/maps/prop-map.md`.
-4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need their own ADR and an explicit primitive choice before implementation — see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
+4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need an explicit primitive choice before implementation, recorded in their contract's `rationale` (what was chosen, the alternatives rejected and why) — never a per-component ADR; `docs/ADR/` is for system-wide decisions only (owner's decision 2026-12-05). See [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
 5. **Prop vocabulary** — canonical names in `.ai/maps/prop-map.md`. Anti-synonyms are invalid.
 6. **New component requires a contract** — create `contracts/components/{Name}.json` first (with its `archetype`;
    if that family has a playbook in `.ai/maps/archetypes/`, add the component to it), then the

@@ -28,7 +28,7 @@ export function Tabs({ label, options, value, defaultValue, onChange, children, 
     onChange?.(optionValue);
   };
 
-  // APG tabs with automatic activation (ADR-026): the arrow keys move focus and select in one step.
+  // APG tabs with automatic activation (the Tabs contract): the arrow keys move focus and select in one step.
   // Roving tabindex is hand-rolled — these are buttons, nothing native gives it for free.
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, optionValue: string) => {
     const enabled = options.filter(o => !o.disabled);
@@ -91,7 +91,7 @@ export function Tabs({ label, options, value, defaultValue, onChange, children, 
             );
           })}
         </div>
-        {/* One panel, the slot: it always belongs to the selected tab — the consumer swaps what's in it (ADR-026). */}
+        {/* One panel, the slot: it always belongs to the selected tab — the consumer swaps what's in it (the Tabs contract). */}
         {hasPanel && (
           <div
             id={panelId}

@@ -5,7 +5,7 @@ export interface ModalProps {
   label: string;
   /** The modal's body content. */
   children: React.ReactNode;
-  /** Whether the modal is open. Always controlled — see ADR-010. */
+  /** Whether the modal is open. Always controlled — see the Modal contract. */
   expanded: boolean;
   /** Called when the modal should close (close button, Escape, or a backdrop click). Modal never closes itself — set `expanded` to false in response. */
   onDismiss: () => void;

@@ -8,13 +8,13 @@ import type { ComboboxProps } from './Combobox.types';
 
 let idCounter = 0;
 
-/** The one row Menu shows when nothing matches — disabled, so it can't be picked (ADR-025). */
+/** The one row Menu shows when nothing matches — disabled, so it can't be picked (the Combobox contract). */
 const NO_RESULTS = '__helix-combobox-no-results__';
 
 const matches = (label: string, query: string) => label.toLowerCase().includes(query.trim().toLowerCase());
 
 /**
- * Select's field with a real <input> as the trigger: typing filters Menu's listbox (ADR-025, on ADR-013).
+ * Select's field with a real <input> as the trigger: typing filters Menu's listbox (see Combobox's and the Menu contracts).
  * Real DOM focus stays on the input; aria-activedescendant points at the highlighted option.
  */
 export function Combobox({

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import type { PopoverPlacement, PopoverProps } from './Popover.types';
 
-// Same gutter as Tooltip: "doesn't fit" means "would land inside this margin of the viewport" (ADR-009).
+// Same gutter as Tooltip: "doesn't fit" means "would land inside this margin of the viewport" (the Tooltip contract).
 const EDGE_GUTTER = 8;
 
 const FOCUSABLE =
@@ -14,7 +14,7 @@ function readOffset(el: HTMLElement): number {
 }
 
 /**
- * Flip + clamp, as Tooltip does (ADR-009), but for a position: fixed panel in the top layer: the panel's
+ * Flip + clamp, as Tooltip does (the Tooltip contract), but for a position: fixed panel in the top layer: the panel's
  * top/left are computed from the trigger's viewport rect. Recomputed on open, on resize and on any
  * ancestor scroll (capture phase) while open.
  */
@@ -118,7 +118,7 @@ const Popover = ({
 
   const position = usePlacement(triggerRef, contentRef, placement, open);
 
-  // Native popover="manual": the browser puts it in the top layer (no z-index, no portal) — ADR-025.
+  // Native popover="manual": the browser puts it in the top layer (no z-index, no portal) — the Popover contract.
   // Light dismiss is "manual" on purpose: Escape has to return focus to the trigger, and an outside
   // click must not, so both are handled below rather than by popover="auto".
   React.useLayoutEffect(() => {

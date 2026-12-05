@@ -14,7 +14,7 @@
     "Anything the user needs to refer back to later — Toast auto-dismisses and doesn't persist"
   ],
 
-  "rationale": "Toast is triggered imperatively (toast.success('Saved')) instead of rendered conditionally (ADR-011), so feedback can be raised from anywhere. Toasts stack top-right at a fixed 340px width in an aria-live='polite' region, and focus inside a toast pauses auto-dismiss — which is why it's never used for anything the user must act on. Toasts further back in the stack also soften — half of component.toast.depthBlur one step back, all of it two steps back — and sharpen when the stack spreads (transitions.dev banner stacking).",
+  "rationale": "Toast is triggered imperatively (toast.success('Saved')) instead of rendered conditionally, so feedback can be raised from anywhere. The toast.* calls and the rendered stack are linked through a plain module-level store, not React context, so a call works from code with no context; the trade-off is that exactly one <Toast /> is mounted per app, since every instance renders the same global queue. The stack is portaled to document.body so it stays above everything, because Toast has no native top-layer element. Toasts stack top-right at a fixed 340px width in an aria-live='polite' region, and depth grows downward so older toasts stay on screen; at most 3 show, and a 4th plays its exit and is removed. Stacking offsets are measured in pixels with offsetHeight, not set as a percentage, because a percentage offset breaks when toasts have different heights. Color lives only on the icon, never the card, which is why component.toast.icon.* is separate from Badge's icon tokens: on the plain page fill its dark-mode icons can be more saturated. Its timing, scale, fade and rise values stay literals: none lands on a semantic rung. Hover or focus inside a toast pauses auto-dismiss (WCAG 2.2.1), which is why it's never used for anything the user must act on. Toasts further back in the stack also soften (half of component.toast.depthBlur one step back, all of it two steps back) and sharpen when the stack spreads (transitions.dev banner stacking).",
 
   "governance": {
     "mayExtendLocally": [
@@ -34,8 +34,8 @@
   },
 
   "anatomy": [
-    { "part": "toast-viewport",     "element": "div", "description": "Fixed, top-right, portaled to document.body via createPortal (ADR-011). Rendered by the <Toast /> component, mounted once by the consuming app." },
-    { "part": "toast",              "element": "div", "description": "One notification. Background is always the page fill — color lives only on the icon, never the card (ADR-011), a deliberate difference from Badge's own tinted-surface convention." },
+    { "part": "toast-viewport",     "element": "div", "description": "Fixed, top-right, portaled to document.body via createPortal (see rationale). Rendered by the <Toast /> component, mounted once by the consuming app." },
+    { "part": "toast",              "element": "div", "description": "One notification. Background is always the page fill — color lives only on the icon, never the card (see rationale), a deliberate difference from Badge's own tinted-surface convention." },
     { "part": "toast-icon",         "element": "slot", "description": "A real Filled Tabler icon through the Icon component, fixed per variant — not caller-supplied like Badge's own icon prop." },
     { "part": "toast-content",      "element": "div", "description": "Wraps the title and description." },
     { "part": "toast-title",        "element": "span", "description": "Bold title text." },
@@ -63,8 +63,8 @@
     "wcag": ["4.1.3 Status Messages", "1.4.13 Content on Hover or Focus",
   "2.2.1 Timing Adjustable"],
     "notes": [
-      "Triggered via the imperative `toast` object (toast.success/info/warning/danger/neutral(label, description?) — the description may also be passed Sonner-style as { description }), not props on <Toast /> itself — see ADR-011. <Toast /> is the rendered stack, mounted once; it takes almost no props of its own. Calling toast.* with no <Toast /> mounted logs a console warning (nothing would be shown).",
-      "Stacking depth (max 3 visible) and hover-to-spread use real measured pixel heights (offsetHeight), not percentage-based transforms — a percentage approach was tried and broken in the pre-implementation preview by two toasts of different heights; see ADR-011."
+      "Triggered via the imperative `toast` object (toast.success/info/warning/danger/neutral(label, description?) — the description may also be passed Sonner-style as { description }), not props on <Toast /> itself — see rationale. <Toast /> is the rendered stack, mounted once; it takes almost no props of its own. Calling toast.* with no <Toast /> mounted logs a console warning (nothing would be shown).",
+      "Stacking depth (max 3 visible) and hover-to-spread use real measured pixel heights (offsetHeight), not percentage-based transforms — a percentage approach was tried and broken in the pre-implementation preview by two toasts of different heights; see rationale."
     ],
     "applied": {
       "nativeElement": "div",

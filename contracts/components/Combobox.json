@@ -11,7 +11,7 @@
     "Free-form text entry, or a value that isn't one of the options - use Input",
     "Multiple simultaneous selections - use MultiSelect"
   ],
-  "rationale": "Combobox is Select's field with a real <input> as the trigger, filtering Menu's listbox as the user types (ADR-025, on ADR-013). It shares Select's tokens and its one 32px height so both read as the same field; a search icon always marks it as searchable.",
+  "rationale": "Combobox is Select's field with a real <input> as the trigger, filtering Menu's listbox as the user types: the WAI-ARIA editable combobox with list autocomplete. A native <datalist> was rejected because every browser draws it differently (Safari puts it beside the field), and it can't be styled or positioned. It shares Select's --helix-select-* tokens and its one 32px height on purpose, so both read as the same field, and a change to Select's field changes Combobox too. A search icon always marks it as searchable. Real focus stays on the input, and aria-activedescendant points at the highlighted option, which starts on the first match. Matching is case-insensitive \"contains\" on the visible label only. Opening from a chosen value shows every option, and focusing selects the field's text so typing replaces it. The popup is Menu itself (its portal, below-only placement and 32px rows), and when nothing matches it shows one disabled \"No results\" row, a fixed English string for now. A value is always an option from the list: leaving the field puts the chosen label back or empties it, and free text is never kept, because that would be an Input. Grouped options, async loading, multi-select and free-text values are out of scope.",
   "governance": {
     "mayExtendLocally": [
       "Provide the options, label, placeholder and helper text",
@@ -76,7 +76,7 @@
     {
       "part": "combobox-icon",
       "element": "slot",
-      "description": "Leading search icon, always shown (ADR-025): marks the field as searchable. 16px, Select's icon color."
+      "description": "Leading search icon, always shown (see rationale): marks the field as searchable. 16px, Select's icon color."
     },
     {
       "part": "combobox-input",
@@ -198,7 +198,7 @@
         "default": 32
       },
       "unit": "px",
-      "note": "One fixed size only, deliberately — no size prop. Matches semantic.size.m, Select's height, the same height Input/Textarea's own 'm' field uses, so a Combobox field and its Menu items read as one continuous, aligned scale (see ADR-013's amendment)."
+      "note": "One fixed size only, deliberately — no size prop. Matches semantic.size.m, Select's height, the same height Input/Textarea's own 'm' field uses, so a Combobox field and its Menu items read as one continuous, aligned scale (see Menu's contract rationale)."
     },
     "width": {
       "default": "fixed",
@@ -225,7 +225,7 @@
     ]
   },
   "a11y": {
-    "role": "combobox on a native <input> (WAI-ARIA editable combobox with list autocomplete, aria-autocomplete=list) + the Menu listbox popup - see ADR-025.",
+    "role": "combobox on a native <input> (WAI-ARIA editable combobox with list autocomplete, aria-autocomplete=list) + the Menu listbox popup - see rationale.",
     "keyboardNav": [
       "Typing - filters the options and opens the menu, highlighting the first match",
       "Arrow Up/Down - opens the menu, or moves the highlighted option while open",
