@@ -480,7 +480,8 @@
       "--helix-color-fill-primary-interactive-light-default"
     ],
     "#dbeafe": [
-      "--helix-color-fill-primary-interactive-light-hover"
+      "--helix-color-fill-primary-interactive-light-hover",
+      "--helix-color-chart-series-1-light"
     ],
     "#e2e8f0": [
       "--helix-color-fill-secondary-interactive-hover",
@@ -580,6 +581,12 @@
     ],
     "#7c3aed": [
       "--helix-color-chart-series-8"
+    ],
+    "#ede9fe": [
+      "--helix-color-chart-series-8-light"
+    ],
+    "#fef3c7": [
+      "--helix-color-chart-series-9-light"
     ]
   },
   "primitives": {

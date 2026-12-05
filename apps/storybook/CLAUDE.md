@@ -24,13 +24,13 @@ Regenerate the source with `pnpm verify:stable` (Storybook running).
 **`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
 (owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
 Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
-**Used by** — Components (directly), Indirect (through another component), Patterns (Pages/Patterns stories), In
+**Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
 examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
 docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
 **Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
-measured from the laid-out chips with open arrowheads pointing at the component being used; each relationship has its
-own `chart.series-*` color *and* line pattern, never color alone, and its dot on the chip; chips show only ×N when more
-than once; the center card's 4 boxes are Uses · Used by · Impact · Patterns; the picker is a searchable select —
+measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; a chip shows how many times it's used in parentheses, outside the chip — `Modal (3)`, only when more
+than once; group titles carry no count; the center card's 3 boxes, in one row and in the graph's left-to-right order, read Uses (subcomponents + nested instances + slots) · Used directly (components and compositions — a page or pattern renders it itself) · Used indirectly (through another component), label only, the groups they count in the box's tooltip; the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).
 

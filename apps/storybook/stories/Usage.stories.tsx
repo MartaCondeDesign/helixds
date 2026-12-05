@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type * as React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IconChevronDown, IconLayoutDashboard, IconSearch } from '@tabler/icons-react';
-import { Badge, Icon, Input, Tooltip } from '@helixds/react';
+import { IconChevronDown, IconSearch } from '@tabler/icons-react';
+import { Badge, Input, Tooltip } from '@helixds/react';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
@@ -13,7 +13,7 @@ const meta: Meta = {
 };
 // Overview (the table) and Graph (one component at a time, drawn) read the same manifest data.
 // One vocabulary on both: a component Uses (Subcomponents, Nested instances, Slots, In examples) and is
-// Used by (Components, Indirect, Patterns, In examples). Never "usage" or "dependencies" on their own.
+// Used by (Components, Indirect, Compositions, In examples). Never "usage" or "dependencies" on their own.
 
 export default meta;
 type Story = StoryObj;
@@ -39,7 +39,7 @@ const LEGEND: { term: string; description: string }[] = [
   { term: 'Uses', description: 'Nested instances — other components its own code renders (×N times) or imports without rendering (code: a context or helper) — and Slots: what a prop of it takes as content (from the contract’s figma.childProps).' },
   { term: 'Used by', description: 'The other side: the components whose code renders this one or take it in a slot.' },
   { term: 'In examples', description: 'Other components’ stories that show it — documentation, not a real use, so it isn’t counted in Uses or Used by.' },
-  { term: 'Patterns', description: 'Pages and Patterns stories that compose it.' },
+  { term: 'Compositions', description: 'Pages and Patterns stories that compose it.' },
   { term: 'Impact', description: 'Every component a change to this one reaches: Used by, directly and indirectly (through another component). A stable one drops to beta until re-verified (ADR-018).' },
 ];
 
@@ -202,20 +202,34 @@ export const Overview: Story = {
 
 
 // ── Graph — one component in the middle, what it uses to the left, what it is used by to the right ──
-// Every arrow points at the component being used. Each relationship has its own color (chart.series-*, >=3:1 on the
-// page in both themes) and every chip also sits under a group title that names it, so color is never the only cue
-// (WCAG 1.4.1). In examples is the thinnest, grey line: it doesn't count as a use.
+// Two encodings, one for each question (as in Nathan Curtis's graphs):
+//   what a chip IS → the chip's background: component, subcomponent or composition (chart.series-*-light);
+//   how it's RELATED → the line's pattern: instance (solid), slot (dashed), example (round dots), one neutral color.
+// Every chip also sits under a group title that names the relationship, so neither color nor pattern is the only cue
+// (WCAG 1.4.1). Every arrow points at the component being used.
 
-type EdgeKind = 'instance' | 'slot' | 'example' | 'composition' | 'part' | 'indirect';
+type EdgeKind = 'instance' | 'part' | 'slot' | 'indirect' | 'composition' | 'example';
+type NodeType = 'component' | 'subcomponent' | 'composition';
 
-const EDGE: Record<EdgeKind, { label: string; color: string; width?: number; description: string }> = {
-  part:        { label: 'Subcomponent',    color: 'var(--helix-color-chart-series-8)', description: 'a part of it that only exists inside it' },
-  instance:    { label: 'Nested instance', color: 'var(--helix-color-chart-series-1)', description: 'another component its code renders, or imports' },
-  slot:        { label: 'Slot',            color: 'var(--helix-color-chart-series-7)', description: 'a prop takes it as content (figma.childProps)' },
-  indirect:    { label: 'Indirect',        color: 'var(--helix-color-chart-series-3)', description: 'uses it through another component (Icon → SideNav → AppShell)' },
-  composition: { label: 'Pattern',         color: 'var(--helix-color-chart-series-9)', description: 'a Pages or Patterns story composes it' },
-  example:     { label: 'In examples',     color: 'var(--helix-color-chart-series-6)', width: 1, description: 'shown in a story — doesn’t count as a use' },
+const LINE_COLOR = 'var(--helix-color-icon-neutral-light)';
+
+// The line answers only HOW it's related — three kinds, never what the chip is (that's its background). A
+// subcomponent, a composition or an indirect user is rendered by code, so its line is an instance line.
+type Relation = 'instance' | 'slot' | 'example';
+const EDGE: Record<Relation, { label: string; dash?: string; description: string }> = {
+  instance: { label: 'Instance', description: 'rendered by code (or imported) — nested, as a part, in a composition, or through another component' },
+  slot:     { label: 'Slot',     dash: '8 5', description: 'a prop takes it as content (figma.childProps)' },
+  example:  { label: 'Example',  dash: '0.1 5', description: 'only shown in a story — doesn’t count as a use' },
 };
+const relationOf = (kind: EdgeKind): Relation => kind === 'slot' ? 'slot' : kind === 'example' ? 'example' : 'instance';
+
+const NODE_TYPE: Record<NodeType, { label: string; color: string; description: string }> = {
+  // color = the chip's background: a soft tint of its hue; text on it is text.neutral (>=8:1 in both themes).
+  component:    { label: 'Component',    color: 'var(--helix-color-chart-series-1-light)', description: 'a Helix component, with its own contract and page' },
+  subcomponent: { label: 'Subcomponent', color: 'var(--helix-color-chart-series-8-light)', description: 'a part that only exists inside its component (MenuItem in Menu)' },
+  composition:  { label: 'Composition',  color: 'var(--helix-color-chart-series-9-light)', description: 'a page or pattern built from components (Team Dashboard, Form)' },
+};
+const typeOf = (kind: EdgeKind): NodeType => kind === 'part' ? 'subcomponent' : kind === 'composition' ? 'composition' : 'component';
 
 type Node = { key: string; name: string; kind: EdgeKind; note?: string; detail?: string; link: boolean };
 type Group = { title: string; nodes: Node[] };
@@ -228,7 +242,7 @@ function codeNodes(side: string, instances: Edge[], slots: SlotEdge[]): Node[] {
   return merged(instances, slots).map(({ name }) => {
     const instance = instances.find(e => e.component === name);
     const props = slots.find(e => e.component === name)?.props ?? [];
-    const note = instance && instance.count > 1 ? `×${instance.count}` : undefined;
+    const note = instance && instance.count > 1 ? `(${instance.count})` : undefined;
     return { key: `${side}-${name}`, name, kind: instance ? 'instance' : 'slot', note, detail: props.length ? `slot: ${props.join(', ')}` : undefined, link: true };
   });
 }
@@ -250,12 +264,12 @@ function groupsFor(r: Row): { left: Group[]; right: Group[] } {
       { title: 'Subcomponents', nodes: r.subcomponents.map(name => ({ key: `part-${name}`, name, kind: 'part' as const, link: false })) },
       { title: 'Nested instances', nodes: code.filter(n => n.kind === 'instance') },
       { title: 'Slots', nodes: code.filter(n => n.kind === 'slot') },
-      { title: 'In examples', nodes: r.dependsOn.examples.map(e => ({ key: `ex-${e.component}`, name: e.component, kind: 'example' as const, note: e.count > 1 ? `×${e.count}` : undefined, link: true })) },
+      { title: 'In examples', nodes: r.dependsOn.examples.map(e => ({ key: `ex-${e.component}`, name: e.component, kind: 'example' as const, note: e.count > 1 ? `(${e.count})` : undefined, link: true })) },
     ].filter(g => g.nodes.length),
     right: [
       { title: 'Components', nodes: codeNodes('usedby', r.dependents.instances, r.dependents.slots) },
       { title: 'Indirect', nodes: indirectNodes(r) },
-      { title: 'Patterns', nodes: r.dependents.compositions.map(c => ({ key: `page-${c.title}`, name: c.title.replace(/^Pages\//, ''), kind: 'composition' as const, note: c.count > 1 ? `×${c.count}` : undefined, link: false })) },
+      { title: 'Compositions', nodes: r.dependents.compositions.map(c => ({ key: `page-${c.title}`, name: c.title.replace(/^Pages\//, ''), kind: 'composition' as const, note: c.count > 1 ? `(${c.count})` : undefined, link: false })) },
       { title: 'In examples', nodes: r.dependents.examples.map(e => ({ key: `shown-${e.component}`, name: e.component, kind: 'example' as const, link: true })) },
     ].filter(g => g.nodes.length),
   };
@@ -279,30 +293,32 @@ const CHIP_STYLE: React.CSSProperties = {
   textDecoration: 'none',
 };
 
+const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const LEGEND_HEADING_STYLE: React.CSSProperties = { gridColumn: '1 / -1', fontSize: 11, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--helix-color-text-neutral-light)' };
+const LEGEND_TERM_STYLE: React.CSSProperties = { margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)', fontWeight: 600, color: 'var(--helix-color-text-neutral)' };
+const LEGEND_DESC_STYLE: React.CSSProperties = { margin: 0, color: 'var(--helix-color-text-neutral-light)' };
+
+/** The chip, with its count (N) outside it, after the name — the ref is on the pair, so a line starts after the count. */
 function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => void; refFor: (el: HTMLElement | null) => void }) {
-  const content = (
-    <>
-      {node.kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
-      <span>{node.name}</span>
-      {node.note && <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
-    </>
-  );
-  const style: React.CSSProperties = {
-    ...CHIP_STYLE,
-    ...(node.kind === 'part' ? { borderStyle: 'dashed', fontStyle: 'italic' } : {}),
-  };
-  if (!node.link) return <span ref={refFor} title={node.detail} style={style}>{content}</span>;
+  const style: React.CSSProperties = { ...CHIP_STYLE, background: NODE_TYPE[typeOf(node.kind)].color, borderColor: NODE_TYPE[typeOf(node.kind)].color };
+  const chip = !node.link
+    ? <span title={node.detail} style={style}>{node.name}</span>
+    : (
+      <a
+        href={graphHref(node.name)}
+        target="_top"
+        title={`Show what ${node.name} uses and is used by${node.detail ? ` (${node.detail})` : ''}`}
+        style={style}
+        onClick={e => { e.preventDefault(); onPick(node.name); }}
+      >
+        {node.name}
+      </a>
+    );
   return (
-    <a
-      ref={refFor}
-      href={graphHref(node.name)}
-      target="_top"
-      title={`Show what ${node.name} uses and is used by${node.detail ? ` (${node.detail})` : ''}`}
-      style={style}
-      onClick={e => { e.preventDefault(); onPick(node.name); }}
-    >
-      {content}
-    </a>
+    <span ref={refFor} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+      {chip}
+      {node.note && <span style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
+    </span>
   );
 }
 
@@ -326,7 +342,7 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
       {groups.map(g => (
         <section key={g.title} aria-label={`${g.title} (${g.nodes.length})`}>
           <h3 style={{ ...GROUP_TITLE_STYLE, textAlign: align }}>
-            {g.title} <span style={{ fontWeight: 400, color: 'var(--helix-color-text-neutral-light)' }}>{g.nodes.length}</span>
+            {g.title}
           </h3>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', alignItems: align === 'start' ? 'flex-start' : 'flex-end', gap: 'var(--helix-spacing-2xs)' }}>
             {g.nodes.map(n => <li key={n.key}><Chip node={n} onPick={onPick} refFor={refFor(n.key)} /></li>)}
@@ -337,11 +353,12 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
   );
 }
 
+/** One box of the card: the number, the relationship (Uses / Used by) and, under it, which group it counts. */
 function Stat({ value, label, hint }: { value: number; label: string; hint: string }) {
   return (
     <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
-      <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)' }}>{label}</div>
+      <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{label}</div>
     </div>
   );
 }
@@ -354,7 +371,9 @@ function DependencyGraph({ initial }: { initial: string }) {
   const [query, setQuery] = useState(name);
   useEffect(() => { setQuery(name); }, [name]);
   const r = byName.get(name)!;
-  const { left, right } = groupsFor(r);
+  // Used by on the left, Uses on the right: read left to right, what uses it → it → what it uses.
+  const { left: usesGroups, right: usedByGroups } = groupsFor(r);
+  const left = usesGroups, right = usedByGroups;
 
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -377,12 +396,12 @@ function DependencyGraph({ initial }: { initial: string }) {
         const b = el.getBoundingClientRect();
         const y = b.top - origin.top + b.height / 2;
         if (side === 'left') {
-          // Card → what it depends on: the arrow lands on the chip.
+          // Whoever uses it → the card: the arrow lands on the card.
           const x1 = c.left - origin.left, x2 = b.right - origin.left + 6, k = (x1 - x2) / 2;
-          next.push({ key: n.key, kind: n.kind, arrow: n.kind !== 'part', d: `M ${x1} ${cy} C ${x1 - k} ${cy}, ${x2 + k} ${y}, ${x2} ${y}` });
+          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${cy} C ${x1 - k} ${cy}, ${x2 + k} ${y}, ${x2} ${y}` });
         } else {
-          // Whoever depends on it → the card: the arrow lands on the card.
-          const x1 = b.left - origin.left, x2 = c.right - origin.left + 6, k = (x1 - x2) / 2;
+          // The card → what it uses: the arrow lands on the chip.
+          const x1 = b.left - origin.left - 6, x2 = c.right - origin.left + 6, k = (x1 - x2) / 2;
           next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${y} C ${x1 - k} ${y}, ${x2 + k} ${cy}, ${x2} ${cy}` });
         }
       }
@@ -394,7 +413,8 @@ function DependencyGraph({ initial }: { initial: string }) {
     return () => observer.disconnect();
   }, [name]);
 
-  const uses = new Set([...r.dependsOn.instances, ...r.dependsOn.slots].map(e => e.component)).size;
+  // Uses counts every part it's built from: its subcomponents plus the components its code or slots put inside it.
+  const uses = r.subcomponents.length + new Set([...r.dependsOn.instances, ...r.dependsOn.slots].map(e => e.component)).size;
   const usedBy = new Set([...r.dependents.instances, ...r.dependents.slots].map(e => e.component)).size;
 
   return (
@@ -426,12 +446,12 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
-      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
+      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 440px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
-            {(Object.keys(EDGE) as EdgeKind[]).map(kind => (
+            {(['instance'] as const).map(kind => (
               <marker key={kind} id={`dep-arrow-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-                <path d="M 2 1 L 9 5 L 2 9" fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ stroke: EDGE[kind].color }} />
+                <path d="M 2 1 L 9 5 L 2 9" fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ stroke: LINE_COLOR }} />
               </marker>
             ))}
           </defs>
@@ -440,10 +460,11 @@ function DependencyGraph({ initial }: { initial: string }) {
               key={p.key}
               d={p.d}
               fill="none"
-              strokeWidth={EDGE[p.kind].width ?? 1.5}
+              strokeWidth={p.kind === 'example' ? 2 : 1.5}
+              strokeDasharray={EDGE[relationOf(p.kind)].dash}
               strokeLinecap="round"
-              markerEnd={p.arrow ? `url(#dep-arrow-${p.kind})` : undefined}
-              style={{ stroke: EDGE[p.kind].color }}
+              markerEnd={p.arrow ? "url(#dep-arrow-instance)" : undefined}
+              style={{ stroke: LINE_COLOR }}
             />
           ))}
         </svg>
@@ -462,16 +483,11 @@ function DependencyGraph({ initial }: { initial: string }) {
             <a href={docsHref(r.name)} target="_top" title={`Open ${r.name}'s docs page`} style={{ ...LINK_STYLE, textDecoration: 'none', fontFamily: CHIP_STYLE.fontFamily, fontSize: 22, fontWeight: 700 }}>{r.name}</a>
             <Badge variant={STATUS_VARIANT[r.status] ?? 'neutral'} label={r.status} />
           </div>
-          {r.subcomponents.length > 0 && (
-            <div style={{ marginTop: 'var(--helix-spacing-xs)', fontSize: 12, color: 'var(--helix-color-text-neutral-light)' }}>
-              {r.subcomponents.length} subcomponent{r.subcomponents.length > 1 ? 's' : ''}
-            </div>
-          )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
-            <Stat value={uses} label="Uses" hint="Nested instances + Slots" />
-            <Stat value={usedBy} label="Used by · Components" hint="Components that use it directly" />
-            <Stat value={r.impact.length - usedBy} label="Used by · Indirect" hint="Components that use it through another component" />
-            <Stat value={r.dependents.compositions.length} label="Used by · Patterns" hint="Pages and Patterns stories that compose it" />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
+            {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
+            <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
+            <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" hint="Used by → Components + Compositions" />
+            <Stat value={r.impact.length - usedBy} label="Used indirectly" hint="Used by → Indirect" />
           </div>
         </div>
 
@@ -484,8 +500,8 @@ function DependencyGraph({ initial }: { initial: string }) {
         </p>
       )}
 
-      {/* Same layout as the Overview legend: the term on the left, what it means on the right. Each term shows the
-          color of the line it's drawn with. */}
+      {/* Same layout as the Overview legend: the term on the left, what it means on the right — first what a chip is
+          (its border color), then how it's related (the line's pattern). */}
       <dl style={{
         display: 'grid',
         gridTemplateColumns: 'auto 1fr',
@@ -500,20 +516,28 @@ function DependencyGraph({ initial }: { initial: string }) {
         fontSize: 13,
         lineHeight: 1.5,
       }}>
-        {(Object.keys(EDGE) as EdgeKind[]).flatMap(kind => [
-          <dt key={`${kind}-t`} style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>
-            <svg width="28" height="8" aria-hidden="true" style={{ flex: 'none' }}>
-              <line x1="1" y1="4" x2="27" y2="4" strokeWidth={(EDGE[kind].width ?? 1.5) + 1} strokeLinecap="round" style={{ stroke: EDGE[kind].color }} />
+        <div style={LEGEND_HEADING_STYLE}>What it is — the chip’s background</div>
+        {(Object.keys(NODE_TYPE) as NodeType[]).flatMap(type => [
+          <dt key={`${type}-t`} style={LEGEND_TERM_STYLE}>
+            <span style={{ ...CHIP_STYLE, background: NODE_TYPE[type].color, borderColor: NODE_TYPE[type].color }}>{NODE_TYPE[type].label}</span>
+          </dt>,
+          <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
+        ])}
+        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>How it’s related — the line</div>
+        {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
+          <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
+            <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
+              <line x1="2" y1="4" x2="38" y2="4" strokeWidth={kind === 'example' ? 2.5 : 2} strokeLinecap="round" strokeDasharray={EDGE[kind].dash} style={{ stroke: LINE_COLOR }} />
             </svg>
-            {kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
             {EDGE[kind].label}
           </dt>,
-          <dd key={`${kind}-d`} style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>{EDGE[kind].description.charAt(0).toUpperCase() + EDGE[kind].description.slice(1)}.</dd>,
+          <dd key={`${kind}-d`} style={LEGEND_DESC_STYLE}>{capitalize(EDGE[kind].description)}.</dd>,
         ])}
-        <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>×N</dt>
-        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>How many times it’s used, shown only when it’s more than once.</dd>
-        <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>Arrows</dt>
-        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Every arrow points at the component being used.</dd>
+        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>Reading it</div>
+        <dt style={LEGEND_TERM_STYLE}>(N)</dt>
+        <dd style={LEGEND_DESC_STYLE}>How many times it’s used, shown only when it’s more than once.</dd>
+        <dt style={LEGEND_TERM_STYLE}>Arrows</dt>
+        <dd style={LEGEND_DESC_STYLE}>Every arrow points at the component being used.</dd>
       </dl>
     </div>
   );
