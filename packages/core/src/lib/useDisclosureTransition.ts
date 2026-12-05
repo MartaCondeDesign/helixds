@@ -10,7 +10,7 @@ export type DisclosureTransitionState = 'closed' | 'open' | 'closing';
  * Why this exists: naively binding `<details open={isExpanded}>` and letting the browser's own click
  * toggle drive it looks fine expanding, but collapsing never animates — the browser removes the `open`
  * attribute synchronously the instant a click fires, which hides the panel's content before any CSS
- * transition on grid-template-rows/opacity/filter gets a chance to run (same root cause Modal's contract already
+ * transition on grid-template-rows/opacity/filter gets a chance to run (same root cause the Modal contract already
  * solved for Modal/SidePanel's native <dialog>). The fix is the same shape: intercept the toggle, keep
  * `open` true and drive a `data-state="closing"` attribute through the real collapse transition, and only
  * flip `open` to false for real once the collapse duration token has elapsed.

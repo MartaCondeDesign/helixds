@@ -21,7 +21,7 @@ const AvatarGroup = ({ avatars, max, size = 'm', className }: AvatarGroupProps) 
       {stacked.map((avatar, index) => (
         <span data-helix-part="avatar-group-item" key={`${index}-${avatar.label}`}>
           {/* No explicit placement — Tooltip defaults to 'top' and auto-flips to 'bottom' (or clamps
-              sideways) on its own when that would clip the viewport. See Tooltip's contract. */}
+              sideways) on its own when that would clip the viewport. See the Tooltip contract. */}
           <Tooltip label={avatar.label}>
             <Avatar label={avatar.label} {...(avatar.src ? { src: avatar.src } : {})} size={size} />
           </Tooltip>

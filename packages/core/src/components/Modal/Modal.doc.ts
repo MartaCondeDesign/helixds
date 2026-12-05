@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   purpose: 'A centered modal overlay that interrupts the page for a focused task or decision.',
   contract: 'contracts/components/Modal.json',
   a11y: [
-    'Built on native <dialog> opened via showModal() — backdrop, focus trap, Escape-to-close, and top-layer stacking all come from the browser (see Modal's contract).',
+    'Built on native <dialog> opened via showModal() — backdrop, focus trap, Escape-to-close, and top-layer stacking all come from the browser (see the Modal contract).',
     'The title is referenced via aria-labelledby, giving the modal its accessible name.',
     'Modal never closes itself — it always calls onDismiss and expects the consumer to set expanded to false.',
   ],

@@ -19,7 +19,7 @@ export { toast } from './toastStore';
 export type { ToastVariant, ToastRecord, ToastOptions } from './toastStore';
 
 // Real Filled Tabler icons, fixed per variant — not caller-supplied like Badge's own `icon` prop
-// (Toast's contract). neutral/info share IconInfoCircleFilled; danger uses the hexagon shape explicitly
+// (the Toast contract). neutral/info share IconInfoCircleFilled; danger uses the hexagon shape explicitly
 // asked for over Tabler's more common 8-sided IconAlertOctagonFilled.
 const ICON_BY_VARIANT: Record<ToastVariant, HelixIconComponent> = {
   neutral: IconInfoCircleFilled,
@@ -98,7 +98,7 @@ function ToastItem({
             closest available, one step up from Badge's own 12px, matching the "a bit bigger" ask.
             Own token family (--helix-toast-icon-*), not Badge's — decoupled so Toast's icon can stay
             darker/more saturated in dark mode than Badge ever could (Toast sits on a plain page
-            background, not a saturated colored fill like Badge). See Toast's contract. */}
+            background, not a saturated colored fill like Badge). See the Toast contract. */}
         <Icon icon={ICON_BY_VARIANT[record.variant]} size={24} color={`var(--helix-toast-icon-${record.variant})`} />
       </span>
       <div data-helix-part="toast-content">
@@ -143,7 +143,7 @@ const Toast = ({ className }: ToastProps) => {
 
   // Both offsets are measured (offsetHeight), not `peek * depth` / `100% * depth` — fixed multiples
   // broke as soon as two toasts had different heights (a 2-line description vs. a 1-line one), since
-  // each only knows its own height, not the one actually sitting above it. See Toast's contract / the approved
+  // each only knows its own height, not the one actually sitting above it. See the Toast contract / the approved
   // preview's own bugfix for the spread case; the collapsed "peek" case has the same root cause and
   // needs the same treatment (reported separately, after the spread fix already shipped).
   React.useLayoutEffect(() => {

@@ -10,7 +10,7 @@ export interface SidePanelProps {
   label: string;
   /** The panel's body content. */
   children: React.ReactNode;
-  /** Whether the panel is open. Always controlled — see Modal's contract. */
+  /** Whether the panel is open. Always controlled — see the Modal contract. */
   expanded: boolean;
   /** Called when the panel should close (close button, Escape, or a backdrop click). SidePanel never closes itself — set `expanded` to false in response. */
   onDismiss: () => void;

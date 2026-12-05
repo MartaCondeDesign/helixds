@@ -9,7 +9,7 @@ export interface PopoverProps {
   children: React.ReactNode;
   /** The control that opens and closes the panel (a Button or IconButton). Must forward onClick, ref-less ARIA attributes and focus to its DOM node. */
   trigger: React.ReactElement;
-  /** Preferred side of the trigger — flips when there isn't room and is clamped to the viewport (Tooltip's contract). Default: 'bottom' */
+  /** Preferred side of the trigger — flips when there isn't room and is clamped to the viewport (the Tooltip contract). Default: 'bottom' */
   placement?: PopoverPlacement;
   /** Controlled open state. */
   expanded?: boolean;

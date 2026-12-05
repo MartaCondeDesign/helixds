@@ -35,7 +35,7 @@ export function SegmentedControl({
   };
 
   // Roving tabindex + arrow-key navigation, hand-rolled — these are buttons, not native radio inputs,
-  // so the browser doesn't give this behavior away for free the way it does for RadioGroup (SegmentedControl's contract).
+  // so the browser doesn't give this behavior away for free the way it does for RadioGroup (the SegmentedControl contract).
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const enabled = options.filter(o => !(o.disabled || disabled));
     if (enabled.length === 0) return;

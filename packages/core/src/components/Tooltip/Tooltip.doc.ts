@@ -25,7 +25,7 @@ export const doc: ComponentDoc = {
   ],
   features: [
     'label — the tooltip text (short, plain text only)',
-    'placement — top/bottom/left/right, a preference: auto-flips to the opposite side (and clamps sideways) if that would clip the viewport (see Tooltip's contract)',
+    'placement — top/bottom/left/right, a preference: auto-flips to the opposite side (and clamps sideways) if that would clip the viewport (see the Tooltip contract)',
     'expanded — forces the content visible or hidden regardless of hover/focus, for a controlled/always-shown case',
   ],
   examples: [

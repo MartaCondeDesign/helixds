@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   purpose: 'Switches between sections of related content inside one page, showing one panel at a time under a row of tabs.',
   contract: 'contracts/components/Tabs.json',
   a11y: [
-    '`role="tablist"` on the row, `role="tab"` + `aria-selected` + `aria-controls` on each tab, `role="tabpanel"` + `aria-labelledby` on each panel (Tabs' contract).',
+    '`role="tablist"` on the row, `role="tab"` + `aria-selected` + `aria-controls` on each tab, `role="tabpanel"` + `aria-labelledby` on each panel (the Tabs contract).',
     'Roving `tabIndex` with automatic activation — only the selected tab is in the Tab order; Arrow Left/Right (wrapping) and Home/End move focus and select at once. Disabled tabs are skipped.',
     'Each panel has `tabIndex={0}`, so Tab moves from the tab row into the panel even when it holds no focusable element.',
     '`label` is required and becomes the tablist\'s `aria-label` — the row has no visible heading.',

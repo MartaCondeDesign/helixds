@@ -74,7 +74,7 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
 
   // Toast's tuned animation/timing constants — no semantic.duration.* rung matches
   // durationOpen/durationClose without changing the actual tuned feel, and the rest have no
-  // shared cross-component concept to alias at all. See Toast's contract.
+  // shared cross-component concept to alias at all. See the Toast contract.
   'toast.durationOpen': { tag: 'Toast contract' },
   'toast.durationClose': { tag: 'Toast contract' },
   'toast.autoDismissMs': { tag: 'Toast contract' },
@@ -102,24 +102,24 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   // it as "a spacing usage" when it's really an animation offset, same category as blurEnter/scaleEnter.
   'toast.rise': { tag: 'Toast contract' },
   // 2px hairline gap between menu items, explicit review feedback (not a rounding of the 4px
-  // primitive.spacing.25 rung, deliberately smaller) — see Menu's contract.
+  // primitive.spacing.25 rung, deliberately smaller) — see the Menu contract.
   'menu.gap': { tag: 'Menu contract' },
-  // Menu's open/close scales — tuned to Menu like Modal's/Tooltip's own scale-enter (Menu's contract, 2026-10-13).
+  // Menu's open/close scales — tuned to Menu like Modal's/Tooltip's own scale-enter (the Menu contract, 2026-10-13).
   'menu.scale-enter': { tag: 'Menu contract' },
   'menu.scale-exit': { tag: 'Menu contract' },
   // How small an icon gets as it swaps out/in — unrelated to the hover/press scale rungs (ADR-007 amendment, 2026-10-13).
   'button.swap-scale': { tag: 'ADR-007' },
 
-  // Tooltip's tuned show/hide timing — Tooltip's contract explicitly discusses the show-delay's purpose
+  // Tooltip's tuned show/hide timing — the Tooltip contract explicitly discusses the show-delay's purpose
   // ("a short show delay avoids flashing one on every incidental mouse pass, matching the APG
   // pattern's guidance"); duration-in/duration-out/scale-enter are the same primitive's own
-  // animation constants, same category as Toast's Toast's contract exceptions.
+  // animation constants, same category as Toast's contract exceptions.
   'tooltip.delay': { tag: 'Tooltip contract' },
   'tooltip.duration-in': { tag: 'Tooltip contract' },
   'tooltip.duration-out': { tag: 'Tooltip contract' },
   'tooltip.scale-enter': { tag: 'Tooltip contract' },
 
-  // Modal's open/close choreography and backdrop — Modal's contract defines Modal as this exact pattern
+  // Modal's open/close choreography and backdrop — the Modal contract defines Modal as this exact pattern
   // ("flip to data-state=closing, wait the component's own close-duration token... each
   // supplying its own close-duration token"), so its tuned duration/scale-enter/overlay values
   // are this same decision's implementation detail, not a separate unreviewed gap.
@@ -127,16 +127,16 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   'modal.duration-close': { tag: 'Modal contract' },
   'modal.scale-enter': { tag: 'Modal contract' },
   // The backdrop color itself is semantic.color.fill.overlay; only its opacity is Modal-local —
-  // see Modal's contract.
+  // see the Modal contract.
   'modal.overlay-opacity': { tag: 'Modal contract' },
 
-  // SidePanel shares Modal's contract with Modal for the same open/close choreography reasoning.
+  // SidePanel shares the Modal contract with Modal for the same open/close choreography reasoning.
   'sidePanel.duration-open': { tag: 'Modal contract' },
   'sidePanel.duration-close': { tag: 'Modal contract' },
 
   // Accordion's chevron/height/content all transition on the same duration on purpose, so the
   // chevron finishes rotating exactly when the panel finishes expanding or collapsing — see
-  // Accordion's contract (written to close this gap; no prior ADR covered Accordion's motion at all).
+  // the Accordion contract (written to close this gap; no prior ADR covered Accordion's motion at all).
   'accordion.duration-expand': { tag: 'Accordion contract' },
   'accordion.duration-collapse': { tag: 'Accordion contract' },
   'accordion.duration-chevron': { tag: 'Accordion contract' },

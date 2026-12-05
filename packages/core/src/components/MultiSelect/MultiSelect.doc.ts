@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/MultiSelect.json',
   a11y: [
     'The `label` prop is required. The combobox button owns focus and announces the selection ("2 selected: …").',
-    'Same select-only combobox model as Select (Menu's contract), with the Menu listbox in `multiple` mode (`aria-multiselectable`) — MultiSelect's contract.',
+    'Same select-only combobox model as Select (the Menu contract), with the Menu listbox in `multiple` mode (`aria-multiselectable`) — the MultiSelect contract.',
     'Enter/Space toggle the highlighted option and keep the menu open; Backspace (menu closed) removes the last chip; each chip\'s × is focusable and removes that value.',
   ],
   variants: [],

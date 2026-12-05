@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/Select.json',
   a11y: [
     'The `label` prop is required. Use `placeholder` as a prompt, not as the selected value.',
-    'The trigger is a real `<button>`, not a native `<select>` — the dropdown is Helix\'s own `Menu` primitive (Menu's contract), keeping real DOM focus on the button and driving the popup via `aria-haspopup`/`aria-expanded`/`aria-controls`/`aria-activedescendant`.',
+    'The trigger is a real `<button>`, not a native `<select>` — the dropdown is Helix\'s own `Menu` primitive (the Menu contract), keeping real DOM focus on the button and driving the popup via `aria-haspopup`/`aria-expanded`/`aria-controls`/`aria-activedescendant`.',
     'Keyboard nav (Arrow Up/Down, Home/End, Enter/Space, Escape) is hand-rolled on the trigger, not native — see the contract\'s own keyboardNav list.',
   ],
   variants: [],
@@ -51,7 +51,7 @@ export const doc: ComponentDoc = {
     { part: 'select-chevron', label: 'flip.easing.collapse', token: '--helix-select-easing-collapse', kind: 'space' },
   ],
   features: [
-    'Button trigger + Helix-styled Menu popup (Menu's contract) — no native OS dropdown chrome, matches Helix\'s own visual language',
+    'Button trigger + Helix-styled Menu popup (the Menu contract) — no native OS dropdown chrome, matches Helix\'s own visual language',
     'One fixed size, deliberately — no size prop. 32px (semantic.size.m), the same height Menu items and Input/Textarea\'s own default use, so nothing needs picking.',
     'fullWidth — stretches to container width',
     'labelEnd on an option — short secondary text (a value, count or percentage) on the end edge of that option in the list; the trigger shows only the label',
