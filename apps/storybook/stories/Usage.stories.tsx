@@ -336,11 +336,13 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
   );
 }
 
-function Stat({ value, label, hint }: { value: number; label: string; hint: string }) {
+/** One box of the card: the number, the relationship (Uses / Used by) and, under it, which group it counts. */
+function Stat({ value, label, detail, hint }: { value: number; label: string; detail: string; hint: string }) {
   return (
     <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
-      <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)' }}>{label}</div>
+      <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{label}</div>
+      <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)' }}>{detail}</div>
     </div>
   );
 }
@@ -425,7 +427,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
-      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
+      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 440px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
             {(Object.keys(EDGE) as EdgeKind[]).map(kind => (
@@ -466,11 +468,11 @@ function DependencyGraph({ initial }: { initial: string }) {
               {r.subcomponents.length} subcomponent{r.subcomponents.length > 1 ? 's' : ''}
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
-            <Stat value={uses} label="Uses" hint="Nested instances + Slots" />
-            <Stat value={usedBy} label="Used by · Components" hint="Components that use it directly" />
-            <Stat value={r.impact.length - usedBy} label="Used by · Indirect" hint="Components that use it through another component" />
-            <Stat value={r.dependents.compositions.length} label="Used by · Patterns" hint="Pages and Patterns stories that compose it" />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
+            <Stat value={uses} label="Uses" detail="Components" hint="Nested instances + Slots" />
+            <Stat value={usedBy} label="Used by" detail="Components" hint="Components that use it directly" />
+            <Stat value={r.impact.length - usedBy} label="Used by" detail="Indirect" hint="Components that use it through another component" />
+            <Stat value={r.dependents.compositions.length} label="Used by" detail="Patterns" hint="Pages and Patterns stories that compose it" />
           </div>
         </div>
 

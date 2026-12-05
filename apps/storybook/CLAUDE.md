@@ -30,7 +30,7 @@ docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two
 **Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
 measured from the laid-out chips with open arrowheads pointing at the component being used; each relationship has its
 own `chart.series-*` color *and* line pattern, never color alone, and its dot on the chip; chips show only ×N when more
-than once; the center card's 4 boxes are Uses · Used by · Impact · Patterns; the picker is a searchable select —
+than once; the center card's 4 boxes, in one row, read Uses · Used by (Components, Indirect, Patterns) with the group under the label; the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).
 
