@@ -3,19 +3,20 @@
   "name": "Tabs",
   "version": "0.1.0",
   "status": "stable",
-  "purpose": "Switches between sections of related content inside one page, showing one panel at a time under a row of tabs.",
+  "purpose": "Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows.",
   "import": "import { Tabs } from '@helixds/react';",
   "archetype": "actions-navigation",
   "neverUseFor": [
     "Navigating between real pages or routes — use NavItem instead",
-    "Switching a mode or a view with no associated panel — use SegmentedControl instead",
+    "Switching a mode or a setting rather than a section of the page — use SegmentedControl instead",
     "Content the user needs to compare side by side, or read in sequence — show it on the page, or use Accordion",
     "More than ~6 tabs, or tabs with long labels — split the page or use a Select"
   ],
-  "rationale": "Tabs is a hand-rolled WAI-ARIA tablist because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0, so a panel with nothing focusable can still be reached). It uses a roving tabindex with automatic activation: the arrow keys move and select at once, because every panel is already rendered and shows without delay. This is the same keyboard model as SegmentedControl, so the two feel alike. Every panel stays mounted, the others hidden, so what the user typed or scrolled survives a switch. Its options/value/onChange API has the same shape as SegmentedControl's, plus the panel each option shows. It has one fixed height, semantic.size.m (32px), with 8px side padding and tabs 4px apart (group spacing). Hover changes only the label color, from text.neutral-light to text.neutral, with no background. The indicator is a 2px borderWidth.thick line in fill.primary-interactive-default over a thin border.neutral line under the list, with 12px before the panel. The indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem, scoped per instance and inside MotionConfig reducedMotion=\"user\". Every tab controls a panel; that's the line that separates it from SegmentedControl. Vertical, closable and overflow-scrolling tabs aren't built yet.",
+  "rationale": "Tabs is a hand-rolled WAI-ARIA tablist because no native element renders a tab set: tablist > tab buttons (aria-selected) > one tabpanel (aria-labelledby the selected tab, tabIndex 0, so a panel with nothing focusable can still be reached). It uses a roving tabindex with automatic activation: the arrow keys move and select at once, because the consumer swaps the panel's content without delay. This is the same keyboard model as SegmentedControl, so the two feel alike. The panel is a slot (owner 2026-12-05, replacing one panel per option): `children` holds whatever the selected tab shows and the consumer swaps it from `value`; with no children Tabs is only the tab row — no tabpanel, no aria-controls. What the user typed or scrolled survives a switch only if the consumer keeps that content mounted or in state. Its options/value/onChange API has the same shape as SegmentedControl's, plus `children`. It has one fixed height, semantic.size.m (32px), with 8px side padding and tabs 4px apart (group spacing). Hover changes only the label color, from text.neutral-light to text.neutral, with no background. The indicator is a 2px borderWidth.thick line in fill.primary-interactive-default over a thin border.neutral line under the list, with 12px before the panel. The indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem, scoped per instance and inside MotionConfig reducedMotion=\"user\". It switches sections of a page — that's the line that separates it from SegmentedControl, which switches a mode. Vertical, closable and overflow-scrolling tabs aren't built yet.",
   "governance": {
     "mayExtendLocally": [
-      "Choose the tabs, their labels, icons and panels",
+      "Choose the tabs, their labels and icons",
+      "Choose what the panel slot shows — or leave it out and show the content elsewhere",
       "Choose the selected tab"
     ],
     "mustEscalateToDS": [
@@ -46,7 +47,7 @@
     {
       "part": "tabs-root",
       "element": "div",
-      "description": "Root element: the tab row and the panels."
+      "description": "Root element: the tab row and, when there are children, the panel slot."
     },
     {
       "part": "tabs-list",
@@ -56,7 +57,7 @@
     {
       "part": "tabs-tab",
       "element": "button",
-      "description": "One tab — role=\"tab\", aria-selected, aria-controls its panel, roving tabIndex."
+      "description": "One tab — role=\"tab\", aria-selected, roving tabIndex; the selected one has aria-controls pointing at the panel when there is one."
     },
     {
       "part": "tabs-tab-icon",
@@ -76,7 +77,7 @@
     {
       "part": "tabs-panel",
       "element": "div",
-      "description": "One tab's content — role=\"tabpanel\", aria-labelledby its tab, tabIndex 0. Hidden unless its tab is selected."
+      "description": "The panel slot — rendered only when there are children: role=\"tabpanel\", aria-labelledby the selected tab, tabIndex 0. Holds any content."
     }
   ],
   "props": [
@@ -90,7 +91,7 @@
       "name": "options",
       "type": "TabsOption[]",
       "required": true,
-      "description": "The tabs. Each option: { value, label, panel, icon?, disabled? }. `panel` is the content shown when the tab is selected; `icon` is a Tabler icon component, rendered through Icon before the label."
+      "description": "The tabs. Each option: { value, label, icon?, disabled? }. `icon` is a Tabler icon component, rendered through Icon before the label."
     },
     {
       "name": "value",
@@ -108,6 +109,11 @@
       "description": "Called when the selected tab changes."
     },
     {
+      "name": "children",
+      "type": "React.ReactNode | undefined",
+      "description": "The panel: a free slot under the tab row, wrapped in one role=\"tabpanel\" labelled by the selected tab. Put anything in it and swap it from `value`/`onChange`. Leave it out and Tabs is only the tab row."
+    },
+    {
       "name": "className",
       "type": "string | undefined",
       "description": "Additional className for the root element."
@@ -120,7 +126,7 @@
         "default": 32
       },
       "unit": "px",
-      "note": "semantic.size.m for each tab — the same rung as Button and the form fields. No size prop. The panel's height is content-driven."
+      "note": "semantic.size.m for each tab — the same rung as Button and the form fields. No size prop. The panel slot's height is its content's."
     },
     "width": {
       "default": "fill",
@@ -306,13 +312,24 @@
         "description": "On TabsItem: which icon."
       }
     ],
-    "structure": "TabsItem set (selected × state default/hover/focus, plus state=disabled at selected=false) composed into Tabs: tabs-list (gap spacing/2xs, bottom border border/neutral 1px) holding 2–7 TabsItem instances, the first selected; tabs-panel below (padding-top spacing/component/m, Body / s / Regular).",
+    "structure": "TabsItem set (selected × state default/hover/focus, plus state=disabled at selected=false) composed into Tabs: tabs-list (gap spacing/2xs, bottom border border/neutral 1px) holding 2–7 TabsItem instances, the first selected; under it tabs-panel, a native Figma SLOT — Figma names the layer after its property, so the layer is `children` (padding-top spacing/component/m) that holds anything — empty by default, so the component is only the tab row.",
     "propertyMap": {
       "label": {
         "codeType": "string",
         "figma": [],
         "approved": "2026-12-05",
         "reason": "the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label)"
+      },
+      "children": {
+        "codeType": "React.ReactNode | undefined",
+        "figma": [
+          {
+            "name": "children",
+            "type": "SLOT"
+          }
+        ],
+        "approved": "2026-12-05",
+        "reason": "the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs"
       }
     },
     "variantCombinations": "6 variants (owner 2026-12-05, like SegmentedControl): options 2–7 TabsItem instances, the first selected (list-count), no state axis.",
@@ -326,6 +343,10 @@
       "KeyboardNavigation": {
         "figma": "layout",
         "reason": "keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05"
+      },
+      "TabsOnly": {
+        "figma": "layout",
+        "reason": "the children slot left empty — Figma's default"
       }
     }
   }

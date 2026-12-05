@@ -99,7 +99,25 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([#45](https://github.com/MartaCondeDesign/helixds/pull/45))
+- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+  - Add archetype playbooks: one decision guide per component family
+  - Archetypes: fix gap references and add the four remaining playbooks
+  - Add Popover and Tabs components and close their archetype gaps
+  - Regenerate figma-map with Popover and Tabs
+  - Give Combobox's required mark its own CSS rule
+  - Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl)
+  - Combobox: Figma conversion spec (value. like Select, stories map), expected styles, list-delegated detection for derived options
+  - Popover and Tabs in Figma: audit passed, sync recorded
+  - Combobox in Figma: 72-variant set in the working and Community files, audit passed, stable
+  - Popover and Tabs stable: mirrored to the Community Figma file
+  - Figma: audit the Community file too, catch dead toggles and out-of-order variant names
+  - Tabs: the panel is a children slot — without it, Tabs is only the tab row
+  - Tabs in Figma (Community file): the panel is a native SLOT named children
+  - Figma: 7w45 is the one file of record (owner); 8iTi retired
+  - Rules: one Figma file (7w45), no more mirroring to a second file
+  - Changeset: Popover and Tabs (panel as a children slot)
+  - Fix CI: Tabs eval checks the content inside <Tabs>…</Tabs>; MCP tests as on main
+- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([`81e0fa7`](https://github.com/MartaCondeDesign/helixds/commit/81e0fa7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps

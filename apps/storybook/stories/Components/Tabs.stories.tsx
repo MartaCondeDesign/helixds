@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import type * as React from 'react';
 import { useState } from 'react';
 import { expect, userEvent, within } from '@storybook/test';
 import { IconActivity, IconLayoutDashboard, IconSettings } from '@tabler/icons-react';
@@ -6,10 +7,28 @@ import { Tabs, TabsDoc } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';
 
 const PROJECT_OPTIONS = [
-  { value: 'overview', label: 'Overview', panel: 'Project overview: status, owners and upcoming dates.' },
-  { value: 'activity', label: 'Activity', panel: 'Recent activity: changes and comments from the last two weeks.' },
-  { value: 'settings', label: 'Settings', panel: 'Settings: name, permissions and notifications.' },
+  { value: 'overview', label: 'Overview' },
+  { value: 'activity', label: 'Activity' },
+  { value: 'settings', label: 'Settings' },
 ];
+
+// What each story puts in the panel slot — the consumer picks it from the selected tab.
+const CONTENT: Record<string, string> = {
+  overview: 'Project overview: status, owners and upcoming dates.',
+  activity: 'Recent activity: changes and comments from the last two weeks.',
+  members:  'Members: who can see and edit this project.',
+  settings: 'Settings: name, permissions and notifications.',
+};
+
+// The story holds the selected tab in state and fills the slot with that tab's content.
+function WithPanel(args: React.ComponentProps<typeof Tabs>) {
+  const [value, setValue] = useState(args.defaultValue ?? 'overview');
+  return (
+    <Tabs {...args} value={value} onChange={setValue}>
+      {args.children ?? CONTENT[value]}
+    </Tabs>
+  );
+}
 
 const meta: Meta<typeof Tabs> = {
   title:     'Components/Tabs',
@@ -23,26 +42,41 @@ const meta: Meta<typeof Tabs> = {
     value: undefined,
     defaultValue: undefined,
     onChange: undefined,
+    children: undefined,
   },
+  argTypes: {
+    value: { control: false },
+    children: { control: 'text', description: 'The panel slot — any content; leave it empty for only the tab row.' },
+  },
+  render: (args) => <WithPanel {...args} />,
 };
 
 export default meta;
 type Story = StoryObj<typeof Tabs>;
 
-export const Default: Story = {
-  argTypes: { value: { control: false }, defaultValue: { control: false } }, // the story holds the value in state
+export const Default: Story = {};
+
+export const TabsOnly: Story = {
   render: (args) => {
     const [value, setValue] = useState('overview');
     return <Tabs {...args} value={value} onChange={setValue} />;
+  },
+  parameters: {
+    docs: { description: { story: 'No children: Tabs is only the tab row (no tabpanel). Show the content wherever the page needs it, from `value`.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('tabpanel')).toBeNull();
+    await expect(canvas.getByRole('tab', { name: 'Overview' })).not.toHaveAttribute('aria-controls');
   },
 };
 
 export const WithIcons: Story = {
   args: {
     options: [
-      { value: 'overview', label: 'Overview', icon: IconLayoutDashboard, panel: PROJECT_OPTIONS[0]!.panel },
-      { value: 'activity', label: 'Activity', icon: IconActivity, panel: PROJECT_OPTIONS[1]!.panel },
-      { value: 'settings', label: 'Settings', icon: IconSettings, panel: PROJECT_OPTIONS[2]!.panel },
+      { value: 'overview', label: 'Overview', icon: IconLayoutDashboard },
+      { value: 'activity', label: 'Activity', icon: IconActivity },
+      { value: 'settings', label: 'Settings', icon: IconSettings },
     ],
   },
 };
@@ -65,7 +99,7 @@ export const KeyboardNavigation: Story = {
     options: [
       PROJECT_OPTIONS[0]!,
       PROJECT_OPTIONS[1]!,
-      { value: 'members', label: 'Members', panel: 'Members: who can see and edit this project.', disabled: true },
+      { value: 'members', label: 'Members', disabled: true },
       PROJECT_OPTIONS[2]!,
     ],
   },

@@ -83,7 +83,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
-| `Tabs` | core | Switches between sections of related content inside one page, showing one panel at a time under a row of tabs. |
+| `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
 | `Textarea` | core | Lets users enter multi-line free-form text. |
 | `Toast` | core | A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel. |
 | `Tooltip` | core | Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text. |

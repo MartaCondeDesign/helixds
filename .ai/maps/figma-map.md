@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 233 of 246 code props match Figma exactly.**
-**Story coverage: 192 of 205 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 233 of 245 code props match Figma exactly.**
+**Story coverage: 203 of 206 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -83,15 +83,13 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `sidenav` | `React.ReactNode \| undefined` | `BOOLEAN` `sidenav` | shows the slot · `slot` | ✓ |
-| `topbar` | `React.ReactNode \| undefined` | `BOOLEAN` `topbar` | shows the slot · `slot` | ✓ |
+| `sidenav` | `React.ReactNode \| undefined` | `BOOLEAN` `sidenav` | shows the slot · `slot` | ✗ not in Figma |
+| `topbar` | `React.ReactNode \| undefined` | `BOOLEAN` `topbar` | shows the slot · `slot` | ✗ not in Figma |
 | `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
-| `sidenavExpanded` | `boolean \| undefined` | `VARIANT` `sidenavExpanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ missing |
+| `sidenavExpanded` | `boolean \| undefined` | `VARIANT` `sidenavExpanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
 | `defaultSidenavExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `sidenavExpanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onSidenavExpandedChange` | `(expanded: boolean) => void` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -426,47 +424,52 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `chip-group`
 
-### Combobox (`v0.1.0`, beta)
+### Combobox (`v0.1.0`, stable)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `options` | `ComboboxOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
-| `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `options` | `ComboboxOption[]` | — on the child `Menu` › `options` | drawn by the nested Menu: this component holds an exposed Menu instance and the designer picks how many items on it — the count is Menu's property, not this one's (owner's rule 2026-10-21) · `list-delegated` | — |
+| `value` | `string \| undefined` | `VARIANT` `value.` = `empty` / `selected` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✓ |
+| `value` | `string \| undefined` | `TEXT` `value` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✓ |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: string) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
-| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
-| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
-| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✓ |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
-**Storybook order:** ✗ variant props after the rest: `invalid`, `disabled`, `fullWidth`, `hideLabel`, `options` — Storybook value, invalid, disabled, fullWidth, hideLabel, options, label, placeholder, defaultValue, onChange, description, errorMessage, required, id, name (reorder the story file's meta.args: Figma variants first)
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+**Figma-only `state`:** `default` / `hover` / `focus` / `open`
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Open` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Filtered` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `NoResults` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+**Stories → Figma:** ✓ all 10 stories
+
+- `Default` → ✓ `value.=empty`
+- `Controlled` → ✓ `value.=selected`
+- `WithDescription` → ✓ `description.=true`
+- `Invalid` → ✓ `invalid=true, errorMessage.=true`
+- `Disabled` → ✓ `disabled=true, value.=selected`
+- `Required` → ✓ `required=true`
+- `Open` → ✓ `state=open`
+- `Filtered` → ✓ `state=open`
+- `NoResults` → ✓ not drawn in Figma — the filter's empty result — behaviour; Menu draws the disabled row (approved 2026-12-05)
+- `KeyboardNavigation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `combobox-root`, `combobox-label`, `combobox-required`, `combobox-wrapper`, `combobox-icon`, `combobox-input`, `combobox-chevron`, `combobox-native`, `combobox-description`, `combobox-error`
 
@@ -772,14 +775,12 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
-| `level` | `1 \| 2` | `VARIANT` `level` = `1` / `2` | same values as code · `union` | ✓ |
-| `actions` | `React.ReactNode \| undefined` | `BOOLEAN` `actions` | shows the slot · `slot` | ✓ |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `level` | `1 \| 2` | `VARIANT` `level` = `1` / `2` | same values as code · `union` | ✗ not in Figma |
+| `actions` | `React.ReactNode \| undefined` | `BOOLEAN` `actions` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -991,12 +992,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `brand` | `React.ReactNode \| undefined` | `BOOLEAN` `brand` | shows the slot · `slot` | ✓ |
+| `brand` | `React.ReactNode \| undefined` | `BOOLEAN` `brand` | shows the slot · `slot` | ✗ not in Figma |
 | `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
-| `footer` | `React.ReactNode \| undefined` | `BOOLEAN` `footer` | shows the slot · `slot` | ✓ |
+| `footer` | `React.ReactNode \| undefined` | `BOOLEAN` `footer` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -1104,6 +1103,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `children` | `React.ReactNode \| undefined` | `SLOT` `children` | exception, approved 2026-12-05 — the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs | ✓ |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
 **Property order:** ✓ same as code
@@ -1114,9 +1114,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 
-**Stories → Figma:** ✓ all 4 stories
+**Stories → Figma:** ✓ all 5 stories
 
 - `Default` → ✓ `default` — every Figma property at its default value
+- `TabsOnly` → ✓ layout of existing variants — the children slot left empty — Figma's default
 - `WithIcons` → ✓ `icon.=true`
 - `WithDisabledTab` → ✓ layout of existing variants — one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)
 - `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05
@@ -1228,11 +1229,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `start` | `React.ReactNode \| undefined` | `BOOLEAN` `start` | shows the slot · `slot` | ✓ |
-| `end` | `React.ReactNode \| undefined` | `BOOLEAN` `end` | shows the slot · `slot` | ✓ |
+| `start` | `React.ReactNode \| undefined` | `BOOLEAN` `start` | shows the slot · `slot` | ✗ not in Figma |
+| `end` | `React.ReactNode \| undefined` | `BOOLEAN` `end` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 

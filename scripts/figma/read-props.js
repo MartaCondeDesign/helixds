@@ -12,7 +12,7 @@ for (const page of figma.root.children) {
   const nodes = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
     .filter(n => n.type === 'COMPONENT_SET' || n.parent?.type !== 'COMPONENT_SET');
   for (const n of nodes) {
-    if (page.name === 'Icons' && n.type === 'COMPONENT') continue; // the icon library itself, not a Helix component
+    if (/Icons$/.test(page.name) && n.type === 'COMPONENT') continue; // the icon library itself, not a Helix component
     if (NAMES && !NAMES.includes(n.name)) continue;
     const defs = n.componentPropertyDefinitions;
     out[n.name] = {

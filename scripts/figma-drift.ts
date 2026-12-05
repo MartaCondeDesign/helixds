@@ -109,6 +109,9 @@ function baselineRev(entry: any): string | null {
   return git(`rev-list -1 --before="${entry.lastChecked} 23:59:59" HEAD`) || null;
 }
 
+/** From this audit date on, a component also needs a passing audit of the Figma Community file (auditCommunity). */
+const COMMUNITY_AUDIT_SINCE = '2026-12-05';
+
 export function figmaCheck(name: string, contractPath: string, figmaEntry: any | undefined): FigmaCheck {
   if (!figmaEntry?.inFigma) return { state: 'missing', details: ['Not in Figma yet — done on request'] };
   // Harness (2026-10-02): "in Figma" is not enough — the Figma set must have passed
@@ -117,6 +120,18 @@ export function figmaCheck(name: string, contractPath: string, figmaEntry: any |
   const audit = figmaEntry.audit;
   if (!audit?.pass) return { state: 'drift', details: ['Not audited — run scripts/figma/audit-component.js and record the passing result in figma-sync.json (components-to-figma.md, Phase 6)'] };
   if (figmaEntry.syncedCommit && audit.commit !== figmaEntry.syncedCommit) return { state: 'drift', details: [`Audit is for ${String(audit.commit).slice(0, 7)}, not the synced commit ${String(figmaEntry.syncedCommit).slice(0, 7)} — re-run the audit`] };
+  // Both Figma files must match (components-to-figma.md, Phase 8). Until 2026-12-05 only the working file was audited, so
+  // a fix made there (Select's description./errorMessage. toggles, 2026-10-21) never reached the Community file unseen.
+  // Every audit recorded from that day on needs the same audit, passing, in the Community file too.
+  // Since 2026-12-05 the Community file IS the file of record (figmaFileKey === figmaCommunityFileKey): an audit
+  // recorded there (audit.fileKey) already is the Community-file audit — nothing to mirror, nothing to record twice.
+  const keys = JSON.parse(readNow('contracts/figma-sync.json') ?? '{}');
+  const auditedInCommunity = !!audit.fileKey && audit.fileKey === keys.figmaCommunityFileKey;
+  if (String(audit.date ?? '') >= COMMUNITY_AUDIT_SINCE && !auditedInCommunity) {
+    const ca = figmaEntry.auditCommunity;
+    if (!ca?.pass) return { state: 'drift', details: ['Not audited in the Figma Community file — run scripts/figma/audit-component.js there (figmaCommunityFileKey) and record it as auditCommunity in figma-sync.json (components-to-figma.md, Phase 8)'] };
+    if (ca.commit !== audit.commit) return { state: 'drift', details: [`Community-file audit is for ${String(ca.commit).slice(0, 7)}, not ${String(audit.commit).slice(0, 7)} — re-run it there`] };
+  }
   // Exact property parity (root CLAUDE.md rule 16): every code prop has its Figma property with the same name and
   // kind — read from .ai/maps/figma-map.md (pnpm docs:figma-map, Figma side from .ai/figma-props.json).
   const map = readNow('.ai/maps/figma-map.md') ?? '';
