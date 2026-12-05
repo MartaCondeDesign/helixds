@@ -373,7 +373,7 @@ function DependencyGraph({ initial }: { initial: string }) {
   const r = byName.get(name)!;
   // Used by on the left, Uses on the right: read left to right, what uses it → it → what it uses.
   const { left: usesGroups, right: usedByGroups } = groupsFor(r);
-  const left = usedByGroups, right = usesGroups;
+  const left = usesGroups, right = usedByGroups;
 
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -397,12 +397,12 @@ function DependencyGraph({ initial }: { initial: string }) {
         const y = b.top - origin.top + b.height / 2;
         if (side === 'left') {
           // Whoever uses it → the card: the arrow lands on the card.
-          const x1 = b.right - origin.left + 6, x2 = c.left - origin.left - 6, k = (x2 - x1) / 2;
-          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${y} C ${x1 + k} ${y}, ${x2 - k} ${cy}, ${x2} ${cy}` });
+          const x1 = c.left - origin.left, x2 = b.right - origin.left + 6, k = (x1 - x2) / 2;
+          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${cy} C ${x1 - k} ${cy}, ${x2 + k} ${y}, ${x2} ${y}` });
         } else {
           // The card → what it uses: the arrow lands on the chip.
-          const x1 = c.right - origin.left, x2 = b.left - origin.left - 6, k = (x2 - x1) / 2;
-          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${cy} C ${x1 + k} ${cy}, ${x2 - k} ${y}, ${x2} ${y}` });
+          const x1 = b.left - origin.left - 6, x2 = c.right - origin.left + 6, k = (x1 - x2) / 2;
+          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${y} C ${x1 - k} ${y}, ${x2 + k} ${cy}, ${x2} ${cy}` });
         }
       }
       setPaths(next);
@@ -469,7 +469,7 @@ function DependencyGraph({ initial }: { initial: string }) {
           ))}
         </svg>
 
-        <Column heading="Used by" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Not used by any other component." />
+        <Column heading="Uses" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Doesn’t use any other component." />
 
         <div ref={card} role="group" aria-label={`${r.name} — component`} style={{
           position: 'relative',
@@ -485,13 +485,13 @@ function DependencyGraph({ initial }: { initial: string }) {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
             {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
+            <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
             <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" hint="Used by → Components + Compositions" />
             <Stat value={r.impact.length - usedBy} label="Used indirectly" hint="Used by → Indirect" />
-            <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
           </div>
         </div>
 
-        <Column heading="Uses" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="Doesn’t use any other component." />
+        <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="Not used by any other component." />
       </div>
 
       {r.impact.length > 0 && (
@@ -552,7 +552,7 @@ export const Graph: Story = {
     <div>
       <StoryHeader
         title="Usage graph"
-        description="One component at a time: what it is used by to the left, what it uses to the right. Search or pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
+        description="One component at a time: what it uses to the left, what it is used by to the right. Search or pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
       />
       <DependencyGraph initial={component as string} />
     </div>
