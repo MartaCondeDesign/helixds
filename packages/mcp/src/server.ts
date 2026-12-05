@@ -9,7 +9,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { getComponent, getPattern, listComponents, searchTokens } from './query-lib.ts';
+import { getArchetype, getComponent, getPattern, listArchetypes, listComponents, searchTokens } from './query-lib.ts';
 import { validateSnippet } from './validate.ts';
 
 // Sent to the client when it connects; Claude Code and other clients put it in the agent's context. Evals
@@ -95,6 +95,16 @@ server.registerTool('helix_get_pattern', {
 }, async ({ name }) => {
   const pattern = getPattern(name);
   return pattern ? json(pattern) : error(`No pattern named "${name}".`);
+});
+
+server.registerTool('helix_get_archetype', {
+  title: 'Choose between similar Helix components',
+  description: 'Which component of a family fits the problem — e.g. Modal vs SidePanel vs Tooltip, Toast vs Badge, RadioGroup vs Select vs SegmentedControl, Button vs NavItem. Pass the family ("overlays", "feedback-status", "form-selection", "actions-navigation") or the component you were about to use ("Tooltip"). Returns the family\'s decision tree, comparison table and "don\'t use X, use Y" rules, each tagged with its evidence, plus the names contracts cite that Helix doesn\'t have (gaps — never import those). Call it before picking a component when several could fit.',
+  inputSchema: { name: z.string().describe('An archetype ("overlays") or a component name ("Tooltip")') },
+  annotations: readOnly,
+}, async ({ name }) => {
+  const archetype = getArchetype(name);
+  return archetype ? json(archetype) : error(`No archetype or component named "${name}". Archetypes: ${listArchetypes().map(a => a.archetype).join(', ')}.`);
 });
 
 await server.connect(new StdioServerTransport());

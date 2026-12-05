@@ -20,9 +20,9 @@ before(async () => {
 after(() => client.close());
 
 describe('@helixds/mcp', () => {
-  it('lists the six tools, all read-only', async () => {
+  it('lists the seven tools, all read-only', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
+    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_archetype', 'helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
     assert.ok(tools.every(t => t.annotations?.readOnlyHint === true));
   });
 
@@ -39,6 +39,26 @@ describe('@helixds/mcp', () => {
     const instructions = client.getInstructions() ?? '';
     assert.match(instructions, /@helixds\/react/);
     assert.match(instructions, /helix_get_contracts/);
+  });
+
+  it('helix_get_archetype answers from a family or from any of its components', async () => {
+    const byComponent = await call('helix_get_archetype', { name: 'tooltip' });
+    assert.equal(byComponent.data.archetype, 'overlays');
+    assert.equal(byComponent.data.matchedComponent, 'Tooltip');
+    assert.deepEqual(byComponent.data.members.map((m: { name: string }) => m.name).sort(), ['Menu', 'Modal', 'SidePanel', 'Tooltip']);
+    assert.match(byComponent.data.playbook, /## Decision tree/);
+    assert.match(byComponent.data.note, /\[proposed\]/);
+    const byFamily = await call('helix_get_archetype', { name: 'form-selection' });
+    assert.ok(byFamily.data.members.some((m: { name: string }) => m.name === 'SegmentedControl'));
+  });
+
+  it('helix_get_archetype lists the members of a family with no playbook yet, and names the families when unknown', async () => {
+    const noPlaybook = await call('helix_get_archetype', { name: 'Input' });
+    assert.equal(noPlaybook.data.archetype, 'text-input');
+    assert.equal(noPlaybook.data.playbook, null);
+    const unknown = await call('helix_get_archetype', { name: 'Popover' });
+    assert.ok(unknown.isError);
+    assert.match(unknown.text, /overlays/);
   });
 
   it('helix_get_contract leads with the import line', async () => {

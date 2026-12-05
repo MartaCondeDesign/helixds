@@ -6,6 +6,7 @@
 
   "purpose": "Lets users choose a single value from a predefined list.",
   "import": "import { Select } from '@helixds/react';",
+  "archetype": "form-selection",
 
   "neverUseFor": [
     "Free-form text entry - use Input instead",

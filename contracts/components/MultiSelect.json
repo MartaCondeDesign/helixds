@@ -6,6 +6,7 @@
 
   "purpose": "Lets users choose several values from a predefined list, shown as removable chips inside the field.",
   "import": "import { MultiSelect } from '@helixds/react';",
+  "archetype": "form-selection",
 
   "neverUseFor": [
     "A single value - use Select instead",

@@ -14,6 +14,15 @@ imports `@helixds/react`. Does not cover: building or changing a Helix component
 
 ## Process
 
+### Step 0 — When several components could fit, pick by the family's playbook
+
+Modal or SidePanel? Toast or Badge? RadioGroup, Select or SegmentedControl? Button or NavItem? Don't pick by
+habit: `helix_get_archetype` (MCP) or `pnpm helix archetype <family|Component>` gives the family's decision
+tree, a side-by-side table and "don't use X, use Y" rules (source: `.ai/maps/archetypes/`, shipped in
+`node_modules/@helixds/react/dist/archetypes/`). Rules tagged `[proposed]` aren't approved yet — the
+contract-tagged ones win. Names listed under `gaps` (Popover, Combobox, Tabs…) are not Helix components: never
+import them; the playbook says what to use today.
+
 ### Step 1 — Never guess a prop: read the component's real API first
 
 Helix props are deliberately not the names other libraries use, so a guessed prop is usually wrong.

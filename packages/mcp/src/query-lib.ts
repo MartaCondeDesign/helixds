@@ -15,6 +15,7 @@ const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(file, 'utf8'
 type ManifestEntry = {
   name: string;
   category: string;
+  archetype?: string;
   status: string;
   version: string;
   purpose: string;
@@ -59,8 +60,8 @@ function score(query: string, text: string): number {
 export function listComponents(status?: string) {
   return manifest().components
     .filter(component => !status || component.status === status)
-    .map(({ name, category, status, version, purpose, contract }) => ({
-      name, category, status, version, purpose, import: readJson<Contract>(sources().contract(contract)).import ?? null,
+    .map(({ name, category, archetype, status, version, purpose, contract }) => ({
+      name, category, archetype: archetype ?? null, status, version, purpose, import: readJson<Contract>(sources().contract(contract)).import ?? null,
     }));
 }
 
@@ -79,7 +80,7 @@ export function getComponent(name: string) {
     states: contract.states ?? {},
     tokenPolicy: contract.tokenPolicy ?? {},
     accessibility: contract.a11y ?? {},
-    suggestedNext: [`pnpm helix pattern search-filter --json`, `pnpm helix token color.fill.primary-interactive-default --json`],
+    suggestedNext: [...(entry.archetype && archetypeFile(entry.archetype) ? [`pnpm helix archetype ${entry.archetype} --json`] : []), `pnpm helix pattern search-filter --json`, `pnpm helix token color.fill.primary-interactive-default --json`],
   };
 }
 
@@ -114,6 +115,44 @@ export function getPattern(name: string) {
   const patternPath = path.join(sources().patterns, file);
   if (path.basename(file) !== file || !fs.existsSync(patternPath)) return undefined;
   return { name: file.replace(/\.md$/, ''), source: sources().patternSource(file), guidance: fs.readFileSync(patternPath, 'utf8') };
+}
+
+function archetypeFile(archetype: string): string | undefined {
+  const dir = sources().archetypes;
+  const file = path.join(dir, `${archetype}.md`);
+  return /^[a-z-]+$/.test(archetype) && fs.existsSync(file) ? file : undefined;
+}
+
+/**
+ * An archetype playbook — one family of components (overlays, feedback-status…) side by side: a decision
+ * tree, a comparison table, "don't use X, use Y" rules, each tagged with its evidence, and the components
+ * the contracts cite that Helix doesn't have yet (gaps). Takes the archetype ("overlays") or any member
+ * component ("Tooltip") — "which overlay do I use?" starts from whatever the agent was about to reach for.
+ */
+export function getArchetype(nameOrComponent: string) {
+  const query = nameOrComponent.trim();
+  const component = manifest().components.find(c => c.name.toLowerCase() === query.toLowerCase());
+  const archetype = component ? component.archetype : query.toLowerCase();
+  if (!archetype) return undefined;
+  const members = manifest().components.filter(c => c.archetype === archetype).map(({ name, status, purpose }) => ({ name, status, purpose }));
+  const file = archetypeFile(archetype);
+  if (!file && !members.length) return undefined;
+  return {
+    archetype,
+    ...(component ? { matchedComponent: component.name } : {}),
+    members,
+    source: file ? sources().archetypeSource(`${archetype}.md`) : null,
+    playbook: file ? fs.readFileSync(file, 'utf8') : null,
+    note: file
+      ? 'Rules tagged [proposed] are not approved by the design-system owner yet — treat them as advice, and prefer the contract-tagged ones when they disagree. Names in `gaps` are not Helix components: never import them.'
+      : `No playbook for "${archetype}" yet — compare its members' contracts (neverUseFor) with helix_get_contracts.`,
+  };
+}
+
+export function listArchetypes() {
+  const byArchetype = new Map<string, string[]>();
+  for (const c of manifest().components) if (c.archetype) byArchetype.set(c.archetype, [...(byArchetype.get(c.archetype) ?? []), c.name]);
+  return [...byArchetype].map(([archetype, components]) => ({ archetype, components, playbook: !!archetypeFile(archetype) }));
 }
 
 export function search(query: string) {
