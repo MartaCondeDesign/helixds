@@ -2320,17 +2320,27 @@
       },
       "children": {
         "description": "The panel's content: text and, optionally, actions.",
-        "figma": null,
-        "codeOnly": true,
-        "rule": "nested",
-        "why": "another component or free content placed inside — not a property"
+        "figma": [
+          {
+            "name": "children",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "exception, approved 2026-12-05 — the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern)"
       },
       "trigger": {
         "description": "The control that opens and closes the panel (a Button or IconButton). Popover adds onClick and the ARIA attributes to it.",
-        "figma": null,
-        "codeOnly": true,
-        "rule": "nested",
-        "why": "another component or free content placed inside — not a property"
+        "figma": [
+          {
+            "name": "trigger",
+            "type": "INSTANCE_SWAP"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "exception, approved 2026-12-05 — the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05)"
       },
       "placement": {
         "description": "Preferred side of the trigger. Flips to the opposite side when there isn't room, and is clamped to the viewport.",
@@ -2363,8 +2373,8 @@
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "exception",
+        "why": "exception, approved 2026-12-05 — drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05)"
       },
       "defaultExpanded": {
         "description": "Uncontrolled initial open state.",
@@ -3305,15 +3315,10 @@
     "Tabs": {
       "label": {
         "description": "Accessible name for the tab row (aria-label on the tablist — it has no visible heading).",
-        "figma": [
-          {
-            "name": "label",
-            "type": "TEXT"
-          }
-        ],
-        "codeOnly": false,
-        "rule": "text",
-        "why": "its text"
+        "figma": null,
+        "codeOnly": true,
+        "rule": "exception",
+        "why": "the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label) (approved 2026-12-05)"
       },
       "options": {
         "description": "The tabs. Each option: { value, label, panel, icon?, disabled? }. `panel` is the content shown when the tab is selected; `icon` is a Tabler icon component, rendered through Icon before the label.",
@@ -3333,7 +3338,20 @@
         ],
         "codeOnly": false,
         "rule": "list-count",
-        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
+        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)",
+        "inChild": [
+          {
+            "component": "TabsItem",
+            "property": "label",
+            "note": "each tab's label (and its icon with icon.)",
+            "figma": [
+              {
+                "name": "label",
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
       },
       "value": {
         "description": "Controlled selected tab.",
@@ -4533,34 +4551,34 @@
     },
     "Popover": {
       "Default": {
-        "figma": null,
+        "figma": "default",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "every Figma property at its default value"
       },
       "WithActions": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "expanded=true with Button instances placed in popover-body (owner 2026-12-05)"
       },
       "OnIconButton": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "placement=right, expanded=true with the trigger swapped to IconButton (owner 2026-12-05)"
       },
       "Opened": {
-        "figma": null,
+        "figma": "expanded=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "KeyboardNavigation": {
-        "figma": null,
+        "figma": "expanded=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "opened from the keyboard; the trigger and the buttons inside draw their own focus (owner 2026-12-05)"
       }
     },
     "RadioButton": {
@@ -4851,28 +4869,28 @@
     },
     "Tabs": {
       "Default": {
-        "figma": null,
+        "figma": "default",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "every Figma property at its default value"
       },
       "WithIcons": {
-        "figma": null,
+        "figma": "icon.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "WithDisabledTab": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)"
       },
       "KeyboardNavigation": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05"
       }
     },
     "Textarea": {

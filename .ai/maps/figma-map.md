@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 231 code props match Figma exactly.**
-**Story coverage: 183 of 195 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 225 of 232 code props match Figma exactly.**
+**Story coverage: 192 of 195 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -754,21 +754,21 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
-| `trigger` | `React.ReactElement` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `children` | `React.ReactNode` | `TEXT` `children` | exception, approved 2026-12-05 — the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern) | ✗ not in Figma |
+| `trigger` | `React.ReactElement` | `INSTANCE_SWAP` `trigger` | exception, approved 2026-12-05 — the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05) | ✗ not in Figma |
 | `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `VARIANT` `placement` = `top` / `bottom` / `left` / `right` | same values as code · `union` | ✗ not in Figma |
-| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | exception, approved 2026-12-05 — drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05) | ✗ not in Figma |
 | `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
-**Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
+**Stories → Figma:** ✓ all 5 stories
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithActions` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `OnIconButton` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Opened` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Default` → ✓ `default` — every Figma property at its default value
+- `WithActions` → ✓ layout of existing variants — expanded=true with Button instances placed in popover-body (owner 2026-12-05)
+- `OnIconButton` → ✓ layout of existing variants — placement=right, expanded=true with the trigger swapped to IconButton (owner 2026-12-05)
+- `Opened` → ✓ `expanded=true`
+- `KeyboardNavigation` → ✓ `expanded=true` — opened from the keyboard; the trigger and the buttons inside draw their own focus (owner 2026-12-05)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `popover-root`, `popover-content`, `popover-title`, `popover-body`
 
@@ -1049,19 +1049,19 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `label` | `string` | — no Figma property | exception, approved 2026-12-05 — the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label) | — |
 | `options` | `TabsOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
 | `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
-**Stories → Figma:** ✗ 4 of 4 without an approved Figma representation
+**Stories → Figma:** ✓ all 4 stories
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithIcons` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithDisabledTab` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Default` → ✓ `default` — every Figma property at its default value
+- `WithIcons` → ✓ `icon.=true`
+- `WithDisabledTab` → ✓ layout of existing variants — one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)
+- `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
 
