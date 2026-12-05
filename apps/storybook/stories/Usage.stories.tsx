@@ -523,7 +523,7 @@ function DependencyGraph({ initial }: { initial: string }) {
           </dt>,
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
-        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>How it’s related — the line</div>
+        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-l)' }}>How it’s related — the line</div>
         {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
             <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
@@ -533,11 +533,6 @@ function DependencyGraph({ initial }: { initial: string }) {
           </dt>,
           <dd key={`${kind}-d`} style={LEGEND_DESC_STYLE}>{capitalize(EDGE[kind].description)}.</dd>,
         ])}
-        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>Reading it</div>
-        <dt style={LEGEND_TERM_STYLE}>(N)</dt>
-        <dd style={LEGEND_DESC_STYLE}>How many times it’s used, shown only when it’s more than once.</dd>
-        <dt style={LEGEND_TERM_STYLE}>Arrows</dt>
-        <dd style={LEGEND_DESC_STYLE}>Every arrow points at the component being used.</dd>
       </dl>
     </div>
   );
