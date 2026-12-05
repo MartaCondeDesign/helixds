@@ -99,7 +99,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Give Combobox's required mark its own CSS rule (false Figma drift) (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -114,6 +114,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Tabs: the panel is a children slot — without it, Tabs is only the tab row
   - Tabs in Figma (Community file): the panel is a native SLOT named children
   - Figma: 7w45 is the one file of record (owner); 8iTi retired
+  - Rules: one Figma file (7w45), no more mirroring to a second file
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
