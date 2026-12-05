@@ -397,7 +397,6 @@ function DependencyGraph({ initial }: { initial: string }) {
           onChange={setName}
           options={[...rows].sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ value: x.name, label: x.name }))}
         />
-        <a href="/?path=/story/data-dependencies--overview" target="_top" style={{ ...LINK_STYLE, fontSize: 13, paddingBottom: 'var(--helix-spacing-xs)' }}>View all as a table</a>
       </div>
 
       <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
