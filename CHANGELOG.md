@@ -93,7 +93,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([#40](https://github.com/MartaCondeDesign/helixds/pull/40))
+- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([#41](https://github.com/MartaCondeDesign/helixds/pull/41))
+  - Usage graph legend: drop Reading it, more space between the two blocks
+  - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
+  - Usage graph card: square boxes in a row, labels 12px regular gray on one line
+  - Usage graph: boxes side by side with the label under the number; the graph sits in one rounded card
+  - Usage graph: document the card layout; keep the Combobox preview out of main
+  - Usage graph: more space above the legend
+- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([`7d30540`](https://github.com/MartaCondeDesign/helixds/commit/7d30540))
   - Usage graph: drop the icon on Pattern chips and in the legend
   - Usage graph: card boxes in one row, label (Uses / Used by) with its group underneath
   - Usage graph: chip color says what it is, line pattern says how it's related; Patterns → Compositions
