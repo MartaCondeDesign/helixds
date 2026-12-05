@@ -104,7 +104,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — verify:stable: 60 s per story so slow a11y checks don't cascade into random failures (latest commit)
+- 2026-12-05 — Storybook test-runner: retry a failed story once; Input skips invalidAttempt in the controls check (latest commit)
+- 2026-12-05 — verify:stable: 60 s per story so slow a11y checks don't cascade into random failures ([`d8ee164`](https://github.com/MartaCondeDesign/helixds/commit/d8ee164))
 - 2026-12-05 — Merge the already-squashed history of this branch (no file changes) ([`08dedf8`](https://github.com/MartaCondeDesign/helixds/commit/08dedf8))
 - 2026-12-05 — verify:stable runs the test-runner against a static Storybook build, not the dev server ([`47ff174`](https://github.com/MartaCondeDesign/helixds/commit/47ff174))
 - 2026-12-05 — Changelog: keep open PRs' CHANGELOG.md in step with main (#47) ([`2bc47ca`](https://github.com/MartaCondeDesign/helixds/commit/2bc47ca))
