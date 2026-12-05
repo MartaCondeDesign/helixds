@@ -358,7 +358,7 @@ function Stat({ value, label, hint }: { value: number; label: string; hint: stri
   return (
     <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
-      <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{label}</div>
+      <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)', whiteSpace: 'nowrap' }}>{label}</div>
     </div>
   );
 }
@@ -446,7 +446,10 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
-      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 440px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
+      {/* The whole graph sits in one big card, at least as tall as the viewport, so it reads as one figure — the legend is
+          below it, a scroll away. min-height is a per-component characteristic, not a token (CLAUDE.md token policy). */}
+      <div style={{ display: 'grid', alignContent: 'center', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--helix-spacing-xl)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-xl)', background: 'var(--helix-color-fill-page)' }}>
+      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
             {(['instance'] as const).map(kind => (
@@ -483,7 +486,7 @@ function DependencyGraph({ initial }: { initial: string }) {
             <a href={docsHref(r.name)} target="_top" title={`Open ${r.name}'s docs page`} style={{ ...LINK_STYLE, textDecoration: 'none', fontFamily: CHIP_STYLE.fontFamily, fontSize: 22, fontWeight: 700 }}>{r.name}</a>
             <Badge variant={STATUS_VARIANT[r.status] ?? 'neutral'} label={r.status} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-xs)', marginTop: 'var(--helix-spacing-m)' }}>
             {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
             <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
             <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" hint="Used by → Components + Compositions" />
@@ -492,6 +495,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         </div>
 
         <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="Not used by any other component." />
+      </div>
       </div>
 
       {r.impact.length > 0 && (
@@ -510,7 +514,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         rowGap: 'var(--helix-spacing-s)',
         padding: 'var(--helix-spacing-m)',
         margin: 0,
-        marginTop: 'var(--helix-spacing-l)',
+        marginTop: 'var(--helix-spacing-layout-l)',
         border: '1px solid var(--helix-color-border-neutral-light)',
         borderRadius: 'var(--helix-radius-m)',
         fontSize: 13,
@@ -523,7 +527,7 @@ function DependencyGraph({ initial }: { initial: string }) {
           </dt>,
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
-        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>How it’s related — the line</div>
+        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-l)' }}>How it’s related — the line</div>
         {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
             <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
@@ -533,11 +537,6 @@ function DependencyGraph({ initial }: { initial: string }) {
           </dt>,
           <dd key={`${kind}-d`} style={LEGEND_DESC_STYLE}>{capitalize(EDGE[kind].description)}.</dd>,
         ])}
-        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>Reading it</div>
-        <dt style={LEGEND_TERM_STYLE}>(N)</dt>
-        <dd style={LEGEND_DESC_STYLE}>How many times it’s used, shown only when it’s more than once.</dd>
-        <dt style={LEGEND_TERM_STYLE}>Arrows</dt>
-        <dd style={LEGEND_DESC_STYLE}>Every arrow points at the component being used.</dd>
       </dl>
     </div>
   );
