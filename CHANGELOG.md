@@ -113,6 +113,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Figma: audit the Community file too, catch dead toggles and out-of-order variant names
   - Tabs: the panel is a children slot — without it, Tabs is only the tab row
   - Tabs in Figma (Community file): the panel is a native SLOT named children
+  - Figma: 7w45 is the one file of record (owner); 8iTi retired
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
