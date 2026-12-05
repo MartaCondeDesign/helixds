@@ -100,6 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Add changeset for the component dependency graph
   - Add a visual dependency graph to Data/Dependencies
   - Dependency graph: plain impact sentence, no accent border on the card
+  - Dependency graph: drop the "View all as a table" link
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)
