@@ -29,7 +29,7 @@ examples (other components' stories). **Impact** = Used by, direct + indirect. N
 docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
 **Graph** (one component in the middle, what it's used by to the left, what it uses to the right, drawn as curves
 measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
-related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips and group titles show the count in parentheses — `Modal (3)` only when more
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips and group titles show the count in parentheses, outside the chip — `Modal (3)` only when more
 than once, `Subcomponents (1)` always; the center card's 3 boxes, in one row and in the graph's left-to-right order, read Used directly (by components and compositions — a page or pattern renders it itself) · Used indirectly (via another component) · Uses (parts inside it: subcomponents + nested instances + slots); the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).

@@ -298,26 +298,27 @@ const LEGEND_HEADING_STYLE: React.CSSProperties = { gridColumn: '1 / -1', fontSi
 const LEGEND_TERM_STYLE: React.CSSProperties = { margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)', fontWeight: 600, color: 'var(--helix-color-text-neutral)' };
 const LEGEND_DESC_STYLE: React.CSSProperties = { margin: 0, color: 'var(--helix-color-text-neutral-light)' };
 
+/** The chip, with its count (N) outside it, after the name — the ref is on the pair, so a line starts after the count. */
 function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => void; refFor: (el: HTMLElement | null) => void }) {
-  const content = (
-    <>
-      <span>{node.name}</span>
-      {node.note && <span>{node.note}</span>}
-    </>
-  );
   const style: React.CSSProperties = { ...CHIP_STYLE, background: NODE_TYPE[typeOf(node.kind)].color, borderColor: NODE_TYPE[typeOf(node.kind)].color };
-  if (!node.link) return <span ref={refFor} title={node.detail} style={style}>{content}</span>;
+  const chip = !node.link
+    ? <span title={node.detail} style={style}>{node.name}</span>
+    : (
+      <a
+        href={graphHref(node.name)}
+        target="_top"
+        title={`Show what ${node.name} uses and is used by${node.detail ? ` (${node.detail})` : ''}`}
+        style={style}
+        onClick={e => { e.preventDefault(); onPick(node.name); }}
+      >
+        {node.name}
+      </a>
+    );
   return (
-    <a
-      ref={refFor}
-      href={graphHref(node.name)}
-      target="_top"
-      title={`Show what ${node.name} uses and is used by${node.detail ? ` (${node.detail})` : ''}`}
-      style={style}
-      onClick={e => { e.preventDefault(); onPick(node.name); }}
-    >
-      {content}
-    </a>
+    <span ref={refFor} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+      {chip}
+      {node.note && <span style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
+    </span>
   );
 }
 
@@ -397,7 +398,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         const y = b.top - origin.top + b.height / 2;
         if (side === 'left') {
           // Whoever uses it → the card: the arrow lands on the card.
-          const x1 = b.right - origin.left, x2 = c.left - origin.left - 6, k = (x2 - x1) / 2;
+          const x1 = b.right - origin.left + 6, x2 = c.left - origin.left - 6, k = (x2 - x1) / 2;
           next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${y} C ${x1 + k} ${y}, ${x2 - k} ${cy}, ${x2} ${cy}` });
         } else {
           // The card → what it uses: the arrow lands on the chip.
