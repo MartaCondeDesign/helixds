@@ -96,6 +96,23 @@
       "disabled",
       "label"
     ],
+    "Combobox": [
+      "value",
+      "invalid",
+      "disabled",
+      "fullWidth",
+      "hideLabel",
+      "options",
+      "label",
+      "placeholder",
+      "defaultValue",
+      "onChange",
+      "description",
+      "errorMessage",
+      "required",
+      "id",
+      "name"
+    ],
     "FAB": [
       "actions",
       "expanded",

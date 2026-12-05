@@ -36,6 +36,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 ### Added
 
 - 2026-12-05 — Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl) ([`1da88f3`](https://github.com/MartaCondeDesign/helixds/commit/1da88f3))
+- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
+  - Add Combobox and use it as the Usage graph picker
+  - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
+  - Contract, types, doc, stories with a keyboard play test, eval prompt, form-field pattern in figma-conversion.json
+  - Data/Usage: the component picker is now the Combobox (no native datalist, which opened to the side in Safari)
+  - Regenerate figma-map with Combobox's beta status
 - 2026-12-05 — Add Popover and Tabs components and close their archetype gaps ([`d61bc92`](https://github.com/MartaCondeDesign/helixds/commit/d61bc92))
 - 2026-12-05 — Add archetype playbooks: one decision guide per component family ([`aa4bf8b`](https://github.com/MartaCondeDesign/helixds/commit/aa4bf8b))
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
@@ -96,9 +102,44 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Popover and Tabs stable: mirrored to the Community Figma file (latest commit)
+- 2026-12-05 — Merge remote-tracking branch 'origin/main' into claude/admiring-rubin-cogor2 (latest commit)
+- 2026-12-05 — Popover and Tabs stable: mirrored to the Community Figma file ([`eda9d6a`](https://github.com/MartaCondeDesign/helixds/commit/eda9d6a))
 - 2026-12-05 — Popover and Tabs in Figma: audit passed, sync recorded ([`2ef2971`](https://github.com/MartaCondeDesign/helixds/commit/2ef2971))
 - 2026-12-05 — Regenerate figma-map with Popover and Tabs ([`b4a37b8`](https://github.com/MartaCondeDesign/helixds/commit/b4a37b8))
+- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
+  - Usage graph legend: drop Reading it, more space between the two blocks
+  - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
+  - Usage graph card: square boxes in a row, labels 12px regular gray on one line
+  - Usage graph: boxes side by side with the label under the number; the graph sits in one rounded card
+  - Usage graph: document the card layout; keep the Combobox preview out of main
+  - Usage graph: more space above the legend
+  - Usage graph: the graph card fills the viewport, the legend is a scroll away
+- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([`7d30540`](https://github.com/MartaCondeDesign/helixds/commit/7d30540))
+  - Usage graph: drop the icon on Pattern chips and in the legend
+  - Usage graph: card boxes in one row, label (Uses / Used by) with its group underneath
+  - Usage graph: chip color says what it is, line pattern says how it's related; Patterns → Compositions
+  - Usage graph: chips filled with their type's color — new chart.series-1/8/9-light tokens
+  - Usage graph: three line kinds only — instance, slot, example; the chip's color says what it is
+  - Usage graph: Used by on the left, counts in parentheses, self-explanatory card boxes
+  - Usage graph card: three boxes, compositions count as Used directly
+  - Usage graph: count outside the chip
+  - Usage graph card: boxes show the label only
+  - Usage graph: no count on group titles
+  - Usage graph: Uses on the left, Used by on the right
+- 2026-12-05 — Usage page: Uses / Used by, colored relationships, card mirrors Used by, searchable picker (#39) ([`0cdbdb3`](https://github.com/MartaCondeDesign/helixds/commit/0cdbdb3))
+  - Dependency graph: legend as a term/description list with each line's dot, chips show only ×N
+  - Usage page: Uses / Used by vocabulary, 4 stat boxes, open arrowheads, searchable component picker
+  - Usage graph: drop the divider under each group title
+  - Usage graph: one solid color per relationship, card mirrors Used by's groups
+  - eslint-plugin: rebuild data for the new chart tokens
+- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([`fc34f98`](https://github.com/MartaCondeDesign/helixds/commit/fc34f98))
+  - Add component dependency graph to the manifest
+  - Show the dependency graph in the MCP and in Storybook
+  - Warn which components a change reaches (check:impact)
+  - Add changeset for the component dependency graph
+  - Add a visual dependency graph to Data/Dependencies
+  - Dependency graph: plain impact sentence, no accent border on the card
+  - Dependency graph: drop the "View all as a table" link
 - 2026-12-05 — Archetypes: fix gap references and add the four remaining playbooks ([`1dfe061`](https://github.com/MartaCondeDesign/helixds/commit/1dfe061))
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)

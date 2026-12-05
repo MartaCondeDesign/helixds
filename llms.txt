@@ -34,6 +34,7 @@ contracts/manifest.json on every commit.
 - CheckboxGroup (core) — Lets users choose zero or more options from a small, visible set of independent choices.
 - Chip (core) — Represents a compact selectable label for filters, categories, or short choices.
 - ChipGroup (core) — Shows a small set of related chips side by side — categories, tags or applied filters — as one labelled group.
+- Combobox (core) — Lets users find and choose a single value from a long list by typing to filter it.
 - FAB (core) — A single, prominent floating action reachable from anywhere in the current view — optionally expanding into 1-3 closely related actions via a speed-dial.
 - Icon (core) — Communicates meaning, action, or status through a recognizable visual symbol.
 - IconButton (core) — Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control.

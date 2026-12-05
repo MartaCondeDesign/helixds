@@ -21,6 +21,19 @@ component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running).
 
+**`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
+(owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
+Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
+**Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
+examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
+docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
+**Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
+measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; a chip shows how many times it's used in parentheses, outside the chip — `Modal (3)`, only when more
+than once; group titles carry no count; the center card's 3 boxes, in one row and in the graph's left-to-right order, read Uses (subcomponents + nested instances + slots) · Used directly (components and compositions — a page or pattern renders it itself) · Used indirectly (through another component), the number with its label right under it (12px regular, text-neutral-light, one line), the groups they count in the box's tooltip; the whole graph sits in one rounded, bordered card at least as tall as the viewport (the legend is a scroll away); the picker is Helix's
+`Combobox` (type to filter, the list opens below); clicking a component moves the graph to it; its `component` arg picks the
+starting one).
+
 **`contracts/figma-sync.json`** tracks, per component, whether it's modeled in the Figma file, whether its
 variants match the code, and whether its Figma variable bindings match `component.*` tokens — surfaced in
 Storybook only as the Status page's Figma column (there is no dedicated Figma Sync story/page; it was

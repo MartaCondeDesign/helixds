@@ -44,7 +44,7 @@ const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 /** Innermost `selector { body }` rules targeting any of the given parts, normalized. */
-function cssRulesFor(css: string, parts: string[]): string[] {
+export function cssRulesFor(css: string, parts: string[]): string[] {
   const clean = stripComments(css);
   const out: string[] = [];
   for (const m of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -71,7 +71,7 @@ function asCss(node: any): any {
   return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, asCss(v)]));
 }
 
-function tokensFor(json: string | null, name: string): string {
+export function tokensFor(json: string | null, name: string): string {
   if (!json) return '';
   const key = name.charAt(0).toLowerCase() + name.slice(1);
   return JSON.stringify(asCss(JSON.parse(json).component?.[key] ?? null));
@@ -81,7 +81,7 @@ function tokensFor(json: string | null, name: string): string {
 const NON_VISUAL = (name: string) => /^on[A-Z]/.test(name) || name.startsWith('aria-') || ['className', 'id', 'name', 'ref', 'style', 'value', 'defaultValue', 'invalidAttempt'].includes(name);
 
 /** Visual shape of the contract — prop names/types/defaults, part names, sizing, state names. Prose ignored. */
-function contractVisual(json: string | null): string {
+export function contractVisual(json: string | null): string {
   if (!json) return '';
   const c = JSON.parse(json);
   return JSON.stringify({
@@ -93,7 +93,7 @@ function contractVisual(json: string | null): string {
 }
 
 /** Visual prop signatures from a {Name}.types.ts — `name?: type` per line, non-visual props dropped. */
-function typesVisual(src: string | null): string {
+export function typesVisual(src: string | null): string {
   if (src === null) return '';
   const sigs = [...stripComments(src).matchAll(/^\s*'?([A-Za-z-]+)'?(\?)?:\s*([^;]+);/gm)]
     .filter(m => !NON_VISUAL(m[1]!))

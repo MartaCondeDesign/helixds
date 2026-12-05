@@ -1,0 +1,367 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Combobox",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Lets users find and choose a single value from a long list by typing to filter it.",
+  "import": "import { Combobox } from '@helixds/react';",
+  "archetype": "form-selection",
+  "neverUseFor": [
+    "A short list (about 7 options or fewer) - use Select or RadioGroup",
+    "Free-form text entry, or a value that isn't one of the options - use Input",
+    "Multiple simultaneous selections - use MultiSelect"
+  ],
+  "rationale": "Combobox is Select's field with a real <input> as the trigger, filtering Menu's listbox as the user types (ADR-025, on ADR-013). It shares Select's tokens and its one 32px height so both read as the same field; a search icon always marks it as searchable.",
+  "governance": {
+    "mayExtendLocally": [
+      "Provide the options, label, placeholder and helper text",
+      "Control the value and validation from product logic"
+    ],
+    "mustEscalateToDS": [
+      "Adding a size prop or new heights",
+      "Async loading, grouped options, multi-select or free-text values",
+      "Changing the matching rule or the combobox/listbox keyboard model"
+    ]
+  },
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus"
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "description": "The chosen value fails validation.",
+        "aria": "aria-invalid='true'"
+      },
+      {
+        "name": "disabled",
+        "description": "The field is non-interactive.",
+        "aria": "disabled (native)"
+      },
+      {
+        "name": "required",
+        "description": "The field must have a value before form submission.",
+        "aria": "aria-required='true'"
+      },
+      {
+        "name": "open",
+        "description": "The filtered listbox is showing.",
+        "aria": "aria-expanded='true'/'false' on the input"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "combobox-root",
+      "element": "div",
+      "description": "Layout wrapper for label, field and messages (Select's spacing: 8px between them)."
+    },
+    {
+      "part": "combobox-label",
+      "element": "label",
+      "description": "Accessible label. Always rendered - visible or sr-only. Disabled: dims to text.disabled with the rest of the text."
+    },
+    {
+      "part": "combobox-required",
+      "element": "span",
+      "optional": true,
+      "description": "The required indicator (*) inside the label - shown by `required`."
+    },
+    {
+      "part": "combobox-wrapper",
+      "element": "div",
+      "description": "Positions the input with its search icon and chevron."
+    },
+    {
+      "part": "combobox-icon",
+      "element": "slot",
+      "description": "Leading search icon, always shown (ADR-025): marks the field as searchable. 16px, Select's icon color."
+    },
+    {
+      "part": "combobox-input",
+      "element": "input",
+      "description": "The visible field, a native <input> with role=combobox. Real DOM focus stays here; aria-activedescendant points at the highlighted option of the portaled Menu."
+    },
+    {
+      "part": "combobox-chevron",
+      "element": "slot",
+      "optional": true,
+      "description": "Trailing chevron. Flips while open, same scaleY treatment as Select's."
+    },
+    {
+      "part": "combobox-description",
+      "element": "span",
+      "optional": true,
+      "description": "Helper text below the field."
+    },
+    {
+      "part": "combobox-error",
+      "element": "span",
+      "optional": true,
+      "description": "Error text shown when invalid=true."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible or screen-reader-only label. Required for a11y."
+    },
+    {
+      "name": "options",
+      "type": "ComboboxOption[]",
+      "required": true,
+      "description": "The options to search and pick from. Each option: { value, label, disabled? }. Typing filters them by label (case-insensitive, contains)."
+    },
+    {
+      "name": "value",
+      "type": "string | undefined",
+      "description": "Controlled selected value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | undefined",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void | undefined",
+      "description": "Value change handler."
+    },
+    {
+      "name": "placeholder",
+      "type": "string | undefined",
+      "description": "Hint shown in the empty field before anything is typed or chosen."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Helper text shown below the field."
+    },
+    {
+      "name": "errorMessage",
+      "type": "string | undefined",
+      "description": "Error text shown when invalid=true."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows error styling and message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Non-interactive state."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks field as required. Enforced natively: an invisible form input carries the value, so an empty required Combobox blocks form submit like a native field."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Expands to container width."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually but keeps it accessible."
+    },
+    {
+      "name": "id",
+      "type": "string | undefined",
+      "description": "Optional field id override."
+    },
+    {
+      "name": "name",
+      "type": "string | undefined",
+      "description": "Native form field name."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "fixed",
+      "values": {
+        "default": 32
+      },
+      "unit": "px",
+      "note": "One fixed size only, deliberately — no size prop. Matches semantic.size.m, Select's height, the same height Input/Textarea's own 'm' field uses, so a Combobox field and its Menu items read as one continuous, aligned scale (see ADR-013's amendment)."
+    },
+    "width": {
+      "default": "fixed",
+      "value": 320,
+      "unit": "px",
+      "modes": {
+        "fixed": "320px — every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.",
+        "fill": "fullWidth=true: 100% of the container (Figma: drawn at 600px, the field and its popup on Fill so they stretch)."
+      },
+      "exceptions": "A field that must be narrower (a number stepper, a short code) says so here, with its width and why — the only way off 320px."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "combobox on a native <input> (WAI-ARIA editable combobox with list autocomplete, aria-autocomplete=list) + the Menu listbox popup - see ADR-025.",
+    "keyboardNav": [
+      "Typing - filters the options and opens the menu, highlighting the first match",
+      "Arrow Up/Down - opens the menu, or moves the highlighted option while open",
+      "Enter - confirms the highlighted option while open",
+      "Escape - closes the menu and puts the chosen option's label back",
+      "Tab - move focus (closes the menu first and puts the chosen option's label back)"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (AA)",
+      "2.1.1 Keyboard",
+      "2.4.7 Focus Visible",
+      "4.1.2 Name Role Value"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "Menu"
+      ],
+      "focus": [
+        {
+          "part": "combobox-wrapper",
+          "when": ":focus",
+          "border-color": "var(--helix-select-border-hover)"
+        },
+        {
+          "part": "combobox-input",
+          "when": ":focus",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent)",
+          "border-color": "var(--helix-select-border-focus)"
+        }
+      ],
+      "aria": {
+        "combobox-icon": {
+          "aria-hidden": [
+            "true"
+          ]
+        },
+        "combobox-input": {
+          "role": [
+            "combobox"
+          ],
+          "aria-autocomplete": [
+            "list"
+          ],
+          "aria-expanded": [
+            "false",
+            "true"
+          ],
+          "aria-controls": [
+            "(id)"
+          ],
+          "aria-activedescendant": [
+            "(id)"
+          ],
+          "aria-invalid": [
+            "true"
+          ],
+          "aria-describedby": [
+            "(id)"
+          ],
+          "aria-required": [
+            "true"
+          ]
+        },
+        "combobox-chevron": {
+          "aria-hidden": [
+            "true"
+          ]
+        },
+        "combobox-error": {
+          "role": [
+            "alert"
+          ]
+        },
+        "combobox-required": {
+          "aria-hidden": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "combobox \"Country\": Spain",
+        "combobox \"Country\"",
+        "combobox \"Country\" [disabled]: Spain",
+        "combobox \"Country\" [expanded]: land",
+        "combobox \"Country\" [invalid]"
+      ],
+      "contrast": {
+        "combobox-label": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "combobox-input": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "combobox-error": {
+          "light": "6.47:1 — #b91c1c on #ffffff",
+          "dark": "12.65:1 — #fecdd3 on #0f172a"
+        },
+        "combobox-description": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        }
+      },
+      "targetSize": {
+        "combobox-input": "smallest 320×32 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "pass",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-05"
+    }
+  }
+}

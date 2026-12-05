@@ -20,7 +20,14 @@ type ManifestEntry = {
   version: string;
   purpose: string;
   contract: string;
+  // Who uses whom (scripts/component-dependencies.ts). Optional: a manifest from an older @helixds/react has none.
+  dependsOn?: { instances: Edge[]; slots: SlotEdge[]; examples: Edge[] };
+  dependents?: { instances: Edge[]; slots: SlotEdge[]; examples: Edge[]; compositions: Array<{ title: string; count: number }> };
+  subcomponents?: string[];
+  impact?: string[];
 };
+type Edge = { component: string; count: number };
+type SlotEdge = { component: string; props: string[] };
 type Manifest = { components: ManifestEntry[] };
 type Contract = {
   name: string;
@@ -65,9 +72,31 @@ export function listComponents(status?: string) {
     }));
 }
 
+/**
+ * The dependency graph of one component, shaped for an agent about to use or change it: what it renders,
+ * what renders it, and — the point — every component a change to it reaches (`impact`), so a change to Icon
+ * isn't made as if Button, Modal and 19 others didn't render it. `null` when the manifest has no graph.
+ */
+function dependenciesOf(entry: ManifestEntry) {
+  if (!entry.dependsOn || !entry.dependents) return null;
+  const uniq = (list: string[]) => [...new Set(list)].sort((a, b) => a.localeCompare(b));
+  const impact = entry.impact ?? [];
+  return {
+    uses: uniq([...entry.dependsOn.instances, ...entry.dependsOn.slots].map(e => e.component)),
+    usedBy: uniq([...entry.dependents.instances, ...entry.dependents.slots].map(e => e.component)),
+    subcomponents: entry.subcomponents ?? [],
+    usedInPages: entry.dependents.compositions.map(c => c.title),
+    impact,
+    note: impact.length
+      ? `Changing ${entry.name} can change how these ${impact.length} components render — check them too; a stable one drops to beta until it is re-verified (ADR-018).`
+      : `No other Helix component renders ${entry.name}: a change to it stays inside it.`,
+  };
+}
+
 export function getComponent(name: string) {
-  const entry = manifest().components.find(component => component.name.toLowerCase() === name.toLowerCase());
-  if (!entry) return undefined;
+  const found = manifest().components.find(component => component.name.toLowerCase() === name.toLowerCase());
+  if (!found) return undefined;
+  const { dependsOn: _d, dependents: _r, subcomponents: _s, impact: _i, ...entry } = found;
   const contract = readJson<Contract>(sources().contract(entry.contract));
   return {
     ...entry,
@@ -80,6 +109,7 @@ export function getComponent(name: string) {
     states: contract.states ?? {},
     tokenPolicy: contract.tokenPolicy ?? {},
     accessibility: contract.a11y ?? {},
+    dependencies: dependenciesOf(found),
     suggestedNext: [...(entry.archetype && archetypeFile(entry.archetype) ? [`pnpm helix archetype ${entry.archetype} --json`] : []), `pnpm helix pattern search-filter --json`, `pnpm helix token color.fill.primary-interactive-default --json`],
   };
 }

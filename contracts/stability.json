@@ -692,6 +692,57 @@
       }
     },
     {
+      "name": "Combobox",
+      "category": "core",
+      "previousStatus": "beta",
+      "status": "beta",
+      "inFigma": false,
+      "figma": {
+        "state": "missing",
+        "details": [
+          "Not in Figma yet — done on request"
+        ]
+      },
+      "checks": {
+        "contract": {
+          "pass": true,
+          "details": []
+        },
+        "types": {
+          "pass": true,
+          "details": []
+        },
+        "tokens": {
+          "pass": true,
+          "details": []
+        },
+        "stories": {
+          "pass": true,
+          "details": []
+        },
+        "keyboard": {
+          "pass": true,
+          "details": []
+        },
+        "contrast": {
+          "pass": true,
+          "details": []
+        },
+        "motion": {
+          "pass": true,
+          "details": []
+        },
+        "eval": {
+          "pass": true,
+          "details": []
+        }
+      },
+      "reviews": {
+        "human": null,
+        "ai": null
+      }
+    },
+    {
       "name": "FAB",
       "category": "core",
       "previousStatus": "stable",
