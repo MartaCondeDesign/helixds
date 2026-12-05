@@ -96,7 +96,11 @@ if (!skipBrowser) {
   // test-runner doesn't forward jest's --outputFile (it's read as a test path pattern instead), so
   // --json prints the report to stdout — capture it and write jest.json ourselves.
   const run = spawnSync('npx', ['test-storybook', '--url', sbUrl, '--json',
-    'stories/Components', 'stories/Layout', '--maxWorkers=4'],
+    // 60 s per story: the a11y checks (axe light + dark, focus, targets) plus the controls check take 5–15 s,
+    // and on a loaded machine Jest's default 15 s cut stories off mid-check. A story cut off leaves its
+    // page.evaluate running while the runner moves to the next story, so the next one fails too ("Execution
+    // context was destroyed", "Axe is already running") — the random keyboard failures.
+    'stories/Components', 'stories/Layout', '--maxWorkers=4', '--testTimeout=60000'],
     { cwd: sbDir, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   const report = (run.stdout ?? '').split('\n').find(l => l.startsWith('{"num'));
   if (report) fs.writeFileSync(jestJson, report);
