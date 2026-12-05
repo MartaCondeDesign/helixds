@@ -37,6 +37,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([#42](https://github.com/MartaCondeDesign/helixds/pull/42))
   - Add Combobox and use it as the Usage graph picker
+  - Regenerate figma-map with Combobox's beta status
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 - 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
 - 2026-10-11 — feat(a11y): visible focus, target size and reflow checks — and the bugs they found ([`8d9d236`](https://github.com/MartaCondeDesign/helixds/commit/8d9d236))
