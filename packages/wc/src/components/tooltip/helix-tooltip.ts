@@ -7,7 +7,7 @@ const EDGE_GUTTER = 8;
 let idCounter = 0;
 
 /**
- * `<helix-tooltip>` — pilot Web Components equivalent of `@helixds/react`'s `Tooltip` (ADR-008/009,
+ * `<helix-tooltip>` — pilot Web Components equivalent of `@helixds/react`'s `Tooltip` (the Tooltip contract,
  * ported per ADR-015). The hardest of the four piloted components: no native HTML equivalent, and a
  * real Shadow DOM accessibility problem to solve, not just a styling port.
  *
@@ -170,7 +170,7 @@ export class HelixTooltip extends LitElement {
     trigger?.setAttribute('aria-describedby', this.uid);
   }
 
-  // Flip + cross-axis clamp — direct port of Tooltip.tsx's useAutoPlacement (ADR-009).
+  // Flip + cross-axis clamp — direct port of Tooltip.tsx's useAutoPlacement (the Tooltip contract).
   private _recalculate() {
     const trigger = this.querySelector(':scope > :not([slot])') as HTMLElement | null;
     if (!trigger || !this.contentEl) return;

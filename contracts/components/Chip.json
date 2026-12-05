@@ -5,13 +5,14 @@
   "status": "stable",
   "purpose": "Represents a compact selectable label for filters, categories, or short choices.",
   "import": "import { Chip } from '@helixds/react';",
+  "archetype": "feedback-status",
   "neverUseFor": [
     "Primary page actions — use Button instead",
     "Long text labels — chips are compact by design",
     "Destructive confirmation flows — use a Button pair instead"
   ],
 
-  "rationale": "Chip uses a local density model (s 24px / m 32px) instead of the control ladder so a Chip s sits exactly 4px inside a 32px field like MultiSelect (ADR-019). Its off-scale 6px icon gap is split into 4px + 2px scale tokens, and it renders as a real button so Enter/Space activation is native.",
+  "rationale": "Chip uses a local density model (s 24px / m 32px) instead of the control ladder so a Chip s sits exactly 4px inside a 32px field like MultiSelect (see MultiSelect's contract rationale). Its off-scale 6px icon gap is split into 4px + 2px scale tokens, and it renders as a real button so Enter/Space activation is native.",
 
   "governance": {
     "mayExtendLocally": [
@@ -142,7 +143,7 @@
         "m": 32
       },
       "unit": "px",
-      "note": "Chip uses a local density model; this does not redefine the global scale. s = 24px (semantic.size.s, was 28px until 2026-10-01): same height as Badge s and the control ladder's s, and it sits 4px inside a 32px field (MultiSelect, ADR-019)."
+      "note": "Chip uses a local density model; this does not redefine the global scale. s = 24px (semantic.size.s, was 28px until 2026-10-01): same height as Badge s and the control ladder's s, and it sits 4px inside a 32px field (MultiSelect, see MultiSelect's contract rationale)."
     },
     "width": {
       "default": "hug",

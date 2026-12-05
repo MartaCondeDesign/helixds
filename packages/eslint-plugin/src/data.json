@@ -330,6 +330,16 @@
       "actions",
       "className"
     ],
+    "Popover": [
+      "label",
+      "children",
+      "trigger",
+      "placement",
+      "expanded",
+      "defaultExpanded",
+      "onExpandedChange",
+      "className"
+    ],
     "RadioButton": [
       "label",
       "name",
@@ -416,6 +426,14 @@
     ],
     "Table": [
       "children",
+      "className"
+    ],
+    "Tabs": [
+      "label",
+      "options",
+      "value",
+      "defaultValue",
+      "onChange",
       "className"
     ],
     "Textarea": [
@@ -819,6 +837,10 @@
     "PageHeaderDoc",
     "PageHeaderLevel",
     "PageHeaderProps",
+    "Popover",
+    "PopoverDoc",
+    "PopoverPlacement",
+    "PopoverProps",
     "RadioButton",
     "RadioButtonDoc",
     "RadioButtonProps",
@@ -858,6 +880,10 @@
     "TableRow",
     "TableRowProps",
     "TableSectionProps",
+    "Tabs",
+    "TabsDoc",
+    "TabsOption",
+    "TabsProps",
     "Textarea",
     "TextareaDoc",
     "TextareaProps",

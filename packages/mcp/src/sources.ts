@@ -2,9 +2,9 @@
  * Where Helix's data lives — the one place that knows, so the query library and the compiler don't.
  *
  *   repo       the server runs from a Helix checkout (src/ via tsx, or dist/ built there): the sources
- *              themselves — contracts/, .ai/maps/patterns/, packages/tokens, packages/core/src.
+ *              themselves — contracts/, .ai/maps/patterns/, .ai/maps/archetypes/, packages/tokens, packages/core/src.
  *   installed  anywhere else (`npx @helixds/mcp` in an app): what @helixds/react and @helixds/tokens ship —
- *              dist/contracts, dist/patterns, dist/index.d.ts; dist/tokens.json, dist/helix.css. Resolved
+ *              dist/contracts, dist/patterns, dist/archetypes, dist/index.d.ts; dist/tokens.json, dist/helix.css. Resolved
  *              from the project the agent works in first (the version its code is checked against), then
  *              from this package's own dependencies.
  */
@@ -20,6 +20,9 @@ export interface HelixSources {
   patterns: string;
   /** How a pattern's `source` is shown to the agent. */
   patternSource: (file: string) => string;
+  /** Archetype playbooks: one family of components compared in a decision tree. */
+  archetypes: string;
+  archetypeSource: (file: string) => string;
   tokensJson: string;
   helixCss: string;
   /** What `@helixds/react` type-checks against: core's src/index.ts, or the shipped dist/index.d.ts. */
@@ -56,6 +59,8 @@ function repoSources(): HelixSources {
     contract: manifestPath => path.join(repoRoot, manifestPath),
     patterns: path.join(repoRoot, '.ai/maps/patterns'),
     patternSource: file => `.ai/maps/patterns/${file}`,
+    archetypes: path.join(repoRoot, '.ai/maps/archetypes'),
+    archetypeSource: file => `.ai/maps/archetypes/${file}`,
     tokensJson: path.join(repoRoot, 'packages/tokens/src/tokens.json'),
     helixCss: path.join(repoRoot, 'packages/tokens/dist/helix.css'),
     coreTypes: path.join(core, 'src/index.ts'),
@@ -78,6 +83,8 @@ function installedSources(): HelixSources {
     contract: manifestPath => path.join(dist, 'contracts', path.basename(manifestPath)),
     patterns: path.join(dist, 'patterns'),
     patternSource: file => `node_modules/@helixds/react/dist/patterns/${file}`,
+    archetypes: path.join(dist, 'archetypes'),
+    archetypeSource: file => `node_modules/@helixds/react/dist/archetypes/${file}`,
     tokensJson: path.join(tokens, 'dist/tokens.json'),
     helixCss: path.join(tokens, 'dist/helix.css'),
     coreTypes: path.join(dist, 'index.d.ts'),

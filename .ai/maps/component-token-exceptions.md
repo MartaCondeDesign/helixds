@@ -79,8 +79,8 @@ table below for each.
 **Modal.overlay (formerly Dialog.overlay) — resolved 2026-09-24:** it used to be a raw
 `rgba(15,23,42,0.6)` literal. It now aliases `semantic.color.fill.overlay` (the token that existed for exactly
 this role, previously unused) and the 60% is `component.modal.overlay-opacity`, applied with `color-mix()`
-in `globals.css` — same rendered color, now token-driven. Only the opacity remains a Modal-local ✅ ADR-010
-exception (see ADR-010's "Backdrop" note).
+in `globals.css` — same rendered color, now token-driven. Only the opacity remains a Modal-local ✅ Modal contract
+exception (see Modal's contract rationale).
 
 **The 5 columns:**
 
@@ -155,56 +155,56 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 
 <!-- AUTO:ASCII_TABLE -->
 ```
-+--------------+--------------------------+------+----------------------+-----------------------------------+
-| Component    | Type                     | Size | Proposed Token       | Proposed Value                    |
-+==============+==========================+======+======================+===================================+
-+-------------------------------------------------- COLOR --------------------------------------------------+
-| Modal        | overlay-opacity          | --   | ✅ ADR-010 exception | 0.6                               |
-+--------------+--------------------------+------+----------------------+-----------------------------------+
-+------------------------------------------------- MOTION --------------------------------------------------+
-| Accordion    | duration-chevron         | --   | ✅ ADR-016 exception | 250ms                             |
-| Accordion    | duration-collapse        | --   | ✅ ADR-016 exception | 250ms                             |
-| Accordion    | duration-expand          | --   | ✅ ADR-016 exception | 250ms                             |
-| Chart        | duration-update          | --   | ✅ ADR-021 exception | 400ms                             |
-| Illustration | motion.duration-emphasis | --   | ✅ ADR-024 exception | 500ms                             |
-| Illustration | motion.duration-enter    | --   | ✅ ADR-024 exception | 450ms                             |
-| Illustration | motion.duration-recolor  | --   | ✅ ADR-024 exception | 600ms                             |
-| Modal        | duration-close           | --   | ✅ ADR-010 exception | 150ms                             |
-| Modal        | duration-open            | --   | ✅ ADR-010 exception | 250ms                             |
-| SidePanel    | duration-close           | --   | ✅ ADR-010 exception | 350ms                             |
-| SidePanel    | duration-open            | --   | ✅ ADR-010 exception | 400ms                             |
-| Toast        | durationClose            | --   | ✅ ADR-011 exception | 250ms                             |
-| Toast        | durationOpen             | --   | ✅ ADR-011 exception | 350ms                             |
-| Tooltip      | duration-in              | --   | ✅ ADR-008 exception | 150ms                             |
-| Tooltip      | duration-out             | --   | ✅ ADR-008 exception | 50ms                              |
-+--------------+--------------------------+------+----------------------+-----------------------------------+
-+------------------------------------------------- SPACING -------------------------------------------------+
-| Menu         | gap                      | --   | ✅ ADR-013 exception | 2px                               |
-+--------------+--------------------------+------+----------------------+-----------------------------------+
-+-------------------------------------------------- SIZE ---------------------------------------------------+
-| Badge        | height                   | xs   | ✅ ADR-004 exception | 20px                              |
-| Fab          | action.height            | --   | ✅ ADR-004 exception | 36px                              |
-| Switch       | height                   | m    | ✅ ADR-004 exception | 20px                              |
-+--------------+--------------------------+------+----------------------+-----------------------------------+
-+-------------------------------------------------- OTHER --------------------------------------------------+
-| Button       | swap-scale               | --   | ✅ ADR-007 exception | 0.25                              |
-| Chart        | area-opacity             | --   | ✅ ADR-021 exception | 0.15                              |
-| Illustration | motion.easing-draw       | --   | ✅ ADR-024 exception | cubic-bezier(0.65, 0, 0.35, 1)    |
-| Illustration | motion.easing-emphasis   | --   | ✅ ADR-024 exception | cubic-bezier(0.34, 1.56, 0.64, 1) |
-| Illustration | motion.easing-exit       | --   | ✅ ADR-024 exception | cubic-bezier(0.77, 0, 0.175, 1)   |
-| Illustration | motion.hold              | --   | ✅ ADR-024 exception | 2200ms                            |
-| Input        | shake.distance           | --   | ✅ ADR-007 exception | 6px                               |
-| Input        | shake.dur-b              | --   | ✅ ADR-007 exception | 60ms                              |
-| Menu         | scale-enter              | --   | ✅ ADR-013 exception | 0.97                              |
-| Menu         | scale-exit               | --   | ✅ ADR-013 exception | 0.99                              |
-| Modal        | scale-enter              | --   | ✅ ADR-010 exception | 0.96                              |
-| Toast        | autoDismissMs            | --   | ✅ ADR-011 exception | 4000ms                            |
-| Toast        | depthFade                | --   | ✅ ADR-011 exception | 0.4                               |
-| Toast        | depthScale               | --   | ✅ ADR-011 exception | 0.06                              |
-| Toast        | rise                     | --   | ✅ ADR-011 exception | 80px                              |
-| Toast        | scaleEnter               | --   | ✅ ADR-011 exception | 0.97                              |
-| Tooltip      | delay                    | --   | ✅ ADR-008 exception | 500ms                             |
-| Tooltip      | scale-enter              | --   | ✅ ADR-008 exception | 0.98                              |
-+--------------+--------------------------+------+----------------------+-----------------------------------+
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
+| Component    | Type                     | Size | Proposed Token                  | Proposed Value                    |
++==============+==========================+======+=================================+===================================+
++------------------------------------------------------- COLOR --------------------------------------------------------+
+| Modal        | overlay-opacity          | --   | ✅ Modal contract exception     | 0.6                               |
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
++------------------------------------------------------- MOTION -------------------------------------------------------+
+| Accordion    | duration-chevron         | --   | ✅ Accordion contract exception | 250ms                             |
+| Accordion    | duration-collapse        | --   | ✅ Accordion contract exception | 250ms                             |
+| Accordion    | duration-expand          | --   | ✅ Accordion contract exception | 250ms                             |
+| Chart        | duration-update          | --   | ✅ ADR-021 exception            | 400ms                             |
+| Illustration | motion.duration-emphasis | --   | ✅ ADR-024 exception            | 500ms                             |
+| Illustration | motion.duration-enter    | --   | ✅ ADR-024 exception            | 450ms                             |
+| Illustration | motion.duration-recolor  | --   | ✅ ADR-024 exception            | 600ms                             |
+| Modal        | duration-close           | --   | ✅ Modal contract exception     | 150ms                             |
+| Modal        | duration-open            | --   | ✅ Modal contract exception     | 250ms                             |
+| SidePanel    | duration-close           | --   | ✅ Modal contract exception     | 350ms                             |
+| SidePanel    | duration-open            | --   | ✅ Modal contract exception     | 400ms                             |
+| Toast        | durationClose            | --   | ✅ Toast contract exception     | 250ms                             |
+| Toast        | durationOpen             | --   | ✅ Toast contract exception     | 350ms                             |
+| Tooltip      | duration-in              | --   | ✅ Tooltip contract exception   | 150ms                             |
+| Tooltip      | duration-out             | --   | ✅ Tooltip contract exception   | 50ms                              |
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
++------------------------------------------------------ SPACING -------------------------------------------------------+
+| Menu         | gap                      | --   | ✅ Menu contract exception      | 2px                               |
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
++-------------------------------------------------------- SIZE --------------------------------------------------------+
+| Badge        | height                   | xs   | ✅ ADR-004 exception            | 20px                              |
+| Fab          | action.height            | --   | ✅ ADR-004 exception            | 36px                              |
+| Switch       | height                   | m    | ✅ ADR-004 exception            | 20px                              |
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
++------------------------------------------------------- OTHER --------------------------------------------------------+
+| Button       | swap-scale               | --   | ✅ ADR-007 exception            | 0.25                              |
+| Chart        | area-opacity             | --   | ✅ ADR-021 exception            | 0.15                              |
+| Illustration | motion.easing-draw       | --   | ✅ ADR-024 exception            | cubic-bezier(0.65, 0, 0.35, 1)    |
+| Illustration | motion.easing-emphasis   | --   | ✅ ADR-024 exception            | cubic-bezier(0.34, 1.56, 0.64, 1) |
+| Illustration | motion.easing-exit       | --   | ✅ ADR-024 exception            | cubic-bezier(0.77, 0, 0.175, 1)   |
+| Illustration | motion.hold              | --   | ✅ ADR-024 exception            | 2200ms                            |
+| Input        | shake.distance           | --   | ✅ ADR-007 exception            | 6px                               |
+| Input        | shake.dur-b              | --   | ✅ ADR-007 exception            | 60ms                              |
+| Menu         | scale-enter              | --   | ✅ Menu contract exception      | 0.97                              |
+| Menu         | scale-exit               | --   | ✅ Menu contract exception      | 0.99                              |
+| Modal        | scale-enter              | --   | ✅ Modal contract exception     | 0.96                              |
+| Toast        | autoDismissMs            | --   | ✅ Toast contract exception     | 4000ms                            |
+| Toast        | depthFade                | --   | ✅ Toast contract exception     | 0.4                               |
+| Toast        | depthScale               | --   | ✅ Toast contract exception     | 0.06                              |
+| Toast        | rise                     | --   | ✅ Toast contract exception     | 80px                              |
+| Toast        | scaleEnter               | --   | ✅ Toast contract exception     | 0.97                              |
+| Tooltip      | delay                    | --   | ✅ Tooltip contract exception   | 500ms                             |
+| Tooltip      | scale-enter              | --   | ✅ Tooltip contract exception   | 0.98                              |
++--------------+--------------------------+------+---------------------------------+-----------------------------------+
 ```
 <!-- /AUTO -->

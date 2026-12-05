@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /** CLI for agents and people querying the Helix design system. Every query is read-only; only scaffold:custom writes. */
-import { getComponent, getPattern, getToken, listComponents, search, searchTokens } from './helix-query-lib.ts';
+import { getArchetype, getComponent, getPattern, getToken, listArchetypes, listComponents, search, searchTokens } from './helix-query-lib.ts';
 import { scaffoldCustom } from './scaffold-custom.ts';
 import { dashboard } from './helix-dashboard.ts';
 import fs from 'node:fs';
@@ -53,6 +53,8 @@ function main() {
     token <dot.path>                         Get a semantic token
     tokens <concept>                         Find tokens by what they're for ("danger background")
     pattern <name>                           Get a documented composition pattern
+    archetype <family | Component>           Which component of a family to use (decision tree, X vs Y, gaps)
+    archetypes                               List the families and which have a playbook
     search <query>                           Search components, patterns, and semantic tokens
     validate <file.tsx | ->                  Lint + type-check code against Helix (= helix_validate_snippet)
     batch --command "component Button"       Run multiple read-only queries
@@ -69,18 +71,26 @@ function main() {
       const status = statusAt >= 0 ? rest[statusAt + 1] : undefined;
       return { command, components: listComponents(status) };
     }
+    if (command === 'archetypes') return { command, archetypes: listArchetypes() };
     const argument = rest.join(' ').trim();
     if (!argument) return { error: `Missing argument for '${command}'.` };
     if (command === 'component') return getComponent(argument) ?? { error: `Component '${argument}' was not found.` };
     if (command === 'token') return getToken(argument) ?? { error: `Token '${argument}' was not found.` };
     if (command === 'tokens') return searchTokens(argument);
     if (command === 'pattern') return getPattern(argument) ?? { error: `Pattern '${argument}' was not found.` };
+    if (command === 'archetype') return getArchetype(argument) ?? { error: `No archetype or component named '${argument}'.` };
     if (command === 'search') return search(argument);
     return { error: `Unknown command '${command}'.` };
   }
 
   function format(result: Result): string {
     if (result.error) return `Error: ${result.error}`;
+    if ('archetypes' in result) return (result.archetypes as ReturnType<typeof listArchetypes>)
+      .map(a => `${a.archetype.padEnd(20)} ${a.playbook ? 'playbook' : '—       '}  ${a.components.join(', ')}`).join('\n');
+    if ('playbook' in result) {
+      const found = result as NonNullable<ReturnType<typeof getArchetype>>;
+      return found.playbook ?? `${found.note}\nMembers: ${found.members.map(m => m.name).join(', ')}`;
+    }
     if ('components' in result) return (result.components as Array<{ name: string; status: string; purpose: string }>)
       .map(component => `${component.name} (${component.status}) — ${component.purpose}`).join('\n');
     if ('concepts' in result) {

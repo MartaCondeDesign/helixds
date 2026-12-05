@@ -6,6 +6,7 @@
 
   "purpose": "A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder).",
   "import": "import { SidePanel } from '@helixds/react';",
+  "archetype": "overlays",
 
   "neverUseFor": [
     "A quick, focused decision that should fully interrupt the page — use Modal instead",
@@ -13,7 +14,7 @@
     "Primary navigation — use SideNav instead"
   ],
 
-  "rationale": "SidePanel uses native <dialog> and showModal() like Modal (ADR-010), so focus trapping, Escape and top-layer stacking come from the browser. It's anchored full-height to the right edge at a fixed 400px width for secondary tasks that still block the page, and has no radius because it meets the viewport edge.",
+  "rationale": "SidePanel uses native <dialog> and showModal() like Modal, so focus trapping, Escape and top-layer stacking come from the browser, with no library and no z-index. It shares Modal's open/close state machine, the useDialogTransition hook: data-state=\"open\" is set one animation frame after showModal() so the transition plays, and a close sets data-state=\"closing\", waits component.sidePanel.duration-close, then calls .close(). The native cancel event (Escape, backdrop click) is redirected through onDismiss so every dismissal animates the same way. Only its slide, blur and fade transition is its own CSS. It has no scrim, so the page behind stays visible, but ::backdrop is still set to transparent on purpose, because browsers paint a default dimming when no rule is given. It's anchored full-height to the right edge at a fixed 400px width (or to the bottom edge with placement) for secondary tasks that still block the page, and has no radius because it meets the viewport edge.",
 
   "governance": {
     "mayExtendLocally": [
@@ -30,12 +31,12 @@
   "states": {
     "intrinsic": [],
     "authored": [
-      { "name": "expanded", "description": "Whether the panel is open. Same native <dialog> + JS-timed close choreography as Modal — see ADR-010.", "aria": "native <dialog> semantics; role=\"dialog\" is implicit" }
+      { "name": "expanded", "description": "Whether the panel is open. Same native <dialog> + JS-timed close choreography as Modal — see Modal's contract rationale.", "aria": "native <dialog> semantics; role=\"dialog\" is implicit" }
     ]
   },
 
   "anatomy": [
-    { "part": "side-panel-root",    "element": "dialog", "description": "Native <dialog>, opened via showModal(), styled to the right or bottom edge (see `placement`) instead of centered — same primitive as Modal (ADR-010). No backdrop scrim (unlike Modal) — the page behind stays visible." },
+    { "part": "side-panel-root",    "element": "dialog", "description": "Native <dialog>, opened via showModal(), styled to the right or bottom edge (see `placement`) instead of centered — same primitive as Modal (see Modal's contract rationale). No backdrop scrim (unlike Modal) — the page behind stays visible." },
     { "part": "side-panel-header",  "element": "div",    "description": "Contains the title." },
     { "part": "side-panel-title",   "element": "h2",     "description": "The panel's accessible name — referenced via aria-labelledby. Same text style as Modal's title." },
     { "part": "side-panel-close",   "element": "slot",   "description": "An IconButton (IconX, size l) positioned top-right, calls onDismiss.", "optional": true },
@@ -65,7 +66,7 @@
 
   "a11y": {
     "role": "dialog (implicit via native <dialog>)",
-    "keyboardNav": ["Escape — dismisses (native <dialog> cancel event, redirected through onDismiss per ADR-010)", "Tab — cycles focus, trapped inside the panel (native)"],
+    "keyboardNav": ["Escape — dismisses (native <dialog> cancel event, redirected through onDismiss per Modal's contract rationale)", "Tab — cycles focus, trapped inside the panel (native)"],
     "wcag": ["2.4.3 Focus Order", "4.1.2 Name, Role, Value"],
     "applied": {
       "nativeElement": "dialog",

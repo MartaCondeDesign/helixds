@@ -31,12 +31,14 @@ type Contract = {
   version: string;
   status?: string;
   purpose: string;
+  archetype?: string;
   a11y?: { role?: string; wcag?: string[]; keyboardNav?: string[] };
 };
 
 type ManifestEntry = {
   name: string;
   category: 'core' | 'layout';
+  archetype: string | null;
   status: string;
   version: string;
   purpose: string;
@@ -128,6 +130,7 @@ for (const file of contractFiles) {
   entries.push({
     name,
     category,
+    archetype: contract.archetype ?? null,
     status:  contract.status ?? 'unknown',
     version: contract.version,
     purpose: contract.purpose,

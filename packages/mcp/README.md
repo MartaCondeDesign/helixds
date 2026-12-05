@@ -13,6 +13,7 @@ Helix as native tools for AI agents, over the Model Context Protocol — instead
 | `helix_search_tokens` | The right token for a concept — "danger background", "subtle text", "focus border" — with its `var(--helix-…)`, light and dark values |
 | `helix_validate_snippet` | Checks JSX/TSX before it's written: lint problems, a `fixedCode` with the safe fixes applied, `compileErrors` from type-checking it against Helix's real source (`src/compile.ts`, the same compiler the evals grade with), what's left, and layout/icon/inline-style advisories |
 | `helix_get_pattern` | A documented composition pattern (`group-spacing`, `show-hide-parts`…) |
+| `helix_get_archetype` | Which component of a family to use — any of the 8 families (`overlays`, `form-selection`, `data-display`…) or any member (`Tooltip`): decision tree, X vs Y table, evidence-tagged rules, gaps |
 
 All tools are read-only. They read the same sources as the CLI (`src/query-lib.ts`, which `pnpm helix` uses
 too) and the linter (`@helixds/eslint-plugin`), so there is no second copy of the documentation to drift.

@@ -16,7 +16,7 @@ const meta: Meta<typeof Tooltip> = {
     label: 'Delete',
     children: <IconButton icon={IconTrash} label="Delete" />,
     // No explicit placement — defaults to 'top' and auto-flips on its own if that would clip the
-    // canvas's edge (ADR-009), same as every other Tooltip usage.
+    // canvas's edge (the Tooltip contract), same as every other Tooltip usage.
   },
   argTypes: {
     placement: {

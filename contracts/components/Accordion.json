@@ -6,6 +6,7 @@
 
   "purpose": "A single collapsible disclosure — a header that expands/collapses a panel of content, with no JS height measurement needed.",
   "import": "import { Accordion } from '@helixds/react';",
+  "archetype": "data-display",
 
   "neverUseFor": [
     "A single always-visible section — just render the content directly",
@@ -13,7 +14,7 @@
     "Hiding required/critical content the user must always see"
   ],
 
-  "rationale": "Accordion is built on native <details>/<summary> (ADR-001) so toggling, keyboard activation and the expanded state are announced by the browser with no hand-rolled ARIA. The panel animates through a CSS grid row transition instead of JS height measurement, and the open/close timing is fixed by ADR-016 so every disclosure in the system feels the same.",
+  "rationale": "Accordion is built on native <details>/<summary>, so toggling, keyboard activation and the expanded state come from the browser with no hand-rolled ARIA. The panel's height is measured in JS and animated as an explicit pixel height, not with a grid-template-rows 0fr/1fr transition, because fr interpolation didn't move at the same pace in both directions and the collapse looked laggy. The chevron and the panel share one duration by design: duration-expand, duration-collapse and duration-chevron are all 250ms, so the chevron finishes turning exactly when the panel finishes opening or closing. Change all three together, or the sync breaks. They stay three tokens rather than one because the panel and the chevron are separate parts that could diverge in a later redesign, and each token names the CSS property it drives. 250ms sits between semantic.duration slow (200ms) and slower (300ms) on purpose, quick enough for repeated toggling and slow enough to read as a reveal, not a snap. It stays a component literal: one component reusing a value doesn't meet the bar of 3+ components sharing it that would justify a new semantic rung.",
 
   "governance": {
     "mayExtendLocally": [
@@ -23,7 +24,7 @@
     ],
     "mustEscalateToDS": [
       "Replacing <details>/<summary> with a div + button disclosure",
-      "Changing the open/close animation timing or easing (ADR-016)",
+      "Changing the open/close animation timing or easing (see rationale)",
       "Adding exclusive 'only one open' group behavior or new visual variants"
     ]
   },
@@ -42,7 +43,7 @@
     { "part": "accordion-title",        "element": "span",    "description": "The header's text label." },
     { "part": "accordion-chevron",      "element": "span",    "description": "Wraps a Tabler chevron-down icon (via the Icon component) — flips vertically (scaleY) between closed (v) and open (^). This is the canonical Helix expand/collapse chevron treatment — see .ai/maps/patterns/expand-collapse-chevron.md before adding a chevron to any other hand-rolled disclosure component." },
     { "part": "accordion-panel",        "element": "div",     "description": "JS-measured explicit pixel height on open/close, not grid-template-rows 0fr/1fr — 'fr' unit interpolation didn't track the same visual pace in both directions, which read as a laggy collapse." },
-    { "part": "accordion-panel-inner",  "element": "div",     "description": "Clips overflow during the grid-row animation and cross-fades/blurs its content in." }
+    { "part": "accordion-panel-inner",  "element": "div",     "description": "Holds the content and its padding; fades and un-blurs it in on open and back out on close, on the same duration as the panel's height. The clipping is done by accordion-panel (overflow: hidden)." }
   ],
 
   "props": [
@@ -57,7 +58,7 @@
 
   "sizing": {
     "width": { "default": "fill", "note": "Fills its container width, matching Card." },
-    "height": { "mode": "content-driven", "note": "Header height is content-driven; panel height animates via CSS grid, no fixed rung." }
+    "height": { "mode": "content-driven", "note": "Header height is content-driven; panel height is measured in JS and animated as an explicit pixel height, no fixed rung." }
   },
 
   "tokenPolicy": {

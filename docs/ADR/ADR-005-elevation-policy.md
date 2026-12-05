@@ -17,8 +17,8 @@ floating surface (a menu, a tooltip) would, with no way to tell them apart at a 
 overlays the layout beneath it, not one that sits inline within it. Concretely:
 
 - **Gets a shadow:** Dialog, Tooltip, Popover, Menu, and any other overlay/portal-rendered surface — these
-  aren't implemented yet (see [ADR-001](ADR-001-primitive-foundation.md) — each needs its own ADR and
-  primitive choice before implementation), but `component.dialog.shadow` stays reserved in `tokens.json`
+  aren't implemented yet (see [ADR-001](ADR-001-primitive-foundation.md) — each needs its
+  primitive choice in its contract before implementation), but `component.dialog.shadow` stays reserved in `tokens.json`
   for when Dialog is built.
 - **Amendment, 2026-09-09 — FAB also gets a shadow.** FAB is the first exception to "shadow means overlay/
   portal": it's not portaled and doesn't overlay other content the way a Dialog or Menu does, but it *does*

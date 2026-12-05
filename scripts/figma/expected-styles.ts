@@ -328,6 +328,32 @@ const SPECS: Record<string, Spec> = {
       return { story: s === 'disabled' ? 'components-segmentedcontrol--disabled' : 'components-segmentedcontrol--default', scope: sel };
     },
   },
+  TabsItem: {
+    story: 'components-tabs--default',
+    axes: { selected: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'disabled'],
+    args: () => ({}),
+    parts: { 'tabs-tab-label': { part: 'tabs-tab-label', text: true }, 'tabs-indicator': { part: 'tabs-indicator', fill: true } },
+    target: 'tabs-tab',
+    skip: (v, s) => v.selected === 'true' && s === 'disabled', // a disabled tab is never the selected one
+    locate: (v, s) => {
+      if (s === 'disabled') return { story: 'components-tabs--with-disabled-tab', scope: '[data-helix-part="tabs-tab"]:disabled' };
+      const sel = v.selected === 'true' ? '[data-helix-part="tabs-tab"][aria-selected="true"]' : '[data-helix-part="tabs-tab"][aria-selected="false"]:not(:disabled)';
+      return { story: 'components-tabs--default', scope: sel };
+    },
+  },
+  Popover: {
+    story: 'components-popover--opened',
+    axes: { expanded: ['true'] }, // expanded=false draws only the trigger: no panel to measure
+    states: ['default'],
+    args: () => ({}),
+    parts: {
+      'popover-content': { part: 'popover-content', fill: true, stroke: true },
+      'popover-title': { part: 'popover-title', text: true },
+      'popover-body-text': { part: 'popover-body', text: true },
+    },
+    target: 'popover-content',
+  },
   Tooltip: {
     story: 'components-tooltip--always-expanded',
     axes: {},

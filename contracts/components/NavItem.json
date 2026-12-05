@@ -2,10 +2,11 @@
   "$schema": "../component.schema.json",
   "name":    "NavItem",
   "version": "1.0.0",
-  "status":  "stable",
+  "status":  "beta",
 
   "purpose": "A single entry in a persistent navigation list (a SideNav, a tab rail) that links to another view.",
   "import": "import { NavItem } from '@helixds/react';",
+  "archetype": "actions-navigation",
 
   "neverUseFor": [
     "Triggering an action (saving, deleting, opening a dialog) — use Button, which Button.json's own neverUseFor list already forbids for navigation",

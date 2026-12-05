@@ -79,7 +79,7 @@ once when a field turns `invalid`. Its easing aliases `semantic.easing.gentle` a
 `semantic.duration.fast`, but two values stay component-local literals — `component.input.shake.distance`
 (`6px` travel) and `component.input.shake.dur-b` (`60ms` return phase). They're tuned for this one gesture,
 with no shared cross-component concept to alias (same reasoning as Toast's/Tooltip's tuned constants in
-ADR-011/ADR-008). If a second component ever needs a shake, promote them to `semantic.*` instead.
+Toast's contract/Tooltip's contract). If a second component ever needs a shake, promote them to `semantic.*` instead.
 
 ## Amendment 2026-10-13 — Button swaps content in place (CSS, from transitions.dev)
 

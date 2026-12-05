@@ -13,9 +13,9 @@ export function optionId(menuId: string, value: string): string {
 }
 
 // Keeps the menu this many px clear of the viewport edge — same principle as Tooltip's own
-// EDGE_GUTTER (ADR-009), horizontal clamp only: always opens below the anchor — never flips above,
+// EDGE_GUTTER (the Tooltip contract), horizontal clamp only: always opens below the anchor — never flips above,
 // even when there isn't room below (the page scrolls instead) — and is clamped so it never overflows
-// the left/right edge for an anchor sitting near either side of the viewport. See ADR-013.
+// the left/right edge for an anchor sitting near either side of the viewport. See the Menu contract.
 const EDGE_GUTTER = 8;
 
 function usePosition(expanded: boolean, anchorRef: React.RefObject<HTMLElement | null>, menuRef: React.RefObject<HTMLDivElement | null>) {
@@ -116,7 +116,7 @@ export function Menu({ id, expanded, anchorRef, options, value, multiple = false
       data-active={opt.value === activeValue ? '' : undefined}
       disabled={opt.disabled}
       onClick={() => !opt.disabled && onSelect(opt.value)}
-      // Keeps focus on the trigger — Menu is deliberately non-focusable (see ADR-013: the consumer's
+      // Keeps focus on the trigger — Menu is deliberately non-focusable (see the Menu contract: the consumer's
       // trigger button owns real keyboard focus and drives aria-activedescendant; mousedown here would
       // otherwise steal it).
       onMouseDown={e => e.preventDefault()}

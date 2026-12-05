@@ -54,7 +54,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      characteristic decided by the consumer, the component, or the pattern in use (e.g. Modal's
      `min-height: 400px`). There is no system token for this — a hardcoded px value here is correct,
      not a violation (see `Button.json`'s `sizing.width` note).
-   - **Shadow:** reserved for surfaces that visually float above other content — Dialog, Tooltip,
+   - **Shadow:** reserved for surfaces that visually float above other content — Modal, Tooltip,
      Popover, Menu (see [ADR-005](docs/ADR/ADR-005-elevation-policy.md)). Never use shadow on inline
      content groupings like `Card` (and anything composed from it, e.g. the StatCard metric-card
      pattern) — Helix is a flat design; a `box-shadow` there reads as
@@ -71,9 +71,10 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      never opacity; in Figma disabled has no hover/focus/invalid variants (`.ai/maps/patterns/disabled-state.md`).
 
    Token names live in `.ai/maps/prop-map.md`.
-4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) need their own ADR and an explicit primitive choice before implementation — see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
+4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need an explicit primitive choice before implementation, recorded in their contract's `rationale` (what was chosen, the alternatives rejected and why) — never a per-component ADR; `docs/ADR/` is for system-wide decisions only (owner's decision 2026-12-05). See [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
 5. **Prop vocabulary** — canonical names in `.ai/maps/prop-map.md`. Anti-synonyms are invalid.
-6. **New component requires a contract** — create `contracts/components/{Name}.json` first, then the
+6. **New component requires a contract** — create `contracts/components/{Name}.json` first (with its `archetype`;
+   if that family has a playbook in `.ai/maps/archetypes/`, add the component to it), then the
    implementation, then run `pnpm docs:manifest` (see below) so `contracts/manifest.json` picks it up.
    Building it also means creating everything the stability criteria check ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)):
    a story per variant, size and authored state; a keyboard `play` test per key in `a11y.keyboardNav`;
@@ -196,6 +197,11 @@ pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the
                             checking every alias reaches a token of its type. Runs in pre-commit
 pnpm verify:contract        validate a contract's own structure against component.schema.json + prop-map
                             (schema/naming only — does NOT read the implementation; see verify:types for that)
+pnpm verify:archetypes      the family playbooks (.ai/maps/archetypes/*.md) agree with the contracts: every contract has
+                            an `archetype`, a playbook lists exactly its family's components, names no component that
+                            doesn't exist (unless declared in `gaps`), and every rule carries an evidence tag that
+                            resolves — [Name.neverUseFor|purpose|rationale], [pattern: x] or [proposed] (a rule waiting
+                            on the owner; --proposed lists them). No AI. Runs in pre-commit
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
@@ -253,7 +259,7 @@ pnpm eval:traces            what the hooks caught in real sessions — every lin
                             evals/error-analysis.md. `pnpm test:traces` tests it
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
-                            helix_get_pattern. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
+                            helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
 pnpm test:mcp-installed     pack tokens/react/eslint-plugin/mcp, npm-install the tarballs in a throwaway app and call
                             every MCP tool through `npx @helixds/mcp` there — the server outside the repo (~1 min)
 pnpm helix tokens <concept> find tokens by what they're for ("danger background") — same search as the MCP tool
@@ -325,6 +331,12 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 
 - `.ai/maps/prop-map.md`               — canonical prop vocabulary + anti-synonyms
 - `.ai/maps/patterns/`                 — design patterns (read the relevant .md before building that UI)
+- `.ai/maps/archetypes/`               — one playbook per component family (overlays, feedback-status, form-selection,
+  actions-navigation, text-input, data-display, layout, foundation): which member to pick, as a decision tree + X vs Y table + "don't use X, use Y". Every rule is
+  tagged with its evidence; `[proposed]` ones are not approved by the owner yet, and a contract-backed rule wins
+  over them. A contract's `archetype` field says its family; `gaps` lists names contracts cite that Helix doesn't
+  have. Changing a contract's `neverUseFor` or adding a component means updating its family's playbook
+  (`pnpm verify:archetypes`).
 - `.ai/maps/component-token-exceptions.md` — every `component.*` token that skips `semantic.*` (primitive-direct
   or raw literal) + why. Update it whenever you add or edit a component token — see the file's own
   "Maintenance rule".

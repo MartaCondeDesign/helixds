@@ -2,10 +2,11 @@
   "$schema": "../component.schema.json",
   "name": "MultiSelect",
   "version": "0.1.0",
-  "status": "stable",
+  "status": "beta",
 
   "purpose": "Lets users choose several values from a predefined list, shown as removable chips inside the field.",
   "import": "import { MultiSelect } from '@helixds/react';",
+  "archetype": "form-selection",
 
   "neverUseFor": [
     "A single value - use Select instead",
@@ -13,7 +14,7 @@
     "Free-form tags the user types - use Input"
   ],
 
-  "rationale": "MultiSelect is a select-only combobox on a <button> plus a Menu listbox with aria-multiselectable (ADR-013, ADR-019). Chosen values appear as removable Chip s, centered 4px inside a 32px minimum field that grows downward as chips wrap — the same height as Select so both sit on one scale.",
+  "rationale": "MultiSelect is Select's field and interaction model with the chosen values shown as removable Chips inside it, because CheckboxGroup doesn't scale past a handful of options and the native <select multiple> is a scrolling list box. It shares Select's --helix-select-* tokens on purpose, since it is the same field, so a change to Select's field changes MultiSelect too. It has a 32px minimum height that grows downward as chips wrap, with rows 4px apart; in a toolbar, keep it to values that fit on one line. Chips use Chip size s (24px), centered 4px from the field edge. That margin is derived as (field height − chip height) / 2, so it follows any change to either. A <button> can't contain the chips' dismiss buttons, so the field is a plain container holding the chips plus a role=\"combobox\" button that fills the remaining space and keeps real focus. The chips' main buttons are taken out of the tab order and hidden from assistive tech; the combobox announces \"N selected: A, B\" itself, so each chip's × is the only extra Tab stop. The popup is Menu with multiple selection, not a second listbox. Picking an option toggles it and keeps the menu open, so several values can be chosen in one go.",
 
   "governance": {
     "mayExtendLocally": [
@@ -43,7 +44,7 @@
     { "part": "multi-select-required", "element": "span", "optional": true, "description": "The required indicator (*) inside the label, the label color, 2px (spacing/3xs) after the text — shown by `required`. Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md)." },
     { "part": "multi-select-field", "element": "div", "description": "The visible field: Select's border, fill and 32px minimum height. Holds the chips and the combobox; grows downward when the chips wrap. Clicking its empty area toggles the menu." },
     { "part": "multi-select-chip", "element": "slot", "description": "One dismissible Chip (size s, 24px) per selected value — 4px from the field's outer edge. Its × removes the value.", "optional": true },
-    { "part": "multi-select-trigger", "element": "button", "description": "role=\"combobox\" button filling the rest of the field. Owns real DOM focus (ADR-013/019); shows the placeholder when nothing is selected and announces the selection to assistive tech." },
+    { "part": "multi-select-trigger", "element": "button", "description": "role=\"combobox\" button filling the rest of the field. Owns real DOM focus (Menu's contract rationale); shows the placeholder when nothing is selected and announces the selection to assistive tech." },
     { "part": "multi-select-chevron", "element": "slot", "description": "Trailing chevron. Flips on open, same treatment as Select." },
     { "part": "multi-select-description", "element": "span", "description": "Helper text below the field. Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md).", "optional": true },
     { "part": "multi-select-error", "element": "span", "description": "Error text shown when invalid=true.", "optional": true }
@@ -73,7 +74,7 @@
       "mode": "fixed",
       "values": { "default": 32 },
       "unit": "px",
-      "note": "32px minimum, same as Select (semantic.size.m). Chip s (24px) is centered in it, 4px from the outer edge on every side. Grows downward when chips wrap (rows 4px apart) — see ADR-019."
+      "note": "32px minimum, same as Select (semantic.size.m). Chip s (24px) is centered in it, 4px from the outer edge on every side. Grows downward when chips wrap (rows 4px apart) — see rationale."
     },
     "width": {"default": "fixed", "value": 320, "unit": "px", "modes": {"fixed": "320px — every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.", "fill": "fullWidth=true: 100% of the container (Figma: drawn at 600px, the field and its popup on Fill so they stretch)."}, "exceptions": "A field that must be narrower (a number stepper, a short code) says so here, with its width and why — the only way off 320px."}
   },
@@ -84,7 +85,7 @@
   },
 
   "a11y": {
-    "role": "combobox on a <button> inside the field (WAI-ARIA select-only combobox) + Menu listbox with aria-multiselectable=\"true\" — see ADR-013 and ADR-019. Chips' × buttons are the only other focus stops.",
+    "role": "combobox on a <button> inside the field (WAI-ARIA select-only combobox) + Menu listbox with aria-multiselectable=\"true\" — see Menu's contract rationale and its own rationale. Chips' × buttons are the only other focus stops.",
     "keyboardNav": [
       "Arrow Up/Down - opens the menu, or moves the highlighted option while open",
       "Home/End - jump to first/last enabled option while open",

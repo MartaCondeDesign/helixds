@@ -6,6 +6,7 @@
  *   dist/contracts/manifest.json contracts/manifest.json       the component inventory
  *   dist/prop-map.md             .ai/maps/prop-map.md          canonical prop vocabulary + anti-synonyms
  *   dist/patterns/<name>.md      .ai/maps/patterns/*.md        composition patterns (helix_get_pattern)
+ *   dist/archetypes/<name>.md    .ai/maps/archetypes/*.md      family playbooks: which component to pick (helix_get_archetype)
  *   AGENTS.md (package root)     AGENTS.md                     the consumer agent guide, where a listing of
  *                                                              node_modules/@helixds/react shows it first
  *
@@ -38,6 +39,12 @@ fs.rmSync(patternsOut, { recursive: true, force: true });
 fs.mkdirSync(patternsOut, { recursive: true });
 const patterns = fs.readdirSync(patternsDir).filter(f => f.endsWith('.md'));
 for (const file of patterns) fs.copyFileSync(path.join(patternsDir, file), path.join(patternsOut, file));
+const archetypesDir = path.join(root, '.ai/maps/archetypes');
+const archetypesOut = path.join(dist, 'archetypes');
+fs.rmSync(archetypesOut, { recursive: true, force: true });
+fs.mkdirSync(archetypesOut, { recursive: true });
+const archetypes = fs.readdirSync(archetypesDir).filter(f => f.endsWith('.md'));
+for (const file of archetypes) fs.copyFileSync(path.join(archetypesDir, file), path.join(archetypesOut, file));
 fs.copyFileSync(path.join(root, 'AGENTS.md'), path.join(pkg, 'AGENTS.md'));
 fs.rmSync(path.join(dist, 'AGENTS.md'), { force: true });
 
@@ -70,4 +77,4 @@ for (const base of ['components', 'layout']) {
   }
 }
 
-console.log(`✅ agent docs — ${contracts.length} contracts, manifest, prop-map.md, ${patterns.length} patterns in dist/; AGENTS.md at the package root; ${banners} .d.ts banners`);
+console.log(`✅ agent docs — ${contracts.length} contracts, manifest, prop-map.md, ${patterns.length} patterns, ${archetypes.length} archetype playbooks in dist/; AGENTS.md at the package root; ${banners} .d.ts banners`);

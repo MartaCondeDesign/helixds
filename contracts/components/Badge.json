@@ -5,10 +5,11 @@
   "status": "stable",
   "purpose": "Communicates status, category labels, or counts in a compact, high-contrast capsule.",
   "import": "import { Badge } from '@helixds/react';",
+  "archetype": "feedback-status",
   "neverUseFor": [
     "Decoration or visual interest with no semantic meaning",
     "Long text — badges truncate at 24 characters",
-    "Navigation items — use NavItem or Tab instead"
+    "Navigation items — use NavItem or Tabs instead"
   ],
 
   "rationale": "Badge uses its own local density model (20/24px) instead of the ADR-004 control ladder because it is a non-interactive label, not a control. Its off-scale 6px side padding is split into 4px + 2px scale tokens across nested boxes so no value is hardcoded, and every tone pairs a tinted fill with a text-* token checked for AA contrast in both themes.",

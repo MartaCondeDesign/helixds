@@ -5,6 +5,7 @@
   "status": "stable",
   "purpose": "The top-level page shell — composes a SideNav, a TopBar, and the scrollable main content into one consistent full-height layout. Never write `display: flex; min-height: 100vh` by hand again.",
   "import": "import { AppShell } from '@helixds/react';",
+  "archetype": "layout",
   "neverUseFor": [
     "A single content section inside an already-shelled page — AppShell is used once, at the page root",
     "Auth/marketing pages with no persistent nav — a page with no SideNav should just render its content directly, not force an empty shell"
@@ -150,9 +151,9 @@
       "meetsMinimum": true,
       "checks": {
         "contract": "pass",
-        "keys": "pass",
-        "focus-return": "pass",
-        "keyboard": "pass",
+        "keys": "n/a",
+        "focus-return": "n/a",
+        "keyboard": "n/a",
         "axe": "pass",
         "contrast": "pass",
         "focus-visible": "pass",
@@ -166,7 +167,7 @@
         "ai-visual",
         "human"
       ],
-      "changed": "2026-10-21"
+      "changed": "2026-12-05"
     }
   },
   "figma": {

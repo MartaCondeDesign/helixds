@@ -4,7 +4,7 @@ import { resolveTokenPx } from './resolveTokenPx';
 export type DialogTransitionState = 'closed' | 'open' | 'closing';
 
 /**
- * Shared open/close choreography for Modal and SidePanel — see ADR-010. Native `<dialog>` has no
+ * Shared open/close choreography for Modal and SidePanel — see the Modal contract. Native `<dialog>` has no
  * built-in "animate out, then actually close" behavior, so this orchestrates it in JS: `showModal()`
  * immediately, then a `data-state="open"` flip one animation frame later (so the transition actually
  * plays); on close, `data-state="closing"` first, then the real `.close()` after the component's own

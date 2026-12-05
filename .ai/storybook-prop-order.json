@@ -206,6 +206,15 @@
       "href",
       "icon"
     ],
+    "Popover": [
+      "placement",
+      "expanded",
+      "label",
+      "children",
+      "trigger",
+      "defaultExpanded",
+      "onExpandedChange"
+    ],
     "RadioButton": [
       "checked",
       "invalid",
@@ -282,6 +291,13 @@
     ],
     "Table": [
       "children"
+    ],
+    "Tabs": [
+      "options",
+      "label",
+      "value",
+      "defaultValue",
+      "onChange"
     ],
     "Textarea": [
       "value",

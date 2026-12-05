@@ -6,10 +6,11 @@
 
   "purpose": "Groups related content in a visually distinct, flat surface — a dashboard widget, a settings group, a gallery tile.",
   "import": "import { Card } from '@helixds/react';",
+  "archetype": "data-display",
 
   "neverUseFor": [
     "Dense lists or table rows — never Card-wrap individual list items, use Table or List/Item edge-to-edge instead",
-    "Modal or dialog surfaces — use Dialog, which needs its own focus-trap/portal behavior",
+    "Modal or dialog surfaces — use Modal, which needs its own focus-trap/portal behavior",
     "Page-level layout structure — use AppShell for the page shell; Card is a content container, not a layout primitive"
   ],
 
@@ -33,7 +34,7 @@
   },
 
   "anatomy": [
-    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-005; Helix is a flat design, shadow is reserved for overlay surfaces (Dialog, Tooltip, Popover, Menu)." },
+    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-005; Helix is a flat design, shadow is reserved for overlay surfaces (Modal, Tooltip, Popover, Menu)." },
     { "part": "card-header", "element": "div", "description": "Optional header row for a title and trailing actions.", "optional": true },
     { "part": "card-body",   "element": "div", "description": "Wraps the card's main content." }
   ],

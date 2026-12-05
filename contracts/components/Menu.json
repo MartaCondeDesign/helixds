@@ -4,20 +4,21 @@
   "version": "0.3.0",
   "status": "stable",
 
-  "purpose": "A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (Combobox, a context menu, a DatePicker's own internals).",
+  "purpose": "A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals).",
   "import": "import { Menu } from '@helixds/react';",
+  "archetype": "overlays",
 
   "neverUseFor": [
     "A standalone navigable menu bar — this is a single anchored popup list, not a menubar widget",
     "Content that isn't a flat or single-level-grouped list of choices — this is a listbox, not a generic popover"
   ],
 
-  "rationale": "Menu is the hand-rolled, portaled listbox (ADR-013) that Select and MultiSelect use instead of a native <select> popup, so options can be styled with tokens and rendered in the top layer. Rows are semantic.size.m (32px) to match field triggers, and keyboard handling lives in the consumer's trigger so one primitive serves every future popup list. It grows in from its trigger (scale-enter 0.97 to 1 over semantic.duration.enter) and, when closed, stays on screen for semantic.duration.exit settling to scale-exit 0.99 — inert and hidden from assistive tech while it does — eased with semantic.easing.gentle (transitions.dev menu dropdown); under prefers-reduced-motion it appears and goes at once.",
+  "rationale": "Menu is a hand-rolled WAI-ARIA listbox (role=\"listbox\", role=\"option\" with aria-selected), the popup that Select, MultiSelect and Combobox use instead of a native <select>, whose OS-drawn dropdown can't be styled. It gives up the native mobile picker sheet, a known trade-off. It's portaled to document.body so no ancestor's overflow: hidden or z-index can clip or bury it. It always opens below its trigger, left-aligned, and never flips above: the page scrolls instead, because a field's menu belongs under the field. It's clamped only horizontally, 8px from the viewport edge. Keyboard handling lives in the consumer's trigger, so one primitive serves every popup list; multiple selection is the same listbox with aria-multiselectable, not a second component. Rows are semantic.size.m (32px) to match field triggers, with a min-height and paddingY so a wrapped label grows the row instead of being clipped. The 2px gap between items is a literal, smaller than the 4px bottom of the spacing scale, so hovering between rows always shows a seam. The group divider is asymmetric on purpose: 8px above and 16px before the group label. Menu grows in from its trigger (scale-enter 0.97 to 1 over semantic.duration.enter) and, when closed, stays on screen for semantic.duration.exit settling to scale-exit 0.99, inert and hidden from assistive tech while it does, eased with semantic.easing.gentle (transitions.dev menu dropdown). Under prefers-reduced-motion it appears and disappears at once. Both scales are Menu-local literals, tuned to its size.",
 
   "governance": {
     "mayExtendLocally": [
       "Supply options and groups through the documented props",
-      "Build new DS popup lists (Combobox, context menu) on top of Menu"
+      "Build new DS popup lists (a context menu) on top of Menu"
     ],
     "mustEscalateToDS": [
       "Using Menu as a generic popover or a menubar",
@@ -47,7 +48,7 @@
     { "name": "anchorRef", "type": "React.RefObject<HTMLElement | null>", "required": true, "description": "The trigger element the menu positions itself against." },
     { "name": "options", "type": "(MenuOption | MenuOptionGroup)[]", "required": true, "description": "Flat options or grouped options: { value, label, labelEnd?, disabled? } or { label, options }. labelEnd renders on the option's end edge (menu-item-label-end)." },
     { "name": "value", "type": "string | undefined", "description": "Currently selected value, for aria-selected + visual highlight." },
-    { "name": "multiple", "type": "boolean", "default": false, "description": "Multi-selection (ADR-019): aria-multiselectable on the listbox, every value in `values` marked aria-selected. `value` is ignored when set." },
+    { "name": "multiple", "type": "boolean", "default": false, "description": "Multi-selection (see MultiSelect's contract rationale): aria-multiselectable on the listbox, every value in `values` marked aria-selected. `value` is ignored when set." },
     { "name": "values", "type": "string[] | undefined", "description": "Selected values when `multiple` is set." },
     { "name": "activeValue", "type": "string | undefined", "description": "Keyboard-highlighted value (not yet selected) — the consumer owns keyboard nav on its trigger and passes this down; Menu renders the highlight and exposes ids for aria-activedescendant." },
     { "name": "onSelect", "type": "(value: string) => void", "required": true, "description": "Fires when an option is clicked." },
@@ -74,8 +75,8 @@
   },
 
   "a11y": {
-    "role": "listbox (hand-rolled — see ADR-013)",
-    "keyboardNav": ["Handled by the consumer's trigger, not Menu itself — Menu is presentational plus click-to-select. See Select's own contract for the actual Arrow/Home/End/typeahead handling."],
+    "role": "listbox (hand-rolled — see rationale)",
+    "keyboardNav": ["Handled by the consumer's trigger, not Menu itself — Menu is presentational plus click-to-select. See Select's own contract for the actual Arrow/Home/End/Enter/Escape handling (no typeahead)."],
     "wcag": ["1.3.1 Info and Relationships", "2.1.1 Keyboard", "2.4.7 Focus Visible", "4.1.2 Name Role Value"],
     "applied": {
       "nativeElement": "div",

@@ -20,9 +20,9 @@ before(async () => {
 after(() => client.close());
 
 describe('@helixds/mcp', () => {
-  it('lists the six tools, all read-only', async () => {
+  it('lists the seven tools, all read-only', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
+    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_archetype', 'helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
     assert.ok(tools.every(t => t.annotations?.readOnlyHint === true));
   });
 
@@ -39,6 +39,26 @@ describe('@helixds/mcp', () => {
     const instructions = client.getInstructions() ?? '';
     assert.match(instructions, /@helixds\/react/);
     assert.match(instructions, /helix_get_contracts/);
+  });
+
+  it('helix_get_archetype answers from a family or from any of its components', async () => {
+    const byComponent = await call('helix_get_archetype', { name: 'tooltip' });
+    assert.equal(byComponent.data.archetype, 'overlays');
+    assert.equal(byComponent.data.matchedComponent, 'Tooltip');
+    assert.deepEqual(byComponent.data.members.map((m: { name: string }) => m.name).sort(), ['Menu', 'Modal', 'Popover', 'SidePanel', 'Tooltip']);
+    assert.match(byComponent.data.playbook, /## Decision tree/);
+    assert.match(byComponent.data.note, /\[proposed\]/);
+    const byFamily = await call('helix_get_archetype', { name: 'form-selection' });
+    assert.ok(byFamily.data.members.some((m: { name: string }) => m.name === 'SegmentedControl'));
+  });
+
+  it('helix_get_archetype answers every family with its playbook, and names the families when unknown', async () => {
+    const input = await call('helix_get_archetype', { name: 'Input' });
+    assert.equal(input.data.archetype, 'text-input');
+    assert.match(input.data.playbook, /## Decision tree/);
+    const unknown = await call('helix_get_archetype', { name: 'Carousel' });
+    assert.ok(unknown.isError);
+    assert.match(unknown.text, /overlays/);
   });
 
   it('helix_get_contract says what a change reaches: uses, usedBy and the transitive impact', async () => {
