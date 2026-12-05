@@ -41,9 +41,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Contract, types, doc, stories with a keyboard play test, eval prompt, form-field pattern in figma-conversion.json
   - Data/Usage: the component picker is now the Combobox (no native datalist, which opened to the side in Safari)
   - Regenerate figma-map with Combobox's beta status
-- 2026-12-05 — Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl) ([`1da88f3`](https://github.com/MartaCondeDesign/helixds/commit/1da88f3))
-- 2026-12-05 — Add Popover and Tabs components and close their archetype gaps ([`d61bc92`](https://github.com/MartaCondeDesign/helixds/commit/d61bc92))
-- 2026-12-05 — Add archetype playbooks: one decision guide per component family ([`aa4bf8b`](https://github.com/MartaCondeDesign/helixds/commit/aa4bf8b))
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 - 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
 - 2026-10-11 — feat(a11y): visible focus, target size and reflow checks — and the bugs they found ([`8d9d236`](https://github.com/MartaCondeDesign/helixds/commit/8d9d236))
@@ -103,10 +100,19 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 ### Changed & fixed
 
 - 2026-12-05 — Give Combobox's required mark its own CSS rule (false Figma drift) (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+  - Add archetype playbooks: one decision guide per component family
+  - Archetypes: fix gap references and add the four remaining playbooks
+  - Add Popover and Tabs components and close their archetype gaps
+  - Regenerate figma-map with Popover and Tabs
   - Give Combobox's required mark its own CSS rule
+  - Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl)
   - Combobox: Figma conversion spec (value. like Select, stories map), expected styles, list-delegated detection for derived options
+  - Popover and Tabs in Figma: audit passed, sync recorded
   - Combobox in Figma: 72-variant set in the working and Community files, audit passed, stable
+  - Popover and Tabs stable: mirrored to the Community Figma file
   - Figma: audit the Community file too, catch dead toggles and out-of-order variant names
+  - Tabs: the panel is a children slot — without it, Tabs is only the tab row
+  - Tabs in Figma (Community file): the panel is a native SLOT named children
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
@@ -141,10 +147,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Add a visual dependency graph to Data/Dependencies
   - Dependency graph: plain impact sentence, no accent border on the card
   - Dependency graph: drop the "View all as a table" link
-- 2026-12-05 — Popover and Tabs stable: mirrored to the Community Figma file (latest commit)
-- 2026-12-05 — Popover and Tabs in Figma: audit passed, sync recorded ([`2ef2971`](https://github.com/MartaCondeDesign/helixds/commit/2ef2971))
-- 2026-12-05 — Regenerate figma-map with Popover and Tabs ([`b4a37b8`](https://github.com/MartaCondeDesign/helixds/commit/b4a37b8))
-- 2026-12-05 — Archetypes: fix gap references and add the four remaining playbooks ([`1dfe061`](https://github.com/MartaCondeDesign/helixds/commit/1dfe061))
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)
