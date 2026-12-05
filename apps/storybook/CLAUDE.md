@@ -21,6 +21,12 @@ component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running).
 
+**`Dependencies.stories.tsx`** (Data/Dependencies) renders the dependency graph in `contracts/manifest.json` — for
+every component what it uses (instance ×N, `code` for an import it doesn't render, `slot · prop` from
+`figma.childProps`), what uses it, the other components' stories that show it, the Pages/Patterns that compose it and its
+**Impact**: every component a change to it reaches. Nothing is hand-written: `pnpm docs:manifest` regenerates the source
+(`scripts/component-dependencies.ts`).
+
 **`contracts/figma-sync.json`** tracks, per component, whether it's modeled in the Figma file, whether its
 variants match the code, and whether its Figma variable bindings match `component.*` tokens — surfaced in
 Storybook only as the Status page's Figma column (there is no dedicated Figma Sync story/page; it was

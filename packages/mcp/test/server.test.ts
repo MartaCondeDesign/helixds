@@ -41,6 +41,16 @@ describe('@helixds/mcp', () => {
     assert.match(instructions, /helix_get_contracts/);
   });
 
+  it('helix_get_contract says what a change reaches: uses, usedBy and the transitive impact', async () => {
+    const { data } = await call('helix_get_contract', { name: 'Icon' });
+    assert.ok(data.dependencies.usedBy.includes('Button'));
+    assert.ok(data.dependencies.impact.includes('Modal'), 'Modal renders Button, which renders Icon');
+    assert.match(data.dependencies.note, /Changing Icon/);
+    assert.equal(data.dependsOn, undefined, 'the raw graph stays out of the answer');
+    const { data: group } = await call('helix_get_contract', { name: 'CheckboxGroup' });
+    assert.ok(group.dependencies.uses.includes('Checkbox'));
+  });
+
   it('helix_get_contract leads with the import line', async () => {
     const { data } = await call('helix_get_contract', { name: 'Table' });
     assert.equal(data.import, "import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '@helixds/react';");
