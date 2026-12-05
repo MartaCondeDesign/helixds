@@ -106,6 +106,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Give Combobox's required mark its own CSS rule
   - Combobox: Figma conversion spec (value. like Select, stories map), expected styles, list-delegated detection for derived options
   - Combobox in Figma: 72-variant set in the working and Community files, audit passed, stable
+  - Figma: audit the Community file too, catch dead toggles and out-of-order variant names
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
