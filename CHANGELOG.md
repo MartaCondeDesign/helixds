@@ -97,6 +97,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Dependency graph: legend as a term/description list with each line's dot, chips show only ×N
   - Usage page: Uses / Used by vocabulary, 4 stat boxes, open arrowheads, searchable component picker
   - Usage graph: drop the divider under each group title
+  - Usage graph: one solid color per relationship, card mirrors Used by's groups
 - 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([`fc34f98`](https://github.com/MartaCondeDesign/helixds/commit/fc34f98))
   - Add component dependency graph to the manifest
   - Show the dependency graph in the MCP and in Storybook
