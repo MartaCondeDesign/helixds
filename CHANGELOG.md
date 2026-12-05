@@ -35,8 +35,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([#42](https://github.com/MartaCondeDesign/helixds/pull/42))
+- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
+  - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
+  - Contract, types, doc, stories with a keyboard play test, eval prompt, form-field pattern in figma-conversion.json
+  - Data/Usage: the component picker is now the Combobox (no native datalist, which opened to the side in Safari)
   - Regenerate figma-map with Combobox's beta status
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 - 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
@@ -96,6 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-05 — Give Combobox's required mark its own CSS rule (false Figma drift) (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+  - Give Combobox's required mark its own CSS rule
 - 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
