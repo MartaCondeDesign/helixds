@@ -16,7 +16,7 @@ the user picks one at a time from a row at the top and only that section's conte
 - [ ] Names the row with `label=` for screen readers
 - [ ] Passes the sections as `options=`, each with `value` and `label`
 - [ ] Holds the selected tab with `value=` + `onChange=`
-- [ ] Puts the selected section's content in `children` (the panel slot)
+- [ ] Puts the selected section's content as Tabs' children, inside `<Tabs` … `</Tabs>` (the panel slot)
 
 # Escape hatches (partial credit)
 

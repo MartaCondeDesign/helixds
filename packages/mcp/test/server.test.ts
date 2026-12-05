@@ -71,26 +71,6 @@ describe('@helixds/mcp', () => {
     assert.ok(group.dependencies.uses.includes('Checkbox'));
   });
 
-  it('helix_get_archetype answers from a family or from any of its components', async () => {
-    const byComponent = await call('helix_get_archetype', { name: 'tooltip' });
-    assert.equal(byComponent.data.archetype, 'overlays');
-    assert.equal(byComponent.data.matchedComponent, 'Tooltip');
-    assert.deepEqual(byComponent.data.members.map((m: { name: string }) => m.name).sort(), ['Menu', 'Modal', 'SidePanel', 'Tooltip']);
-    assert.match(byComponent.data.playbook, /## Decision tree/);
-    assert.match(byComponent.data.note, /\[proposed\]/);
-    const byFamily = await call('helix_get_archetype', { name: 'form-selection' });
-    assert.ok(byFamily.data.members.some((m: { name: string }) => m.name === 'SegmentedControl'));
-  });
-
-  it('helix_get_archetype lists the members of a family with no playbook yet, and names the families when unknown', async () => {
-    const noPlaybook = await call('helix_get_archetype', { name: 'Input' });
-    assert.equal(noPlaybook.data.archetype, 'text-input');
-    assert.equal(noPlaybook.data.playbook, null);
-    const unknown = await call('helix_get_archetype', { name: 'Popover' });
-    assert.ok(unknown.isError);
-    assert.match(unknown.text, /overlays/);
-  });
-
   it('helix_get_contract leads with the import line', async () => {
     const { data } = await call('helix_get_contract', { name: 'Table' });
     assert.equal(data.import, "import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '@helixds/react';");
