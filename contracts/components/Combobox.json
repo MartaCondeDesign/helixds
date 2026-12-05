@@ -5,6 +5,7 @@
   "status": "stable",
   "purpose": "Lets users find and choose a single value from a long list by typing to filter it.",
   "import": "import { Combobox } from '@helixds/react';",
+  "archetype": "form-selection",
   "neverUseFor": [
     "A short list (about 7 options or fewer) - use Select or RadioGroup",
     "Free-form text entry, or a value that isn't one of the options - use Input",

@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 247 of 248 code props match Figma exactly.**
-**Story coverage: 202 of 205 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 247 of 249 code props match Figma exactly.**
+**Story coverage: 203 of 206 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -1109,19 +1109,21 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `children` | `React.ReactNode \| undefined` | `SLOT` `children` | exception, approved 2026-12-05 — the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs | ✗ missing |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
 **Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✓ the same props as the contract
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `children`
 
 **Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 
-**Stories → Figma:** ✓ all 4 stories
+**Stories → Figma:** ✓ all 5 stories
 
 - `Default` → ✓ `default` — every Figma property at its default value
+- `TabsOnly` → ✓ layout of existing variants — the children slot left empty — Figma's default
 - `WithIcons` → ✓ `icon.=true`
 - `WithDisabledTab` → ✓ layout of existing variants — one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)
 - `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05

@@ -16,20 +16,22 @@ content of a panel inside the page is the tabs pattern. There's no native HTML t
 **WAI-ARIA APG tabs, hand-rolled on buttons:**
 
 - `role="tablist"` (named by the required `label`) → one `role="tab"` button per option, with
-  `aria-selected` and `aria-controls` → one `role="tabpanel"` per option, `aria-labelledby` its tab,
-  `tabIndex={0}` so a panel with nothing focusable can still be reached.
+  `aria-selected` and `aria-controls` → one `role="tabpanel"` (the panel slot), `aria-labelledby` the
+  selected tab, `tabIndex={0}` so a panel with nothing focusable can still be reached.
 - **Roving tabindex**: only the selected tab is in the Tab order; Tab from it goes to the panel.
 - **Automatic activation** — Arrow Left/Right move focus *and* select (wrapping), Home/End jump to the first
   and last enabled tab, disabled tabs are skipped. APG recommends automatic activation when panels show
-  without delay, which is the case here (panels are already rendered). Same keyboard model as
+  without delay, which is the case here (the consumer swaps the slot's content synchronously). Same keyboard model as
   SegmentedControl (ADR-012), so the two feel alike.
-- **Every panel stays mounted**, the unselected ones `hidden` — switching back keeps what the user typed or
-  scrolled.
+- **The panel is a slot** (owner 2026-12-05, superseding "one panel per option"): `children` is whatever the
+  selected tab shows — the consumer swaps it from `value`. With no children Tabs is only the tab row: no
+  tabpanel, no `aria-controls`. Content the user typed in survives a switch only if the consumer keeps it
+  mounted (or in state) — Tabs no longer does it.
 - **The indicator slides**: a `motion.span` under the selected tab with a per-instance `layoutId` and the
   shared `SPRING_SNAPPY` preset — the same technique as NavItem and SegmentedControl, inside
   `<MotionConfig reducedMotion="user">` (ADR-007).
-- **API**: `options` (`{ value, label, panel, icon?, disabled? }[]`), `value` / `defaultValue` / `onChange` —
-  the same shape as SegmentedControl, plus the panel each option shows.
+- **API**: `options` (`{ value, label, icon?, disabled? }[]`), `value` / `defaultValue` / `onChange` —
+  the same shape as SegmentedControl — plus `children`, the panel slot.
 - **Tokens (owner's option A):** height `size.m` (32px), side padding `spacing.xs` (8px), tabs
   `spacing.2xs` (4px) apart (group-spacing pattern); label `text.neutral-light`, `text.neutral` when
   selected or hovered — no background on hover; indicator `fill.primary-interactive-default` at

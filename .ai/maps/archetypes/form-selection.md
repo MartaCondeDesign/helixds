@@ -2,7 +2,7 @@
 archetype: form-selection
 title: Choosing in a form
 question: "The user has to pick something. Which control?"
-components: [Select, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl]
+components: [Select, Combobox, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl]
 boundary: [Input, Textarea, Button, Menu, Chip, ChipGroup, NavItem, IconButton, Tabs]
 gaps: []
 ---
@@ -27,7 +27,7 @@ Ask in order; the first yes wins.
 3. Is it one on/off choice confirmed later with a submit (accept terms, remember me)? → `Checkbox`. [Checkbox.purpose] [Switch.neverUseFor]
 4. Is it switching the mode or view of what's on screen, with ≤ ~5 short options and no content panel? → `SegmentedControl`. [SegmentedControl.purpose] [SegmentedControl.neverUseFor]
 5. Exactly one value from a **small** set that should all stay visible? → `RadioGroup`. [RadioGroup.purpose] [RadioGroup.rationale]
-6. Exactly one value from a **longer** list? → `Select`. [Select.purpose] [RadioGroup.neverUseFor]
+6. Exactly one value from a **longer** list? → `Select`; if the list is long enough that the user needs to type to find it → `Combobox`. [Select.purpose] [Combobox.purpose] [RadioGroup.neverUseFor]
 7. Several values from a **small** visible set? → `CheckboxGroup`. [CheckboxGroup.purpose] [MultiSelect.neverUseFor]
 8. Several values from a **longer** list? → `MultiSelect`. [MultiSelect.purpose] [CheckboxGroup.rationale]
 

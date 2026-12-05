@@ -3537,7 +3537,7 @@
         "why": "the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label) (approved 2026-12-05)"
       },
       "options": {
-        "description": "The tabs. Each option: { value, label, panel, icon?, disabled? }. `panel` is the content shown when the tab is selected; `icon` is a Tabler icon component, rendered through Icon before the label.",
+        "description": "The tabs. Each option: { value, label, icon?, disabled? }. `icon` is a Tabler icon component, rendered through Icon before the label.",
         "figma": [
           {
             "name": "options",
@@ -3589,6 +3589,18 @@
         "codeOnly": true,
         "rule": "skip",
         "why": "an event handler — behaviour, nothing to draw"
+      },
+      "children": {
+        "description": "The panel: a free slot under the tab row, wrapped in one role=\"tabpanel\" labelled by the selected tab. Put anything in it and swap it from `value`/`onChange`. Leave it out and Tabs is only the tab row.",
+        "figma": [
+          {
+            "name": "children",
+            "type": "SLOT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "exception, approved 2026-12-05 — the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs"
       },
       "className": {
         "description": "Additional className for the root element.",
@@ -5151,6 +5163,12 @@
         "layout": false,
         "ok": true,
         "why": "every Figma property at its default value"
+      },
+      "TabsOnly": {
+        "figma": null,
+        "layout": true,
+        "ok": true,
+        "why": "the children slot left empty — Figma's default"
       },
       "WithIcons": {
         "figma": "icon.=true",

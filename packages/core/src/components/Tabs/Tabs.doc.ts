@@ -3,12 +3,12 @@ import type { ComponentDoc } from '../../lib/component-doc';
 
 export const doc: ComponentDoc = {
   name: 'Tabs',
-  purpose: 'Switches between sections of related content inside one page, showing one panel at a time under a row of tabs.',
+  purpose: 'Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows.',
   contract: 'contracts/components/Tabs.json',
   a11y: [
-    '`role="tablist"` on the row, `role="tab"` + `aria-selected` + `aria-controls` on each tab, `role="tabpanel"` + `aria-labelledby` on each panel (ADR-026).',
+    '`role="tablist"` on the row, `role="tab"` + `aria-selected` + `aria-controls` on each tab, `role="tabpanel"` + `aria-labelledby` on the panel slot, labelled by the selected tab (ADR-026). With no children there is no tabpanel and no `aria-controls`.',
     'Roving `tabIndex` with automatic activation — only the selected tab is in the Tab order; Arrow Left/Right (wrapping) and Home/End move focus and select at once. Disabled tabs are skipped.',
-    'Each panel has `tabIndex={0}`, so Tab moves from the tab row into the panel even when it holds no focusable element.',
+    'The panel has `tabIndex={0}`, so Tab moves from the tab row into the panel even when it holds no focusable element.',
     '`label` is required and becomes the tablist\'s `aria-label` — the row has no visible heading.',
   ],
   variants: [],
@@ -30,7 +30,8 @@ export const doc: ComponentDoc = {
   ],
   features: [
     'label — required, the tablist\'s accessible name',
-    'options — array of { value, label, panel, icon?, disabled? }',
+    'options — array of { value, label, icon?, disabled? }',
+    'children — the panel slot: any content, swapped by the consumer from `value`; leave it out for only the tab row',
     'value / defaultValue — controlled or uncontrolled; defaults to the first enabled tab',
     'onChange — called when the selected tab changes',
     'The indicator slides between tabs with Motion layoutId + SPRING_SNAPPY, like NavItem and SegmentedControl.',
@@ -38,10 +39,10 @@ export const doc: ComponentDoc = {
   examples: [
     {
       label: 'Default',
-      code: `<Tabs label="Project" options={[{ value: 'overview', label: 'Overview', panel: <p>…</p> }, { value: 'activity', label: 'Activity', panel: <p>…</p> }, { value: 'settings', label: 'Settings', panel: <p>…</p> }]} />`,
+      code: `<Tabs label="Project" options={[{ value: 'overview', label: 'Overview' }, { value: 'activity', label: 'Activity' }, { value: 'settings', label: 'Settings' }]} value={tab} onChange={setTab}>\n  {tab === 'overview' ? <Overview /> : tab === 'activity' ? <Activity /> : <Settings />}\n</Tabs>`,
     },
     {
-      label: 'Controlled',
+      label: 'Tabs only',
       code: `<Tabs label="Project" options={options} value={tab} onChange={setTab} />`,
     },
   ],
