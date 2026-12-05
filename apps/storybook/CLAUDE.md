@@ -27,10 +27,10 @@ Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`
 **Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
 examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
 docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
-**Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
+**Graph** (one component in the middle, what it's used by to the left, what it uses to the right, drawn as curves
 measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
-related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips show only ×N when more
-than once; the center card's 4 boxes, in one row, read Uses · Used by (Components, Indirect, Compositions) with the group under the label; the picker is a searchable select —
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips and group titles show the count in parentheses — `Modal (3)` only when more
+than once, `Subcomponents (1)` always; the center card's 4 boxes, in one row and in the graph's left-to-right order, read Used directly (by components) · Used indirectly (via another component) · In compositions (pages and patterns) · Uses (parts inside it: subcomponents + nested instances + slots); the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).
 
