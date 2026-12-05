@@ -123,7 +123,11 @@ export function figmaCheck(name: string, contractPath: string, figmaEntry: any |
   // Both Figma files must match (components-to-figma.md, Phase 8). Until 2026-12-05 only the working file was audited, so
   // a fix made there (Select's description./errorMessage. toggles, 2026-10-21) never reached the Community file unseen.
   // Every audit recorded from that day on needs the same audit, passing, in the Community file too.
-  if (String(audit.date ?? '') >= COMMUNITY_AUDIT_SINCE) {
+  // Since 2026-12-05 the Community file IS the file of record (figmaFileKey === figmaCommunityFileKey): an audit
+  // recorded there (audit.fileKey) already is the Community-file audit — nothing to mirror, nothing to record twice.
+  const keys = JSON.parse(readNow('contracts/figma-sync.json') ?? '{}');
+  const auditedInCommunity = !!audit.fileKey && audit.fileKey === keys.figmaCommunityFileKey;
+  if (String(audit.date ?? '') >= COMMUNITY_AUDIT_SINCE && !auditedInCommunity) {
     const ca = figmaEntry.auditCommunity;
     if (!ca?.pass) return { state: 'drift', details: ['Not audited in the Figma Community file — run scripts/figma/audit-component.js there (figmaCommunityFileKey) and record it as auditCommunity in figma-sync.json (components-to-figma.md, Phase 8)'] };
     if (ca.commit !== audit.commit) return { state: 'drift', details: [`Community-file audit is for ${String(ca.commit).slice(0, 7)}, not ${String(audit.commit).slice(0, 7)} — re-run it there`] };

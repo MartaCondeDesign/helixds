@@ -18,8 +18,9 @@ const out = path.join(root, '.ai/figma-props.json');
 const prev = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')).components ?? {} : {};
 const today = new Date().toISOString().slice(0, 10);
 const merged = process.argv.includes('--merge') ? { ...prev, ...read } : read;
+const fileKey = JSON.parse(fs.readFileSync(path.join(root, 'contracts/figma-sync.json'), 'utf8')).figmaFileKey;
 const snapshot = {
-  $comment: `Snapshot of every Helix component property in the Figma file (8iTiZ26AvebNtUwkkaKQ7m), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on ${today}. Never edit by hand: run the read again after changing a component in Figma.`,
+  $comment: `Snapshot of every Helix component property in the Figma file (${fileKey}), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on ${today}. Never edit by hand: run the read again after changing a component in Figma.`,
   components: Object.fromEntries(Object.keys(merged).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })).map(k => [k, merged[k]])),
 };
 fs.writeFileSync(out, JSON.stringify(snapshot, null, 2) + '\n');

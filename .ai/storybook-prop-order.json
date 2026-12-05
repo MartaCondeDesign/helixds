@@ -297,7 +297,8 @@
       "label",
       "value",
       "defaultValue",
-      "onChange"
+      "onChange",
+      "children"
     ],
     "Textarea": [
       "value",

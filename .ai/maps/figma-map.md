@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 248 of 249 code props match Figma exactly.**
+**Parity today: 233 of 245 code props match Figma exactly.**
 **Story coverage: 203 of 206 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -83,15 +83,13 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `sidenav` | `React.ReactNode \| undefined` | `BOOLEAN` `sidenav` | shows the slot · `slot` | ✓ |
-| `topbar` | `React.ReactNode \| undefined` | `BOOLEAN` `topbar` | shows the slot · `slot` | ✓ |
+| `sidenav` | `React.ReactNode \| undefined` | `BOOLEAN` `sidenav` | shows the slot · `slot` | ✗ not in Figma |
+| `topbar` | `React.ReactNode \| undefined` | `BOOLEAN` `topbar` | shows the slot · `slot` | ✗ not in Figma |
 | `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
-| `sidenavExpanded` | `boolean \| undefined` | `VARIANT` `sidenavExpanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ missing |
+| `sidenavExpanded` | `boolean \| undefined` | `VARIANT` `sidenavExpanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
 | `defaultSidenavExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `sidenavExpanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onSidenavExpandedChange` | `(expanded: boolean) => void` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -777,14 +775,12 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
-| `level` | `1 \| 2` | `VARIANT` `level` = `1` / `2` | same values as code · `union` | ✓ |
-| `actions` | `React.ReactNode \| undefined` | `BOOLEAN` `actions` | shows the slot · `slot` | ✓ |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `level` | `1 \| 2` | `VARIANT` `level` = `1` / `2` | same values as code · `union` | ✗ not in Figma |
+| `actions` | `React.ReactNode \| undefined` | `BOOLEAN` `actions` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -996,12 +992,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `brand` | `React.ReactNode \| undefined` | `BOOLEAN` `brand` | shows the slot · `slot` | ✓ |
+| `brand` | `React.ReactNode \| undefined` | `BOOLEAN` `brand` | shows the slot · `slot` | ✗ not in Figma |
 | `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
-| `footer` | `React.ReactNode \| undefined` | `BOOLEAN` `footer` | shows the slot · `slot` | ✓ |
+| `footer` | `React.ReactNode \| undefined` | `BOOLEAN` `footer` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
@@ -1116,7 +1110,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ · in the contract, not in Storybook's props table: `children`
+**Storybook props:** ✓ the same props as the contract
 
 **Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 
@@ -1235,11 +1229,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `start` | `React.ReactNode \| undefined` | `BOOLEAN` `start` | shows the slot · `slot` | ✓ |
-| `end` | `React.ReactNode \| undefined` | `BOOLEAN` `end` | shows the slot · `slot` | ✓ |
+| `start` | `React.ReactNode \| undefined` | `BOOLEAN` `start` | shows the slot · `slot` | ✗ not in Figma |
+| `end` | `React.ReactNode \| undefined` | `BOOLEAN` `end` | shows the slot · `slot` | ✗ not in Figma |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-
-**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Snapshot of every Helix component property in the Figma file (8iTiZ26AvebNtUwkkaKQ7m), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-05. Never edit by hand: run the read again after changing a component in Figma.",
+  "$comment": "Snapshot of every Helix component property in the Figma file (7w45h4vr4gBrsPKIkj3TfM), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-05. Never edit by hand: run the read again after changing a component in Figma.",
   "components": {
     "Accordion": {
       "nodeId": "468:42",
@@ -37,21 +37,6 @@
             "default",
             "focus"
           ]
-        }
-      ]
-    },
-    "AppShell": {
-      "nodeId": "334:4",
-      "type": "COMPONENT",
-      "page": "AppShell",
-      "properties": [
-        {
-          "name": "sidenav",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "topbar",
-          "type": "BOOLEAN"
         }
       ]
     },
@@ -276,7 +261,7 @@
     "Chart": {
       "nodeId": "578:199",
       "type": "COMPONENT_SET",
-      "page": "Chart 🚫",
+      "page": "Chart ",
       "properties": [
         {
           "name": "variant",
@@ -332,7 +317,7 @@
     "ChartLegendItem": {
       "nodeId": "577:27",
       "type": "COMPONENT_SET",
-      "page": "Chart",
+      "page": "Chart ",
       "properties": [
         {
           "name": "label",
@@ -361,7 +346,7 @@
     "ChartTooltip": {
       "nodeId": "711:2994",
       "type": "COMPONENT_SET",
-      "page": "Chart 🚫",
+      "page": "Chart ",
       "properties": [
         {
           "name": "line.",
@@ -634,7 +619,7 @@
       ]
     },
     "Combobox": {
-      "nodeId": "804:754",
+      "nodeId": "765:477",
       "type": "COMPONENT_SET",
       "page": "Combobox",
       "properties": [
@@ -1158,39 +1143,8 @@
         }
       ]
     },
-    "PageHeader": {
-      "nodeId": "435:24",
-      "type": "COMPONENT_SET",
-      "page": "PageHeader",
-      "properties": [
-        {
-          "name": "label",
-          "type": "TEXT"
-        },
-        {
-          "name": "description.",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "description",
-          "type": "TEXT"
-        },
-        {
-          "name": "actions",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "level",
-          "type": "VARIANT",
-          "values": [
-            "1",
-            "2"
-          ]
-        }
-      ]
-    },
     "Popover": {
-      "nodeId": "802:2123",
+      "nodeId": "769:3041",
       "type": "COMPONENT_SET",
       "page": "Popover",
       "properties": [
@@ -1522,21 +1476,6 @@
         }
       ]
     },
-    "SideNav": {
-      "nodeId": "332:4",
-      "type": "COMPONENT",
-      "page": "SideNav",
-      "properties": [
-        {
-          "name": "brand",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "footer",
-          "type": "BOOLEAN"
-        }
-      ]
-    },
     "SidePanel": {
       "nodeId": "472:29",
       "type": "COMPONENT_SET",
@@ -1668,10 +1607,14 @@
       ]
     },
     "Tabs": {
-      "nodeId": "801:457",
+      "nodeId": "767:447",
       "type": "COMPONENT_SET",
       "page": "Tabs",
       "properties": [
+        {
+          "name": "children",
+          "type": "SLOT"
+        },
         {
           "name": "options",
           "type": "VARIANT",
@@ -1691,16 +1634,11 @@
             "false",
             "true"
           ]
-        },
-        {
-          "name": "children",
-          "type": "SLOT"
         }
-      ],
-      "note": "children (SLOT) read from the Community file (7w45…, set 767:447) on 2026-12-05 — the working file's set 801:457 still has the old text panel until it's mirrored there"
+      ]
     },
     "TabsItem": {
-      "nodeId": "799:211",
+      "nodeId": "767:168",
       "type": "COMPONENT_SET",
       "page": "Tabs",
       "properties": [
@@ -1898,21 +1836,6 @@
             "true",
             "false"
           ]
-        }
-      ]
-    },
-    "TopBar": {
-      "nodeId": "333:4",
-      "type": "COMPONENT",
-      "page": "TopBar",
-      "properties": [
-        {
-          "name": "start",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "end",
-          "type": "BOOLEAN"
         }
       ]
     }
