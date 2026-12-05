@@ -429,7 +429,6 @@ function DependencyGraph({ initial }: { initial: string }) {
           position: 'relative',
           padding: 'var(--helix-spacing-m)',
           border: '1px solid var(--helix-color-border-neutral)',
-          borderTop: '3px solid var(--helix-color-chart-series-1)',
           borderRadius: 'var(--helix-radius-l)',
           background: 'var(--helix-color-fill-surface)',
         }}>
@@ -455,7 +454,7 @@ function DependencyGraph({ initial }: { initial: string }) {
 
       {r.impact.length > 0 && (
         <p style={{ margin: 0, marginTop: 'var(--helix-spacing-xl)', fontSize: 13, lineHeight: 1.5, color: 'var(--helix-color-text-neutral-light)' }}>
-          <strong style={{ color: 'var(--helix-color-text-neutral)' }}>Impact {r.impact.length}</strong> — a change to {r.name} reaches: <Names items={r.impact.map(n => ({ name: n }))} />
+          <strong style={{ color: 'var(--helix-color-text-neutral)' }}>Impacts {r.impact.length} component{r.impact.length > 1 ? 's' : ''}:</strong> <Names items={r.impact.map(n => ({ name: n }))} />
         </p>
       )}
 
