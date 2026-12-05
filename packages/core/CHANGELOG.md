@@ -1,0 +1,18 @@
+# @helixds/react
+
+## 0.2.0
+
+### Minor Changes
+
+- [#42](https://github.com/MartaCondeDesign/helixds/pull/42) [`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170ef05cb1261ba2c3400b1b89a28a435ea70) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - New `Combobox`: Select's field with a real input that filters the options as you type; the list is Helix's Menu, always below the field (Combobox's contract).
+
+- [#37](https://github.com/MartaCondeDesign/helixds/pull/37) [`fc34f98`](https://github.com/MartaCondeDesign/helixds/commit/fc34f987ee90cb63d5bbc915dffac3fa496c5216) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - Component dependency graph. The manifest shipped in `@helixds/react` (`dist/contracts/manifest.json`) now says, for every component, what it uses and what uses it (`dependsOn`, `dependents`), its `subcomponents` and its `impact` — every component a change to it reaches. `helix_get_contract` and `helix_get_contracts` answer with a `dependencies` block (`uses`, `usedBy`, `subcomponents`, `usedInPages`, `impact` and a note on what a change reaches).
+
+- [#43](https://github.com/MartaCondeDesign/helixds/pull/43) [`3c1dadf`](https://github.com/MartaCondeDesign/helixds/commit/3c1dadf7652ebe088b43b04703c4a9ac4538a4ab) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - New `Popover` and `Tabs`. Tabs' panel is a slot: pass the selected tab's content as `children` (one `tabpanel` labelled by the selected tab), or leave it out for only the tab row.
+
+### Patch Changes
+
+- [#33](https://github.com/MartaCondeDesign/helixds/pull/33) [`8b5273c`](https://github.com/MartaCondeDesign/helixds/commit/8b5273cc711dcc76a6ad090a84641d2ce58105e2) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - npm metadata: keywords on every package, a clearer description for `@helixds/react`, and its homepage now points to the live Storybook.
+
+- Updated dependencies [[`0cdbdb3`](https://github.com/MartaCondeDesign/helixds/commit/0cdbdb3e4496002ab59797db9b098ecad7430450), [`7d30540`](https://github.com/MartaCondeDesign/helixds/commit/7d305400620b2907419d2d54a5c8598b1b583dd6), [`8b5273c`](https://github.com/MartaCondeDesign/helixds/commit/8b5273cc711dcc76a6ad090a84641d2ce58105e2)]:
+  - @helixds/tokens@0.2.0
