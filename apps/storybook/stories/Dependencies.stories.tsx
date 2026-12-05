@@ -207,7 +207,7 @@ export const Overview: Story = {
 type EdgeKind = 'instance' | 'slot' | 'example' | 'composition' | 'part';
 
 const EDGE: Record<EdgeKind, { label: string; color: string; dash?: string; description: string }> = {
-  instance:    { label: 'instance',    color: 'var(--helix-color-chart-series-1)', description: 'its code renders it (×N) or imports it' },
+  instance:    { label: 'instance',    color: 'var(--helix-color-chart-series-1)', description: 'its code renders it or imports it' },
   slot:        { label: 'slot',        color: 'var(--helix-color-chart-series-2)', dash: '10 4', description: 'a prop takes it as content (figma.childProps)' },
   example:     { label: 'example',     color: 'var(--helix-color-chart-series-6)', dash: '4 4', description: 'shown in a story, not used by the code' },
   composition: { label: 'composition', color: 'var(--helix-color-chart-series-3)', dash: '1 5', description: 'a Pages or Patterns story composes it' },
@@ -220,15 +220,13 @@ type Group = { title: string; nodes: Node[] };
 const byName = new Map(rows.map(r => [r.name, r]));
 
 /** Instance and slot edges to the same component become one node — drawn as instance when its code renders it.
- *  The chip stays short (×3 · slot); which props are slots goes in its title. */
+ *  The chip shows only ×N; which props are slots goes in its title. */
 function codeNodes(side: string, instances: Edge[], slots: SlotEdge[]): Node[] {
   return merged(instances, slots).map(({ name }) => {
     const instance = instances.find(e => e.component === name);
     const props = slots.find(e => e.component === name)?.props ?? [];
-    const note = [
-      instance && instance.count === 0 ? 'code' : instance && instance.count > 1 ? `×${instance.count}` : null,
-      props.length ? 'slot' : null,
-    ].filter(Boolean).join(' · ') || undefined;
+    // The chip only says how many times it's used, and only when it's more than once; the line says how.
+    const note = instance && instance.count > 1 ? `×${instance.count}` : undefined;
     return { key: `${side}-${name}`, name, kind: instance ? 'instance' : 'slot', note, detail: props.length ? `slot: ${props.join(', ')}` : undefined, link: true };
   });
 }
@@ -457,22 +455,40 @@ function DependencyGraph({ initial }: { initial: string }) {
         </p>
       )}
 
-      <div style={{
-        display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 'var(--helix-spacing-l)', rowGap: 'var(--helix-spacing-xs)',
-        marginTop: 'var(--helix-spacing-l)', padding: 'var(--helix-spacing-s) var(--helix-spacing-m)',
-        border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', fontSize: 12,
-        color: 'var(--helix-color-text-neutral)',
+      {/* Same layout as the Overview legend: the term on the left, what it means on the right. Each term shows the
+          line it's drawn with and the dot its chips carry — the same color, so the dot ties a chip to its line. */}
+      <dl style={{
+        display: 'grid',
+        gridTemplateColumns: 'auto 1fr',
+        alignItems: 'center',
+        columnGap: 'var(--helix-spacing-m)',
+        rowGap: 'var(--helix-spacing-s)',
+        padding: 'var(--helix-spacing-m)',
+        margin: 0,
+        marginTop: 'var(--helix-spacing-l)',
+        border: '1px solid var(--helix-color-border-neutral-light)',
+        borderRadius: 'var(--helix-radius-m)',
+        fontSize: 13,
+        lineHeight: 1.5,
       }}>
-        {(Object.keys(EDGE) as EdgeKind[]).map(kind => (
-          <span key={kind} title={EDGE[kind].description} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-            <svg width="28" height="8" aria-hidden="true">
+        {(Object.keys(EDGE) as EdgeKind[]).flatMap(kind => [
+          <dt key={`${kind}-t`} style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>
+            <svg width="28" height="8" aria-hidden="true" style={{ flex: 'none' }}>
               <line x1="1" y1="4" x2="27" y2="4" strokeWidth={1.5} strokeLinecap="round" strokeDasharray={EDGE[kind].dash} style={{ stroke: EDGE[kind].color }} />
             </svg>
-            <span><strong>{EDGE[kind].label}</strong> <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>— {EDGE[kind].description}</span></span>
-          </span>
-        ))}
-        <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>Every arrow points at the component being depended upon.</span>
-      </div>
+            <svg width="8" height="8" aria-hidden="true" style={{ flex: 'none' }}>
+              <circle cx="4" cy="4" r="4" style={{ fill: EDGE[kind].color }} />
+            </svg>
+            {kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
+            {EDGE[kind].label}
+          </dt>,
+          <dd key={`${kind}-d`} style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>{EDGE[kind].description.charAt(0).toUpperCase() + EDGE[kind].description.slice(1)}.</dd>,
+        ])}
+        <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>×N</dt>
+        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>How many times it’s used, shown only when it’s more than once.</dd>
+        <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>Arrows</dt>
+        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Every arrow points at the component being depended upon.</dd>
+      </dl>
     </div>
   );
 }
