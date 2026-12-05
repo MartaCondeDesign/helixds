@@ -24,13 +24,13 @@ Regenerate the source with `pnpm verify:stable` (Storybook running).
 **`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
 (owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
 Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
-**Used by** — Components (directly), Indirect (through another component), Patterns (Pages/Patterns stories), In
+**Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
 examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
 docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
 **Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
 measured from the laid-out chips with open arrowheads pointing at the component being used; each relationship has its
 own `chart.series-*` color *and* line pattern, never color alone, and its dot on the chip; chips show only ×N when more
-than once; the center card's 4 boxes, in one row, read Uses · Used by (Components, Indirect, Patterns) with the group under the label; the picker is a searchable select —
+than once; the center card's 4 boxes, in one row, read Uses · Used by (Components, Indirect, Compositions) with the group under the label; the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).
 
