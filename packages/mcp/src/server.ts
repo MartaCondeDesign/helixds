@@ -37,7 +37,7 @@ server.registerTool('helix_list_components', {
 
 server.registerTool('helix_get_contract', {
   title: 'Get a Helix component contract',
-  description: 'The full contract of one Helix component: the exact import line (always from @helixds/react), props (exact names, types, defaults), accessibility (role, keyboard, WCAG), rationale, neverUseFor anti-patterns and governance boundaries (what you may extend locally vs. must escalate). Read it before using a component.',
+  description: 'The full contract of one Helix component: the exact import line (always from @helixds/react), props (exact names, types, defaults), accessibility (role, keyboard, WCAG), rationale, neverUseFor anti-patterns, governance boundaries (what you may extend locally vs. must escalate) and dependencies (what it uses, what uses it, and impact: every component a change to it reaches). Read it before using or changing a component.',
   inputSchema: { name: z.string().describe('Component name, e.g. "Button" (case-insensitive)') },
   annotations: readOnly,
 }, async ({ name }) => {
