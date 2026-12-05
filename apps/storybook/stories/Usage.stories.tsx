@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type * as React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IconChevronDown, IconLayoutDashboard, IconSearch } from '@tabler/icons-react';
-import { Badge, Icon, Input, Tooltip } from '@helixds/react';
+import { IconChevronDown, IconSearch } from '@tabler/icons-react';
+import { Badge, Input, Tooltip } from '@helixds/react';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
@@ -282,7 +282,6 @@ const CHIP_STYLE: React.CSSProperties = {
 function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => void; refFor: (el: HTMLElement | null) => void }) {
   const content = (
     <>
-      {node.kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
       <span>{node.name}</span>
       {node.note && <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
     </>
@@ -505,7 +504,6 @@ function DependencyGraph({ initial }: { initial: string }) {
             <svg width="28" height="8" aria-hidden="true" style={{ flex: 'none' }}>
               <line x1="1" y1="4" x2="27" y2="4" strokeWidth={(EDGE[kind].width ?? 1.5) + 1} strokeLinecap="round" style={{ stroke: EDGE[kind].color }} />
             </svg>
-            {kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
             {EDGE[kind].label}
           </dt>,
           <dd key={`${kind}-d`} style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>{EDGE[kind].description.charAt(0).toUpperCase() + EDGE[kind].description.slice(1)}.</dd>,
