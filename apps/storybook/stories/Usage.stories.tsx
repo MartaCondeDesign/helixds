@@ -513,7 +513,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         rowGap: 'var(--helix-spacing-s)',
         padding: 'var(--helix-spacing-m)',
         margin: 0,
-        marginTop: 'var(--helix-spacing-l)',
+        marginTop: 'var(--helix-spacing-layout-l)',
         border: '1px solid var(--helix-color-border-neutral-light)',
         borderRadius: 'var(--helix-radius-m)',
         fontSize: 13,
