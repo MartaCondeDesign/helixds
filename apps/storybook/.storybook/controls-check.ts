@@ -47,14 +47,22 @@ export async function checkControls(page: Page, storyId: string): Promise<DeadCo
       });
     };
     const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // Storybook reloads the whole page when it's asked to tear a story down (a remount, or the next args) while
+    // its last render is still pending (StoryRender.teardown → window.location.reload()) — on a loaded machine a
+    // render can outlast the 400 ms below, and the reload killed this check and the stories after it ("Execution
+    // context was destroyed"). So every event waits until the preview has no render in flight, before and after.
+    async function idle() {
+      for (let i = 0; i < 200 && preview.currentRender?.isPending?.(); i++) await new Promise(r => setTimeout(r, 50));
+    }
     async function send(event: string, payload: object) {
+      await idle();
       const wait = new Promise<void>(resolve => {
         const done = () => { channel.off('storyRendered', done); clearTimeout(timer); resolve(); };
         const timer = setTimeout(done, 400); // no storyRendered when the args didn't actually change
         channel.on('storyRendered', done);
       });
       channel.emit(event, payload);
-      await wait; await frame();
+      await wait; await idle(); await frame();
     }
     const update = (updatedArgs: Record<string, unknown>) => send('updateStoryArgs', { storyId: id, updatedArgs });
     const reset = (argNames: string[]) => send('resetStoryArgs', { storyId: id, argNames });
