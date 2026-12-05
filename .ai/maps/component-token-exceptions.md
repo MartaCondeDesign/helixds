@@ -166,9 +166,9 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 | Accordion    | duration-collapse        | --   | ✅ Accordion contract exception | 250ms                             |
 | Accordion    | duration-expand          | --   | ✅ Accordion contract exception | 250ms                             |
 | Chart        | duration-update          | --   | ✅ ADR-021 exception            | 400ms                             |
-| Illustration | motion.duration-emphasis | --   | ✅ ADR-024 exception            | 500ms                             |
-| Illustration | motion.duration-enter    | --   | ✅ ADR-024 exception            | 450ms                             |
-| Illustration | motion.duration-recolor  | --   | ✅ ADR-024 exception            | 600ms                             |
+| Illustration | motion.duration-emphasis | --   | ✅ ADR-007 exception            | 500ms                             |
+| Illustration | motion.duration-enter    | --   | ✅ ADR-007 exception            | 450ms                             |
+| Illustration | motion.duration-recolor  | --   | ✅ ADR-007 exception            | 600ms                             |
 | Modal        | duration-close           | --   | ✅ Modal contract exception     | 150ms                             |
 | Modal        | duration-open            | --   | ✅ Modal contract exception     | 250ms                             |
 | SidePanel    | duration-close           | --   | ✅ Modal contract exception     | 350ms                             |
@@ -189,10 +189,10 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 +------------------------------------------------------- OTHER --------------------------------------------------------+
 | Button       | swap-scale               | --   | ✅ ADR-007 exception            | 0.25                              |
 | Chart        | area-opacity             | --   | ✅ ADR-021 exception            | 0.15                              |
-| Illustration | motion.easing-draw       | --   | ✅ ADR-024 exception            | cubic-bezier(0.65, 0, 0.35, 1)    |
-| Illustration | motion.easing-emphasis   | --   | ✅ ADR-024 exception            | cubic-bezier(0.34, 1.56, 0.64, 1) |
-| Illustration | motion.easing-exit       | --   | ✅ ADR-024 exception            | cubic-bezier(0.77, 0, 0.175, 1)   |
-| Illustration | motion.hold              | --   | ✅ ADR-024 exception            | 2200ms                            |
+| Illustration | motion.easing-draw       | --   | ✅ ADR-007 exception            | cubic-bezier(0.65, 0, 0.35, 1)    |
+| Illustration | motion.easing-emphasis   | --   | ✅ ADR-007 exception            | cubic-bezier(0.34, 1.56, 0.64, 1) |
+| Illustration | motion.easing-exit       | --   | ✅ ADR-007 exception            | cubic-bezier(0.77, 0, 0.175, 1)   |
+| Illustration | motion.hold              | --   | ✅ ADR-007 exception            | 2200ms                            |
 | Input        | shake.distance           | --   | ✅ ADR-007 exception            | 6px                               |
 | Input        | shake.dur-b              | --   | ✅ ADR-007 exception            | 60ms                              |
 | Menu         | scale-enter              | --   | ✅ Menu contract exception      | 0.97                              |

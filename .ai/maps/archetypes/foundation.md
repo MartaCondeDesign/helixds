@@ -35,7 +35,7 @@ Ask in order; the first yes wins.
 |---|---|---|---|---|
 | Is | A symbol next to text | An action | Identity | [Icon.purpose] [IconButton.purpose] [Avatar.purpose] |
 | Accessible name | From the text beside it | Required by the type | From `label` | [Icon.rationale] [IconButton.rationale] [Avatar.rationale] |
-| Stroke | Derived from size (ADR-017) | Through `Icon` | — | [Icon.rationale] |
+| Stroke | Derived from size (ADR-014) | Through `Icon` | — | [Icon.rationale] |
 
 ## Don't use X — use Y
 

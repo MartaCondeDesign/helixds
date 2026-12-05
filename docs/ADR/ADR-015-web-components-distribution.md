@@ -1,6 +1,6 @@
 # ADR-015 — Web Components distribution: Lit, Shadow DOM, four-component pilot
 
-> Package names updated to the `@helixds` npm scope (ADR-023, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
+> Package names updated to the `@helixds` npm scope (ADR-022, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
 
 **Date:** 2026-09-14
 **Status:** Proposed

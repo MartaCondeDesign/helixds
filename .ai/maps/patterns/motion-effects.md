@@ -7,9 +7,8 @@ when: "Deciding whether a component should use a Motion-based animation, and how
 
 # Pattern: Motion effects
 
-Governed by [ADR-007](../../docs/ADR/ADR-007-motion-engine.md) (supersedes
-[ADR-006](../../docs/ADR/ADR-006-liquid-motion-effects.md), which adopted `liquid-gooey` — replaced the same
-day after real debugging cost). Read ADR-007's two hard rules before using any of this — this file is the
+Governed by [ADR-007](../../docs/ADR/ADR-007-motion-engine.md) (Motion replaced `liquid-gooey` the same
+day it was adopted, after real debugging cost). Read ADR-007's two hard rules before using any of this — this file is the
 day-to-day reference, the ADR is the reasoning.
 
 ## What's available
@@ -92,7 +91,6 @@ Switch/NavItem drift happened.
   component's chevron icon (Accordion's `scaleY` flip). Plain CSS, not Motion, so it lives in its own
   file rather than this table — read it before adding a chevron to any new expand/collapse component.
 - [ADR-007](../../docs/ADR/ADR-007-motion-engine.md) — why Motion, what replaced `liquid-gooey` and why.
-- [ADR-006](../../docs/ADR/ADR-006-liquid-motion-effects.md) — superseded, historical reasoning only.
 - [ADR-005](../../docs/ADR/ADR-005-elevation-policy.md) — which components may ever carry a shadow (FAB's
   `box-shadow` is now plain CSS, no special resolution needed).
 - `packages/core/src/lib/resolveTokenPx.ts` — shared `getComputedStyle`-based numeric token resolver, used

@@ -83,10 +83,10 @@ Every color has a light and a dark value; all text/icon pairs are checked for WC
 ## Architecture decisions (docs/ADR/)
 
 - ADR-001 primitive foundation (native HTML, no primitive kit) · ADR-002 token strategy · ADR-003 AI infrastructure
-- ADR-004 size standard · ADR-005 elevation policy · ADR-006/007 motion (Motion library)
-- ADR-014 icon-agnostic · ADR-015 web components distribution · ADR-017 icon stroke rule
+- ADR-004 size standard · ADR-005 elevation policy · ADR-007 motion (Motion library)
+- ADR-014 icons (Icon wrapper, library-agnostic typing, stroke rule) · ADR-015 web components distribution
 - A component's own decisions (primitive chosen, alternatives rejected) live in its contract's `rationale`
-- ADR-018 stability criteria (how draft/beta/stable is computed)
+- ADR-018 stability criteria (how draft/beta/stable is computed) · ADR-020 quality observability · ADR-021 charts · ADR-022 naming (props, packages, Figma properties)
 
 ## Design patterns (.ai/maps/patterns/)
 

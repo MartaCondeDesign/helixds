@@ -1,6 +1,6 @@
 # ADR-021 — Data Analytics charts use Apache ECharts through Helix
 
-> Package names updated to the `@helixds` npm scope (ADR-023, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
+> Package names updated to the `@helixds` npm scope (ADR-022, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
 
 **Date:** 2026-10-03  
 **Status:** Accepted
@@ -42,7 +42,7 @@ Decided by the design-system owner after a preview (`ds-preview-before-ship`):
   appearing as the line reaches it; bars grow one category after another and series start one after another,
   `semantic.duration.stagger` (120ms) apart; all eased with `semantic.easing.gentle`. Under
   `prefers-reduced-motion` the chart renders finished. `draw` and `stagger` are shared with illustrations
-  (ADR-024, amended the same day), which is why they are semantic rungs rather than chart-only values.
+  (ADR-007, amended the same day), which is why they are semantic rungs rather than chart-only values.
 - **Area fill.** A gradient from the series color at `component.chart.area-opacity` (0.15 — opacity moves in 5% steps) to transparent —
   a chart-only value with no semantic equivalent, so a documented component literal.
 

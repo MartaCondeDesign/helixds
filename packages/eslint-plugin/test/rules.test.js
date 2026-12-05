@@ -87,13 +87,13 @@ tester.run('import-source', plugin.rules['import-source'], {
   ],
   invalid: [
     {
-      // Helix's former package name (ADR-023) is now a look-alike — fixed to the new one.
+      // Helix's former package name (ADR-022) is now a look-alike — fixed to the new one.
       code: "import { Button, toast } from '@helix-ds/core';",
       output: "import { Button, toast } from '@helixds/react';",
       errors: [{ messageId: 'source' }],
     },
     {
-      // The package `bare` agents guess most (ADR-023) — a look-alike, fixed to the real one.
+      // The package `bare` agents guess most (ADR-022) — a look-alike, fixed to the real one.
       code: "import { Button } from '@helix/react';",
       output: "import { Button } from '@helixds/react';",
       errors: [{ messageId: 'source' }],

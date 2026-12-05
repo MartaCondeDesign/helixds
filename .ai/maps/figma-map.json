@@ -1522,10 +1522,10 @@
         "figma": null,
         "codeOnly": true,
         "rule": "exception",
-        "why": "code-only wrapper: each component variant already draws its icon at the size and stroke ADR-017 gives that size (approved 2026-10-21)"
+        "why": "code-only wrapper: each component variant already draws its icon at the size and stroke ADR-014 gives that size (approved 2026-10-21)"
       },
       "stroke": {
-        "description": "Stroke width applied to the icon path. Defaults to the ADR-017 stroke rule for the rendered size (see iconStyle.helixStrokeRule) — don't pass it to adjust weight; only for a deliberate, commented one-off.",
+        "description": "Stroke width applied to the icon path. Defaults to the ADR-014 stroke rule for the rendered size (see iconStyle.helixStrokeRule) — don't pass it to adjust weight; only for a deliberate, commented one-off.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",

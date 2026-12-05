@@ -98,7 +98,7 @@ export const CustomIconSet: Story = {
   args: { size: 24 },
   // The story fixes the icon (the adapted foreign set) and each one's color — size applies to both. The
   // foreign set only takes size / strokeWidth / className, so decorative and label have nothing to reach, and
-  // its stroke follows the size (ADR-017).
+  // its stroke follows the size (ADR-014).
   argTypes: {
     icon: { control: false }, color: { control: false }, className: { control: false },
     decorative: { control: false }, label: { control: false }, stroke: { control: false },

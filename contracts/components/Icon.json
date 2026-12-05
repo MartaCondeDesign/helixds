@@ -14,7 +14,7 @@
     "Animated icons — Tabler outline icons are static; wrap in a motion component if animation is needed"
   ],
 
-  "rationale": "Every Tabler icon renders through Icon so size, stroke, color and aria-hidden are decided once instead of at each call site, which is how components drifted before. Stroke is derived from size by the stroke rule (ADR-017), the icon set is swappable (ADR-014), and Icon is always supplemental to text — accessibility lives at the usage site.",
+  "rationale": "Every Tabler icon renders through Icon so size, stroke, color and aria-hidden are decided once instead of at each call site, which is how components drifted before. Stroke is derived from size by the stroke rule (ADR-014), the icon set is swappable (ADR-014), and Icon is always supplemental to text — accessibility lives at the usage site.",
 
   "governance": {
     "mayExtendLocally": [
@@ -41,13 +41,13 @@
       "note":      "Tabler default. Goes on the root <svg> ONLY — never on <path> children. Configurable via CSS."
     },
     "helixStrokeRule": {
-      "adr":       "docs/ADR/ADR-017-icon-stroke-rule.md",
+      "adr":       "docs/ADR/ADR-014-icon-agnostic.md",
       "source":    "packages/core/src/components/Icon/iconStroke.ts (ICON_STROKE_PX_BY_SIZE + iconStrokeForSize)",
       "unit":      "Line width as seen on screen, in CSS px. The SVG stroke attribute is converted from this in code (iconStrokeForSize) — never documented or edited by hand.",
       "realPxBySize": { "12": 1.3, "14": 1.4, "16": 1.5, "18": 1.6, "20": 1.7, "24": 1.8, "28": 2.0, "32": 2.2, "36": 2.4, "40": 2.8 },
       "rules": [
         "Icon applies the rule automatically — never pass stroke at a call site to make an icon heavier or lighter.",
-        "To change icon weight system-wide, edit ICON_STROKE_PX_BY_SIZE (and this block + ADR-017), nothing else.",
+        "To change icon weight system-wide, edit ICON_STROKE_PX_BY_SIZE (and this block + ADR-014), nothing else.",
         "Real px must never decrease as size grows — each rung is at least as thick as the one below it.",
         "Line weight grows faster as icons get larger: +0.1px per step up to 24px, +0.2px per 4px from 24 to 36, +0.4px from 36 to 40 — large icons need visibly heavier lines to hold their presence. Sizes between rungs interpolate real px linearly; outside 12–40 the edge rung's svg stroke is held.",
         "A deliberate one-off override (e.g. Checkbox's stroke={3} checkmark) must be at least as thick as the rule at that size, and commented at the call site."
@@ -146,7 +146,7 @@
     {
       "part":        "icon-vector",
       "element":     "path (or g > path for compound icons)",
-      "description": "The drawn artwork. stroke=currentColor, fill=none, stroke-width derived from size by the ADR-017 stroke rule (see iconStyle.helixStrokeRule). Generated inside the Tabler icon component — not addressable as a data-helix-part from the Helix Icon wrapper; only icon-root carries the attribute."
+      "description": "The drawn artwork. stroke=currentColor, fill=none, stroke-width derived from size by the ADR-014 stroke rule (see iconStyle.helixStrokeRule). Generated inside the Tabler icon component — not addressable as a data-helix-part from the Helix Icon wrapper; only icon-root carries the attribute."
     }
   ],
 
@@ -167,7 +167,7 @@
       "name": "stroke",
       "type": "number",
       "default": "iconStrokeForSize(size)",
-      "description": "Stroke width applied to the icon path. Defaults to the ADR-017 stroke rule for the rendered size (see iconStyle.helixStrokeRule) — don't pass it to adjust weight; only for a deliberate, commented one-off."
+      "description": "Stroke width applied to the icon path. Defaults to the ADR-014 stroke rule for the rendered size (see iconStyle.helixStrokeRule) — don't pass it to adjust weight; only for a deliberate, commented one-off."
     },
     {
       "name": "color",
@@ -197,7 +197,7 @@
     "naming": "Bare PascalCase — 'Plus',  not 'IconPlus',  not 'tabler/Plus'",
     "vector": "Named 'vector',  constraints: SCALE/SCALE",
     "skill": ".ai/skills/icons-to-figma.md",
-    "codeOnly": "Icon is a code-only wrapper (owner's decision 2026-10-21,  option A): in code it sets the size,  derives the stroke weight from it (ADR-017) and handles color and aria; in Figma every component already places its icon instance at the right size and stroke per variant,  so there is nothing for an Icon set to add. Designers use the icon components on the Icons page directly. A loose icon scaled by hand in Figma does not re-derive its stroke like code does — pick the size from the icon component,  don't scale it.",
+    "codeOnly": "Icon is a code-only wrapper (owner's decision 2026-10-21,  option A): in code it sets the size,  derives the stroke weight from it (ADR-014) and handles color and aria; in Figma every component already places its icon instance at the right size and stroke per variant,  so there is nothing for an Icon set to add. Designers use the icon components on the Icons page directly. A loose icon scaled by hand in Figma does not re-derive its stroke like code does — pick the size from the icon component,  don't scale it.",
     "propertyMap": {
       "icon": {
         "codeType": "HelixIconComponent",
@@ -209,7 +209,7 @@
         "codeType": "12 | 14 | 16 | 18 | 20 | 24 | 28 | 32 | 36 | 40",
         "figma": [],
         "approved": "2026-10-21",
-        "reason": "code-only wrapper: each component variant already draws its icon at the size and stroke ADR-017 gives that size"
+        "reason": "code-only wrapper: each component variant already draws its icon at the size and stroke ADR-014 gives that size"
       }
     },
     "stories": {
@@ -296,7 +296,7 @@
     "importFromTabler": ".ai/skills/icons-to-figma.md",
     "createCustomIcon": [
       "1. Study 2–3 reference icons from customIconRules.referenceIcons",
-      "2. Sketch paths on 24×24 grid, stroke-width=1.8 (the ADR-017 rule at 24px), rounded caps",
+      "2. Sketch paths on 24×24 grid, stroke-width=1.8 (the ADR-014 rule at 24px), rounded caps",
       "3. Export SVG — extract the path d= attribute",
       "4. Add to Icons.stories.tsx ICONS array",
       "5. Create .mjs file in packages/core/node_modules/@tabler/icons-react/dist/esm/icons/ (if custom)",

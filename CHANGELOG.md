@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Archetype playbooks, Popover and Tabs (code + Figma) (#44) ([#44](https://github.com/MartaCondeDesign/helixds/pull/44))
+- 2026-12-05 — Consolidate ADRs: one per system-wide topic (latest commit)
+- 2026-12-05 — Archetype playbooks, Popover and Tabs (code + Figma) (#44) ([`034e2c7`](https://github.com/MartaCondeDesign/helixds/commit/034e2c7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
