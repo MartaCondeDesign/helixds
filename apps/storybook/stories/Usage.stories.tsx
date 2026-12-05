@@ -358,7 +358,7 @@ function Stat({ value, label, hint }: { value: number; label: string; hint: stri
   return (
     <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
-      <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{label}</div>
+      <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--helix-color-text-neutral)', whiteSpace: 'pre-line' }}>{label}</div>
     </div>
   );
 }
@@ -446,7 +446,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
-      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 440px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
+      <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
             {(['instance'] as const).map(kind => (
@@ -486,8 +486,8 @@ function DependencyGraph({ initial }: { initial: string }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
             {/* Each box is a sentence: the number, then what it counts — same order as the graph, left to right. */}
             <Stat value={uses} label="Uses" hint="Uses → Subcomponents + Nested instances + Slots" />
-            <Stat value={usedBy + r.dependents.compositions.length} label="Used directly" hint="Used by → Components + Compositions" />
-            <Stat value={r.impact.length - usedBy} label="Used indirectly" hint="Used by → Indirect" />
+            <Stat value={usedBy + r.dependents.compositions.length} label={"Used\ndirectly"} hint="Used by → Components + Compositions" />
+            <Stat value={r.impact.length - usedBy} label={"Used\nindirectly"} hint="Used by → Indirect" />
           </div>
         </div>
 
