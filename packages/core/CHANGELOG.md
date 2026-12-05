@@ -1,5 +1,14 @@
 # @helixds/react
 
+## 0.2.1
+
+### Patch Changes
+
+- [#48](https://github.com/MartaCondeDesign/helixds/pull/48) [`b87be36`](https://github.com/MartaCondeDesign/helixds/commit/b87be36ced84c279d17546b37c42e552d421bf76) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - Toast no longer dismisses itself at once when the app's CSS is minified: token durations are read in ms whatever unit the CSS holds (`4s` as well as `4000ms`), which also fixes Button, Menu, Modal, SidePanel and Accordion close transitions in production builds.
+
+- Updated dependencies []:
+  - @helixds/tokens@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
