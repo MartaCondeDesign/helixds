@@ -98,6 +98,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Show the dependency graph in the MCP and in Storybook
   - Warn which components a change reaches (check:impact)
   - Add changeset for the component dependency graph
+  - Add a visual dependency graph to Data/Dependencies
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)
