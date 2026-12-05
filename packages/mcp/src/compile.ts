@@ -22,7 +22,7 @@ const reactTypes = typesOf('@types/react');
 // The snippet is compiled the way an app would see Helix: @helixds/react is core (source or .d.ts), React
 // and Tabler come from core's own dependencies (in an app: the app's, then this package's). It measures how
 // Helix is USED, so:
-//   - the package's former names (@helix-ds/core, @helix/react — ADR-023) resolve too: older answers used
+//   - the package's former names (@helix-ds/core, @helix/react — ADR-022) resolve too: older answers used
 //     the right name for their day, and a stale import path is helix/import-source's finding, not tsc's.
 //     Packages that never existed (@helix/button, @helix/toast…) still fail.
 //   - no noImplicitAny, exactOptionalPropertyTypes or noUncheckedIndexedAccess: an untyped helper

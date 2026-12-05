@@ -9,7 +9,7 @@ const isRealPackage = source => data.packages.some(pkg => source === pkg || sour
 
 /**
  * A package path that looks like Helix but isn't @helixds/react: `@helix/react`, `@helix/components`,
- * `@helix/design-system`, `helix-ds`, and Helix's former name `@helix-ds/core` (ADR-023)… Agents invent
+ * `@helix/design-system`, `helix-ds`, and Helix's former name `@helix-ds/core` (ADR-022)… Agents invent
  * these — most recorded `bare` answers came with one. Their imports are still treated as Helix components so the other rules can check them.
  */
 export function isLookalikeSource(source) {
