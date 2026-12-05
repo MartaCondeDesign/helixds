@@ -64,7 +64,10 @@
         "series-3": { "$value": "{primitive.color.blue.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "blue-400" } } },
         "series-4": { "$value": "{primitive.color.blue.100}", "$type": "color", "$extensions": { "com.helixds": { "note": "blue-100" } } },
         "series-5": { "$value": "{primitive.color.blue.500}", "$type": "color", "$extensions": { "com.helixds": { "note": "blue-500" } } },
-        "series-6": { "$value": "{primitive.color.gray.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "gray-400" } } }
+        "series-6": { "$value": "{primitive.color.gray.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "gray-400" } } },
+        "series-7": { "$value": "{primitive.color.green.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "green-400 — 10.25:1 on the dark page (light: green-600, 3.30:1 on white)" } } },
+        "series-8": { "$value": "{primitive.color.violet.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "violet-400 — 6.56:1 on the dark page (light: violet-600, 5.70:1 on white)" } } },
+        "series-9": { "$value": "{primitive.color.orange.400}", "$type": "color", "$extensions": { "com.helixds": { "note": "orange-400 — 10.69:1 on the dark page (light: orange-600, 3.19:1 on white)" } } }
       }
     },
     "shadow": {

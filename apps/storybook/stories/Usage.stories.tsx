@@ -201,20 +201,20 @@ export const Overview: Story = {
 };
 
 
-// ── Graph — one component in the middle, what it depends on to the left, what depends on it to the right ──
-// Every arrow points at the component being depended upon. Each relationship has its own color AND its own line
-// pattern (never color alone, WCAG 1.4.1); the colors are the categorical chart tokens, which meet 3:1 on the page
-// in both themes.
+// ── Graph — one component in the middle, what it uses to the left, what it is used by to the right ──
+// Every arrow points at the component being used. Each relationship has its own color (chart.series-*, >=3:1 on the
+// page in both themes) and every chip also sits under a group title that names it, so color is never the only cue
+// (WCAG 1.4.1). In examples is the thinnest, grey line: it doesn't count as a use.
 
 type EdgeKind = 'instance' | 'slot' | 'example' | 'composition' | 'part' | 'indirect';
 
-const EDGE: Record<EdgeKind, { label: string; color: string; dash?: string; description: string }> = {
-  part:        { label: 'Subcomponent',     color: 'var(--helix-color-border-neutral-dark)', description: 'a part of it that only exists inside it' },
-  instance:    { label: 'Nested instance',  color: 'var(--helix-color-chart-series-1)', description: 'another component its code renders, or imports' },
-  slot:        { label: 'Slot',             color: 'var(--helix-color-chart-series-2)', dash: '10 4', description: 'a prop takes it as content (figma.childProps)' },
-  example:     { label: 'In examples',      color: 'var(--helix-color-chart-series-6)', dash: '4 4', description: 'shown in a story, not a real use' },
-  indirect:    { label: 'Indirect',         color: 'var(--helix-color-chart-series-4)', dash: '8 3 2 3', description: 'uses it through another component (Button → Modal → …)' },
-  composition: { label: 'Pattern',          color: 'var(--helix-color-chart-series-3)', dash: '1 5', description: 'a Pages or Patterns story composes it' },
+const EDGE: Record<EdgeKind, { label: string; color: string; width?: number; description: string }> = {
+  part:        { label: 'Subcomponent',    color: 'var(--helix-color-chart-series-8)', description: 'a part of it that only exists inside it' },
+  instance:    { label: 'Nested instance', color: 'var(--helix-color-chart-series-1)', description: 'another component its code renders, or imports' },
+  slot:        { label: 'Slot',            color: 'var(--helix-color-chart-series-7)', description: 'a prop takes it as content (figma.childProps)' },
+  indirect:    { label: 'Indirect',        color: 'var(--helix-color-chart-series-3)', description: 'uses it through another component (Icon → SideNav → AppShell)' },
+  composition: { label: 'Pattern',         color: 'var(--helix-color-chart-series-9)', description: 'a Pages or Patterns story composes it' },
+  example:     { label: 'In examples',     color: 'var(--helix-color-chart-series-6)', width: 1, description: 'shown in a story — doesn’t count as a use' },
 };
 
 type Node = { key: string; name: string; kind: EdgeKind; note?: string; detail?: string; link: boolean };
@@ -280,16 +280,10 @@ const CHIP_STYLE: React.CSSProperties = {
 };
 
 function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => void; refFor: (el: HTMLElement | null) => void }) {
-  const marker = (
-    <svg width="8" height="8" aria-hidden="true" style={{ flex: 'none' }}>
-      <circle cx="4" cy="4" r="4" style={{ fill: EDGE[node.kind].color }} />
-    </svg>
-  );
   const content = (
     <>
       {node.kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
       <span>{node.name}</span>
-      {marker}
       {node.note && <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
     </>
   );
@@ -446,16 +440,15 @@ function DependencyGraph({ initial }: { initial: string }) {
               key={p.key}
               d={p.d}
               fill="none"
-              strokeWidth={1.5}
+              strokeWidth={EDGE[p.kind].width ?? 1.5}
               strokeLinecap="round"
-              strokeDasharray={EDGE[p.kind].dash}
               markerEnd={p.arrow ? `url(#dep-arrow-${p.kind})` : undefined}
               style={{ stroke: EDGE[p.kind].color }}
             />
           ))}
         </svg>
 
-        <Column heading="Uses" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Uses no other component." />
+        <Column heading="Uses" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Doesn’t use any other component." />
 
         <div ref={card} role="group" aria-label={`${r.name} — component`} style={{
           position: 'relative',
@@ -476,23 +469,23 @@ function DependencyGraph({ initial }: { initial: string }) {
           )}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--helix-spacing-2xs)', marginTop: 'var(--helix-spacing-m)' }}>
             <Stat value={uses} label="Uses" hint="Nested instances + Slots" />
-            <Stat value={usedBy} label="Used by" hint="Components that use it directly" />
-            <Stat value={r.impact.length} label="Impact" hint="Used by, directly and indirectly" />
-            <Stat value={r.dependents.compositions.length} label="Patterns" hint="Pages and Patterns stories that compose it" />
+            <Stat value={usedBy} label="Used by · Components" hint="Components that use it directly" />
+            <Stat value={r.impact.length - usedBy} label="Used by · Indirect" hint="Components that use it through another component" />
+            <Stat value={r.dependents.compositions.length} label="Used by · Patterns" hint="Pages and Patterns stories that compose it" />
           </div>
         </div>
 
-        <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="No other component, story or pattern uses it." />
+        <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="Not used by any other component." />
       </div>
 
       {r.impact.length > 0 && (
         <p style={{ margin: 0, marginTop: 'var(--helix-spacing-xl)', fontSize: 13, lineHeight: 1.5, color: 'var(--helix-color-text-neutral-light)' }}>
-          <strong style={{ color: 'var(--helix-color-text-neutral)' }}>Impacts {r.impact.length} component{r.impact.length > 1 ? 's' : ''}:</strong> <Names items={r.impact.map(n => ({ name: n }))} />
+          <strong style={{ color: 'var(--helix-color-text-neutral)' }}>Changing {r.name} reaches {r.impact.length} component{r.impact.length > 1 ? 's' : ''} ({usedBy} direct + {r.impact.length - usedBy} indirect):</strong> <Names items={r.impact.map(n => ({ name: n }))} />
         </p>
       )}
 
       {/* Same layout as the Overview legend: the term on the left, what it means on the right. Each term shows the
-          line it's drawn with and the dot its chips carry — the same color, so the dot ties a chip to its line. */}
+          color of the line it's drawn with. */}
       <dl style={{
         display: 'grid',
         gridTemplateColumns: 'auto 1fr',
@@ -510,10 +503,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         {(Object.keys(EDGE) as EdgeKind[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)', fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>
             <svg width="28" height="8" aria-hidden="true" style={{ flex: 'none' }}>
-              <line x1="1" y1="4" x2="27" y2="4" strokeWidth={1.5} strokeLinecap="round" strokeDasharray={EDGE[kind].dash} style={{ stroke: EDGE[kind].color }} />
-            </svg>
-            <svg width="8" height="8" aria-hidden="true" style={{ flex: 'none' }}>
-              <circle cx="4" cy="4" r="4" style={{ fill: EDGE[kind].color }} />
+              <line x1="1" y1="4" x2="27" y2="4" strokeWidth={(EDGE[kind].width ?? 1.5) + 1} strokeLinecap="round" style={{ stroke: EDGE[kind].color }} />
             </svg>
             {kind === 'composition' && <Icon icon={IconLayoutDashboard} size={14} />}
             {EDGE[kind].label}
@@ -523,7 +513,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>×N</dt>
         <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>How many times it’s used, shown only when it’s more than once.</dd>
         <dt style={{ margin: 0, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>Arrows</dt>
-        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Every arrow points at the component being depended upon.</dd>
+        <dd style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Every arrow points at the component being used.</dd>
       </dl>
     </div>
   );
