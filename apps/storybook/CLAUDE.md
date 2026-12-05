@@ -25,7 +25,10 @@ Regenerate the source with `pnpm verify:stable` (Storybook running).
 every component what it uses (instance ×N, `code` for an import it doesn't render, `slot · prop` from
 `figma.childProps`), what uses it, the other components' stories that show it, the Pages/Patterns that compose it and its
 **Impact**: every component a change to it reaches. Nothing is hand-written: `pnpm docs:manifest` regenerates the source
-(`scripts/component-dependencies.ts`).
+(`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and **Graph** (one
+component in the middle, what it depends on to the left, what depends on it to the right, drawn as curves measured from
+the laid-out chips; each relationship has its own `chart.series-*` color *and* line pattern, never color alone; clicking
+a component moves the graph to it; its `component` arg picks the starting one).
 
 **`contracts/figma-sync.json`** tracks, per component, whether it's modeled in the Figma file, whether its
 variants match the code, and whether its Figma variable bindings match `component.*` tokens — surfaced in
