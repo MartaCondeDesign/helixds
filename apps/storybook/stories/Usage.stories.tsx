@@ -203,7 +203,7 @@ export const Overview: Story = {
 
 // ── Graph — one component in the middle, what it uses to the left, what it is used by to the right ──
 // Two encodings, one for each question (as in Nathan Curtis's graphs):
-//   what a chip IS → the chip's border color: component, subcomponent or composition (chart.series-*, >=3:1);
+//   what a chip IS → the chip's background: component, subcomponent or composition (chart.series-*-light);
 //   how it's RELATED → the line's pattern: solid, dashed, dash-dot, short dashes or round dots, all one neutral color.
 // Every chip also sits under a group title that names the relationship, so neither color nor pattern is the only cue
 // (WCAG 1.4.1). Every arrow points at the component being used.
@@ -223,9 +223,10 @@ const EDGE: Record<EdgeKind, { label: string; dash?: string; description: string
 };
 
 const NODE_TYPE: Record<NodeType, { label: string; color: string; description: string }> = {
-  component:    { label: 'Component',    color: 'var(--helix-color-chart-series-1)', description: 'a Helix component, with its own contract and page' },
-  subcomponent: { label: 'Subcomponent', color: 'var(--helix-color-chart-series-8)', description: 'a part that only exists inside its component (MenuItem in Menu)' },
-  composition:  { label: 'Composition',  color: 'var(--helix-color-chart-series-9)', description: 'a page or pattern built from components (Team Dashboard, Form)' },
+  // color = the chip's background: a soft tint of its hue; text on it is text.neutral (>=8:1 in both themes).
+  component:    { label: 'Component',    color: 'var(--helix-color-chart-series-1-light)', description: 'a Helix component, with its own contract and page' },
+  subcomponent: { label: 'Subcomponent', color: 'var(--helix-color-chart-series-8-light)', description: 'a part that only exists inside its component (MenuItem in Menu)' },
+  composition:  { label: 'Composition',  color: 'var(--helix-color-chart-series-9-light)', description: 'a page or pattern built from components (Team Dashboard, Form)' },
 };
 const typeOf = (kind: EdgeKind): NodeType => kind === 'part' ? 'subcomponent' : kind === 'composition' ? 'composition' : 'component';
 
@@ -300,10 +301,10 @@ function Chip({ node, onPick, refFor }: { node: Node; onPick: (name: string) => 
   const content = (
     <>
       <span>{node.name}</span>
-      {node.note && <span style={{ color: 'var(--helix-color-text-neutral-light)' }}>{node.note}</span>}
+      {node.note && <span>{node.note}</span>}
     </>
   );
-  const style: React.CSSProperties = { ...CHIP_STYLE, borderColor: NODE_TYPE[typeOf(node.kind)].color };
+  const style: React.CSSProperties = { ...CHIP_STYLE, background: NODE_TYPE[typeOf(node.kind)].color, borderColor: NODE_TYPE[typeOf(node.kind)].color };
   if (!node.link) return <span ref={refFor} title={node.detail} style={style}>{content}</span>;
   return (
     <a
@@ -516,10 +517,10 @@ function DependencyGraph({ initial }: { initial: string }) {
         fontSize: 13,
         lineHeight: 1.5,
       }}>
-        <div style={LEGEND_HEADING_STYLE}>What it is — the chip’s color</div>
+        <div style={LEGEND_HEADING_STYLE}>What it is — the chip’s background</div>
         {(Object.keys(NODE_TYPE) as NodeType[]).flatMap(type => [
           <dt key={`${type}-t`} style={LEGEND_TERM_STYLE}>
-            <span style={{ ...CHIP_STYLE, borderColor: NODE_TYPE[type].color }}>{NODE_TYPE[type].label}</span>
+            <span style={{ ...CHIP_STYLE, background: NODE_TYPE[type].color, borderColor: NODE_TYPE[type].color }}>{NODE_TYPE[type].label}</span>
           </dt>,
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
