@@ -5,11 +5,14 @@ import { Icon } from '../Icon';
 import { SPRING_SNAPPY } from '../../lib/motionPresets';
 import type { TabsProps } from './Tabs.types';
 
-export function Tabs({ label, options, value, defaultValue, onChange, className }: TabsProps) {
+export function Tabs({ label, options, value, defaultValue, onChange, children, className }: TabsProps) {
   // One id per instance: it scopes the tab/panel ids and the indicator's layoutId, so two Tabs on the
   // same page never share Motion's FLIP animation.
   const uid = `helix-tabs-${React.useId()}`;
   const layoutId = `${uid}-indicator`;
+  const panelId = `${uid}-panel`;
+  // The panel is a slot: no children, no tabpanel — Tabs is then only the tab row.
+  const hasPanel = children !== undefined && children !== null && children !== false;
 
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = React.useState(
@@ -63,7 +66,7 @@ export function Tabs({ label, options, value, defaultValue, onChange, className 
                 role="tab"
                 id={`${uid}-tab-${opt.value}`}
                 aria-selected={isSelected}
-                aria-controls={`${uid}-panel-${opt.value}`}
+                aria-controls={hasPanel && isSelected ? panelId : undefined}
                 tabIndex={isSelected ? 0 : -1}
                 disabled={opt.disabled}
                 data-helix-part="tabs-tab"
@@ -88,20 +91,18 @@ export function Tabs({ label, options, value, defaultValue, onChange, className 
             );
           })}
         </div>
-        {/* Every panel stays mounted (the others hidden) so their state survives a switch — the Tabs contract. */}
-        {options.map(opt => (
+        {/* One panel, the slot: it always belongs to the selected tab — the consumer swaps what's in it (the Tabs contract). */}
+        {hasPanel && (
           <div
-            key={opt.value}
-            id={`${uid}-panel-${opt.value}`}
+            id={panelId}
             role="tabpanel"
-            aria-labelledby={`${uid}-tab-${opt.value}`}
+            aria-labelledby={current !== undefined ? `${uid}-tab-${current}` : undefined}
             tabIndex={0}
-            hidden={opt.value !== current}
             data-helix-part="tabs-panel"
           >
-            {opt.panel}
+            {children}
           </div>
-        ))}
+        )}
       </div>
     </MotionConfig>
   );

@@ -37,7 +37,9 @@ export function setComponent(name: string, contract?: { figma?: { listCount?: Re
 /** list-delegated: the Helix component this one hands a list prop to (`<Menu options={options}>` → 'Menu'), if any.
  *  That component draws the items and owns the count; this one only holds an exposed instance of it. */
 export function delegateOf(name: string): string | undefined {
-  const m = currentSource.match(new RegExp(`<([A-Z]\\w*)\\b[^>]*?\\b${name}=\\{${name}\\}`));
+  // options={options} (Select), or a list derived from it: options={menuOptions} (Combobox filters it first)
+  const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  const m = currentSource.match(new RegExp(`<([A-Z]\\w*)\\b[^>]*?\\b${name}=\\{(?:${name}|\\w+${Name})\\}`));
   return m && HELIX.includes(m[1]) && m[1] !== currentComponent ? m[1] : undefined;
 }
 /** The standard's pattern this component follows, if any (form-field, checkable, group…). */

@@ -28,7 +28,8 @@ try { sync = JSON.parse(fs.readFileSync(path.join(projectDir(payload), 'contract
 const { figmaFileKey: working, figmaCommunityFileKey: community } = sync;
 const fileKey = String(payload.tool_input?.fileKey ?? '');
 const code = String(payload.tool_input?.code ?? '');
-if (!working || !community || fileKey !== working || !WRITE.test(code)) process.exit(0);
+// One file since 2026-12-05 (owner): when the working file is the Community file there is no copy to mirror to.
+if (!working || !community || working === community || fileKey !== working || !WRITE.test(code)) process.exit(0);
 const failed = payload.tool_response && /"isError"\s*:\s*true|^Error\b/.test(typeof payload.tool_response === 'string' ? payload.tool_response : JSON.stringify(payload.tool_response));
 if (failed) process.exit(0);
 

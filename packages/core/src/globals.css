@@ -1080,8 +1080,7 @@
   }
   [data-helix-part="textarea-required"],
   [data-helix-part="select-required"],
-  [data-helix-part="multi-select-required"],
-  [data-helix-part="combobox-required"] {
+  [data-helix-part="multi-select-required"] {
     color:       var(--helix-color-text-danger);
     margin-left: var(--helix-spacing-3xs);
   }
@@ -1344,6 +1343,11 @@
     font-weight: var(--helix-select-text-labelFontWeight);
     color:       var(--helix-select-text-label);
     line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  /* Same as the other fields' required mark — its own rule, so adding Combobox doesn't change theirs (figma-drift). */
+  [data-helix-part="combobox-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
   }
   /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
   [data-helix-part="combobox-root"][data-disabled] :is([data-helix-part="combobox-label"], [data-helix-part="combobox-required"], [data-helix-part="combobox-description"]) {
@@ -3215,9 +3219,6 @@
 
   [data-helix-part="tabs-panel"] {
     padding-top: var(--helix-tabs-panelGap);
-  }
-  [data-helix-part="tabs-panel"][hidden] {
-    display: none;
   }
   [data-helix-part="tabs-panel"]:focus-visible {
     outline:        2px solid var(--helix-color-border-focus);

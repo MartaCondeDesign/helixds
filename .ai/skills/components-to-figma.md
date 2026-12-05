@@ -719,24 +719,25 @@ with, so both say the same thing. Never the conversion notes (those live in the 
 into `use_figma`. It is safe to re-run: it keeps the tables and components, re-stacks them and rewrites the texts.
 `propstar.js` puts a regenerated table back in the card, which hugs it.
 
-### Phase 8 — The same change in the Figma Community file (always)
+### Phase 8 — One Figma file: the Community source (always)
 
-There are **two Figma files and both must always match** (owner's rule 2026-10-22). `contracts/figma-sync.json`:
-- `figmaFileKey` / `figmaFileUrl`: the **working file** (account martacondedesign), the one every script and audit reads.
-- `figmaCommunityFileKey`: the **source file of the Figma Community copy** (account martacondedieguez), the one
-  published at `figmaCommunityUrl`, which Storybook's View in Figma and the README open.
+**There is one Figma file** (owner 2026-12-05: "este es el archivo que debes usar"). `contracts/figma-sync.json`:
+- `figmaFileKey` / `figmaFileUrl`: **7w45h4vr4gBrsPKIkj3TfM** (account martacondedieguez) — every script, build, fix and
+  audit runs there. It is also the source of the Figma Community copy (`figmaCommunityFileKey`, same key), published at
+  `figmaCommunityUrl`, which Storybook's View in Figma and the README open.
+- `retiredFigmaFileKey`: 8iTiZ26AvebNtUwkkaKQ7m, the old working file (account martacondedesign). Nothing is built,
+  fixed or mirrored there any more; node ids in older `notes` may still be its ids.
 
-Every change made in the working file — a component, its variants or properties, its Propstar table, its doc card,
-tokens, styles, icons — is made **in the same step in the Community file too**: run the same `use_figma` script with
-`fileKey` set to `figmaCommunityFileKey`, check it the same way (audit / screenshot), and only then report the work done.
-Never leave one of the two behind — `scripts/claude-figma-mirror-hook.mjs` (PostToolUse on `use_figma`) reminds the
-agent after every script that changed the working file. The second file is edited through the Figma MCP connection
-signed in as martacondedieguez (`figma-community`, a user-level MCP server). The 4 layout components (AppShell, PageHeader, SideNav, TopBar) are in neither
-(rule 11b).
+Record the audit (`audit-component.js`) as `audit` with `"fileKey": "<figmaFileKey>"` — `scripts/figma-drift.ts` takes an
+audit recorded in the Community file as the Community audit (older entries keep their `auditCommunity`). Why one file:
+with two, a fix made in one (Select's `description.`/`errorMessage.` toggles, 2026-10-21) never reached the other and
+nobody saw it. Audit checks 13 (toggles) and 14 (names) catch that kind of drift inside the file.
+`scripts/claude-figma-mirror-hook.mjs` only speaks up if the two keys ever differ again. The 4 layout components
+(AppShell, PageHeader, SideNav, TopBar) aren't in Figma (rule 11b).
 
-If the Community file can't be edited (the MCP says there is no edit access), stop and tell the owner: that account
-has to share the file, as editor, with the account the Figma MCP signs in as (`whoami`). Publishing the update on
-Figma Community (Publish → Update) stays the owner's step, once both files match.
+If the file can't be edited (the MCP says there is no access), stop and tell the owner: the Figma MCP must be signed in
+as martacondedieguez, or that account must share the file as editor with the one `whoami` shows. Publishing the update
+on Figma Community (Publish → Update) stays the owner's step.
 
 ## Output
 
@@ -761,7 +762,7 @@ After building the component:
 - [ ] Every bordered layer has its stroke in every variant, same weight (border-always.md)
 - [ ] The set sits in a Propstar property table (Phase 7)
 - [ ] The page is one doc card with the `.doc.ts` purpose as description (Phase 7b, `pnpm figma:doc-cards {Name}`)
-- [ ] The same change is in the Figma Community file (`figmaCommunityFileKey`), checked, and the owner was told to publish the update (Phase 8)
+- [ ] Built and audited in the one Figma file (`figmaFileKey`, 7w45…), audit recorded with its `fileKey`, and the owner was told to publish the Community update (Phase 8)
 
 - [ ] Component name matches code: PascalCase (`Button`, not `button`)
 - [ ] VARIANT property names are lowercase (`variant`, `size`, `disabled`) — match code exactly
