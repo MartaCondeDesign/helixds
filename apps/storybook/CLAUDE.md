@@ -28,8 +28,8 @@ Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`
 examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
 docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
 **Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
-measured from the laid-out chips with open arrowheads pointing at the component being used; each relationship has its
-own `chart.series-*` color *and* line pattern, never color alone, and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips show only ×N when more
+measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; chips show only ×N when more
 than once; the center card's 4 boxes, in one row, read Uses · Used by (Components, Indirect, Compositions) with the group under the label; the picker is a searchable select —
 Helix `Input` + a native `<datalist>`; clicking a component moves the graph to it; its `component` arg picks the
 starting one).

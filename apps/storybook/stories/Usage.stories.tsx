@@ -204,7 +204,7 @@ export const Overview: Story = {
 // ── Graph — one component in the middle, what it uses to the left, what it is used by to the right ──
 // Two encodings, one for each question (as in Nathan Curtis's graphs):
 //   what a chip IS → the chip's background: component, subcomponent or composition (chart.series-*-light);
-//   how it's RELATED → the line's pattern: solid, dashed, dash-dot, short dashes or round dots, all one neutral color.
+//   how it's RELATED → the line's pattern: instance (solid), slot (dashed), example (round dots), one neutral color.
 // Every chip also sits under a group title that names the relationship, so neither color nor pattern is the only cue
 // (WCAG 1.4.1). Every arrow points at the component being used.
 
@@ -213,14 +213,15 @@ type NodeType = 'component' | 'subcomponent' | 'composition';
 
 const LINE_COLOR = 'var(--helix-color-icon-neutral-light)';
 
-const EDGE: Record<EdgeKind, { label: string; dash?: string; description: string }> = {
-  instance:    { label: 'Nested instance', description: 'its code renders it, or imports it' },
-  part:        { label: 'Subcomponent',    description: 'a part of it that only exists inside it' },
-  slot:        { label: 'Slot',            dash: '8 5', description: 'a prop takes it as content (figma.childProps)' },
-  indirect:    { label: 'Indirect',        dash: '12 4 2 4', description: 'uses it through another component (Icon → SideNav → AppShell)' },
-  composition: { label: 'Composition',     dash: '3 4', description: 'a Pages or Patterns story composes it' },
-  example:     { label: 'In examples',     dash: '0.1 5', description: 'shown in a story — doesn’t count as a use' },
+// The line answers only HOW it's related — three kinds, never what the chip is (that's its background). A
+// subcomponent, a composition or an indirect user is rendered by code, so its line is an instance line.
+type Relation = 'instance' | 'slot' | 'example';
+const EDGE: Record<Relation, { label: string; dash?: string; description: string }> = {
+  instance: { label: 'Instance', description: 'rendered by code (or imported) — nested, as a part, in a composition, or through another component' },
+  slot:     { label: 'Slot',     dash: '8 5', description: 'a prop takes it as content (figma.childProps)' },
+  example:  { label: 'Example',  dash: '0.1 5', description: 'only shown in a story — doesn’t count as a use' },
 };
+const relationOf = (kind: EdgeKind): Relation => kind === 'slot' ? 'slot' : kind === 'example' ? 'example' : 'instance';
 
 const NODE_TYPE: Record<NodeType, { label: string; color: string; description: string }> = {
   // color = the chip's background: a soft tint of its hue; text on it is text.neutral (>=8:1 in both themes).
@@ -395,7 +396,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         if (side === 'left') {
           // Card → what it depends on: the arrow lands on the chip.
           const x1 = c.left - origin.left, x2 = b.right - origin.left + 6, k = (x1 - x2) / 2;
-          next.push({ key: n.key, kind: n.kind, arrow: n.kind !== 'part', d: `M ${x1} ${cy} C ${x1 - k} ${cy}, ${x2 + k} ${y}, ${x2} ${y}` });
+          next.push({ key: n.key, kind: n.kind, arrow: true, d: `M ${x1} ${cy} C ${x1 - k} ${cy}, ${x2 + k} ${y}, ${x2} ${y}` });
         } else {
           // Whoever depends on it → the card: the arrow lands on the card.
           const x1 = b.left - origin.left, x2 = c.right - origin.left + 6, k = (x1 - x2) / 2;
@@ -445,7 +446,7 @@ function DependencyGraph({ initial }: { initial: string }) {
       <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 440px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
-            {(Object.keys(EDGE) as EdgeKind[]).map(kind => (
+            {(['instance'] as const).map(kind => (
               <marker key={kind} id={`dep-arrow-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
                 <path d="M 2 1 L 9 5 L 2 9" fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{ stroke: LINE_COLOR }} />
               </marker>
@@ -457,9 +458,9 @@ function DependencyGraph({ initial }: { initial: string }) {
               d={p.d}
               fill="none"
               strokeWidth={p.kind === 'example' ? 2 : 1.5}
-              strokeDasharray={EDGE[p.kind].dash}
+              strokeDasharray={EDGE[relationOf(p.kind)].dash}
               strokeLinecap="round"
-              markerEnd={p.arrow ? `url(#dep-arrow-${p.kind})` : undefined}
+              markerEnd={p.arrow ? "url(#dep-arrow-instance)" : undefined}
               style={{ stroke: LINE_COLOR }}
             />
           ))}
@@ -525,7 +526,7 @@ function DependencyGraph({ initial }: { initial: string }) {
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
         <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-xs)' }}>How it’s related — the line</div>
-        {(Object.keys(EDGE) as EdgeKind[]).flatMap(kind => [
+        {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
             <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
               <line x1="2" y1="4" x2="38" y2="4" strokeWidth={kind === 'example' ? 2.5 : 2} strokeLinecap="round" strokeDasharray={EDGE[kind].dash} style={{ stroke: LINE_COLOR }} />
