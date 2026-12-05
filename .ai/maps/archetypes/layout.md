@@ -3,8 +3,8 @@ archetype: layout
 title: Page structure
 question: "Where does each part of the page go?"
 components: [AppShell, PageHeader, SideNav, TopBar]
-boundary: [NavItem, Card, Button]
-gaps: [Tabs]
+boundary: [NavItem, Card, Button, Tabs]
+gaps: []
 ---
 
 # Archetype: Page structure
@@ -28,7 +28,7 @@ Ask in order; the first yes wins.
 3. The app's main navigation? → `SideNav`, with only `NavItem`s as entries. [SideNav.purpose] [SideNav.neverUseFor]
 4. Search, global actions, the current user? → `TopBar`. [TopBar.purpose]
 5. The title of the view, its description and its main actions? → `PageHeader`, once per view. [PageHeader.purpose] [PageHeader.neverUseFor]
-6. Switching between sections inside one page? → **no Helix component yet** (`Tabs` is a gap). [SideNav.neverUseFor]
+6. Switching between sections inside one page? → `Tabs` (actions-navigation archetype), not the `SideNav`. [SideNav.neverUseFor] [Tabs.purpose]
 7. The title of a card or a panel? → `Card`'s own header, not a `PageHeader`. [PageHeader.neverUseFor]
 
 ## Side by side
@@ -51,11 +51,3 @@ Ask in order; the first yes wins.
 - Breadcrumbs in the `SideNav` or the `PageHeader` → neither: they're per-page wayfinding. [SideNav.neverUseFor] [PageHeader.neverUseFor]
 - A `PageHeader` repeated in a list → once per view. [PageHeader.neverUseFor]
 - A `Card` as the page's structure → `AppShell`. [Card.neverUseFor]
-
-## Gaps — referenced by contracts, not in Helix
-
-| Name | Cited by | What to use today |
-|---|---|---|
-| `Tabs` | `SideNav` (neverUseFor) | `SegmentedControl` for modes; `NavItem` for pages |
-
-Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.

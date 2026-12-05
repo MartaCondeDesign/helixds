@@ -1,0 +1,186 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "status": "beta",
+
+  "purpose": "Switches between sections of related content inside one page, showing one panel at a time under a row of tabs.",
+  "import": "import { Tabs } from '@helixds/react';",
+  "archetype": "actions-navigation",
+
+  "neverUseFor": [
+    "Navigating between real pages or routes — use NavItem instead",
+    "Switching a mode or a view with no associated panel — use SegmentedControl instead",
+    "Content the user needs to compare side by side, or read in sequence — show it on the page, or use Accordion",
+    "More than ~6 tabs, or tabs with long labels — split the page or use a Select"
+  ],
+
+  "rationale": "Tabs is a hand-rolled APG tablist (ADR-026) because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0). Roving tabindex with automatic activation — the arrow keys move and select at once — and every panel stays mounted, the others hidden, so their state survives a switch. One fixed height, semantic.size.m (32px). The selected-tab indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem. Every tab controls a panel — that's the line that separates it from SegmentedControl.",
+
+  "governance": {
+    "mayExtendLocally": [
+      "Choose the tabs, their labels, icons and panels",
+      "Choose the selected tab"
+    ],
+    "mustEscalateToDS": [
+      "Adding sizes, vertical orientation or manual activation",
+      "Using it for routing between pages",
+      "Changing the keyboard model or the indicator motion"
+    ]
+  },
+
+  "states": {
+    "intrinsic": ["hover", "focus"],
+    "authored": [
+      { "name": "selected", "description": "The tab whose panel is shown — strong text and the indicator line under it.", "aria": "aria-selected on the tab" },
+      { "name": "disabled", "description": "An individual tab is non-interactive and skipped by the arrow keys.", "aria": "disabled (native HTML attribute) on the tab's button" }
+    ]
+  },
+
+  "anatomy": [
+    { "part": "tabs-root", "element": "div", "description": "Root element: the tab row and the panels." },
+    { "part": "tabs-list", "element": "div", "description": "The row of tabs — role=\"tablist\", aria-label from `label`. A thin bottom border spans its width." },
+    { "part": "tabs-tab", "element": "button", "description": "One tab — role=\"tab\", aria-selected, aria-controls its panel, roving tabIndex." },
+    { "part": "tabs-tab-icon", "element": "span", "description": "Optional icon before the label, rendered through Icon (decorative)." },
+    { "part": "tabs-tab-label", "element": "span", "description": "The tab's visible text." },
+    { "part": "tabs-indicator", "element": "span", "description": "The line under the selected tab. Decorative — aria-hidden. Slides between tabs (Motion layoutId)." },
+    { "part": "tabs-panel", "element": "div", "description": "One tab's content — role=\"tabpanel\", aria-labelledby its tab, tabIndex 0. Hidden unless its tab is selected." }
+  ],
+
+  "props": [
+    { "name": "label", "type": "string", "required": true, "description": "Accessible name for the tab row (aria-label on the tablist — it has no visible heading)." },
+    { "name": "options", "type": "TabsOption[]", "required": true, "description": "The tabs. Each option: { value, label, panel, icon?, disabled? }. `panel` is the content shown when the tab is selected; `icon` is a Tabler icon component, rendered through Icon before the label." },
+    { "name": "value", "type": "string | undefined", "description": "Controlled selected tab." },
+    { "name": "defaultValue", "type": "string | undefined", "description": "Uncontrolled initial tab. Defaults to the first enabled option." },
+    { "name": "onChange", "type": "((value: string) => void) | undefined", "description": "Called when the selected tab changes." },
+    { "name": "className", "type": "string | undefined", "description": "Additional className for the root element." }
+  ],
+
+  "sizing": {
+    "height": {
+      "mode": "fixed",
+      "values": { "default": 32 },
+      "unit": "px",
+      "note": "semantic.size.m for each tab — the same rung as Button and the form fields. No size prop. The panel's height is content-driven."
+    },
+    "width": {
+      "default": "fill",
+      "modes": { "fill": "The tab row spans its container; each tab hugs its label." }
+    }
+  },
+
+  "tokenPolicy": {
+    "allowed": ["color.fill", "color.text", "color.border", "spacing", "fontSize", "fontWeight", "borderWidth"],
+    "forbidden": ["primitive.color"]
+  },
+
+  "a11y": {
+    "role": "tablist / tab / tabpanel (hand-rolled — see ADR-026)",
+    "keyboardNav": [
+      "Arrow Left/Right — move to the previous/next tab and select it, wrapping at the ends; disabled tabs are skipped",
+      "Home/End — move to the first/last tab and select it",
+      "Tab — moves focus into the tab row (on the selected tab), then to the panel"
+    ],
+    "wcag": ["1.3.1 Info and Relationships", "2.1.1 Keyboard", "2.4.3 Focus Order", "2.4.7 Focus Visible", "4.1.2 Name Role Value"],
+    "applied": {
+      "nativeElement": "div",
+      "focus": [
+        {
+          "part": "tabs-tab",
+          "when": ":focus-visible",
+          "outline": "2px solid var(--helix-color-border-focus)",
+          "outline-offset": "-2px"
+        },
+        {
+          "part": "tabs-panel",
+          "when": ":focus-visible",
+          "outline": "2px solid var(--helix-color-border-focus)",
+          "outline-offset": "2px"
+        }
+      ],
+      "aria": {
+        "tabs-list": {
+          "role": [
+            "tablist"
+          ],
+          "aria-label": [
+            "Project"
+          ]
+        },
+        "tabs-tab": {
+          "role": [
+            "tab"
+          ],
+          "aria-selected": [
+            "true",
+            "false"
+          ],
+          "aria-controls": [
+            "(id)"
+          ]
+        },
+        "tabs-indicator": {
+          "aria-hidden": [
+            "true"
+          ]
+        },
+        "tabs-panel": {
+          "role": [
+            "tabpanel"
+          ],
+          "aria-labelledby": [
+            "(id)"
+          ]
+        }
+      },
+      "announced": [
+        "tablist \"Project\""
+      ],
+      "contrast": {
+        "tabs-tab-label": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "tabs-panel": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "tabs-tab-icon (icon)": {
+          "light": "7.58:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        }
+      },
+      "targetSize": {
+        "tabs-tab": "smallest 60×32 px",
+        "tabs-panel": "smallest 1248×33 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule",
+        "Motion (JS): inside <MotionConfig reducedMotion=\"user\">"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "n/a",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-05"
+    }
+  }
+}

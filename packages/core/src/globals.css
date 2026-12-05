@@ -2953,6 +2953,146 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     POPOVER
+     Contract: contracts/components/Popover.json
+     ADR:      docs/ADR/ADR-025-popover-primitive.md — native popover="manual" (top layer, no z-index).
+     Tokens:   --helix-popover-*
+     The UA's [popover] styles (inset: 0; margin: auto) are reset: Popover.tsx sets top/left from the
+     trigger's rect (flip + clamp, ADR-009). Shadow allowed: it floats above the page (ADR-005).
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="popover-root"] {
+    display: inline-flex;
+  }
+
+  [data-helix-part="popover-content"] {
+    position:      fixed;
+    inset:         auto;
+    margin:        0;
+    box-sizing:    border-box;
+    width:         max-content;
+    max-width:     min(320px, calc(100vw - 2 * var(--helix-spacing-xs)));
+    display:       none;
+    flex-direction: column;
+    gap:           var(--helix-popover-gap);
+    padding:       var(--helix-popover-padding);
+    background-color: var(--helix-popover-fill);
+    color:         var(--helix-popover-text);
+    border:        var(--helix-popover-borderWidth) solid var(--helix-popover-border);
+    border-radius: var(--helix-popover-radius);
+    box-shadow:    var(--helix-popover-shadow);
+    opacity:       0;
+    transition:    opacity var(--helix-popover-duration) var(--helix-popover-easing),
+                   display var(--helix-popover-duration) allow-discrete,
+                   overlay var(--helix-popover-duration) allow-discrete;
+  }
+  [data-helix-part="popover-content"]:popover-open {
+    display: flex;
+    opacity: 1;
+  }
+  @starting-style {
+    [data-helix-part="popover-content"]:popover-open {
+      opacity: 0;
+    }
+  }
+  [data-helix-part="popover-content"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  [data-helix-part="popover-title"] {
+    margin:      0;
+    font-size:   var(--helix-popover-titleFontSize);
+    font-weight: var(--helix-popover-titleFontWeight);
+  }
+  [data-helix-part="popover-body"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-popover-gap);
+    font-size:      var(--helix-popover-fontSize);
+    font-weight:    var(--helix-popover-fontWeight);
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
+     TABS
+     Contract: contracts/components/Tabs.json
+     ADR:      docs/ADR/ADR-026-tabs-primitive.md — APG tablist, roving tabindex, automatic activation.
+     Tokens:   --helix-tabs-*
+     The indicator is a motion.span with a shared layoutId (Tabs.tsx), absolutely positioned on the
+     tab's bottom edge over the list's border — same layering as NavItem/SegmentedControl.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="tabs-root"] {
+    display:        flex;
+    flex-direction: column;
+  }
+
+  [data-helix-part="tabs-list"] {
+    display:       flex;
+    align-items:   flex-end;
+    gap:           var(--helix-tabs-gap);
+    border-bottom: var(--helix-tabs-borderWidth) solid var(--helix-tabs-border);
+  }
+
+  [data-helix-part="tabs-tab"] {
+    position:      relative;
+    appearance:    none;
+    -webkit-appearance: none;
+    display:       inline-flex;
+    align-items:   center;
+    gap:           var(--helix-tabs-gap);
+    height:        var(--helix-tabs-height);
+    padding:       0 var(--helix-tabs-paddingX);
+    margin-bottom: calc(-1 * var(--helix-tabs-borderWidth));
+    border:        0;
+    background-color: transparent;
+    font-family:   inherit;
+    font-size:     var(--helix-tabs-fontSize);
+    font-weight:   var(--helix-tabs-fontWeight);
+    color:         var(--helix-tabs-text-default);
+    white-space:   nowrap;
+    cursor:        pointer;
+    transition:    color var(--helix-primitive-duration-fast) var(--helix-primitive-easing-base);
+  }
+  [data-helix-part="tabs-tab"][aria-selected="true"],
+  [data-helix-part="tabs-tab"]:not([aria-selected="true"]):not(:disabled):hover {
+    color: var(--helix-tabs-text-selected);
+  }
+  /* Real disabled colors, not opacity — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="tabs-tab"]:disabled {
+    color:  var(--helix-tabs-text-disabled);
+    cursor: not-allowed;
+  }
+  [data-helix-part="tabs-tab"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  [data-helix-part="tabs-tab-icon"] {
+    display: inline-flex;
+  }
+
+  [data-helix-part="tabs-indicator"] {
+    position:   absolute;
+    left:       0;
+    right:      0;
+    bottom:     0;
+    height:     var(--helix-tabs-indicatorWidth);
+    background-color: var(--helix-tabs-indicator);
+  }
+
+  [data-helix-part="tabs-panel"] {
+    padding-top: var(--helix-tabs-panelGap);
+  }
+  [data-helix-part="tabs-panel"][hidden] {
+    display: none;
+  }
+  [data-helix-part="tabs-panel"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
      TOP BAR
      Contract: contracts/components/TopBar.json
      Tokens:   --helix-topBar-*

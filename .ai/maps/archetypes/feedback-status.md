@@ -3,8 +3,8 @@ archetype: feedback-status
 title: Feedback and status
 question: "I need to tell the user something about the state of things. Which component?"
 components: [Toast, Badge, Chip, ChipGroup]
-boundary: [Modal, Input, Textarea, Button, Avatar, NavItem, MultiSelect, CheckboxGroup, RadioGroup, SegmentedControl]
-gaps: [Tabs]
+boundary: [Modal, Input, Textarea, Button, Avatar, NavItem, MultiSelect, CheckboxGroup, RadioGroup, SegmentedControl, Tabs]
+gaps: []
 ---
 
 # Archetype: Feedback and status
@@ -51,11 +51,4 @@ Ask in order; the first yes wins.
 - A destructive confirmation built from `Chip`s → a `Button` pair. [Chip.neverUseFor]
 - A `ChipGroup` as on/off choices → `CheckboxGroup`, `RadioGroup` or `SegmentedControl`; values picked from a list → `MultiSelect`. [ChipGroup.neverUseFor]
 - Status shown with an `Avatar` → `Badge`; `Avatar` is identity, not state. [Avatar.neverUseFor]
-
-## Gaps — referenced by contracts, not in Helix
-
-| Name | Cited by | What to use today |
-|---|---|---|
-| `Tabs` | `Badge` (neverUseFor) | `NavItem` |
-
-Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.
+- A `Badge` used as a navigation tab → `NavItem` for pages, `Tabs` for sections of one page. [Badge.neverUseFor]

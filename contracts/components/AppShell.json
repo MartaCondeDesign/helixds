@@ -151,9 +151,9 @@
       "meetsMinimum": true,
       "checks": {
         "contract": "pass",
-        "keys": "pass",
-        "focus-return": "pass",
-        "keyboard": "pass",
+        "keys": "n/a",
+        "focus-return": "n/a",
+        "keyboard": "n/a",
         "axe": "pass",
         "contrast": "pass",
         "focus-visible": "pass",
@@ -167,7 +167,7 @@
         "ai-visual",
         "human"
       ],
-      "changed": "2026-10-21"
+      "changed": "2026-12-05"
     }
   },
   "figma": {

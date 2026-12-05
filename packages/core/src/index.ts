@@ -28,6 +28,8 @@ export { Modal }     from './components/Modal';
 export { SidePanel } from './components/SidePanel';
 export { Toast, toast } from './components/Toast';
 export { SegmentedControl } from './components/SegmentedControl';
+export { Popover } from './components/Popover';
+export { Tabs } from './components/Tabs';
 export { Chart } from './components/Chart';
 
 // Layout
@@ -65,6 +67,8 @@ export { doc as ModalDoc }      from './components/Modal/Modal.doc';
 export { doc as SidePanelDoc }  from './components/SidePanel/SidePanel.doc';
 export { doc as ToastDoc }      from './components/Toast/Toast.doc';
 export { doc as SegmentedControlDoc } from './components/SegmentedControl/SegmentedControl.doc';
+export { doc as PopoverDoc } from './components/Popover/Popover.doc';
+export { doc as TabsDoc } from './components/Tabs/Tabs.doc';
 export { doc as ChartDoc }      from './components/Chart/Chart.doc';
 export { doc as TopBarDoc }     from './layout/TopBar/TopBar.doc';
 export { doc as SideNavDoc }    from './layout/SideNav/SideNav.doc';
@@ -106,6 +110,8 @@ export type { ModalProps }                                           from './com
 export type { SidePanelProps }                                       from './components/SidePanel';
 export type { ToastProps, ToastVariant, ToastRecord, ToastOptions } from './components/Toast';
 export type { SegmentedControlProps, SegmentedControlOption }        from './components/SegmentedControl';
+export type { PopoverProps, PopoverPlacement }                       from './components/Popover';
+export type { TabsProps, TabsOption }                                from './components/Tabs';
 export type { ChartProps, ChartSeries, ChartVariant }                from './components/Chart';
 export type { TopBarProps }                                          from './layout/TopBar';
 export type { SideNavProps }                                         from './layout/SideNav';

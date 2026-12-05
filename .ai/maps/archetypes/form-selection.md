@@ -3,8 +3,8 @@ archetype: form-selection
 title: Choosing in a form
 question: "The user has to pick something. Which control?"
 components: [Select, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl]
-boundary: [Input, Textarea, Button, Menu, Chip, ChipGroup, NavItem, IconButton]
-gaps: [Tabs]
+boundary: [Input, Textarea, Button, Menu, Chip, ChipGroup, NavItem, IconButton, Tabs]
+gaps: []
 ---
 
 # Archetype: Choosing in a form
@@ -56,11 +56,4 @@ Ask in order; the first yes wins.
 - More than ~5 options or long labels in a `SegmentedControl` → `RadioGroup` or `Select`. [SegmentedControl.neverUseFor]
 - Toggling a view with icons only (table vs. cards) → the view-toggle pattern. [pattern: view-toggle]
 - Choices drawn as a `ChipGroup` → one of the controls above. [ChipGroup.neverUseFor]
-
-## Gaps — referenced by contracts, not in Helix
-
-| Name | Cited by | What to use today |
-|---|---|---|
-| `Tabs` | `Switch`, `SideNav`, `SegmentedControl` (neverUseFor); `SegmentedControl` (rationale) | `SegmentedControl` for modes; `NavItem` for pages |
-
-Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.
+- A `SegmentedControl` whose options switch a content panel → `Tabs`. [SegmentedControl.neverUseFor] [Tabs.neverUseFor]

@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 226 code props match Figma exactly.**
-**Story coverage: 183 of 186 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 225 of 231 code props match Figma exactly.**
+**Story coverage: 183 of 195 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -524,7 +524,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `icon-button-spinner`, `icon-button`
 
-### Input (`v2.0.0`, stable)
+### Input (`v2.0.0`, draft)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -645,7 +645,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `modal-root`, `modal-header`, `modal-title`, `icon-button`, `modal-close`, `modal-body`, `modal-footer`, `modal-footer-start`, `modal-footer-end`
 
-### MultiSelect (`v0.1.0`, stable)
+### MultiSelect (`v0.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -692,7 +692,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `multi-select-chip`, `multi-select-root`, `multi-select-label`, `multi-select-required`, `multi-select-field`, `multi-select-trigger`, `multi-select-placeholder`, `multi-select-chevron`, `multi-select-native`, `multi-select-description`, `multi-select-error`
 
-### NavItem (`v1.0.0`, stable)
+### NavItem (`v1.0.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -748,6 +748,29 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `SectionLevel` → ✓ `level=2, description.=true`
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `page-header-root`, `page-header-title`, `page-header-description`, `page-header-actions`
+
+### Popover (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `trigger` | `React.ReactElement` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `VARIANT` `placement` = `top` / `bottom` / `left` / `right` | same values as code · `union` | ✗ not in Figma |
+| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
+| `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithActions` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `OnIconButton` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Opened` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `popover-root`, `popover-content`, `popover-title`, `popover-body`
 
 ### RadioButton (`v0.1.0`, stable)
 
@@ -862,7 +885,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `segmented-control-root`, `segmented-control-item`, `segmented-control-pill`, `segmented-control-item-icon`, `segmented-control-item-label`
 
-### Select (`v1.1.0`, stable)
+### Select (`v1.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -1022,7 +1045,27 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `table`, `table-head`, `table-body`, `table-row`, `table-header-cell`, `table-cell`
 
-### Textarea (`v1.0.0`, stable)
+### Tabs (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `options` | `TabsOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
+| `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 4 of 4 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithIcons` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithDisabledTab` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
+
+### Textarea (`v1.0.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 

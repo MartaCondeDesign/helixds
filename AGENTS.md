@@ -68,11 +68,12 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `Icon` | core | Communicates meaning, action, or status through a recognizable visual symbol. |
 | `IconButton` | core | Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control. |
 | `Input` | core | Allows users to enter a single line of free-form text. |
-| `Menu` | core | A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (Combobox, a context menu, a DatePicker's own internals). |
+| `Menu` | core | A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals). |
 | `Modal` | core | A centered overlay that interrupts the page for a focused task or decision — blocks interaction with the rest of the page until dismissed. |
 | `MultiSelect` | core | Lets users choose several values from a predefined list, shown as removable chips inside the field. |
 | `NavItem` | core | A single entry in a persistent navigation list (a SideNav, a tab rail) that links to another view. |
 | `PageHeader` | layout | Introduces a page or major section: title, optional supporting description, and trailing actions in one consistent row. |
+| `Popover` | core | Shows a small, non-modal panel of rich content — a title, text and actions — anchored to the control that opened it, without blocking the rest of the page. |
 | `RadioButton` | core | A single radio input — the individual option unit RadioGroup renders per choice, exposed on its own for cases that need one radio outside a full group (e.g. |
 | `RadioGroup` | core | Lets users choose exactly one option from a small, visible set of mutually exclusive choices. |
 | `SegmentedControl` | core | Lets users switch between a small, fixed set of mutually exclusive modes or views, with no associated content panel. |
@@ -81,6 +82,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
+| `Tabs` | core | Switches between sections of related content inside one page, showing one panel at a time under a row of tabs. |
 | `Textarea` | core | Lets users enter multi-line free-form text. |
 | `Toast` | core | A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel. |
 | `Tooltip` | core | Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text. |
