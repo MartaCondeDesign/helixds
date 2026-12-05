@@ -6,9 +6,9 @@ export const doc: ComponentDoc = {
   purpose: 'A Helix-styled, portaled popup listbox anchored to a trigger — the internal primitive Select uses instead of a native <select> dropdown.',
   contract: 'contracts/components/Menu.json',
   a11y: [
-    '`role="listbox"` on the root, `role="option"` + `aria-selected` on each item — hand-rolled, see ADR-013.',
+    '`role="listbox"` on the root, `role="option"` + `aria-selected` on each item — hand-rolled, see Menu's contract.',
     'Menu is deliberately non-focusable — the consumer\'s trigger owns real keyboard focus and drives selection via `aria-activedescendant`, matching how Select\'s own button trigger works.',
-    'Portaled to `document.body` so it always renders above ancestor `overflow`/`z-index` — same reasoning Toast already established (ADR-011).',
+    'Portaled to `document.body` so it always renders above ancestor `overflow`/`z-index` — same reasoning Toast already established (Toast's contract).',
   ],
   variants: [],
   sizes: [],
@@ -36,8 +36,8 @@ export const doc: ComponentDoc = {
     'labelEnd — optional per-option secondary text on the end edge (menu-item-label-end), muted, tabular figures',
     'value — selected value, drives aria-selected + the blue highlight',
     'activeValue — keyboard-highlighted value, drives the gray highlight (consumer owns the keyboard handling, e.g. Select)',
-    'Positioning: always opens below the anchor, never flips above — horizontal clamp only, adapted from Tooltip\'s clamp (ADR-009).',
-    'Not exported as a top-level app-facing pattern yet — currently consumed only by Select internally, per ADR-013\'s scope.',
+    'Positioning: always opens below the anchor, never flips above — horizontal clamp only, adapted from Tooltip\'s clamp (Tooltip's contract).',
+    'Not exported as a top-level app-facing pattern yet — currently consumed only by Select internally, per Menu's contract.',
   ],
   examples: [
     {

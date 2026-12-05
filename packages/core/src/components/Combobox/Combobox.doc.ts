@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/Combobox.json',
   a11y: [
     'The `label` prop is required. `placeholder` is a hint, never the value.',
-    'The field is a real `<input role="combobox" aria-autocomplete="list">`; the list is Helix\'s `Menu` (ADR-013, ADR-025). Real DOM focus stays on the input and `aria-activedescendant` points at the highlighted option.',
+    'The field is a real `<input role="combobox" aria-autocomplete="list">`; the list is Helix\'s `Menu` (see Menu's and Combobox's contracts). Real DOM focus stays on the input and `aria-activedescendant` points at the highlighted option.',
     'Keyboard: typing filters and opens, Arrow Up/Down move, Enter picks, Escape and Tab close and put the chosen label back — see the contract\'s keyboardNav.',
   ],
   variants: [],

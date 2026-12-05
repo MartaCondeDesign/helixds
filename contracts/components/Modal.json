@@ -14,7 +14,7 @@
     "Simple confirmations that don't need to block the whole page — consider inline UI first"
   ],
 
-  "rationale": "Modal relies on native HTML <dialog> and showModal() (ADR-010) to guarantee focus trapping, Escape key handling, and top-layer browser stacking without custom z-index hacks.",
+  "rationale": "Modal is a native <dialog> opened with showModal(), not the plain open attribute (which gives no backdrop and no focus trap) and not Radix Dialog, which would duplicate machinery the browser already ships. showModal() supplies the backdrop, the focus trap, Escape and top-layer stacking, so there is no z-index to manage. Closing is orchestrated in JS because .close() drops the dialog from the top layer at once, leaving no time for an exit transition, and @starting-style with transition-behavior: allow-discrete isn't broadly supported enough to rely on yet. On open it calls showModal() and sets data-state=\"open\" on the next animation frame, so the transition plays instead of snapping; on close it sets data-state=\"closing\", waits component.modal.duration-close, then calls .close(). The native cancel event (Escape, backdrop click) is prevented and routed through onDismiss, so every dismissal animates the same way. This state machine lives in the shared useDialogTransition hook that SidePanel also uses; only the scale-and-fade transition is Modal's own CSS. The ::backdrop takes its color from semantic.color.fill.overlay mixed at component.modal.overlay-opacity (0.6), so only the opacity is Modal-local.",
 
   "governance": {
     "mayExtendLocally": [
@@ -30,12 +30,12 @@
   "states": {
     "intrinsic": [],
     "authored": [
-      { "name": "expanded", "description": "Whether the modal is open. See ADR-010 for the open/close choreography (native `<dialog>` + `showModal()`, JS-timed close).", "aria": "native <dialog> semantics; role=\"dialog\" is implicit" }
+      { "name": "expanded", "description": "Whether the modal is open. See rationale for the open/close choreography (native `<dialog>` + `showModal()`, JS-timed close).", "aria": "native <dialog> semantics; role=\"dialog\" is implicit" }
     ]
   },
 
   "anatomy": [
-    { "part": "modal-root",    "element": "dialog", "description": "Native <dialog>, opened via showModal() — provides the backdrop, focus trap, Escape-to-close, and top-layer stacking for free (ADR-010). Centered, min-height 400px." },
+    { "part": "modal-root",    "element": "dialog", "description": "Native <dialog>, opened via showModal() — provides the backdrop, focus trap, Escape-to-close, and top-layer stacking for free (see rationale). Centered, min-height 400px." },
     { "part": "modal-header",  "element": "div",    "description": "Contains the title." },
     { "part": "modal-title",   "element": "h2",     "description": "The modal's accessible name — referenced via aria-labelledby." },
     { "part": "modal-close",   "element": "slot",   "description": "An IconButton (IconX, size l) positioned top-right, calls onDismiss.", "optional": true },
@@ -73,7 +73,7 @@
 
   "a11y": {
     "role": "dialog (implicit via native <dialog>)",
-    "keyboardNav": ["Escape — dismisses (native <dialog> cancel event, redirected through onDismiss per ADR-010)", "Tab — cycles focus, trapped inside the modal (native)"],
+    "keyboardNav": ["Escape — dismisses (native <dialog> cancel event, redirected through onDismiss per rationale)", "Tab — cycles focus, trapped inside the modal (native)"],
     "wcag": ["2.4.3 Focus Order", "4.1.2 Name, Role, Value", "1.4.13 Content on Hover or Focus"],
     "notes": [
       "showCloseButton=false with no footer action leaves the modal with no on-screen dismiss affordance — the component logs a dev-only console.warn in that case (Escape and closeOnBackdropClick, when enabled, still work)."

@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   purpose: 'Lets users switch between a small, fixed set of mutually exclusive modes or views, with no associated content panel.',
   contract: 'contracts/components/SegmentedControl.json',
   a11y: [
-    '`role="radiogroup"` on the root, `role="radio"` + `aria-checked` on each option — not `tablist`/`tab`, since there is no associated panel that changes content (see ADR-012).',
+    '`role="radiogroup"` on the root, `role="radio"` + `aria-checked` on each option — not `tablist`/`tab`, since there is no associated panel that changes content (see SegmentedControl's contract).',
     'Roving `tabIndex` — only the checked option is in the Tab order; arrow keys move both focus and selection between options.',
     '`label` is required and becomes the group\'s `aria-label` — this control has no visible legend.',
   ],
@@ -33,7 +33,7 @@ export const doc: ComponentDoc = {
     'value / defaultValue — controlled or uncontrolled selection',
     'onChange — selection change handler',
     'disabled — disables the whole group; individual options can also disable themselves',
-    'The sliding pill reuses NavItem/Switch\'s Motion layoutId + SPRING_SNAPPY pattern — see ADR-012.',
+    'The sliding pill reuses NavItem/Switch\'s Motion layoutId + SPRING_SNAPPY pattern — see SegmentedControl's contract.',
   ],
   examples: [
     {

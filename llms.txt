@@ -84,8 +84,8 @@ Every color has a light and a dark value; all text/icon pairs are checked for WC
 
 - ADR-001 primitive foundation (native HTML, no primitive kit) · ADR-002 token strategy · ADR-003 AI infrastructure
 - ADR-004 size standard · ADR-005 elevation policy · ADR-006/007 motion (Motion library)
-- ADR-008/009 Tooltip · ADR-010 Modal & SidePanel · ADR-011 Toast · ADR-012 SegmentedControl · ADR-013 Menu/Select listbox
-- ADR-014 icon-agnostic · ADR-015 web components distribution · ADR-016 Accordion timing · ADR-017 icon stroke rule
+- ADR-014 icon-agnostic · ADR-015 web components distribution · ADR-017 icon stroke rule
+- A component's own decisions (primitive chosen, alternatives rejected) live in its contract's `rationale`
 - ADR-018 stability criteria (how draft/beta/stable is computed)
 
 ## Design patterns (.ai/maps/patterns/)

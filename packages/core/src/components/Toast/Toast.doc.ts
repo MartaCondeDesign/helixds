@@ -22,7 +22,7 @@ export const doc: ComponentDoc = {
     { part: 'toast', label: 'fill', token: '--helix-toast-fill', kind: 'color' },
     { part: 'toast-title', label: 'text', token: '--helix-toast-text', kind: 'color' },
     { part: 'toast-description', label: 'text', token: '--helix-toast-textDescription', kind: 'color' },
-    { part: 'toast-icon', label: 'color (per variant)', token: '--helix-badge-icon-{variant}', kind: 'color', meta: 'Reused from Badge — the only place variant color shows, per ADR-011.' },
+    { part: 'toast-icon', label: 'color (per variant)', token: '--helix-badge-icon-{variant}', kind: 'color', meta: 'Reused from Badge — the only place variant color shows, per Toast's contract.' },
     { part: 'toast', label: 'shadow', token: '--helix-toast-shadow', kind: 'shadow' },
   ],
   features: [

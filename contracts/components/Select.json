@@ -13,7 +13,7 @@
     "Multiple simultaneous selections - use MultiSelect or CheckboxGroup"
   ],
 
-  "rationale": "Select is a select-only combobox on a <button> plus the Menu listbox (ADR-013) instead of a native <select>, so the popup can be styled with tokens. It has one fixed 32px height (semantic.size.m) on purpose, so the trigger and its 32px Menu rows read as one aligned scale.",
+  "rationale": "Select is a select-only combobox on a <button> plus Menu's listbox instead of a native <select>, so the popup can be styled with tokens; see Menu's contract for the popup itself. The trigger keeps real DOM focus and points at the highlighted option with aria-activedescendant. Moving off the native element gives up the OS mobile picker and native form handling, so form participation goes through an invisible native input carrying name and the value. It's a real text input, not type=\"hidden\" or readOnly, because those are excluded from constraint validation, so required blocks submit like a native <select>, and focus is handed back to the trigger when the browser reports the error. It has one fixed 32px height (semantic.size.m) on purpose, so the trigger and its 32px Menu rows read as one aligned scale.",
 
   "governance": {
     "mayExtendLocally": [
@@ -32,7 +32,7 @@
     "authored": [
       { "name": "invalid", "description": "The selected value fails validation.", "aria": "aria-invalid='true'" },
       { "name": "disabled", "description": "The field is non-interactive.", "aria": "disabled (native)" },
-      { "name": "required", "description": "The field must have a value before form submission.", "aria": "aria-required='true'. Not natively enforced — see ADR-013's consequences; a hand-rolled trigger has no native constraint validation to inherit." },
+      { "name": "required", "description": "The field must have a value before form submission.", "aria": "aria-required='true'. Not natively enforced — see Menu's contract rationale; a hand-rolled trigger has no native constraint validation to inherit." },
       { "name": "open", "description": "The popup listbox is showing.", "aria": "aria-expanded='true'/'false' on the trigger button" }
     ]
   },
@@ -42,7 +42,7 @@
     { "part": "select-label", "element": "label", "description": "Accessible label. Always rendered - visible or sr-only. Sits exactly 8px above the trigger — see .ai/maps/patterns/form-field-spacing.md. Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md)." },
     { "part": "select-required", "element": "span", "optional": true, "description": "The required indicator (*) inside the label, the label color, 2px (spacing/3xs) after the text — shown by `required`. Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md)." },
     { "part": "select-wrapper", "element": "div", "description": "Positions the trigger button and chevron." },
-    { "part": "select-trigger", "element": "button", "description": "The visible control. Real DOM focus stays here at all times — see ADR-013. `role` is implicit (button); `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant` wire it to the portaled Menu." },
+    { "part": "select-trigger", "element": "button", "description": "The visible control. Real DOM focus stays here at all times — see Menu's contract rationale. `role` is implicit (button); `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant` wire it to the portaled Menu." },
     { "part": "select-trigger-label", "element": "span", "description": "Wraps the trigger's own displayed text (selected option's label, or placeholder). Truncates with an ellipsis at a fixed/narrow consumer-set width instead of overflowing or forcing the trigger to grow — matches a native <select>'s own behavior." },
     { "part": "select-chevron", "element": "slot", "description": "Trailing chevron icon. Flips via `aria-expanded` on the trigger, same scaleY treatment as Accordion's chevron (.ai/maps/patterns/expand-collapse-chevron.md) — now real, not the earlier documented exception, since the trigger's own React state knows whether it's open.", "optional": true },
     { "part": "select-description", "element": "span", "description": "Helper text below the field. Sits exactly 8px below it — see .ai/maps/patterns/form-field-spacing.md. Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md).", "optional": true },
@@ -73,7 +73,7 @@
       "mode": "fixed",
       "values": { "default": 32 },
       "unit": "px",
-      "note": "One fixed size only, deliberately — no size prop. Matches semantic.size.m, the same height Input/Textarea's own 'm' field uses, so a Select trigger and its Menu items read as one continuous, aligned scale (see ADR-013's amendment)."
+      "note": "One fixed size only, deliberately — no size prop. Matches semantic.size.m, the same height Input/Textarea's own 'm' field uses, so a Select trigger and its Menu items read as one continuous, aligned scale (see Menu's contract rationale)."
     },
     "width": {"default": "fixed", "value": 320, "unit": "px", "modes": {"fixed": "320px — every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.", "fill": "fullWidth=true: 100% of the container (Figma: drawn at 600px, the field and its popup on Fill so they stretch)."}, "exceptions": "A field that must be narrower (a number stepper, a short code) says so here, with its width and why — the only way off 320px."}
   },
@@ -84,7 +84,7 @@
   },
 
   "a11y": {
-    "role": "combobox on the <button> trigger (WAI-ARIA select-only combobox) + hand-rolled listbox popup (Menu) — see ADR-013. Not a native <select>.",
+    "role": "combobox on the <button> trigger (WAI-ARIA select-only combobox) + hand-rolled listbox popup (Menu) — see Menu's contract rationale. Not a native <select>.",
     "keyboardNav": ["Arrow Up/Down - opens the menu, or moves the highlighted option while open", "Home/End - jump to first/last enabled option while open", "Enter/Space - open the menu, or confirm the highlighted option while open", "Escape - close without changing the selection", "Tab - move focus (closes the menu first)"],
     "wcag": ["1.3.1 Info and Relationships", "1.4.3 Contrast (AA)", "2.1.1 Keyboard", "2.4.7 Focus Visible", "4.1.2 Name Role Value"],
     "applied": {

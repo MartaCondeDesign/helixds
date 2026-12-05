@@ -34,7 +34,7 @@ markup and styles explicit and queryable by external tooling.
 hand-written ARIA — there is no shadcn/ui or Radix layer (see ADR-001). Don't run
 `pnpm dlx shadcn@latest add <component>` or import from `@radix-ui/*`; there's no `ui/` folder to
 add primitives to. Components with no native HTML equivalent (Dialog, Menu, Combobox, Tooltip)
-need their own ADR before implementation.
+need their primitive choice written in the contract's `rationale` before implementation (no per-component ADR since 2026-12-05).
 
 ---
 

@@ -1945,7 +1945,7 @@
         "why": "the value code works with — not a design property"
       },
       "multiple": {
-        "description": "Multi-selection (ADR-019): aria-multiselectable on the listbox, every value in `values` marked aria-selected. `value` is ignored when set.",
+        "description": "Multi-selection (see MultiSelect's contract rationale): aria-multiselectable on the listbox, every value in `values` marked aria-selected. `value` is ignored when set.",
         "figma": [
           {
             "name": "multiple",
@@ -3863,7 +3863,7 @@
         "why": "exception, approved 2026-10-21 — the trigger is a slot: an INSTANCE_SWAP lets the designer put any component under the tooltip (owner's request)"
       },
       "placement": {
-        "description": "Preferred side of the trigger. Tooltip auto-flips to the opposite side (and clamps sideways) on its own if the preferred side would clip the viewport — this is a starting preference, not a guarantee (see ADR-009, amending ADR-008).",
+        "description": "Preferred side of the trigger. Tooltip auto-flips to the opposite side (and clamps sideways) on its own if the preferred side would clip the viewport — this is a starting preference, not a guarantee (see rationale).",
         "figma": [
           {
             "name": "placement",

@@ -14,7 +14,7 @@
     "More than ~5 options, or options with long labels — use RadioGroup or Select instead"
   ],
 
-  "rationale": "SegmentedControl is a hand-rolled radiogroup with roving tabindex (ADR-012) because no native element renders a segmented button set. It has one fixed size, semantic.size.s (24px), and switches modes with no associated panel — that's the line that separates it from tabs.",
+  "rationale": "SegmentedControl is a hand-rolled radiogroup on buttons, because no native element renders a segmented button set. It uses role=\"radiogroup\"/\"radio\" with aria-checked, not tablist/tab like the transitions.dev snippet it came from, because tabs imply a panel whose content changes, and this control switches modes with no associated panel. That's the line that separates it from Tabs. Unlike RadioGroup's native inputs, the roving tabindex and arrow keys are its own code and need their own tests. The sliding pill reuses NavItem's technique, a Motion layoutId with the shared SPRING_SNAPPY preset, instead of the snippet's offsetLeft measurement, and each instance gets its own layoutId so two controls on one page never animate into each other. It has one fixed size, semantic.size.s (24px), one step below Button's 32px, chosen after review. It adds no colors: the track is fill.secondary-interactive-default and the pill is fill.page. The pill has no shadow because it sits flush in its track and doesn't float.",
 
   "governance": {
     "mayExtendLocally": [
@@ -71,7 +71,7 @@
   },
 
   "a11y": {
-    "role": "radiogroup (hand-rolled — root is a plain div, options are buttons, not native inputs; see ADR-012)",
+    "role": "radiogroup (hand-rolled — root is a plain div, options are buttons, not native inputs; see rationale)",
     "keyboardNav": ["Arrow keys — move selection between options (roving tabindex, hand-rolled)", "Space/Enter — selects the focused option", "Tab — moves focus into and out of the group (only the checked option is in the tab order)"],
     "wcag": ["1.3.1 Info and Relationships", "2.1.1 Keyboard", "2.4.7 Focus Visible", "4.1.2 Name Role Value"],
     "applied": {

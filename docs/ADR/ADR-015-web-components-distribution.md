@@ -25,7 +25,7 @@ rendering target, not an extension of the existing one.
 
 **A new package, `packages/wc` (`@helixds/wc`), built with Lit, using real Shadow DOM.** Not vanilla
 Custom Elements — components in this library already include real interaction logic (`Tooltip`'s
-auto-placement math, `Select`'s hand-rolled listbox keyboard nav per ADR-013) that would mean
+auto-placement math, `Select`'s hand-rolled listbox keyboard nav per Menu's contract) that would mean
 hand-writing a reactive re-render cycle per component; Lit (~5kb) solves that once instead of per
 component, at the cost of one dependency scoped only to this package. Shadow DOM (not Light DOM) for
 real style encapsulation from the host page — the trade-off accepted: `packages/core/src/globals.css`'s
@@ -39,8 +39,8 @@ Chosen to span the complexity tiers actually found in `packages/core`: `Badge` (
 baseline plumbing), `Icon` (needed by the other three; the interop story is genuinely different from
 React's — see below), `Button` (replaces `motion/react`, a React-only dependency, with a CSS `:active`
 transition for the press-scale effect ADR-007 gives React via Motion), and `Tooltip` (the hardest case:
-no native HTML equivalent per ADR-001/ADR-008, hand-rolled positioning ported from `useAutoPlacement`
-(ADR-009) to plain `ResizeObserver`/scroll/resize listeners, and a real Shadow DOM accessibility problem
+no native HTML equivalent per ADR-001/Tooltip's contract, hand-rolled positioning ported from `useAutoPlacement`
+(Tooltip's contract) to plain `ResizeObserver`/scroll/resize listeners, and a real Shadow DOM accessibility problem
 — see below). Whether to scale beyond these four is an explicit follow-up decision, made after this
 pilot is reviewed, not assumed here.
 

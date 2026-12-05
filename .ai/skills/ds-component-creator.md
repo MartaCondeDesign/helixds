@@ -66,8 +66,7 @@ the contract.
 1. Wrap the native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and add WAI-ARIA by
    hand where the native element doesn't already cover it — no shadcn/Radix primitive layer (see
    [ADR-001](../../docs/ADR/ADR-001-primitive-foundation.md)). A component with **no native
-   equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) needs its own ADR and an explicit
-   primitive choice before implementation — don't reach for shadcn/Radix as a default.
+   equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) needs its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation (no per-component ADR) — don't reach for shadcn/Radix as a default.
 2. Use `React.forwardRef` — all Helix components are forwardRef
 3. Add `data-helix-part="{component-name}"` to the root element
 4. Add `data-variant={variant}` and `data-size={size}` for styleable variants

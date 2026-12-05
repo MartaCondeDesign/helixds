@@ -83,7 +83,7 @@ export function Select({
 
   // Hand-rolled roving keyboard nav on the trigger — Menu itself is deliberately non-focusable
   // (real DOM focus stays on this button throughout, aria-activedescendant tracks the highlighted
-  // option), the same interaction model a native <select> gives away for free. See ADR-013.
+  // option), the same interaction model a native <select> gives away for free. See Menu's contract.
   const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
     switch (e.key) {

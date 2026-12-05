@@ -1,5 +1,5 @@
 /**
- * Plain module-level pub-sub, not React context — see ADR-011. `toast.*` needs to work from anywhere
+ * Plain module-level pub-sub, not React context — see Toast's contract. `toast.*` needs to work from anywhere
  * (an event handler, a fetch `.then()`, code with no component tree access at all), which a
  * context-based store can't offer since it only exists inside whatever subtree provides it.
  */

@@ -1260,7 +1260,7 @@
     border-color: var(--helix-select-border-hover);
   }
   /* Same focus treatment on open as on focus — a hand-rolled trigger's "open" state IS its focus
-     state (real DOM focus never leaves the button; see Select.tsx/ADR-013), so both share one rule
+     state (real DOM focus never leaves the button; see Select.tsx/Menu's contract), so both share one rule
      rather than the open state getting a weaker one-off. */
   [data-helix-part="select-trigger"]:focus-visible,
   [data-helix-part="select-trigger"][aria-expanded="true"] {
@@ -1321,8 +1321,8 @@
 
   /* ════════════════════════════════════════════════════════════════════════
      COMBOBOX
-     Contract: contracts/components/Combobox.json · ADR-025
-     Tokens:   --helix-select-* (Select's field, shared on purpose — ADR-025, like MultiSelect)
+     Contract: contracts/components/Combobox.json
+     Tokens:   --helix-select-* (Select's field, shared on purpose — Combobox's contract, like MultiSelect)
      The field is a native <input> styled as Select's trigger, with a search icon at the start and
      Select's chevron at the end; the list is Menu.
      ════════════════════════════════════════════════════════════════════════ */
@@ -1452,8 +1452,8 @@
 
   /* ════════════════════════════════════════════════════════════════════════
      MULTI SELECT
-     Contract: contracts/components/MultiSelect.json · ADR-019
-     Tokens:   --helix-select-* (same field as Select, shared on purpose — ADR-019) + Chip's own
+     Contract: contracts/components/MultiSelect.json
+     Tokens:   --helix-select-* (same field as Select, shared on purpose — MultiSelect's contract) + Chip's own
      The field is a container (chips + a combobox button), not a button: the chips' × can't nest
      inside a <button>. Chip s (24px) centered in the 32px field = 4px from the outer edge.
      ════════════════════════════════════════════════════════════════════════ */
@@ -1609,7 +1609,7 @@
      Contract: contracts/components/Menu.json
      Tokens:   --helix-menu-*
      Portaled to document.body (Menu.tsx) — positioned via inline style computed
-     by usePosition(), not CSS. See ADR-013.
+     by usePosition(), not CSS. See Menu's contract.
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="menu"] {
@@ -1624,7 +1624,7 @@
     max-height:    320px;
     overflow-y:    auto;
     /* Grows from its trigger (transitions.dev "menu dropdown"): it always opens below the anchor at the
-       anchor's width (ADR-013), so the origin is the top edge's centre. Opens from scale-enter over
+       anchor's width (Menu's contract), so the origin is the top edge's centre. Opens from scale-enter over
        duration-open; closes to the near-resting scale-exit over the shorter duration-close, while
        Menu.tsx keeps it mounted (data-state="closing"). The global reduced-motion rule neutralises both. */
     transform-origin: 50% 0;
@@ -2404,7 +2404,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      TOOLTIP
      Contract: contracts/components/Tooltip.json
-     ADR:      docs/ADR/ADR-008-tooltip-primitive.md — hand-rolled, CSS-only show/hide, no library.
+     Rationale: contracts/components/Tooltip.json — hand-rolled, CSS-only show/hide, no library.
      Tokens:   --helix-tooltip-*, --helix-primitive-zIndex-tooltip
      ════════════════════════════════════════════════════════════════════════ */
 
@@ -2434,14 +2434,14 @@
     opacity: 0;
     visibility: hidden;
     /* Cross-axis centering + edge-clamp shift come from --tooltip-shift, set inline by Tooltip.tsx's
-       auto-placement (ADR-009) — CSS still owns `transform` itself so :hover/[data-expanded] below can
+       auto-placement (Tooltip's contract) — CSS still owns `transform` itself so :hover/[data-expanded] below can
        animate the enter/leave `scale()`. Base (leave) state: quick 50ms ease-in, no delay. */
     transition: opacity var(--helix-tooltip-duration-out) var(--helix-easing-in),
                 transform var(--helix-tooltip-duration-out) var(--helix-easing-in),
                 visibility 0s linear var(--helix-tooltip-duration-out);
   }
 
-  /* Show on hover/focus — delayed (ADR-008: "don't show instantly"). Hide is immediate: leaving
+  /* Show on hover/focus — delayed (Tooltip's contract: "don't show instantly"). Hide is immediate: leaving
      :hover/:focus-within drops back to the base rule above, whose transition-delay is 0s. */
   [data-helix-part="tooltip-root"]:hover [data-helix-part="tooltip-content"],
   [data-helix-part="tooltip-root"]:focus-within [data-helix-part="tooltip-content"] {
@@ -2604,7 +2604,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      MODAL
      Contract: contracts/components/Modal.json
-     ADR:      docs/ADR/ADR-010-modal-sidepanel-primitive.md — native <dialog> + showModal(), JS-timed
+     Rationale: contracts/components/Modal.json — native <dialog> + showModal(), JS-timed
                close via useDialogTransition (packages/core/src/lib/useDialogTransition.ts).
      Tokens:   --helix-modal-*
      `data-state` (closed/open/closing) is written by useDialogTransition, not CSS-driven :open-style
@@ -2695,7 +2695,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      SIDE PANEL
      Contract: contracts/components/SidePanel.json
-     ADR:      docs/ADR/ADR-010-modal-sidepanel-primitive.md — same native <dialog> primitive as
+     Rationale: contracts/components/Modal.json — same native <dialog> primitive as
                Modal, positioned against the right edge instead of centered.
      Tokens:   --helix-sidePanel-*
      ════════════════════════════════════════════════════════════════════════ */
@@ -2981,7 +2981,7 @@
      Tokens:   --helix-segmentedControl-*
      The sliding pill reuses NavItem's exact layering: the pill is a motion.span
      with a shared layoutId (SegmentedControl.tsx), absolutely positioned to fill
-     its parent button, with the label given z-index above it — see ADR-012.
+     its parent button, with the label given z-index above it — see SegmentedControl's contract.
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="segmented-control-root"] {
@@ -3087,10 +3087,10 @@
   /* ════════════════════════════════════════════════════════════════════════
      POPOVER
      Contract: contracts/components/Popover.json
-     ADR:      docs/ADR/ADR-025-popover-primitive.md — native popover="manual" (top layer, no z-index).
+     Rationale: contracts/components/Popover.json — native popover="manual" (top layer, no z-index).
      Tokens:   --helix-popover-*
      The UA's [popover] styles (inset: 0; margin: auto) are reset: Popover.tsx sets top/left from the
-     trigger's rect (flip + clamp, ADR-009). Shadow allowed: it floats above the page (ADR-005).
+     trigger's rect (flip + clamp, Tooltip's contract). Shadow allowed: it floats above the page (ADR-005).
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="popover-root"] {
@@ -3148,7 +3148,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      TABS
      Contract: contracts/components/Tabs.json
-     ADR:      docs/ADR/ADR-026-tabs-primitive.md — APG tablist, roving tabindex, automatic activation.
+     Rationale: contracts/components/Tabs.json — APG tablist, roving tabindex, automatic activation.
      Tokens:   --helix-tabs-*
      The indicator is a motion.span with a shared layoutId (Tabs.tsx), absolutely positioned on the
      tab's bottom edge over the list's border — same layering as NavItem/SegmentedControl.
@@ -3395,7 +3395,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      TOAST
      Contract: contracts/components/Toast.json
-     ADR:      docs/ADR/ADR-011-toast-primitive.md — imperative API, portal to document.body,
+     Rationale: contracts/components/Toast.json — imperative API, portal to document.body,
                JS-measured stacking (not grid/percentage tricks — see that ADR for why).
      Tokens:   --helix-toast-*, --helix-badge-icon-* (icon color only — the one place variant
                color shows; background/text never tint per variant, unlike Badge itself).
@@ -3454,7 +3454,7 @@
 
   /* Depth grows DOWNWARD (positive translateY), not upward — the viewport is pinned to the top of the
      screen, so stacking upward would push older toasts off-screen. Same "must stay inside the visible
-     page" principle ADR-009 established for Tooltip's auto-placement.
+     page" principle Tooltip's auto-placement established.
      --peek-y is a measured pixel offset (React computes it in Toast.tsx from real offsetHeight), not
      `peek * depth` — a flat multiple only gives an equal-looking sliver between each pair of toasts
      when every toast happens to be the same height; two different heights (a 2-line description vs.
@@ -3480,7 +3480,7 @@
   /* --spread-y is a real measured pixel offset (React sets it inline via offsetHeight — see
      Toast.tsx), not `100% * depth` — percentage math broke as soon as two toasts had different
      heights, since each only knows its OWN height, not the taller one actually sitting above it.
-     See ADR-011 for the full story (caught in the pre-implementation preview, not after shipping). */
+     See Toast's contract for the full story (caught in the pre-implementation preview, not after shipping). */
   [data-helix-part="toast-viewport"][data-spread="true"] [data-helix-part="toast"][data-depth="1"],
   [data-helix-part="toast-viewport"][data-spread="true"] [data-helix-part="toast"][data-depth="2"] {
     opacity: 1;

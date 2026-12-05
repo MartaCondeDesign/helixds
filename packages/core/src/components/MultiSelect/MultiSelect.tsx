@@ -21,8 +21,8 @@ const VISUALLY_HIDDEN: React.CSSProperties = {
 };
 
 /**
- * Select's field and interaction model (ADR-013) with the selected values as Chips inside the field —
- * see ADR-019. The combobox button owns real DOM focus; the chips' × buttons are the only other stops.
+ * Select's field and interaction model (Menu's contract) with the selected values as Chips inside the field —
+ * see MultiSelect's contract. The combobox button owns real DOM focus; the chips' × buttons are the only other stops.
  */
 export function MultiSelect({
   label,
@@ -69,7 +69,7 @@ export function MultiSelect({
     onChange?.(next);
   };
 
-  // Toggle, don't close — several values can be picked in one go (ADR-019).
+  // Toggle, don't close — several values can be picked in one go (MultiSelect's contract).
   const toggle = (optionValue: string) => {
     setValues(current.includes(optionValue) ? current.filter(v => v !== optionValue) : [...current, optionValue]);
     triggerRef.current?.focus();
@@ -101,7 +101,7 @@ export function MultiSelect({
     setActiveValue(enabled[nextIndex]!.value);
   };
 
-  // Same hand-rolled roving model as Select's trigger (ADR-013); differences are Enter/Space toggling
+  // Same hand-rolled roving model as Select's trigger (Menu's contract); differences are Enter/Space toggling
   // without closing, and Backspace removing the last chip.
   const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;

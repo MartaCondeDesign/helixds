@@ -9,6 +9,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
+- 2026-12-05 — Remove per-component ADRs; their decisions now live in each contract's rationale (latest commit)
 - 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
@@ -102,7 +103,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox) (latest commit)
+- 2026-12-05 — Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox) ([`6b58db1`](https://github.com/MartaCondeDesign/helixds/commit/6b58db1))
 - 2026-12-05 — Merge remote-tracking branch 'origin/main' into claude/admiring-rubin-cogor2 ([`492659b`](https://github.com/MartaCondeDesign/helixds/commit/492659b))
 - 2026-12-05 — Popover and Tabs stable: mirrored to the Community Figma file ([`eda9d6a`](https://github.com/MartaCondeDesign/helixds/commit/eda9d6a))
 - 2026-12-05 — Popover and Tabs in Figma: audit passed, sync recorded ([`2ef2971`](https://github.com/MartaCondeDesign/helixds/commit/2ef2971))

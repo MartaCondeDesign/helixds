@@ -12,7 +12,7 @@
     "Content the user needs to compare side by side, or read in sequence — show it on the page, or use Accordion",
     "More than ~6 tabs, or tabs with long labels — split the page or use a Select"
   ],
-  "rationale": "Tabs is a hand-rolled APG tablist (ADR-027) because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0). Roving tabindex with automatic activation — the arrow keys move and select at once — and every panel stays mounted, the others hidden, so their state survives a switch. One fixed height, semantic.size.m (32px). The selected-tab indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem. Every tab controls a panel — that's the line that separates it from SegmentedControl.",
+  "rationale": "Tabs is a hand-rolled WAI-ARIA tablist because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0, so a panel with nothing focusable can still be reached). It uses a roving tabindex with automatic activation: the arrow keys move and select at once, because every panel is already rendered and shows without delay. This is the same keyboard model as SegmentedControl, so the two feel alike. Every panel stays mounted, the others hidden, so what the user typed or scrolled survives a switch. Its options/value/onChange API has the same shape as SegmentedControl's, plus the panel each option shows. It has one fixed height, semantic.size.m (32px), with 8px side padding and tabs 4px apart (group spacing). Hover changes only the label color, from text.neutral-light to text.neutral, with no background. The indicator is a 2px borderWidth.thick line in fill.primary-interactive-default over a thin border.neutral line under the list, with 12px before the panel. The indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem, scoped per instance and inside MotionConfig reducedMotion=\"user\". Every tab controls a panel; that's the line that separates it from SegmentedControl. Vertical, closable and overflow-scrolling tabs aren't built yet.",
   "governance": {
     "mayExtendLocally": [
       "Choose the tabs, their labels, icons and panels",
@@ -144,7 +144,7 @@
     ]
   },
   "a11y": {
-    "role": "tablist / tab / tabpanel (hand-rolled — see ADR-027)",
+    "role": "tablist / tab / tabpanel (hand-rolled — see rationale)",
     "keyboardNav": [
       "Arrow Left/Right — move to the previous/next tab and select it, wrapping at the ends; disabled tabs are skipped",
       "Home/End — move to the first/last tab and select it",
