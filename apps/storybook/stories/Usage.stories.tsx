@@ -342,7 +342,7 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
       {groups.map(g => (
         <section key={g.title} aria-label={`${g.title} (${g.nodes.length})`}>
           <h3 style={{ ...GROUP_TITLE_STYLE, textAlign: align }}>
-            {g.title} <span style={{ fontWeight: 400, color: 'var(--helix-color-text-neutral-light)' }}>({g.nodes.length})</span>
+            {g.title}
           </h3>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', alignItems: align === 'start' ? 'flex-start' : 'flex-end', gap: 'var(--helix-spacing-2xs)' }}>
             {g.nodes.map(n => <li key={n.key}><Chip node={n} onPick={onPick} refFor={refFor(n.key)} /></li>)}
