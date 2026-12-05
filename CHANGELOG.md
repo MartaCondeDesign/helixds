@@ -5,7 +5,7 @@
 All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed
 split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.
 
-## [0.1.0] — unreleased
+## [0.2.0] — unreleased
 
 ### ⚠️ Breaking changes
 
@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([#43](https://github.com/MartaCondeDesign/helixds/pull/43))
+- 2026-12-05 — Version Packages (#38) ([#38](https://github.com/MartaCondeDesign/helixds/pull/38))
+  - Version Packages
+- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([`3c1dadf`](https://github.com/MartaCondeDesign/helixds/commit/3c1dadf))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
