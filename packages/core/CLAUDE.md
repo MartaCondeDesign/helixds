@@ -57,8 +57,8 @@ import { Icon } from '../Icon';
 ```
 
 **Never pass `stroke` to adjust how heavy an icon looks.** `Icon` derives it from `size` via the
-stroke rule in `Icon/iconStroke.ts` (ADR-017): a real on-screen line of 1.3px at 12 → 2.8px at 40.
-To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-017 +
+stroke rule in `Icon/iconStroke.ts` (ADR-014): a real on-screen line of 1.3px at 12 → 2.8px at 40.
+To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-014 +
 `Icon.json`'s `iconStyle.helixStrokeRule` in sync) — every icon in the system follows. A per-call
 `stroke` is only for a deliberate, commented one-off at least as thick as the rule (Checkbox's
 checkmark).

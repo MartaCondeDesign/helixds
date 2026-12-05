@@ -512,7 +512,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `icon` | `HelixIconComponent` | — no Figma property | exception, approved 2026-10-21 — code-only wrapper: Figma swaps the icon on the consuming component (iconSwap),  never on an Icon set | — |
-| `size` | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40` | — no Figma property | exception, approved 2026-10-21 — code-only wrapper: each component variant already draws its icon at the size and stroke ADR-017 gives that size | — |
+| `size` | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40` | — no Figma property | exception, approved 2026-10-21 — code-only wrapper: each component variant already draws its icon at the size and stroke ADR-014 gives that size | — |
 | `stroke` | `number` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `color` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `label` | `string \| undefined` | — no Figma property | read by screen readers only — no part draws it · `aria-text` | — |

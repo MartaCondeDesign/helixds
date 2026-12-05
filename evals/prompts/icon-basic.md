@@ -24,7 +24,7 @@ a notice. The text already says everything, so the icon is purely visual.
 # Invalid patterns (auto-fail)
 
 - `<IconAlertTriangle` — a Tabler icon rendered directly instead of through Icon
-- `stroke=` — stroke is derived from size (ADR-017); never set per call site
+- `stroke=` — stroke is derived from size (ADR-014); never set per call site
 - `color="#` — a hex literal; colors are always tokens
 
 # Expected output shape

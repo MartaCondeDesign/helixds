@@ -194,7 +194,7 @@ function IconBrowser() {
               }
             }}
           >
-            {/* Raw Tabler render, so apply Icon's ADR-017 stroke rule by hand (28/36/40 are rungs of the rule too) */}
+            {/* Raw Tabler render, so apply Icon's ADR-014 stroke rule by hand (28/36/40 are rungs of the rule too) */}
             <IconComp size={size} stroke={iconStrokeForSize(size)} />
             <span style={{
               fontSize: 10, fontFamily: 'monospace', color: 'inherit',
@@ -220,7 +220,7 @@ export const Browse: Story = {
 \`\`\`tsx
 import { Icon } from '@helixds/react';
 import { IconBolt } from '@tabler/icons-react';
-<Icon icon={IconBolt} size={20} /> // stroke comes from the ADR-017 rule
+<Icon icon={IconBolt} size={20} /> // stroke comes from the ADR-014 rule
 \`\`\`
         `,
       },

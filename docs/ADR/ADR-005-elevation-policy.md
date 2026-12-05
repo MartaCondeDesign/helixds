@@ -25,7 +25,7 @@ overlays the layout beneath it, not one that sits inline within it. Concretely:
   genuinely float — a fixed/absolute-positioned action sitting above the page's normal flow, not an inline
   content grouping like Card. `component.fab.shadow` → `{semantic.shadow.m}` (the "popovers, menus"
   prominence tier — a docked FAB reads at that weight, not a full-screen Dialog's `xl`). See
-  [ADR-006](ADR-006-liquid-motion-effects.md) for the motion effect FAB pairs this with.
+  [ADR-007](ADR-007-motion-engine.md) for the motion effect FAB pairs this with.
 - **Never gets a shadow:** Card, and anything that composes Card (the StatCard pattern, and any future
   dashboard-widget pattern) — these are inline content groupings, not overlays. Definition comes from
   `fill` + `border` only.

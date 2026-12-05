@@ -1,6 +1,6 @@
 # ADR-002 — Token architecture: DTCG, semantic aliases, CSS custom properties
 
-> Package names updated to the `@helixds` npm scope (ADR-023, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
+> Package names updated to the `@helixds` npm scope (ADR-022, 2026-10-07); this ADR was written when they were `@helix-ds/…`.
 
 **Date:** 2026-08-18
 **Status:** Accepted

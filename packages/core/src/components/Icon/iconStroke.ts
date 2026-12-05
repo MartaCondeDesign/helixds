@@ -1,7 +1,7 @@
 import type { IconSize } from './Icon.types';
 
 /**
- * Icon stroke rule (ADR-017) — the single source of truth for how thick an icon's line reads on
+ * Icon stroke rule (ADR-014) — the single source of truth for how thick an icon's line reads on
  * screen. Values are the **real rendered line width in CSS px**, not the SVG `stroke` attribute:
  * Tabler's viewBox stays fixed at 24×24 whatever `size` renders at, so the same `stroke` value
  * gets thinner on screen as the icon shrinks (rendered px = stroke × size / 24). Designing in real

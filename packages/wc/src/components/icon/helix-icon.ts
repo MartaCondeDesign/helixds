@@ -1,13 +1,13 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
-// Copy of @helixds/react's ICON_STROKE_PX_BY_SIZE (ADR-017) — this package can't import core.
+// Copy of @helixds/react's ICON_STROKE_PX_BY_SIZE (ADR-014) — this package can't import core.
 // Real on-screen line width in px per icon size; keep in sync when that table changes.
 const STROKE_PX_BY_SIZE: Record<number, number> = {
   12: 1.3, 14: 1.4, 16: 1.5, 18: 1.6, 20: 1.7, 24: 1.8, 28: 2.0, 32: 2.2, 36: 2.4, 40: 2.8,
 };
 
-/** SVG stroke (24×24 viewBox units) for `size`, per ADR-017. Off-scale sizes hold 16px's weight. */
+/** SVG stroke (24×24 viewBox units) for `size`, per ADR-014. Off-scale sizes hold 16px's weight. */
 const strokeForSize = (size: number) => ((STROKE_PX_BY_SIZE[size] ?? 1.5) * 24) / size;
 
 /**

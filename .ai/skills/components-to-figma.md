@@ -281,10 +281,10 @@ if (vec?.type === 'VECTOR') {
   const bound = figma.variables.setBoundVariableForPaint(base, 'color', colorVar);
   vec.strokes = [bound];
   vec.fills = [];
-  // Stroke WEIGHT = the ADR-017 real px for this display size (a resize never scales strokeWeight,
+  // Stroke WEIGHT = the ADR-014 real px for this display size (a resize never scales strokeWeight,
   // and the 24px master is 1.8): 12→1.3 · 14→1.4 · 16→1.5 · 18→1.5 · 20→1.7 · 24→1.8 · 28→2.0 ·
   // 32→2.2 · 36→2.4 · 40→2.8 (ICON_STROKE_PX_BY_SIZE in Icon/iconStroke.ts). Only exception:
-  // Checkbox's mark, 1.5 at 12px (ADR-017 §5).
+  // Checkbox's mark, 1.5 at 12px (ADR-014, stroke rule).
   vec.strokeWeight = 1.5; // ICON_SLOT_SIZE 16
 }
 

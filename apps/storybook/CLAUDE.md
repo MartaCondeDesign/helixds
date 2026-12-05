@@ -230,5 +230,5 @@ story that builds its own custom header instead of going through `createComponen
 
 There are none. The animated explainers (Assets → Illustrations) were removed on 2026-10-21 at the
 owner's request. Their motion tokens stay in `tokens.json` (`component.illustration.motion.*`,
-[ADR-024](../../docs/ADR/ADR-024-illustration-motion.md)) to be reused by the next illustrations.
+[ADR-007](../../docs/ADR/ADR-007-motion-engine.md)) to be reused by the next illustrations.
 
