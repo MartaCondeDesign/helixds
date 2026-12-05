@@ -104,7 +104,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — resolveTokenPx returns durations in ms whatever the CSS unit (latest commit)
+- 2026-12-05 — Changeset: duration tokens read in ms in production builds (latest commit)
+- 2026-12-05 — resolveTokenPx returns durations in ms whatever the CSS unit ([`4ea3e3d`](https://github.com/MartaCondeDesign/helixds/commit/4ea3e3d))
 - 2026-12-05 — Controls check waits for Storybook to finish each render, so it never triggers a page reload ([`291b2bb`](https://github.com/MartaCondeDesign/helixds/commit/291b2bb))
 - 2026-12-05 — Storybook test-runner: retry a failed story once; Input skips invalidAttempt in the controls check ([`e96ed82`](https://github.com/MartaCondeDesign/helixds/commit/e96ed82))
 - 2026-12-05 — verify:stable: 60 s per story so slow a11y checks don't cascade into random failures ([`d8ee164`](https://github.com/MartaCondeDesign/helixds/commit/d8ee164))
