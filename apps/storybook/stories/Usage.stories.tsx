@@ -446,8 +446,9 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
-      {/* The whole graph sits in one big card, so it reads as one figure apart from the picker and the legend. */}
-      <div style={{ padding: 'var(--helix-spacing-xl)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-xl)', background: 'var(--helix-color-fill-page)' }}>
+      {/* The whole graph sits in one big card, at least as tall as the viewport, so it reads as one figure — the legend is
+          below it, a scroll away. min-height is a per-component characteristic, not a token (CLAUDE.md token policy). */}
+      <div style={{ display: 'grid', alignContent: 'center', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--helix-spacing-xl)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-xl)', background: 'var(--helix-color-fill-page)' }}>
       <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
