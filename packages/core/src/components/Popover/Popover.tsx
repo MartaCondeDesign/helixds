@@ -118,7 +118,7 @@ const Popover = ({
 
   const position = usePlacement(triggerRef, contentRef, placement, open);
 
-  // Native popover="manual": the browser puts it in the top layer (no z-index, no portal) — ADR-025.
+  // Native popover="manual": the browser puts it in the top layer (no z-index, no portal) — ADR-026.
   // Light dismiss is "manual" on purpose: Escape has to return focus to the trigger, and an outside
   // click must not, so both are handled below rather than by popover="auto".
   React.useLayoutEffect(() => {

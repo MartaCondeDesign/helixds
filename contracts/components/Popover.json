@@ -12,7 +12,7 @@
     "A task that must be finished or dismissed before going back to the page — use Modal instead",
     "Long forms or content that needs more than ~320px — use SidePanel instead"
   ],
-  "rationale": "Popover is built on the native `popover=\"manual\"` attribute (ADR-025): it renders in the top layer, so no z-index or portal is needed. Escape and an outside pointerdown close it by hand, and placement reuses Tooltip's flip-and-clamp logic (ADR-009). It is a non-modal role=\"dialog\" named by its visible title: focus moves into it on open and returns to the trigger on Escape, but it is never trapped — that's the line that separates it from Modal. It floats above the page, so it is one of the few surfaces allowed a shadow (ADR-005).",
+  "rationale": "Popover is built on the native `popover=\"manual\"` attribute (ADR-026): it renders in the top layer, so no z-index or portal is needed. Escape and an outside pointerdown close it by hand, and placement reuses Tooltip's flip-and-clamp logic (ADR-009). It is a non-modal role=\"dialog\" named by its visible title: focus moves into it on open and returns to the trigger on Escape, but it is never trapped — that's the line that separates it from Modal. It floats above the page, so it is one of the few surfaces allowed a shadow (ADR-005).",
   "governance": {
     "mayExtendLocally": [
       "Choose the title, the body content and the actions inside it",

@@ -12,7 +12,7 @@
     "Content the user needs to compare side by side, or read in sequence — show it on the page, or use Accordion",
     "More than ~6 tabs, or tabs with long labels — split the page or use a Select"
   ],
-  "rationale": "Tabs is a hand-rolled APG tablist (ADR-026) because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0). Roving tabindex with automatic activation — the arrow keys move and select at once — and every panel stays mounted, the others hidden, so their state survives a switch. One fixed height, semantic.size.m (32px). The selected-tab indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem. Every tab controls a panel — that's the line that separates it from SegmentedControl.",
+  "rationale": "Tabs is a hand-rolled APG tablist (ADR-027) because no native element renders a tab set: tablist > tab buttons (aria-selected, aria-controls) > tabpanel (aria-labelledby, tabIndex 0). Roving tabindex with automatic activation — the arrow keys move and select at once — and every panel stays mounted, the others hidden, so their state survives a switch. One fixed height, semantic.size.m (32px). The selected-tab indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem. Every tab controls a panel — that's the line that separates it from SegmentedControl.",
   "governance": {
     "mayExtendLocally": [
       "Choose the tabs, their labels, icons and panels",
@@ -144,7 +144,7 @@
     ]
   },
   "a11y": {
-    "role": "tablist / tab / tabpanel (hand-rolled — see ADR-026)",
+    "role": "tablist / tab / tabpanel (hand-rolled — see ADR-027)",
     "keyboardNav": [
       "Arrow Left/Right — move to the previous/next tab and select it, wrapping at the ends; disabled tabs are skipped",
       "Home/End — move to the first/last tab and select it",

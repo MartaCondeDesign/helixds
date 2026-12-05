@@ -1,4 +1,4 @@
-# ADR-025 — Popover primitive: native `popover="manual"`, hand-rolled dismiss and placement
+# ADR-026 — Popover primitive: native `popover="manual"`, hand-rolled dismiss and placement
 
 **Date:** 2026-12-05
 **Status:** Accepted

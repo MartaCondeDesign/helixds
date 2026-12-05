@@ -1,4 +1,4 @@
-# ADR-026 — Tabs primitive: hand-rolled tablist, automatic activation, sliding indicator
+# ADR-027 — Tabs primitive: hand-rolled tablist, automatic activation, sliding indicator
 
 **Date:** 2026-12-05
 **Status:** Accepted
