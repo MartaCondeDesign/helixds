@@ -4282,14 +4282,14 @@
       "Open": {
         "figma": "state=open",
         "layout": false,
-        "ok": false,
-        "why": "no Figma property `state` for this component"
+        "ok": true,
+        "why": ""
       },
       "Filtered": {
         "figma": "state=open",
         "layout": false,
-        "ok": false,
-        "why": "no Figma property `state` for this component"
+        "ok": true,
+        "why": ""
       },
       "NoResults": {
         "figma": null,
@@ -4300,8 +4300,8 @@
       "KeyboardNavigation": {
         "figma": "state=focus",
         "layout": false,
-        "ok": false,
-        "why": "no Figma property `state` for this component"
+        "ok": true,
+        "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
       }
     },
     "FAB": {

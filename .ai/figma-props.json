@@ -1,5 +1,5 @@
 {
-  "$comment": "Snapshot of every Helix component property in the Figma file (8iTiZ26AvebNtUwkkaKQ7m), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-10-21. Never edit by hand: run the read again after changing a component in Figma.",
+  "$comment": "Snapshot of every Helix component property in the Figma file (8iTiZ26AvebNtUwkkaKQ7m), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-05. Never edit by hand: run the read again after changing a component in Figma.",
   "components": {
     "Accordion": {
       "nodeId": "468:42",
@@ -629,6 +629,95 @@
           "values": [
             "false",
             "true"
+          ]
+        }
+      ]
+    },
+    "Combobox": {
+      "nodeId": "804:754",
+      "type": "COMPONENT_SET",
+      "page": "Combobox",
+      "properties": [
+        {
+          "name": "value",
+          "type": "TEXT"
+        },
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "errorMessage.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "errorMessage",
+          "type": "TEXT"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "value.",
+          "type": "VARIANT",
+          "values": [
+            "empty",
+            "selected"
+          ]
+        },
+        {
+          "name": "invalid",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "hideLabel",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus",
+            "open"
           ]
         }
       ]

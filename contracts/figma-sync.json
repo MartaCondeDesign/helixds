@@ -333,6 +333,36 @@
       }
     },
     {
+      "name": "Combobox",
+      "inFigma": true,
+      "figmaNodeId": "806:520",
+      "compSetId": "804:754",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-05",
+      "syncedCommit": "3bb779a6a87fb948e64e573e4c0d3e650636661d",
+      "notes": "Built 2026-12-05 on its own page ('Combobox', after ChipGroup), pattern form-field, same model as Select: value. (empty/selected) × invalid × disabled × fullWidth × hideLabel × state (default/hover/focus/open), disabled only at state=default and valid = 72 variants. combobox-root > label (+ required), combobox-wrapper > combobox-input (FILL, Search icon + input text + absolute chevron), description, error; open variants hold an exposed Menu instance (list-delegated, countries as items). Properties in code order: value, label, placeholder, description./description, errorMessage./errorMessage, required + the variants. Propstar table in Select's compact layout (rows value.×hideLabel, columns fullWidth × invalid·state + disabled), doc card. Audit passed light/dark in the working file (set 804:754) and in the Community source file (set 765:477, page 764:136) — there the description/error texts inherited from Select were hidden in the selected variants; made visible before the audit passed.",
+      "audit": {
+        "pass": true,
+        "commit": "3bb779a6a87fb948e64e573e4c0d3e650636661d",
+        "date": "2026-12-05",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "propstar": 0,
+          "lists": 0
+        }
+      }
+    },
+    {
       "name": "FAB",
       "inFigma": true,
       "figmaNodeId": "469:43",

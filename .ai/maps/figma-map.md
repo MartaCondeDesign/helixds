@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 239 code props match Figma exactly.**
-**Story coverage: 190 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 239 of 240 code props match Figma exactly.**
+**Story coverage: 193 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -432,31 +432,35 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
 | `options` | `ComboboxOption[]` | — on the child `Menu` › `options` | drawn by the nested Menu: this component holds an exposed Menu instance and the designer picks how many items on it — the count is Menu's property, not this one's (owner's rule 2026-10-21) · `list-delegated` | — |
-| `value` | `string \| undefined` | `VARIANT` `value.` = `empty` / `selected` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✗ not in Figma |
-| `value` | `string \| undefined` | `TEXT` `value` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✗ not in Figma |
+| `value` | `string \| undefined` | `VARIANT` `value.` = `empty` / `selected` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✓ |
+| `value` | `string \| undefined` | `TEXT` `value` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✓ |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: string) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
-| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
-| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
-| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✓ |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✗ 3 of 10 without an approved Figma representation
+**Figma-only `state`:** `default` / `hover` / `focus` / `open`
+
+**Stories → Figma:** ✓ all 10 stories
 
 - `Default` → ✓ `value.=empty`
 - `Controlled` → ✓ `value.=selected`
@@ -464,10 +468,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `Invalid` → ✓ `invalid=true, errorMessage.=true`
 - `Disabled` → ✓ `disabled=true, value.=selected`
 - `Required` → ✓ `required=true`
-- `Open` → ✗ `state=open` — no Figma property `state` for this component
-- `Filtered` → ✗ `state=open` — no Figma property `state` for this component
+- `Open` → ✓ `state=open`
+- `Filtered` → ✓ `state=open`
 - `NoResults` → ✓ not drawn in Figma — the filter's empty result — behaviour; Menu draws the disabled row (approved 2026-12-05)
-- `KeyboardNavigation` → ✗ `state=focus` — no Figma property `state` for this component
+- `KeyboardNavigation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `combobox-root`, `combobox-label`, `combobox-required`, `combobox-wrapper`, `combobox-icon`, `combobox-input`, `combobox-chevron`, `combobox-native`, `combobox-description`, `combobox-error`
 
