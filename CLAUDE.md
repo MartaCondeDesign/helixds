@@ -277,6 +277,10 @@ pnpm docs:figma-map         regenerate .ai/maps/figma-map.md — prop → Figma 
                             and .ai/maps/figma-map.json (machine-readable: each prop's Figma property, or codeOnly + why),
                             shown on every docs page as a "Code → Figma" table (Prop · Figma · Why — 🎨 … / 👾 Code only)
 pnpm docs:manifest          regenerate contracts/manifest.json — the single index of every component
+                            — and who uses whom: each entry's dependsOn / dependents (instance · slot from
+                            figma.childProps · example in stories · composition in Pages/Patterns), subcomponents and
+                            impact (every component a change can reach) — scripts/component-dependencies.ts
+pnpm test:dependencies      tests for that graph, on the real repo (fails if manifest.json is stale)
 pnpm docs:changelog         regenerate .ai/maps/changelog.json (git-ignored) from `git log`, shown in Storybook's Changelog page
 pnpm docs:readme            sync component counts in README.md + the component lists in AGENTS.md and llms.txt
                             with contracts/manifest.json (auto-runs in pre-commit)
