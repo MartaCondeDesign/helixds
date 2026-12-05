@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Approve the four proposed archetype rules (#46) ([#46](https://github.com/MartaCondeDesign/helixds/pull/46))
+- 2026-12-05 — Changelog workflow: on every push to main, merge main into open PRs and rewrite their CHANGELOG.md (latest commit)
+- 2026-12-05 — Approve the four proposed archetype rules (#46) ([`36363ab`](https://github.com/MartaCondeDesign/helixds/commit/36363ab))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps

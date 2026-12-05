@@ -6,6 +6,11 @@
 # own — CLAUDE.md forbids those (they were 108 of the first 273 commits).
 # Pushing to the branch again? `git pull` first: this job may have added a commit to it.
 #
+# When main moves (another PR merged), every open PR's CHANGELOG.md conflicts with it: both changed the same
+# file since they diverged. The `refresh-open-prs` job runs on each push to main and, for every open PR from
+# this repository, merges main into its branch, taking main's CHANGELOG.md and writing the PR's entry on top.
+# A PR whose merge conflicts in any other file is skipped and left to its author.
+#
 # Who pushes the commit matters. A push made with the workflow's own GITHUB_TOKEN leaves the CI run it
 # triggers waiting for approval, so the PR's head never gets a `checks` result and main (which requires it)
 # blocks the merge. A push made with a GitHub App's token triggers CI normally. So the job uses the
@@ -16,15 +21,17 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [main]
+  push:
+    branches: [main]
 permissions:
   contents: write
 concurrency:
-  group: changelog-${{ github.event.pull_request.number }}
+  group: changelog-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 jobs:
   changelog:
     # Only branches of this repository: a fork's branch can't be pushed to with this token.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       HAS_APP: ${{ secrets.CHANGELOG_APP_ID != '' && secrets.CHANGELOG_APP_KEY != '' }}
@@ -64,3 +71,63 @@ jobs:
           if [ "$HAS_APP" != "true" ]; then
             echo "::warning::Pushed with GITHUB_TOKEN: the CI run on this commit waits for approval, so main's required check blocks the merge until someone approves it. Set up the changelog app (docs/github-app.md)."
           fi
+
+  refresh-open-prs:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      HAS_APP: ${{ secrets.CHANGELOG_APP_ID != '' && secrets.CHANGELOG_APP_KEY != '' }}
+    steps:
+      - name: Token of the Helix changelog app
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.CHANGELOG_APP_ID }}
+          private-key: ${{ secrets.CHANGELOG_APP_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token || github.token }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Merge main into every open PR and rewrite its CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The generator is main's copy, so every PR is written by the same version of it.
+          cp scripts/generate-changelog.ts "$RUNNER_TEMP/generate-changelog.ts"
+          gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == env.REPO) | [.number, .head.ref, .title] | @tsv' |
+          while IFS=$'\t' read -r number ref title; do
+            echo "::group::#$number ($ref)"
+            git fetch -q origin "$ref"
+            git checkout -q -B "$ref" "origin/$ref"
+            if ! git merge -q --no-edit origin/main; then
+              others=$(git diff --name-only --diff-filter=U | grep -vx 'CHANGELOG.md' || true)
+              if [ -n "$others" ]; then
+                echo "::warning::#$number conflicts with main outside CHANGELOG.md ($others) — left to its author."
+                git merge --abort; echo "::endgroup::"; continue
+              fi
+              git checkout origin/main -- CHANGELOG.md
+              git add CHANGELOG.md
+              git commit -q --no-edit
+            fi
+            cp "$RUNNER_TEMP/generate-changelog.ts" scripts/generate-changelog.ts
+            pnpm -s exec tsx scripts/generate-changelog.ts --md --pr "$number" --pr-title "$title" --base origin/main
+            git checkout -- scripts/generate-changelog.ts 2>/dev/null || true
+            if ! git diff --quiet -- CHANGELOG.md; then
+              git commit -q -m "Update CHANGELOG.md for #$number" -- CHANGELOG.md
+            fi
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$ref")" ]; then
+              git push -q origin "$ref" && echo "#$number: merged main and rewrote CHANGELOG.md"
+            else
+              echo "#$number: already current"
+            fi
+            echo "::endgroup::"
+          done
