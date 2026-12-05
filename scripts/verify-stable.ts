@@ -20,17 +20,21 @@
  *   8 eval        a passing eval prompt imports and checks the component
  *
  * Writes contracts/stability.json, rewrites each contract's "status", then regenerates the manifest.
- * Criteria 4–6 need a running Storybook (default http://localhost:6006): the Storybook test-runner is
- * run first (apps/storybook/.storybook/test-runner.ts), unless --skip-browser reuses the last results.
+ * Criteria 4–6 run the Storybook test-runner (apps/storybook/.storybook/test-runner.ts) in a real browser.
+ * By default against a static build: Storybook is built to apps/storybook/dist and served on a local port
+ * for the run. Not the dev server: Vite reloads the page whenever it re-optimizes a dependency or a file
+ * changes mid-run, which made play tests fail at random ("Execution context was destroyed", then timeouts)
+ * — a different component each run. --url runs against a Storybook you already have running instead.
  *
- * Run: pnpm verify:stable [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ * Run: pnpm verify:stable [--no-build] [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ *   --no-build reuses apps/storybook/dist as it is (faster when nothing changed since the last build).
  *   --details prints what each failing criterion is missing, per component.
  */
 import fs from 'fs';
 import { requiredKeys } from './a11y-keys.ts';
 import { expectedRoles, rolesIn } from './aria-roles.ts';
 import path from 'path';
-import { execSync, spawnSync } from 'child_process';
+import { execSync, spawn, spawnSync } from 'child_process';
 import { changedComponents, formatImpact, gitChangeSource, impactOf, loadManifest } from './check-impact';
 import { loadPrompts, scorePrompt } from './eval-lib';
 import { figmaCheck, type FigmaCheck } from './figma-drift';
@@ -38,8 +42,10 @@ import { figmaCheck, type FigmaCheck } from './figma-drift';
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf('--url');
-const sbUrl = urlIdx !== -1 ? args[urlIdx + 1]! : 'http://localhost:6006';
 const skipBrowser = args.includes('--skip-browser');
+const useStatic = urlIdx === -1;
+const STATIC_PORT = 6107;
+const sbUrl = useStatic ? `http://127.0.0.1:${STATIC_PORT}` : args[urlIdx + 1]!;
 const dryRun = args.includes('--dry-run');
 
 const sbDir = path.join(root, 'apps/storybook');
@@ -63,11 +69,24 @@ const CRITERIA: Record<CriterionKey, { label: string; description: string }> = {
 const FIGMA = { label: 'Figma', description: 'In Figma and aligned with code. ✓ aligned · ⚠ in Figma but out of date — tokens, CSS, props or anatomy changed in code since the last sync (scripts/figma-drift.ts) · ✗ not in Figma · – not required (Layout components, not built in Figma for now). The one manual step, done on request. Beta + aligned in Figma = stable.' };
 
 // ── 0. Browser run (criteria 4–6) ────────────────────────────────────────────
+if (!skipBrowser && useStatic) {
+  const dist = path.join(sbDir, 'dist');
+  if (!args.includes('--no-build') || !fs.existsSync(path.join(dist, 'index.html'))) {
+    console.log('▶ Building Storybook (static, apps/storybook/dist)…');
+    const build = spawnSync('pnpm', ['--filter', '@helixds/storybook', 'build'], { cwd: root, stdio: 'inherit' });
+    if (build.status !== 0) { console.error('❌ Storybook build failed.'); process.exit(1); }
+  }
+  const server = spawn(process.execPath, [path.join(root, 'scripts/serve-static.mjs'), dist, String(STATIC_PORT)], { stdio: 'ignore' });
+  process.on('exit', () => server.kill());
+  for (let i = 0; i < 50; i++) {
+    try { execSync(`curl -sf -o /dev/null --max-time 1 ${sbUrl}/index.json`); break; } catch { execSync('sleep 0.2'); }
+  }
+}
 if (!skipBrowser) {
   try {
     execSync(`curl -sf -o /dev/null --max-time 5 ${sbUrl}`);
   } catch {
-    console.error(`❌ Storybook isn't reachable at ${sbUrl}. Start it (pnpm sb) or pass --url, or --skip-browser to reuse the last results.`);
+    console.error(`❌ Storybook isn't reachable at ${sbUrl}. ${useStatic ? 'The static server didn\'t start' : 'Start it (pnpm sb)'} — or pass --skip-browser to reuse the last results.`);
     process.exit(1);
   }
   fs.rmSync(resultsDir, { recursive: true, force: true });
@@ -77,7 +96,11 @@ if (!skipBrowser) {
   // test-runner doesn't forward jest's --outputFile (it's read as a test path pattern instead), so
   // --json prints the report to stdout — capture it and write jest.json ourselves.
   const run = spawnSync('npx', ['test-storybook', '--url', sbUrl, '--json',
-    'stories/Components', 'stories/Layout', '--maxWorkers=4'],
+    // 60 s per story: the a11y checks (axe light + dark, focus, targets) plus the controls check take 5–15 s,
+    // and on a loaded machine Jest's default 15 s cut stories off mid-check. A story cut off leaves its
+    // page.evaluate running while the runner moves to the next story, so the next one fails too ("Execution
+    // context was destroyed", "Axe is already running") — the random keyboard failures.
+    'stories/Components', 'stories/Layout', '--maxWorkers=4', '--testTimeout=60000'],
     { cwd: sbDir, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   const report = (run.stdout ?? '').split('\n').find(l => l.startsWith('{"num'));
   if (report) fs.writeFileSync(jestJson, report);

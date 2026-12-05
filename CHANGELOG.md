@@ -99,7 +99,29 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Changelog: keep open PRs' CHANGELOG.md in step with main (#47) ([#47](https://github.com/MartaCondeDesign/helixds/pull/47))
+- 2026-12-05 — verify:stable: stable keyboard tests (static build) + Toast's duration in production (#48) ([#48](https://github.com/MartaCondeDesign/helixds/pull/48))
+  - Add archetype playbooks: one decision guide per component family
+  - Archetypes: fix gap references and add the four remaining playbooks
+  - Add Popover and Tabs components and close their archetype gaps
+  - Regenerate figma-map with Popover and Tabs
+  - Add Figma mapping for Popover and Tabs (owner's choice: like Tooltip and SegmentedControl)
+  - Popover and Tabs in Figma: audit passed, sync recorded
+  - Popover and Tabs stable: mirrored to the Community Figma file
+  - Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox)
+  - Remove per-component ADRs; their decisions now live in each contract's rationale
+  - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
+  - Fix TS strings broken by possessive contract references (CI build)
+  - Consolidate ADRs: one per system-wide topic
+  - Approve the four proposed archetype rules; add the Popover and Tabs changeset
+  - CHANGELOG.md: take main's as is (the changelog job adds this PR's entry)
+  - Changelog workflow: on every push to main, merge main into open PRs and rewrite their CHANGELOG.md
+  - verify:stable runs the test-runner against a static Storybook build, not the dev server
+  - verify:stable: 60 s per story so slow a11y checks don't cascade into random failures
+  - Storybook test-runner: retry a failed story once; Input skips invalidAttempt in the controls check
+  - Controls check waits for Storybook to finish each render, so it never triggers a page reload
+  - resolveTokenPx returns durations in ms whatever the CSS unit
+  - Changeset: duration tokens read in ms in production builds
+- 2026-12-05 — Changelog: keep open PRs' CHANGELOG.md in step with main (#47) ([`2bc47ca`](https://github.com/MartaCondeDesign/helixds/commit/2bc47ca))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps

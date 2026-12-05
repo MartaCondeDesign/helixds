@@ -16,7 +16,10 @@ const meta: Meta<typeof Input> = {
   title:     'Components/Input',
   component:  Input,
   tags:      ['autodocs'],
-  parameters: createComponentDocsParameters(InputDoc),
+  parameters: {
+    ...createComponentDocsParameters(InputDoc),
+    controlsCheck: { skip: ['invalidAttempt'], reason: 'it only replays the shake animation while invalid; nothing stays on the canvas' },
+  },
   // The field brings its own width (320px — every form field shares it, form-field rule); no className width here
   args: {
     value: undefined, // Figma value. (empty / filled) — a variant, so it leads the props, like Select
