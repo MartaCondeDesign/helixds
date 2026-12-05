@@ -39,7 +39,7 @@ Ask in order; the first yes wins.
 | | `Switch` | `Checkbox` | `RadioGroup` | `CheckboxGroup` | `SegmentedControl` | `Select` | `Combobox` | `MultiSelect` | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | How many values | On/off | On/off | Exactly one | Zero or more | Exactly one | Exactly one | Exactly one | Several | [Switch.purpose] [Checkbox.purpose] [RadioGroup.purpose] [CheckboxGroup.purpose] [SegmentedControl.purpose] [Select.purpose] [Combobox.purpose] [MultiSelect.purpose] |
-| Takes effect | Immediately | On submit | On submit | On submit | Immediately (a view) | On submit | On submit | On submit | [Switch.purpose] [Switch.neverUseFor] [SegmentedControl.purpose] [proposed] |
+| Takes effect | Immediately | On submit | On submit | On submit | Immediately (a view) | On submit | On submit | On submit | [Switch.purpose] [Switch.neverUseFor] [SegmentedControl.purpose] |
 | Options visible | — | — | All | All | All | In a `Menu` | In a `Menu`, filtered as you type | In a `Menu` | [Select.rationale] [Combobox.rationale] [MultiSelect.rationale] |
 | Good for | A setting | A consent or a single flag | A small set | A small set | ≤ ~5 short modes | A longer list | A long list you search by typing | A longer list | [SegmentedControl.neverUseFor] [Combobox.neverUseFor] [RadioGroup.rationale] [CheckboxGroup.rationale] |
 | Height | s 16px / m 20px track | 16px control | 16px control | 16px control | 24px | 32px | 32px | 32px, grows with chips | [Switch.rationale] [Checkbox.rationale] [SegmentedControl.rationale] [Select.rationale] [Combobox.rationale] [MultiSelect.rationale] |

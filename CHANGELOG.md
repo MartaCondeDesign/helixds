@@ -35,6 +35,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
+- 2026-12-05 — Approve the four proposed archetype rules; add the Popover and Tabs changeset (latest commit)
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -99,7 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([#45](https://github.com/MartaCondeDesign/helixds/pull/45))
+- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([`81e0fa7`](https://github.com/MartaCondeDesign/helixds/commit/81e0fa7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps

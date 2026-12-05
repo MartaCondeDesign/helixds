@@ -44,7 +44,7 @@ Ask in order; the first yes wins.
 
 - A message the user must act on, in a `Toast` → `Modal`. [Toast.neverUseFor]
 - Field validation in a `Toast` → inline, next to the field. [Toast.neverUseFor]
-- Something the user needs to refer back to, in a `Toast` → keep it on the page (a `Badge`, a status row). [Toast.neverUseFor] [proposed]
+- Something the user needs to refer back to, in a `Toast` → keep it on the page (a `Badge`, a status row). [Toast.neverUseFor]
 - A `Badge` as decoration with no meaning → remove it. [Badge.neverUseFor]
 - A `Badge` as a navigation item → `NavItem`. [Badge.neverUseFor]
 - A `Chip` as a page's main action → `Button`. [Chip.neverUseFor]
