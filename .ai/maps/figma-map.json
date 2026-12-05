@@ -1212,6 +1212,202 @@
         "why": "changes the look → false/true toggle"
       }
     },
+    "Combobox": {
+      "label": {
+        "description": "Visible or screen-reader-only label. Required for a11y.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "options": {
+        "description": "The options to search and pick from. Each option: { value, label, disabled? }. Typing filters them by label (case-insensitive, contains).",
+        "figma": [
+          {
+            "name": "options",
+            "type": "VARIANT",
+            "values": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "list-count",
+        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
+      },
+      "value": {
+        "description": "Controlled selected value.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the value code works with — not a design property"
+      },
+      "defaultValue": {
+        "description": "Uncontrolled initial value.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of value — only the starting value, Figma shows that prop"
+      },
+      "onChange": {
+        "description": "Value change handler.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "placeholder": {
+        "description": "Hint shown in the empty field before anything is typed or chosen.",
+        "figma": [
+          {
+            "name": "placeholder",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "description": {
+        "description": "Helper text shown below the field.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "errorMessage": {
+        "description": "Error text shown when invalid=true.",
+        "figma": [
+          {
+            "name": "errorMessage.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "errorMessage",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "invalid": {
+        "description": "Shows error styling and message.",
+        "figma": [
+          {
+            "name": "invalid",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "disabled": {
+        "description": "Non-interactive state.",
+        "figma": [
+          {
+            "name": "disabled",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "required": {
+        "description": "Marks field as required. Enforced natively: an invisible form input carries the value, so an empty required Combobox blocks form submit like a native field.",
+        "figma": [
+          {
+            "name": "required",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "fullWidth": {
+        "description": "Expands to container width.",
+        "figma": [
+          {
+            "name": "fullWidth",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "hideLabel": {
+        "description": "Hides the label visually but keeps it accessible.",
+        "figma": [
+          {
+            "name": "hideLabel",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "id": {
+        "description": "Optional field id override.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "name": {
+        "description": "Native form field name.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "FAB": {
       "icon": {
         "description": "The trigger's icon, passed by reference (e.g. IconPlus), not pre-instantiated.",
@@ -4024,6 +4220,68 @@
         "layout": true,
         "ok": true,
         "why": "keyboard focus is drawn on the Chip inside it (state=focus)"
+      }
+    },
+    "Combobox": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Controlled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithDescription": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Invalid": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Disabled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Required": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Open": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Filtered": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "NoResults": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "FAB": {

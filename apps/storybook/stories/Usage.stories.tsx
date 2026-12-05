@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type * as React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IconChevronDown, IconSearch } from '@tabler/icons-react';
-import { Badge, Input, Tooltip } from '@helixds/react';
+import { Badge, Combobox, Tooltip } from '@helixds/react';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
@@ -368,8 +367,6 @@ type Path = { key: string; d: string; kind: EdgeKind; arrow: boolean };
 function DependencyGraph({ initial }: { initial: string }) {
   const [name, setName] = useState(byName.has(initial) ? initial : rows[0]!.name);
   useEffect(() => { if (byName.has(initial)) setName(initial); }, [initial]);
-  const [query, setQuery] = useState(name);
-  useEffect(() => { setQuery(name); }, [name]);
   const r = byName.get(name)!;
   // Used by on the left, Uses on the right: read left to right, what uses it → it → what it uses.
   const { left: usesGroups, right: usedByGroups } = groupsFor(r);
@@ -420,30 +417,13 @@ function DependencyGraph({ initial }: { initial: string }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--helix-spacing-m)', marginBottom: 'var(--helix-spacing-xl)' }}>
-        {/* Searchable select: type to filter, or click to pick from the list (a native <datalist>). The field
-            empties on focus so the whole list shows; the current component stays as the placeholder. */}
-        {/* Chrome draws its own datalist arrow next to the field's chevron — hide it, the chevron already says it. */}
-        <style>{'.usage-search input::-webkit-calendar-picker-indicator { display: none !important; }'}</style>
-        <Input
-          className="usage-search"
+        {/* Helix Combobox: type to filter, or open the list and pick — it always opens below the field. */}
+        <Combobox
           label="Component"
-          icon={IconSearch}
-          iconEnd={IconChevronDown}
-          list="usage-components"
-          autoComplete="off"
-          placeholder={name}
-          value={query}
-          onFocus={() => setQuery('')}
-          onBlur={() => setQuery(name)}
-          onChange={e => {
-            setQuery(e.target.value);
-            const match = rows.find(x => x.name.toLowerCase() === e.target.value.trim().toLowerCase());
-            if (match) { setName(match.name); (e.target as HTMLInputElement).blur(); }
-          }}
+          options={[...rows].sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ value: x.name, label: x.name }))}
+          value={name}
+          onChange={setName}
         />
-        <datalist id="usage-components">
-          {[...rows].sort((a, b) => a.name.localeCompare(b.name)).map(x => <option key={x.name} value={x.name} />)}
-        </datalist>
       </div>
 
       {/* The whole graph sits in one big card, at least as tall as the viewport, so it reads as one figure — the legend is

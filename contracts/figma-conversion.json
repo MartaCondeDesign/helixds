@@ -73,7 +73,7 @@
   "patterns": [
     {
       "id": "form-field",
-      "components": ["Input", "Textarea", "Select", "MultiSelect"],
+      "components": ["Input", "Textarea", "Select", "MultiSelect", "Combobox"],
       "props": { "label": "TEXT", "hideLabel": "VARIANT false/true", "required": "BOOLEAN", "description": "BOOLEAN description. + TEXT description", "errorMessage": "BOOLEAN errorMessage. + TEXT errorMessage", "invalid": "VARIANT false/true", "disabled": "VARIANT false/true", "fullWidth": "VARIANT false/true", "size": "VARIANT", "icon / iconEnd": "BOOLEAN {name}. + INSTANCE_SWAP {name}" },
       "states": ["default", "hover", "focus"],
       "anatomy": "{prefix}-label (text + {prefix}-required) · the field · {prefix}-description · {prefix}-error",
