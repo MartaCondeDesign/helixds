@@ -4,7 +4,7 @@ title: Choosing in a form
 question: "The user has to pick something. Which control?"
 components: [Select, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl]
 boundary: [Input, Textarea, Button, Menu, Chip, ChipGroup, NavItem, IconButton]
-gaps: [Combobox, Tabs, Toggle]
+gaps: [Tabs]
 ---
 
 # Archetype: Choosing in a form
@@ -30,7 +30,6 @@ Ask in order; the first yes wins.
 6. Exactly one value from a **longer** list? → `Select`. [Select.purpose] [RadioGroup.neverUseFor]
 7. Several values from a **small** visible set? → `CheckboxGroup`. [CheckboxGroup.purpose] [MultiSelect.neverUseFor]
 8. Several values from a **longer** list? → `MultiSelect`. [MultiSelect.purpose] [CheckboxGroup.rationale]
-9. The list needs search? → **no Helix component yet** (`Combobox` is a gap). Today: `Select` / `MultiSelect`. [Select.neverUseFor]
 
 `RadioButton` is the unit `RadioGroup` renders; it's only used alone when building a custom layout. [RadioButton.purpose] [RadioButton.neverUseFor]
 
@@ -62,8 +61,6 @@ Ask in order; the first yes wins.
 
 | Name | Cited by | What to use today |
 |---|---|---|
-| `Combobox` | `Select` (neverUseFor), `Menu` (purpose) | `Select` / `MultiSelect`, no search |
-| `Tabs` | `Switch`, `SideNav` (neverUseFor); `SegmentedControl` (rationale) | `SegmentedControl` for modes; `NavItem` for pages |
-| `Toggle` | `Button` (neverUseFor) | `Switch` or `Checkbox` |
+| `Tabs` | `Switch`, `SideNav`, `SegmentedControl` (neverUseFor); `SegmentedControl` (rationale) | `SegmentedControl` for modes; `NavItem` for pages |
 
-The owner decides for each one: build it, or correct the contracts that cite it.
+Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.

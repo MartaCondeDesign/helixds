@@ -54,7 +54,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      characteristic decided by the consumer, the component, or the pattern in use (e.g. Modal's
      `min-height: 400px`). There is no system token for this — a hardcoded px value here is correct,
      not a violation (see `Button.json`'s `sizing.width` note).
-   - **Shadow:** reserved for surfaces that visually float above other content — Dialog, Tooltip,
+   - **Shadow:** reserved for surfaces that visually float above other content — Modal, Tooltip,
      Popover, Menu (see [ADR-005](docs/ADR/ADR-005-elevation-policy.md)). Never use shadow on inline
      content groupings like `Card` (and anything composed from it, e.g. the StatCard metric-card
      pattern) — Helix is a flat design; a `box-shadow` there reads as
@@ -71,7 +71,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      never opacity; in Figma disabled has no hover/focus/invalid variants (`.ai/maps/patterns/disabled-state.md`).
 
    Token names live in `.ai/maps/prop-map.md`.
-4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) need their own ADR and an explicit primitive choice before implementation — see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
+4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need their own ADR and an explicit primitive choice before implementation — see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
 5. **Prop vocabulary** — canonical names in `.ai/maps/prop-map.md`. Anti-synonyms are invalid.
 6. **New component requires a contract** — create `contracts/components/{Name}.json` first (with its `archetype`;
    if that family has a playbook in `.ai/maps/archetypes/`, add the component to it), then the
@@ -323,7 +323,7 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 - `.ai/maps/prop-map.md`               — canonical prop vocabulary + anti-synonyms
 - `.ai/maps/patterns/`                 — design patterns (read the relevant .md before building that UI)
 - `.ai/maps/archetypes/`               — one playbook per component family (overlays, feedback-status, form-selection,
-  actions-navigation): which member to pick, as a decision tree + X vs Y table + "don't use X, use Y". Every rule is
+  actions-navigation, text-input, data-display, layout, foundation): which member to pick, as a decision tree + X vs Y table + "don't use X, use Y". Every rule is
   tagged with its evidence; `[proposed]` ones are not approved by the owner yet, and a contract-backed rule wins
   over them. A contract's `archetype` field says its family; `gaps` lists names contracts cite that Helix doesn't
   have. Changing a contract's `neverUseFor` or adding a component means updating its family's playbook

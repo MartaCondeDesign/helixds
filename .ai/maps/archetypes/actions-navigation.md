@@ -4,7 +4,7 @@ title: Actions and navigation
 question: "The user presses something. Does it do an action or go somewhere — and with which component?"
 components: [Button, IconButton, FAB, NavItem]
 boundary: [Menu, SideNav, Tooltip, Checkbox, Switch, SegmentedControl, Chip, Accordion]
-gaps: [Toggle, Tabs]
+gaps: [Tabs]
 ---
 
 # Archetype: Actions and navigation
@@ -24,7 +24,7 @@ Ask in order; the first yes wins.
 
 1. Does it take the user to another view of the app, from a persistent nav list? → `NavItem` (a real link), inside `SideNav`. [NavItem.purpose] [NavItem.rationale]
 2. Is it a link inside body text, or plain page-to-page navigation outside the nav? → a plain `<a>`, styled separately — not a `Button`. [Button.neverUseFor] [NavItem.neverUseFor]
-3. Does it keep an on/off state after it's pressed? → not an action: `Switch` or `Checkbox` (`Toggle` is a gap). [Button.neverUseFor] [IconButton.neverUseFor]
+3. Does it keep an on/off state after it's pressed? → not an action: `Switch` or `Checkbox`. [Button.neverUseFor] [IconButton.neverUseFor] [FAB.neverUseFor]
 4. Is it the single most important action of the view, and should it be reachable from anywhere while scrolling? → `FAB` — and the same action also exists in the page's flow. [FAB.purpose] [FAB.neverUseFor]
 5. Is it an action with a universally recognizable icon, where space is tight (toolbar, table row, close)? → `IconButton`, with its required label; add a `Tooltip` for the visible hint. [IconButton.purpose] [IconButton.rationale] [Tooltip.purpose]
 6. Anything else that does an action → `Button`. [Button.purpose]
@@ -61,7 +61,6 @@ Several actions in a row (page CTAs, toolbar, batch actions) → the action-bar 
 
 | Name | Cited by | What to use today |
 |---|---|---|
-| `Toggle` | `Button` (neverUseFor); `IconButton`, `FAB` ("a dedicated toggle control") | `Switch` or `Checkbox` |
 | `Tabs` | `SideNav`, `Switch` (neverUseFor) | `SegmentedControl` for modes; `NavItem` for pages |
 
-The owner decides for each one: build it, or correct the contracts that cite it.
+Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.

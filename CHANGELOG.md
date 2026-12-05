@@ -23,11 +23,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-05 — Add archetype playbooks: one decision guide per component family (latest commit)
+- 2026-12-05 — Add archetype playbooks: one decision guide per component family ([`aa4bf8b`](https://github.com/MartaCondeDesign/helixds/commit/aa4bf8b))
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 
 ### Changed & fixed
 
+- 2026-12-05 — Archetypes: fix gap references and add the four remaining playbooks (latest commit)
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)

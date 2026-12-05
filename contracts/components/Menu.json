@@ -4,7 +4,7 @@
   "version": "0.3.0",
   "status": "stable",
 
-  "purpose": "A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (Combobox, a context menu, a DatePicker's own internals).",
+  "purpose": "A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals).",
   "import": "import { Menu } from '@helixds/react';",
   "archetype": "overlays",
 
@@ -18,7 +18,7 @@
   "governance": {
     "mayExtendLocally": [
       "Supply options and groups through the documented props",
-      "Build new DS popup lists (Combobox, context menu) on top of Menu"
+      "Build new DS popup lists (a context menu) on top of Menu"
     ],
     "mustEscalateToDS": [
       "Using Menu as a generic popover or a menubar",

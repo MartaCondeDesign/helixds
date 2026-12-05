@@ -4,7 +4,7 @@ title: Feedback and status
 question: "I need to tell the user something about the state of things. Which component?"
 components: [Toast, Badge, Chip, ChipGroup]
 boundary: [Modal, Input, Textarea, Button, Avatar, NavItem, MultiSelect, CheckboxGroup, RadioGroup, SegmentedControl]
-gaps: [StatusDot, Tab]
+gaps: [Tabs]
 ---
 
 # Archetype: Feedback and status
@@ -56,7 +56,6 @@ Ask in order; the first yes wins.
 
 | Name | Cited by | What to use today |
 |---|---|---|
-| `StatusDot` | `Avatar` (neverUseFor) | `Badge` |
-| `Tab` | `Badge` (neverUseFor) | `NavItem` |
+| `Tabs` | `Badge` (neverUseFor) | `NavItem` |
 
-The owner decides for each one: build it, or correct the contracts that cite it.
+Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps`.

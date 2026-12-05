@@ -10,7 +10,7 @@
 
   "neverUseFor": [
     "Pure navigation between pages — use a plain <a>, styled separately",
-    "Toggle state that persists — use a Toggle or Checkbox instead",
+    "Toggle state that persists — use a Switch or Checkbox instead",
     "Submitting a form implicitly — always set type='submit' explicitly"
   ],
 

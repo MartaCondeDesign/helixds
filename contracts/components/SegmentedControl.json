@@ -9,7 +9,7 @@
   "archetype": "form-selection",
 
   "neverUseFor": [
-    "Navigating between real pages or routes — use NavItem/Tab instead",
+    "Navigating between real pages or routes — use NavItem/Tabs instead",
     "Content that switches inside an associated panel — that's a tabs pattern (tablist/tab), not this",
     "More than ~5 options, or options with long labels — use RadioGroup or Select instead"
   ],

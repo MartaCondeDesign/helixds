@@ -99,7 +99,7 @@ server.registerTool('helix_get_pattern', {
 
 server.registerTool('helix_get_archetype', {
   title: 'Choose between similar Helix components',
-  description: 'Which component of a family fits the problem — e.g. Modal vs SidePanel vs Tooltip, Toast vs Badge, RadioGroup vs Select vs SegmentedControl, Button vs NavItem. Pass the family ("overlays", "feedback-status", "form-selection", "actions-navigation") or the component you were about to use ("Tooltip"). Returns the family\'s decision tree, comparison table and "don\'t use X, use Y" rules, each tagged with its evidence, plus the names contracts cite that Helix doesn\'t have (gaps — never import those). Call it before picking a component when several could fit.',
+  description: 'Which component of a family fits the problem — e.g. Modal vs SidePanel vs Tooltip, Toast vs Badge, RadioGroup vs Select vs SegmentedControl, Button vs NavItem. Pass the family ("overlays", "feedback-status", "form-selection", "actions-navigation", "text-input", "data-display", "layout", "foundation") or the component you were about to use ("Tooltip"). Returns the family\'s decision tree, comparison table and "don\'t use X, use Y" rules, each tagged with its evidence, plus the names contracts cite that Helix doesn\'t have (gaps — never import those). Call it before picking a component when several could fit.',
   inputSchema: { name: z.string().describe('An archetype ("overlays") or a component name ("Tooltip")') },
   annotations: readOnly,
 }, async ({ name }) => {

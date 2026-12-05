@@ -4,7 +4,7 @@ title: Overlays
 question: "Something has to appear on top of the page. Which surface?"
 components: [Modal, SidePanel, Tooltip, Menu]
 boundary: [Toast, Select, MultiSelect, IconButton, Avatar, Button]
-gaps: [Popover, Combobox, Dialog]
+gaps: [Popover]
 ---
 
 # Archetype: Overlays
@@ -55,7 +55,5 @@ Ask in order; the first yes wins.
 | Name | Cited by | What to use today |
 |---|---|---|
 | `Popover` | `Modal`, `SidePanel`, `Tooltip` (neverUseFor) | Inline content, or `SidePanel` for a real task |
-| `Combobox` | `Menu` (purpose), `Select` (neverUseFor) | `Select` (no search) |
-| `Dialog` | `Card` (neverUseFor) | `Modal` — same thing under Helix's name |
 
-The owner decides for each one: build it, or correct the contracts that cite it.
+Being built (owner's decision 2026-12-05). When it exists, `pnpm verify:archetypes` fails until it leaves `gaps` and joins the decision tree.
