@@ -135,6 +135,28 @@ const SPECS: Record<string, Spec> = {
     },
     target: 'select-trigger',
   },
+  Combobox: {
+    story: 'components-combobox--default',
+    axes: { 'value.': ['empty', 'selected'], invalid: ['false', 'true'], disabled: ['false', 'true'], hideLabel: ['false', 'true'], fullWidth: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'open'],
+    // Select's model (contract figma.propertyMap.value): the field shows the placeholder (empty) or the chosen label (selected)
+    args: v => ({ label: 'Country', placeholder: 'Search a country…', required: true, description: 'Helper text', errorMessage: 'Error message',
+      ...(v['value.'] === 'selected' ? { value: 'spain' } : {}), invalid: v.invalid === 'true', disabled: v.disabled === 'true', hideLabel: v.hideLabel === 'true', fullWidth: v.fullWidth === 'true' }),
+    parts: {
+      '(root)': { part: 'combobox-root' },
+      'combobox-label': { part: 'combobox-label', text: true },
+      'combobox-required': { part: 'combobox-required', text: true },
+      // the <input> is both the bordered box and its text: the frame takes its fill/border, the text layer inside its
+      // placeholder (empty) or value color (selected)
+      'combobox-input': { part: 'combobox-input', fill: true, stroke: true },
+      'combobox-input-text': { part: 'combobox-input', placeholder: true },
+      'combobox-icon': { part: 'combobox-icon', text: true },
+      'combobox-chevron': { part: 'combobox-chevron', text: true },
+      'combobox-description': { part: 'combobox-description', text: true },
+      'combobox-error': { part: 'combobox-error', text: true },
+    },
+    target: 'combobox-input',
+  },
   Checkbox: {
     story: 'components-checkbox--with-description',
     axes: { checked: ['false', 'true'], indeterminate: ['false', 'true'], invalid: ['false', 'true'], disabled: ['false', 'true'] },

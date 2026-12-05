@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 238 code props match Figma exactly.**
-**Story coverage: 183 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 225 of 239 code props match Figma exactly.**
+**Story coverage: 190 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -433,8 +433,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `options` | `ComboboxOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
-| `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `options` | `ComboboxOption[]` | — on the child `Menu` › `options` | drawn by the nested Menu: this component holds an exposed Menu instance and the designer picks how many items on it — the count is Menu's property, not this one's (owner's rule 2026-10-21) · `list-delegated` | — |
+| `value` | `string \| undefined` | `VARIANT` `value.` = `empty` / `selected` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✗ not in Figma |
+| `value` | `string \| undefined` | `TEXT` `value` | exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once | ✗ not in Figma |
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: string) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
@@ -451,22 +452,22 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
-**Storybook order:** ✗ variant props after the rest: `invalid`, `disabled`, `fullWidth`, `hideLabel`, `options` — Storybook value, invalid, disabled, fullWidth, hideLabel, options, label, placeholder, defaultValue, onChange, description, errorMessage, required, id, name (reorder the story file's meta.args: Figma variants first)
+**Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+**Stories → Figma:** ✗ 3 of 10 without an approved Figma representation
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Open` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Filtered` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `NoResults` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Default` → ✓ `value.=empty`
+- `Controlled` → ✓ `value.=selected`
+- `WithDescription` → ✓ `description.=true`
+- `Invalid` → ✓ `invalid=true, errorMessage.=true`
+- `Disabled` → ✓ `disabled=true, value.=selected`
+- `Required` → ✓ `required=true`
+- `Open` → ✗ `state=open` — no Figma property `state` for this component
+- `Filtered` → ✗ `state=open` — no Figma property `state` for this component
+- `NoResults` → ✓ not drawn in Figma — the filter's empty result — behaviour; Menu draws the disabled row (approved 2026-12-05)
+- `KeyboardNavigation` → ✗ `state=focus` — no Figma property `state` for this component
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `combobox-root`, `combobox-label`, `combobox-required`, `combobox-wrapper`, `combobox-icon`, `combobox-input`, `combobox-chevron`, `combobox-native`, `combobox-description`, `combobox-error`
 

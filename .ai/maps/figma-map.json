@@ -1227,30 +1227,50 @@
       },
       "options": {
         "description": "The options to search and pick from. Each option: { value, label, disabled? }. Typing filters them by label (case-insensitive, contains).",
-        "figma": [
+        "figma": null,
+        "codeOnly": false,
+        "inChild": [
           {
-            "name": "options",
-            "type": "VARIANT",
-            "values": [
-              "2",
-              "3",
-              "4",
-              "5",
-              "6",
-              "7"
+            "component": "Menu",
+            "property": "options",
+            "figma": [
+              {
+                "name": "options",
+                "type": "VARIANT",
+                "values": [
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7"
+                ]
+              }
             ]
           }
         ],
-        "codeOnly": false,
-        "rule": "list-count",
-        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
+        "rule": "list-delegated",
+        "why": "drawn by the nested Menu: this component holds an exposed Menu instance and the designer picks how many items on it — the count is Menu's property, not this one's (owner's rule 2026-10-21)"
       },
       "value": {
         "description": "Controlled selected value.",
-        "figma": null,
-        "codeOnly": true,
-        "rule": "skip",
-        "why": "the value code works with — not a design property"
+        "figma": [
+          {
+            "name": "value.",
+            "type": "VARIANT",
+            "values": [
+              "empty",
+              "selected"
+            ]
+          },
+          {
+            "name": "value",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "exception, approved 2026-12-05 — same model as Select (approved 2026-10-20): the field shows either the placeholder (empty) or the chosen option's label (selected) in one text layer — value. picks the look and value is the text; selected is drawn once"
       },
       "defaultValue": {
         "description": "Uncontrolled initial value.",
@@ -4224,64 +4244,64 @@
     },
     "Combobox": {
       "Default": {
-        "figma": null,
+        "figma": "value.=empty",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Controlled": {
-        "figma": null,
+        "figma": "value.=selected",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "WithDescription": {
-        "figma": null,
+        "figma": "description.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Invalid": {
-        "figma": null,
+        "figma": "invalid=true, errorMessage.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Disabled": {
-        "figma": null,
+        "figma": "disabled=true, value.=selected",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Required": {
-        "figma": null,
+        "figma": "required=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Open": {
-        "figma": null,
+        "figma": "state=open",
         "layout": false,
         "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "why": "no Figma property `state` for this component"
       },
       "Filtered": {
-        "figma": null,
+        "figma": "state=open",
         "layout": false,
         "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "why": "no Figma property `state` for this component"
       },
       "NoResults": {
         "figma": null,
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "not drawn in Figma — the filter's empty result — behaviour; Menu draws the disabled row (approved 2026-12-05)"
       },
       "KeyboardNavigation": {
-        "figma": null,
+        "figma": "state=focus",
         "layout": false,
         "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "why": "no Figma property `state` for this component"
       }
     },
     "FAB": {
