@@ -1691,8 +1691,13 @@
             "false",
             "true"
           ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT"
         }
-      ]
+      ],
+      "note": "children (SLOT) read from the Community file (7w45…, set 767:447) on 2026-12-05 — the working file's set 801:457 still has the old text panel until it's mirrored there"
     },
     "TabsItem": {
       "nodeId": "799:211",

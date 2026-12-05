@@ -312,7 +312,7 @@
         "description": "On TabsItem: which icon."
       }
     ],
-    "structure": "TabsItem set (selected × state default/hover/focus, plus state=disabled at selected=false) composed into Tabs: tabs-list (gap spacing/2xs, bottom border border/neutral 1px) holding 2–7 TabsItem instances, the first selected; under it tabs-panel, a native Figma SLOT (children, padding-top spacing/component/m) that holds anything — empty by default, so the component is only the tab row.",
+    "structure": "TabsItem set (selected × state default/hover/focus, plus state=disabled at selected=false) composed into Tabs: tabs-list (gap spacing/2xs, bottom border border/neutral 1px) holding 2–7 TabsItem instances, the first selected; under it tabs-panel, a native Figma SLOT — Figma names the layer after its property, so the layer is `children` (padding-top spacing/component/m) that holds anything — empty by default, so the component is only the tab row.",
     "propertyMap": {
       "label": {
         "codeType": "string",
