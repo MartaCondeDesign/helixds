@@ -35,7 +35,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-05 — Add Popover and Tabs components and close their archetype gaps (latest commit)
+- 2026-12-05 — Add Popover and Tabs components and close their archetype gaps ([`d61bc92`](https://github.com/MartaCondeDesign/helixds/commit/d61bc92))
 - 2026-12-05 — Add archetype playbooks: one decision guide per component family ([`aa4bf8b`](https://github.com/MartaCondeDesign/helixds/commit/aa4bf8b))
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 - 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
@@ -95,6 +95,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-05 — Regenerate figma-map with Popover and Tabs (latest commit)
 - 2026-12-05 — Archetypes: fix gap references and add the four remaining playbooks ([`1dfe061`](https://github.com/MartaCondeDesign/helixds/commit/1dfe061))
 - 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)

@@ -2305,6 +2305,89 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Popover": {
+      "label": {
+        "description": "The visible title of the panel. Also its accessible name (aria-labelledby).",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "children": {
+        "description": "The panel's content: text and, optionally, actions.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "trigger": {
+        "description": "The control that opens and closes the panel (a Button or IconButton). Popover adds onClick and the ARIA attributes to it.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "placement": {
+        "description": "Preferred side of the trigger. Flips to the opposite side when there isn't room, and is clamped to the viewport.",
+        "figma": [
+          {
+            "name": "placement",
+            "type": "VARIANT",
+            "values": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "expanded": {
+        "description": "Controlled open state.",
+        "figma": [
+          {
+            "name": "expanded",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "defaultExpanded": {
+        "description": "Uncontrolled initial open state.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of expanded — only the starting value, Figma shows that prop"
+      },
+      "onExpandedChange": {
+        "description": "Called when the panel opens or closes (trigger, Escape, outside click).",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "className": {
+        "description": "Additional className for the root element.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "RadioButton": {
       "label": {
         "description": "Visible label.",
@@ -3213,6 +3296,68 @@
       },
       "className": {
         "description": "Additional className for the root <table>.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
+    "Tabs": {
+      "label": {
+        "description": "Accessible name for the tab row (aria-label on the tablist — it has no visible heading).",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "options": {
+        "description": "The tabs. Each option: { value, label, panel, icon?, disabled? }. `panel` is the content shown when the tab is selected; `icon` is a Tabler icon component, rendered through Icon before the label.",
+        "figma": [
+          {
+            "name": "options",
+            "type": "VARIANT",
+            "values": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "list-count",
+        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
+      },
+      "value": {
+        "description": "Controlled selected tab.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the value code works with — not a design property"
+      },
+      "defaultValue": {
+        "description": "Uncontrolled initial tab. Defaults to the first enabled option.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of value — only the starting value, Figma shows that prop"
+      },
+      "onChange": {
+        "description": "Called when the selected tab changes.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "className": {
+        "description": "Additional className for the root element.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",
@@ -4386,6 +4531,38 @@
         "why": ""
       }
     },
+    "Popover": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithActions": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "OnIconButton": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Opened": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      }
+    },
     "RadioButton": {
       "AllTypes": {
         "figma": null,
@@ -4670,6 +4847,32 @@
         "layout": false,
         "ok": true,
         "why": "not drawn in Figma — Table has no Figma properties yet — map its stories when the set is built (approved 2026-10-21)"
+      }
+    },
+    "Tabs": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithIcons": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithDisabledTab": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Textarea": {
