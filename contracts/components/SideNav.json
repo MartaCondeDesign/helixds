@@ -6,6 +6,7 @@
 
   "purpose": "The persistent vertical navigation rail of an app shell — brand mark, primary nav entries, and a footer slot for the current user.",
   "import": "import { SideNav } from '@helixds/react';",
+  "archetype": "layout",
 
   "neverUseFor": [
     "In-page tabbed navigation — use Tabs",

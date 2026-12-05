@@ -1189,6 +1189,43 @@
         }
       ]
     },
+    "Popover": {
+      "nodeId": "802:2123",
+      "type": "COMPONENT_SET",
+      "page": "Popover",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "children",
+          "type": "TEXT"
+        },
+        {
+          "name": "trigger",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "placement",
+          "type": "VARIANT",
+          "values": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "expanded",
+          "type": "VARIANT",
+          "values": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
     "RadioButton": {
       "nodeId": "595:282",
       "type": "COMPONENT_SET",
@@ -1626,6 +1663,70 @@
           "values": [
             "default",
             "hover"
+          ]
+        }
+      ]
+    },
+    "Tabs": {
+      "nodeId": "801:457",
+      "type": "COMPONENT_SET",
+      "page": "Tabs",
+      "properties": [
+        {
+          "name": "options",
+          "type": "VARIANT",
+          "values": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "name": "icon.",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    "TabsItem": {
+      "nodeId": "799:211",
+      "type": "COMPONENT_SET",
+      "page": "Tabs",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "icon.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "icon",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "selected",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
           ]
         }
       ]

@@ -6,14 +6,15 @@
 
   "purpose": "Represents a person or entity as a small circular image or initials indicator — a table row, a nav footer, a comment author.",
   "import": "import { Avatar } from '@helixds/react';",
+  "archetype": "data-display",
 
   "neverUseFor": [
     "Brand logomarks — use Image or a dedicated Logo component",
-    "Status indication — use StatusDot/Badge; Avatar communicates identity, not state",
+    "Status indication — use Badge; Avatar communicates identity, not state",
     "Large hero imagery — Avatar is capped at the field/control size scale, never a feature image"
   ],
 
-  "rationale": "Avatar reuses the field scale's semantic.size.{s,m,l} rungs (24/32/40px) instead of a local scale, so it lines up with Inputs, table rows and nav footers without per-use tweaks. It is always a circle and carries identity only — never state — so the accessible name comes from alt/name exactly once and status stays the job of Badge/StatusDot.",
+  "rationale": "Avatar reuses the field scale's semantic.size.{s,m,l} rungs (24/32/40px) instead of a local scale, so it lines up with Inputs, table rows and nav footers without per-use tweaks. It is always a circle and carries identity only — never state — so the accessible name comes from alt/name exactly once and status stays the job of Badge.",
 
   "governance": {
     "mayExtendLocally": [

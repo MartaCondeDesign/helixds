@@ -26,7 +26,10 @@ Before writing any `.tsx` file:
       per component when one is already governed
 - [ ] Run `pnpm contract <ComponentName>` — scaffolds the contract **and** a matching eval prompt
       (`evals/prompts/{name}-basic.md`) in one step, so the component gets vibe-test coverage from day one
-- [ ] Read the generated contract stub and fill in: purpose, states, anatomy, props, tokenPolicy, sizing
+- [ ] Read the generated contract stub and fill in: purpose, archetype, states, anatomy, props, tokenPolicy, sizing
+- [ ] If its archetype has a playbook (`.ai/maps/archetypes/<archetype>.md`), add the component to the playbook's
+      `components`, its decision tree and its "don't use X" rules, each rule with an evidence tag; take it out
+      of `gaps` if it was one. Run `pnpm verify:archetypes` — it fails until the two agree
 - [ ] Get contract approved (run `pnpm verify:contract`) before writing implementation
 - [ ] Fill in the generated eval prompt's Success criteria / Invalid patterns from the finished contract,
       then run `pnpm eval:run --prompt {name}-basic` — if the reference code you write doesn't score 100%,

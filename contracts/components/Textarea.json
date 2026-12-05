@@ -2,9 +2,10 @@
   "$schema": "../component.schema.json",
   "name": "Textarea",
   "version": "1.0.0",
-  "status": "stable",
+  "status": "beta",
   "purpose": "Lets users enter multi-line free-form text.",
   "import": "import { Textarea } from '@helixds/react';",
+  "archetype": "text-input",
   "neverUseFor": [
     "Single-line text - use Input instead",
     "Option selection - use Select, RadioGroup, or CheckboxGroup",

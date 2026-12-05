@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 239 of 240 code props match Figma exactly.**
-**Story coverage: 193 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 247 of 248 code props match Figma exactly.**
+**Story coverage: 202 of 205 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -426,7 +426,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `chip-group`
 
-### Combobox (`v0.1.0`, beta)
+### Combobox (`v0.1.0`, stable)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -573,7 +573,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `icon-button-spinner`, `icon-button`
 
-### Input (`v2.0.0`, stable)
+### Input (`v2.0.0`, draft)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -694,7 +694,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `modal-root`, `modal-header`, `modal-title`, `icon-button`, `modal-close`, `modal-body`, `modal-footer`, `modal-footer-start`, `modal-footer-end`
 
-### MultiSelect (`v0.1.0`, stable)
+### MultiSelect (`v0.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -741,7 +741,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `multi-select-chip`, `multi-select-root`, `multi-select-label`, `multi-select-required`, `multi-select-field`, `multi-select-trigger`, `multi-select-placeholder`, `multi-select-chevron`, `multi-select-native`, `multi-select-description`, `multi-select-error`
 
-### NavItem (`v1.0.0`, stable)
+### NavItem (`v1.0.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -797,6 +797,35 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `SectionLevel` → ✓ `level=2, description.=true`
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `page-header-root`, `page-header-title`, `page-header-description`, `page-header-actions`
+
+### Popover (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `children` | `React.ReactNode` | `TEXT` `children` | exception, approved 2026-12-05 — the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern) | ✓ |
+| `trigger` | `React.ReactElement` | `INSTANCE_SWAP` `trigger` | exception, approved 2026-12-05 — the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05) | ✓ |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `VARIANT` `placement` = `top` / `bottom` / `left` / `right` | same values as code · `union` | ✓ |
+| `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | exception, approved 2026-12-05 — drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05) | ✓ |
+| `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
+| `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
+**Stories → Figma:** ✓ all 5 stories
+
+- `Default` → ✓ `default` — every Figma property at its default value
+- `WithActions` → ✓ layout of existing variants — expanded=true with Button instances placed in popover-body (owner 2026-12-05)
+- `OnIconButton` → ✓ layout of existing variants — placement=right, expanded=true with the trigger swapped to IconButton (owner 2026-12-05)
+- `Opened` → ✓ `expanded=true`
+- `KeyboardNavigation` → ✓ `expanded=true` — opened from the keyboard; the trigger and the buttons inside draw their own focus (owner 2026-12-05)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `popover-root`, `popover-content`, `popover-title`, `popover-body`
 
 ### RadioButton (`v0.1.0`, stable)
 
@@ -911,7 +940,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `segmented-control-root`, `segmented-control-item`, `segmented-control-pill`, `segmented-control-item-icon`, `segmented-control-item-label`
 
-### Select (`v1.1.0`, stable)
+### Select (`v1.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -1071,7 +1100,35 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `table`, `table-head`, `table-body`, `table-row`, `table-header-cell`, `table-cell`
 
-### Textarea (`v1.0.0`, stable)
+### Tabs (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | — no Figma property | exception, approved 2026-12-05 — the tablist's aria-label — never drawn; the visible text is each tab's own label (tabs-tab-label) | — |
+| `options` | `TabsOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✓ |
+| `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
+**Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
+
+**Stories → Figma:** ✓ all 4 stories
+
+- `Default` → ✓ `default` — every Figma property at its default value
+- `WithIcons` → ✓ `icon.=true`
+- `WithDisabledTab` → ✓ layout of existing variants — one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)
+- `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
+
+### Textarea (`v1.0.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 

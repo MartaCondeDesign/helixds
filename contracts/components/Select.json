@@ -2,15 +2,15 @@
   "$schema": "../component.schema.json",
   "name": "Select",
   "version": "1.1.0",
-  "status": "stable",
+  "status": "beta",
 
   "purpose": "Lets users choose a single value from a predefined list.",
   "import": "import { Select } from '@helixds/react';",
+  "archetype": "form-selection",
 
   "neverUseFor": [
     "Free-form text entry - use Input instead",
-    "Multiple simultaneous selections - use MultiSelect or CheckboxGroup",
-    "Large option catalogs with search - use Combobox"
+    "Multiple simultaneous selections - use MultiSelect or CheckboxGroup"
   ],
 
   "rationale": "Select is a select-only combobox on a <button> plus the Menu listbox (ADR-013) instead of a native <select>, so the popup can be styled with tokens. It has one fixed 32px height (semantic.size.m) on purpose, so the trigger and its 32px Menu rows read as one aligned scale.",
@@ -22,7 +22,7 @@
     ],
     "mustEscalateToDS": [
       "Adding a size prop or new heights",
-      "Adding search or multi-select (use Combobox/MultiSelect)",
+      "Adding search or multi-select (use MultiSelect for several values)",
       "Replacing the combobox/listbox keyboard model"
     ]
   },

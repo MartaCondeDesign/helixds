@@ -1,0 +1,322 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Popover",
+  "version": "0.1.0",
+  "status": "stable",
+  "purpose": "Shows a small, non-modal panel of rich content — a title, text and actions — anchored to the control that opened it, without blocking the rest of the page.",
+  "import": "import { Popover } from '@helixds/react';",
+  "archetype": "overlays",
+  "neverUseFor": [
+    "A short text hint on hover or focus — use Tooltip instead",
+    "A list of actions or commands — use Menu instead",
+    "A task that must be finished or dismissed before going back to the page — use Modal instead",
+    "Long forms or content that needs more than ~320px — use SidePanel instead"
+  ],
+  "rationale": "Popover is built on the native `popover=\"manual\"` attribute (ADR-025): it renders in the top layer, so no z-index or portal is needed. Escape and an outside pointerdown close it by hand, and placement reuses Tooltip's flip-and-clamp logic (ADR-009). It is a non-modal role=\"dialog\" named by its visible title: focus moves into it on open and returns to the trigger on Escape, but it is never trapped — that's the line that separates it from Modal. It floats above the page, so it is one of the few surfaces allowed a shadow (ADR-005).",
+  "governance": {
+    "mayExtendLocally": [
+      "Choose the title, the body content and the actions inside it",
+      "Choose the trigger (Button, IconButton…) and the placement"
+    ],
+    "mustEscalateToDS": [
+      "Making it modal or trapping focus",
+      "Adding an arrow, a close button in the chrome, or hover-to-open",
+      "Widening it beyond 320px"
+    ]
+  },
+  "states": {
+    "intrinsic": [
+      "focus"
+    ],
+    "authored": [
+      {
+        "name": "expanded",
+        "description": "The panel is open. Toggled by the trigger, or forced via the controlled `expanded` prop.",
+        "aria": "aria-expanded on the trigger"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "popover-root",
+      "element": "span",
+      "description": "Wrapper around the trigger and the panel; the trigger gets aria-expanded, aria-controls and aria-haspopup=\"dialog\"."
+    },
+    {
+      "part": "popover-content",
+      "element": "div",
+      "description": "The panel — role=\"dialog\", popover=\"manual\", aria-labelledby the title. Fixed position, placed by `placement` with flip and clamp."
+    },
+    {
+      "part": "popover-title",
+      "element": "p",
+      "description": "The visible title (`label`), which names the dialog."
+    },
+    {
+      "part": "popover-body",
+      "element": "div",
+      "description": "The content (`children`): text, and any actions."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The visible title of the panel. Also its accessible name (aria-labelledby)."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The panel's content: text and, optionally, actions."
+    },
+    {
+      "name": "trigger",
+      "type": "React.ReactElement",
+      "required": true,
+      "description": "The control that opens and closes the panel (a Button or IconButton). Popover adds onClick and the ARIA attributes to it."
+    },
+    {
+      "name": "placement",
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "bottom",
+      "description": "Preferred side of the trigger. Flips to the opposite side when there isn't room, and is clamped to the viewport."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean | undefined",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "default": false,
+      "description": "Uncontrolled initial open state."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "((expanded: boolean) => void) | undefined",
+      "description": "Called when the panel opens or closes (trigger, Escape, outside click)."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root element."
+    }
+  ],
+  "sizing": {
+    "width": {
+      "default": "hug",
+      "modes": {
+        "hug": "Width follows the content, up to max-width, where it wraps."
+      },
+      "maxWidth": 320,
+      "note": "Height is content-driven — no rung on the shared size scale."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize",
+      "fontWeight",
+      "shadow",
+      "duration",
+      "easing"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "dialog (non-modal) on popover-content, labelled by popover-title",
+    "keyboardNav": [
+      "Enter/Space — on the trigger, opens or closes the panel and moves focus to its first focusable element",
+      "Escape — closes the panel and returns focus to the trigger",
+      "Tab — moves through the panel's content and out of it (focus is not trapped)"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "2.1.1 Keyboard",
+      "2.1.2 No Keyboard Trap",
+      "2.4.3 Focus Order",
+      "2.4.7 Focus Visible",
+      "4.1.2 Name Role Value"
+    ],
+    "applied": {
+      "nativeElement": "span",
+      "innerComponents": [
+        "Button",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "popover-content",
+          "when": ":focus-visible",
+          "outline": "2px solid var(--helix-color-border-focus)",
+          "outline-offset": "2px"
+        }
+      ],
+      "aria": {
+        "popover-content": {
+          "role": [
+            "dialog"
+          ],
+          "aria-labelledby": [
+            "(id)",
+            "helix-popover-_r_a_-title"
+          ]
+        }
+      },
+      "announced": [
+        "dialog \"Share link\""
+      ],
+      "contrast": {
+        "popover-title": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "popover-body": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        }
+      },
+      "targetSize": {},
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "pass",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-05"
+    }
+  },
+  "figma": {
+    "triggers": [
+      "Button",
+      "IconButton"
+    ],
+    "states": [
+      "default"
+    ],
+    "properties": [
+      {
+        "name": "placement",
+        "type": "VARIANT",
+        "values": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "codeProp": "placement"
+      },
+      {
+        "name": "expanded",
+        "type": "VARIANT",
+        "values": [
+          "false",
+          "true"
+        ],
+        "codeProp": "expanded"
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "codeProp": "label"
+      },
+      {
+        "name": "children",
+        "type": "TEXT",
+        "codeProp": "children",
+        "description": "The body text (popover-body). Actions in the body are drawn by placing Button instances inside it."
+      },
+      {
+        "name": "trigger",
+        "type": "INSTANCE_SWAP",
+        "codeProp": "trigger",
+        "description": "The trigger slot: a Button (default) or an IconButton."
+      }
+    ],
+    "structure": "popover-root (auto layout, 4px = spacing/component/xs) > trigger (INSTANCE_SWAP) + popover-content on the placement side: fill/page, border/neutral 1px, radius/l, shadow / l, padding spacing/component/l, gap spacing/component/m > popover-title (Body / s / Medium) + popover-body (Body / s / Regular). No arrow, like code.",
+    "variantCombinations": "5 variants (owner 2026-12-05, like Tooltip): placement top/bottom/left/right with expanded=true, plus expanded=false once (the trigger alone).",
+    "propertyMap": {
+      "trigger": {
+        "codeType": "React.ReactElement",
+        "figma": [
+          {
+            "name": "trigger",
+            "type": "INSTANCE_SWAP"
+          }
+        ],
+        "approved": "2026-12-05",
+        "reason": "the trigger is a slot: an INSTANCE_SWAP lets the designer pick Button or IconButton, as Tooltip's children (owner's choice 2026-12-05)"
+      },
+      "children": {
+        "codeType": "React.ReactNode",
+        "figma": [
+          {
+            "name": "children",
+            "type": "TEXT"
+          }
+        ],
+        "approved": "2026-12-05",
+        "reason": "the body is text in most uses; actions are drawn by placing Buttons inside popover-body (owner's choice 2026-12-05, overlay pattern)"
+      },
+      "expanded": {
+        "codeType": "boolean | undefined",
+        "figma": [
+          {
+            "name": "expanded",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "approved": "2026-12-05",
+        "reason": "drawn next to its trigger like Tooltip, so open and closed are both real looks (owner's choice 2026-12-05)"
+      }
+    },
+    "stories": {
+      "Default": "default",
+      "WithActions": {
+        "figma": "layout",
+        "reason": "expanded=true with Button instances placed in popover-body (owner 2026-12-05)"
+      },
+      "OnIconButton": {
+        "figma": "layout",
+        "reason": "placement=right, expanded=true with the trigger swapped to IconButton (owner 2026-12-05)"
+      },
+      "Opened": "expanded=true",
+      "KeyboardNavigation": {
+        "figma": "expanded=true",
+        "reason": "opened from the keyboard; the trigger and the buttons inside draw their own focus (owner 2026-12-05)"
+      }
+    }
+  }
+}

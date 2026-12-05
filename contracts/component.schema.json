@@ -8,6 +8,7 @@
     "name",
     "version",
     "purpose",
+    "archetype",
     "states",
     "anatomy",
     "props",
@@ -35,6 +36,11 @@
     "purpose": {
       "type": "string",
       "description": "One sentence: what this component is for. Written from the user's perspective."
+    },
+    "archetype": {
+      "type": "string",
+      "enum": ["overlays", "feedback-status", "form-selection", "actions-navigation", "text-input", "data-display", "layout", "foundation"],
+      "description": "The family this component belongs to — the problem it solves alongside its neighbours. A family with a playbook (.ai/maps/archetypes/<archetype>.md) compares its members in one decision tree; pnpm verify:archetypes checks the two agree."
     },
     "import": {
       "type": "string",

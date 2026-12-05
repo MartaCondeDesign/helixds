@@ -35,6 +35,7 @@
     "./contracts/*": "./dist/contracts/*.json",
     "./prop-map.md": "./dist/prop-map.md",
     "./patterns/*": "./dist/patterns/*.md",
+    "./archetypes/*": "./dist/archetypes/*.md",
     "./AGENTS.md": "./AGENTS.md",
     "./package.json": "./package.json"
   },
