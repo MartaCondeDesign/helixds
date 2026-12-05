@@ -356,7 +356,7 @@ function Column({ heading, groups, align, onPick, refFor, emptyText }: {
 /** One box of the card: the number, the relationship (Uses / Used by) and, under it, which group it counts. */
 function Stat({ value, label, hint }: { value: number; label: string; hint: string }) {
   return (
-    <div title={hint} style={{ aspectRatio: '1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
+    <div title={hint} style={{ padding: 'var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-m)', background: 'var(--helix-color-fill-page)' }}>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '28px', color: 'var(--helix-color-text-neutral)' }}>{value}</div>
       <div style={{ fontSize: 12, lineHeight: '16px', color: 'var(--helix-color-text-neutral-light)', whiteSpace: 'nowrap' }}>{label}</div>
     </div>
@@ -446,6 +446,8 @@ function DependencyGraph({ initial }: { initial: string }) {
         </datalist>
       </div>
 
+      {/* The whole graph sits in one big card, so it reads as one figure apart from the picker and the legend. */}
+      <div style={{ padding: 'var(--helix-spacing-xl)', border: '1px solid var(--helix-color-border-neutral-light)', borderRadius: 'var(--helix-radius-xl)', background: 'var(--helix-color-fill-page)' }}>
       <div ref={stage} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px minmax(0, 1fr)', alignItems: 'center', columnGap: 'var(--helix-spacing-layout-xl)' }}>
         <svg aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
           <defs>
@@ -492,6 +494,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         </div>
 
         <Column heading="Used by" groups={right} align="end" onPick={setName} refFor={refFor} emptyText="Not used by any other component." />
+      </div>
       </div>
 
       {r.impact.length > 0 && (
