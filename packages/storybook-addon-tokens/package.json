@@ -1,6 +1,6 @@
 {
   "name": "@helixds/storybook-addon-tokens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Helix Storybook addon that shows component token lists in the manager UI",
   "keywords": [
     "storybook",
