@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 225 of 226 code props match Figma exactly.**
-**Story coverage: 183 of 186 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 225 of 238 code props match Figma exactly.**
+**Story coverage: 183 of 196 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -425,6 +425,50 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the Chip inside it (state=focus)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `chip-group`
+
+### Combobox (`v0.1.0`, beta)
+
+**Pattern:** `form-field` (.ai/maps/figma-conversion.md)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `options` | `ComboboxOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
+| `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `(value: string) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Storybook order:** ✗ variant props after the rest: `invalid`, `disabled`, `fullWidth`, `hideLabel`, `options` — Storybook value, invalid, disabled, fullWidth, hideLabel, options, label, placeholder, defaultValue, onChange, description, errorMessage, required, id, name (reorder the story file's meta.args: Figma variants first)
+
+**Storybook props:** ✓ the same props as the contract
+
+**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Open` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Filtered` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `NoResults` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `combobox-root`, `combobox-label`, `combobox-required`, `combobox-wrapper`, `combobox-icon`, `combobox-input`, `combobox-chevron`, `combobox-native`, `combobox-description`, `combobox-error`
 
 ### FAB (`v2.0.0`, stable)
 

@@ -35,6 +35,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
+- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([#42](https://github.com/MartaCondeDesign/helixds/pull/42))
+  - Add Combobox and use it as the Usage graph picker
+  - Regenerate figma-map with Combobox's beta status
 - 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
 - 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
 - 2026-10-11 — feat(a11y): visible focus, target size and reflow checks — and the bugs they found ([`8d9d236`](https://github.com/MartaCondeDesign/helixds/commit/8d9d236))
@@ -93,7 +96,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([#41](https://github.com/MartaCondeDesign/helixds/pull/41))
+- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
   - Usage graph card: square boxes in a row, labels 12px regular gray on one line

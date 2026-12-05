@@ -1080,7 +1080,8 @@
   }
   [data-helix-part="textarea-required"],
   [data-helix-part="select-required"],
-  [data-helix-part="multi-select-required"] {
+  [data-helix-part="multi-select-required"],
+  [data-helix-part="combobox-required"] {
     color:       var(--helix-color-text-danger);
     margin-left: var(--helix-spacing-3xs);
   }
@@ -1312,6 +1313,137 @@
     line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
   [data-helix-part="select-error"] {
+    font-size:   var(--helix-select-text-errorFontSize);
+    color:       var(--helix-select-text-error);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
+     COMBOBOX
+     Contract: contracts/components/Combobox.json · ADR-025
+     Tokens:   --helix-select-* (Select's field, shared on purpose — ADR-025, like MultiSelect)
+     The field is a native <input> styled as Select's trigger, with a search icon at the start and
+     Select's chevron at the end; the list is Menu.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="combobox-root"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-select-gap);
+    /* Every form field shares one width (owner's rule 2026-10-21, form-field pattern); fullWidth fills the container.
+       A per-component width, not a token (CLAUDE.md token policy). */
+    width:          320px;
+    max-width:      100%;
+  }
+  [data-helix-part="combobox-root"][data-full-width] { width: 100%; }
+
+  [data-helix-part="combobox-label"] {
+    font-family: var(--helix-textStyle-body-m-medium-fontFamily);
+    font-size:   var(--helix-select-text-labelFontSize);
+    font-weight: var(--helix-select-text-labelFontWeight);
+    color:       var(--helix-select-text-label);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="combobox-root"][data-disabled] :is([data-helix-part="combobox-label"], [data-helix-part="combobox-required"], [data-helix-part="combobox-description"]) {
+    color: var(--helix-select-text-disabled);
+  }
+
+  [data-helix-part="combobox-wrapper"] {
+    position: relative;
+    display:  flex;
+  }
+  [data-helix-part="combobox-native"] {
+    position:       absolute;
+    left:           0;
+    bottom:         0;
+    width:          100%;
+    height:         1px;
+    padding:        0;
+    margin:         0;
+    border-width:   0;
+    opacity:        0;
+    pointer-events: none;
+  }
+
+  [data-helix-part="combobox-input"] {
+    appearance:       none;
+    -webkit-appearance: none;
+    width:            100%;
+    min-width:        0;
+    background-color: var(--helix-select-fill-default);
+    border:           var(--helix-borderWidth-thin) solid var(--helix-select-border-default);
+    border-radius:    var(--helix-select-radius);
+    color:            var(--helix-select-text-value);
+    font-family:      inherit;
+    font-size:        var(--helix-select-text-valueFontSize);
+    height:           var(--helix-select-height);
+    /* start: edge → icon (12) + icon (16) + icon → text (8); end: room for the chevron, as in Select */
+    padding:          0 var(--helix-primitive-spacing-250) 0 calc(var(--helix-primitive-spacing-75) + var(--helix-spacing-m) + var(--helix-spacing-xs));
+    text-overflow:    ellipsis;
+    outline:          none;
+    transition:
+      border-color var(--helix-primitive-duration-base) var(--helix-primitive-easing-base),
+      box-shadow   var(--helix-primitive-duration-base) var(--helix-primitive-easing-base);
+  }
+  [data-helix-part="combobox-input"]::placeholder { color: var(--helix-select-text-placeholder); opacity: 1; }
+  [data-helix-part="combobox-wrapper"]:not([data-invalid]) [data-helix-part="combobox-input"]:hover:not(:disabled):not([aria-expanded="true"]):not(:focus) {
+    border-color: var(--helix-select-border-hover);
+  }
+  /* A text field shows focus on any focus (it takes typing), not only :focus-visible; open shares it, as in Select. */
+  [data-helix-part="combobox-input"]:focus,
+  [data-helix-part="combobox-input"][aria-expanded="true"] {
+    border-color: var(--helix-select-border-focus);
+    box-shadow:   0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent);
+  }
+  [data-helix-part="combobox-wrapper"][data-invalid] [data-helix-part="combobox-input"] {
+    border-color: var(--helix-select-border-invalid);
+  }
+  [data-helix-part="combobox-input"]:disabled {
+    background-color: var(--helix-select-fill-disabled);
+    border-color:     var(--helix-select-border-disabled);
+    color:            var(--helix-select-text-disabled);
+    cursor:           not-allowed;
+  }
+  [data-helix-part="combobox-input"]:disabled::placeholder { color: var(--helix-select-text-disabled); }
+
+  [data-helix-part="combobox-icon"],
+  [data-helix-part="combobox-chevron"] {
+    position:       absolute;
+    top:            50%;
+    display:        flex;
+    align-items:    center;
+    color:          var(--helix-select-icon-default);
+    pointer-events: none;
+  }
+  [data-helix-part="combobox-icon"] {
+    left:      var(--helix-primitive-spacing-75);
+    transform: translateY(-50%);
+  }
+  [data-helix-part="combobox-chevron"] {
+    right:            var(--helix-primitive-spacing-75);
+    transform:        translateY(-50%) scaleY(1);
+    transform-origin: center;
+    transition:       transform var(--helix-select-duration-chevron) var(--helix-select-easing-collapse);
+  }
+  [data-helix-part="combobox-input"][aria-expanded="true"] ~ [data-helix-part="combobox-chevron"] {
+    transform:  translateY(-50%) scaleY(-1);
+    transition: transform var(--helix-select-duration-chevron) var(--helix-select-easing);
+  }
+  [data-helix-part="combobox-wrapper"][data-disabled] :is([data-helix-part="combobox-icon"], [data-helix-part="combobox-chevron"]) {
+    color: var(--helix-select-icon-disabled);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-helix-part="combobox-chevron"] { transition: none !important; }
+  }
+
+  [data-helix-part="combobox-description"] {
+    font-size:   var(--helix-select-text-descriptionFontSize);
+    color:       var(--helix-select-text-description);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+  [data-helix-part="combobox-error"] {
     font-size:   var(--helix-select-text-errorFontSize);
     color:       var(--helix-select-text-error);
     line-height: var(--helix-textStyle-body-s-regular-lineHeight);
