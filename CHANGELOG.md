@@ -5,7 +5,7 @@
 All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed
 split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.
 
-## [0.2.0] — unreleased
+## [0.2.1] — unreleased
 
 ### ⚠️ Breaking changes
 
@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([#50](https://github.com/MartaCondeDesign/helixds/pull/50))
+- 2026-12-05 — Version Packages (#49) ([#49](https://github.com/MartaCondeDesign/helixds/pull/49))
+  - Version Packages
+- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([`12db99d`](https://github.com/MartaCondeDesign/helixds/commit/12db99d))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
