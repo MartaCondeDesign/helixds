@@ -43,7 +43,7 @@
     { "part": "accordion-title",        "element": "span",    "description": "The header's text label." },
     { "part": "accordion-chevron",      "element": "span",    "description": "Wraps a Tabler chevron-down icon (via the Icon component) — flips vertically (scaleY) between closed (v) and open (^). This is the canonical Helix expand/collapse chevron treatment — see .ai/maps/patterns/expand-collapse-chevron.md before adding a chevron to any other hand-rolled disclosure component." },
     { "part": "accordion-panel",        "element": "div",     "description": "JS-measured explicit pixel height on open/close, not grid-template-rows 0fr/1fr — 'fr' unit interpolation didn't track the same visual pace in both directions, which read as a laggy collapse." },
-    { "part": "accordion-panel-inner",  "element": "div",     "description": "Clips overflow during the grid-row animation and cross-fades/blurs its content in." }
+    { "part": "accordion-panel-inner",  "element": "div",     "description": "Holds the content and its padding; fades and un-blurs it in on open and back out on close, on the same duration as the panel's height. The clipping is done by accordion-panel (overflow: hidden)." }
   ],
 
   "props": [
@@ -58,7 +58,7 @@
 
   "sizing": {
     "width": { "default": "fill", "note": "Fills its container width, matching Card." },
-    "height": { "mode": "content-driven", "note": "Header height is content-driven; panel height animates via CSS grid, no fixed rung." }
+    "height": { "mode": "content-driven", "note": "Header height is content-driven; panel height is measured in JS and animated as an explicit pixel height, no fixed rung." }
   },
 
   "tokenPolicy": {

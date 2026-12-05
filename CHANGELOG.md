@@ -103,7 +103,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Merge branch 'claude/admiring-rubin-cogor2' of https://github.com/MartaCondeDesign/helixds into claude/admiring-rubin-cogor2 (latest commit)
+- 2026-12-05 — Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead (latest commit)
+- 2026-12-05 — Merge branch 'claude/admiring-rubin-cogor2' of https://github.com/MartaCondeDesign/helixds into claude/admiring-rubin-cogor2 ([`0bb98dc`](https://github.com/MartaCondeDesign/helixds/commit/0bb98dc))
 - 2026-12-05 — Update CHANGELOG.md for #44 ([`22b8117`](https://github.com/MartaCondeDesign/helixds/commit/22b8117))
 - 2026-12-05 — Renumber the Popover and Tabs ADRs after main's ADR-025 (Combobox) ([`6b58db1`](https://github.com/MartaCondeDesign/helixds/commit/6b58db1))
 - 2026-12-05 — Merge remote-tracking branch 'origin/main' into claude/admiring-rubin-cogor2 ([`492659b`](https://github.com/MartaCondeDesign/helixds/commit/492659b))

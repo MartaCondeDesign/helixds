@@ -32,7 +32,7 @@
     "authored": [
       { "name": "invalid", "description": "The selected value fails validation.", "aria": "aria-invalid='true'" },
       { "name": "disabled", "description": "The field is non-interactive.", "aria": "disabled (native)" },
-      { "name": "required", "description": "The field must have a value before form submission.", "aria": "aria-required='true'. Not natively enforced — see Menu's contract rationale; a hand-rolled trigger has no native constraint validation to inherit." },
+      { "name": "required", "description": "The field must have a value before form submission.", "aria": "aria-required='true' on the trigger. Enforced natively: an invisible real text input (select-native, not type=\"hidden\" and not readOnly) carries `required`, so the browser blocks submit while it's empty, same as a native <select>; when the browser focuses it to report the error, focus goes to the trigger — see rationale." },
       { "name": "open", "description": "The popup listbox is showing.", "aria": "aria-expanded='true'/'false' on the trigger button" }
     ]
   },
