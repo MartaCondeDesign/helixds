@@ -93,7 +93,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([#37](https://github.com/MartaCondeDesign/helixds/pull/37))
+- 2026-12-05 — Usage page: Uses / Used by, stat boxes, open arrows, searchable picker (#39) ([#39](https://github.com/MartaCondeDesign/helixds/pull/39))
+  - Dependency graph: legend as a term/description list with each line's dot, chips show only ×N
+  - Usage page: Uses / Used by vocabulary, 4 stat boxes, open arrowheads, searchable component picker
+  - Usage graph: drop the divider under each group title
+  - Usage graph: one solid color per relationship, card mirrors Used by's groups
+  - eslint-plugin: rebuild data for the new chart tokens
+- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([`fc34f98`](https://github.com/MartaCondeDesign/helixds/commit/fc34f98))
   - Add component dependency graph to the manifest
   - Show the dependency graph in the MCP and in Storybook
   - Warn which components a change reaches (check:impact)
