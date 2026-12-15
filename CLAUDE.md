@@ -258,6 +258,9 @@ pnpm eval:traces            what the hooks caught in real sessions — every lin
                             ask is a line in evals/traces/hooks/*.jsonl (git-ignored, never code; HELIX_TRACES=off
                             to stop): rules broken most, contracts skipped, whether agents recover. Feeds
                             evals/error-analysis.md. `pnpm test:traces` tests it
+pnpm eval:timeline          where agent time goes, from the Claude Code transcripts on this machine. TTFW (time to
+                            first write) is the key speed metric (ADR-020). --match helix --components: one row per
+                            component build · --explain <Name>: why one build was slow
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
