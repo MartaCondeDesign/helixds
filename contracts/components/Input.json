@@ -389,7 +389,7 @@
       "WithDescription": "description.=true",
       "WithLeadingIcon": "icon.=true",
       "WithTrailingIcon": "iconEnd.=true",
-      "SearchInput": "hideLabel=true, icon.=true, fullWidth=true",
+      "SearchInput": "label.=false, icon.=true, fullWidth=true",
       "Invalid": "invalid=true, errorMessage.=true, icon.=true",
       "Required": "required=true, icon.=true",
       "Disabled": "disabled=true, description.=true",

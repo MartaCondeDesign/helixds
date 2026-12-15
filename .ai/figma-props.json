@@ -666,6 +666,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -719,14 +723,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",
@@ -860,6 +856,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -909,14 +909,6 @@
           "values": [
             "empty",
             "filled"
-          ]
-        },
-        {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
           ]
         },
         {
@@ -1066,6 +1058,10 @@
       "page": "MultiSelect",
       "properties": [
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1119,14 +1115,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",
@@ -1435,6 +1423,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1495,14 +1487,6 @@
           ]
         },
         {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
           "name": "state",
           "type": "VARIANT",
           "values": [
@@ -1547,6 +1531,10 @@
       "page": "Switch",
       "properties": [
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1564,14 +1552,6 @@
           "values": [
             "s",
             "m"
-          ]
-        },
-        {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
           ]
         },
         {
@@ -1722,6 +1702,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1771,14 +1755,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",

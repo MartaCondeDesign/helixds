@@ -4776,7 +4776,7 @@
         "why": ""
       },
       "SearchInput": {
-        "figma": "hideLabel=true, icon.=true, fullWidth=true",
+        "figma": "label.=false, icon.=true, fullWidth=true",
         "layout": false,
         "ok": true,
         "why": ""
