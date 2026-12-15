@@ -1501,17 +1501,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override.",
@@ -1806,17 +1802,13 @@
         "description": "Hides the label visually while keeping it announced by screen readers.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "invalid": {
         "description": "Shows error state and errorMessage.",
@@ -2456,17 +2448,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override (the combobox's id).",
@@ -3304,17 +3292,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override.",
@@ -3490,17 +3474,13 @@
         "description": "Hides the label visually but keeps it accessible via the label/button association — use when a custom heading elsewhere already displays it visibly.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "description": {
         "description": "Helper text shown below the row.",
@@ -3826,17 +3806,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "rows": {
         "description": "Controls the visible row count.",

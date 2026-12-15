@@ -155,7 +155,9 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    `figmaFileKey` (7w45…, also the Figma Community source) — every build, fix and audit happens there (Phase 8); the old
    working file (`retiredFigmaFileKey`, 8iTi…) is retired. The Propstar table holds only the real
    COMPONENT_SET — boolean properties are toggled in the properties panel, never expanded into columns of
-   instance copies (they read as extra variants). Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
+   instance copies (they read as extra variants). Its labels show the `variant` axis by value alone (`neutral`, not
+   `variant=neutral`) and every other axis as `prop=value` (owner 2026-12-15; `scripts/figma/propstar.js` does it).
+   Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
 13. **Fixing a component never uses a hand-typed value — and the token is the owner's choice.** A fix only
    ever swaps in tokens that already exist in `tokens.json`. Before changing anything, present the candidate
    tokens (2–3 when there are), what each one does, and why one is the better option than the other — then

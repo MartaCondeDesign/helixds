@@ -691,7 +691,10 @@ Run `scripts/figma/property-table.js` through `use_figma` (`PAGE_ID`, `SET_ID`, 
 GRID frame, values of the first variant axis as row labels, the other axes (booleans outermost) as nested
 column headers with brackets, dashed `#9747FF` cells with 24px padding, the real COMPONENT_SET placed over
 the all-booleans-false cells and instances in the rest. Labels are Propstar's purple annotation chrome, not
-design tokens.
+design tokens. **Label text:** the main look axis shows its value alone — `neutral`, `primary`, never `variant=neutral`
+(the script strips `variant=`); every other axis keeps `prop=value` (`invalid=true`, `state=hover`), since a bare
+`true` says nothing (owner's decision 2026-12-15). This is only the table's annotation: the variant *names* stay
+`variant=neutral, state=default`.
 
 ### Phase 7b — Doc card (every new component, and after every change)
 

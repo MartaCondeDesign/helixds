@@ -18,7 +18,10 @@ const colW = cols.map(c => Math.max(0, ...rows.map(r => ext(vOf(r, c)).w)) + 48)
 const headerH = groups.length ? [42, 25] : [25];
 const table = figma.createFrame(); table.name = '❖ ' + set.name; table.fills = []; table.clipsContent = false; table.layoutMode = 'GRID';
 table.gridRowCount = headerH.length + rows.length; table.gridColumnCount = 1 + cols.length; table.gridRowGap = 0; table.gridColumnGap = 0;
-const mk = s => { const t = figma.createText(); t.fontName = { family: 'Inter', style: 'Medium' }; t.fontSize = 12; t.characters = s; t.fills = [{ type: 'SOLID', color: PURPLE }]; return t; };
+// a label shows the value alone for the main look axis (neutral, not variant=neutral) — every other prop keeps prop=value,
+// since a bare true/false says nothing (owner's decision 2026-12-15)
+const bare = s => s.replace(/\bvariant=/g, '');
+const mk = s0 => { const s = bare(s0); const t = figma.createText(); t.fontName = { family: 'Inter', style: 'Medium' }; t.fontSize = 12; t.characters = s; t.fills = [{ type: 'SOLID', color: PURPLE }]; return t; };
 const place = (n, r, c, span = 1) => { table.appendChildAt(n, r, c); if (span > 1) n.gridColumnSpan = span; n.layoutSizingHorizontal = 'FILL'; n.layoutSizingVertical = 'FILL'; };
 let labelW = 0; rows.forEach((r, i) => { const f = figma.createAutoLayout('HORIZONTAL', { name: 'Label' }); f.fills = []; f.paddingTop = f.paddingBottom = f.paddingRight = 10; f.primaryAxisAlignItems = 'MAX'; f.counterAxisAlignItems = 'CENTER'; f.appendChild(mk(r.label)); labelW = Math.max(labelW, f.width); place(f, headerH.length + i, 0); });
 let gc = 0; for (const [g, span] of groups) { const f = figma.createAutoLayout('VERTICAL', { name: 'Label' }); f.fills = []; f.primaryAxisAlignItems = 'MAX'; f.counterAxisAlignItems = 'CENTER'; f.paddingLeft = f.paddingRight = 10; f.itemSpacing = 13; f.appendChild(mk(g)); const br = figma.createFrame(); br.name = 'Bracket'; br.fills = []; br.strokes = [{ type: 'SOLID', color: PURPLE }]; br.strokeTopWeight = 1; br.strokeLeftWeight = 1; br.strokeRightWeight = 1; br.strokeBottomWeight = 0; br.resize(10, 14); f.appendChild(br); br.layoutSizingHorizontal = 'FILL'; place(f, 0, 1 + gc, span); gc += span; }

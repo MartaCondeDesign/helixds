@@ -12,9 +12,9 @@ const meta: Meta<typeof Switch> = {
   // Figma's order: the props that are Figma variants first, then the rest (each group in code order)
   args: {
     size: 'm',
-    hideLabel: undefined,
     checked: undefined,
     disabled: undefined,
+    hideLabel: undefined, // Figma label. (BOOLEAN, rule hide-boolean) — not a variant, right before label
     label: 'Enable notifications',
     description: undefined,
     defaultChecked: undefined,

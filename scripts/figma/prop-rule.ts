@@ -79,6 +79,11 @@ export function expectedFor(prop: Prop, parts: string[]): Expected[] {
   const literals = type.split('|').map(t => t.trim()).filter(t => t !== 'undefined');
   if (literals.length > 1 && literals.every(t => /^'[^']*'$/.test(t) || /^\d+$/.test(t)))
     return out('union', [{ name, type: 'VARIANT', values: literals.map(t => t.replace(/'/g, '')) }]);
+  // hide-boolean: hideLabel only hides a part, the opposite way round from a Figma BOOLEAN (on = visible), so Figma
+  // gets the part's own toggle, label. — on = the label shows = hideLabel off (owner's decision 2026-12-15)
+  const hidden = name.match(/^hide([A-Z]\w*)$/);
+  if (/^boolean/.test(type) && hidden && STANDARD.rules.some(r => r.id === 'hide-boolean'))
+    return out('hide-boolean', [{ name: `${hidden[1][0].toLowerCase()}${hidden[1].slice(1)}${HELPER}`, type: 'BOOLEAN' }], [`shows the ${hidden[1].toLowerCase()} — on = ${name} off (Figma-only helper)`]);
   if (/^boolean/.test(type))
     return has(STANDARD.showHideBooleans, name) ? out('show-hide-boolean', [{ name, type: 'BOOLEAN' }])
       : out('look-boolean', [{ name, type: 'VARIANT', values: ['false', 'true'] }]);
