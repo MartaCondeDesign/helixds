@@ -20,9 +20,9 @@ before(async () => {
 after(() => client.close());
 
 describe('@helixds/mcp', () => {
-  it('lists the six tools, all read-only', async () => {
+  it('lists the seven tools, all read-only', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
+    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_archetype', 'helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
     assert.ok(tools.every(t => t.annotations?.readOnlyHint === true));
   });
 
@@ -39,6 +39,36 @@ describe('@helixds/mcp', () => {
     const instructions = client.getInstructions() ?? '';
     assert.match(instructions, /@helixds\/react/);
     assert.match(instructions, /helix_get_contracts/);
+  });
+
+  it('helix_get_archetype answers from a family or from any of its components', async () => {
+    const byComponent = await call('helix_get_archetype', { name: 'tooltip' });
+    assert.equal(byComponent.data.archetype, 'overlays');
+    assert.equal(byComponent.data.matchedComponent, 'Tooltip');
+    assert.deepEqual(byComponent.data.members.map((m: { name: string }) => m.name).sort(), ['Menu', 'Modal', 'Popover', 'SidePanel', 'Tooltip']);
+    assert.match(byComponent.data.playbook, /## Decision tree/);
+    assert.match(byComponent.data.note, /\[proposed\]/);
+    const byFamily = await call('helix_get_archetype', { name: 'form-selection' });
+    assert.ok(byFamily.data.members.some((m: { name: string }) => m.name === 'SegmentedControl'));
+  });
+
+  it('helix_get_archetype answers every family with its playbook, and names the families when unknown', async () => {
+    const input = await call('helix_get_archetype', { name: 'Input' });
+    assert.equal(input.data.archetype, 'text-input');
+    assert.match(input.data.playbook, /## Decision tree/);
+    const unknown = await call('helix_get_archetype', { name: 'Carousel' });
+    assert.ok(unknown.isError);
+    assert.match(unknown.text, /overlays/);
+  });
+
+  it('helix_get_contract says what a change reaches: uses, usedBy and the transitive impact', async () => {
+    const { data } = await call('helix_get_contract', { name: 'Icon' });
+    assert.ok(data.dependencies.usedBy.includes('Button'));
+    assert.ok(data.dependencies.impact.includes('Modal'), 'Modal renders Button, which renders Icon');
+    assert.match(data.dependencies.note, /Changing Icon/);
+    assert.equal(data.dependsOn, undefined, 'the raw graph stays out of the answer');
+    const { data: group } = await call('helix_get_contract', { name: 'CheckboxGroup' });
+    assert.ok(group.dependencies.uses.includes('Checkbox'));
   });
 
   it('helix_get_contract leads with the import line', async () => {
@@ -94,6 +124,25 @@ describe('@helixds/mcp', () => {
     const { data } = await call('helix_validate_snippet', { code: "import { Button } from '@helixds/react';\nexport const Save = () => <Button onClick={save}>Save</Button>;\n" });
     assert.equal(data.valid, true);
     assert.equal(data.fixedCode, null);
+  });
+
+  it('helix_validate_snippet type-checks against Helix\'s real source — what lint can\'t see', async () => {
+    // Mistakes no lint rule sees: a value Button's `size` doesn't take, and Select without its required `label`.
+    const code = "import { Button, Select } from '@helixds/react';\nexport const F = () => <><Button size=\"huge\" onClick={save}>Save</Button><Select options={[]} /></>;\n";
+    const { data } = await call('helix_validate_snippet', { code });
+    assert.equal(data.valid, false);
+    assert.deepEqual(data.problems, []);
+    assert.equal(data.compiles, false);
+    assert.ok(data.compileErrors.some((e: string) => /"huge"/.test(e)));
+    assert.ok(data.compileErrors.some((e: string) => /'label'/.test(e)));
+    assert.ok(data.remainingAfterFix.some((e: string) => /\(type error\)$/.test(e)));
+  });
+
+  it('helix_validate_snippet flags a component Helix doesn\'t have, but not the snippet\'s own undeclared handlers', async () => {
+    const { data } = await call('helix_validate_snippet', { code: "import { Spinner } from '@helixds/react';\nexport const L = () => <Spinner onDone={finish} />;\n" });
+    assert.equal(data.compiles, false);
+    assert.ok(data.compileErrors.some((e: string) => /Spinner/.test(e)));
+    assert.ok(!data.compileErrors.some((e: string) => /'finish'/.test(e)));
   });
 
   it('helix_validate_snippet reports a syntax error instead of crashing', async () => {

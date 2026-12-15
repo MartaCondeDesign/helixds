@@ -11,13 +11,28 @@ story shows up there as a `drift` entry instead of silently going unnoticed.
 **`Changelog.stories.tsx`** (top-level, sidebar position right after "Getting Started" — see `preview.ts`'s `storySort`)
 renders `.ai/maps/changelog.json`, generated from `git log` by `pnpm docs:changelog`. It is the project's
 only changelog — there is no separate `CHANGELOG.md` to keep in sync. The file is git-ignored and rebuilt
-automatically (on `pnpm install`, `dev`/`build` here, and after every commit), so the page is always current.
+automatically (on `pnpm install`, `dev`/`build` here, after every commit and after every `git pull`), so the page is
+always current. A PR merged with squash lists the commits it folded in under its own entry (the `* subject` lines
+of its message).
 
 **`Status.stories.tsx`** (top-level, right after Changelog) renders `contracts/stability.json` — every
 component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column per automatic criterion
 (contract, types, tokens, stories + a11y, keyboard, contrast light + dark, reduced motion, eval) plus
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running).
+
+**`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
+(owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
+Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
+**Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
+examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
+docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
+**Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
+measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
+related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; a chip shows how many times it's used in parentheses, outside the chip — `Modal (3)`, only when more
+than once; group titles carry no count; the center card's 3 boxes, in one row and in the graph's left-to-right order, read Uses (subcomponents + nested instances + slots) · Used directly (components and compositions — a page or pattern renders it itself) · Used indirectly (through another component), the number with its label right under it (12px regular, text-neutral-light, one line), the groups they count in the box's tooltip; the whole graph sits in one rounded, bordered card at least as tall as the viewport (the legend is a scroll away); the picker is Helix's
+`Combobox` (type to filter, the list opens below); clicking a component moves the graph to it; its `component` arg picks the
+starting one).
 
 **`contracts/figma-sync.json`** tracks, per component, whether it's modeled in the Figma file, whether its
 variants match the code, and whether its Figma variable bindings match `component.*` tokens — surfaced in
@@ -92,16 +107,77 @@ export const MyStory: Story = {
 just token content, with any explanation buried in `parameters.docs.description.story` (only visible in
 the separate "Docs" tab, never in "Canvas" view, which is what most people actually look at first).
 
+## Every story has Controls
+
+Every `Components/*` and `Layout/*` story shows a working Controls panel — changing a control changes the canvas.
+A story with several instances (all variants, all sizes, disabled on/off…) applies the shared args (size, variant,
+label, icon…) to every instance and turns off only the controls it fixes per instance:
+
+```tsx
+export const Disabled: Story = {
+  args: { label: 'Disabled' },
+  argTypes: { disabled: { control: false }, checked: { control: false } }, // what the story fixes
+  render: ({ label, description }) => (
+    <>
+      <Checkbox label={label} description={description} disabled />
+      <Checkbox label={label} description={description} disabled checked />
+    </>
+  ),
+};
+```
+
+- Never `parameters: { controls: { disable: true } }`, never a `render: () => …` that ignores args.
+- Icon and slot props get a select with a `mapping` (Tabler icons, slot elements); set their default by name with
+  `mapped('IconPlus')` (`_shared/mapped-arg.ts`) — passing the component itself leaves the select blank.
+- Only a story that is an open overlay (Toast › Opened) keeps them off, with `// controls-off: <reason>` in or right
+  above it. Stories tagged `!dev` (test-only, hidden) are skipped.
+
+Enforced twice:
+- **Lint** — `helix/story-has-controls` (`eslint.config.mjs`): `controls.disable` or a `render` with no args. Claude
+  Code's lint hook hands a violation back to the agent, which fixes it in the same turn without asking;
+  `pnpm lint:stories` in pre-commit stops the commit otherwise.
+- **Browser** — `.storybook/controls-check.ts`, run by the test-runner on every Components/Layout story (so by
+  `pnpm verify:stable` and `pnpm a11y`): it changes each control the story leaves on and fails the story when the
+  canvas doesn't change — the `render: ({ size }) => …` that silently drops `label`. Fix it the same way, without
+  asking: pass the arg to every instance, or turn that control off because the story fixes it.
+  A control that only shows with another one (`errorMessage` with `invalid`) is retried with each other control
+  changed first, so it passes on its own. A control that works but not on the canvas (Toast › Playground's args reach
+  the toast its button opens; Modal's `closeOnBackdropClick` changes behaviour) is listed in the story's
+  `parameters.controlsCheck: { skip: ['name'], reason: '…' }` — the reason is required, like `controls-off`.
+
+## Props in Figma's order: variants first
+
+The props table lists the props that are Figma VARIANTs first (variant, size, checked, disabled… —
+`.ai/maps/figma-map.json` says which), then all the rest, each group in the same order as Figma's properties panel
+(Figma can't interleave variants with other properties, so Storybook follows it). Storybook orders the table by the
+keys of the file's `meta.args`, so list them in that order — adding a prop to `args` (its default) if it has to move.
+Checked by `pnpm figma:story-order` + `pnpm docs:figma-map` (**Storybook order** line, owner's rule 2026-10-21).
+
+## The Code → Figma table follows the props table
+
+Every docs page ends its props section with a **Code → Figma** table (`.storybook/FigmaDocsPage.tsx`): one row per
+prop, in exactly the order of the props table above it (the primary story's argTypes, read at render time), each with
+its Figma property (🎨, on the component or on a nested child) or 👾 code only and why — from
+`.ai/maps/figma-map.json` (`pnpm docs:figma-map`). Nothing is written per story: adding, removing, renaming or moving a
+prop updates both tables. A component drawn by a call rather than props (Toast: `toast[variant](label, description)`)
+lists the call's arguments in its contract's `figma.callArgs`, and its first story takes them as args so both tables
+show them (owner's rule 2026-10-21).
+
 ## Token-driven stories must read from `tokens.json`, not hardcode a list
 
-See `packages/tokens/CLAUDE.md` → "Adding a token" step 6. Where a story enumerates tokens (a color table,
-a spacing scale, a list of radii…), prefer importing `tokens.json` directly
-(`import tokensJson from '../../../../packages/tokens/src/tokens.json'` — path depth varies by file
-location; `resolveJsonModule` is already enabled in `tsconfig.json`) over a hardcoded array of keys.
-A derived list picks up a token addition/rename/removal, and its `$description`, on the next build with
-zero story edits. `packages/tokens/dist/index.ts` is **not** the right import for this — it only holds
+See `packages/tokens/CLAUDE.md` → "Adding a token" step 6. A story that shows tokens never lists them by
+hand: it uses `Foundation/_tokens.tsx` — `<TokenTable path="semantic.radius" preview="radius" />` renders
+every token under that path from `tokens.json` (rows, alias, resolved CSS, `$description`) with a preview
+drawn through the token's own CSS var. Outside Foundation, import `tokens.json` directly
+(`import tokensJson from '../../../../packages/tokens/src/tokens.json'`) and derive the list from it.
+A derived list picks up a token addition/rename/removal, and its `$description`, with zero story edits. `packages/tokens/dist/index.ts` is **not** the right import for this — it only holds
 resolved values, dropping both the alias path (`$value`) and `$description`; import from `src/tokens.json`
 when you need either of those, from `dist/index.ts` only when you need a plain resolved value at runtime.
+
+**Checked in pre-commit:** `pnpm verify:storybook-tokens` (renders the Foundation stories in Node — no Storybook
+needed; `--url` checks a running one, as `verify:stable` does) fails for every primitive/semantic token that no
+Foundation story renders as its CSS var — a preview with a hardcoded px/hex
+(`borderRadius: '6px'` instead of `var(--helix-radius-m)`) doesn't count, because it wouldn't follow a token change.
 
 ## Foundation story structure
 
@@ -116,8 +192,11 @@ flat list of token categories:
   selector `packages/tokens/src/build.ts` actually emits).
 - `TextStyles.stories.tsx` — the named `{role} / {size} / {weight}` combinations mirroring Figma's Text
   Styles.
-- `_shared.tsx` — helpers local to Foundation (`SectionHead`, `SpacingBar`, `DescCaption`, `TokenLeaf`).
-  Not a `*.stories.tsx` file, so Storybook's glob doesn't pick it up as its own story.
+- `_tokens.tsx` — reads `tokens.json`: `tokenRows(path)`, `TokenTable`, the CSS-var previews, and `OtherTokens`,
+  which renders any category not in the file's `CLAIMED` list at the end of that file's last story — a new
+  category shows up there by itself, and nothing shows while every category has a page.
+- `_shared.tsx` — layout helpers local to Foundation (`SectionHead`, `TableGroup`, `TokenLeaf`).
+  Neither is a `*.stories.tsx` file, so Storybook's glob doesn't pick them up as stories.
 
 `packages/tokens/src/tokens.json` is the SSOT for semantic-token descriptions: if a `$description`
 changes there, Storybook should reflect it automatically by reading the same JSON, not by adding a
@@ -129,9 +208,8 @@ The `helixTokens` docs panel is for `Components/*` stories only. Do not add `hel
 Patterns, Pages, or other non-component stories, or the token tab will appear where it does not belong.
 
 A token category that exists in both `primitive.*` and `semantic.*` (color, spacing, shadow, motion) gets
-a section in both files. A category with no primitive layer (radius) or no semantic layer at time of
-writing gets a short explanatory note in the file where it's missing, rather than silently having no entry
-at all — see `Primitives.stories.tsx`'s `Radius` story for the pattern.
+a section in both files. A category with no primitive layer (radius) says so in its semantic story's
+description, rather than silently having no entry at all — see `Semantic.stories.tsx`'s `Radius` story.
 
 ## Every component story links to Figma
 
@@ -139,7 +217,8 @@ Every `Components/*` and `Layout/*` story's autodocs page shows a "View in Figma
 purpose description — sourced from `contracts/figma-sync.json` by component name, never hand-typed per
 story. This is automatic: `createComponentDocsParameters(XDoc)` (`_shared/component-docs.tsx`) looks the
 component up in `figma-sync.json` and appends the link to `docs.description.component` when
-`inFigma: true`; it renders nothing for a component not yet modeled in Figma, rather than a broken link.
+`inFigma: true` — it opens the public Figma Community file (`figmaCommunityUrl`), the same page for every
+component, since the working file is private and a Community page takes no node-id; it renders nothing for a component not yet modeled in Figma, rather than a broken link.
 Nothing to do per-component — the link appears automatically the moment `figma-sync.json` marks that
 component `inFigma: true`, and disappears just as automatically if that ever flips back to `false`.
 
@@ -149,18 +228,7 @@ story that builds its own custom header instead of going through `createComponen
 
 ## Illustrations
 
-`Illustrations.stories.tsx` (sidebar: **Assets → Illustrations**, next to Assets → Icons) holds animated explainers for design-system concepts —
-see [ADR-024](../../docs/ADR/ADR-024-illustration-motion.md). Each illustration is a file in
-`stories/Illustrations/` that exports a component built on `<Illustration card={…}>`: an SVG plus a `Card`
-(`reset` / `script` / `still`) run by `runtime.ts`. Rules:
+There are none. The animated explainers (Assets → Illustrations) were removed on 2026-10-21 at the
+owner's request. Their motion tokens stay in `tokens.json` (`component.illustration.motion.*`,
+[ADR-007](../../docs/ADR/ADR-007-motion-engine.md)) to be reused by the next illustrations.
 
-- **Only the animation in the box** — no title, caption or button inside it, on a `fill.page` background.
-  The story itself still opens with a `StoryHeader`, like every story.
-- **Timing comes from `--helix-illustration-motion-*`** (`component.illustration.motion.*` in `tokens.json`,
-  which aliases `semantic.duration`/`easing` where a value is shared — ADR-024, amended 2026-10-12). Colors are
-  Helix tokens as everywhere else.
-- **Motion animates every effect**, including SVG strokes (`b.draw` / `b.undraw`); it is the single clock.
-- **Never real component names in a "list of components"** — use ghost bars (`.bar`), like the Status
-  Health illustration.
-- `still()` is what reduced motion shows (OS setting or the toolbar's "Motion: reduced"): the finished
-  picture, not a blank box.

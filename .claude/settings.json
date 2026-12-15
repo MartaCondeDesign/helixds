@@ -1,6 +1,25 @@
 {
+  "permissions": {
+    "allow": [
+      "mcp__Figma__use_figma",
+      "mcp__Figma__get_screenshot",
+      "mcp__Figma__get_metadata",
+      "mcp__Figma__create_session"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-owner-gate-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix owner gate"
+          }
+        ]
+      },
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [
@@ -9,6 +28,17 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-contract-hook.mjs\"",
             "timeout": 30,
             "statusMessage": "Helix contracts read?"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*use_figma",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-figma-props-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix Figma properties"
           }
         ]
       }
@@ -22,6 +52,17 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-lint-hook.mjs\"",
             "timeout": 60,
             "statusMessage": "Helix lint"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*use_figma",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-figma-mirror-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix: both Figma files"
           }
         ]
       }

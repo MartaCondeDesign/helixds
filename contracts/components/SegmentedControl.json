@@ -2,18 +2,19 @@
   "$schema": "../component.schema.json",
   "name": "SegmentedControl",
   "version": "0.2.0",
-  "status": "beta",
+  "status": "stable",
 
   "purpose": "Lets users switch between a small, fixed set of mutually exclusive modes or views, with no associated content panel.",
   "import": "import { SegmentedControl } from '@helixds/react';",
+  "archetype": "form-selection",
 
   "neverUseFor": [
-    "Navigating between real pages or routes — use NavItem/Tab instead",
+    "Navigating between real pages or routes — use NavItem/Tabs instead",
     "Content that switches inside an associated panel — that's a tabs pattern (tablist/tab), not this",
     "More than ~5 options, or options with long labels — use RadioGroup or Select instead"
   ],
 
-  "rationale": "SegmentedControl is a hand-rolled radiogroup with roving tabindex (ADR-012) because no native element renders a segmented button set. It has one fixed size, semantic.size.s (24px), and switches modes with no associated panel — that's the line that separates it from tabs.",
+  "rationale": "SegmentedControl is a hand-rolled radiogroup on buttons, because no native element renders a segmented button set. It uses role=\"radiogroup\"/\"radio\" with aria-checked, not tablist/tab like the transitions.dev snippet it came from, because tabs imply a panel whose content changes, and this control switches modes with no associated panel. That's the line that separates it from Tabs. Unlike RadioGroup's native inputs, the roving tabindex and arrow keys are its own code and need their own tests. The sliding pill reuses NavItem's technique, a Motion layoutId with the shared SPRING_SNAPPY preset, instead of the snippet's offsetLeft measurement, and each instance gets its own layoutId so two controls on one page never animate into each other. It has one fixed size, semantic.size.s (24px), one step below Button's 32px, chosen after review. It adds no colors: the track is fill.secondary-interactive-default and the pill is fill.page. The pill has no shadow because it sits flush in its track and doesn't float.",
 
   "governance": {
     "mayExtendLocally": [
@@ -70,7 +71,7 @@
   },
 
   "a11y": {
-    "role": "radiogroup (hand-rolled — root is a plain div, options are buttons, not native inputs; see ADR-012)",
+    "role": "radiogroup (hand-rolled — root is a plain div, options are buttons, not native inputs; see rationale)",
     "keyboardNav": ["Arrow keys — move selection between options (roving tabindex, hand-rolled)", "Space/Enter — selects the focused option", "Tab — moves focus into and out of the group (only the checked option is in the tab order)"],
     "wcag": ["1.3.1 Info and Relationships", "2.1.1 Keyboard", "2.4.7 Focus Visible", "4.1.2 Name Role Value"],
     "applied": {
@@ -154,12 +155,40 @@
   },
 
   "figma": {
-    "states": ["default", "hover", "focus", "disabled"],
+    "childProps": {"options": [{"component": "SegmentedControlItem", "property": "label", "note": "each option's label (icon on icon-only)"}]},
+    "figmaOnly": {
+      "icon.": { "approved": "2026-10-21", "reason": "Storybook's IconOnly story: every option is icon-only (each option's icon in code) — a special case like Avatar's photo, so the set shows it with one toggle (false = text, true = icons); the item's own icon. / icon stay on SegmentedControlItem" }
+    },
+    "states": ["default"],
     "properties": [
-      { "name": "checked", "type": "VARIANT", "values": ["false", "true"], "codeProp": "value", "description": "On SegmentedControlItem: the option whose value equals the group's `value`. Checked = the pill (fill/page) — in code a sliding motion.span." },
-      { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "disabled"], "figmaOnly": true, "description": "On SegmentedControlItem: hover/focus are CSS; disabled is the option's or the group's `disabled`. On SegmentedControl: default / disabled (the group prop)." },
-      { "name": "label", "type": "TEXT", "codeProp": "options[].label" }
+      {
+        "name": "checked",
+        "type": "VARIANT",
+        "values": ["false", "true"],
+        "codeProp": "value",
+        "description": "On SegmentedControlItem: the option whose value equals the group's `value`. Checked = the pill (fill/page) — in code a sliding motion.span."
+      },
+      { "name": "label", "type": "TEXT", "codeProp": "options[].label" },
+      { "name": "icon", "type": "VARIANT", "values": ["false", "true"], "codeProp": "options[].icon", "description": "On SegmentedControlItem (owner 2026-10-21): an icon-only option — code sets [data-icon-only] whenever an option has an icon: the icon (16px, the label's color) replaces the visible label (kept as the accessible name) and the sides drop to spacing/xs. A VARIANT, not a BOOLEAN: it also hides the label and changes the padding." },
+      { "name": "iconSwap", "type": "INSTANCE_SWAP", "codeProp": "options[].icon", "description": "On SegmentedControlItem: which icon (segmented-control-item-icon)." }
     ],
-    "structure": "SegmentedControlItem set (checked × state) composed into SegmentedControl (state default/disabled): track fill/secondary/interactive/default (fill/disabled when disabled), 4px padding and gap, radius full."
+    "structure": "SegmentedControlItem set (checked × icon × state, 16 variants) composed into SegmentedControl (state default/disabled): track fill/secondary/interactive/default (fill/disabled when disabled),   4px padding and gap,   radius full.",
+    "propertyMap": {
+      "label": {
+        "codeType": "string",
+        "figma": [],
+        "approved": "2026-10-20",
+        "reason": "the group's aria-label — never drawn; the visible text is each item's own label (segmented-control-item-label)"
+      }
+    },
+    "variantCombinations": "12 variants (2026-10-21): options (2–7 SegmentedControlItem instances, the first checked; list-count) × disabled false/true,  no state axis (pattern group). label is the aria-label: no Figma property.",
+    "stories": {
+      "Default": "default",
+      "FourOptions": "options=4",
+      "Disabled": "disabled=true",
+      "WithDisabledOption": {"figma": "layout", "reason": "one SegmentedControlItem at state=disabled — drawn in the child (owner 2026-10-21)"},
+      "IconOnly": "icon.=true",
+      "KeyboardNavigation": {"figma": "layout", "reason": "keyboard focus is drawn on the SegmentedControlItem inside it (state=focus) — owner 2026-10-21"}
+    }
   }
 }

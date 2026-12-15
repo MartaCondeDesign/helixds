@@ -65,7 +65,7 @@ import { Icon } from '../Icon';
 Until 2026-09-12, `Select.json`'s `select-chevron` was documented here as the one static exception —
 `Select` wrapped a real native `<select>` (ADR-001), and a native listbox's open/closed state was never
 exposed to CSS, so there was nothing to hook a rotation to. That's no longer true: `Select` was rebuilt on
-the new `Menu` primitive (ADR-013) — its trigger is a real `<button>` whose own React state (and
+the new `Menu` primitive (Menu's contract) — its trigger is a real `<button>` whose own React state (and
 `aria-expanded`) knows exactly when the popup is open. The chevron now flips for real, using this exact
 pattern, keyed off `[aria-expanded="true"]` on the trigger itself rather than a `data-state` attribute on a
 separate `-root` part (see `globals.css`'s `[data-helix-part="select-trigger"][aria-expanded="true"] ~

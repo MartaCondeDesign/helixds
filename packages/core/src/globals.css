@@ -45,7 +45,7 @@
     color:      var(--helix-color-text-neutral);
     font-size:  var(--helix-primitive-fontSize-m);
     line-height: var(--helix-primitive-lineHeight-normal);
-    font-family: var(--font-sans, system-ui, sans-serif);
+    font-family: var(--helix-primitive-fontFamily-sans);
   }
 
   :focus-visible {
@@ -252,6 +252,58 @@
   }
   @keyframes helix-spin {
     to { transform: rotate(360deg); }
+  }
+
+  /* Swap in place (transitions.dev "icon swap" + "text morph") — Button.tsx keeps the outgoing content
+     for the length of the swap (data-swapping) and stacks it under the incoming one in the same grid
+     cell: the first child leaves, the last child arrives. The icon cross-fades with blur and scale
+     (scale/filter/opacity, never transform — the spinner's own spin owns transform); the label
+     cross-blurs while its width eases to the new text's (set inline by Button.tsx). The global
+     reduced-motion rule neutralises all of it, and Button.tsx doesn't stack anything under it. */
+  [data-helix-part="button-icon"][data-swapping] {
+    display:     inline-grid;
+    place-items: center;
+  }
+  [data-helix-part="button-icon"][data-swapping] > * { grid-area: 1 / 1; }
+  [data-helix-part="button-icon"][data-swapping] > :first-child {
+    animation: helix-button-icon-out var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon) forwards;
+  }
+  [data-helix-part="button-icon"][data-swapping] > :last-child {
+    animation: helix-button-icon-in var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon);
+  }
+  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="button-spinner"]:first-child {
+    animation: helix-button-icon-out var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon) forwards, helix-spin 0.7s linear infinite;
+  }
+  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="button-spinner"]:last-child {
+    animation: helix-button-icon-in var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon), helix-spin 0.7s linear infinite;
+  }
+  @keyframes helix-button-icon-out {
+    to { opacity: 0; scale: var(--helix-button-swap-scale); filter: blur(var(--helix-button-swap-blur)); }
+  }
+  @keyframes helix-button-icon-in {
+    from { opacity: 0; scale: var(--helix-button-swap-scale); filter: blur(var(--helix-button-swap-blur)); }
+  }
+
+  [data-helix-part="button-label"] {
+    transition: width var(--helix-button-swap-duration-width) var(--helix-button-swap-easing-label);
+  }
+  [data-helix-part="button-label"][data-swapping] {
+    display:       inline-grid;
+    justify-items: start;
+    white-space:   nowrap;
+  }
+  [data-helix-part="button-label"][data-swapping] > * { grid-area: 1 / 1; white-space: pre; }
+  [data-helix-part="button-label"][data-swapping] > :first-child {
+    animation: helix-button-label-out var(--helix-button-swap-duration-label) var(--helix-button-swap-easing-label) forwards;
+  }
+  [data-helix-part="button-label"][data-swapping] > :last-child {
+    animation: helix-button-label-in var(--helix-button-swap-duration-label) var(--helix-button-swap-easing-label);
+  }
+  @keyframes helix-button-label-out {
+    to { opacity: 0; filter: blur(var(--helix-button-swap-blur)); }
+  }
+  @keyframes helix-button-label-in {
+    from { opacity: 0; filter: blur(var(--helix-button-swap-blur)); }
   }
 
   /* Icon sizing by size */
@@ -523,7 +575,11 @@
     display:        flex;
     flex-direction: column;
     gap:            var(--helix-input-gap);
-    width:          fit-content;
+    /* Every form field shares one width and never grows or shrinks with its content (owner's rule 2026-10-21,
+       contracts/figma-conversion.json → patterns.form-field.width); fullWidth fills the container. A per-component
+       width, not a token (CLAUDE.md token policy: widths are a component characteristic). */
+    width:          320px;
+    max-width:      100%;
   }
   [data-helix-part="input-root"][data-full-width] {
     width: 100%;
@@ -534,11 +590,15 @@
     font-size:   var(--helix-input-text-labelFontSize);
     font-weight: var(--helix-input-text-labelFontWeight);
     color:       var(--helix-input-text-label);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
   }
-  [data-helix-part="input-label"] span[aria-hidden] {
+  [data-helix-part="input-required"] {
     color:       var(--helix-color-text-danger);
-    margin-left: 2px;
+    margin-left: var(--helix-spacing-3xs);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="input-root"][data-disabled] :is([data-helix-part="input-label"], [data-helix-part="input-required"], [data-helix-part="input-description"]) {
+    color: var(--helix-input-text-disabled);
   }
 
   [data-helix-part="input-wrapper"] {
@@ -559,9 +619,6 @@
       border-width var(--helix-primitive-duration-base) var(--helix-primitive-easing-base),
       box-shadow   var(--helix-primitive-duration-base) var(--helix-primitive-easing-base);
   }
-  [data-helix-part="input-wrapper"][data-size="s"] { height: var(--helix-input-height-s); }
-  [data-helix-part="input-wrapper"][data-size="m"] { height: var(--helix-input-height-m); }
-  [data-helix-part="input-wrapper"][data-size="l"] { height: var(--helix-input-height-l); }
   /* :not(:focus-within) — without it, hover's own specificity (4 compound selectors) beats the
      focus rule below (3), so a focused-AND-hovered field silently fell back to the gray hover
      border instead of staying blue. Hover must yield whenever the field is actually focused. */
@@ -630,23 +687,20 @@
        fixed height, so it can never make the wrapper taller than its token. */
     height:           100%;
   }
-  [data-helix-part="input-field"][data-size="s"] {
-    font-size: var(--helix-input-text-valueFontSize-s);
-  }
-  [data-helix-part="input-field"][data-size="l"] {
-    font-size: var(--helix-input-text-valueFontSize-l);
-    padding:   0 var(--helix-primitive-spacing-100);
-  }
+  /* line height from the shared scale (lineHeight-m = Figma's lineHeight/m) — one size, m: form fields share one size set */
+  [data-helix-part="input-field"]                  { line-height: var(--helix-lineHeight-m); }
   [data-helix-part="input-field"]::placeholder {
     color: var(--helix-input-text-placeholder);
   }
-  [data-helix-part="input-field"]:disabled {
+  [data-helix-part="input-field"]:disabled,
+  [data-helix-part="input-field"]:disabled::placeholder {
     cursor: not-allowed;
     color:  var(--helix-input-text-disabled);
   }
 
   [data-helix-part="input-icon"],
-  [data-helix-part="input-icon-end"] {
+  [data-helix-part="input-icon-end"],
+  [data-helix-part="input-spinner"] {
     display:     flex;
     align-items: center;
     color:       var(--helix-input-icon-default);
@@ -657,20 +711,24 @@
     padding-left: var(--helix-primitive-spacing-75);
     padding-right: var(--helix-primitive-spacing-25);
   }
-  [data-helix-part="input-icon-end"] {
+  [data-helix-part="input-icon-end"],
+  [data-helix-part="input-spinner"] {
     padding-right: var(--helix-primitive-spacing-75);
     padding-left:  var(--helix-primitive-spacing-25);
+  }
+  [data-helix-part="input-spinner"] > svg {
+    animation: helix-spin 0.7s linear infinite; /* reduced motion: the global rule stops it after one turn */
   }
 
   [data-helix-part="input-description"] {
     font-size:   var(--helix-input-text-descriptionFontSize);
     color:       var(--helix-input-text-description);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
   [data-helix-part="input-error"] {
     font-size:   var(--helix-input-text-errorFontSize);
     color:       var(--helix-input-text-error);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
     display:     flex;
     align-items: center;
     gap:         var(--helix-primitive-spacing-25);
@@ -789,7 +847,7 @@
     color:          var(--helix-color-text-neutral);
     font-size:      var(--helix-chip-fontSize-m);
     font-weight:    var(--helix-chip-fontWeight);
-    line-height:    1;
+    line-height:    var(--helix-textStyle-body-s-medium-lineHeight); /* Body / s / Medium, as in Figma (the 24/32px height keeps the label centered) */
     white-space:    nowrap;
     user-select:    none;
     transition:
@@ -1005,7 +1063,11 @@
     display:        flex;
     flex-direction: column;
     gap:            var(--helix-textarea-gap);
-    width:          fit-content;
+    /* Every form field shares one width and never grows or shrinks with its content (owner's rule 2026-10-21,
+       contracts/figma-conversion.json → patterns.form-field.width); fullWidth fills the container. A per-component
+       width, not a token (CLAUDE.md token policy: widths are a component characteristic). */
+    width:          320px;
+    max-width:      100%;
   }
   [data-helix-part="textarea-root"][data-full-width] { width: 100%; }
 
@@ -1014,7 +1076,17 @@
     font-size:   var(--helix-textarea-text-labelFontSize);
     font-weight: var(--helix-textarea-text-labelFontWeight);
     color:       var(--helix-textarea-text-label);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  [data-helix-part="textarea-required"],
+  [data-helix-part="select-required"],
+  [data-helix-part="multi-select-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="textarea-root"][data-disabled] :is([data-helix-part="textarea-label"], [data-helix-part="textarea-required"], [data-helix-part="textarea-description"], [data-helix-part="textarea-counter"]) {
+    color: var(--helix-textarea-text-disabled);
   }
 
   [data-helix-part="textarea-wrapper"] {
@@ -1056,20 +1128,19 @@
     color:       var(--helix-textarea-text-value);
     font-family: inherit;
     font-size:   var(--helix-textarea-text-valueFontSize-m);
-    line-height: var(--helix-primitive-lineHeight-normal);
+    line-height: var(--helix-lineHeight-m);
     padding:     var(--helix-primitive-spacing-75);
     min-width:   0;
     min-height:  var(--helix-textarea-height);
     box-sizing:  border-box;
     resize:      vertical;
   }
-  [data-helix-part="textarea-field"][data-size="s"] { font-size: var(--helix-textarea-text-valueFontSize-s); }
-  [data-helix-part="textarea-field"][data-size="l"] { font-size: var(--helix-textarea-text-valueFontSize-l); }
   [data-helix-part="textarea-field"][data-resize="none"]       { resize: none; }
   [data-helix-part="textarea-field"][data-resize="horizontal"] { resize: horizontal; }
   [data-helix-part="textarea-field"][data-resize="both"]       { resize: both; }
   [data-helix-part="textarea-field"]::placeholder { color: var(--helix-textarea-text-placeholder); }
-  [data-helix-part="textarea-field"]:disabled     { cursor: not-allowed; color: var(--helix-textarea-text-disabled); }
+  [data-helix-part="textarea-field"]:disabled,
+  [data-helix-part="textarea-field"]:disabled::placeholder { cursor: not-allowed; color: var(--helix-textarea-text-disabled); }
 
   [data-helix-part="textarea-counter"] {
     position:   absolute;
@@ -1083,12 +1154,12 @@
   [data-helix-part="textarea-description"] {
     font-size:   var(--helix-textarea-text-descriptionFontSize);
     color:       var(--helix-textarea-text-description);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
   [data-helix-part="textarea-error"] {
     font-size:   var(--helix-textarea-text-errorFontSize);
     color:       var(--helix-textarea-text-error);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
 
 
@@ -1105,7 +1176,11 @@
     display:        flex;
     flex-direction: column;
     gap:            var(--helix-select-gap);
-    width:          fit-content;
+    /* Every form field shares one width and never grows or shrinks with its content (owner's rule 2026-10-21,
+       contracts/figma-conversion.json → patterns.form-field.width); fullWidth fills the container. A per-component
+       width, not a token (CLAUDE.md token policy: widths are a component characteristic). */
+    width:          320px;
+    max-width:      100%;
   }
   [data-helix-part="select-root"][data-full-width] { width: 100%; }
 
@@ -1114,7 +1189,11 @@
     font-size:   var(--helix-select-text-labelFontSize);
     font-weight: var(--helix-select-text-labelFontWeight);
     color:       var(--helix-select-text-label);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="select-root"][data-disabled] :is([data-helix-part="select-label"], [data-helix-part="select-required"], [data-helix-part="select-description"]) {
+    color: var(--helix-select-text-disabled);
   }
 
   [data-helix-part="select-wrapper"] {
@@ -1176,11 +1255,11 @@
   /* :not([aria-expanded="true"]) and :not(:focus-visible) — without them, hover's higher
      specificity (3 compound selectors vs. 2) silently beat the open/focus rule below whenever the
      mouse stayed over an opened trigger, turning the border gray instead of staying blue. */
-  [data-helix-part="select-trigger"]:hover:not(:disabled):not([aria-expanded="true"]):not(:focus-visible) {
+  [data-helix-part="select-wrapper"]:not([data-invalid]) [data-helix-part="select-trigger"]:hover:not(:disabled):not([aria-expanded="true"]):not(:focus-visible) {
     border-color: var(--helix-select-border-hover);
   }
   /* Same focus treatment on open as on focus — a hand-rolled trigger's "open" state IS its focus
-     state (real DOM focus never leaves the button; see Select.tsx/ADR-013), so both share one rule
+     state (real DOM focus never leaves the button; see Select.tsx/Menu's contract), so both share one rule
      rather than the open state getting a weaker one-off. */
   [data-helix-part="select-trigger"]:focus-visible,
   [data-helix-part="select-trigger"][aria-expanded="true"] {
@@ -1198,6 +1277,13 @@
   }
   [data-helix-part="select-trigger"][data-placeholder] {
     color: var(--helix-select-text-placeholder);
+  }
+  [data-helix-part="select-trigger"][data-placeholder]:disabled {
+    color: var(--helix-select-text-disabled);
+  }
+  [data-helix-part="select-trigger"]:disabled ~ [data-helix-part="select-chevron"],
+  [data-helix-part="multi-select-field"][data-disabled] [data-helix-part="multi-select-chevron"] {
+    color: var(--helix-select-icon-disabled);
   }
 
   [data-helix-part="select-chevron"] {
@@ -1223,19 +1309,155 @@
   [data-helix-part="select-description"] {
     font-size:   var(--helix-select-text-descriptionFontSize);
     color:       var(--helix-select-text-description);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
   [data-helix-part="select-error"] {
     font-size:   var(--helix-select-text-errorFontSize);
     color:       var(--helix-select-text-error);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
+     COMBOBOX
+     Contract: contracts/components/Combobox.json
+     Tokens:   --helix-select-* (Select's field, shared on purpose — Combobox's contract, like MultiSelect)
+     The field is a native <input> styled as Select's trigger, with a search icon at the start and
+     Select's chevron at the end; the list is Menu.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="combobox-root"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-select-gap);
+    /* Every form field shares one width (owner's rule 2026-10-21, form-field pattern); fullWidth fills the container.
+       A per-component width, not a token (CLAUDE.md token policy). */
+    width:          320px;
+    max-width:      100%;
+  }
+  [data-helix-part="combobox-root"][data-full-width] { width: 100%; }
+
+  [data-helix-part="combobox-label"] {
+    font-family: var(--helix-textStyle-body-m-medium-fontFamily);
+    font-size:   var(--helix-select-text-labelFontSize);
+    font-weight: var(--helix-select-text-labelFontWeight);
+    color:       var(--helix-select-text-label);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  /* Same as the other fields' required mark — its own rule, so adding Combobox doesn't change theirs (figma-drift). */
+  [data-helix-part="combobox-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="combobox-root"][data-disabled] :is([data-helix-part="combobox-label"], [data-helix-part="combobox-required"], [data-helix-part="combobox-description"]) {
+    color: var(--helix-select-text-disabled);
+  }
+
+  [data-helix-part="combobox-wrapper"] {
+    position: relative;
+    display:  flex;
+  }
+  [data-helix-part="combobox-native"] {
+    position:       absolute;
+    left:           0;
+    bottom:         0;
+    width:          100%;
+    height:         1px;
+    padding:        0;
+    margin:         0;
+    border-width:   0;
+    opacity:        0;
+    pointer-events: none;
+  }
+
+  [data-helix-part="combobox-input"] {
+    appearance:       none;
+    -webkit-appearance: none;
+    width:            100%;
+    min-width:        0;
+    background-color: var(--helix-select-fill-default);
+    border:           var(--helix-borderWidth-thin) solid var(--helix-select-border-default);
+    border-radius:    var(--helix-select-radius);
+    color:            var(--helix-select-text-value);
+    font-family:      inherit;
+    font-size:        var(--helix-select-text-valueFontSize);
+    height:           var(--helix-select-height);
+    /* start: edge → icon (12) + icon (16) + icon → text (8); end: room for the chevron, as in Select */
+    padding:          0 var(--helix-primitive-spacing-250) 0 calc(var(--helix-primitive-spacing-75) + var(--helix-spacing-m) + var(--helix-spacing-xs));
+    text-overflow:    ellipsis;
+    outline:          none;
+    transition:
+      border-color var(--helix-primitive-duration-base) var(--helix-primitive-easing-base),
+      box-shadow   var(--helix-primitive-duration-base) var(--helix-primitive-easing-base);
+  }
+  [data-helix-part="combobox-input"]::placeholder { color: var(--helix-select-text-placeholder); opacity: 1; }
+  [data-helix-part="combobox-wrapper"]:not([data-invalid]) [data-helix-part="combobox-input"]:hover:not(:disabled):not([aria-expanded="true"]):not(:focus) {
+    border-color: var(--helix-select-border-hover);
+  }
+  /* A text field shows focus on any focus (it takes typing), not only :focus-visible; open shares it, as in Select. */
+  [data-helix-part="combobox-input"]:focus,
+  [data-helix-part="combobox-input"][aria-expanded="true"] {
+    border-color: var(--helix-select-border-focus);
+    box-shadow:   0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent);
+  }
+  [data-helix-part="combobox-wrapper"][data-invalid] [data-helix-part="combobox-input"] {
+    border-color: var(--helix-select-border-invalid);
+  }
+  [data-helix-part="combobox-input"]:disabled {
+    background-color: var(--helix-select-fill-disabled);
+    border-color:     var(--helix-select-border-disabled);
+    color:            var(--helix-select-text-disabled);
+    cursor:           not-allowed;
+  }
+  [data-helix-part="combobox-input"]:disabled::placeholder { color: var(--helix-select-text-disabled); }
+
+  [data-helix-part="combobox-icon"],
+  [data-helix-part="combobox-chevron"] {
+    position:       absolute;
+    top:            50%;
+    display:        flex;
+    align-items:    center;
+    color:          var(--helix-select-icon-default);
+    pointer-events: none;
+  }
+  [data-helix-part="combobox-icon"] {
+    left:      var(--helix-primitive-spacing-75);
+    transform: translateY(-50%);
+  }
+  [data-helix-part="combobox-chevron"] {
+    right:            var(--helix-primitive-spacing-75);
+    transform:        translateY(-50%) scaleY(1);
+    transform-origin: center;
+    transition:       transform var(--helix-select-duration-chevron) var(--helix-select-easing-collapse);
+  }
+  [data-helix-part="combobox-input"][aria-expanded="true"] ~ [data-helix-part="combobox-chevron"] {
+    transform:  translateY(-50%) scaleY(-1);
+    transition: transform var(--helix-select-duration-chevron) var(--helix-select-easing);
+  }
+  [data-helix-part="combobox-wrapper"][data-disabled] :is([data-helix-part="combobox-icon"], [data-helix-part="combobox-chevron"]) {
+    color: var(--helix-select-icon-disabled);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-helix-part="combobox-chevron"] { transition: none !important; }
+  }
+
+  [data-helix-part="combobox-description"] {
+    font-size:   var(--helix-select-text-descriptionFontSize);
+    color:       var(--helix-select-text-description);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+  [data-helix-part="combobox-error"] {
+    font-size:   var(--helix-select-text-errorFontSize);
+    color:       var(--helix-select-text-error);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
 
 
   /* ════════════════════════════════════════════════════════════════════════
      MULTI SELECT
-     Contract: contracts/components/MultiSelect.json · ADR-019
-     Tokens:   --helix-select-* (same field as Select, shared on purpose — ADR-019) + Chip's own
+     Contract: contracts/components/MultiSelect.json
+     Tokens:   --helix-select-* (same field as Select, shared on purpose — MultiSelect's contract) + Chip's own
      The field is a container (chips + a combobox button), not a button: the chips' × can't nest
      inside a <button>. Chip s (24px) centered in the 32px field = 4px from the outer edge.
      ════════════════════════════════════════════════════════════════════════ */
@@ -1244,7 +1466,10 @@
     display:        flex;
     flex-direction: column;
     gap:            var(--helix-select-gap);
-    width:          fit-content;
+    /* Every form field shares one width and never grows or shrinks with its content (owner's rule 2026-10-21,
+       contracts/figma-conversion.json → patterns.form-field.width); fullWidth fills the container. A per-component
+       width, not a token (CLAUDE.md token policy: widths are a component characteristic). */
+    width:          320px;
     max-width:      100%;
   }
   [data-helix-part="multi-select-root"][data-full-width] { width: 100%; }
@@ -1254,7 +1479,11 @@
     font-size:   var(--helix-select-text-labelFontSize);
     font-weight: var(--helix-select-text-labelFontWeight);
     color:       var(--helix-select-text-label);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md (MultiSelect shares Select's tokens) */
+  [data-helix-part="multi-select-root"][data-disabled] :is([data-helix-part="multi-select-label"], [data-helix-part="multi-select-required"], [data-helix-part="multi-select-description"]) {
+    color: var(--helix-select-text-disabled);
   }
 
   [data-helix-part="multi-select-field"] {
@@ -1282,7 +1511,7 @@
   }
   [data-helix-part="multi-select-root"][data-full-width] [data-helix-part="multi-select-field"] { width: 100%; }
 
-  [data-helix-part="multi-select-field"]:hover:not([data-disabled]):not([data-open]):not(:has([data-helix-part="multi-select-trigger"]:focus-visible)) {
+  [data-helix-part="multi-select-field"]:hover:not([data-disabled]):not([data-invalid]):not([data-open]):not(:has([data-helix-part="multi-select-trigger"]:focus-visible)) {
     border-color: var(--helix-select-border-hover);
   }
   /* Focus/open = Select's treatment (blue border + glow). The border keeps its width — only its color
@@ -1323,7 +1552,8 @@
     outline:     none;
   }
   [data-helix-part="multi-select-field"][data-has-value] [data-helix-part="multi-select-trigger"] { padding-left: 0; }
-  [data-helix-part="multi-select-trigger"]:disabled { cursor: not-allowed; color: var(--helix-select-text-disabled); }
+  [data-helix-part="multi-select-trigger"]:disabled,
+  [data-helix-part="multi-select-trigger"]:disabled [data-helix-part="multi-select-placeholder"] { cursor: not-allowed; color: var(--helix-select-text-disabled); }
 
   [data-helix-part="multi-select-placeholder"] {
     display:       block;
@@ -1369,12 +1599,12 @@
   [data-helix-part="multi-select-description"] {
     font-size:   var(--helix-select-text-descriptionFontSize);
     color:       var(--helix-select-text-description);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
   [data-helix-part="multi-select-error"] {
     font-size:   var(--helix-select-text-errorFontSize);
     color:       var(--helix-select-text-error);
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
   }
 
 
@@ -1383,7 +1613,7 @@
      Contract: contracts/components/Menu.json
      Tokens:   --helix-menu-*
      Portaled to document.body (Menu.tsx) — positioned via inline style computed
-     by usePosition(), not CSS. See ADR-013.
+     by usePosition(), not CSS. See Menu's contract.
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="menu"] {
@@ -1397,6 +1627,22 @@
     flex-direction: column;
     max-height:    320px;
     overflow-y:    auto;
+    /* Grows from its trigger (transitions.dev "menu dropdown"): it always opens below the anchor at the
+       anchor's width (Menu's contract), so the origin is the top edge's centre. Opens from scale-enter over
+       duration-open; closes to the near-resting scale-exit over the shorter duration-close, while
+       Menu.tsx keeps it mounted (data-state="closing"). The global reduced-motion rule neutralises both. */
+    transform-origin: 50% 0;
+    animation:     helix-menu-enter var(--helix-menu-duration-open) var(--helix-menu-easing);
+  }
+  [data-helix-part="menu"][data-state="closing"] {
+    pointer-events: none;
+    animation:      helix-menu-exit var(--helix-menu-duration-close) var(--helix-menu-easing) forwards;
+  }
+  @keyframes helix-menu-enter {
+    from { opacity: 0; transform: scale(var(--helix-menu-scale-enter)); }
+  }
+  @keyframes helix-menu-exit {
+    to { opacity: 0; transform: scale(var(--helix-menu-scale-exit)); }
   }
   /* Minimum popup width when the options are words — the menu takes its trigger's width, and a
      narrow trigger (Select has no minimum) would otherwise squeeze the options. Numeric-only lists
@@ -1450,7 +1696,7 @@
     font-family:   inherit;
     font-size:     var(--helix-menu-item-fontSize);
     font-weight:   var(--helix-menu-item-fontWeight);
-    line-height:   var(--helix-primitive-lineHeight-snug);
+    line-height:   var(--helix-textStyle-body-m-regular-lineHeight); /* Body / m / Regular, as in Figma */
     text-align:    left;
     width:         100%;
     cursor:        pointer;
@@ -1576,8 +1822,9 @@
     outline-offset: 2px;
   }
 
-  /* Invalid */
-  [data-helix-part="checkbox-root"][data-invalid] [data-helix-part="checkbox-control"] {
+  /* Invalid — hover never takes the invalid border away (the fill still darkens when checked) */
+  [data-helix-part="checkbox-root"][data-invalid] [data-helix-part="checkbox-control"],
+  [data-helix-part="checkbox-root"][data-invalid] [data-helix-part="checkbox-label"]:hover [data-helix-part="checkbox-input"]:not(:disabled) + [data-helix-part="checkbox-control"] {
     border-color: var(--helix-checkbox-border-invalid);
   }
 
@@ -1624,8 +1871,19 @@
     line-height: var(--helix-checkbox-text-labelLineHeight);
     color:       var(--helix-checkbox-text-label);
   }
+  /* The required indicator (the `required` prop) — its own part so Figma has a layer for the BOOLEAN. */
+  [data-helix-part="checkbox-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
   /* checkbox-text sets its own color, so the disabled color on checkbox-label above never reached it. */
   [data-helix-part="checkbox-root"][data-disabled] [data-helix-part="checkbox-text"] {
+    color: var(--helix-checkbox-text-disabled);
+  }
+  /* Disabled dims everything the checkbox says, not just its label: the required mark and the description
+     (both kept their normal colors before — owner's review 2026-10-20). Inactive UI: no contrast minimum (1.4.3). */
+  [data-helix-part="checkbox-root"][data-disabled] [data-helix-part="checkbox-required"],
+  [data-helix-part="checkbox-root"][data-disabled] [data-helix-part="checkbox-description"] {
     color: var(--helix-checkbox-text-disabled);
   }
 
@@ -1668,15 +1926,19 @@
     font-size:   var(--helix-checkbox-text-legendFontSize);
     font-weight: var(--helix-checkbox-text-legendFontWeight);
     /* Same label as every form field (input-label, select-label, multi-select-label...): body-m-medium,
-       text-neutral, snug line-height. No margin-bottom — the group's own 8px gap already separates it
+       text-neutral, the text style's own line-height (as in Figma). No margin-bottom — the group's own 8px gap already separates it
        from the options (a margin here stacked on top of it, giving 16px). */
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
     color:       var(--helix-checkbox-text-label);
     padding:     0;
     float:       left;
     width:       100%;
   }
   [data-helix-part="checkbox-group-legend"] + * { clear: left; }
+  [data-helix-part="checkbox-group-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
 
   [data-helix-part="checkbox-group-options"] {
     display: flex;
@@ -1700,6 +1962,10 @@
   }
   [data-helix-part="checkbox-group-description"] { color: var(--helix-checkbox-text-description); }
   [data-helix-part="checkbox-group-error"]       { color: var(--helix-checkbox-text-error); }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="checkbox-group"][data-disabled] :is([data-helix-part="checkbox-group-legend"], [data-helix-part="checkbox-group-required"], [data-helix-part="checkbox-group-description"]) {
+    color: var(--helix-checkbox-text-disabled);
+  }
 
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -1722,15 +1988,19 @@
     font-size:   var(--helix-radio-text-legendFontSize);
     font-weight: var(--helix-radio-text-legendFontWeight);
     /* Same label as every form field (input-label, select-label, multi-select-label...): body-m-medium,
-       text-neutral, snug line-height. No margin-bottom — the group's own 8px gap already separates it
+       text-neutral, the text style's own line-height (as in Figma). No margin-bottom — the group's own 8px gap already separates it
        from the options (a margin here stacked on top of it, giving 16px). */
-    line-height: var(--helix-primitive-lineHeight-snug);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
     color:       var(--helix-radio-text-label);
     padding:     0;
     float:       left;
     width:       100%;
   }
   [data-helix-part="radio-legend"] + * { clear: left; }
+  [data-helix-part="radio-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
 
   [data-helix-part="radio-options"] {
     display: flex;
@@ -1753,7 +2023,12 @@
   [data-helix-part="radio-item"][data-disabled] {
     cursor: not-allowed;
   }
+  [data-helix-part="radio-item-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
   [data-helix-part="radio-item"][data-disabled] [data-helix-part="radio-item-label"],
+  [data-helix-part="radio-item"][data-disabled] [data-helix-part="radio-item-required"],
   [data-helix-part="radio-item"][data-disabled] [data-helix-part="radio-item-description"] {
     color: var(--helix-radio-text-disabled);
   }
@@ -1805,7 +2080,9 @@
     outline-offset: 2px;
   }
   [data-helix-part="radio-group"][data-invalid] [data-helix-part="radio-control"],
-  [data-helix-part="radio-item"][data-invalid] [data-helix-part="radio-control"] {
+  [data-helix-part="radio-item"][data-invalid] [data-helix-part="radio-control"],
+  /* hover never takes the invalid border away (the fill still darkens when checked) */
+  :is([data-helix-part="radio-group"][data-invalid] [data-helix-part="radio-item"], [data-helix-part="radio-item"][data-invalid]):hover [data-helix-part="radio-input"]:not(:disabled) + [data-helix-part="radio-control"] {
     border-color: var(--helix-radio-border-invalid);
   }
 
@@ -1873,6 +2150,10 @@
   }
   [data-helix-part="radio-description"] { color: var(--helix-radio-text-description); }
   [data-helix-part="radio-error"]       { color: var(--helix-radio-text-error); }
+  /* Disabled dims every text part — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="radio-group"][data-disabled] :is([data-helix-part="radio-legend"], [data-helix-part="radio-required"], [data-helix-part="radio-description"]) {
+    color: var(--helix-radio-text-disabled);
+  }
 
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -2115,20 +2396,19 @@
     align-items:      center;
     justify-content:  center;
     border-radius:    var(--helix-radius-full);
-    line-height:      1;
     user-select:      none;
     background-color: var(--helix-avatarGroup-overflow-fill);
     color:            var(--helix-avatarGroup-overflow-text);
   }
-  [data-helix-part="avatar-group-root"][data-size="s"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-s); height: var(--helix-avatar-height-s); font-size: var(--helix-avatar-fontSize-s); font-weight: var(--helix-avatar-fontWeight-s); }
-  [data-helix-part="avatar-group-root"][data-size="m"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-m); height: var(--helix-avatar-height-m); font-size: var(--helix-avatar-fontSize-m); font-weight: var(--helix-avatar-fontWeight-m); }
-  [data-helix-part="avatar-group-root"][data-size="l"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-l); height: var(--helix-avatar-height-l); font-size: var(--helix-avatar-fontSize-l); font-weight: var(--helix-avatar-fontWeight-l); }
+  [data-helix-part="avatar-group-root"][data-size="s"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-s); height: var(--helix-avatar-height-s); font-size: var(--helix-avatar-fontSize-s); font-weight: var(--helix-avatar-fontWeight-s); line-height: var(--helix-textStyle-caption-semibold-lineHeight); }
+  [data-helix-part="avatar-group-root"][data-size="m"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-m); height: var(--helix-avatar-height-m); font-size: var(--helix-avatar-fontSize-m); font-weight: var(--helix-avatar-fontWeight-m); line-height: var(--helix-textStyle-caption-semibold-lineHeight); }
+  [data-helix-part="avatar-group-root"][data-size="l"] [data-helix-part="avatar-group-overflow"] { width: var(--helix-avatar-height-l); height: var(--helix-avatar-height-l); font-size: var(--helix-avatar-fontSize-l); font-weight: var(--helix-avatar-fontWeight-l); line-height: var(--helix-textStyle-body-m-semibold-lineHeight); }
 
 
   /* ════════════════════════════════════════════════════════════════════════
      TOOLTIP
      Contract: contracts/components/Tooltip.json
-     ADR:      docs/ADR/ADR-008-tooltip-primitive.md — hand-rolled, CSS-only show/hide, no library.
+     Rationale: contracts/components/Tooltip.json — hand-rolled, CSS-only show/hide, no library.
      Tokens:   --helix-tooltip-*, --helix-primitive-zIndex-tooltip
      ════════════════════════════════════════════════════════════════════════ */
 
@@ -2158,14 +2438,14 @@
     opacity: 0;
     visibility: hidden;
     /* Cross-axis centering + edge-clamp shift come from --tooltip-shift, set inline by Tooltip.tsx's
-       auto-placement (ADR-009) — CSS still owns `transform` itself so :hover/[data-expanded] below can
+       auto-placement (Tooltip's contract) — CSS still owns `transform` itself so :hover/[data-expanded] below can
        animate the enter/leave `scale()`. Base (leave) state: quick 50ms ease-in, no delay. */
     transition: opacity var(--helix-tooltip-duration-out) var(--helix-easing-in),
                 transform var(--helix-tooltip-duration-out) var(--helix-easing-in),
                 visibility 0s linear var(--helix-tooltip-duration-out);
   }
 
-  /* Show on hover/focus — delayed (ADR-008: "don't show instantly"). Hide is immediate: leaving
+  /* Show on hover/focus — delayed (Tooltip's contract: "don't show instantly"). Hide is immediate: leaving
      :hover/:focus-within drops back to the base rule above, whose transition-delay is 0s. */
   [data-helix-part="tooltip-root"]:hover [data-helix-part="tooltip-content"],
   [data-helix-part="tooltip-root"]:focus-within [data-helix-part="tooltip-content"] {
@@ -2328,7 +2608,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      MODAL
      Contract: contracts/components/Modal.json
-     ADR:      docs/ADR/ADR-010-modal-sidepanel-primitive.md — native <dialog> + showModal(), JS-timed
+     Rationale: contracts/components/Modal.json — native <dialog> + showModal(), JS-timed
                close via useDialogTransition (packages/core/src/lib/useDialogTransition.ts).
      Tokens:   --helix-modal-*
      `data-state` (closed/open/closing) is written by useDialogTransition, not CSS-driven :open-style
@@ -2386,10 +2666,10 @@
   }
   [data-helix-part="modal-title"] {
     margin:      0;
-    font-family: var(--helix-textStyle-heading-l-bold-fontFamily); /* "Heading / l / Bold" in Figma */
+    font-family: var(--helix-textStyle-heading-xl-bold-fontFamily); /* "Heading / xl / Bold" in Figma */
     font-size:   var(--helix-modal-titleFontSize);
     font-weight: var(--helix-modal-titleFontWeight);
-    line-height: var(--helix-textStyle-heading-l-bold-lineHeight);
+    line-height: var(--helix-textStyle-heading-xl-bold-lineHeight);
   }
   [data-helix-part="modal-close"] {
     position: absolute;
@@ -2419,7 +2699,7 @@
   /* ════════════════════════════════════════════════════════════════════════
      SIDE PANEL
      Contract: contracts/components/SidePanel.json
-     ADR:      docs/ADR/ADR-010-modal-sidepanel-primitive.md — same native <dialog> primitive as
+     Rationale: contracts/components/Modal.json — same native <dialog> primitive as
                Modal, positioned against the right edge instead of centered.
      Tokens:   --helix-sidePanel-*
      ════════════════════════════════════════════════════════════════════════ */
@@ -2503,10 +2783,10 @@
   }
   [data-helix-part="side-panel-title"] {
     margin:      0;
-    font-family: var(--helix-textStyle-heading-l-bold-fontFamily); /* "Heading / l / Bold" in Figma, like Modal's */
+    font-family: var(--helix-textStyle-heading-xl-bold-fontFamily); /* "Heading / xl / Bold" in Figma, like Modal's */
     font-size:   var(--helix-sidePanel-titleFontSize);
     font-weight: var(--helix-sidePanel-titleFontWeight);
-    line-height: var(--helix-textStyle-heading-l-bold-lineHeight);
+    line-height: var(--helix-textStyle-heading-xl-bold-lineHeight);
   }
   [data-helix-part="side-panel-close"] {
     position: absolute;
@@ -2656,7 +2936,8 @@
     position:       absolute;
     inset:          0;
     z-index:        0;
-    border-radius:  var(--helix-navItem-radius);
+    /* square on the left, where the bar sits; the other states keep all four corners (owner 2026-10-21) */
+    border-radius:  var(--helix-radius-none) var(--helix-navItem-radius) var(--helix-navItem-radius) var(--helix-radius-none);
     background-color: var(--helix-navItem-fill-current);
   }
   /* The blue bar at the left edge of the current item — part of the indicator, so it slides with it. */
@@ -2704,7 +2985,7 @@
      Tokens:   --helix-segmentedControl-*
      The sliding pill reuses NavItem's exact layering: the pill is a motion.span
      with a shared layoutId (SegmentedControl.tsx), absolutely positioned to fill
-     its parent button, with the label given z-index above it — see ADR-012.
+     its parent button, with the label given z-index above it — see SegmentedControl's contract.
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="segmented-control-root"] {
@@ -2808,6 +3089,143 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     POPOVER
+     Contract: contracts/components/Popover.json
+     Rationale: contracts/components/Popover.json — native popover="manual" (top layer, no z-index).
+     Tokens:   --helix-popover-*
+     The UA's [popover] styles (inset: 0; margin: auto) are reset: Popover.tsx sets top/left from the
+     trigger's rect (flip + clamp, Tooltip's contract). Shadow allowed: it floats above the page (ADR-005).
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="popover-root"] {
+    display: inline-flex;
+  }
+
+  [data-helix-part="popover-content"] {
+    position:      fixed;
+    inset:         auto;
+    margin:        0;
+    box-sizing:    border-box;
+    width:         max-content;
+    max-width:     min(320px, calc(100vw - 2 * var(--helix-spacing-xs)));
+    display:       none;
+    flex-direction: column;
+    gap:           var(--helix-popover-gap);
+    padding:       var(--helix-popover-padding);
+    background-color: var(--helix-popover-fill);
+    color:         var(--helix-popover-text);
+    border:        var(--helix-popover-borderWidth) solid var(--helix-popover-border);
+    border-radius: var(--helix-popover-radius);
+    box-shadow:    var(--helix-popover-shadow);
+    opacity:       0;
+    transition:    opacity var(--helix-popover-duration) var(--helix-popover-easing),
+                   display var(--helix-popover-duration) allow-discrete,
+                   overlay var(--helix-popover-duration) allow-discrete;
+  }
+  [data-helix-part="popover-content"]:popover-open {
+    display: flex;
+    opacity: 1;
+  }
+  @starting-style {
+    [data-helix-part="popover-content"]:popover-open {
+      opacity: 0;
+    }
+  }
+  [data-helix-part="popover-content"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  [data-helix-part="popover-title"] {
+    margin:      0;
+    font-size:   var(--helix-popover-titleFontSize);
+    font-weight: var(--helix-popover-titleFontWeight);
+  }
+  [data-helix-part="popover-body"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-popover-gap);
+    font-size:      var(--helix-popover-fontSize);
+    font-weight:    var(--helix-popover-fontWeight);
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
+     TABS
+     Contract: contracts/components/Tabs.json
+     Rationale: contracts/components/Tabs.json — APG tablist, roving tabindex, automatic activation.
+     Tokens:   --helix-tabs-*
+     The indicator is a motion.span with a shared layoutId (Tabs.tsx), absolutely positioned on the
+     tab's bottom edge over the list's border — same layering as NavItem/SegmentedControl.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="tabs-root"] {
+    display:        flex;
+    flex-direction: column;
+  }
+
+  [data-helix-part="tabs-list"] {
+    display:       flex;
+    align-items:   flex-end;
+    gap:           var(--helix-tabs-gap);
+    border-bottom: var(--helix-tabs-borderWidth) solid var(--helix-tabs-border);
+  }
+
+  [data-helix-part="tabs-tab"] {
+    position:      relative;
+    appearance:    none;
+    -webkit-appearance: none;
+    display:       inline-flex;
+    align-items:   center;
+    gap:           var(--helix-tabs-gap);
+    height:        var(--helix-tabs-height);
+    padding:       0 var(--helix-tabs-paddingX);
+    margin-bottom: calc(-1 * var(--helix-tabs-borderWidth));
+    border:        0;
+    background-color: transparent;
+    font-family:   inherit;
+    font-size:     var(--helix-tabs-fontSize);
+    font-weight:   var(--helix-tabs-fontWeight);
+    color:         var(--helix-tabs-text-default);
+    white-space:   nowrap;
+    cursor:        pointer;
+    transition:    color var(--helix-primitive-duration-fast) var(--helix-primitive-easing-base);
+  }
+  [data-helix-part="tabs-tab"][aria-selected="true"],
+  [data-helix-part="tabs-tab"]:not([aria-selected="true"]):not(:disabled):hover {
+    color: var(--helix-tabs-text-selected);
+  }
+  /* Real disabled colors, not opacity — .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="tabs-tab"]:disabled {
+    color:  var(--helix-tabs-text-disabled);
+    cursor: not-allowed;
+  }
+  [data-helix-part="tabs-tab"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  [data-helix-part="tabs-tab-icon"] {
+    display: inline-flex;
+  }
+
+  [data-helix-part="tabs-indicator"] {
+    position:   absolute;
+    left:       0;
+    right:      0;
+    bottom:     0;
+    height:     var(--helix-tabs-indicatorWidth);
+    background-color: var(--helix-tabs-indicator);
+  }
+
+  [data-helix-part="tabs-panel"] {
+    padding-top: var(--helix-tabs-panelGap);
+  }
+  [data-helix-part="tabs-panel"]:focus-visible {
+    outline:        2px solid var(--helix-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
      TOP BAR
      Contract: contracts/components/TopBar.json
      Tokens:   --helix-topBar-*
@@ -2822,6 +3240,12 @@
     padding:        0 var(--helix-primitive-spacing-150);
     background-color: var(--helix-topBar-fill);
     border-bottom:  1px solid var(--helix-topBar-border);
+  }
+
+  /* Menu button of the collapsed SideNav — only inside an AppShell, only below its 768px (see APP SHELL). */
+  [data-helix-part="topbar-menu"] {
+    display:     none;
+    flex-shrink: 0;
   }
 
   [data-helix-part="topbar-start"] {
@@ -2859,7 +3283,8 @@
     width:            var(--helix-sideNav-width);
     flex-shrink:      0;
     background-color: var(--helix-sideNav-fill);
-    /* No divider against the main content — the sidebar sits flush with the page. */
+    /* Divider against the content — same tone as the TopBar's bottom border, so the two lines meet. */
+    border-right:     1px solid var(--helix-sideNav-border);
     padding:          var(--helix-primitive-spacing-75) 0;
   }
 
@@ -2892,11 +3317,20 @@
 
   /* Exactly one viewport tall (the contract's "full-viewport-height" root), not min-height: with
      min-height the whole page grew with its content and main's overflow-y never kicked in. Now the
-     SideNav and TopBar stay put and only main scrolls. */
+     SideNav and TopBar stay put and only main scrolls.
+     It's also the size container the SideNav collapse answers to — the shell's own width, not the
+     viewport's, so a shell in a narrow frame (a story, an embed) collapses too. */
   [data-helix-part="app-shell-root"] {
+    container:        app-shell / inline-size;
+    position:         relative;
     display:          flex;
     height:           100vh;
     background-color: var(--helix-color-fill-page);
+  }
+
+  [data-helix-part="app-shell-nav"] {
+    display:     flex;
+    flex-shrink: 0;
   }
 
   [data-helix-part="app-shell-content"] {
@@ -2914,28 +3348,107 @@
     padding:    var(--helix-spacing-l);
   }
 
-  /* WCAG 1.4.10 Reflow: below primitive.breakpoint.tablet (768px — media queries can't read a var()) the
-     224px side nav would leave ~96px for the page at 320px. The shell stacks instead: nav on top, full
-     width, then the content, and the page scrolls as one column. Desktop and tablet are unchanged. */
+  /* WCAG 1.4.10 Reflow: below primitive.breakpoint.tablet (768px — container queries can't read a var())
+     the 224px side nav would leave ~96px for the page at 320px. With a TopBar, the nav collapses out of
+     the flow and the TopBar's menu button slides it in over the content, under the TopBar. Hidden
+     (visibility) while collapsed so its links leave the Tab order; visibility flips at the end of the
+     slide-out and at the start of the slide-in. */
+  @container app-shell (max-width: 767px) {
+    [data-helix-part="app-shell-root"][data-collapsible="true"] [data-helix-part="topbar-menu"] {
+      display: flex;
+    }
+    [data-helix-part="app-shell-root"][data-collapsible="true"] > [data-helix-part="app-shell-nav"] {
+      position:   absolute;
+      top:        var(--helix-topBar-height);
+      bottom:     0;
+      left:       0;
+      z-index:    var(--helix-primitive-zIndex-overlay);
+      transform:  translateX(-100%);
+      visibility: hidden;
+      transition: transform var(--helix-duration-slow) var(--helix-easing-base),
+                  visibility 0s linear var(--helix-duration-slow);
+    }
+    [data-helix-part="app-shell-root"][data-collapsible="true"] > [data-helix-part="app-shell-nav"][data-expanded="true"] {
+      transform:  none;
+      visibility: visible;
+      transition: transform var(--helix-duration-slow) var(--helix-easing-base), visibility 0s;
+    }
+  }
+
+  /* No TopBar, so no menu button to bring a collapsed nav back: below 768px the shell stacks instead —
+     nav on top, full width, then the content, and the page scrolls as one column. */
   @media (max-width: 767px) {
-    [data-helix-part="app-shell-root"] {
+    [data-helix-part="app-shell-root"]:not([data-collapsible="true"]) {
       flex-direction: column;
       height:         auto;
       min-height:     100vh;
     }
-    [data-helix-part="app-shell-root"] > [data-helix-part="side-nav-root"] {
+    [data-helix-part="app-shell-root"]:not([data-collapsible="true"]) > [data-helix-part="app-shell-nav"],
+    [data-helix-part="app-shell-root"]:not([data-collapsible="true"]) [data-helix-part="side-nav-root"] {
       width: 100%;
     }
-    [data-helix-part="app-shell-main"] {
+    [data-helix-part="app-shell-root"]:not([data-collapsible="true"]) [data-helix-part="app-shell-main"] {
       overflow-y: visible;
     }
   }
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     ALERT
+     Contract: contracts/components/Alert.json
+     A persistent, in-flow message: the whole surface tints per variant (Badge's convention), with a
+     border in every variant (border-always). Tokens: --helix-alert-*.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="alert"] {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--helix-alert-gap);
+    padding: var(--helix-alert-padding);
+    border: var(--helix-alert-borderWidth) solid var(--helix-alert-border-info);
+    border-radius: var(--helix-alert-radius);
+    background-color: var(--helix-alert-fill-info);
+  }
+  [data-helix-part="alert"][data-variant="neutral"] { background-color: var(--helix-alert-fill-neutral); border-color: var(--helix-alert-border-neutral); }
+  [data-helix-part="alert"][data-variant="info"]    { background-color: var(--helix-alert-fill-info);    border-color: var(--helix-alert-border-info); }
+  [data-helix-part="alert"][data-variant="success"] { background-color: var(--helix-alert-fill-success); border-color: var(--helix-alert-border-success); }
+  [data-helix-part="alert"][data-variant="warning"] { background-color: var(--helix-alert-fill-warning); border-color: var(--helix-alert-border-warning); }
+  [data-helix-part="alert"][data-variant="danger"]  { background-color: var(--helix-alert-fill-danger);  border-color: var(--helix-alert-border-danger); }
+
+  [data-helix-part="alert-icon"] {
+    flex-shrink: 0;
+    display: flex;
+    width: var(--helix-alert-iconSize);
+    height: var(--helix-alert-iconSize);
+  }
+  [data-helix-part="alert-content"] {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--helix-alert-contentGap);
+  }
+  [data-helix-part="alert-label"] {
+    font-size: var(--helix-primitive-fontSize-s);
+    font-weight: var(--helix-primitive-fontWeight-bold);
+    color: var(--helix-alert-text);
+  }
+  [data-helix-part="alert-description"] {
+    font-size: var(--helix-primitive-fontSize-s);
+    color: var(--helix-alert-textDescription);
+  }
+  /* The action sits under the text: its own top padding adds to the content gap (show/hide part). */
+  [data-helix-part="alert-action"] { display: flex; padding-top: var(--helix-alert-actionGap); }
+  /* flex, not the span's default inline — same as Toast's close (no extra line box around the button) */
+  [data-helix-part="alert-close"] { display: flex; flex-shrink: 0; }
+
+  /* ════════════════════════════════════════════════════════════════════════
      TOAST
      Contract: contracts/components/Toast.json
-     ADR:      docs/ADR/ADR-011-toast-primitive.md — imperative API, portal to document.body,
+     Rationale: contracts/components/Toast.json — imperative API, portal to document.body,
                JS-measured stacking (not grid/percentage tricks — see that ADR for why).
      Tokens:   --helix-toast-*, --helix-badge-icon-* (icon color only — the one place variant
                color shows; background/text never tint per variant, unlike Badge itself).
@@ -2994,32 +3507,38 @@
 
   /* Depth grows DOWNWARD (positive translateY), not upward — the viewport is pinned to the top of the
      screen, so stacking upward would push older toasts off-screen. Same "must stay inside the visible
-     page" principle ADR-009 established for Tooltip's auto-placement.
+     page" principle Tooltip's auto-placement established.
      --peek-y is a measured pixel offset (React computes it in Toast.tsx from real offsetHeight), not
      `peek * depth` — a flat multiple only gives an equal-looking sliver between each pair of toasts
      when every toast happens to be the same height; two different heights (a 2-line description vs.
      a 1-line one) immediately made the gaps look uneven. Same root cause, and the same fix, as
      --spread-y below. */
-  [data-helix-part="toast"][data-depth="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; }
+  [data-helix-part="toast"][data-depth="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
   [data-helix-part="toast"][data-depth="1"] {
     z-index: 2;
     transform: translateY(var(--peek-y, 0px)) scale(calc(1 - var(--helix-toast-depthScale)));
     opacity: calc(1 - var(--helix-toast-depthFade));
+    /* Toasts further back go softer — half the depth blur one step back, the full blur two steps back
+       (transitions.dev banner stacking: 1px / 2px). Explicit blur(0) on the front toast and on spread,
+       never an unset filter: blur → none isn't reliably interpolated and would snap. */
+    filter: blur(calc(var(--helix-toast-depthBlur) * 0.5));
   }
   [data-helix-part="toast"][data-depth="2"] {
     z-index: 1;
     transform: translateY(var(--peek-y, 0px)) scale(calc(1 - var(--helix-toast-depthScale) * 2));
     opacity: calc(1 - var(--helix-toast-depthFade) * 1.6);
+    filter: blur(var(--helix-toast-depthBlur));
   }
 
   /* --spread-y is a real measured pixel offset (React sets it inline via offsetHeight — see
      Toast.tsx), not `100% * depth` — percentage math broke as soon as two toasts had different
      heights, since each only knows its OWN height, not the taller one actually sitting above it.
-     See ADR-011 for the full story (caught in the pre-implementation preview, not after shipping). */
+     See Toast's contract for the full story (caught in the pre-implementation preview, not after shipping). */
   [data-helix-part="toast-viewport"][data-spread="true"] [data-helix-part="toast"][data-depth="1"],
   [data-helix-part="toast-viewport"][data-spread="true"] [data-helix-part="toast"][data-depth="2"] {
     opacity: 1;
     transform: translateY(var(--spread-y, 0px)) scale(1);
+    filter: blur(0);
   }
 
   [data-helix-part="toast"][data-state="closed"] {

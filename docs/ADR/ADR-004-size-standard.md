@@ -44,8 +44,10 @@ Use this scale for button-like components: `Button`.
 | `m` | `semantic.size.m` | `primitive.size.200` | `32px` |
 | `l` | `semantic.size.l` | `primitive.size.250` | `40px` |
 
-Use this scale for form fields such as `Input`, `Select`, and `Textarea`. Same tokens as the Control
-scale's `s`/`m`/`l` — one shared source, two components' worth of exposed rungs.
+Use this scale for form fields such as `Input`, `Select`, and `Textarea`. **Form fields share one size set — today a single size, `m`** (owner's decision 2026-10-21): `Input`, `Textarea`, `Select` and
+`MultiSelect` (the `form-field` pattern in `contracts/figma-conversion.json`) have no `size` prop. Textarea's s and l went on
+2026-10-20, Input's on 2026-10-21. If one field ever gets more sizes, every field gets the same ones, in code and in Figma —
+`pnpm verify:field-sizes` (pre-commit) fails otherwise. `m` uses the Control scale's `semantic.size.m`.
 
 ### Compact/status components
 
@@ -63,7 +65,7 @@ from the shared `primitive.size.*` scale, just not through `semantic.size`:
 | Component | `size` meaning | Local height mapping |
 |-----------|----------------|----------------------|
 | `Badge`   | padding density | `xs = primitive.size.125` (20px), `s = primitive.size.150` (24px) |
-| `Chip`    | padding density | `s = semantic.size.s` (24px — was `primitive.size.175` (28px) until 2026-10-01: 28px chips inside a 32px field read cramped, see ADR-019), `m = primitive.size.200` (32px) |
+| `Chip`    | padding density | `s = semantic.size.s` (24px — was `primitive.size.175` (28px) until 2026-10-01: 28px chips inside a 32px field read cramped, see MultiSelect's contract), `m = primitive.size.200` (32px) |
 
 `size` changes horizontal density; some exceptions also map size to local height steps.
 This is a component-level exception, not a new global scale — but it's still a real token, never a raw

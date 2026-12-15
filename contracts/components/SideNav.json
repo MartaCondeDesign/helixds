@@ -2,10 +2,11 @@
   "$schema": "../component.schema.json",
   "name":    "SideNav",
   "version": "1.0.0",
-  "status":  "beta",
+  "status":  "stable",
 
   "purpose": "The persistent vertical navigation rail of an app shell — brand mark, primary nav entries, and a footer slot for the current user.",
   "import": "import { SideNav } from '@helixds/react';",
+  "archetype": "layout",
 
   "neverUseFor": [
     "In-page tabbed navigation — use Tabs",
@@ -33,7 +34,7 @@
   },
 
   "anatomy": [
-    { "part": "side-nav-root",   "element": "nav", "description": "Root — always a native <nav>, fixed width." },
+    { "part": "side-nav-root",   "element": "nav", "description": "Root — always a native <nav>, fixed width, with a 1px right border (sideNav.border) dividing it from the content." },
     { "part": "side-nav-brand",  "element": "div", "description": "Logo/product-name slot at the top.", "optional": true },
     { "part": "side-nav-items",  "element": "div", "description": "Wraps the NavItem list (children)." },
     { "part": "side-nav-footer", "element": "div", "description": "Slot at the bottom — typically the current user row.", "optional": true }
@@ -86,7 +87,7 @@
         },
         "side-nav-footer": {
           "light": "4.75:1 — #64748b on #ffffff",
-          "dark": "5.58:1 — #8391a7 on #0f172a"
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
         "side-nav-brand (icon)": {
           "light": "16.4:1 — #0f172a on #eff6ff",
@@ -124,11 +125,15 @@
   },
 
   "figma": {
+    "childProps": {"children": [{"component": "NavItem", "property": "label", "note": "each link"}]},
     "states": ["default"],
     "properties": [
       { "name": "brand", "type": "BOOLEAN", "codeProp": "brand", "description": "Show/hide part: the brand row carries its own 12px bottom (code's margin-bottom), so hiding it leaves the items where the root's 12px top puts them." },
       { "name": "footer", "type": "BOOLEAN", "codeProp": "footer", "description": "Show/hide part: 8px margin + top border + 8px padding all live on the footer." }
     ],
-    "structure": "No variants — a single component: side-nav-brand > brand-content, side-nav-items (NavItem instances, fills the height), side-nav-footer > footer-content (Avatar instance + name/role)."
+    "structure": "No variants — a single component: side-nav-brand > brand-content, side-nav-items (NavItem instances, fills the height), side-nav-footer > footer-content (Avatar instance + name/role).",
+    "stories": {
+      "Default": "brand=true, footer=true"
+    }
   }
 }

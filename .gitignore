@@ -9,6 +9,9 @@ dist/
 *.local
 coverage/
 evals/outputs/
+# Live traces the Claude Code hooks record on this machine (scripts/hook-trace.mjs) — summarize with pnpm eval:traces
+evals/traces/hooks/
+evals/traces/timeline/
 quality/reports/
 apps/storybook/.test-results/
 
@@ -16,12 +19,17 @@ apps/storybook/.test-results/
 packages/helix-storybook-addon-tokens/
 .pnpm-store/
 .ai/maps/changelog.json
-apps/storybook/eval-gallery/
 evals/proof/
 apps/storybook/.proof/
+# Sabotaged copy of the Foundation stories (scripts/storybook-tokens.test.ts), outside stories/ so Storybook never indexes it
+apps/storybook/.gate-test/
 
 # Copied from the root AGENTS.md at build (packages/core/scripts/copy-agent-docs.mjs)
 packages/core/AGENTS.md
 
 # Blog drafts and images live on the Desktop, never in the repo
 docs/blog/
+
+# tsx compile cache (written to the working dir when TMPDIR is unset) — never commit it
+tsx-0/
+.ai/figma-batch.json

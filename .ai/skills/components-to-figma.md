@@ -26,7 +26,9 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    press and focus don't exist as props in code (they're CSS pseudo-classes) — they are **figma-only
    properties** and must be declared in the contract's `figma.properties` with `"figmaOnly": true`
    (see `contracts/component.schema.json` → `figma`). Designing only "default + disabled" is a failed sync.
-   A `disabled` prop folds into this same `state` axis — not a separate `disabled=true/false` axis.
+   **Since 2026-10-20 `state` holds only the pseudo-class states** (hover, press, focus, open…). Props that change
+   the look — `disabled`, `invalid`, `checked`, `isLoading`, `current`, `expanded` — are their own `false`/`true`
+   VARIANT, named exactly like the prop (rule 10 below; root `CLAUDE.md` rule 16).
 2. **Colors come from code, not from reading CSS.** Run `pnpm figma:expected <Name>` (Storybook running):
    it renders each variant × state in light AND dark and records the real computed colors. Bind each
    fill/stroke/text to the Theme variable that produces that color. Never a raw hex, never a Primitives
@@ -53,9 +55,10 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    contract's `figma.properties`.
 6. **Lay the set out as a Propstar property table** (Phase 7) — the same output as the
    [Propstar](https://www.figma.com/community/plugin/1116018586739867857) "Create property table" command,
-   **with `BOOLEANS = []`**: the table shows the real COMPONENT_SET only. Expanding a boolean puts a column of
-   instance copies next to the set, which reads as extra variants (cleaned off every page 2026-10-03 after it
-   confused exactly that way) — booleans are shown by toggling them in the properties panel.
+   showing the real COMPONENT_SET only. Expanding a boolean puts a column of instance copies next to the set,
+   which reads as extra variants (cleaned off every page 2026-10-03 after it confused exactly that way) — booleans
+   are shown by toggling them in the properties panel. Headers are grouped: each axis's name in bold over a bracket
+   and its values, columns horizontal, rows vertical (owner 2026-12-15).
 7. **Plugin-API traps that produce wrong colors silently** (all hit on 2026-10-02):
    - **Fallback color.** A bound paint still carries a plain `color`, and Figma paints *that* in some
      renders (main components edited by script showed solid black while instances looked right). Always
@@ -69,11 +72,31 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
      resize it to the final variant size after text styles are applied (instances then stretch fine).
 8. **Audit before recording.** Phase 6 must return `pass: true`, and its result is recorded in
    `contracts/figma-sync.json` (`audit: { pass, commit, date, counts }`) next to `syncedCommit`.
+10. **Exact property parity (root `CLAUDE.md` rule 16).** Every visible code prop is a Figma property with the
+   same name and the same kind of control: union → VARIANT (same values); boolean that changes the look →
+   `false`/`true` VARIANT (shown as a toggle — a BOOLEAN can only toggle a layer's visibility); boolean that
+   only shows/hides a part → BOOLEAN; string → TEXT (`children` stays `children`); optional string part →
+   BOOLEAN `name.` + TEXT `name`; icon → BOOLEAN `name.` + INSTANCE_SWAP `name` (the helper toggle ends in ., first). **Read `.ai/maps/figma-conversion.md` first** — the
+   standard (rules, variant drawing, common patterns; source `contracts/figma-conversion.json`): find the
+   component's pattern there and build it like its siblings. `.ai/maps/figma-map.md` lists every prop with its
+   status in Figma today — every row must be ✓. After changing a component in Figma, refresh
+   `.ai/figma-props.json` (Figma MCP `list_file_components_for_code_connect`) and run `pnpm docs:figma-map`.
+11. **Every Storybook story has a Figma representation (owner's rule 2026-10-21).** A story that shows a distinct
+   look must be drawable from the Figma set — Avatar's "With image" story slipped through with no Figma
+   counterpart until `withImage` was added. `figma-map.md`'s **Stories → Figma** block lists each story of
+   `apps/storybook/stories/{Components,Layout}/{Name}.stories.tsx`: ✓ when the contract's `figma.stories` maps it,
+   ✗ otherwise — and a ✗ keeps the component from ✓ synced (`figma-drift`). **When building or changing a
+   component, show the owner every ✗ story and ask how to represent it**, proposing one of:
+   `"WithImage": "withImage=true"` (the properties/values that draw it — names must be Figma properties of the set),
+   `"Default": "default"` (every property at its default), `"Sizes": "layout"` (a showcase that only arranges existing variants), or
+   `{ "figma": null, "reason": "…", "approved": "date" }` (behaviour only — a controlled demo — or not drawn on purpose). A keyboard story is
+   never `null`: focus is drawn, so it maps to `state=focus` (owner's decision 2026-10-21). Never fill `figma.stories` without the owner's answer: it's a contract edit.
 9. **Page and doc frame.** Each component has its own page, placed at its **alphabetical** position — core
-   components A→Z after `Icons`, layout components A→Z after the last `-` separator — the same order as
-   Storybook's sidebar (root `CLAUDE.md` rule 11). On the page, the doc frame holding the title, description
-   and `❖` table has **no fill** (transparent, never white) and is at least as wide as its widest text, so the
-   description is never clipped.
+   components A→Z after `Icons` — the same order as Storybook's sidebar (root `CLAUDE.md` rule 11). **Storybook's
+   Layout components and Pages are not built in Figma for now** (rule 11b, owner decision 2026-10-21): don't
+   create, rebuild or audit AppShell, PageHeader, SideNav, TopBar or any page story there. On the page, everything
+   sits in **one doc card** (owner's layout, 2026-10-22 — Phase 7b): a white rounded frame named like the component
+   with the title, the description, a divider edge to edge and below it the `❖` table(s).
 
 ## Files to read BEFORE starting (mandatory, in this order)
 
@@ -124,10 +147,25 @@ Figma component properties come in exactly 4 types: `BOOLEAN`, `TEXT`, `INSTANCE
 
 | Prop | Code type | Figma property type | Why |
 |------|-----------|---------------------|-----|
-| `disabled` | `boolean` | a value of the `state` VARIANT axis (`state=disabled`), not BOOLEAN | BOOLEAN can't express a color/opacity change; folding it into `state` keeps every visual state on one axis — see Phase 2.75 |
+| `disabled` (and every boolean that changes the look: `invalid`, `checked`, `isLoading`, `current`, `expanded`…) | `boolean` | its own `false`/`true` VARIANT, same name (`disabled=true`) — shown as a toggle | BOOLEAN can't express a color/opacity change. Not folded into `state` any more (2026-10-20, rule 10) |
 | `icon` / `iconEnd` | icon component reference | falls back to `BOOLEAN`-only if the icon library isn't imported into Figma yet (no `INSTANCE_SWAP` without real icon components to reference) | see "Icon discovery flow" and "Icon slots need BOTH..." below |
 | `onClick`, `onChange`, `onDismiss` | event handler | *(no Figma property — skipped)* | JS-only behavior, nothing to represent visually |
 | `required` (when no asterisk rendered) | `boolean` | *(no Figma property — skipped)* | No visual difference in the anatomy |
+
+**Disabled variants** (owner's decision 2026-10-20, `.ai/maps/patterns/disabled-state.md`): with `disabled=true`
+draw only `state=default` and `invalid=false` — a disabled control has no hover, focus or validation — and bind
+every text layer (label, description, required `*`, legend) to `text/disabled`. Combinations code can't render
+(e.g. Checkbox `checked` + `indeterminate`) aren't drawn either; list what's left in the contract's
+`figma.variantCombinations`, and skip the rest in `scripts/figma/expected-styles.ts` (`skip`).
+
+**Focus ring:** in every `state=focus` (and `state=open` with the ring) variant, **Clip Content is off on every
+frame around the ring layer** (the variant and its frames up to the ring) or they cut the ring, and **on on the
+ring layer itself** — Figma only renders a drop shadow's spread on a clipping frame. Set `clipsContent` explicitly;
+`figma.createAutoLayout` / detaching leave it unpredictable. The audit's `clip` check fails otherwise.
+
+**Property order:** Figma's properties follow the code's prop order (as Storybook's Controls show them) — the
+variants in code order with `state` last, then the rest in code order (Figma always lists variants first). Use
+`scripts/figma/reorder-props.js` to fix an existing set; `figma-map.md`'s Property order line must be ✓.
 
 **Naming rule:** prop name in Figma = prop name in code. Lowercase. No capitalization changes.
 - `variant=primary` not `Variant=Primary`
@@ -149,6 +187,13 @@ button-icon-end   ← visible only when iconEnd prop is set
 ## Process
 
 ### Phase 0 — Gap analysis
+
+**Ask once, then run (owner 2026-12-15).** Before the first Figma script that adds, renames or deletes a property,
+combines variants or renames one, write the whole plan to `.ai/figma-batch.json` and stop for that one approval:
+`{ "components": ["Input", "Select"], "changes": "Input: hideLabel VARIANT → BOOLEAN label. …", "expiresAt": "<now + 4h>" }`.
+The owner gate shows it to the owner once; after that, `claude-figma-props-hook.mjs` lets every Figma script on those
+components run without asking until `expiresAt`. Never ask per script, and never touch a component outside the plan
+(it asks again). Send the scripts one at a time, not in parallel: a parallel batch can be dropped.
 
 1. Read all 6 mandatory files
 2. List: variants × sizes → how many base components to create
@@ -203,7 +248,7 @@ allComponents.push(comp);
 **Layout:** position doesn't matter at this point — Phase 7 lays the finished set out as a Propstar
 property table. Just keep components from overlapping.
 
-A `disabled` prop is a value of the `state` VARIANT axis, NOT a BOOLEAN — full rule in Phase 2.75.
+A `disabled` prop is its own `disabled=false/true` VARIANT (rule 10), NOT a BOOLEAN and not a `state` value.
 
 ### Phase 2 — Build anatomy layers
 
@@ -244,10 +289,10 @@ if (vec?.type === 'VECTOR') {
   const bound = figma.variables.setBoundVariableForPaint(base, 'color', colorVar);
   vec.strokes = [bound];
   vec.fills = [];
-  // Stroke WEIGHT = the ADR-017 real px for this display size (a resize never scales strokeWeight,
+  // Stroke WEIGHT = the ADR-014 real px for this display size (a resize never scales strokeWeight,
   // and the 24px master is 1.8): 12→1.3 · 14→1.4 · 16→1.5 · 18→1.5 · 20→1.7 · 24→1.8 · 28→2.0 ·
   // 32→2.2 · 36→2.4 · 40→2.8 (ICON_STROKE_PX_BY_SIZE in Icon/iconStroke.ts). Only exception:
-  // Checkbox's mark, 1.5 at 12px (ADR-017 §5).
+  // Checkbox's mark, 1.5 at 12px (ADR-014, stroke rule).
   vec.strokeWeight = 1.5; // ICON_SLOT_SIZE 16
 }
 
@@ -632,19 +677,106 @@ layer.fills = [newFill]; // MUST reassign — setBoundVariableForPaint returns a
 2. Run `scripts/figma/audit-component.js` through `use_figma`, with `SET_ID`, `PAGE_ID` and `EXPECTED`
    (= that JSON) filled in. It checks: (1) colors bound to Theme, (2) spacing/radius bound, no negative gaps,
    (3) no spacer nodes, (4) every `figma.states` value present, (5) color parity with code in light and dark,
-   (6) the border-always rule.
+   (6) the border-always rule, … (12) lists: the count lives on the component that draws the items — a set that
+   hands its list to another (Select → Menu, `list-delegated`) holds an exposed instance of it instead of a count
+   property, and items inside a list set rest at state=default (contracts/figma-conversion.json → listCount).
 3. Fix and re-run until `pass: true`. Then record in `contracts/figma-sync.json`:
    `"syncedCommit": "<git rev-parse HEAD>", "audit": { "pass": true, "commit": "<same>", "date": "…", "counts": {…} }`.
    `scripts/figma-drift.ts` refuses ✓ without it.
 
 ### Phase 7 — Property table (Propstar layout)
 
-Run `scripts/figma/property-table.js` through `use_figma` (`PAGE_ID`, `SET_ID`, `BOOLEANS` = `[]` — see rule
-6: no boolean expansion, the table shows only the real set). It reproduces Propstar's "Create property table": a `❖ {Name}`
-GRID frame, values of the first variant axis as row labels, the other axes (booleans outermost) as nested
-column headers with brackets, dashed `#9747FF` cells with 24px padding, the real COMPONENT_SET placed over
-the all-booleans-false cells and instances in the rest. Labels are Propstar's purple annotation chrome, not
-design tokens.
+**Regenerate it every time a variant or a property changes — in the same step, never later** (owner's rule
+2026-10-21). A new axis, a new value, a renamed property or a rebuilt variant leaves the old table's headers and
+cells wrong (Avatar and AvatarGroup shipped with stale labels before this rule). The Phase 6 audit's `propstar` check
+fails when a header names an axis or value the set doesn't have, a variant sits outside the table, or the table still
+has the old `prop=value` labels.
+
+- **New table:** `scripts/figma/propstar.js` — CONFIG `{ setId, rows: [{ props }], cols: [{ props }], base }`. A cell
+  shows the variant whose props = base + row.props + col.props.
+- **Redraw the table already on the page** (after any change, or to bring an old one up to date):
+  `scripts/figma/propstar-rebuild.js` reads where each variant sits — no labels — and runs propstar.js's drawing code.
+  `drop: ['hideLabel']` leaves an axis out when it stopped being a variant.
+  It needs every row to share its row axes and every column its column axes. A set drawn with a one-off column
+  breaks that — Chart's `state=hover` column holds one variant per chart type, each with its own `categories` — so
+  draw it with propstar.js and an explicit CONFIG instead (Chart: rows variant × series, cols `state=default` ×
+  categories 2–12 then `{ state: 'hover' }`, `base: {}`). Print the script with:
+  `{ sed "s|__CONFIG__|{ setId: '602:362', drop: [] }|" scripts/figma/propstar-rebuild.js; sed '1,/── drawing ──/d' scripts/figma/propstar.js; }`
+
+It reproduces Propstar's "Create property table": a `❖ {Name}` GRID frame, dashed `#9747FF` cells with 24px padding,
+the real COMPONENT_SET over them. Only the real set — booleans are toggled in the panel, never expanded (rule 6).
+
+**Grouped headers** (owner's layout 2026-12-15, first drawn on Switch). Every axis is **its property name in bold
+(Inter Semi Bold 12) with a bracket over its values**, values below in Inter Medium 12, all in Propstar purple — the
+annotation chrome, not design tokens:
+
+```
+                state                 disabled          ← column axes: name, bracket ⎴ ...
+         default  hover  focus          true            ← ... values underneath
+ c ┌ false ┌ s  [cell] [cell] [cell]   [cell]
+ h │       s └ m  ...                                   ← row axes: the same turned 90° — the name vertical,
+ e │ true  ┌ s                                            a bracket, the values beside it
+ c └       └ m
+```
+
+- **Horizontal groups stay horizontal, vertical groups stay vertical:** column axes read top to bottom, row axes
+  read left to right with their names rotated 90°. Never a horizontal axis name over the row labels.
+- **Nested from the outermost axis** — the one that changes least — inwards: `checked ⎴ false / true`, inside each
+  `size ⎴ s / m`. Each nested axis repeats its name and bracket inside every outer group.
+- **A look flag drawn only at state=default is its own group** (`disabled`, `isLoading`, and `indeterminate`, which
+  can't be checked): `state ⎴ default hover focus` beside `disabled ⎴ true` — never `disabled=false` repeated over every
+  state, never `state=default` over the disabled column. A group without `state` (`size ⎴ s` → `disabled ⎴ false true`)
+  keeps both values.
+- Every axis shows its name, `variant` included (`variant ⎴ neutral info…`); the value alone sits under it.
+- A row or column whose groups end early reaches its value down (or across) to the cells.
+- Frames are named `Axis · {prop}` and `Value · {prop}={value}` — the audit reads those names, so never rename them.
+  This is only the table's annotation: the variant *names* stay `variant=neutral, state=default`.
+
+### Phase 7b — Doc card (every new component, and after every change)
+
+Every component page is one card (owner's layout, 2026-10-22), drawn by `scripts/figma/doc-card.js`:
+
+| Part | What | Tokens / styles |
+|---|---|---|
+| card | the page's doc frame (named like the component), vertical auto-layout, hugs its content | fill/page · radius/2xl · padding spacing/layout/l · gap spacing/layout/m |
+| `doc-header` | `doc-title` (the name) + `doc-description` (720px wide) | Heading / 3xl / Bold, text/neutral · Body / l / Regular, text/neutral/light · gap spacing/s |
+| `doc-divider` | 1px line, edge to edge | border/neutral |
+| `doc-body` | the main `❖` table first, then every other set (`doc-section {Name}`: its name above its table) | Heading / m / Bold, text/neutral · gap spacing/layout/m / spacing/m |
+
+**The card is always white**, so its texts read. A component that can't be seen on white (an inverse variant, a white
+control on a white surface) gets a dark background on **its own table only, never on the card** (owner's rule
+2026-10-22): `dark: true` puts the whole `❖` table on fill/inverse; when only some variants need it — and only for a set
+with more than one variant, since a background on a single component would change the component — `dark: { axis, from,
+to }` paints the table with a hard-stop linear gradient (no blend): fill/page, then fill/inverse only across the rows
+(`axis: 'y'`) or columns (`'x'`) that need it. Set it per component in `DARK` in `scripts/figma/doc-cards.ts`.
+
+The description is the component's `purpose` from its `{Name}.doc.ts` — the sentence Storybook's docs page opens
+with, so both say the same thing. Never the conversion notes (those live in the set's own description and in
+`figma-conversion.json`). To change it, change the `.doc.ts` and re-run the card.
+
+`pnpm figma:doc-cards Button` prints the script with its CONFIG filled in (no names = every core page); paste it
+into `use_figma`. It is safe to re-run: it keeps the tables and components, re-stacks them and rewrites the texts.
+`propstar.js` puts a regenerated table back in the card, which hugs it.
+
+### Phase 8 — One Figma file: the Community source (always)
+
+**There is one Figma file** (owner 2026-12-05: "este es el archivo que debes usar"). `contracts/figma-sync.json`:
+- `figmaFileKey` / `figmaFileUrl`: **7w45h4vr4gBrsPKIkj3TfM** (account martacondedieguez) — every script, build, fix and
+  audit runs there. It is also the source of the Figma Community copy (`figmaCommunityFileKey`, same key), published at
+  `figmaCommunityUrl`, which Storybook's View in Figma and the README open.
+- `retiredFigmaFileKey`: 8iTiZ26AvebNtUwkkaKQ7m, the old working file (account martacondedesign). Nothing is built,
+  fixed or mirrored there any more; node ids in older `notes` may still be its ids.
+
+Record the audit (`audit-component.js`) as `audit` with `"fileKey": "<figmaFileKey>"` — `scripts/figma-drift.ts` takes an
+audit recorded in the Community file as the Community audit (older entries keep their `auditCommunity`). Why one file:
+with two, a fix made in one (Select's `description.`/`errorMessage.` toggles, 2026-10-21) never reached the other and
+nobody saw it. Audit checks 13 (toggles) and 14 (names) catch that kind of drift inside the file.
+`scripts/claude-figma-mirror-hook.mjs` only speaks up if the two keys ever differ again. The 4 layout components
+(AppShell, PageHeader, SideNav, TopBar) aren't in Figma (rule 11b).
+
+If the file can't be edited (the MCP says there is no access), stop and tell the owner: the Figma MCP must be signed in
+as martacondedieguez, or that account must share the file as editor with the one `whoami` shows. Publishing the update
+on Figma Community (Publish → Update) stays the owner's step.
 
 ## Output
 
@@ -657,17 +789,26 @@ collection semantic variable — never a hardcoded hex value.
 
 After building the component:
 
+- [ ] A floating element (Tooltip, Popover…) has `children` as an INSTANCE_SWAP whose preferred values are the contract's `figma.triggers` (`editComponentProperty(key, { preferredValues })`)
+- [ ] A form field (form-field pattern) is fixed 320px wide in every variant, 600px with fullWidth=true, with its field / description / error on Fill and the open menu on Stretch (`.ai/maps/figma-conversion.md` → Form fields share one width)
+- [ ] Prop order (CLAUDE.md rule 6a): Storybook's `meta.args` lists the Figma variants first, then the rest; Figma's
+      properties follow the same order — `pnpm figma:story-order` + `pnpm docs:figma-map` show **Property order** ✓
+      and **Storybook order** ✓. Re-check it on every change to a component's props, not only when building it
 - [ ] Phase 6 audit returned `pass: true` and is recorded in `figma-sync.json` with `syncedCommit`
 - [ ] `state` axis has every value in the contract's `figma.states`; figma-only properties are declared in
       the contract's `figma.properties`
 - [ ] No negative `itemSpacing`, no spacer frames, every padding/gap/radius bound to a variable
 - [ ] Every bordered layer has its stroke in every variant, same weight (border-always.md)
 - [ ] The set sits in a Propstar property table (Phase 7)
+- [ ] The page is one doc card with the `.doc.ts` purpose as description (Phase 7b, `pnpm figma:doc-cards {Name}`)
+- [ ] Built and audited in the one Figma file (`figmaFileKey`, 7w45…), audit recorded with its `fileKey`, and the owner was told to publish the Community update (Phase 8)
 
 - [ ] Component name matches code: PascalCase (`Button`, not `button`)
 - [ ] VARIANT property names are lowercase (`variant`, `size`, `disabled`) — match code exactly
 - [ ] VARIANT values are lowercase (`primary`, `xs`, `false`, `true`) — match TypeScript unions exactly
-- [ ] `disabled` is a value of the `state` axis (not a BOOLEAN, not its own axis) — colors as in the expected file
+- [ ] `disabled`, `invalid` and every look-changing boolean are their own `false`/`true` VARIANT named like the prop — colors as in the expected file
+- [ ] Every row of the component in `.ai/maps/figma-map.md` is ✓ (exact property parity, rule 10)
+- [ ] Its **Stories → Figma** line is ✓ — every Storybook story mapped in `figma.stories`, as the owner decided (rule 11)
 - [ ] BOOLEAN property names match code (`icon`, `iconEnd`, `loading`) — NOT `disabled`
 - [ ] Icon slots have BOTH a BOOLEAN (visibility) and an INSTANCE_SWAP (which icon) property bound to the
       same layer via a single `componentPropertyReferences = { visible: ..., mainComponent: ... }` call —

@@ -10,32 +10,55 @@ import {
 } from '@tabler/icons-react';
 import { Input, Button, Badge, InputDoc } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';
+import { mapped } from '../_shared/mapped-arg';
 
 const meta: Meta<typeof Input> = {
   title:     'Components/Input',
   component:  Input,
   tags:      ['autodocs'],
-  parameters: createComponentDocsParameters(InputDoc),
-  // w-[300px] — a true fixed width, not min-width (a floor alone would still let the box grow for
-  // longer typed content). Input has no built-in default per CLAUDE.md's min-width policy (a
-  // consumer/pattern decision, not a system token) — this is the demonstrated example default,
-  // matching Select/Textarea's own stories.
+  parameters: {
+    ...createComponentDocsParameters(InputDoc),
+    controlsCheck: { skip: ['invalidAttempt'], reason: 'it only replays the shake animation while invalid; nothing stays on the canvas' },
+  },
+  // The field brings its own width (320px — every form field shares it, form-field rule); no className width here
   args: {
+    value: undefined, // Figma value. (empty / filled) — a variant, so it leads the props, like Select
+    invalid: undefined,
+    isLoading: undefined,
+    fullWidth: undefined,
+    disabled: undefined,
+    hideLabel: undefined, // Figma label. (BOOLEAN, rule hide-boolean) — not a variant, right before label
     label:    'Label',
-    size:     'm',
     onChange: fn(),
-    className: 'w-[300px]',
+    type: undefined,
+    placeholder: undefined,
+    required: undefined,
+    icon: undefined,
+    iconEnd: undefined,
+    description: undefined,
+    errorMessage: undefined,
+    invalidAttempt: undefined,
+    className: undefined,
   },
   argTypes: {
-     size:      { control: 'select', options: ['s', 'm', 'l'] },
     invalid:   { control: 'boolean' },
-    disabled:  { control: 'boolean' },
+    // native attribute (not in InputProps): docgen infers no type, and Storybook then drops a URL `disabled:!true`
+    disabled:  { control: 'boolean', type: { name: 'boolean' } },
     required:  { control: 'boolean' },
     isLoading:   { control: 'boolean' },
     fullWidth: { control: 'boolean' },
     hideLabel: { control: 'boolean' },
-    icon:      { table: { disable: true } },
-    iconEnd:   { table: { disable: true } },
+    // icon / iconEnd take the Tabler component itself — the control picks one by name
+    icon: {
+      control: 'select',
+      options: ['none', 'Mail', 'Lock', 'Search', 'User'],
+      mapping: { none: undefined, Mail: IconMail, Lock: IconLock, Search: IconSearch, User: IconUser },
+    },
+    iconEnd: {
+      control: 'select',
+      options: ['none', 'Eye', 'Search'],
+      mapping: { none: undefined, Eye: IconEye, Search: IconSearch },
+    },
   },
 };
 
@@ -58,7 +81,7 @@ export const WithLeadingIcon: Story = {
   args: {
     label:       'Email',
     type:        'email',
-    icon:        IconMail,
+    icon:        mapped('Mail'),
     placeholder: 'you@example.com',
   },
 };
@@ -67,7 +90,7 @@ export const WithTrailingIcon: Story = {
   args: {
     label:   'Password',
     type:    'password',
-    iconEnd: IconEye,
+    iconEnd: mapped('Eye'),
   },
 };
 
@@ -75,7 +98,7 @@ export const SearchInput: Story = {
   args: {
     label:       'Search',
     hideLabel:   true,
-    icon:        IconSearch,
+    icon:        mapped('Search'),
     placeholder: 'Search projects…',
     type:        'search',
     fullWidth:   true,
@@ -93,7 +116,7 @@ export const Invalid: Story = {
   args: {
     label:        'Email',
     type:         'email',
-    icon:         IconMail,
+    icon:         mapped('Mail'),
     invalid:      true,
     errorMessage: 'Enter a valid email address',
     defaultValue: 'not-an-email',
@@ -104,7 +127,7 @@ export const Required: Story = {
   args: {
     label:    'Full name',
     required: true,
-    icon:     IconUser,
+    icon:     mapped('User'),
   },
 };
 
@@ -117,18 +140,27 @@ export const Disabled: Story = {
   },
 };
 
-export const Sizes: Story = {
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-125)', maxWidth: '360px' }}>
-      <Input label="Small"  size="s" placeholder="size=s" icon={IconSearch} onChange={() => {}} />
-      <Input label="Medium" size="m" placeholder="size=m (default)" icon={IconSearch} onChange={() => {}} />
-      <Input label="Large"  size="l" placeholder="size=l" icon={IconSearch} onChange={() => {}} />
-    </div>
-  ),
+export const Loading: Story = {
+  args: {
+    label:        'Username',
+    isLoading:    true,
+    defaultValue: 'marta',
+    description:  'Checking that the name is free…',
+  },
+  parameters: {
+    docs: { description: { story: '`isLoading` locks the field and shows a spinner where `iconEnd` sits — the same spinner Button uses — while an async check runs (`aria-busy`).' } },
+  },
 };
 
 export const LoginFormPattern: Story = {
-  render: () => {
+  // The form fixes each field's label, icon, validation and loading — disabled and hideLabel apply to both fields
+  argTypes: {
+    label: { control: false }, icon: { control: false }, iconEnd: { control: false },
+    description: { control: false }, errorMessage: { control: false }, invalid: { control: false },
+    invalidAttempt: { control: false }, required: { control: false }, isLoading: { control: false },
+    fullWidth: { control: false },
+  },
+  render: ({ disabled, hideLabel }) => {
     const [email, setEmail]               = useState('');
     const [password, setPassword]         = useState('');
     const [emailInvalid, setEmailInvalid] = useState(false);
@@ -173,6 +205,7 @@ export const LoginFormPattern: Story = {
         {formError && <Badge variant="danger" label={formError} />}
 
         <Input
+          disabled={disabled} hideLabel={hideLabel}
           label="Email" type="email" required autoComplete="email"
           icon={IconMail}
           value={email} onChange={e => setEmail(e.target.value)}
@@ -180,6 +213,7 @@ export const LoginFormPattern: Story = {
         />
 
         <Input
+          disabled={disabled} hideLabel={hideLabel}
           label="Password" type="password" required autoComplete="current-password"
           icon={IconLock} description="Min. 8 characters"
           value={password} onChange={e => setPassword(e.target.value)} fullWidth

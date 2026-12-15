@@ -33,7 +33,7 @@ Run this checklist. If any item fails, stop and resolve it before continuing.
 3. Decide the primitive: wrap the native HTML element directly (`<button>`, `<select>`, `<input>`,
    ...), adding WAI-ARIA by hand where the native element doesn't already cover it — no shadcn/Radix
    layer (see [ADR-001](../../docs/ADR/ADR-001-primitive-foundation.md)). No native equivalent
-   (Dialog, Popover, Menu, Combobox, Tooltip, ...)? Stop and write that component's own ADR first.
+   (Dialog, Popover, Menu, Combobox, Tooltip, ...)? Stop and write its primitive choice (what, alternatives rejected, why) in the contract's `rationale` first — no per-component ADR.
 4. Create `{Name}.types.ts` with all prop types (no `any`, no `object`, no `React.FC`)
 5. Create `{Name}.tsx` using forwardRef + data-* anatomy pattern
 6. Create component CSS in `packages/core/src/globals.css` under `@layer components`

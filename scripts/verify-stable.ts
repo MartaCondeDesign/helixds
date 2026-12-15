@@ -14,32 +14,44 @@
  *                 and the role the contract promises (a11y.announces / a11y.role) is in the accessibility tree
  *                 a screen reader reads (ariaSnapshot) of at least one story
  *   5 keyboard    every key listed in a11y.keyboardNav is exercised by a story `play` test, and all pass
- *   6 contrast    no axe color-contrast violation in any story, in light AND dark theme
+ *   6 contrast    no axe color-contrast violation in any story, in light AND dark theme (disabled components are exempt — WCAG 1.4.3, CLAUDE.md rule 9)
  *   7 motion      any Motion (JS) animation beyond whileTap press feedback is wrapped in
  *                 <MotionConfig reducedMotion="user"> (CSS motion is covered globally in globals.css)
  *   8 eval        a passing eval prompt imports and checks the component
  *
  * Writes contracts/stability.json, rewrites each contract's "status", then regenerates the manifest.
- * Criteria 4–6 need a running Storybook (default http://localhost:6006): the Storybook test-runner is
- * run first (apps/storybook/.storybook/test-runner.ts), unless --skip-browser reuses the last results.
+ * Criteria 4–6 run the Storybook test-runner (apps/storybook/.storybook/test-runner.ts) in a real browser.
+ * By default against a static build: Storybook is built to apps/storybook/dist and served on a local port
+ * for the run. Not the dev server: Vite reloads the page whenever it re-optimizes a dependency or a file
+ * changes mid-run, which made play tests fail at random ("Execution context was destroyed", then timeouts)
+ * — a different component each run. --url runs against a Storybook you already have running instead.
  *
- * Run: pnpm verify:stable [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ * Run: pnpm verify:stable [--only <Name,Name>] [--no-build] [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ *   --only runs the browser tests for those components' story files only and keeps every other component's
+ *   last results — for building or changing one component (~1–2 min instead of ~20). Run it in full before a PR.
+ *   --no-build reuses apps/storybook/dist as it is (faster when nothing changed since the last build).
  *   --details prints what each failing criterion is missing, per component.
  */
 import fs from 'fs';
 import { requiredKeys } from './a11y-keys.ts';
 import { expectedRoles, rolesIn } from './aria-roles.ts';
 import path from 'path';
-import { execSync, spawnSync } from 'child_process';
+import { execSync, spawn, spawnSync } from 'child_process';
+import { changedComponents, formatImpact, gitChangeSource, impactOf, loadManifest } from './check-impact';
 import { loadPrompts, scorePrompt } from './eval-lib';
 import { figmaCheck, type FigmaCheck } from './figma-drift';
 
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf('--url');
-const sbUrl = urlIdx !== -1 ? args[urlIdx + 1]! : 'http://localhost:6006';
 const skipBrowser = args.includes('--skip-browser');
+const useStatic = urlIdx === -1;
+const STATIC_PORT = 6107;
+const sbUrl = useStatic ? `http://127.0.0.1:${STATIC_PORT}` : args[urlIdx + 1]!;
 const dryRun = args.includes('--dry-run');
+const onlyIdx = args.indexOf('--only');
+const only: string[] = onlyIdx === -1 ? [] : (args[onlyIdx + 1] ?? '').split(',').map(s => s.trim()).filter(Boolean);
+if (onlyIdx !== -1 && !only.length) { console.error('❌ --only needs component names: --only Alert or --only Alert,Badge'); process.exit(1); }
 
 const sbDir = path.join(root, 'apps/storybook');
 const resultsDir = path.join(sbDir, '.test-results');
@@ -55,31 +67,73 @@ const CRITERIA: Record<CriterionKey, { label: string; description: string }> = {
   tokens:   { label: 'Tokens',   description: 'Tokens resolved — no value is left as 🆕 or 🚩 in component-token-exceptions.md; everything is a token or a documented ADR exception.' },
   stories:  { label: 'Stories',  description: 'Stories + accessibility — every variant, size and authored state in the contract has a story, and in a real browser axe (WCAG 2.2 AA) finds no violations in any of them, focus is visible in light and dark (2.4.7), every target is at least 24×24 px or well spaced (2.5.8), nothing overflows at 320 px (1.4.10), and a screen reader hears the role the contract promises (ariaSnapshot).' },
   keyboard: { label: 'Keyboard', description: 'Keyboard tested — every key the contract lists under keyboardNav has an automated play test in its stories, and all of them pass.' },
-  contrast: { label: 'Contrast', description: 'Color contrast AA — no text or icon fails WCAG AA contrast in any story, checked in light mode AND dark mode.' },
+  contrast: { label: 'Contrast', description: 'Color contrast AA — no text or icon fails WCAG AA contrast in any story, checked in light mode AND dark mode. Disabled components are exempt (WCAG 1.4.3).' },
   motion:   { label: 'Motion',   description: 'Reduced motion — with the OS “reduce motion” setting on, nothing moves: CSS motion is neutralized globally, and any Motion (JS) animation sits inside <MotionConfig reducedMotion="user">.' },
   eval:     { label: 'Eval',     description: 'Eval — an automated test (evals/prompts) checks that an AI agent asked to build something with this component uses it correctly: right props, no anti-synonyms.' },
 };
-const FIGMA = { label: 'Figma', description: 'In Figma and aligned with code. ✓ aligned · ⚠ in Figma but out of date — tokens, CSS, props or anatomy changed in code since the last sync (scripts/figma-drift.ts) · ✗ not in Figma. The one manual step, done on request. Beta + aligned in Figma = stable.' };
+const FIGMA = { label: 'Figma', description: 'In Figma and aligned with code. ✓ aligned · ⚠ in Figma but out of date — tokens, CSS, props or anatomy changed in code since the last sync (scripts/figma-drift.ts) · ✗ not in Figma · – not required (Layout components, not built in Figma for now). The one manual step, done on request. Beta + aligned in Figma = stable.' };
 
 // ── 0. Browser run (criteria 4–6) ────────────────────────────────────────────
+if (!skipBrowser && useStatic) {
+  const dist = path.join(sbDir, 'dist');
+  if (!args.includes('--no-build') || !fs.existsSync(path.join(dist, 'index.html'))) {
+    console.log('▶ Building Storybook (static, apps/storybook/dist)…');
+    const build = spawnSync('pnpm', ['--filter', '@helixds/storybook', 'build'], { cwd: root, stdio: 'inherit' });
+    if (build.status !== 0) { console.error('❌ Storybook build failed.'); process.exit(1); }
+  }
+  const server = spawn(process.execPath, [path.join(root, 'scripts/serve-static.mjs'), dist, String(STATIC_PORT)], { stdio: 'ignore' });
+  // unref: the server must not keep this process alive once the work is done (it hung after its last line).
+  server.unref();
+  process.on('exit', () => server.kill());
+  for (let i = 0; i < 50; i++) {
+    try { execSync(`curl -sf -o /dev/null --max-time 1 ${sbUrl}/index.json`); break; } catch { execSync('sleep 0.2'); }
+  }
+}
 if (!skipBrowser) {
   try {
     execSync(`curl -sf -o /dev/null --max-time 5 ${sbUrl}`);
   } catch {
-    console.error(`❌ Storybook isn't reachable at ${sbUrl}. Start it (pnpm sb) or pass --url, or --skip-browser to reuse the last results.`);
+    console.error(`❌ Storybook isn't reachable at ${sbUrl}. ${useStatic ? 'The static server didn\'t start' : 'Start it (pnpm sb)'} — or pass --skip-browser to reuse the last results.`);
     process.exit(1);
   }
-  fs.rmSync(resultsDir, { recursive: true, force: true });
+  // --only: the story files of those components, and only their old results go. Every other component keeps
+  // its last results, so its status is computed as before.
+  const onlyFiles = only.map(name => {
+    const rel = ['stories/Components', 'stories/Layout'].map(d => `${d}/${name}.stories.tsx`).find(f => fs.existsSync(path.join(sbDir, f)));
+    if (!rel) { console.error(`❌ --only ${name}: no stories/Components or stories/Layout/${name}.stories.tsx`); process.exit(1); }
+    return rel;
+  });
+  if (only.length) {
+    if (!fs.existsSync(jestJson)) { console.error('❌ --only needs the results of a full run first — run pnpm verify:stable once without it.'); process.exit(1); }
+    const titles = new Set(only.flatMap(n => [`Components/${n}`, `Layout/${n}`]));
+    for (const f of fs.readdirSync(a11yDir)) {
+      const r = JSON.parse(fs.readFileSync(path.join(a11yDir, f), 'utf-8'));
+      if (titles.has(r.title)) fs.rmSync(path.join(a11yDir, f));
+    }
+  } else {
+    fs.rmSync(resultsDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(a11yDir, { recursive: true });
-  console.log(`▶ Running the Storybook test-runner against ${sbUrl} (stories, keyboard tests, axe light + dark)…`);
+  console.log(`▶ Running the Storybook test-runner against ${sbUrl} (stories, keyboard tests, axe light + dark)${only.length ? ` — only ${only.join(', ')}` : ''}…`);
   // Non-zero exit just means some play test failed — that's data for criterion 5, not a crash.
   // test-runner doesn't forward jest's --outputFile (it's read as a test path pattern instead), so
   // --json prints the report to stdout — capture it and write jest.json ourselves.
   const run = spawnSync('npx', ['test-storybook', '--url', sbUrl, '--json',
-    'stories/Components', 'stories/Layout', '--maxWorkers=4'],
+    // 60 s per story: the a11y checks (axe light + dark, focus, targets) plus the controls check take 5–15 s,
+    // and on a loaded machine Jest's default 15 s cut stories off mid-check. A story cut off leaves its
+    // page.evaluate running while the runner moves to the next story, so the next one fails too ("Execution
+    // context was destroyed", "Axe is already running") — the random keyboard failures.
+    ...(only.length ? onlyFiles : ['stories/Components', 'stories/Layout']), '--maxWorkers=4', '--testTimeout=60000'],
     { cwd: sbDir, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   const report = (run.stdout ?? '').split('\n').find(l => l.startsWith('{"num'));
-  if (report) fs.writeFileSync(jestJson, report);
+  if (report && only.length) {
+    // Merge: the new results replace those story files' old ones; the rest stay.
+    const fresh = JSON.parse(report);
+    const prev = JSON.parse(fs.readFileSync(jestJson, 'utf-8'));
+    const ran = (name: string) => onlyFiles.some(f => name.endsWith(f));
+    prev.testResults = [...(prev.testResults ?? []).filter((t: any) => !ran(t.name)), ...(fresh.testResults ?? [])];
+    fs.writeFileSync(jestJson, JSON.stringify(prev));
+  } else if (report) fs.writeFileSync(jestJson, report);
 }
 if (!fs.existsSync(a11yDir) || !fs.existsSync(jestJson)) {
   console.error('❌ No test-runner results found — run without --skip-browser first.');
@@ -238,13 +292,16 @@ for (const c of manifest.components) {
 
   const allPass = Object.values(checks).every(ch => ch.pass);
   let figma = figmaCheck(name, c.contract, figmaEntry.get(name));
+  // Owner's decision (2026-10-21): Storybook's Layout components aren't built in Figma for now, so Figma
+  // isn't a criterion for them — all 8 automatic criteria passing makes them stable.
+  if (c.category === 'layout') figma = { state: 'exempt', details: ['Layout component — not built in Figma for now (owner decision 2026-10-21)'] };
   // The automatic audit (pnpm figma:audit, Figma REST): sizes, typography and — when Figma allows it —
   // variable bindings. A difference there means Figma isn't aligned with code, even if the last sync was.
   const restAudit = figmaAudit?.components?.[name];
   const restDiffs = restAudit ? [...restAudit.layout, ...restAudit.textStyle, ...restAudit.variables] : [];
-  if (restDiffs.length && figma.state !== 'missing')
+  if (restDiffs.length && figma.state !== 'missing' && figma.state !== 'exempt')
     figma = { ...figma, state: 'drift', details: [...(figma.state === 'drift' ? figma.details : []), `pnpm figma:audit (${figmaAudit.auditedAt.slice(0, 10)}): ${restDiffs.slice(0, 3).join('; ')}${restDiffs.length > 3 ? ` (+${restDiffs.length - 3} more)` : ''}`] };
-  const status = contract.status === 'deprecated' ? 'deprecated' : !allPass ? 'draft' : figma.state === 'synced' ? 'stable' : 'beta';
+  const status = contract.status === 'deprecated' ? 'deprecated' : !allPass ? 'draft' : figma.state === 'synced' || figma.state === 'exempt' ? 'stable' : 'beta';
   const humanReviews = contract.a11y?.humanReview ?? [];
   const aiFile = path.join(root, '.ai/a11y-visual', `${name}.json`);
   const ai = fs.existsSync(aiFile) ? JSON.parse(fs.readFileSync(aiFile, 'utf-8')) : null;
@@ -252,7 +309,7 @@ for (const c of manifest.components) {
     human: humanReviews.at(-1) ?? null,
     ai: ai && { date: ai.reviewedAt.slice(0, 10), model: ai.model, findings: ai.answers.filter((a: any) => a.pass === false).map((a: any) => `${a.id}: ${a.reason}`) },
   };
-  rows.push({ name, category: c.category, previousStatus: contract.status, status, inFigma: figma.state !== 'missing', figma, checks, reviews });
+  rows.push({ name, category: c.category, previousStatus: contract.status, status, inFigma: figma.state === 'synced' || figma.state === 'drift', figma, checks, reviews });
 }
 
 // ── Report ───────────────────────────────────────────────────────────────────
@@ -262,7 +319,7 @@ console.log(`\n${'Component'.padEnd(18)}${keys.map((_, i) => String(i + 1).padSt
 for (const r of rows) {
   const marks = keys.map(k => (r.checks[k].pass ? '  ✓' : '  ✗')).join('');
   const change = r.previousStatus !== r.status ? `  (was ${r.previousStatus})` : '';
-  const fig = { synced: '✓', drift: '⚠', missing: '✗' }[r.figma.state];
+  const fig = { synced: '✓', drift: '⚠', missing: '✗', exempt: '–' }[r.figma.state];
   console.log(`${r.name.padEnd(18)}${marks}    ${fig}    ${r.status}${change}`);
 }
 console.log(`\n${keys.map((k, i) => `${i + 1} ${CRITERIA[k].label}`).join(' · ')}`);
@@ -274,6 +331,14 @@ const withAi = rows.filter(r => r.reviews.ai);
 console.log(`Reviews (not part of the status): screen reader by a person ${withHuman.length} of ${rows.length}` +
   `${withHuman.some(r => r.reviews.human!.result === 'issues') ? ` (${withHuman.filter(r => r.reviews.human!.result === 'issues').length} with issues)` : ''}` +
   ` · AI visual ${withAi.length} of ${rows.length}${withAi.length ? ` (${withAi.filter(r => r.reviews.ai!.findings.length).length} with findings to confirm)` : ''}`);
+
+// Impact (scripts/check-impact.ts): a component changed in the working tree reaches every component that
+// renders it — those rows above were checked in this run, but say which ones the change can affect.
+{
+  const components = loadManifest();
+  const impact = formatImpact(impactOf(changedComponents(gitChangeSource({}), components), components));
+  if (impact) console.log(`\n${impact}`);
+}
 
 if (args.includes('--details')) {
   for (const r of rows) for (const f of r.reviews.ai?.findings ?? []) console.log(`${r.name} · AI visual (to confirm): ${f}`);
@@ -319,3 +384,11 @@ for (const r of rows) {
 }
 execSync('npx tsx scripts/generate-component-manifest.ts', { cwd: root, stdio: 'ignore' });
 console.log('\n✅ contracts/stability.json written, contract statuses updated, manifest regenerated.');
+
+// Foundation coverage: every primitive/semantic token shown on a Foundation story (scripts/verify-storybook-tokens.ts).
+// Reported here because this is the run that already has Storybook up; it doesn't change any component's status.
+if (!skipBrowser) {
+  const coverage = spawnSync('npx', ['tsx', 'scripts/verify-storybook-tokens.ts', '--url', sbUrl], { cwd: root, encoding: 'utf-8' });
+  process.stdout.write(coverage.stdout ?? '');
+  process.stderr.write(coverage.stderr ?? '');
+}

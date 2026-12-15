@@ -20,30 +20,30 @@
 import fs from 'fs';
 import path from 'path';
 import { findTextStyle, proposeTextStyleName } from './text-styles';
+import { toCss } from '../packages/tokens/src/dtcg.mjs';
 
 const tokensPath = path.resolve(import.meta.dirname, '../packages/tokens/src/tokens.json');
 const docPath = path.resolve(import.meta.dirname, '../.ai/maps/component-token-exceptions.md');
 
 const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
 
-// A ✅ needs a real ADR behind it, not just a comment in this file — that's the whole
+// A ✅ needs a real ADR (system-wide) or a component contract's rationale behind it, not just a comment in this file — that's the whole
 // point of KNOWN_EXCEPTIONS being reviewable. `topBar.height` and `dialog.overlay` used
 // to live here as 'FE'/'NM' judgment calls with no ADR to back them; per 2026-08-23
 // review neither is documented anywhere, so they were removed and now fall through to
 // the mechanical 🆕 classification below like any other unreviewed gap.
-type KnownTag = 'ADR-004' | 'ADR-005' | 'ADR-007' | 'ADR-008' | 'ADR-010' | 'ADR-011' | 'ADR-013' | 'ADR-016' | 'ADR-021' | 'ADR-024';
+type KnownTag = 'ADR-004' | 'ADR-005' | 'ADR-007' | 'Tooltip contract' | 'Modal contract' | 'Toast contract' | 'Menu contract' | 'Accordion contract' | 'ADR-021';
 
 const REASON_TEXT: Record<KnownTag, string> = {
   'ADR-004': 'ADR-004 exception',
   'ADR-005': 'ADR-005 exception',
   'ADR-007': 'ADR-007 exception',
-  'ADR-008': 'ADR-008 exception',
-  'ADR-010': 'ADR-010 exception',
-  'ADR-011': 'ADR-011 exception',
-  'ADR-013': 'ADR-013 exception',
-  'ADR-016': 'ADR-016 exception',
+  'Tooltip contract': 'Tooltip contract exception',
+  'Modal contract': 'Modal contract exception',
+  'Toast contract': 'Toast contract exception',
+  'Menu contract': 'Menu contract exception',
+  'Accordion contract': 'Accordion contract exception',
   'ADR-021': 'ADR-021 exception',
-  'ADR-024': 'ADR-024 exception',
 };
 
 // Human judgment calls — the only hand-maintained data in this script. Add an entry
@@ -73,69 +73,72 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
 
   // Toast's tuned animation/timing constants — no semantic.duration.* rung matches
   // durationOpen/durationClose without changing the actual tuned feel, and the rest have no
-  // shared cross-component concept to alias at all. See ADR-011's "Tuned constants, not tokens".
-  'toast.durationOpen': { tag: 'ADR-011' },
-  'toast.durationClose': { tag: 'ADR-011' },
-  'toast.autoDismissMs': { tag: 'ADR-011' },
+  // shared cross-component concept to alias at all. See the Toast contract.
+  'toast.durationOpen': { tag: 'Toast contract' },
+  'toast.durationClose': { tag: 'Toast contract' },
+  'toast.autoDismissMs': { tag: 'Toast contract' },
   // Chart's area fill opacity — chart-only, no semantic opacity rung (ADR-021 amendment, 2026-10-12).
   'chart.area-opacity': { tag: 'ADR-021' },
+  // The donut's update morph (ADR-021 amendment, 2026-10-13) — 400ms, no semantic.duration rung matches.
+  'chart.duration-update': { tag: 'ADR-021' },
   // Illustration-only motion values — the ones shared with components alias semantic.duration/easing;
-  // these have no component counterpart (ADR-024, amended 2026-10-12).
-  'illustration.motion.duration-enter': { tag: 'ADR-024' },
-  'illustration.motion.duration-emphasis': { tag: 'ADR-024' },
-  'illustration.motion.duration-recolor': { tag: 'ADR-024' },
-  'illustration.motion.hold': { tag: 'ADR-024' },
-  'illustration.motion.easing-exit': { tag: 'ADR-024' },
-  'illustration.motion.easing-emphasis': { tag: 'ADR-024' },
-  'illustration.motion.easing-draw': { tag: 'ADR-024' },
+  // these have no component counterpart (ADR-007, illustration motion).
+  'illustration.motion.duration-enter': { tag: 'ADR-007' },
+  'illustration.motion.duration-emphasis': { tag: 'ADR-007' },
+  'illustration.motion.duration-recolor': { tag: 'ADR-007' },
+  'illustration.motion.hold': { tag: 'ADR-007' },
+  'illustration.motion.easing-exit': { tag: 'ADR-007' },
+  'illustration.motion.easing-emphasis': { tag: 'ADR-007' },
+  'illustration.motion.easing-draw': { tag: 'ADR-007' },
   // blurEnter is no longer an exception — promoted to semantic.blur.enter once Accordion, SidePanel,
   // and Toast turned out to share the identical 2px value (see packages/tokens/CLAUDE.md's "Motion
   // naming vocabulary" — a value shared by 3+ components is exactly the bar for a real shared token).
-  'toast.scaleEnter': { tag: 'ADR-011' },
-  'toast.depthScale': { tag: 'ADR-011' },
-  'toast.depthFade': { tag: 'ADR-011' },
+  'toast.scaleEnter': { tag: 'Toast contract' },
+  'toast.depthScale': { tag: 'Toast contract' },
+  'toast.depthFade': { tag: 'Toast contract' },
   // A slide-up-on-enter travel distance, not a spacing/gap value — semantic.spacing.* tops out at
   // 32px (xl) with nothing near 80px, and forcing it onto primitive.spacing.500 directly misrepresents
   // it as "a spacing usage" when it's really an animation offset, same category as blurEnter/scaleEnter.
-  'toast.rise': { tag: 'ADR-011' },
+  'toast.rise': { tag: 'Toast contract' },
   // 2px hairline gap between menu items, explicit review feedback (not a rounding of the 4px
-  // primitive.spacing.25 rung, deliberately smaller) — see ADR-013's amendment.
-  'menu.gap': { tag: 'ADR-013' },
+  // primitive.spacing.25 rung, deliberately smaller) — see the Menu contract.
+  'menu.gap': { tag: 'Menu contract' },
+  // Menu's open/close scales — tuned to Menu like Modal's/Tooltip's own scale-enter (the Menu contract, 2026-10-13).
+  'menu.scale-enter': { tag: 'Menu contract' },
+  'menu.scale-exit': { tag: 'Menu contract' },
+  // How small an icon gets as it swaps out/in — unrelated to the hover/press scale rungs (ADR-007 amendment, 2026-10-13).
+  'button.swap-scale': { tag: 'ADR-007' },
 
-  // Tooltip's tuned show/hide timing — ADR-008 explicitly discusses the show-delay's purpose
+  // Tooltip's tuned show/hide timing — the Tooltip contract explicitly discusses the show-delay's purpose
   // ("a short show delay avoids flashing one on every incidental mouse pass, matching the APG
   // pattern's guidance"); duration-in/duration-out/scale-enter are the same primitive's own
-  // animation constants, same category as Toast's ADR-011 exceptions.
-  'tooltip.delay': { tag: 'ADR-008' },
-  'tooltip.duration-in': { tag: 'ADR-008' },
-  'tooltip.duration-out': { tag: 'ADR-008' },
-  'tooltip.scale-enter': { tag: 'ADR-008' },
+  // animation constants, same category as Toast's contract exceptions.
+  'tooltip.delay': { tag: 'Tooltip contract' },
+  'tooltip.duration-in': { tag: 'Tooltip contract' },
+  'tooltip.duration-out': { tag: 'Tooltip contract' },
+  'tooltip.scale-enter': { tag: 'Tooltip contract' },
 
-  // Modal's open/close choreography and backdrop — ADR-010 defines Modal as this exact pattern
+  // Modal's open/close choreography and backdrop — the Modal contract defines Modal as this exact pattern
   // ("flip to data-state=closing, wait the component's own close-duration token... each
   // supplying its own close-duration token"), so its tuned duration/scale-enter/overlay values
   // are this same decision's implementation detail, not a separate unreviewed gap.
-  'modal.duration-open': { tag: 'ADR-010' },
-  'modal.duration-close': { tag: 'ADR-010' },
-  'modal.scale-enter': { tag: 'ADR-010' },
+  'modal.duration-open': { tag: 'Modal contract' },
+  'modal.duration-close': { tag: 'Modal contract' },
+  'modal.scale-enter': { tag: 'Modal contract' },
   // The backdrop color itself is semantic.color.fill.overlay; only its opacity is Modal-local —
-  // see ADR-010's "Backdrop" note.
-  'modal.overlay-opacity': { tag: 'ADR-010' },
+  // see the Modal contract.
+  'modal.overlay-opacity': { tag: 'Modal contract' },
 
-  // SidePanel shares ADR-010 with Modal for the same open/close choreography reasoning.
-  'sidePanel.duration-open': { tag: 'ADR-010' },
-  'sidePanel.duration-close': { tag: 'ADR-010' },
-  // The bottom-edge shadow exists because ADR-005 puts SidePanel in the "gets a shadow" overlay
-  // category at all — this compound value is that policy's implementation detail for the one
-  // edge that needs its own separate shadow (the panel's leading edge).
-  'sidePanel.shadowBottom': { tag: 'ADR-005' },
+  // SidePanel shares the Modal contract with Modal for the same open/close choreography reasoning.
+  'sidePanel.duration-open': { tag: 'Modal contract' },
+  'sidePanel.duration-close': { tag: 'Modal contract' },
 
   // Accordion's chevron/height/content all transition on the same duration on purpose, so the
   // chevron finishes rotating exactly when the panel finishes expanding or collapsing — see
-  // ADR-016 (written to close this gap; no prior ADR covered Accordion's motion at all).
-  'accordion.duration-expand': { tag: 'ADR-016' },
-  'accordion.duration-collapse': { tag: 'ADR-016' },
-  'accordion.duration-chevron': { tag: 'ADR-016' },
+  // the Accordion contract (written to close this gap; no prior ADR covered Accordion's motion at all).
+  'accordion.duration-expand': { tag: 'Accordion contract' },
+  'accordion.duration-collapse': { tag: 'Accordion contract' },
+  'accordion.duration-chevron': { tag: 'Accordion contract' },
 
   // Input's one-off error shake (CSS keyframes) — tuned travel distance and second-phase timing
   // with no shared cross-component concept; see ADR-007's "Tuned one-off CSS motion" amendment.
@@ -162,8 +165,10 @@ type Flag = '✅' | '🚩' | '🆕';
 function getNode(dottedPath: string): any {
   let node: any = tokens;
   for (const key of dottedPath.split('.')) {
-    if (node && typeof node === 'object' && '$value' in node && typeof node.$value === 'object' && node.$value !== null) {
-      node = node.$value[key];
+    if (node && typeof node === 'object' && '$value' in node && node.$type === 'typography') {
+      const sub = node.$value[key];
+      // A literal sub-property ({ value, unit }) — wrap it with its DTCG type so callers can render it.
+      node = sub && typeof sub === 'object' ? { $value: sub, $type: 'dimension' } : sub;
       continue;
     }
     node = node?.[key];
@@ -190,14 +195,14 @@ function resolveValue(dottedPath: string): string {
     node = getNode(target);
     value = node.$value;
   }
-  return String(value); // fontWeight etc. store $value as a JSON number, not a string
+  return toCss(value, node.$type, { extensions: node.$extensions }); // DTCG 2025.10 value → its CSS
 }
 
 type Leaf = { path: string; value: unknown };
 
 function collectLeaves(node: any, prefix: string[]): Leaf[] {
   if (node === null || typeof node !== 'object') return [];
-  if ('$value' in node) return [{ path: prefix.join('.'), value: node.$value }];
+  if ('$value' in node) return [{ path: prefix.join('.'), value: isAlias(node.$value) ? node.$value : toCss(node.$value, node.$type, { extensions: node.$extensions }) }];
   const out: Leaf[] = [];
   for (const [key, child] of Object.entries(node)) {
     if (key.startsWith('$')) continue;
@@ -415,8 +420,8 @@ function primitiveKeyOf(value: unknown, category: 'fontWeight' | 'fontSize'): st
  * exact match — the row stays 🆕, never 🚩, whenever this path is used).
  */
 function nearestFontSizeKey(px: number): string {
-  const entries = Object.entries(tokens.primitive.fontSize as Record<string, { $value: string }>)
-    .map(([key, node]) => [key, parseInt(node.$value, 10)] as const);
+  const entries = Object.entries(tokens.primitive.fontSize as Record<string, { $value: unknown; $type: string }>)
+    .map(([key, node]) => [key, parseInt(toCss(node.$value, node.$type), 10)] as const);
   let best = entries[0];
   for (const entry of entries) {
     const [, bestPx] = best;

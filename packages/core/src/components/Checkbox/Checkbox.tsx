@@ -62,7 +62,7 @@ export function Checkbox({
         {/* custom visual control — styled via CSS sibling selector */}
         <span data-helix-part="checkbox-control" aria-hidden="true">
           <span data-helix-part="checkbox-indicator">
-            {/* Deliberate override of the ADR-017 stroke rule (2.6 at 12px): the checkmark is the
+            {/* Deliberate override of the ADR-014 stroke rule (2.6 at 12px): the checkmark is the
                 whole signal of the control, so it's drawn bolder (3 → 1.5px real). */}
             {indeterminate
               ? <Icon icon={IconMinus} size={12} stroke={3} />
@@ -73,7 +73,7 @@ export function Checkbox({
 
         <span data-helix-part="checkbox-text">
           {label}
-          {required && <span aria-hidden="true" style={{ color: 'var(--helix-color-text-danger)', marginLeft: 2 }}>*</span>}
+          {required && <span data-helix-part="checkbox-required" aria-hidden="true">*</span>}
         </span>
       </label>
 

@@ -21,8 +21,8 @@ const VISUALLY_HIDDEN: React.CSSProperties = {
 };
 
 /**
- * Select's field and interaction model (ADR-013) with the selected values as Chips inside the field —
- * see ADR-019. The combobox button owns real DOM focus; the chips' × buttons are the only other stops.
+ * Select's field and interaction model (the Menu contract) with the selected values as Chips inside the field —
+ * see the MultiSelect contract. The combobox button owns real DOM focus; the chips' × buttons are the only other stops.
  */
 export function MultiSelect({
   label,
@@ -45,8 +45,8 @@ export function MultiSelect({
   const uid    = React.useRef(`helix-multi-select-${++idCounter}`).current;
   const id     = idProp ?? uid;
   const menuId = `${id}-menu`;
-  const descId = description  ? `${id}-desc` : undefined;
-  const errId  = errorMessage ? `${id}-err`  : undefined;
+  const descId = description && !invalid ? `${id}-desc` : undefined;
+  const errId  = invalid && errorMessage ? `${id}-err`  : undefined;
   const describedby = [descId, errId].filter(Boolean).join(' ') || undefined;
 
   const isControlled = value !== undefined;
@@ -69,7 +69,7 @@ export function MultiSelect({
     onChange?.(next);
   };
 
-  // Toggle, don't close — several values can be picked in one go (ADR-019).
+  // Toggle, don't close — several values can be picked in one go (the MultiSelect contract).
   const toggle = (optionValue: string) => {
     setValues(current.includes(optionValue) ? current.filter(v => v !== optionValue) : [...current, optionValue]);
     triggerRef.current?.focus();
@@ -101,7 +101,7 @@ export function MultiSelect({
     setActiveValue(enabled[nextIndex]!.value);
   };
 
-  // Same hand-rolled roving model as Select's trigger (ADR-013); differences are Enter/Space toggling
+  // Same hand-rolled roving model as Select's trigger (the Menu contract); differences are Enter/Space toggling
   // without closing, and Backspace removing the last chip.
   const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
@@ -188,7 +188,7 @@ export function MultiSelect({
         style={hideLabel ? VISUALLY_HIDDEN : undefined}
       >
         {label}
-        {required && <span aria-hidden="true"> *</span>}
+        {required && <span data-helix-part="multi-select-required" aria-hidden="true"> *</span>}
       </label>
 
       <div
@@ -276,12 +276,12 @@ export function MultiSelect({
         )}
       </div>
 
-      {description && !errorMessage && (
+      {description && !invalid && (
         <span id={descId} data-helix-part="multi-select-description">
           {description}
         </span>
       )}
-      {errorMessage && (
+      {invalid && errorMessage && (
         <span id={errId} data-helix-part="multi-select-error" role="alert">
           {errorMessage}
         </span>

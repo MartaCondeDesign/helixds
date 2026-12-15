@@ -2,10 +2,11 @@
   "$schema": "../component.schema.json",
   "name":    "Tooltip",
   "version": "0.1.0",
-  "status":  "beta",
+  "status":  "stable",
 
   "purpose": "Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text.",
   "import": "import { Tooltip } from '@helixds/react';",
+  "archetype": "overlays",
 
   "neverUseFor": [
     "Interactive content (links, buttons) inside the popup — use Popover/Menu instead; Tooltip is read-only text",
@@ -13,7 +14,7 @@
     "Long-form help text or instructions — keep it to a short phrase; use a Popover or inline description for anything longer"
   ],
 
-  "rationale": "Tooltip is a read-only text label shown on hover or focus and linked through aria-describedby (ADR-008), with auto-placement handled by ADR-009 and a 240px max width. It's one of the floating surfaces allowed a shadow (ADR-005), and it can never be the only way to learn required information.",
+  "rationale": "Tooltip is a read-only text label shown on hover or focus and linked through aria-describedby, with a 240px max width. It is hand-rolled on the WAI-ARIA tooltip pattern with no external library: Radix or Floating UI were rejected because a short description label doesn't justify a positioning dependency. Show and hide are pure CSS (:hover and :focus-within, after a short show delay, hiding at once), so there's no mouseenter/mouseleave state to get wrong; the only JS is the Escape handler and placement. The content renders inline next to its trigger, with no portal, so an overflow: hidden ancestor can still clip it. placement is a preference, not a guarantee: on mount, resize and any scroll (capture phase), Tooltip measures the trigger and the content, which is always laid out with visibility: hidden so it can be measured, flips to the opposite side when the preferred one would come within 8px of the viewport edge, and clamps the cross axis to stay on screen. It never switches axis (a top tooltip with no room above or below won't fall back to left or right), a gap accepted for short labels. It's one of the floating surfaces allowed a shadow, and it can never be the only way to learn required information.",
 
   "governance": {
     "mayExtendLocally": [
@@ -42,7 +43,7 @@
   "props": [
     { "name": "label",     "type": "string",  "required": true, "description": "The tooltip's text content — short, plain text only, no interactive content." },
     { "name": "children",  "type": "React.ReactElement", "required": true, "description": "The trigger — whatever the tooltip describes (an icon, an avatar, an icon-only button)." },
-    { "name": "placement", "type": "'top' | 'bottom' | 'left' | 'right'", "default": "top", "description": "Preferred side of the trigger. Tooltip auto-flips to the opposite side (and clamps sideways) on its own if the preferred side would clip the viewport — this is a starting preference, not a guarantee (see ADR-009, amending ADR-008)." },
+    { "name": "placement", "type": "'top' | 'bottom' | 'left' | 'right'", "default": "top", "description": "Preferred side of the trigger. Tooltip auto-flips to the opposite side (and clamps sideways) on its own if the preferred side would clip the viewport — this is a starting preference, not a guarantee (see rationale)." },
     { "name": "expanded",  "type": "boolean | undefined", "description": "Forces the content visible regardless of hover/focus — for a controlled/always-shown case. Leave unset for the normal hover/focus-driven behavior." },
     { "name": "className", "type": "string | undefined", "description": "Additional className for the root." }
   ],
@@ -128,10 +129,41 @@
   },
 
   "figma": {
+    "triggers": ["IconButton", "Button", "Avatar"],
     "states": ["default"],
     "properties": [
-      { "name": "label", "type": "TEXT", "codeProp": "label" }
+      { "name": "label", "type": "TEXT", "codeProp": "label" },
+      {
+        "name": "children",
+        "type": "INSTANCE_SWAP",
+        "codeProp": "children",
+        "description": "The trigger slot: any component (IconButton by default)."
+      },
+      { "name": "placement", "type": "VARIANT", "values": ["top", "bottom", "left", "right"], "codeProp": "placement" },
+      { "name": "expanded", "type": "VARIANT", "values": ["false", "true"], "codeProp": "expanded" }
     ],
-    "structure": "The bubble only (tooltip-content): fill/inverse, text/inverse Caption / Regular, 4/8 padding, radius/s, shadow / s, max-width 240 (wraps). No arrow, no placement variant — it looks the same on every side; placement is runtime (ADR-009)."
+    "structure": "tooltip-root (auto layout,  4px = spacing/component/xs) > tooltip-trigger (children slot) + tooltip-content (the bubble: fill/inverse,  Caption / Regular,  radius/s,  shadow / s) on the placement side. No arrow,  like code.",
+    "variantCombinations": "5 variants (2026-10-21,  owner-approved): placement top/bottom/left/right with expanded=true,  plus expanded=false once (the trigger alone).",
+    "propertyMap": {
+      "children": {
+        "codeType": "React.ReactElement",
+        "figma": [{"name": "children", "type": "INSTANCE_SWAP"}],
+        "approved": "2026-10-21",
+        "reason": "the trigger is a slot: an INSTANCE_SWAP lets the designer put any component under the tooltip (owner's request)"
+      },
+      "expanded": {
+        "codeType": "boolean | undefined",
+        "figma": [{"name": "expanded", "type": "VARIANT", "values": ["false", "true"]}],
+        "approved": "2026-10-21",
+        "reason": "unlike the other overlays,  a tooltip is drawn next to its trigger,  so showing or hiding it is a real look (owner's request)"
+      }
+    },
+    "stories": {
+      "Default": "default",
+      "Placements": "layout",
+      "OnAvatar": "layout",
+      "AlwaysExpanded": "expanded=true",
+      "KeyboardFocus": {"figma": "expanded=true", "reason": "keyboard focus on the trigger shows the tooltip; the trigger draws its own focus"}
+    }
   }
 }

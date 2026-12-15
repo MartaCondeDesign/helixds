@@ -1,15 +1,15 @@
-#!/usr/bin/env tsx
 /**
  * @helixds/mcp — Helix as native tools for AI agents (Claude Code, Cursor, …) over the Model Context
  * Protocol, instead of shelling out to `pnpm helix …` or reading Markdown.
  *
- * Every tool reads the same sources as the CLI (scripts/helix-query-lib.ts) and the linter
- * (@helixds/eslint-plugin) — no second copy of the documentation. Start: `pnpm helix:mcp` (stdio).
+ * Every tool reads the same sources as the CLI (./query-lib.ts) and the linter (@helixds/eslint-plugin) —
+ * no second copy of the documentation. In this repo: `pnpm helix:mcp` (stdio). In an app with @helixds/react
+ * installed: `npx @helixds/mcp` — it reads the installed packages instead (./sources.ts).
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { getComponent, getPattern, listComponents, searchTokens } from '../../../scripts/helix-query-lib.ts';
+import { getArchetype, getComponent, getPattern, listArchetypes, listComponents, searchTokens } from './query-lib.ts';
 import { validateSnippet } from './validate.ts';
 
 // Sent to the client when it connects; Claude Code and other clients put it in the agent's context. Evals
@@ -37,7 +37,7 @@ server.registerTool('helix_list_components', {
 
 server.registerTool('helix_get_contract', {
   title: 'Get a Helix component contract',
-  description: 'The full contract of one Helix component: the exact import line (always from @helixds/react), props (exact names, types, defaults), accessibility (role, keyboard, WCAG), rationale, neverUseFor anti-patterns and governance boundaries (what you may extend locally vs. must escalate). Read it before using a component.',
+  description: 'The full contract of one Helix component: the exact import line (always from @helixds/react), props (exact names, types, defaults), accessibility (role, keyboard, WCAG), rationale, neverUseFor anti-patterns, governance boundaries (what you may extend locally vs. must escalate) and dependencies (what it uses, what uses it, and impact: every component a change to it reaches). Read it before using or changing a component.',
   inputSchema: { name: z.string().describe('Component name, e.g. "Button" (case-insensitive)') },
   annotations: readOnly,
 }, async ({ name }) => {
@@ -82,7 +82,7 @@ server.registerTool('helix_search_tokens', {
 
 server.registerTool('helix_validate_snippet', {
   title: 'Validate a JSX snippet against Helix',
-  description: 'Check JSX/TSX before writing it to a file: wrong import paths (@helixds/react → @helixds/react), anti-synonym props (onPress → onClick), raw colors, native controls, plus layout/icon/inline-style advisories. Returns each problem, a fixedCode with the safe fixes applied, and what is left to fix by hand.',
+  description: 'Check JSX/TSX before writing it to a file: wrong import paths (@helixds/react → @helixds/react), anti-synonym props (onPress → onClick), raw colors, native controls, plus a type-check against the real Helix source (invented props, missing required props, wrong handler signatures), plus layout/icon/inline-style advisories. Returns each problem, a fixedCode with the safe fixes applied, compileErrors, and what is left to fix by hand — valid is true only when lint and the type-check both pass.',
   inputSchema: { code: z.string().describe('The JSX/TSX code to check (a full module or a fragment with its imports)') },
   annotations: readOnly,
 }, async ({ code }) => json(await validateSnippet(code)));
@@ -95,6 +95,16 @@ server.registerTool('helix_get_pattern', {
 }, async ({ name }) => {
   const pattern = getPattern(name);
   return pattern ? json(pattern) : error(`No pattern named "${name}".`);
+});
+
+server.registerTool('helix_get_archetype', {
+  title: 'Choose between similar Helix components',
+  description: 'Which component of a family fits the problem — e.g. Modal vs SidePanel vs Tooltip, Toast vs Badge, RadioGroup vs Select vs SegmentedControl, Button vs NavItem. Pass the family ("overlays", "feedback-status", "form-selection", "actions-navigation", "text-input", "data-display", "layout", "foundation") or the component you were about to use ("Tooltip"). Returns the family\'s decision tree, comparison table and "don\'t use X, use Y" rules, each tagged with its evidence, plus the names contracts cite that Helix doesn\'t have (gaps — never import those). Call it before picking a component when several could fit.',
+  inputSchema: { name: z.string().describe('An archetype ("overlays") or a component name ("Tooltip")') },
+  annotations: readOnly,
+}, async ({ name }) => {
+  const archetype = getArchetype(name);
+  return archetype ? json(archetype) : error(`No archetype or component named "${name}". Archetypes: ${listArchetypes().map(a => a.archetype).join(', ')}.`);
 });
 
 await server.connect(new StdioServerTransport());

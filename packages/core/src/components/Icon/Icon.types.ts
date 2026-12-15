@@ -27,7 +27,7 @@ export interface IconProps {
   size?: IconSize;
   /**
    * Stroke width applied to the icon path (24×24 viewBox units). Default: derived automatically
-   * from `size` by the icon stroke rule (ADR-017, `ICON_STROKE_PX_BY_SIZE` in iconStroke.ts) —
+   * from `size` by the icon stroke rule (ADR-014, `ICON_STROKE_PX_BY_SIZE` in iconStroke.ts) —
    * a real on-screen line of 1.3px at 12 rising to 2.8px at 40. Tabler's viewBox stays fixed at
    * 24×24, so a flat stroke value would get thinner on screen as `size` drops. Don't pass it to
    * fix a "too thin" icon — change the rule instead. Pass explicitly only for a deliberate

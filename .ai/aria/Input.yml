@@ -22,6 +22,11 @@
   - /placeholder: you@example.com
   - text: ana@helix.dev
 
+# Loading
+- text: Username
+- textbox "Username" [disabled]: marta
+- paragraph: Checking that the name is free…
+
 # Login Form Pattern
 - heading "Sign in" [level=2]
 - text: Email
@@ -38,17 +43,6 @@
 # Search Input
 - text: Search
 - searchbox "Search"
-
-# Sizes
-- text: Small
-- textbox "Small":
-  - /placeholder: size=s
-- text: Medium
-- textbox "Medium":
-  - /placeholder: size=m (default)
-- text: Large
-- textbox "Large":
-  - /placeholder: size=l
 
 # With Description
 - text: Password

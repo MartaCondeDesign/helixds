@@ -8,7 +8,13 @@ const meta: Meta<typeof PageHeader> = {
   component:  PageHeader,
   tags:      ['autodocs'],
   parameters: createComponentDocsParameters(PageHeaderDoc),
-  args: { label: 'Team', level: 1 },
+  // Figma's order: the props that are Figma variants first, then the rest (each group in code order)
+  args: {
+    level: 1,
+    label: 'Team',
+    description: undefined,
+    actions: undefined,
+  },
   argTypes: {
     level: {
       control: 'select',
@@ -28,10 +34,10 @@ export const Default: Story = {
 };
 
 export const WithActions: Story = {
-  render: () => (
+  args: { description: 'Manage members and their access to the Helix workspace.' },
+  render: (args) => (
     <PageHeader
-      label="Team"
-      description="Manage members and their access to the Helix workspace."
+      {...args}
       actions={
         <>
           <Badge variant="success" label="+2 this month" />

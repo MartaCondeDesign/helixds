@@ -2,10 +2,11 @@
   "$schema": "../component.schema.json",
   "name":    "TopBar",
   "version": "1.0.0",
-  "status":  "beta",
+  "status":  "stable",
 
   "purpose": "The fixed-height chrome bar at the top of a page — search, quick actions, and the current user, always in the same place.",
   "import": "import { TopBar } from '@helixds/react';",
+  "archetype": "layout",
 
   "neverUseFor": [
     "The page title — use PageHeader inside the main content area instead",
@@ -34,6 +35,7 @@
 
   "anatomy": [
     { "part": "topbar-root",  "element": "header", "description": "Root — always a native <header>, fixed height." },
+    { "part": "topbar-menu",  "element": "div",    "description": "Wraps the menu IconButton (IconMenu2, ghost, m) that opens/closes the collapsed SideNav. Rendered only inside an AppShell that has a sidenav, and only shown below 768px of the shell's width — see AppShell's sidenavExpanded. Not a prop: the AppShell provides it.", "optional": true },
     { "part": "topbar-start", "element": "div",    "description": "Leading slot — typically a search Input.", "optional": true },
     { "part": "topbar-end",   "element": "div",    "description": "Trailing slot — typically IconButtons (notifications, help, quick actions). The current user lives in SideNav's footer, not here.", "optional": true }
   ],
@@ -113,11 +115,15 @@
   },
 
   "figma": {
+    "childProps": {"start": [{"component": "Input", "property": null, "note": "e.g. the search field"}], "end": [{"component": "IconButton", "property": null, "note": "the icon actions"}]},
     "states": ["default"],
     "properties": [
       { "name": "start", "type": "BOOLEAN", "codeProp": "start", "description": "Show/hide the start slot (search Input, size m; the slot is capped at 320px like max-width in code)." },
       { "name": "end", "type": "BOOLEAN", "codeProp": "end", "description": "Show/hide the end slot (ghost IconButtons, size m, 4px apart). The slots sit at both ends (SPACE_BETWEEN = margin-left: auto)." }
     ],
-    "structure": "No variants — a single component. Every control in the row is size m (same-row-sizing.md)."
+    "structure": "No variants — a single component. Every control in the row is size m (same-row-sizing.md).",
+    "stories": {
+      "Default": "start=true, end=true"
+    }
   }
 }

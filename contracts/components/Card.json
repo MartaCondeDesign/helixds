@@ -6,10 +6,11 @@
 
   "purpose": "Groups related content in a visually distinct, flat surface — a dashboard widget, a settings group, a gallery tile.",
   "import": "import { Card } from '@helixds/react';",
+  "archetype": "data-display",
 
   "neverUseFor": [
     "Dense lists or table rows — never Card-wrap individual list items, use Table or List/Item edge-to-edge instead",
-    "Modal or dialog surfaces — use Dialog, which needs its own focus-trap/portal behavior",
+    "Modal or dialog surfaces — use Modal, which needs its own focus-trap/portal behavior",
     "Page-level layout structure — use AppShell for the page shell; Card is a content container, not a layout primitive"
   ],
 
@@ -33,7 +34,7 @@
   },
 
   "anatomy": [
-    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-005; Helix is a flat design, shadow is reserved for overlay surfaces (Dialog, Tooltip, Popover, Menu)." },
+    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-005; Helix is a flat design, shadow is reserved for overlay surfaces (Modal, Tooltip, Popover, Menu)." },
     { "part": "card-header", "element": "div", "description": "Optional header row for a title and trailing actions.", "optional": true },
     { "part": "card-body",   "element": "div", "description": "Wraps the card's main content." }
   ],
@@ -69,7 +70,7 @@
       "contrast": {
         "card-body": {
           "light": "4.75:1 — #64748b on #ffffff",
-          "dark": "5.58:1 — #8391a7 on #0f172a"
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
         "card-header": {
           "light": "17.85:1 — #0f172a on #ffffff",
@@ -108,11 +109,18 @@
 
   "figma": {
     "states": ["default"],
+    "propertyMap": {
+      "header": { "codeType": "React.ReactNode | undefined", "figma": [{ "name": "showHeader", "type": "BOOLEAN" }, { "name": "headerText", "type": "TEXT" }], "approved": "2026-10-21", "reason": "header is a free slot in code (no Storybook control): Figma has no property named header — showHeader shows the title row, headerText is its text" }
+    },
     "properties": [
       { "name": "padding", "type": "VARIANT", "values": ["default", "none"], "codeProp": "padding", "description": "none: the body goes edge to edge (root has no top padding; a header keeps its own 24px top)." },
-      { "name": "header", "type": "BOOLEAN", "codeProp": "header", "description": "Show/hide part (show-hide-parts.md): the title row. With padding=default the 24px top lives on the root, the header carries only its 8px bottom, so toggling it never moves the body." },
-      { "name": "header text", "type": "TEXT", "codeProp": "header" },
-      { "name": "content", "type": "TEXT", "codeProp": "children" }
-    ]
+      { "name": "showHeader", "type": "BOOLEAN", "codeProp": "header", "description": "Show/hide part (show-hide-parts.md): the title row. With padding=default the 24px top lives on the root, the header carries only its 8px bottom, so toggling it never moves the body." },
+      { "name": "headerText", "type": "TEXT", "codeProp": "header" },
+      { "name": "children", "type": "TEXT", "codeProp": "children" }
+    ],
+    "stories": {
+      "Default": "default",
+      "CardGrid": "layout"
+    }
   }
 }

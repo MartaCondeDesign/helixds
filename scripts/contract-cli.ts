@@ -42,6 +42,9 @@ const contract = {
   status: 'draft',
 
   purpose: `TODO: one sentence — what ${name} is for, written from the user's perspective.`,
+  // The family it belongs to (schema enum) — pnpm verify:archetypes fails until it's one of them, and if the
+  // family has a playbook (.ai/maps/archetypes/), the new component must be added to its decision tree.
+  archetype: 'TODO: overlays | feedback-status | form-selection | actions-navigation | text-input | data-display | layout | foundation',
 
   neverUseFor: ['TODO: an anti-pattern this component must never be used for'],
 

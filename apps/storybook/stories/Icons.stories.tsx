@@ -124,7 +124,7 @@ function IconBrowser() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 'var(--helix-spacing-s)', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 'var(--helix-spacing-s)', alignItems: 'center', marginBottom: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 360 }}>
           <input
             type="search"
@@ -133,7 +133,7 @@ function IconBrowser() {
             placeholder={`Search ${ICONS.length} icons…`}
             autoFocus
             style={{
-              width: '100%', boxSizing: 'border-box', padding: 'var(--helix-spacing-xs) var(--helix-spacing-s) var(--helix-spacing-xs) 36px',
+              width: '100%', boxSizing: 'border-box', padding: 'var(--helix-spacing-xs) var(--helix-spacing-s) var(--helix-spacing-xs) calc(var(--helix-spacing-l) + var(--helix-spacing-s))',
               fontSize: 14, border: '1px solid var(--helix-color-border-neutral)',
               borderRadius: 8, background: 'var(--helix-color-fill-surface)',
               color: 'var(--helix-color-text-neutral)', outline: 'none',
@@ -194,7 +194,7 @@ function IconBrowser() {
               }
             }}
           >
-            {/* Raw Tabler render, so apply Icon's ADR-017 stroke rule by hand (28/36/40 are rungs of the rule too) */}
+            {/* Raw Tabler render, so apply Icon's ADR-014 stroke rule by hand (28/36/40 are rungs of the rule too) */}
             <IconComp size={size} stroke={iconStrokeForSize(size)} />
             <span style={{
               fontSize: 10, fontFamily: 'monospace', color: 'inherit',
@@ -220,7 +220,7 @@ export const Browse: Story = {
 \`\`\`tsx
 import { Icon } from '@helixds/react';
 import { IconBolt } from '@tabler/icons-react';
-<Icon icon={IconBolt} size={20} /> // stroke comes from the ADR-017 rule
+<Icon icon={IconBolt} size={20} /> // stroke comes from the ADR-014 rule
 \`\`\`
         `,
       },

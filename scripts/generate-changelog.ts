@@ -8,7 +8,8 @@
  * hook did: 108 of the first 273 commits). It is rebuilt instead on `pnpm install`, when Storybook starts
  * or builds, and after every commit (.husky/post-commit), so the page is always current. Run by hand:
  * pnpm docs:changelog. The tracked CHANGELOG.md (--md, see the bottom of this file) is different: the
- * same hook amends it into each commit, so it never needs its own commit either.
+ * same hook amends it into each commit, so it never needs its own commit either; a PR merged on GitHub gets
+ * its entry from .github/workflows/changelog.yml (--pr), committed to the PR branch before the squash merge.
  *
  * Each commit also gets a `bump` classification (major/minor/patch — always one of the three, no
  * fallback "other" bucket) — a KEYWORD HEURISTIC on the commit subject, not a real semver signal.
@@ -25,6 +26,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import { squashedChanges } from './changelog-lib';
 
 const root    = path.resolve(import.meta.dirname, '..');
 const outPath = path.join(root, '.ai/maps/changelog.json');
@@ -89,22 +91,36 @@ function getGithubRepoUrl(): string | null {
 // %x1f asks git itself to insert the ASCII unit-separator byte (0x1F) — resolved by git, not the
 // shell, so there's no shell-escaping risk from embedding a raw control character in the command.
 const FIELD_SEP = '%x1f';
-const format = ['%H', '%ad', '%s', '%an'].join(FIELD_SEP);
+// %b (the body) can span lines, so each commit ends with the record separator %x1e instead of a newline.
+const format = ['%H', '%ad', '%s', '%an', '%b'].join(FIELD_SEP) + '%x1e';
+
+// --pr <number> --pr-title "<title>" [--base origin/main]: CHANGELOG.md as it will read once this pull
+// request is squash-merged — the base branch's history plus one entry for the PR (its title, the commits
+// it carries, a link to it). .github/workflows/changelog.yml runs it on every PR and commits the file to the
+// PR's own branch, so the squash merge carries its entry into main with no commit of its own.
+const argValue = (flag: string) => (process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : undefined);
+const prNumber = argValue('--pr');
+const prTitle = argValue('--pr-title');
+const base = argValue('--base') ?? 'origin/main';
+if (prNumber && (!/^\d+$/.test(prNumber) || !prTitle)) {
+  console.error('--pr needs a PR number and --pr-title "<title>"');
+  process.exit(1);
+}
 
 const raw = execSync(
-  'git log --pretty=format:' + format + ' --date=format:%Y-%m-%d',
-  { cwd: root, encoding: 'utf-8', maxBuffer: 1024 * 1024 * 16 },
+  'git log --pretty=format:' + format + ' --date=format:%Y-%m-%d' + (prNumber ? ` ${base}` : ''),
+  { cwd: root, encoding: 'utf-8', maxBuffer: 1024 * 1024 * 64 },
 ).trim();
 
-type Commit = { hash: string; subject: string; author: string; bump: Bump };
+type Commit = { hash: string; subject: string; author: string; bump: Bump; changes?: string[] };
 type Day = { date: string; commits: Commit[] };
 
 const days: Day[] = [];
 const byDate = new Map<string, Commit[]>();
 
 if (raw.length > 0) {
-  for (const line of raw.split('\n')) {
-    const [hash, date, subject, author] = line.split('\x1f');
+  for (const record of raw.split('\x1e')) {
+    const [hash, date, subject, author, body = ''] = record.replace(/^\n/, '').split('\x1f');
     if (!hash || !date || !subject) continue;
     // Bookkeeping commits from the old auto-commit hook — not changes anyone made.
     if (subject.startsWith('Regenerate changelog')) continue;
@@ -117,8 +133,24 @@ if (raw.length > 0) {
       subject,
       author: author ?? 'unknown',
       bump: classify(subject),
+      ...(squashedChanges(body).length ? { changes: squashedChanges(body) } : {}),
     });
   }
+}
+
+if (prNumber && prTitle) {
+  // The PR's own commits, minus merges of the base and this workflow's bookkeeping commits.
+  const carried = execSync(`git log --no-merges --format=%s ${base}..HEAD`, { cwd: root, encoding: 'utf-8' })
+    .split('\n').map(s => s.trim())
+    .filter(s => s && !s.startsWith('Update CHANGELOG.md for #') && !s.startsWith('Regenerate changelog'))
+    .reverse();
+  const today = new Date().toISOString().slice(0, 10);
+  const entry: Commit = {
+    hash: `#${prNumber}`, subject: `${prTitle} (#${prNumber})`, author: 'pull request', bump: classify(prTitle),
+    ...(carried.length ? { changes: carried } : {}),
+  };
+  if (days[0]?.date === today) days[0].commits.unshift(entry);
+  else days.unshift({ date: today, commits: [entry] });
 }
 
 const allCommits = days.flatMap(d => d.commits);
@@ -144,9 +176,10 @@ const strip = (s: string) => s.replace(/"generatedAt": "[^"]*",\n/, '');
 const changed = prevJson === null || strip(prevJson) !== strip(nextJson);
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, nextJson);
+// In --pr mode only CHANGELOG.md is the point; the local JSON keeps describing the real git log.
+if (!prNumber) fs.writeFileSync(outPath, nextJson);
 
-console.log(
+if (!prNumber) console.log(
   changed
     ? '✅ .ai/maps/changelog.json regenerated — ' + changelog.commitCount + ' commits across ' + days.length + ' day(s)'
     : '✅ .ai/maps/changelog.json already matches — ' + changelog.commitCount + ' commits across ' + days.length + ' day(s)',
@@ -166,8 +199,9 @@ if (process.argv.includes('--md')) {
   const pendingHash = process.argv.includes('--head-pending') ? days[0]?.commits[0]?.hash : undefined;
   const link = (c: Commit) =>
     c.hash === pendingHash ? 'latest commit'
+    : c.hash.startsWith('#') ? (changelog.repoUrl ? `[${c.hash}](${changelog.repoUrl}/pull/${c.hash.slice(1)})` : c.hash)
     : changelog.repoUrl ? `[\`${c.hash}\`](${changelog.repoUrl}/commit/${c.hash})` : `\`${c.hash}\``;
-  const line = (d: Day, c: Commit) => `- ${d.date} — ${c.subject} (${link(c)})`;
+  const line = (d: Day, c: Commit) => [`- ${d.date} — ${c.subject} (${link(c)})`, ...(c.changes ?? []).map(change => `  - ${change}`)].join('\n');
   const section = (title: string, bump: Bump) => {
     const lines = days.flatMap(d => d.commits.filter(c => c.bump === bump).map(c => line(d, c)));
     return lines.length ? [`### ${title}`, '', ...lines, ''] : [];
@@ -175,7 +209,7 @@ if (process.argv.includes('--md')) {
   const md = [
     '# Changelog',
     '',
-    '<!-- Generated by scripts/generate-changelog.ts --md from git log — do not hand-edit. Updated automatically on every commit (.husky/post-commit). -->',
+    '<!-- Generated by scripts/generate-changelog.ts --md from git log — do not hand-edit. Updated automatically on every commit (.husky/post-commit) and on every pull request (.github/workflows/changelog.yml). -->',
     '',
     'All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed',
     'split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.',

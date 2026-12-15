@@ -26,8 +26,8 @@ Rationale:
 
 **Scope limit:** this decision covers components that have a native HTML equivalent. Components with
 **no native equivalent** — Dialog, Popover, Menu, Combobox, Tooltip, and similar — are out of scope here.
-Hand-rolling keyboard/focus/ARIA for those patterns is high-risk; each one needs its own ADR and an
-explicit primitive choice (Radix or otherwise) before implementation.
+Hand-rolling keyboard/focus/ARIA for those patterns is high-risk; each one needs
+its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation (owner's decision 2026-12-05: no per-component ADRs; component decisions live in contracts).
 
 `Button` no longer depends on `@radix-ui/react-slot`; it always renders a real `<button>`. The polymorphic
 `asChild` prop (rendering Button as a link via Radix Slot) was removed — link-styled controls should use a
@@ -39,7 +39,7 @@ plain `<a>` styled separately rather than a native-element wrapper trying to ren
 - **Positive:** full control over markup — no fighting a library's DOM structure to attach `data-helix-part`.
 - **Negative:** ARIA correctness for every component is entirely the DS team's responsibility — no upstream WAI-ARIA-pattern guarantee.
 - **Negative:** each new component needs someone who knows the relevant ARIA pattern; mistakes ship silently unless caught in review or accessibility testing.
-- **Mitigation:** accessibility review (manual + automated, e.g. axe) is required before any component contract is marked stable. Non-native-equivalent components require their own ADR and primitive choice before implementation.
+- **Mitigation:** accessibility review (manual + automated, e.g. axe) is required before any component contract is marked stable. Non-native-equivalent components require its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation.
 
 ## Contracts affected
 

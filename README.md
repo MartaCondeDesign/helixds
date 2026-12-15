@@ -7,13 +7,15 @@
 Explicit per-component contracts, script-verified tokens, and a canonical prop vocabulary — built so humans *and* agents generate the same consistent UI on the first try.
 
 <!-- helix:badge-components:start -->
-![Components](https://img.shields.io/badge/components-33-6366f1)
+![Components](https://img.shields.io/badge/components-37-6366f1)
 <!-- helix:badge-components:end -->
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-strict-3178C6?logo=typescript&logoColor=white)
 ![AI-ready](https://img.shields.io/badge/AI--ready-contracts%20%2B%20evals-000000)
+[![npm](https://img.shields.io/npm/v/@helixds/react?label=%40helixds%2Freact&color=cb3837&logo=npm)](https://www.npmjs.com/package/@helixds/react)
+[![Storybook](https://img.shields.io/badge/storybook-live-ff4785?logo=storybook&logoColor=white)](https://martacondedesign.github.io/helixds/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 <br>
@@ -21,6 +23,10 @@ Explicit per-component contracts, script-verified tokens, and a canonical prop v
 <img src="docs/assets/dashboard-hero.png" alt="A dashboard built entirely from Helix components — StatCard, Table, Badge, Switch" width="820">
 
 <sub>Everything in this screenshot is Helix: <code>AppShell</code>, <code>SideNav</code>, <code>StatCard</code>, <code>Table</code>, <code>Badge</code>, <code>Switch</code> — zero hand-written layout <code>&lt;div&gt;</code>s.</sub>
+
+<br><br>
+
+**[Storybook](https://martacondedesign.github.io/helixds/)** · **[Figma](https://www.figma.com/community/file/1694774234251657372/ai-ready-design-system-helix)** · **[Getting started](docs/getting-started.md)** · **[Contributing](CONTRIBUTING.md)**
 
 </div>
 
@@ -36,44 +42,56 @@ Helix is a design system built directly on **native HTML elements** — no primi
 
 ## Getting started
 
-Helix isn't published to npm yet — `packages/*` are `private: true` while the component API stabilizes. Today, using it means working from a clone:
+Requires React 19 and Tailwind CSS v4 in your app.
+
+```bash
+npm install @helixds/react @helixds/tokens @tabler/icons-react
+```
+
+```css
+/* the CSS file Tailwind processes — replaces @import "tailwindcss"; */
+@import "@helixds/react/globals.css";
+```
+
+```tsx
+import { Button } from '@helixds/react';
+
+<Button variant="primary" onClick={save}>Save</Button>
+```
+
+Dark mode follows the operating system, or set `data-theme="dark"` / `"light"` on `<html>`. The full guide —
+setup, dark mode, lint — is [docs/getting-started.md](docs/getting-started.md); every component is in the
+[Storybook](https://martacondedesign.github.io/helixds/).
+
+### Using it with an AI agent
+
+Copy `node_modules/@helixds/react/AGENTS.md` to your project root, and connect the Helix MCP server so the
+agent reads contracts and validates its code instead of guessing props:
+
+```json
+{ "mcpServers": { "helix": { "command": "npx", "args": ["-y", "@helixds/mcp"] } } }
+```
+
+For the full guardrails (hooks that make the agent read a contract before writing, lint after writing and ask
+before patching Helix), run `pnpm setup:ai <path-to-your-app>` from a clone of this repo. Claude Code, Cursor,
+Codex and Gemini CLI are supported — details in [AGENTS.md](AGENTS.md).
+
+### Working on Helix itself
 
 ```bash
 git clone https://github.com/MartaCondeDesign/helixds.git
 cd helixds
 pnpm install
-pnpm sb          # browse every component in Storybook → http://localhost:6006
+pnpm sb          # Storybook → http://localhost:6006
 ```
 
-Building an app inside this same pnpm workspace? Add Helix as a workspace dependency:
-
-```json
-// your-app/package.json
-"dependencies": {
-  "@helixds/react": "workspace:*",
-  "@helixds/tokens": "workspace:*"
-}
-```
-
-```tsx
-// app/layout.tsx or main.tsx
-import '@helixds/tokens/helix.css';   // CSS custom properties
-import '@helixds/react/globals.css';   // Tailwind base + component styles
-```
-
-To get an AI agent (Claude, Cursor, Copilot...) working in that app up to speed on Helix's rules from the start:
-
-```bash
-pnpm setup:ai <path-to-your-app>
-```
-
-Copies `AGENTS.md` into your project (never overwriting one you've hand-edited — it flags the conflict instead of clobbering it) and drops a pointer file for `.cursor/` or `.github/` if those folders already exist. Full detail in [AGENTS.md](AGENTS.md).
+Then read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Everything it includes
 
 | | |
 |---|---|
-| 🧩 **<!--helix:count-->33<!--/helix:count--> components** | <!--helix:core-count-->29<!--/helix:core-count--> content components (Button, Input, Select, Badge, Checkbox, Chip, RadioGroup, Switch, Textarea, Card, Avatar, IconButton, Table...) + <!--helix:layout-count-->4<!--/helix:layout-count--> layout components (AppShell, PageHeader, SideNav, TopBar) |
+| 🧩 **<!--helix:count-->37<!--/helix:count--> components** | <!--helix:core-count-->33<!--/helix:core-count--> content components (Button, Input, Select, Badge, Checkbox, Chip, RadioGroup, Switch, Textarea, Card, Avatar, IconButton, Table...) + <!--helix:layout-count-->4<!--/helix:layout-count--> layout components (AppShell, PageHeader, SideNav, TopBar) |
 | 🎨 **DTCG tokens** | `tokens.json` → CSS variables + TS constants, with documented, audited exceptions (`pnpm docs:token-exceptions`) |
 | 📐 **No-`<div>` layout** | Every page composition goes through a layout component — never hand-written `display:flex` |
 | 📄 **Contract before code** | Every new component starts as a `.json` in `contracts/`; Figma is reference only, the contract wins |
@@ -110,7 +128,7 @@ pnpm eval:run               # LLM code-generation evals
 ## Repo structure
 
 - **`packages/tokens`** — DTCG tokens compiled to CSS and TS. [ADR-002](docs/ADR/ADR-002-token-strategy.md)
-- **`packages/core`** — the <!--helix:count-->33<!--/helix:count--> React components.
+- **`packages/core`** — the <!--helix:count-->37<!--/helix:count--> React components.
 - **`packages/storybook-addon-tokens`** — Storybook addon for inspecting tokens.
 - **`apps/storybook`** — stories per component and per pattern.
 - **`contracts/`** — one `.json` per component; `manifest.json` is the generated index of all of them.
@@ -128,11 +146,19 @@ pnpm eval:run               # LLM code-generation evals
 5. Canonical prop vocabulary lives in `.ai/maps/prop-map.md`; synonyms aren't allowed.
 6. New component → contract first, at `contracts/components/{Name}.json`, then the code.
 
-Full detail in [CLAUDE.md](CLAUDE.md) — to contribute to Helix itself, see [contributor-ai/CONTRIBUTOR.md](contributor-ai/CONTRIBUTOR.md).
+Full detail in [CLAUDE.md](CLAUDE.md).
+
+## Contributing
+
+Issues and pull requests are welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md) (proposals for tokens and components go through an issue first). Agents working on Helix itself read [contributor-ai/CONTRIBUTOR.md](contributor-ai/CONTRIBUTOR.md). Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
 Found a vulnerability? Please don't open a public issue — see [SECURITY.md](SECURITY.md) for how to report it privately.
+
+## Support
+
+If Helix is useful to you, a ⭐ on the repo helps other people find it. Questions and ideas are welcome in [Discussions](https://github.com/MartaCondeDesign/helixds/discussions); bugs go in [Issues](https://github.com/MartaCondeDesign/helixds/issues).
 
 ## License
 

@@ -54,6 +54,9 @@
     "content": "children",
     "body": "children",
     "slot": "children",
+    "items": "options",
+    "choices": "options",
+    "list": "options",
     "block": "fullWidth",
     "fluid": "fullWidth",
     "stretch": "fullWidth",
@@ -104,15 +107,29 @@
       "disabled",
       "className"
     ],
+    "Alert": [
+      "variant",
+      "label",
+      "description",
+      "dismissible",
+      "onDismiss",
+      "primaryActionLabel",
+      "onPrimaryAction",
+      "className"
+    ],
     "AppShell": [
       "sidenav",
       "topbar",
       "children",
+      "sidenavExpanded",
+      "defaultSidenavExpanded",
+      "onSidenavExpandedChange",
       "className"
     ],
     "Avatar": [
       "label",
       "src",
+      "aria-describedby",
       "size",
       "className"
     ],
@@ -201,6 +218,24 @@
       "size",
       "disabled"
     ],
+    "Combobox": [
+      "label",
+      "options",
+      "value",
+      "defaultValue",
+      "onChange",
+      "placeholder",
+      "description",
+      "errorMessage",
+      "invalid",
+      "disabled",
+      "required",
+      "fullWidth",
+      "hideLabel",
+      "id",
+      "name",
+      "className"
+    ],
     "FAB": [
       "icon",
       "label",
@@ -234,7 +269,6 @@
     "Input": [
       "label",
       "hideLabel",
-      "size",
       "invalid",
       "disabled",
       "required",
@@ -304,6 +338,16 @@
       "description",
       "level",
       "actions",
+      "className"
+    ],
+    "Popover": [
+      "label",
+      "children",
+      "trigger",
+      "placement",
+      "expanded",
+      "defaultExpanded",
+      "onExpandedChange",
       "className"
     ],
     "RadioButton": [
@@ -394,6 +438,15 @@
       "children",
       "className"
     ],
+    "Tabs": [
+      "label",
+      "options",
+      "value",
+      "defaultValue",
+      "onChange",
+      "children",
+      "className"
+    ],
     "Textarea": [
       "label",
       "description",
@@ -403,7 +456,6 @@
       "required",
       "fullWidth",
       "hideLabel",
-      "size",
       "rows",
       "maxLength",
       "resize",
@@ -475,7 +527,8 @@
       "--helix-color-fill-primary-interactive-light-default"
     ],
     "#dbeafe": [
-      "--helix-color-fill-primary-interactive-light-hover"
+      "--helix-color-fill-primary-interactive-light-hover",
+      "--helix-color-chart-series-1-light"
     ],
     "#e2e8f0": [
       "--helix-color-fill-secondary-interactive-hover",
@@ -504,7 +557,8 @@
     ],
     "#16a34a": [
       "--helix-color-fill-success-interactive-default",
-      "--helix-color-border-success"
+      "--helix-color-border-success",
+      "--helix-color-chart-series-7"
     ],
     "#15803d": [
       "--helix-color-fill-success-interactive-hover",
@@ -516,7 +570,8 @@
     ],
     "#d97706": [
       "--helix-color-fill-warning-interactive-default",
-      "--helix-color-border-warning"
+      "--helix-color-border-warning",
+      "--helix-color-chart-series-9"
     ],
     "#b45309": [
       "--helix-color-fill-warning-interactive-hover",
@@ -570,6 +625,15 @@
     ],
     "#1e3a8a": [
       "--helix-color-chart-series-2"
+    ],
+    "#7c3aed": [
+      "--helix-color-chart-series-8"
+    ],
+    "#ede9fe": [
+      "--helix-color-chart-series-8-light"
+    ],
+    "#fef3c7": [
+      "--helix-color-chart-series-9-light"
     ]
   },
   "primitives": {
@@ -633,7 +697,17 @@
     "turquoise-600": "#0284c7",
     "turquoise-700": "#0369a1",
     "turquoise-800": "#075985",
-    "turquoise-900": "#0c4a6e"
+    "turquoise-900": "#0c4a6e",
+    "violet-50": "#f5f3ff",
+    "violet-100": "#ede9fe",
+    "violet-200": "#ddd6fe",
+    "violet-300": "#c4b5fd",
+    "violet-400": "#a78bfa",
+    "violet-500": "#8b5cf6",
+    "violet-600": "#7c3aed",
+    "violet-700": "#6d28d9",
+    "violet-800": "#5b21b6",
+    "violet-900": "#4c1d95"
   },
   "spacing": {
     "2px": [
@@ -682,6 +756,10 @@
     "Accordion",
     "AccordionDoc",
     "AccordionProps",
+    "Alert",
+    "AlertDoc",
+    "AlertProps",
+    "AlertVariant",
     "AppShell",
     "AppShellDoc",
     "AppShellProps",
@@ -730,6 +808,10 @@
     "ChipProps",
     "ChipSize",
     "ChipVariant",
+    "Combobox",
+    "ComboboxDoc",
+    "ComboboxOption",
+    "ComboboxProps",
     "ComponentDoc",
     "FAB",
     "FABAction",
@@ -750,7 +832,6 @@
     "Input",
     "InputDoc",
     "InputProps",
-    "InputSize",
     "Menu",
     "MenuDoc",
     "MenuOption",
@@ -771,6 +852,10 @@
     "PageHeaderDoc",
     "PageHeaderLevel",
     "PageHeaderProps",
+    "Popover",
+    "PopoverDoc",
+    "PopoverPlacement",
+    "PopoverProps",
     "RadioButton",
     "RadioButtonDoc",
     "RadioButtonProps",
@@ -810,11 +895,14 @@
     "TableRow",
     "TableRowProps",
     "TableSectionProps",
+    "Tabs",
+    "TabsDoc",
+    "TabsOption",
+    "TabsProps",
     "Textarea",
     "TextareaDoc",
     "TextareaProps",
     "TextareaResize",
-    "TextareaSize",
     "Toast",
     "ToastDoc",
     "ToastOptions",

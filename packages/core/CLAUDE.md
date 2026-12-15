@@ -57,8 +57,8 @@ import { Icon } from '../Icon';
 ```
 
 **Never pass `stroke` to adjust how heavy an icon looks.** `Icon` derives it from `size` via the
-stroke rule in `Icon/iconStroke.ts` (ADR-017): a real on-screen line of 1.3px at 12 → 2.8px at 40.
-To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-017 +
+stroke rule in `Icon/iconStroke.ts` (ADR-014): a real on-screen line of 1.3px at 12 → 2.8px at 40.
+To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-014 +
 `Icon.json`'s `iconStyle.helixStrokeRule` in sync) — every icon in the system follows. A per-call
 `stroke` is only for a deliberate, commented one-off at least as thick as the rule (Checkbox's
 checkmark).
@@ -67,6 +67,12 @@ A component's `icon`/`iconEnd` prop takes the icon **component reference**, type
 `@tabler/icons-react`) — not a pre-instantiated `React.ReactElement`. Consumers pass `icon={IconPlus}`,
 never `icon={<IconPlus size={16} />}`. See `Button`, `Badge`, `Chip`, `Input` for the pattern, and
 `contracts/components/Icon.json` for the full contract (allowed sizes, color rules, a11y).
+
+## Prop order
+
+When a component is created or its props change, the order its story lists them in is the order Figma uses: the
+props that are Figma VARIANTs first, then the rest (root CLAUDE.md rule 6a). Update the story's `meta.args` and the
+Figma set together, then check `pnpm figma:story-order` + `pnpm docs:figma-map` (Property order ✓, Storybook order ✓).
 
 ## State pattern
 
@@ -89,7 +95,7 @@ No component depends on Radix or any other primitive library — `Button` always
 
 Components with no native HTML equivalent (Dialog, Popover, Menu, Combobox, Tooltip, ...) are **out of
 scope** for this pattern — hand-rolling their keyboard/focus/ARIA behavior is high-risk. Each one needs
-its own ADR and an explicit primitive choice (Radix or otherwise) before implementation.
+its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation — no per-component ADR.
 
 ## Tailwind v4
 

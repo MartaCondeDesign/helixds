@@ -36,15 +36,25 @@ const meta: Meta<typeof Select> = {
   component:  Select,
   tags:      ['autodocs'],
   parameters: createComponentDocsParameters(SelectDoc),
-  // w-[300px] — a true fixed width, not min-width. Without a consumer-set width at all, the
-  // trigger's width is driven by whichever option's label is currently selected and visibly
-  // shrinks/grows as the selection changes (e.g. "Product Manager" vs "PM"); min-width alone only
-  // stops it shrinking below a floor, it can still grow past that for a longer label — the trigger
-  // now truncates a label that doesn't fit with an ellipsis (select-trigger-label) instead of
-  // growing the box, matching a native <select>'s own behavior at a fixed width. Select has no
-  // built-in default per CLAUDE.md's min-width policy (a consumer/pattern decision, not a system
-  // token) — this is the demonstrated example default.
-  args: { label: 'Role', options: ROLES, placeholder: 'Choose a role…', className: 'w-[300px]' },
+  // The field brings its own width (320px — every form field shares it, form-field rule); no className width here
+  args: {
+    value: undefined,
+    invalid: undefined,
+    disabled: undefined,
+    fullWidth: undefined,
+    hideLabel: undefined,
+    options: ROLES, // drawn by the nested Menu in Figma (list-delegated) — not a variant here
+    label: 'Role',
+    placeholder: 'Choose a role…',
+    defaultValue: undefined,
+    onChange: undefined,
+    description: undefined,
+    errorMessage: undefined,
+    required: undefined,
+    id: undefined,
+    name: undefined,
+    className: undefined,
+  },
 };
 
 export default meta;
@@ -53,11 +63,12 @@ type Story = StoryObj<typeof Select>;
 export const Default: Story = {};
 
 export const Controlled: Story = {
-  render: () => {
+  argTypes: { value: { control: false }, defaultValue: { control: false } }, // the story holds the value in state
+  render: (args) => {
     const [value, setValue] = useState('');
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-75)' }}>
-        <Select label="Role" options={ROLES} value={value} onChange={setValue} placeholder="Choose a role…" className="w-[300px]" />
+        <Select {...args} value={value} onChange={setValue} />
         {value && (
           <p style={{ margin: 0, fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>
             Selected: <strong>{value}</strong>
@@ -107,15 +118,21 @@ export const Invalid: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true, value: 'designer' },
+  argTypes: { placeholder: { control: false } }, // the chosen value hides the placeholder
 };
 
 export const MinimumWidth: Story = {
-  render: () => {
+  // no fixed width here: the story is about how the trigger hugs its content
+  args: { className: undefined },
+  // each Select's label, options, placeholder and value are fixed — the rest applies to both
+  argTypes: { label: { control: false }, placeholder: { control: false }, value: { control: false }, defaultValue: { control: false } },
+  render: (args) => {
     const [role, setRole] = useState('');
     const [count, setCount] = useState('');
     return (
       <div style={{ display: 'flex', gap: 'var(--helix-spacing-m)', alignItems: 'flex-end' }}>
         <Select
+          {...args}
           label="Role"
           options={[{ value: 'pm', label: 'PM' }, { value: 'qa', label: 'QA' }]}
           placeholder="Role"
@@ -123,6 +140,7 @@ export const MinimumWidth: Story = {
           onChange={setRole}
         />
         <Select
+          {...args}
           label="Seats"
           options={['1', '2', '1000', '2000'].map(n => ({ value: n, label: n }))}
           placeholder="1"
@@ -161,11 +179,12 @@ export const Open: Story = {
 };
 
 export const KeyboardNavigation: Story = {
-  render: () => {
+  argTypes: { value: { control: false }, defaultValue: { control: false } }, // the story holds the value in state
+  render: (args) => {
     const [value, setValue] = useState('');
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-75)' }}>
-        <Select label="Role" options={ROLES} value={value} onChange={setValue} placeholder="Choose a role…" className="w-[300px]" />
+        <Select {...args} value={value} onChange={setValue} />
         <button type="button">After</button>
       </div>
     );
@@ -215,6 +234,8 @@ export const KeyboardNavigation: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
   },
   parameters: {
+    // the play test leaves an option chosen, and a chosen option hides the placeholder
+    controlsCheck: { skip: ['placeholder'], reason: 'the play test leaves a value, which hides the placeholder' },
     docs: {
       description: {
         story: 'Keyboard test (contract `a11y.keyboardNav`): arrows open and move the highlight, Home/End jump, Enter/Space open and confirm, Escape closes without selecting, Tab closes and moves focus on.',

@@ -14,6 +14,15 @@ imports `@helixds/react`. Does not cover: building or changing a Helix component
 
 ## Process
 
+### Step 0 — When several components could fit, pick by the family's playbook
+
+Modal or SidePanel? Toast or Badge? RadioGroup, Select or SegmentedControl? Button or NavItem? Don't pick by
+habit: `helix_get_archetype` (MCP) or `pnpm helix archetype <family|Component>` gives the family's decision
+tree for every family, a side-by-side table and "don't use X, use Y" rules (source: `.ai/maps/archetypes/`, shipped in
+`node_modules/@helixds/react/dist/archetypes/`). Rules tagged `[proposed]` aren't approved yet — the
+contract-tagged ones win. Names listed under `gaps` (Popover, Combobox, Tabs…) are not Helix components: never
+import them; the playbook says what to use today.
+
 ### Step 1 — Never guess a prop: read the component's real API first
 
 Helix props are deliberately not the names other libraries use, so a guessed prop is usually wrong.
@@ -58,8 +67,10 @@ No raw `px`/`rem`/hex anywhere — not in `style={{}}`, not in CSS:
 
 ### Step 4 — Validate before finishing
 
-Run the project's typecheck (`tsc --noEmit`) if you can, or `helix_validate_snippet` via MCP. If you
-can do neither, re-read every Helix element you wrote against its type file from Step 1.
+Run `helix_validate_snippet` via MCP — it lints the code and type-checks it against Helix's real source
+(`compileErrors`: invented props, a missing required prop, a wrong handler signature), so `valid: true`
+means both passed. Without the MCP, run the project's typecheck (`tsc --noEmit`). If you can do neither,
+re-read every Helix element you wrote against its type file from Step 1.
 
 ## Output
 

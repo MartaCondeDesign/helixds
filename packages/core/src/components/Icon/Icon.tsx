@@ -13,7 +13,7 @@ const Icon = ({
   className,
 }: IconProps) => {
   const isMeaningful = !decorative && !!label;
-  // Stroke rule (ADR-017): derived from the real on-screen line width for this size.
+  // Stroke rule (ADR-014): derived from the real on-screen line width for this size.
   const resolvedStroke = stroke ?? iconStrokeForSize(size);
 
   // icon-vector (the inner <path>) is generated inside the Tabler component and isn't

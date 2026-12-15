@@ -53,6 +53,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | Component | Category | Purpose |
 |---|---|---|
 | `Accordion` | core | A single collapsible disclosure — a header that expands/collapses a panel of content, with no JS height measurement needed. |
+| `Alert` | core | An inline message that stays on the page to tell the user something about the current context — a warning about their plan, a confirmation that a setting was saved, an error the page can't recover from on its own. |
 | `AppShell` | layout | The top-level page shell — composes a SideNav, a TopBar, and the scrollable main content into one consistent full-height layout. |
 | `Avatar` | core | Represents a person or entity as a small circular image or initials indicator — a table row, a nav footer, a comment author. |
 | `AvatarGroup` | core | Shows several people or entities associated with the same record as a compact overlapping stack of Avatars, collapsing whatever doesn't fit into a '+N' count. |
@@ -64,15 +65,17 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `CheckboxGroup` | core | Lets users choose zero or more options from a small, visible set of independent choices. |
 | `Chip` | core | Represents a compact selectable label for filters, categories, or short choices. |
 | `ChipGroup` | core | Shows a small set of related chips side by side — categories, tags or applied filters — as one labelled group. |
+| `Combobox` | core | Lets users find and choose a single value from a long list by typing to filter it. |
 | `FAB` | core | A single, prominent floating action reachable from anywhere in the current view — optionally expanding into 1-3 closely related actions via a speed-dial. |
 | `Icon` | core | Communicates meaning, action, or status through a recognizable visual symbol. |
 | `IconButton` | core | Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control. |
 | `Input` | core | Allows users to enter a single line of free-form text. |
-| `Menu` | core | A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (Combobox, a context menu, a DatePicker's own internals). |
+| `Menu` | core | A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals). |
 | `Modal` | core | A centered overlay that interrupts the page for a focused task or decision — blocks interaction with the rest of the page until dismissed. |
 | `MultiSelect` | core | Lets users choose several values from a predefined list, shown as removable chips inside the field. |
 | `NavItem` | core | A single entry in a persistent navigation list (a SideNav, a tab rail) that links to another view. |
 | `PageHeader` | layout | Introduces a page or major section: title, optional supporting description, and trailing actions in one consistent row. |
+| `Popover` | core | Shows a small, non-modal panel of rich content — a title, text and actions — anchored to the control that opened it, without blocking the rest of the page. |
 | `RadioButton` | core | A single radio input — the individual option unit RadioGroup renders per choice, exposed on its own for cases that need one radio outside a full group (e.g. |
 | `RadioGroup` | core | Lets users choose exactly one option from a small, visible set of mutually exclusive choices. |
 | `SegmentedControl` | core | Lets users switch between a small, fixed set of mutually exclusive modes or views, with no associated content panel. |
@@ -81,6 +84,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
+| `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
 | `Textarea` | core | Lets users enter multi-line free-form text. |
 | `Toast` | core | A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel. |
 | `Tooltip` | core | Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text. |
@@ -169,8 +173,9 @@ files or shelling out:
 2. `helix_get_contracts` — the contracts of every component you'll use, in one call (`helix_get_contract` for
    one): the exact import line, props, accessibility and governance. Read one for EVERY component, layout ones too.
 3. `helix_search_tokens` — the token for a concept ("danger background", "subtle text"); never hardcode.
-4. `helix_validate_snippet` — run your JSX through it before writing the file; apply `fixedCode`, then
-   fix what's left in `remainingAfterFix`.
+4. `helix_validate_snippet` — run your JSX through it before writing the file: it lints it and type-checks it
+   against Helix's real source. Apply `fixedCode`, then fix what's left in `remainingAfterFix` (lint problems
+   and type errors) until `valid` is `true`.
 
 ## Querying Helix from a terminal
 
@@ -182,8 +187,16 @@ the design system — it does not maintain a second copy of the documentation.
 pnpm helix search "confirmation dialog" --json
 pnpm helix component Modal --json
 pnpm helix token color.fill.primary-interactive-default --json
+pnpm helix tokens "danger background" --json
 pnpm helix pattern empty-state --json
+pnpm helix validate src/Settings.tsx --json   # or `-` for stdin; exits 1 when not valid
 ```
+
+It is the MCP server's twin, for any agent or tool that can run a command — every MCP tool has a
+command here (`helix_get_contract` → `component`, `helix_search_tokens` → `tokens`,
+`helix_validate_snippet` → `validate`, …), from the same library. It runs from a clone of the Helix
+repo: `pnpm -s --dir "${HELIX_DS_DIR:-/path/to/helixds}" helix validate "$PWD/src/Settings.tsx"`. In an
+app that only installed the packages, use the MCP server below instead — it answers the same questions.
 
 Use `pnpm helix batch --command "component Button" --command "token color.fill.primary-interactive-default" --json`
 when several lookups are needed. If no shell is available, consult `contracts/manifest.json`, the
@@ -199,17 +212,67 @@ pnpm helix scaffold:custom UsageMeter --reason "Helix has no meter component" --
 
 To install Helix AI context in your project:
 
-From a clone of the Helix repo:
+### In an app that installed `@helixds/react`
+
+1. **Context** — copy this guide to your project root, where every agent looks for it:
+   `cp node_modules/@helixds/react/AGENTS.md ./AGENTS.md`
+2. **MCP server** — add Helix's tools (`helix_get_contracts`, `helix_search_tokens`,
+   `helix_validate_snippet`…) to your agent's MCP config (`.mcp.json` for Claude Code,
+   `.cursor/mcp.json` for Cursor):
+
+   ```json
+   {
+     "mcpServers": {
+       "helix": { "command": "npx", "args": ["-y", "@helixds/mcp"] }
+     }
+   }
+   ```
+
+   It reads the contracts, tokens and patterns your installed version ships, so its answers match it.
+3. **Lint** — `npm i -D @helixds/eslint-plugin` flags raw colors and spacing, invented props and
+   anti-synonyms in the editor ([its README](https://www.npmjs.com/package/@helixds/eslint-plugin)).
+
+### Full guardrails, from a clone of the Helix repo
+
+The hooks below (contract read before writing, lint after writing, approval before patching Helix)
+run Helix's own scripts, so they need a clone:
 
 ```bash
-pnpm setup:ai [target-dir] [--dry-run]
+pnpm setup:ai [target-dir] [--dry-run] [--agents-only]
 ```
 
 This copies AGENTS.md into your project (never overwriting a hand-edited one — it flags
 a conflict instead) and writes a pointer file for whichever AI tool directories it finds
 already in your project (`.cursor/rules/helix.mdc`, `.github/copilot-instructions.md`).
-Safe to run more than once. See `scripts/setup-ai.mjs` for exactly what it does and does
-not touch.
+
+Unless you pass `--agents-only`, it also installs Helix's guardrails for Claude Code, run
+from your Helix clone (set `HELIX_DS_DIR` if a teammate's clone lives elsewhere):
+
+- `.mcp.json` — the Helix MCP server (`helix_get_contracts`, `helix_search_tokens`,
+  `helix_validate_snippet`…).
+- `.claude/settings.json` — three hooks: a write that uses a Helix component is denied until
+  its contract has been read; every written file is linted with Helix's rules (Helix's
+  recommended config if your app has no ESLint setup for them); patching Helix in
+  `node_modules/@helixds` or with a `patches/` file asks you first.
+
+Other agents get the same guardrails, from the same scripts:
+
+| Agent | Context | MCP server | Hooks |
+|---|---|---|---|
+| Claude Code | AGENTS.md | `.mcp.json` | `.claude/settings.json` |
+| Cursor | `.cursor/rules/helix.mdc` | `.cursor/mcp.json` | runs `.claude/settings.json`'s — turn on Settings → "Include Third-Party Plugins, Skills, and Other Configs" |
+| Codex (ChatGPT) | AGENTS.md (read natively) | `.codex/config.toml` | `.codex/hooks.json` — trust the project in Codex |
+| Gemini CLI | AGENTS.md (via `context.fileName`) | `.gemini/settings.json` | `.gemini/settings.json` |
+
+Cursor, Codex and Gemini are installed when the app already has their folder (`.cursor/`,
+`.codex/`, `.gemini/`), or with `--with codex,gemini` (`--with all`). Codex and Gemini can't
+pause a hook for approval, so the owner gate stops the change there and tells the agent to
+ask you; Claude Code and Cursor show an approval prompt. Every time a hook stops an agent, it
+records a one-line trace in your Helix clone (`evals/traces/hooks/`, never the code;
+`HELIX_TRACES=off` turns it off) — `pnpm eval:traces` shows what agents get wrong most.
+
+These files are merged into what's already there — your own servers and hooks stay. Safe to
+run more than once. See `scripts/setup-ai.mjs` for exactly what it does and does not touch.
 
 ## Common mistakes (seen in real eval runs)
 

@@ -6,6 +6,7 @@
 
   "purpose": "Displays tabular data edge-to-edge — rows and columns of related records, e.g. a member list, a billing history.",
   "import": "import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '@helixds/react';",
+  "archetype": "data-display",
 
   "neverUseFor": [
     "A single record's key/value details — use a description list pattern instead",
@@ -76,7 +77,7 @@
       "contrast": {
         "table-header-cell": {
           "light": "4.75:1 — #64748b on #ffffff",
-          "dark": "5.58:1 — #8391a7 on #0f172a"
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
         "table-cell": {
           "light": "17.85:1 — #0f172a on #ffffff",
@@ -114,12 +115,17 @@
   },
 
   "figma": {
+    "childProps": {"children": [{"component": "TableHeaderCell", "property": "label", "note": "each column heading"}, {"component": "TableCell", "property": "content", "note": "each cell (inside TableRow)"}]},
     "states": ["default", "hover"],
     "properties": [
       { "name": "state", "type": "VARIANT", "values": ["default", "hover"], "figmaOnly": true, "description": "On the TableRow set only — :hover in code fills the body row with fill/secondary/interactive/default." },
       { "name": "label", "type": "TEXT", "codeProp": "children", "description": "TableHeaderCell's text (Label / Uppercase, uppercased + letterSpacing wide at the call site)." },
       { "name": "content", "type": "TEXT", "codeProp": "children", "description": "TableCell's text (Body / s / Regular)." }
     ],
-    "structure": "Three building blocks — TableHeaderCell, TableCell (components) and TableRow (set: state) — composed into a static Table component. The last body row's instance drops its bottom stroke, like `:last-child { border-bottom: none }` in code."
+    "structure": "Three building blocks — TableHeaderCell, TableCell (components) and TableRow (set: state) — composed into a static Table component. The last body row's instance drops its bottom stroke, like `:last-child { border-bottom: none }` in code.",
+    "stories": {
+      "Default": {"figma": null, "reason": "Table has no Figma properties yet — map its stories when the set is built", "approved": "2026-10-21"},
+      "DragReorder": {"figma": null, "reason": "Table has no Figma properties yet — map its stories when the set is built", "approved": "2026-10-21"}
+    }
   }
 }

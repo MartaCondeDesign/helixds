@@ -26,7 +26,10 @@ Before writing any `.tsx` file:
       per component when one is already governed
 - [ ] Run `pnpm contract <ComponentName>` — scaffolds the contract **and** a matching eval prompt
       (`evals/prompts/{name}-basic.md`) in one step, so the component gets vibe-test coverage from day one
-- [ ] Read the generated contract stub and fill in: purpose, states, anatomy, props, tokenPolicy, sizing
+- [ ] Read the generated contract stub and fill in: purpose, archetype, states, anatomy, props, tokenPolicy, sizing
+- [ ] If its archetype has a playbook (`.ai/maps/archetypes/<archetype>.md`), add the component to the playbook's
+      `components`, its decision tree and its "don't use X" rules, each rule with an evidence tag; take it out
+      of `gaps` if it was one. Run `pnpm verify:archetypes` — it fails until the two agree
 - [ ] Get contract approved (run `pnpm verify:contract`) before writing implementation
 - [ ] Fill in the generated eval prompt's Success criteria / Invalid patterns from the finished contract,
       then run `pnpm eval:run --prompt {name}-basic` — if the reference code you write doesn't score 100%,
@@ -63,8 +66,7 @@ the contract.
 1. Wrap the native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and add WAI-ARIA by
    hand where the native element doesn't already cover it — no shadcn/Radix primitive layer (see
    [ADR-001](../../docs/ADR/ADR-001-primitive-foundation.md)). A component with **no native
-   equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) needs its own ADR and an explicit
-   primitive choice before implementation — don't reach for shadcn/Radix as a default.
+   equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) needs its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation (no per-component ADR) — don't reach for shadcn/Radix as a default.
 2. Use `React.forwardRef` — all Helix components are forwardRef
 3. Add `data-helix-part="{component-name}"` to the root element
 4. Add `data-variant={variant}` and `data-size={size}` for styleable variants
@@ -114,7 +116,7 @@ pnpm verify:contract   # contract's own structure/naming against the schema (not
 pnpm verify:types      # contract props actually present in {Name}.types.ts — the real cross-check
 pnpm verify:props      # no anti-synonym prop names
 pnpm typecheck         # TypeScript strict mode
-pnpm verify:stable --details   # status from the 8 criteria (ADR-018) — needs Storybook running
+pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-018), browser tests for this component only (~1 min); the full run is for the PR
 ```
 
 #### Accessibility (mandatory — the component isn't done until all of this passes)
@@ -184,7 +186,7 @@ A complete, contract-backed component with:
 - [ ] `pnpm typecheck` passes
 - [ ] All variants render in Storybook without console errors
 - [ ] `pnpm verify:a11y-contracts` passes (role, WCAG, keys for an interactive component, a play test per key)
-- [ ] `verify:stable --details` shows criteria 4–6 ✓ for it: axe light + dark, visible focus, target size, reflow
+- [ ] `verify:stable --only {Name} --details` shows criteria 4–6 ✓ for it: axe light + dark, visible focus, target size, reflow
 - [ ] Accessible names read sensibly, and it was tried once with a real screen reader
 - [ ] Dark mode renders correctly (check in Storybook with theme toggle)
 - [ ] No hardcoded hex/px/rem in component CSS

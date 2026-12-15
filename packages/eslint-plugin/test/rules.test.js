@@ -87,13 +87,13 @@ tester.run('import-source', plugin.rules['import-source'], {
   ],
   invalid: [
     {
-      // Helix's former package name (ADR-023) is now a look-alike — fixed to the new one.
+      // Helix's former package name (ADR-022) is now a look-alike — fixed to the new one.
       code: "import { Button, toast } from '@helix-ds/core';",
       output: "import { Button, toast } from '@helixds/react';",
       errors: [{ messageId: 'source' }],
     },
     {
-      // The package `bare` agents guess most (ADR-023) — a look-alike, fixed to the real one.
+      // The package `bare` agents guess most (ADR-022) — a look-alike, fixed to the real one.
       code: "import { Button } from '@helix/react';",
       output: "import { Button } from '@helixds/react';",
       errors: [{ messageId: 'source' }],
@@ -127,6 +127,7 @@ tester.run('no-raw-color', plugin.rules['no-raw-color'], {
         suggestions: [
           { messageId: 'replace', output: "const s = { color: 'var(--helix-color-fill-primary-interactive-hover)' };" },
           { messageId: 'replace', output: "const s = { color: 'var(--helix-color-text-link-hover)' };" },
+          { messageId: 'replace', output: "const s = { color: 'var(--helix-color-chart-series-5)' };" },
         ],
       }],
     },
@@ -245,6 +246,35 @@ tester.run('unknown-prop', plugin.rules['unknown-prop'], {
       // Button takes its text as children — the message says so instead of listing props.
       code: helix + '<Button label="Save" onClick={save} />',
       errors: [{ messageId: 'children' }],
+    },
+  ],
+});
+
+tester.run('story-has-controls', plugin.rules['story-has-controls'], {
+  valid: [
+    "export const A = { args: { label: 'On' } };",
+    'export const A = { render: args => <Checkbox {...args} /> };',
+    'export const A = { render: ({ size }) => <Badge size={size} /> };',
+    'export const A = { render: Default.render };',
+    "export const A = { tags: ['!dev'], render: () => <X />, parameters: { controls: { disable: true } } };", // test-only, hidden
+    '// controls-off: an open overlay would cover the page\nexport const A = { render: () => <X />, parameters: { controls: { disable: true } } };',
+    'export const A = {\n  // controls-off: an open overlay would cover the page\n  render: () => <X />,\n};',
+    'const Demo = () => <X />;\nconst notAStory = { render: () => <X /> };', // not exported
+  ],
+  invalid: [
+    {
+      code: 'export const Disabled = { parameters: { controls: { disable: true } }, render: () => <X disabled /> };',
+      errors: [{ messageId: 'disabled', data: { story: 'Disabled' } }, { messageId: 'noArgs', data: { story: 'Disabled' } }],
+    },
+    { code: 'export const A = { render: function () { return <X />; } };', errors: [{ messageId: 'noArgs' }] },
+    { code: 'export const A = { args: {}, parameters: { controls: { disable: true } } };', errors: [{ messageId: 'disabled' }] },
+    {
+      code: 'const meta = { parameters: { controls: { disable: true } } };\nexport default meta;',
+      errors: [{ messageId: 'disabled', data: { story: 'The meta' } }],
+    },
+    {
+      code: '// controls-off:\nexport const A = { render: () => <X /> };',
+      errors: [{ messageId: 'noReason' }, { messageId: 'noArgs' }],
     },
   ],
 });

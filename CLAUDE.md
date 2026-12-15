@@ -10,7 +10,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
 | Base      | Native HTML elements + hand-written WAI-ARIA (see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md)) |
 | Styling   | Tailwind CSS v4 — config in CSS     |
 | Icons     | @tabler/icons-react                 |
-| Tokens    | DTCG JSON → CSS vars + Tailwind @theme |
+| Tokens    | DTCG 2025.10 JSON (`pnpm verify:dtcg`, official schema) → CSS vars + Tailwind @theme |
 | Runtime   | React 19, TypeScript strict         |
 | Monorepo  | pnpm workspaces                     |
 
@@ -27,7 +27,7 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      pre-instantiated element: `icon?: TablerIcon`, not `icon?: React.ReactElement`. Consumers pass
      `icon={IconPlus}`, never `icon={<IconPlus size={16} />}`.
    - **Never pass `stroke` to change how heavy an icon looks** — `Icon` derives it from `size` via
-     the stroke rule ([ADR-017](docs/ADR/ADR-017-icon-stroke-rule.md), `Icon/iconStroke.ts`). To
+     the stroke rule ([ADR-014](docs/ADR/ADR-014-icon-agnostic.md), `Icon/iconStroke.ts`). To
      re-weight icons, edit `ICON_STROKE_PX_BY_SIZE` (real on-screen px per size), not call sites.
    - `pnpm verify:icons` scans `packages/**/*.tsx` for a raw `<IconXxx>` JSX tag outside
      `packages/core/src/components/Icon/` (the one legitimate place it renders one) and reports any
@@ -47,11 +47,14 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      `.ai/maps/patterns/group-spacing.md`.
    - **Component height:** driven by the shared size scale (see ADR-004) — but documented
      per-component exceptions exist (`Badge`, `Chip` use a local density model, not the control ladder).
+   - **Form fields share one size set** (owner's decision 2026-10-21): Input, Textarea, Select and MultiSelect have
+     one size, `m`, and no `size` prop. If one gets more sizes, all of them get the same ones — code and Figma.
+     `pnpm verify:field-sizes` (pre-commit) enforces it.
    - **min-width / max-width / min-height / max-height:** variable, not tokenized — a per-component
      characteristic decided by the consumer, the component, or the pattern in use (e.g. Modal's
      `min-height: 400px`). There is no system token for this — a hardcoded px value here is correct,
      not a violation (see `Button.json`'s `sizing.width` note).
-   - **Shadow:** reserved for surfaces that visually float above other content — Dialog, Tooltip,
+   - **Shadow:** reserved for surfaces that visually float above other content — Modal, Tooltip,
      Popover, Menu (see [ADR-005](docs/ADR/ADR-005-elevation-policy.md)). Never use shadow on inline
      content groupings like `Card` (and anything composed from it, e.g. the StatCard metric-card
      pattern) — Helix is a flat design; a `box-shadow` there reads as
@@ -63,24 +66,45 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
      BOOLEAN property in Figma, not a VARIANT (`.ai/maps/patterns/show-hide-parts.md`).
    - **Border always:** a component with a border has it in every variant and state, same width — states
      change only its color (`.ai/maps/patterns/border-always.md`), in code and in Figma.
+   - **Disabled dims everything:** a disabled component turns all its text — label, description, required `*`,
+     a group's legend — to its `text.disabled` token (the error message keeps its danger color), with real colors,
+     never opacity; in Figma disabled has no hover/focus/invalid variants (`.ai/maps/patterns/disabled-state.md`).
 
    Token names live in `.ai/maps/prop-map.md`.
-4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) need their own ADR and an explicit primitive choice before implementation — see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
+4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need an explicit primitive choice before implementation, recorded in their contract's `rationale` (what was chosen, the alternatives rejected and why) — never a per-component ADR; `docs/ADR/` is for system-wide decisions only (owner's decision 2026-12-05). See [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
 5. **Prop vocabulary** — canonical names in `.ai/maps/prop-map.md`. Anti-synonyms are invalid.
-6. **New component requires a contract** — create `contracts/components/{Name}.json` first, then the
+6. **New component requires a contract** — create `contracts/components/{Name}.json` first (with its `archetype`;
+   if that family has a playbook in `.ai/maps/archetypes/`, add the component to it), then the
    implementation, then run `pnpm docs:manifest` (see below) so `contracts/manifest.json` picks it up.
    Building it also means creating everything the stability criteria check ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)):
    a story per variant, size and authored state; a keyboard `play` test per key in `a11y.keyboardNav`;
    `<MotionConfig reducedMotion="user">` around any Motion animation; an eval prompt. Then run
-   `pnpm verify:stable` (Storybook running).
+   `pnpm verify:stable --only {Name}` — the browser tests of that component only, ~1 min (owner's decision
+   2026-12-15: the full run, ~20 min over every component, is for a pull request, not for each component).
+6a. **One prop order, in Storybook and in Figma — every time a component is created or its props change**
+   (owner's rule 2026-10-21): first the props that are Figma VARIANTs, then all the rest, each group in the same
+   order on both sides. In Storybook it's the key order of the story file's `meta.args`; in Figma it's the variant-name
+   order and the order the other properties are created in (`scripts/figma/reorder-props.js`). Adding, renaming or
+   removing a prop means updating both, then `pnpm figma:story-order` (Storybook running) and `pnpm docs:figma-map`:
+   the component's **Property order**, **Storybook order** and **Storybook props** lines must all be ✓ before it's done.
+   Storybook's props table, the contract and the docs page's Code → Figma table list **the same props, no more, no less**
+   (className is hidden from Storybook on purpose): a prop the table shows is in the contract (a native attribute goes in
+   `figma.propertyMap`), a contract prop shows in the table (`control: false` when it can't be edited), and a story never
+   invents args that aren't props. The Code → Figma table is built from the props table at render time, so it follows
+   every add, remove, rename or move on its own.
+   **A prop that lives on a child component in Figma is shown as such** (owner's rule 2026-10-21): each option's label
+   on Checkbox, the action texts on Modal's Buttons, a series' name on ChartLegendItem… The contract records it in
+   `figma.childProps` (`{ "<prop>": [{ "component", "property", "note" }] }`; a list handed to another Helix component is
+   found in the code), and the Code → Figma table shows `🎨 On the child X · property` under the component's own one.
+   A new component with children, or a prop that moves into one, isn't done until its childProps are written.
 6b. **Status is computed, never hand-edited** ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)) —
    `pnpm verify:stable` sets it: **draft** = the component exists and works, but one of the 8 automatic
    criteria fails · **beta** = all 8 pass (contract, types, tokens, stories + axe, keyboard tests, AA
    contrast in light and dark, reduced motion, eval), not in Figma yet or out of date there · **stable** =
    beta + in Figma **and aligned with code**. Figma is the one manual step, done only when asked;
    `contracts/figma-sync.json` records it — set the entry's `syncedCommit` to the commit you synced against.
-   The Figma column is three-state: ✓ aligned · ⚠ in Figma but tokens/CSS/props/anatomy changed since
-   (`scripts/figma-drift.ts`) · ✗ not in Figma. Changing a stable component drops it to beta until Figma is updated.
+   The Figma column: ✓ aligned · ⚠ in Figma but tokens/CSS/props/anatomy changed since
+   (`scripts/figma-drift.ts`) · ✗ not in Figma · – not required (Layout components, rule 11b). Changing a stable component drops it to beta until Figma is updated.
    ✓ also requires a passing **Figma audit** recorded in `figma-sync.json` (`scripts/figma/audit-component.js`:
    every state, colors bound and matching code in light/dark, spacing bound, no spacer nodes, border always) —
    see `.ai/skills/components-to-figma.md` → "Non-negotiable rules" and Phase 6.
@@ -96,8 +120,14 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    on noticing it there after the fact; compute or verify contrast before considering a color-token change
    done, the same way `pnpm verify:tokens`/`pnpm docs:token-exceptions` are run before considering a token
    change done. This applies to **both** light and dark mode independently — a pair fixed in one theme is
-   not guaranteed to pass in the other (dark mode's `darkOverrides` map in `packages/tokens/src/build.ts`
-   picks its own values per token; check each theme's actual resolved pair, don't assume symmetry).
+   not guaranteed to pass in the other (dark mode's values come from `packages/tokens/src/tokens.dark.json`,
+   the DTCG resolver's dark context, which picks its own value per token; check each theme's actual resolved
+   pair, don't assume symmetry).
+   **Disabled is exempt** (owner's decision 2026-10-20, WCAG 1.4.3 "incidental": text or icons that are part of an
+   inactive component). Everything inside a disabled component — label, description, required *, icon — uses
+   `text/disabled` / `icon/disabled` and is never held to 4.5:1 or 3:1; it never drops a component's status. The
+   contrast criterion skips any node inside `[disabled]`, `[data-disabled]` or `[aria-disabled="true"]`
+   (`apps/storybook/.storybook/test-runner.ts`) — axe alone only exempts a disabled control's own `<label>`.
 10. **Status icons use `--helix-color-icon-*`, never `--helix-color-text-*`** — the two diverge in dark
    mode on purpose: `text-{info,success,warning,danger}` is a pale tone tuned for text on a colored tint
    (Badge, Chip), `icon-*` is the saturated tone for an icon on the plain page/surface (Toast, Status,
@@ -107,17 +137,35 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
 11. **Alphabetical component order — Storybook and Figma match.** Components are listed alphabetically
    (English, case-insensitive) in Storybook's Components and Layout sections (`storySort` in
    `apps/storybook/.storybook/preview.tsx`) **and** as Figma pages: `Cover · - · Icons · - ·` every core
-   component A→Z `· - ·` every layout component A→Z. A new component's Figma page is inserted at its
-   alphabetical position, never appended at the end. Stories inside one component keep their file order.
-12. **A Figma component page shows the component once.** The doc frame (title + description) has no fill
-   (transparent) and is wide enough that its text is never clipped; the Propstar table holds only the real
+   component A→Z. A new component's Figma page is inserted at its alphabetical position, never appended at the
+   end. Stories inside one component keep their file order.
+11b. **Nothing from Storybook's Layout or Pages sections is built in Figma — for now** (owner decision
+   2026-10-21). AppShell, PageHeader, SideNav, TopBar and the page stories (Dashboard, Form, Data analytics…)
+   stay in code and Storybook only. `pnpm verify:stable` marks Layout components' Figma column `–` (not
+   required), so they reach stable on the 8 automatic criteria alone.
+12. **A Figma component page shows the component once, in one doc card** (owner's layout 2026-10-22): a white
+   rounded frame (fill/page, radius/2xl, padding spacing/layout/l) with the component's name, its description — the
+   `purpose` from its `{Name}.doc.ts`, the sentence Storybook's docs page opens with, never conversion notes — a divider
+   edge to edge (border/neutral), then the Propstar table(s); a child set (ChartTooltip…) gets its name above its table.
+   The card is always white so its texts read: a component that can't be seen on white gets a dark background
+   (fill/inverse) on its own table only, never on the card — and when only some of a set's variants need it, a hard-stop
+   gradient (white, then dark only behind those rows or columns; never on a single-variant component).
+   `scripts/figma/doc-card.js` draws it (`pnpm figma:doc-cards [Name]` fills it in): run it on every new component and
+   after every change to a component's page or purpose. **There is one Figma file** (owner 2026-12-05): `figma-sync.json` →
+   `figmaFileKey` (7w45…, also the Figma Community source) — every build, fix and audit happens there (Phase 8); the old
+   working file (`retiredFigmaFileKey`, 8iTi…) is retired. The Propstar table holds only the real
    COMPONENT_SET — boolean properties are toggled in the properties panel, never expanded into columns of
-   instance copies (they read as extra variants). Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
+   instance copies (they read as extra variants). Its headers are grouped (owner 2026-12-15): each axis is its name in bold
+   with a bracket over its values — column axes horizontal, row axes vertical (name rotated 90°), nested from the
+   outermost axis in; `disabled`/`isLoading` get their own group beside `state` (`scripts/figma/propstar.js`, Phase 7).
+   Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
 13. **Fixing a component never uses a hand-typed value — and the token is the owner's choice.** A fix only
    ever swaps in tokens that already exist in `tokens.json`. Before changing anything, present the candidate
    tokens (2–3 when there are), what each one does, and why one is the better option than the other — then
    wait for the design-system owner to pick. Never pick a token yourself, never write a raw px/hex/weight, and
-   never create a new token without asking first.
+   never create a new token without asking first. Enforced: `scripts/claude-owner-gate-hook.mjs` makes Claude Code
+   ask the owner before any change to `tokens.json`, a contract or `prop-map.md` — when it asks, the options
+   and your recommendation must already be in the conversation, so the owner approves a choice, not a surprise.
 14. **Human review never counts in any score.** `a11y.humanReview` (and any other review by a person) is
    recorded and shown, but never averaged into a component's score, the Accessibility score, Design System
    Health or the stability status. Only automatic checks are scored.
@@ -126,18 +174,62 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    which story and element, why it fails (WCAG criterion), and the options to make it pass (per rule 13, with
    the tokens to choose from). Don't publish it silently as if it passed.
 
+16. **Figma properties = code props, exactly** (owner's decision 2026-10-20). Every prop a designer can see has a
+   Figma property with the **same name**, shown the **same way** in the properties panel: a code union is a VARIANT
+   with the same values; a code boolean is an on/off toggle — a BOOLEAN when it only shows/hides a part
+   (`required`, `dismissible`…), a `false`/`true` VARIANT when it changes the look (`disabled`, `invalid`,
+   `checked`, `isLoading`…: a Figma BOOLEAN can't change a color); a string is TEXT (`children` stays `children`);
+   an optional string part is BOOLEAN `name.` + TEXT `name`; an icon is BOOLEAN `name.` + INSTANCE_SWAP `name` — the property that is the code prop keeps its name, the Figma-only helper toggle gets a `.` at the end and comes first. The only
+   Figma-only property is `state` (hover / press / focus / open) — CSS pseudo-classes, never `disabled`/`invalid`.
+   **The conversion standard** — every rule by type, how variants are drawn (disabled only at `state=default`…) and
+   the common patterns (form-field, checkable, group, action, overlay, layout-slot) — is
+   `contracts/figma-conversion.json` (read by the scripts; owner-gated) explained in `.ai/maps/figma-conversion.md`.
+   It's approved once: a new component or prop converts by it with no per-component approval; the owner is asked
+   only for a prop no rule covers (`pnpm figma:props`, pre-commit) or a component exception (`figma.propertyMap`).
+   Figma's properties also come in **the same order as Storybook's props table**, and both list the props that are
+   Figma variants first, then the rest (Figma can't interleave them; Storybook follows via each story's `meta.args` order —
+   `pnpm figma:story-order`, figma-map's **Storybook order** line). Every component's code-vs-Figma listing: `.ai/maps/figma-map.md` (`pnpm docs:figma-map`, Figma side read from
+   the snapshot `.ai/figma-props.json`). A component isn't synced until all its rows are ✓.
+
 ## Workflow commands
 
 ```
 pnpm contract <Name>        scaffold a new component contract
+pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the official DTCG 2025.10 JSON Schema
+                            (vendored in packages/tokens/schemas/) — values in their standard shape ({ value, unit },
+                            color objects…), converted only by packages/tokens/src/dtcg.mjs — plus tokens.dark.json and
+                            helix.resolver.json (the 2025.10 Resolver: light/dark themes), resolving each theme and
+                            checking every alias reaches a token of its type. Runs in pre-commit
 pnpm verify:contract        validate a contract's own structure against component.schema.json + prop-map
                             (schema/naming only — does NOT read the implementation; see verify:types for that)
+pnpm verify:archetypes      the family playbooks (.ai/maps/archetypes/*.md) agree with the contracts: every contract has
+                            an `archetype`, a playbook lists exactly its family's components, names no component that
+                            doesn't exist (unless declared in `gaps`), and every rule carries an evidence tag that
+                            resolves — [Name.neverUseFor|purpose|rationale], [pattern: x] or [proposed] (a rule waiting
+                            on the owner; --proposed lists them). No AI. Runs in pre-commit
+pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
+                            no size prop; one field with more sizes fails it. Runs in pre-commit
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in
-                            ADR-018 — needs Storybook running; --details lists what's missing
+                            ADR-018 — needs Storybook running; --details lists what's missing.
+                            --only <Name,Name>: browser tests for those components only, the rest keep their last
+                            results (~1 min) — while building or changing a component. Run it in full before a PR.
+                            --skip-browser: recompute from the last results in seconds. A shallow git clone is
+                            unshallowed first (otherwise every component reads as changed since its Figma sync)
+pnpm verify:storybook-tokens every primitive.* and semantic.* token must appear (as its CSS var) on a Foundation story.
+                            Renders the Foundation stories in Node (no Storybook needed, ~3 s) and runs in pre-commit, so
+                            a commit that leaves a token off Storybook is refused. --url <storybook> checks a running one
+                            instead (what verify:stable does at its end). The pages build every row from tokens.json
+                            (apps/storybook/stories/Foundation/_tokens.tsx), so a new or changed token shows with no edit.
+                            A whole new category (not in CLAIMED, _tokens.tsx) prints a ⚠️ warning: stop and tell the
+                            design-system owner so you review it together before it ships
+pnpm test:storybook-tokens  tests behind it (pre-commit too): every var a page computes exists in helix.css, every value it
+                            prints equals the CSS (light and dark shadows), every hand-written var() exists, every story
+                            renders, a new category shows on its own, and the gate fails on a sabotaged copy
 pnpm lint                   @helixds/eslint-plugin over apps/ — wrong import path, anti-synonym props/values,
-                            raw colors, raw spacing, native controls (also live in the editor via eslint.config.mjs).
+                            raw colors, raw spacing, native controls, component stories without working Controls
+                            (helix/story-has-controls; `pnpm lint:stories` runs it in pre-commit) — also live in the editor via eslint.config.mjs.
                             After editing prop-map.md, a contract, tokens.json or core's index.ts, run
                             `pnpm --filter @helixds/eslint-plugin build:data` (its tests fail while stale).
                             Claude Code runs it on every file it edits (.claude/settings.json →
@@ -147,10 +239,48 @@ pnpm test:lint-hook         test that Claude Code lint hook
                             imports @helixds/react until every Helix component the change touches has had its contract read
                             this session (helix_get_contract, the contract/.types file, or `pnpm helix component`)
 pnpm test:contract-hook     test that Claude Code contract hook
+                            scripts/claude-owner-gate-hook.mjs (PreToolUse) stops any edit to tokens.json, a contract
+                            or prop-map.md — by Edit/Write, `pnpm token:add`, `pnpm contract`, or a shell write — and
+                            asks the design-system owner to approve it (rule 13 as a gate, not just a sentence)
+pnpm test:owner-gate-hook   test that Claude Code owner-gate hook
+                            scripts/claude-figma-props-hook.mjs (PreToolUse on the Figma MCP's use_figma) stops any Figma
+                            script that adds, renames or deletes a component property, combines variants or renames a
+                            variant, and asks the owner with that component's code-vs-Figma table from figma-map.md
+                            (every code prop, the Figma property it must be, what Figma has, order, Figma-only extras) —
+                            rule 16's naming is approved by the owner, never chosen by the agent
+pnpm test:figma-props-hook  test that Figma properties hook
+                            **Ask once, then run** (owner 2026-12-15): before any Figma work that changes properties, write the
+                            whole plan to .ai/figma-batch.json — { components: [...], changes: "what each one gets", expiresAt }
+                            (git-ignored). The owner gate asks the owner once with that plan; until expiresAt, Figma scripts on
+                            those components run without asking. A component outside the plan still asks
+                            scripts/claude-figma-mirror-hook.mjs (PostToolUse on use_figma): only when figmaFileKey and
+                            figmaCommunityFileKey differ, tells the agent to repeat a write on the Community file. Since
+                            2026-12-05 they're the same file (7w45…), so it stays quiet
+pnpm test:figma-mirror-hook test that Figma mirror hook
+pnpm setup:ai <app>         install Helix's agent context in an app: AGENTS.md, plus the MCP server (.mcp.json) and
+                            the three hooks above (.claude/settings.json), run from this clone (${HELIX_DS_DIR:-path}).
+                            In an app, the owner gate guards node_modules/@helixds and patches/ instead of tokens.json
+pnpm test:setup-ai          test it end to end on throwaway apps. Other agents get the same guardrails: Cursor
+                            (.cursor/mcp.json + it runs .claude/settings.json's hooks), Codex (.codex/config.toml +
+                            .codex/hooks.json) and Gemini CLI (.gemini/settings.json) — when the app has their folder,
+                            or with --with codex,gemini. scripts/hook-io.mjs translates each agent's payload and answer,
+                            so each hook is written once
+pnpm test:hook-agents       the hooks fed Codex's and Gemini's real payloads (apply_patch, write_file, replace…)
+pnpm eval:traces            what the hooks caught in real sessions — every lint block, contract denial and owner-gate
+                            ask is a line in evals/traces/hooks/*.jsonl (git-ignored, never code; HELIX_TRACES=off
+                            to stop): rules broken most, contracts skipped, whether agents recover. Feeds
+                            evals/error-analysis.md. `pnpm test:traces` tests it
+pnpm eval:timeline          where agent time goes, from the Claude Code transcripts on this machine. TTFW (time to
+                            first write) is the key speed metric (ADR-020). --match helix --components: one row per
+                            component build · --explain <Name>: why one build was slow
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
-                            helix_get_pattern. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
+                            helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
+pnpm test:mcp-installed     pack tokens/react/eslint-plugin/mcp, npm-install the tarballs in a throwaway app and call
+                            every MCP tool through `npx @helixds/mcp` there — the server outside the repo (~1 min)
 pnpm helix tokens <concept> find tokens by what they're for ("danger background") — same search as the MCP tool
+pnpm helix validate <file|-> lint + type-check code against Helix, exit 1 if not valid — helix_validate_snippet
+                            from a terminal (every MCP tool has a `pnpm helix` command, same library)
 pnpm helix dashboard        AI-readiness view: health score, the 5 signals behind it (readiness, Figma,
                             eval pass rate, rule compliance, governance coverage), gaps and data freshness —
                             read-only; `pnpm quality snapshot` records it for Storybook's Metrics page
@@ -162,8 +292,22 @@ pnpm helix scaffold:custom <Name> --reason "<why>" [--dir <path>]
                             scaffold a local [CUSTOM] component for a consuming app (governance header,
                             semantic tokens, accessible base, story with a play test) — refuses Helix names and overwrites
 pnpm docs:token-exceptions  regenerate .ai/maps/component-token-exceptions.md from tokens.json
+pnpm figma:story-order      read every component's prop order from the running Storybook's props table into
+                            .ai/storybook-prop-order.json — the reference figma-map checks Figma's property order against
+                            (not the contract's order, which Storybook doesn't follow)
 pnpm docs:figma-map         regenerate .ai/maps/figma-map.md — prop → Figma property map for every component (auto-runs in pre-commit)
+                            and .ai/maps/figma-map.json (machine-readable: each prop's Figma property, or codeOnly + why),
+                            shown on every docs page as a "Code → Figma" table (Prop · Figma · Why — 🎨 … / 👾 Code only)
 pnpm docs:manifest          regenerate contracts/manifest.json — the single index of every component
+                            — and who uses whom: each entry's dependsOn / dependents (instance · slot from
+                            figma.childProps · example in stories · composition in Pages/Patterns), subcomponents and
+                            impact (every component a change can reach) — scripts/component-dependencies.ts
+pnpm test:dependencies      tests for that graph, on the real repo (fails if manifest.json is stale)
+pnpm check:impact           which components a change reaches: attributes what changed (code, component.* tokens, CSS on
+                            its anatomy parts, the contract's props/anatomy/sizing/states — not status or prose) to
+                            components and lists each one's impact from the manifest. --staged (pre-commit runs it,
+                            warning only, never blocks) · --base <ref> for a branch · --json. verify:stable prints it too
+pnpm test:impact            tests for it, with fake before/after sources (no git state needed)
 pnpm docs:changelog         regenerate .ai/maps/changelog.json (git-ignored) from `git log`, shown in Storybook's Changelog page
 pnpm docs:readme            sync component counts in README.md + the component lists in AGENTS.md and llms.txt
                             with contracts/manifest.json (auto-runs in pre-commit)
@@ -203,6 +347,12 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 
 - `.ai/maps/prop-map.md`               — canonical prop vocabulary + anti-synonyms
 - `.ai/maps/patterns/`                 — design patterns (read the relevant .md before building that UI)
+- `.ai/maps/archetypes/`               — one playbook per component family (overlays, feedback-status, form-selection,
+  actions-navigation, text-input, data-display, layout, foundation): which member to pick, as a decision tree + X vs Y table + "don't use X, use Y". Every rule is
+  tagged with its evidence; `[proposed]` ones are not approved by the owner yet, and a contract-backed rule wins
+  over them. A contract's `archetype` field says its family; `gaps` lists names contracts cite that Helix doesn't
+  have. Changing a contract's `neverUseFor` or adding a component means updating its family's playbook
+  (`pnpm verify:archetypes`).
 - `.ai/maps/component-token-exceptions.md` — every `component.*` token that skips `semantic.*` (primitive-direct
   or raw literal) + why. Update it whenever you add or edit a component token — see the file's own
   "Maintenance rule".
@@ -214,8 +364,11 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
   rough read, not authoritative; nothing here is published, so no real version number depends on it
   anyway). Rendered in Storybook's own "Changelog" page (`apps/storybook/stories/Changelog.stories.tsx`) —
   no separate CHANGELOG.md, no manual curation. **Not tracked by git** (it's derived from `git log`):
-  rebuilt on `pnpm install`, when Storybook starts or builds, and by `.husky/post-commit` after every
-  commit — which only rewrites the file, never commits. Never re-add a hook that commits it: that's what
+  rebuilt on `pnpm install`, when Storybook starts or builds, by `.husky/post-commit` after every
+  commit and by `.husky/post-merge` after every `git pull` — which only rewrites the file, never commits.
+  The tracked `CHANGELOG.md` twin is amended into each local commit by `.husky/post-commit`, and written into
+  each pull request by `.github/workflows/changelog.yml` (its entry rides the squash merge — `git pull` the PR
+  branch before pushing to it again, the job may have added a commit). Never re-add a hook that commits it: that's what
   produced a "Regenerate changelog" commit after every real one (108 of the first 273).
 - `contracts/component.schema.json`    — JSON schema for component contracts
 - `contracts/token-naming.schema.json` — JSON schema for the semantic token key grammar
