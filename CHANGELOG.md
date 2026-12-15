@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([#52](https://github.com/MartaCondeDesign/helixds/pull/52))
+- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([#4](https://github.com/MartaCondeDesign/helixds/pull/4))
+  - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
+- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helixds/commit/a3637e3))
   - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
   - Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height
   - Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI
