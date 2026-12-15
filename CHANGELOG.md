@@ -35,8 +35,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-15 — Alert: new component — inline persistent message ([`650a840`](https://github.com/MartaCondeDesign/helixds/commit/650a840))
-- 2026-12-15 — Add eval:timeline — per-session agent time breakdown from Claude Code transcripts ([`992a460`](https://github.com/MartaCondeDesign/helixds/commit/992a460))
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -101,24 +99,27 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone (latest commit)
-- 2026-12-15 — eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma) ([`36a84c0`](https://github.com/MartaCondeDesign/helixds/commit/36a84c0))
-- 2026-12-15 — Alert: stable — in Figma and aligned with code (audit passed light/dark) ([`98f3246`](https://github.com/MartaCondeDesign/helixds/commit/98f3246))
-- 2026-12-15 — Alert in Figma: expected styles, snapshot, story order ([`5ea16f8`](https://github.com/MartaCondeDesign/helixds/commit/5ea16f8))
-- 2026-12-15 — Allow the Figma MCP tools without a prompt in every session (owner's choice) ([`21d7d95`](https://github.com/MartaCondeDesign/helixds/commit/21d7d95))
-- 2026-12-15 — Dark status tints at .900 for every component, same in code and Figma ([`3361c4a`](https://github.com/MartaCondeDesign/helixds/commit/3361c4a))
-- 2026-12-15 — verify:stable --only: test one component in ~1 min; fix the run that never exited ([`b1cde40`](https://github.com/MartaCondeDesign/helixds/commit/b1cde40))
-- 2026-12-15 — Alert: beta — stability, aria snapshot, figma-map and Metrics snapshot ([`95d0ccc`](https://github.com/MartaCondeDesign/helixds/commit/95d0ccc))
-- 2026-12-15 — eval:timeline: split drafting a file from thinking ([`556c074`](https://github.com/MartaCondeDesign/helixds/commit/556c074))
-- 2026-12-15 — ADR-020: TTFW (time to first write) is the key agent speed metric, measured by eval:timeline ([`5e11341`](https://github.com/MartaCondeDesign/helixds/commit/5e11341))
-- 2026-12-15 — eval:timeline: one-line labels for multi-line commands ([`b728876`](https://github.com/MartaCondeDesign/helixds/commit/b728876))
-- 2026-12-15 — eval:timeline --explain: also explain runs that edit a component created elsewhere ([`e6f37ef`](https://github.com/MartaCondeDesign/helixds/commit/e6f37ef))
-- 2026-12-15 — eval:timeline --explain <Name>: why a component build took so long ([`4c141ab`](https://github.com/MartaCondeDesign/helixds/commit/4c141ab))
-- 2026-12-15 — eval:timeline --components: one row per Helix component build, readable hover panel ([`e19e2ca`](https://github.com/MartaCondeDesign/helixds/commit/e19e2ca))
-- 2026-12-15 — eval:timeline: one row per turn, de-duplicated, with zoom, max-minutes and filter controls ([`4e3afbb`](https://github.com/MartaCondeDesign/helixds/commit/4e3afbb))
-- 2026-12-15 — eval:timeline: cap long-running calls on the axis, at most 14 ticks, --components filter ([`cb02c17`](https://github.com/MartaCondeDesign/helixds/commit/cb02c17))
-- 2026-12-15 — eval:timeline: per-session lanes in the style of Nathan Curtis's chart ([`1b9b7cf`](https://github.com/MartaCondeDesign/helixds/commit/1b9b7cf))
-- 2026-12-15 — eval:timeline: --match searches every project folder, --limit keeps the latest sessions ([`b51e71c`](https://github.com/MartaCondeDesign/helixds/commit/b51e71c))
+- 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([#51](https://github.com/MartaCondeDesign/helixds/pull/51))
+  - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
+  - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
+  - eval:timeline: per-session lanes in the style of Nathan Curtis's chart
+  - eval:timeline: cap long-running calls on the axis, at most 14 ticks, --components filter
+  - eval:timeline: one row per turn, de-duplicated, with zoom, max-minutes and filter controls
+  - eval:timeline --components: one row per Helix component build, readable hover panel
+  - eval:timeline --explain <Name>: why a component build took so long
+  - eval:timeline --explain: also explain runs that edit a component created elsewhere
+  - eval:timeline: one-line labels for multi-line commands
+  - ADR-020: TTFW (time to first write) is the key agent speed metric, measured by eval:timeline
+  - eval:timeline: split drafting a file from thinking
+  - Alert: new component — inline persistent message
+  - Alert: beta — stability, aria snapshot, figma-map and Metrics snapshot
+  - verify:stable --only: test one component in ~1 min; fix the run that never exited
+  - Dark status tints at .900 for every component, same in code and Figma
+  - Allow the Figma MCP tools without a prompt in every session (owner's choice)
+  - Alert in Figma: expected styles, snapshot, story order
+  - Alert: stable — in Figma and aligned with code (audit passed light/dark)
+  - eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma)
+  - Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone
 - 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([`12db99d`](https://github.com/MartaCondeDesign/helixds/commit/12db99d))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
