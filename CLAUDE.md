@@ -79,7 +79,8 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    Building it also means creating everything the stability criteria check ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)):
    a story per variant, size and authored state; a keyboard `play` test per key in `a11y.keyboardNav`;
    `<MotionConfig reducedMotion="user">` around any Motion animation; an eval prompt. Then run
-   `pnpm verify:stable` (Storybook running).
+   `pnpm verify:stable --only {Name}` — the browser tests of that component only, ~1 min (owner's decision
+   2026-12-15: the full run, ~20 min over every component, is for a pull request, not for each component).
 6a. **One prop order, in Storybook and in Figma — every time a component is created or its props change**
    (owner's rule 2026-10-21): first the props that are Figma VARIANTs, then all the rest, each group in the same
    order on both sides. In Storybook it's the key order of the story file's `meta.args`; in Figma it's the variant-name
@@ -208,7 +209,11 @@ pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern for
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in
-                            ADR-018 — needs Storybook running; --details lists what's missing
+                            ADR-018 — needs Storybook running; --details lists what's missing.
+                            --only <Name,Name>: browser tests for those components only, the rest keep their last
+                            results (~1 min) — while building or changing a component. Run it in full before a PR.
+                            --skip-browser: recompute from the last results in seconds. A shallow git clone is
+                            unshallowed first (otherwise every component reads as changed since its Figma sync)
 pnpm verify:storybook-tokens every primitive.* and semantic.* token must appear (as its CSS var) on a Foundation story.
                             Renders the Foundation stories in Node (no Storybook needed, ~3 s) and runs in pre-commit, so
                             a commit that leaves a token off Storybook is refused. --url <storybook> checks a running one

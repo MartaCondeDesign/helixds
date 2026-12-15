@@ -116,7 +116,7 @@ pnpm verify:contract   # contract's own structure/naming against the schema (not
 pnpm verify:types      # contract props actually present in {Name}.types.ts — the real cross-check
 pnpm verify:props      # no anti-synonym prop names
 pnpm typecheck         # TypeScript strict mode
-pnpm verify:stable --details   # status from the 8 criteria (ADR-018) — needs Storybook running
+pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-018), browser tests for this component only (~1 min); the full run is for the PR
 ```
 
 #### Accessibility (mandatory — the component isn't done until all of this passes)
@@ -186,7 +186,7 @@ A complete, contract-backed component with:
 - [ ] `pnpm typecheck` passes
 - [ ] All variants render in Storybook without console errors
 - [ ] `pnpm verify:a11y-contracts` passes (role, WCAG, keys for an interactive component, a play test per key)
-- [ ] `verify:stable --details` shows criteria 4–6 ✓ for it: axe light + dark, visible focus, target size, reflow
+- [ ] `verify:stable --only {Name} --details` shows criteria 4–6 ✓ for it: axe light + dark, visible focus, target size, reflow
 - [ ] Accessible names read sensibly, and it was tried once with a real screen reader
 - [ ] Dark mode renders correctly (check in Storybook with theme toggle)
 - [ ] No hardcoded hex/px/rem in component CSS

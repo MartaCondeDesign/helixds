@@ -80,6 +80,104 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Alert": {
+      "variant": {
+        "description": "Semantic tone: sets the tint, border, icon and whether it interrupts a screen reader (danger and warning do).",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "neutral",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "label": {
+        "description": "The title of the message.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "description": {
+        "description": "Supporting text under the label.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "dismissible": {
+        "description": "Shows a close (×) button that calls onDismiss. Alert doesn't hide itself: the consumer stops rendering it in response.",
+        "figma": [
+          {
+            "name": "dismissible",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "onDismiss": {
+        "description": "Called when the close button is pressed.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "primaryActionLabel": {
+        "description": "Text of the one action button under the message. Omit for no action.",
+        "figma": [
+          {
+            "name": "primaryActionLabel.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "primaryActionLabel",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "onPrimaryAction": {
+        "description": "Called when the action button is pressed.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "AppShell": {
       "sidenav": {
         "description": "A SideNav instance, rendered to the left.",
@@ -4033,6 +4131,68 @@
         "layout": false,
         "ok": true,
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    },
+    "Alert": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Neutral": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Info": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Success": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Warning": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Danger": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "AllVariants": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithActionAndClose": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "LabelOnly": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "AppShell": {
