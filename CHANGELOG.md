@@ -102,7 +102,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Figma Propstar tables: grouped headers — axis name in bold with a bracket, columns horizontal, rows vertical (latest commit)
+- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a (latest commit)
+- 2026-12-15 — Figma Propstar tables: grouped headers — axis name in bold with a bracket, columns horizontal, rows vertical ([`740d794`](https://github.com/MartaCondeDesign/helixds/commit/740d794))
+- 2026-12-15 — Update CHANGELOG.md for #51 ([`3ea48f9`](https://github.com/MartaCondeDesign/helixds/commit/3ea48f9))
 - 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a ([`211cdce`](https://github.com/MartaCondeDesign/helixds/commit/211cdce))
 - 2026-12-15 — Update CHANGELOG.md for #51 ([`682fa7a`](https://github.com/MartaCondeDesign/helixds/commit/682fa7a))
 - 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a ([`bfbcca1`](https://github.com/MartaCondeDesign/helixds/commit/bfbcca1))
