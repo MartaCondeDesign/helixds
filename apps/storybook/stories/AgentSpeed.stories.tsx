@@ -6,7 +6,8 @@ import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
-// --record). Times are agent time: waits for the person longer than 60 s are cut.
+// --record). Times are clean agent time: every wait for the person is cut (between prompts,
+// permission prompts, questions) — only the time spent building or reviewing counts.
 type Build = {
   key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
   ttfwSec: number | null; activeSec: number; readsBeforeWrite: number; writes: number; checks: number; errors: number; figmaCalls: number;
@@ -49,15 +50,15 @@ function AgentSpeedPage() {
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="Speed"
-        description="How long an AI agent takes to build a Helix component, measured from its own session. TTFW — time to first write — is the key number: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
+        description="How long an AI agent takes to build a Helix component, measured from its own session. TTFW — time to first write — is the key number: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Every time here is clean time: waits for the person (between prompts, permission prompts, questions) never count. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
         <Metric label="TTFW — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
         <Metric label="TTFW — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
-        <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
+        <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Clean agent time, code side — waits for you never count" />
         <Metric label="Figma TTFW — median" value={orDash(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
-        <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
+        <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Clean time over ${figma.length} Figma sessions (building or reviewing a component set) — waits for you never count`} />
       </div>
 
       <Card header="Time to first write, build after build">

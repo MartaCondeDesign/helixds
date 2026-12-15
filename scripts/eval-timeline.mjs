@@ -13,7 +13,9 @@
  *   Output review  reads after the first write
  *
  * Header: component · clock · session · TTFW (active time to first write) · response (active time) · errors.
- * Waits for the human longer than 60 s are cut, so the axis is agent time.
+ * Clean time only: every wait for the person is cut — between turns, a permission prompt (a call the person
+ * approved by hand counts only as long as that tool usually runs), a question to them, any stretch over 15 s with
+ * nothing running. The axis and every number (TTFW, response) are the agent's own working time.
  *
  *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
  *                      [--out <file.html>] [--json] [--record] [--subagents] [--components] [--max-minutes N] [--debug]
@@ -152,7 +154,10 @@ export function parseTranscript(text) {
         const hookBlock = b.is_error && /hook|PreToolUse|PostToolUse|denied|blocked/i.test(out);
         let ok = !b.is_error;
         if (u.kind === 'check') ok = !b.is_error && !/\b(FAIL(ED)?|✗|❌|error TS\d|\d+ problems?|Command failed|exit code [1-9])/.test(out);
-        events.push({ ...u, end: Math.min(Math.max(t, u.t + 200), u.t + MAX_CALL), ok, hookBlock, longRun: t - u.t > MAX_CALL });
+        // the person had to answer: a question, or a permission prompt they approved by hand (permissionDecision.source
+        // 'user_…'). The call's time then includes their wait, which is cut (see compress).
+        const asked = /AskUserQuestion|ExitPlanMode/.test(u.tool) || /^user/.test(String(m.permissionDecision?.source ?? ''));
+        events.push({ ...u, end: Math.min(Math.max(t, u.t + 200), u.t + MAX_CALL), ok, hookBlock, asked, longRun: t - u.t > MAX_CALL });
         open.delete(b.tool_use_id);
       }
       last = t;
@@ -327,13 +332,23 @@ function collect() {
   return out;
 }
 
-// Compress waits for the human (> 60 s with nothing running) so the axis is agent time.
+// Clean time (owner's rule 2026-12-15): never count a wait for the person. Cut every stretch with nothing running
+// over IDLE, and the wait inside a call the person had to answer: a question counts 0, a call approved by hand counts
+// only as long as that tool usually runs when nobody has to approve it (its median, else 5 s).
+const IDLE = 15000;
+function usualRun(row) {
+  const by = new Map();
+  for (const e of row.events) if (!e.asked) { const k = e.tool; if (!by.has(k)) by.set(k, []); by.get(k).push(e.end - e.t); }
+  return tool => { const d = (by.get(tool) ?? []).sort((a, b) => a - b); return d.length ? d[Math.floor(d.length / 2)] : 5000; };
+}
 function compress(row) {
-  const pts = [...row.events.flatMap(e => [[e.t, e.end]]), ...row.gaps.map(g => [g.t, g.end])].sort((a, b) => a[0] - b[0]);
+  const usual = usualRun(row);
+  const span = e => !e.asked ? [e.t, e.end] : [e.t, /AskUserQuestion|ExitPlanMode/.test(e.tool) ? e.t : Math.min(e.end, e.t + usual(e.tool))];
+  const pts = [...row.events.map(span), ...row.gaps.map(g => [g.t, g.end])].sort((a, b) => a[0] - b[0]);
   const cuts = [];
   let reach = row.start;
-  for (const [s, e] of pts) { if (s - reach > 60000) cuts.push([reach, s]); reach = Math.max(reach, e); }
-  const x = t => { let off = 0; for (const [a, b] of cuts) { if (t >= b) off += b - a - 1500; else if (t > a) off += t - a; } return t - row.start - off; };
+  for (const [s, e] of pts) { if (s - reach > IDLE) cuts.push([reach, s]); reach = Math.max(reach, e); }
+  const x = t => { let off = 0; for (const [a, b] of cuts) { if (t >= b) off += b - a; else if (t > a) off += t - a; } return t - row.start - off; };
   return { x, cuts, total: x(reach) };
 }
 
@@ -524,7 +539,7 @@ table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bot
 .note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · clean agent time: every wait for you is cut (≈) — between prompts, permission prompts, questions · dashed line = a new prompt from you · hover any marker for the file or command</p>
 <div class="controls">
   <label>Zoom <input id="px" type="range" min="10" max="400" value="${PX_PER_MIN}"> <span id="pxv"></span></label>
   <label>Show up to <input id="mx" type="number" min="1" max="600" value="${maxMinutes}"> min per row</label>
@@ -634,7 +649,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
     }
     const builds = [...byKey.values()].sort((a, b) => a.started.localeCompare(b.started));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record` — agent time per component build (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
+    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record` — clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
     // The same timeline as the HTML report, in black and white, for Storybook's Metrics/AI/Speed › Timeline story. Storybook is public, so
     // the person's prompts keep their dashed line but lose their text.
     const quiet = rows.filter(r => r.kind === 'build').map(r => ({ ...r, prompts: r.prompts.map(p => ({ ...p, text: '' })) }));
