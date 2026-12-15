@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Metrics views: All metrics Dashboard (cards) + Catalogue, Agent speed Dashboard + Timeline (Nathan Curtis style); Figma TTFW = first canvas change (latest commit)
+- 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([#54](https://github.com/MartaCondeDesign/helixds/pull/54))
+  - Metrics views: All metrics Dashboard (cards) + Catalogue, Agent speed Dashboard + Timeline (Nathan Curtis style); Figma TTFW = first canvas change
 - 2026-12-15 — Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53) ([`84731fe`](https://github.com/MartaCondeDesign/helixds/commit/84731fe))
   - Storybook: Data/Agent speed (TTFW and build time per component) and Data/All metrics; pnpm eval:speed records builds
 - 2026-12-15 — Version Packages (#49) ([`2c04458`](https://github.com/MartaCondeDesign/helixds/commit/2c04458))
