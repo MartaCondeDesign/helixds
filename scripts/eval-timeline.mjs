@@ -1,18 +1,28 @@
 #!/usr/bin/env node
 /**
  * Where does an agent session spend its time? Reads Claude Code transcripts (one .jsonl per session,
- * ~/.claude/projects/<project>/) and draws one row per session, as a timeline of what the agent did:
- * reading rules, reading the component, writing, validating (pass / fail), Figma, other tools, and the
- * gaps where the model is composing with no tool running. Idea: Nathan Curtis's per-session timing of
- * spec-first component authoring — measure what every session reloads before optimizing prompts.
+ * ~/.claude/projects/<project>/) and draws one block per session, in the style of Nathan Curtis's
+ * per-session timing of spec-first component authoring:
+ *
+ *   Priming        every read before the first write, one marker per read, shaped by what it read
+ *                  (skills & rules · references & guides · schema types · tokens · existing specs ·
+ *                  conventions · existing code · other)
+ *   Writes         one tag per write — <file letter>W<n> for a new file, <letter>F<n> for a correction to a
+ *                  file already written — and hatched bars where the model composes with no tool running
+ *   Checks · Figma ✓ / ✗ pills for every validation (verify:*, lint, a11y, tests, tsc, hooks) and Figma call
+ *   Output review  reads after the first write
+ *
+ * Header: component · clock · session · TTFW (active time to first write) · response (active time) · errors.
+ * Waits for the human longer than 60 s are cut, so the axis is agent time.
  *
  *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
- *                      [--out <file.html>] [--json] [--no-subagents]
+ *                      [--out <file.html>] [--json] [--no-subagents] [--debug]
  *
  *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
+ *   --debug         list the tool calls it could not classify (the grey markers)
  *
- * Default dir: ~/.claude/projects/<cwd with / → ->. Default out: evals/traces/timeline/index.html
- * (git-ignored, like the hook traces). Never reads tool output contents, only names, paths and timing.
+ * Default dir: ~/.claude/projects/<cwd with / and . → ->. Default out: evals/traces/timeline/index.html
+ * (git-ignored). Reads tool names, paths, commands and timing — never tool output beyond pass/fail.
  */
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
@@ -27,113 +37,129 @@ const out = arg('--out') ?? join(repo, 'evals', 'traces', 'timeline', 'index.htm
 const withSubagents = !args.includes('--no-subagents');
 const match = arg('--match');
 const limit = Number(arg('--limit') ?? 30);
+const debug = args.includes('--debug');
 
-// ── Categories ────────────────────────────────────────────────────────────────────────────────────
-export const CATEGORIES = {
-  rules:     { label: 'Reads rules (CLAUDE.md, skills, ADR, maps)', color: '#7c5cff' },
-  component: { label: 'Reads component (contract, types, tokens, code)', color: '#3b82f6' },
-  write:     { label: 'Writes / edits', color: '#10b981' },
-  pass:      { label: 'Validation ✓', color: '#84cc16' },
-  fail:      { label: 'Validation ✗ / hook block', color: '#ef4444' },
-  figma:     { label: 'Figma', color: '#f59e0b' },
-  other:     { label: 'Other tools (shell, search, web, agents)', color: '#94a3b8' },
-  think:     { label: 'Composing — no tool running', color: '#e2e8f0' },
+// ── What a read is ────────────────────────────────────────────────────────────────────────────────
+export const READS = {
+  skills:      { label: 'Skills & rules',            shape: 'circle',   color: '#3b82f6' },
+  refs:        { label: 'References & guides',       shape: 'triangle', color: '#22a06b' },
+  schema:      { label: 'Schema types',              shape: 'square',   color: '#a855f7' },
+  tokens:      { label: 'Tokens, variables & library data', shape: 'diamond', color: '#ec4899' },
+  specs:       { label: 'Existing specs (contracts)', shape: 'star',    color: '#f04b23' },
+  conventions: { label: 'Conventions',               shape: 'hexagon',  color: '#e8891c' },
+  code:        { label: 'Existing code & stories',   shape: 'ring',     color: '#cbd5e1' },
+  other:       { label: 'Other (shell, search, web)', shape: 'dot',     color: '#6b7280' },
 };
 
-const RULE_PATH = /(CLAUDE\.md|AGENTS\.md|llms\.txt|\.ai\/(skills|maps|memory)\/|\.claude\/skills\/|docs\/ADR\/|SKILL\.md|figma-conversion\.json|component\.schema\.json)/;
-const COMPONENT_PATH = /(contracts\/|\.types\.ts|tokens(\.dark)?\.json|packages\/core\/src\/|\.stories\.tsx|\.doc\.ts|manifest\.json)/;
-const VALIDATE_CMD = /\b(pnpm|npm|npx)\s+(run\s+)?(verify[:\w-]*|lint[:\w-]*|a11y|test[:\w-]*|helix\s+validate|typecheck|tsc|figma:audit)|\btsc\b|\bvitest\b|\beslint\b/;
-
-export function classify(name, input = {}) {
-  const path = input.file_path ?? input.path ?? input.notebook_path ?? '';
-  if (name.startsWith('mcp__Figma__') || name === 'use_figma') return 'figma';
-  if (/helix_get_contract|helix_search_tokens|helix_list_components/.test(name)) return 'component';
-  if (/helix_get_pattern|helix_get_archetype/.test(name) || name === 'Skill') return 'rules';
-  if (/helix_validate_snippet/.test(name)) return 'validate';
-  if (['Edit', 'Write', 'NotebookEdit', 'MultiEdit'].includes(name)) return 'write';
-  if (['Read', 'Grep', 'Glob'].includes(name)) {
-    const target = `${path} ${input.pattern ?? ''} ${input.glob ?? ''}`;
-    if (RULE_PATH.test(target)) return 'rules';
-    if (COMPONENT_PATH.test(target)) return 'component';
-    return 'other';
-  }
-  if (name === 'Bash') {
-    const cmd = input.command ?? '';
-    if (VALIDATE_CMD.test(cmd)) return 'validate';
-    if (/(^|\s)(cat|head|tail|sed -n|less|wc)\b/.test(cmd) && RULE_PATH.test(cmd)) return 'rules';
-    if (/(^|\s)(cat|head|tail|sed -n|less)\b/.test(cmd) && COMPONENT_PATH.test(cmd)) return 'component';
-    if (/(>|tee|sed -i)/.test(cmd) && /packages\/|contracts\/|apps\//.test(cmd)) return 'write';
-    return 'other';
-  }
+const P = {
+  skills: /(CLAUDE\.md|AGENTS\.md|SKILL\.md|llms\.txt|\.ai\/skills\/|\.claude\/skills\/|\/skills\/)/i,
+  refs: /(docs\/ADR\/|\.ai\/maps\/(patterns|archetypes)\/|README\.md|figma-map\.md|docs\/|\.ai\/maps\/figma-conversion\.md|ADR-\d)/i,
+  schema: /(\.schema\.json|\.types\.ts|figma-conversion\.json|types\.ts\b|\.d\.ts)/i,
+  tokens: /(tokens(\.dark)?\.json|helix\.resolver\.json|helix\.css|packages\/tokens\/|figma-props\.json|component-token-exceptions)/i,
+  specs: /(contracts\/|manifest\.json|\.doc\.ts|figma-sync\.json)/i,
+  conventions: /(prop-map\.md|\.ai\/memory\/|\.ai\/maps\/|eslint|\.storybook\/|storybook-prop-order|\.claude\/settings)/i,
+  code: /(packages\/|apps\/|scripts\/|\.(tsx?|css|mjs|jsx?)\b)/i,
+};
+export function readKind(target) {
+  for (const k of ['skills', 'schema', 'tokens', 'specs', 'conventions', 'refs', 'code']) if (P[k].test(target)) return k;
   return 'other';
 }
 
-const short = (name, input = {}) => {
-  const p = input.file_path ?? input.path ?? '';
-  if (p) return `${name} ${p.replace(repo + '/', '').replace(homedir(), '~')}`;
-  if (input.command) return `${name}: ${input.command.split('\n')[0].slice(0, 90)}`;
-  if (input.skill) return `Skill ${input.skill}`;
-  if (input.description) return `${name}: ${input.description}`;
-  return name;
-};
+const READ_TOOLS = /^(Read|Grep|Glob|LS|View|view|read_file|read|cat|list_files|search_files|NotebookRead)$|__(read|view|get_file|read_file|list|search)/i;
+const WRITE_TOOLS = /^(Edit|Write|MultiEdit|NotebookEdit|create_file|write_file|str_replace|str_replace_based_edit_tool|apply_patch|replace)$|__(write|edit|create_file|str_replace)/i;
+const CHECK_CMD = /\b(pnpm|npm|npx|yarn)\s+(-s\s+)?(run\s+)?(verify[:\w-]*|lint[:\w-]*|a11y[^\n;&|]*|test[:\w-]*|helix\s+validate|typecheck|tsc|eval[:\w-]*|figma:[\w-]*audit[\w-]*)|\btsc\b|\bvitest\b|\beslint\b|\bplaywright test\b/;
 
-// ── Parse one transcript into spans ───────────────────────────────────────────────────────────────
+const CHECK_ABBR = [
+  [/verify:types/, 'ty'], [/verify:stable/, 'st'], [/verify:contract/, 'co'], [/verify:icons/, 'ic'],
+  [/verify:tokens|verify:dtcg/, 'tk'], [/verify:props|figma:props/, 'pr'], [/verify:archetypes/, 'ar'],
+  [/verify:field/, 'fs'], [/verify:storybook-tokens/, 'sb'], [/verify:[\w-]+/, 've'], [/lint/, 'li'], [/a11y/, 'a11y'],
+  [/helix validate|helix_validate/, 'hv'], [/tsc|typecheck/, 'ts'], [/playwright|test-storybook/, 'pw'], [/test/, 'te'],
+  [/eval/, 'ev'], [/audit/, 'au'],
+];
+const abbr = s => CHECK_ABBR.find(([re]) => re.test(s))?.[1] ?? 'ck';
+
+const FILE_LETTER = [
+  [/contracts\/components\/.*\.json$/, 'c'], [/\.types\.ts$/, 't'], [/\.stories\.tsx$/, 'y'], [/\.doc\.ts$/, 'd'],
+  [/\.css$/, 's'], [/\.test\.|\.spec\./, 'e'], [/\.tsx$/, 'x'], [/tokens.*\.json$/, 'k'], [/\.md$/, 'm'], [/./, 'o'],
+];
+const fileLetter = p => FILE_LETTER.find(([re]) => re.test(p))[1];
+const pathsIn = cmd => cmd.match(/[\w@~.\/-]+\.(?:md|json|tsx?|css|mjs|jsx?|txt|ya?ml)\b/g) ?? [];
+
+/** One tool call → { kind: read|write|check|figma|other, sub, target } */
+export function classify(name, input = {}) {
+  const path = String(input.file_path ?? input.path ?? input.notebook_path ?? input.filePath ?? '');
+  if (/figma/i.test(name)) return { kind: 'figma', sub: /use_figma|send_code|generate/i.test(name) ? 'fg' : /screenshot/i.test(name) ? 'sh' : 'fr', target: name };
+  if (/helix_get_contract|helix_list_components/.test(name)) return { kind: 'read', sub: 'specs', target: name };
+  if (/helix_search_tokens/.test(name)) return { kind: 'read', sub: 'tokens', target: name };
+  if (/helix_get_pattern|helix_get_archetype/.test(name)) return { kind: 'read', sub: 'refs', target: name };
+  if (/helix_validate_snippet/.test(name)) return { kind: 'check', sub: 'hv', target: name };
+  if (name === 'Skill') return { kind: 'read', sub: 'skills', target: `Skill ${input.skill ?? ''}` };
+  if (WRITE_TOOLS.test(name)) return { kind: 'write', sub: fileLetter(path), target: path };
+  if (READ_TOOLS.test(name)) {
+    const target = `${path} ${input.pattern ?? ''} ${input.glob ?? ''}`.trim();
+    return { kind: 'read', sub: readKind(target), target: target || name };
+  }
+  const cmd = String(input.command ?? input.cmd ?? '').replace(/^\s*cd\s+\S+\s*(&&|;)\s*/, '');
+  if (cmd) {
+    if (CHECK_CMD.test(cmd)) return { kind: 'check', sub: abbr(cmd), target: cmd };
+    const files = pathsIn(cmd);
+    if (/(\bsed -i\b|>\s*[\w.\/-]+\.\w+|\btee\b|cat\s*>)/.test(cmd) && files.length) return { kind: 'write', sub: fileLetter(files.at(-1)), target: files.at(-1) };
+    if (files.length) return { kind: 'read', sub: readKind(files.join(' ')), target: cmd };
+    if (/\bpnpm\s+(helix|contract|generate|docs:)/.test(cmd)) return { kind: 'read', sub: /tokens/.test(cmd) ? 'tokens' : 'specs', target: cmd };
+    return { kind: 'read', sub: 'other', target: cmd };
+  }
+  return { kind: 'read', sub: 'other', target: name };
+}
+
+const shortPath = p => String(p).replace(repo + '/', '').replace(homedir(), '~').replace(/^.*?\/(packages|apps|contracts|scripts|docs|\.ai|\.claude|evals)\//, '$1/');
+
+// ── Parse one transcript into events ──────────────────────────────────────────────────────────────
 export function parseTranscript(text) {
   const lines = text.split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
   const msgs = lines.filter(l => (l.type === 'assistant' || l.type === 'user') && l.timestamp && l.message);
-  const uses = new Map();     // tool_use_id → { name, input, start }
-  const spans = [];
+  const open = new Map();
+  const events = [];
+  const gaps = [];      // model composing, no tool running
   const prompts = [];
-  let firstWrite = null;
-  let outputTokens = 0;
-  let lastEvent = null;      // when the agent was last waiting on something (prompt or tool result)
+  let last = null;
   for (const m of msgs) {
     const t = Date.parse(m.timestamp);
     const content = Array.isArray(m.message.content) ? m.message.content : [{ type: 'text', text: m.message.content }];
     if (m.type === 'user') {
-      const human = content.some(b => b.type === 'text') && !content.some(b => b.type === 'tool_result');
-      if (human && !m.isSidechain && m.origin?.kind !== 'task-notification') prompts.push({ t, text: String(content.find(b => b.type === 'text')?.text ?? '').slice(0, 120) });
-      for (const b of content) {
-        if (b.type !== 'tool_result') continue;
-        const u = uses.get(b.tool_use_id);
+      const results = content.filter(b => b.type === 'tool_result');
+      if (!results.length && !m.isSidechain && !m.isMeta && m.origin?.kind !== 'task-notification') {
+        const txt = String(content.find(b => b.type === 'text')?.text ?? '');
+        if (txt && !txt.startsWith('<')) prompts.push({ t, text: txt.slice(0, 140) });
+      }
+      for (const b of results) {
+        const u = open.get(b.tool_use_id);
         if (!u) continue;
-        let cat = u.cat;
-        const resultText = Array.isArray(b.content) ? b.content.map(c => c.text ?? '').join(' ') : String(b.content ?? '');
-        const hookBlock = /PreToolUse|PostToolUse|hook.*(block|denied)|blocked by hook/i.test(resultText) && b.is_error;
-        if (cat === 'validate') cat = b.is_error || /\b(FAIL|✗|failed|error TS|problems? \()/.test(resultText) ? 'fail' : 'pass';
-        else if (hookBlock) cat = 'fail';
-        spans.push({ cat, start: u.start, end: Math.max(t, u.start + 300), label: u.label, error: !!b.is_error });
-        if (cat === 'write' && firstWrite === null) firstWrite = u.start;
-        uses.delete(b.tool_use_id);
+        const out = Array.isArray(b.content) ? b.content.map(c => c.text ?? '').join(' ') : String(b.content ?? '');
+        const hookBlock = b.is_error && /hook|PreToolUse|PostToolUse|denied|blocked/i.test(out);
+        let ok = !b.is_error;
+        if (u.kind === 'check') ok = !b.is_error && !/\b(FAIL(ED)?|✗|❌|error TS\d|\d+ problems?|Command failed|exit code [1-9])/.test(out);
+        events.push({ ...u, end: Math.max(t, u.t + 200), ok, hookBlock });
+        open.delete(b.tool_use_id);
       }
-      lastEvent = t;
+      last = t;
     } else {
-      outputTokens += m.message.usage?.output_tokens ?? 0;
-      for (const b of content) {
-        if (b.type !== 'tool_use') continue;
-        if (lastEvent !== null && t - lastEvent > 1000) spans.push({ cat: 'think', start: lastEvent, end: t, label: 'composing' });
-        lastEvent = t;
-        const cat = classify(b.name, b.input);
-        uses.set(b.id, { name: b.name, cat, start: t, label: short(b.name, b.input) });
+      const uses = content.filter(b => b.type === 'tool_use');
+      if (last !== null && t - last > 5000) gaps.push({ t: last, end: t });
+      for (const b of uses) {
+        const c = classify(b.name, b.input);
+        open.set(b.id, { ...c, tool: b.name, t, label: `${b.name} ${shortPath(c.target)}`.slice(0, 160) });
       }
-      // text-only reply (end of turn): composing up to it
-      if (!content.some(b => b.type === 'tool_use') && lastEvent !== null && t - lastEvent > 1000) {
-        spans.push({ cat: 'think', start: lastEvent, end: t, label: 'composing reply' });
-        lastEvent = null;
-      }
+      last = t;
     }
   }
-  // tool calls still open at the end (interrupted)
   const lastT = msgs.length ? Date.parse(msgs.at(-1).timestamp) : 0;
-  for (const u of uses.values()) spans.push({ cat: u.cat === 'validate' ? 'fail' : u.cat, start: u.start, end: Math.max(lastT, u.start + 300), label: `${u.label} (no result)` });
-  spans.sort((a, b) => a.start - b.start);
-  return { spans, prompts, firstWrite, outputTokens, start: msgs.length ? Date.parse(msgs[0].timestamp) : 0, end: lastT };
+  for (const u of open.values()) events.push({ ...u, end: Math.max(lastT, u.t + 200), ok: false, interrupted: true });
+  events.sort((a, b) => a.t - b.t);
+  return { events, gaps, prompts, start: msgs.length ? Date.parse(msgs[0].timestamp) : 0, end: lastT };
 }
 
 // ── Collect sessions ──────────────────────────────────────────────────────────────────────────────
 function transcriptFiles() {
-  // --match <text>: every project folder under ~/.claude/projects, keeping the sessions whose folder name
-  // or transcript mentions <text> (case-insensitive) — sessions from the desktop app live in scratch folders.
   if (match) {
     const root = join(homedir(), '.claude', 'projects');
     const needle = match.toLowerCase();
@@ -152,111 +178,243 @@ function transcriptFiles() {
   return readdirSync(dir).filter(f => f.endsWith('.jsonl')).map(f => ({ dir, f }));
 }
 
+function componentName(row) {
+  for (const e of row.events) {
+    if (e.kind !== 'write') continue;
+    const m = String(e.target).match(/components\/([A-Z]\w+)[/.]/) ?? String(e.target).match(/contracts\/components\/(\w+)\.json/);
+    if (m) return m[1];
+  }
+  const p = row.prompts[0]?.text ?? '';
+  const m = p.match(/\b(?:component[e]?|componente)\s+([A-Z]\w+)/i) ?? p.match(/\b([A-Z][a-z]+(?:[A-Z][a-z]+)+)\b/);
+  return m ? m[1] : (p.slice(0, 40) || 'session');
+}
+
 function collect() {
   const rows = [];
   for (const { dir, f } of transcriptFiles()) {
     const id = basename(f, '.jsonl');
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
-    if (!parsed.spans.length) continue;
+    if (!parsed.events.length) continue;
     if (since && new Date(parsed.start).toISOString().slice(0, 10) < since) continue;
-    rows.push({ id, kind: 'session', title: parsed.prompts[0]?.text ?? id, ...parsed });
+    const row = { id, kind: 'session', ...parsed };
+    row.name = componentName(row);
+    rows.push(row);
     const subDir = join(dir, id, 'subagents');
     if (withSubagents && existsSync(subDir)) {
       for (const s of readdirSync(subDir).filter(s => s.endsWith('.jsonl'))) {
         const sub = parseTranscript(readFileSync(join(subDir, s), 'utf8'));
-        if (!sub.spans.length) continue;
+        if (!sub.events.length) continue;
         let title = basename(s, '.jsonl');
         const meta = join(subDir, s.replace('.jsonl', '.meta.json'));
         if (existsSync(meta)) { try { const m = JSON.parse(readFileSync(meta, 'utf8')); title = m.description ?? m.agentType ?? title; } catch {} }
-        rows.push({ id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', parent: id, title: `↳ ${title}`, ...sub });
+        rows.push({ id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', parent: id, name: `↳ ${title}`, ...sub });
       }
     }
   }
   rows.sort((a, b) => a.start - b.start);
-  // keep the most recent --limit sessions (default 30), with their subagents
-  const sessions = rows.filter(r => r.kind === 'session').slice(-limit).map(r => r.id);
-  return rows.filter(r => sessions.includes(r.kind === 'session' ? r.id : r.parent));
+  const keep = new Set(rows.filter(r => r.kind === 'session').slice(-limit).map(r => r.id));
+  return rows.filter(r => keep.has(r.kind === 'session' ? r.id : r.parent));
+}
+
+// Compress waits for the human (> 60 s with nothing running) so the axis is agent time.
+function compress(row) {
+  const pts = [...row.events.flatMap(e => [[e.t, e.end]]), ...row.gaps.map(g => [g.t, g.end])].sort((a, b) => a[0] - b[0]);
+  const cuts = [];
+  let reach = row.start;
+  for (const [s, e] of pts) { if (s - reach > 60000) cuts.push([reach, s]); reach = Math.max(reach, e); }
+  const x = t => { let off = 0; for (const [a, b] of cuts) { if (t >= b) off += b - a - 1500; else if (t > a) off += t - a; } return t - row.start - off; };
+  return { x, cuts, total: x(reach) };
 }
 
 export function summarize(row) {
-  const by = Object.fromEntries(Object.keys(CATEGORIES).map(k => [k, 0]));
-  for (const s of row.spans) by[s.cat] += s.end - s.start;
-  const total = row.end - row.start;
-  const active = Object.values(by).reduce((a, b) => a + b, 0);
-  // Priming = active time (tools + composing, never waits for the human) before the first write
-  const fw = row.firstWrite;
-  const priming = fw ? row.spans.filter(s => s.start < fw).reduce((a, s) => a + Math.min(s.end, fw) - s.start, 0) : null;
-  const reads = new Map();
-  for (const s of row.spans.filter(s => s.cat === 'rules' || s.cat === 'component')) reads.set(s.label, (reads.get(s.label) ?? 0) + 1);
-  const rereads = [...reads].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
-  const fails = row.spans.filter(s => s.cat === 'fail').length;
-  return { total, active, by, priming, rereads, fails, calls: row.spans.filter(s => s.cat !== 'think').length };
+  const { x, total } = compress(row);
+  const firstWrite = row.events.find(e => e.kind === 'write');
+  const reads = row.events.filter(e => e.kind === 'read');
+  const by = Object.fromEntries(Object.keys(READS).map(k => [k, reads.filter(e => e.sub === k).length]));
+  const counts = new Map();
+  for (const e of reads) if (e.sub !== 'other') counts.set(e.label, (counts.get(e.label) ?? 0) + 1);
+  const unclassified = new Map();
+  for (const e of reads.filter(e => e.sub === 'other')) { const k = e.tool === 'Bash' ? `Bash: ${String(e.target).split(/\s+/)[0]}` : e.tool; unclassified.set(k, (unclassified.get(k) ?? 0) + 1); }
+  return {
+    ttfw: firstWrite ? x(firstWrite.t) : null,
+    response: total,
+    readsBeforeWrite: firstWrite ? reads.filter(e => e.t < firstWrite.t).length : reads.length,
+    reads: by,
+    writes: row.events.filter(e => e.kind === 'write').length,
+    checks: row.events.filter(e => e.kind === 'check').length,
+    errors: row.events.filter(e => (e.kind === 'check' || e.kind === 'figma') && !e.ok || e.hookBlock).length,
+    figma: row.events.filter(e => e.kind === 'figma').length,
+    composing: row.gaps.reduce((a, g) => a + g.end - g.t, 0),
+    rereads: [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5),
+    unclassified: [...unclassified].sort((a, b) => b[1] - a[1]),
+  };
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────────────────────────
-const fmt = ms => ms == null ? '—' : ms < 60000 ? `${Math.round(ms / 1000)}s` : `${Math.floor(ms / 60000)}m ${String(Math.round(ms % 60000 / 1000)).padStart(2, '0')}s`;
+// ── Render (dark, one block per session) ──────────────────────────────────────────────────────────
+const mmss = ms => ms == null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor(ms % 60000 / 1000)).padStart(2, '0')}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function render(rows) {
-  const W = 1100, labelW = 300, rowH = 30, barH = 18;
-  // Each row's time is relative to its own start (like Nathan's chart): compare sessions, not clocks.
-  // Idle time between turns (waiting for the human) is cut: each prompt starts a new segment.
-  const lay = rows.map(r => {
-    // compress gaps > 60s where nothing runs (human away)
-    let offset = 0, last = r.start;
-    const mapped = r.spans.map(s => {
-      if (s.start - last > 60000) offset += s.start - last - 2000;
-      last = Math.max(last, s.end);
-      return { ...s, x0: s.start - r.start - offset, x1: s.end - r.start - offset };
-    });
-    const firstWrite = r.firstWrite ? mapped.find(s => s.start === r.firstWrite)?.x0 : null;
-    return { r, mapped, span: Math.max(1, ...mapped.map(s => s.x1)), firstWrite };
-  });
-  const maxSpan = Math.max(...lay.map(l => l.span));
-  const scale = (W - labelW - 20) / maxSpan;
-  const ticks = [];
-  const step = maxSpan > 20 * 60000 ? 5 * 60000 : maxSpan > 5 * 60000 ? 60000 : 30000;
-  for (let t = 0; t <= maxSpan; t += step) ticks.push(t);
-  const H = 40 + lay.length * rowH + 20;
-  const svgRows = lay.map((l, i) => {
-    const y = 40 + i * rowH;
-    const bars = l.mapped.map(s => `<rect x="${labelW + s.x0 * scale}" y="${y + (rowH - barH) / 2}" width="${Math.max(1.5, (s.x1 - s.x0) * scale)}" height="${barH}" fill="${CATEGORIES[s.cat].color}"${s.cat === 'think' ? ' fill-opacity="0.9" stroke="#cbd5e1" stroke-width="0.5"' : ''}><title>${esc(CATEGORIES[s.cat].label)} · ${fmt(s.end - s.start)}\n${esc(s.label)}</title></rect>`).join('');
-    const fw = l.firstWrite != null ? `<line x1="${labelW + l.firstWrite * scale}" x2="${labelW + l.firstWrite * scale}" y1="${y + 2}" y2="${y + rowH - 2}" stroke="#0f172a" stroke-width="2"/>` : '';
-    return `<text x="${labelW - 8}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="12" fill="#334155">${esc(l.r.title.slice(0, 44))}${l.r.title.length > 44 ? '…' : ''}</text>${bars}${fw}`;
-  }).join('');
-  const svgTicks = ticks.map(t => `<line x1="${labelW + t * scale}" x2="${labelW + t * scale}" y1="30" y2="${H - 15}" stroke="#f1f5f9"/><text x="${labelW + t * scale}" y="24" font-size="11" text-anchor="middle" fill="#64748b">${fmt(t)}</text>`).join('');
-  const legend = Object.values(CATEGORIES).map(c => `<span class="key"><i style="background:${c.color}"></i>${esc(c.label)}</span>`).join('') + `<span class="key"><i style="background:#0f172a;width:3px"></i>First write (end of priming)</span>`;
+function marker(shape, cx, cy, color, r = 5.5) {
+  const pts = (n, rot = -Math.PI / 2, rr = r) => Array.from({ length: n }, (_, i) => { const a = rot + i * 2 * Math.PI / n; return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  switch (shape) {
+    case 'circle': return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>`;
+    case 'ring': return `<circle cx="${cx}" cy="${cy}" r="${r - 1}" fill="none" stroke="${color}" stroke-width="1.6"/>`;
+    case 'dot': return `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${color}"/>`;
+    case 'square': return `<rect x="${cx - r + 0.5}" y="${cy - r + 0.5}" width="${2 * r - 1}" height="${2 * r - 1}" fill="${color}"/>`;
+    case 'diamond': return `<polygon points="${pts(4, -Math.PI / 2, r + 0.5)}" fill="${color}"/>`;
+    case 'triangle': return `<polygon points="${pts(3, -Math.PI / 2, r + 1)}" fill="${color}"/>`;
+    case 'hexagon': return `<polygon points="${pts(6, 0)}" fill="${color}"/>`;
+    case 'star': {
+      const p = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 ? r * 0.45 : r + 1; return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(' ');
+      return `<polygon points="${p}" fill="${color}"/>`;
+    }
+  }
+  return '';
+}
 
-  const table = rows.map(r => {
-    const s = summarize(r);
-    const pct = k => s.active ? `${Math.round(s.by[k] / s.active * 100)}%` : '—';
-    return `<tr><td>${esc(r.title.slice(0, 60))}</td><td>${fmt(s.active)}</td><td>${fmt(s.priming)}</td><td>${pct('rules')}</td><td>${pct('component')}</td><td>${pct('write')}</td><td>${pct('pass')} / ${pct('fail')}</td><td>${pct('figma')}</td><td>${pct('think')}</td><td>${s.fails}</td><td>${s.rereads.slice(0, 3).map(([l, n]) => `${esc(l.replace(/^\w+ /, ''))} ×${n}`).join('<br>') || '—'}</td></tr>`;
-  }).join('');
+function render(rows) {
+  const W = 1640, L = 150, R = 20;
+  const lay = rows.map(r => ({ r, ...compress(r), s: summarize(r) }));
+  const maxT = Math.max(60000, ...lay.map(l => l.total)) * 1.03;
+  const sx = t => L + t / maxT * (W - L - R);
+  const step = maxT > 40 * 60000 ? 10 * 60000 : maxT > 15 * 60000 ? 5 * 60000 : maxT > 5 * 60000 ? 60000 : 30000;
+  const ticks = []; for (let t = 0; t <= maxT; t += step) ticks.push(t);
+
+  const LANES = [
+    { key: 'priming', label: 'Priming', h: 30 },
+    { key: 'writes', label: 'Writes', sub: 'contract · types · code · css · stories', h: 40 },
+    { key: 'checks', label: 'Checks · Figma', sub: 'verify · lint · a11y · tests', h: 34 },
+    { key: 'review', label: 'Output review', h: 28 },
+  ];
+  const HEAD = 34, blockH = HEAD + LANES.reduce((a, l) => a + l.h, 0) + 8;
+  const AX = 26;
+  let svg = '';
+  const axis = y => `<text x="10" y="${y + 16}" class="ax">elapsed</text>` + ticks.map(t => `<text x="${sx(t)}" y="${y + 16}" class="ax" text-anchor="middle">${mmss(t)}</text>`).join('');
+  svg += axis(0);
+  lay.forEach((l, i) => {
+    const y0 = AX + i * blockH;
+    const { r, x, s } = l;
+    const clock = new Date(r.start).toTimeString().slice(0, 5);
+    const day = new Date(r.start).toISOString().slice(0, 10);
+    const note = r.prompts[0]?.text?.replace(/\s+/g, ' ').slice(0, 70) ?? '';
+    svg += `<rect x="0" y="${y0}" width="${W}" height="${blockH - 6}" class="block"/>`;
+    const nm = r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name;
+    svg += `<text x="12" y="${y0 + 22}" class="name">${esc(nm)}<title>${esc(r.name)}</title></text>`;
+    svg += `<text x="${12 + nm.length * 9.6 + 16}" y="${y0 + 22}" class="meta"><tspan class="dim">${day} ${clock} · session ${esc(r.id.split('/').pop().slice(0, 8))}</tspan>   TTFW <tspan class="b">${mmss(s.ttfw)}</tspan> · response <tspan class="b">${mmss(s.response)}</tspan> · ${s.errors} error${s.errors === 1 ? '' : 's'} · ${s.readsBeforeWrite} reads before first write · <tspan class="dim">${esc(note)}</tspan></text>`;
+    let ly = y0 + HEAD;
+    const laneY = {};
+    for (const lane of LANES) {
+      laneY[lane.key] = ly + lane.h / 2;
+      svg += `<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" class="lane"/>`;
+      svg += `<text x="12" y="${ly + lane.h / 2 + (lane.sub ? -2 : 4)}" class="ll">${lane.label}</text>`;
+      if (lane.sub) svg += `<text x="12" y="${ly + lane.h / 2 + 10}" class="ls">${lane.sub}</text>`;
+      ly += lane.h;
+    }
+    // grid
+    svg += ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${y0 + HEAD}" y2="${ly}" class="grid"/>`).join('');
+    // turn boundaries (each new human prompt after the first)
+    for (const p of r.prompts.slice(1)) svg += `<line x1="${sx(x(p.t))}" x2="${sx(x(p.t))}" y1="${y0 + HEAD}" y2="${ly}" class="turn"><title>${esc(p.text)}</title></line>`;
+    // cuts (human waits removed)
+    for (const [a] of l.cuts) svg += `<text x="${sx(x(a))}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
+    // composing gaps — hatched, in the writes lane
+    for (const g of r.gaps) {
+      const a = sx(x(g.t)), b = sx(x(g.end));
+      if (b - a < 3) continue;
+      svg += `<rect x="${a}" y="${laneY.writes - 4}" width="${b - a}" height="8" fill="url(#hatch)" class="gap"><title>composing ${mmss(g.end - g.t)}</title></rect>`;
+    }
+    const firstWrite = r.events.find(e => e.kind === 'write');
+    const written = new Map(); const nums = {};
+    // stagger tags that would overlap
+    let lastTagX = -99, tagRow = 0, lastPillX = -99, pillRow = 0;
+    for (const e of r.events) {
+      const cx = sx(x(e.t));
+      const tip = `<title>${esc(mmss(x(e.t)))} · ${esc(e.label)}${e.kind === 'check' || e.kind === 'figma' ? (e.ok ? ' ✓' : ' ✗') : ''}${e.hookBlock ? ' (hook)' : ''}</title>`;
+      if (e.kind === 'read') {
+        const lane = firstWrite && e.t >= firstWrite.t ? 'review' : 'priming';
+        const k = READS[e.sub];
+        svg += `<g>${marker(k.shape, cx, laneY[lane], k.color)}${tip}</g>`;
+      } else if (e.kind === 'write') {
+        const key = String(e.target);
+        const fix = written.has(key) && !/\.(md)$/.test(key) ? true : written.has(key);
+        const letter = e.sub;
+        const tagKind = fix ? 'F' : 'W';
+        const n = (nums[letter + tagKind] = (nums[letter + tagKind] ?? 0) + 1);
+        written.set(key, true);
+        const tag = `${letter}${tagKind}${n}`;
+        tagRow = cx - lastTagX < 30 ? (tagRow + 1) % 2 : 0; lastTagX = cx;
+        const ty = laneY.writes - 8 + tagRow * 11 - 5;
+        const w = tag.length * 6.6 + 8;
+        svg += `<g><rect x="${cx}" y="${ty - 3}" width="${w}" height="15" rx="2" class="${fix ? 'tagF' : 'tagW'}"/><text x="${cx + 4}" y="${ty + 8}" class="tagt${fix ? 'F' : ''}">${tag}</text>${tip}</g>`;
+      } else {
+        const t = e.sub;
+        pillRow = cx - lastPillX < 26 ? (pillRow + 1) % 2 : 0; lastPillX = cx;
+        const py = laneY.checks - 8 + pillRow * 9 - 3;
+        const w = (t.length + 2) * 6.4 + 6;
+        const cls = e.ok ? 'pass' : 'fail';
+        svg += `<g><rect x="${cx}" y="${py}" width="${w}" height="14" rx="2" class="${cls}"/><text x="${cx + 3}" y="${py + 10.5}" class="${cls}t">${e.ok ? '✓' : '✗'} ${esc(e.kind === 'figma' ? '◇' + t : t)}</text>${tip}</g>`;
+      }
+    }
+    // response line + hatched remainder
+    const end = sx(l.total);
+    svg += `<rect x="${end}" y="${y0 + HEAD}" width="${W - R - end}" height="${ly - y0 - HEAD}" fill="url(#hatch2)"/>`;
+    svg += `<line x1="${end}" x2="${end}" y1="${y0 + HEAD}" y2="${ly}" class="resp"/>`;
+    svg += `<rect x="${end - 92}" y="${ly - 17}" width="90" height="14" class="respbg"/><text x="${end - 47}" y="${ly - 7}" class="respt" text-anchor="middle">RESPONSE ${mmss(l.total)}</text>`;
+  });
+  const H = AX + lay.length * blockH + AX;
+  svg += `<g transform="translate(0 ${H - AX})">${axis(0)}</g>`;
+
+  const legend = Object.values(READS).map(k => `<span class="key"><svg width="14" height="14">${marker(k.shape, 7, 7, k.color, 5)}</svg>${esc(k.label)}</span>`).join('')
+    + `<span class="key"><b class="tW">xW1</b>Write</span><span class="key"><b class="tF">xF1</b>Correction</span><span class="key"><b class="pF">✗</b>Failure</span><span class="key"><b class="pP">✓</b>Pass</span><span class="key"><svg width="22" height="10"><rect width="22" height="10" fill="url(#hatch)"/></svg>Composing (no tool)</span>`;
+
+  const files = 'c contract · t types · x component · s css · y stories · d doc · e test · k tokens · m markdown · o other';
+  const table = lay.map(({ r, s }) => `<tr><td>${esc(r.name)}</td><td>${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')}</td><td>${mmss(s.ttfw)}</td><td>${mmss(s.response)}</td><td>${s.readsBeforeWrite}</td>${Object.keys(READS).map(k => `<td>${s.reads[k] || ''}</td>`).join('')}<td>${s.writes}</td><td>${s.checks}</td><td>${s.errors || ''}</td><td class="rr">${s.rereads.map(([l, n]) => `${esc(l)} ×${n}`).join('<br>')}</td></tr>`).join('');
+  const unc = new Map();
+  for (const { s } of lay) for (const [k, n] of s.unclassified) unc.set(k, (unc.get(k) ?? 0) + n);
+  const uncList = [...unc].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, n]) => `${esc(k)} ×${n}`).join(' · ');
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Helix · agent session timeline</title>
-<style>body{font:14px/1.45 system-ui,sans-serif;color:#0f172a;margin:32px;background:#fff}h1{font-size:20px;margin:0 0 4px}p.sub{color:#64748b;margin:0 0 20px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px;font-size:12px;color:#334155}.key{display:inline-flex;align-items:center;gap:6px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px}
-table{border-collapse:collapse;margin-top:24px;font-size:12px}th,td{border-bottom:1px solid #e2e8f0;padding:6px 10px;text-align:left;vertical-align:top}th{color:#64748b;font-weight:600}</style></head><body>
+<style>
+body{margin:0;padding:24px;background:#151515;color:#d4d4d4;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+h1{font:600 18px system-ui,sans-serif;color:#f5f5f5;margin:0 0 4px}.sub{color:#8a8a8a;margin:0 0 16px;font-family:system-ui,sans-serif}
+.wrap{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:8px;overflow-x:auto}
+svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ax{fill:#7a7a7a;font-size:11px}.block{fill:#1c1c1c}.name{fill:#fff;font-size:15px;font-weight:700}.meta{fill:#d4d4d4;font-size:11.5px}.dim{fill:#8a8a8a}.b{font-weight:700;fill:#fff}
+.lane{stroke:#2e2e2e}.grid{stroke:#262626}.ll{fill:#d4d4d4;font-size:11px}.ls{fill:#7a7a7a;font-size:9.5px}
+.turn{stroke:#5b5b5b;stroke-dasharray:2 3}.cut{fill:#6b7280;font-size:11px}
+.tagW{fill:#fff}.tagF{fill:#151515;stroke:#fff;stroke-width:1.2}.tagt{fill:#111;font-size:10.5px;font-weight:700}.tagtF{fill:#fff;font-size:10.5px;font-weight:700}
+.pass{fill:#132a17;stroke:#3fb950}.passt{fill:#5fd16f;font-size:10px}.fail{fill:#2d1414;stroke:#f85149}.failt{fill:#ff7b72;font-size:10px}
+.resp{stroke:#fff;stroke-width:2}.respbg{fill:#fff}.respt{fill:#111;font-size:9.5px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 2px;font:12px system-ui,sans-serif;color:#d4d4d4}.key{display:inline-flex;align-items:center;gap:6px}
+.key b{font:700 10px ui-monospace,monospace;padding:1px 4px;border-radius:2px}.tW{background:#fff;color:#111}.tF{border:1px solid #fff;color:#fff}.pF{border:1px solid #f85149;color:#ff7b72;background:#2d1414}.pP{border:1px solid #3fb950;color:#5fd16f;background:#132a17}
+table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bottom:1px solid #2c2c2c;padding:5px 8px;text-align:left;vertical-align:top}th{color:#8a8a8a;font-weight:500}td.rr{color:#9a9a9a;font-size:10.5px}
+.note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
+</style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} row(s) from ${esc(match ? `sessions mentioning "${match}"` : dir.replace(homedir(), "~"))} · each row starts at its own first prompt; waits for the human over 60 s are cut · hover a bar for the call</p>
+<p class="sub">${lay.filter(l => l.r.kind === 'session').length} session(s) ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<div class="wrap"><svg width="${W}" height="${H}">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern>
+<pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2a2a2a" stroke-width="2"/></pattern></defs>
+${svg}</svg></div>
 <div class="legend">${legend}</div>
-<svg width="${W}" height="${H}" font-family="system-ui,sans-serif">${svgTicks}${svgRows}</svg>
-<table><thead><tr><th>Session</th><th>Active time</th><th>Priming<br>(to 1st write)</th><th>Rules</th><th>Component</th><th>Write</th><th>Valid. ✓ / ✗</th><th>Figma</th><th>Composing</th><th>Fails</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
+<p class="note">Write tags: ${files}. W = first write of a file, F = a later edit to the same file (a correction).</p>
+<table><thead><tr><th>Session</th><th>Started</th><th>TTFW</th><th>Response</th><th>Reads before 1st write</th>${['Skills & rules', 'Refs & guides', 'Schema types', 'Tokens', 'Specs', 'Conventions', 'Code', 'Other'].map(h => `<th>${h}</th>`).join('')}<th>Writes</th><th>Checks</th><th>Errors</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
+${uncList ? `<p class="note">Not classified (grey dots): ${uncList}</p>` : ''}
 </body></html>`;
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const rows = collect();
+  if (!rows.length) { console.error('No sessions found.'); process.exit(1); }
   if (args.includes('--json')) {
-    console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, title: r.title, ...summarize(r) })), null, 2));
+    console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));
   } else {
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(rows));
     for (const r of rows) {
       const s = summarize(r);
-      const top = Object.entries(s.by).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${fmt(v)}`).join(' · ');
-      console.log(`${r.kind === 'subagent' ? '  ' : ''}${r.title.slice(0, 60)}\n   active ${fmt(s.active)} · priming ${fmt(s.priming)} · ${s.calls} calls · ${s.fails} fails\n   ${top}`);
+      console.log(`${r.kind === 'subagent' ? '  ' : ''}${r.name} — TTFW ${mmss(s.ttfw)} · response ${mmss(s.response)} · ${s.readsBeforeWrite} reads before first write · ${s.writes} writes · ${s.errors} errors`);
+      if (debug && s.unclassified.length) console.log(`   not classified: ${s.unclassified.map(([k, n]) => `${k} ×${n}`).join(' · ')}`);
     }
     console.log(`\n→ ${out}`);
   }
