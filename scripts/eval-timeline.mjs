@@ -120,7 +120,11 @@ export function classify(name, input = {}) {
   return { kind: 'read', sub: 'other', target: name };
 }
 
-const shortPath = p => String(p).replace(repo + '/', '').replace(homedir(), '~').replace(/^.*?\/(packages|apps|contracts|scripts|docs|\.ai|\.claude|evals)\//, '$1/');
+const shortPath = p => {
+  const one = String(p).replace(/\s+/g, ' ').trim().split(repo + '/').join('').split(homedir()).join('~');
+  // a bare path: drop the absolute prefix up to the repo folders; a command: keep it whole (one line)
+  return /\s/.test(one) ? one : one.replace(/^.*?\/(packages|apps|contracts|scripts|docs|\.ai|\.claude|evals)\//, '$1/');
+};
 
 // ── Parse one transcript into events ──────────────────────────────────────────────────────────────
 export function parseTranscript(text) {
