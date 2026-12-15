@@ -12,13 +12,13 @@
         "secondary-interactive-dark-default": { "$value": "{primitive.color.gray.500}", "$type": "color", "$extensions": { "com.helixds": { "note": "Unchecked Switch track: must keep 3:1 against the dark page AND let the white thumb keep 3:1 on it. gray-500 does both (3.75 / 4.76); the hover goes LIGHTER in dark like the other secondary fills — #8391a7 (= text-neutral-lightest dark): 5.59 page / 3.19 thumb. gray-400 would drop the thumb to 2.56." } } },
         "secondary-interactive-dark-hover": { "$value": "{primitive.color.gray.600}", "$type": "color", "$extensions": { "com.helixds": { "note": "Unchecked Switch track, hover: darker than the gray-500 default (1.59:1 between them, so the hover shows) and the white thumb keeps 7.58:1 on it. gray-400 (lighter, like the other secondary fills) leaves the thumb at 2.56:1 — fails WCAG 1.4.11." } } },
         "disabled": { "$value": "{primitive.color.gray.800}", "$type": "color" },
-        "primary-interactive-light-default": { "$value": "{primitive.color.blue.900}", "$type": "color", "$extensions": { "com.helixds": { "note": "semantic — colored \"-light\" tint fills (badges/chips/nav \"current\" highlight), never overridden before now. Reuse steps already defined in each hue's own primitive ramp rather than inventing new colors. Status hues (danger/success/ warning/info) use .800, one step lighter than .900, so the fill itself reads as a visible tinted chip rather than near-black; the brand \"primary\" tint (nav \"current\" highlight, avatar) stays at .900 since it isn't a status color." } } },
-        "danger-interactive-light-default": { "$value": "{primitive.color.red.800}", "$type": "color" },
-        "success-light": { "$value": "{primitive.color.green.800}", "$type": "color" },
-        "warning-light": { "$value": "{primitive.color.orange.800}", "$type": "color" },
-        "info-light": { "$value": "{primitive.color.turquoise.800}", "$type": "color" },
+        "primary-interactive-light-default": { "$value": "{primitive.color.blue.900}", "$type": "color", "$extensions": { "com.helixds": { "note": "semantic — colored \"-light\" tint fills (badges/chips/nav \"current\" highlight), never overridden before now. Reuse steps already defined in each hue's own primitive ramp rather than inventing new colors. Status hues (danger/success/warning/info) use .900 too since 2026-12-15 (owner): at .800 a whole tinted Alert read too saturated, and one value per hue keeps Alert, Badge and Chip consistent and drawable in Figma's Theme. Text on them (text.{hue}, .300 / red.200) stays 5.7–7.1:1." } } },
+        "danger-interactive-light-default": { "$value": "{primitive.color.red.900}", "$type": "color" },
+        "success-light": { "$value": "{primitive.color.green.900}", "$type": "color" },
+        "warning-light": { "$value": "{primitive.color.orange.900}", "$type": "color" },
+        "info-light": { "$value": "{primitive.color.turquoise.900}", "$type": "color" },
         "primary-interactive-light-hover": { "$value": "{primitive.color.blue.800}", "$type": "color", "$extensions": { "com.helixds": { "note": "2) Pale-tint interactive hover: `fill.primary-interactive-light-default` and    `fill.danger-interactive-light-default` already had dark values below (#1e3a8a,    #991b1b — one step down each primitive scale) — their `-hover` siblings didn't,    so hovering one of these light-tint surfaces in dark mode silently fell back to    the light-mode pale tint (near-invisible against a dark page). Hover now steps    one primitive rung lighter than its own default, matching how every other    default→hover pair in this file gets lighter on hover in dark mode." } } },
-        "danger-interactive-light-hover": { "$value": "{primitive.color.red.700}", "$type": "color" }
+        "danger-interactive-light-hover": { "$value": "{primitive.color.red.800}", "$type": "color" }
       },
       "text": {
         "neutral": { "$value": "{primitive.color.gray.100}", "$type": "color" },
@@ -81,16 +81,6 @@
       "l": { "$value": "{primitive.shadow.dark.l}", "$type": "shadow" },
       "xl": { "$value": "{primitive.shadow.dark.xl}", "$type": "shadow" },
       "xl-up": { "$value": "{primitive.shadow.dark.xl-up}", "$type": "shadow" }
-    }
-  },
-  "component": {
-    "alert": {
-      "fill": {
-        "info": { "$value": "{primitive.color.turquoise.900}", "$type": "color", "$extensions": { "com.helixds": { "note": "Alert in dark: a whole tinted block at the status .800 fill read too saturated (owner, 2026-12-15), so Alert steps one rung darker, .900 — the darkest of each hue ramp. Badge and Chip keep .800. Label and description (text.neutral) stay 8.3–9.1:1 on it, the icon (text.{v}) 5.7–7.1:1." } } },
-        "success": { "$value": "{primitive.color.green.900}", "$type": "color" },
-        "warning": { "$value": "{primitive.color.orange.900}", "$type": "color" },
-        "danger": { "$value": "{primitive.color.red.900}", "$type": "color" }
-      }
     }
   }
 }

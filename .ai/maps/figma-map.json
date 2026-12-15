@@ -151,17 +151,26 @@
         "description": "Text of the one action button under the message. Omit for no action.",
         "figma": [
           {
-            "name": "primaryActionLabel.",
-            "type": "BOOLEAN"
-          },
-          {
             "name": "primaryActionLabel",
-            "type": "TEXT"
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "optional-text",
-        "why": "shows the part (Figma-only helper) · its text"
+        "rule": "exception",
+        "why": "exception, approved 2026-12-15 — the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text",
+        "inChild": [
+          {
+            "component": "Button",
+            "property": "children",
+            "note": "the action button's text",
+            "figma": [
+              {
+                "name": "children",
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
       },
       "onPrimaryAction": {
         "description": "Called when the action button is pressed.",
@@ -4135,64 +4144,64 @@
     },
     "Alert": {
       "Default": {
-        "figma": null,
+        "figma": "default",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "every Figma property at its default value"
       },
       "Neutral": {
-        "figma": null,
+        "figma": "variant=neutral",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Info": {
-        "figma": null,
+        "figma": "variant=info",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Success": {
-        "figma": null,
+        "figma": "variant=success",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Warning": {
-        "figma": null,
+        "figma": "variant=warning, primaryActionLabel=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Danger": {
-        "figma": null,
+        "figma": "variant=danger, primaryActionLabel=true, dismissible=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "AllVariants": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": ""
       },
       "WithActionAndClose": {
-        "figma": null,
+        "figma": "variant=warning, primaryActionLabel=true, dismissible=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "LabelOnly": {
-        "figma": null,
+        "figma": "variant=success, description.=false",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "KeyboardNavigation": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "keyboard focus is drawn on the nested Button and IconButton (their state=focus)"
       }
     },
     "AppShell": {

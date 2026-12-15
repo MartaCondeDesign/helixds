@@ -29,35 +29,123 @@
     "authored": []
   },
   "anatomy": [
-    { "part": "alert", "element": "div", "description": "Root. Tinted fill and border per variant, the border in every variant (border-always). role=\"alert\" for danger and warning, role=\"status\" otherwise." },
-    { "part": "alert-icon", "element": "slot", "description": "A Filled Tabler icon through the Icon component, fixed per variant (Toast's shapes: info-circle, circle-check, alert-triangle, alert-hexagon). Decorative: the label carries the meaning." },
-    { "part": "alert-content", "element": "div", "description": "Wraps label, description and action; takes the remaining width." },
-    { "part": "alert-label", "element": "span", "description": "The title, bold." },
-    { "part": "alert-description", "element": "span", "description": "Supporting text under the label.", "optional": true },
-    { "part": "alert-action", "element": "slot", "description": "A Button (secondary, size s) under the text, shown when primaryActionLabel is set.", "optional": true },
-    { "part": "alert-close", "element": "slot", "description": "An IconButton (IconX, ghost, size s) that calls onDismiss, shown when dismissible.", "optional": true }
+    {
+      "part": "alert",
+      "element": "div",
+      "description": "Root. Tinted fill and border per variant, the border in every variant (border-always). role=\"alert\" for danger and warning, role=\"status\" otherwise."
+    },
+    {
+      "part": "alert-icon",
+      "element": "slot",
+      "description": "A Filled Tabler icon through the Icon component, fixed per variant (Toast's shapes: info-circle, circle-check, alert-triangle, alert-hexagon). Decorative: the label carries the meaning."
+    },
+    {
+      "part": "alert-content",
+      "element": "div",
+      "description": "Wraps label, description and action; takes the remaining width."
+    },
+    {
+      "part": "alert-label",
+      "element": "span",
+      "description": "The title, bold."
+    },
+    {
+      "part": "alert-description",
+      "element": "span",
+      "description": "Supporting text under the label.",
+      "optional": true
+    },
+    {
+      "part": "alert-action",
+      "element": "slot",
+      "description": "A Button (secondary, size s) under the text, shown when primaryActionLabel is set.",
+      "optional": true
+    },
+    {
+      "part": "alert-close",
+      "element": "slot",
+      "description": "An IconButton (IconX, ghost, size s) that calls onDismiss, shown when dismissible.",
+      "optional": true
+    }
   ],
   "props": [
-    { "name": "variant", "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'", "default": "info", "description": "Semantic tone: sets the tint, border, icon and whether it interrupts a screen reader (danger and warning do)." },
-    { "name": "label", "type": "string", "required": true, "description": "The title of the message." },
-    { "name": "description", "type": "string | undefined", "description": "Supporting text under the label." },
-    { "name": "dismissible", "type": "boolean", "default": false, "description": "Shows a close (×) button that calls onDismiss. Alert doesn't hide itself: the consumer stops rendering it in response." },
-    { "name": "onDismiss", "type": "(() => void) | undefined", "description": "Called when the close button is pressed." },
-    { "name": "primaryActionLabel", "type": "string | undefined", "description": "Text of the one action button under the message. Omit for no action." },
-    { "name": "onPrimaryAction", "type": "(() => void) | undefined", "description": "Called when the action button is pressed." },
-    { "name": "className", "type": "string | undefined", "description": "Additional className for the root." }
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "info",
+      "description": "Semantic tone: sets the tint, border, icon and whether it interrupts a screen reader (danger and warning do)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The title of the message."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Supporting text under the label."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a close (×) button that calls onDismiss. Alert doesn't hide itself: the consumer stops rendering it in response."
+    },
+    {
+      "name": "onDismiss",
+      "type": "(() => void) | undefined",
+      "description": "Called when the close button is pressed."
+    },
+    {
+      "name": "primaryActionLabel",
+      "type": "string | undefined",
+      "description": "Text of the one action button under the message. Omit for no action."
+    },
+    {
+      "name": "onPrimaryAction",
+      "type": "(() => void) | undefined",
+      "description": "Called when the action button is pressed."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
   ],
   "sizing": {
-    "height": { "mode": "content-driven", "note": "Grows with the label, description and action; not on the control scale (ADR-004) — Alert is a message, not a control." },
-    "width": { "default": "fill", "modes": { "fill": "Width expands to 100% of its container — the default, it sits in the page flow." } }
+    "height": {
+      "mode": "content-driven",
+      "note": "Grows with the label, description and action; not on the control scale (ADR-004) — Alert is a message, not a control."
+    },
+    "width": {
+      "default": "fill",
+      "modes": {
+        "fill": "Width expands to 100% of its container — the default, it sits in the page flow."
+      }
+    }
   },
   "tokenPolicy": {
-    "allowed": ["color.fill", "color.text", "color.border", "spacing", "radius", "fontSize", "fontWeight", "borderWidth"],
-    "forbidden": ["primitive.color"]
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize",
+      "fontWeight",
+      "borderWidth"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
   },
   "a11y": {
     "role": "alert (variant danger or warning) / status (neutral, info, success) on the root; the close and action buttons are real buttons with accessible names",
-    "announces": ["alert", "status"],
+    "announces": [
+      "alert",
+      "status"
+    ],
     "keyboardNav": [
       "Tab — moves to the action button, then to the close button",
       "Enter or Space on the close button — calls onDismiss",
@@ -185,6 +273,92 @@
         "human"
       ],
       "changed": "2026-12-15"
+    }
+  },
+  "figma": {
+    "states": [
+      "default"
+    ],
+    "properties": [
+      {
+        "name": "variant",
+        "type": "VARIANT",
+        "values": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "codeProp": "variant",
+        "description": "Sets the tint, border and the filled icon (InfoCircleFilled, CircleCheckFilled, AlertTriangleFilled, AlertHexagonFilled) and its color, alert.icon.{variant}."
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "codeProp": "label"
+      },
+      {
+        "name": "description.",
+        "type": "BOOLEAN",
+        "codeProp": "description",
+        "description": "Show/hide part: alert-content's gap carries its spacing (spacing/3xs), the paddings never change."
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "codeProp": "description"
+      },
+      {
+        "name": "dismissible",
+        "type": "BOOLEAN",
+        "codeProp": "dismissible",
+        "description": "Shows alert-close, a nested IconButton (IconX, ghost, s)."
+      },
+      {
+        "name": "primaryActionLabel",
+        "type": "BOOLEAN",
+        "codeProp": "primaryActionLabel",
+        "description": "Shows alert-action, a nested Button (secondary, s); its text is the Button's own children."
+      }
+    ],
+    "propertyMap": {
+      "primaryActionLabel": {
+        "codeType": "string | undefined",
+        "figma": [
+          {
+            "name": "primaryActionLabel",
+            "type": "BOOLEAN"
+          }
+        ],
+        "approved": "2026-12-15",
+        "reason": "the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text"
+      }
+    },
+    "childProps": {
+      "primaryActionLabel": [
+        {
+          "component": "Button",
+          "property": "children",
+          "note": "the action button's text"
+        }
+      ]
+    },
+    "structure": "One alert, 560px wide (code: fills its container): padding spacing/m, gap spacing/s, radius/l, 1px border in every variant; fill, border and icon per variant (alert.fill/border/icon.{variant} → Theme); filled icon 24px; label and description text/neutral; action = Button secondary s, close = IconButton ghost s.",
+    "stories": {
+      "Default": "default",
+      "Neutral": "variant=neutral",
+      "Info": "variant=info",
+      "Success": "variant=success",
+      "Warning": "variant=warning, primaryActionLabel=true",
+      "Danger": "variant=danger, primaryActionLabel=true, dismissible=true",
+      "AllVariants": "layout",
+      "WithActionAndClose": "variant=warning, primaryActionLabel=true, dismissible=true",
+      "LabelOnly": "variant=success, description.=false",
+      "KeyboardNavigation": {
+        "figma": "layout",
+        "reason": "keyboard focus is drawn on the nested Button and IconButton (their state=focus)"
+      }
     }
   }
 }

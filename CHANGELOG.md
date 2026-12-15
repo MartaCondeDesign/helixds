@@ -101,7 +101,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — verify:stable --only: test one component in ~1 min; fix the run that never exited (latest commit)
+- 2026-12-15 — Dark status tints at .900 for every component, same in code and Figma (latest commit)
+- 2026-12-15 — verify:stable --only: test one component in ~1 min; fix the run that never exited ([`b1cde40`](https://github.com/MartaCondeDesign/helixds/commit/b1cde40))
 - 2026-12-15 — Alert: beta — stability, aria snapshot, figma-map and Metrics snapshot ([`95d0ccc`](https://github.com/MartaCondeDesign/helixds/commit/95d0ccc))
 - 2026-12-15 — eval:timeline: split drafting a file from thinking ([`556c074`](https://github.com/MartaCondeDesign/helixds/commit/556c074))
 - 2026-12-15 — ADR-020: TTFW (time to first write) is the key agent speed metric, measured by eval:timeline ([`5e11341`](https://github.com/MartaCondeDesign/helixds/commit/5e11341))
