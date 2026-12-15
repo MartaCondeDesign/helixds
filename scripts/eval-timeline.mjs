@@ -16,9 +16,10 @@
  * Waits for the human longer than 60 s are cut, so the axis is agent time.
  *
  *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
- *                      [--out <file.html>] [--json] [--no-subagents] [--debug]
+ *                      [--out <file.html>] [--json] [--no-subagents] [--components] [--debug]
  *
  *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
+ *   --components    only sessions that wrote a component or its contract (component builds)
  *   --debug         list the tool calls it could not classify (the grey markers)
  *
  * Default dir: ~/.claude/projects/<cwd with / and . → ->. Default out: evals/traces/timeline/index.html
@@ -38,6 +39,8 @@ const withSubagents = !args.includes('--no-subagents');
 const match = arg('--match');
 const limit = Number(arg('--limit') ?? 30);
 const debug = args.includes('--debug');
+const onlyComponents = args.includes('--components');
+const MAX_CALL = 5 * 60000; // a call that runs longer (a dev server, a watcher) counts as 5 min on the axis
 
 // ── What a read is ────────────────────────────────────────────────────────────────────────────────
 export const READS = {
@@ -138,13 +141,13 @@ export function parseTranscript(text) {
         const hookBlock = b.is_error && /hook|PreToolUse|PostToolUse|denied|blocked/i.test(out);
         let ok = !b.is_error;
         if (u.kind === 'check') ok = !b.is_error && !/\b(FAIL(ED)?|✗|❌|error TS\d|\d+ problems?|Command failed|exit code [1-9])/.test(out);
-        events.push({ ...u, end: Math.max(t, u.t + 200), ok, hookBlock });
+        events.push({ ...u, end: Math.min(Math.max(t, u.t + 200), u.t + MAX_CALL), ok, hookBlock, longRun: t - u.t > MAX_CALL });
         open.delete(b.tool_use_id);
       }
       last = t;
     } else {
       const uses = content.filter(b => b.type === 'tool_use');
-      if (last !== null && t - last > 5000) gaps.push({ t: last, end: t });
+      if (last !== null && t - last > 5000 && t - last < MAX_CALL) gaps.push({ t: last, end: t });
       for (const b of uses) {
         const c = classify(b.name, b.input);
         open.set(b.id, { ...c, tool: b.name, t, label: `${b.name} ${shortPath(c.target)}`.slice(0, 160) });
@@ -153,7 +156,7 @@ export function parseTranscript(text) {
     }
   }
   const lastT = msgs.length ? Date.parse(msgs.at(-1).timestamp) : 0;
-  for (const u of open.values()) events.push({ ...u, end: Math.max(lastT, u.t + 200), ok: false, interrupted: true });
+  for (const u of open.values()) events.push({ ...u, end: u.t + 200, ok: false, interrupted: true });
   events.sort((a, b) => a.t - b.t);
   return { events, gaps, prompts, start: msgs.length ? Date.parse(msgs[0].timestamp) : 0, end: lastT };
 }
@@ -196,6 +199,7 @@ function collect() {
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.events.length) continue;
     if (since && new Date(parsed.start).toISOString().slice(0, 10) < since) continue;
+    if (onlyComponents && !parsed.events.some(e => e.kind === 'write' && /components\/[A-Z]\w+[/.]/.test(String(e.target)))) continue;
     const row = { id, kind: 'session', ...parsed };
     row.name = componentName(row);
     rows.push(row);
@@ -277,7 +281,7 @@ function render(rows) {
   const lay = rows.map(r => ({ r, ...compress(r), s: summarize(r) }));
   const maxT = Math.max(60000, ...lay.map(l => l.total)) * 1.03;
   const sx = t => L + t / maxT * (W - L - R);
-  const step = maxT > 40 * 60000 ? 10 * 60000 : maxT > 15 * 60000 ? 5 * 60000 : maxT > 5 * 60000 ? 60000 : 30000;
+  const step = [30000, 60000, 2 * 60000, 5 * 60000, 10 * 60000, 15 * 60000, 30 * 60000, 60 * 60000, 120 * 60000].find(st => maxT / st <= 14) ?? 240 * 60000;
   const ticks = []; for (let t = 0; t <= maxT; t += step) ticks.push(t);
 
   const LANES = [
