@@ -61,7 +61,7 @@ build in four lanes:
 | Lane | What it shows |
 |------|---------------|
 | Priming | every read before the first write, shaped by kind: skills & rules · references & ADRs · schema types · tokens · contracts · conventions · existing code |
-| Writes | each file written (`W`) or corrected (`F`), and the gaps where the model composes with no tool running |
+| Writes | each file written (`W`) or corrected (`F`); the gaps with no tool running, split into *drafting* (the model writes a file's whole content before the call that saves it, so that time sits just before each write) and *thinking* |
 | Checks · Figma | every validation (verify, lint, a11y, tests, hooks) and Figma call, ✓ or ✗ |
 | Output review | what it re-reads after writing |
 

@@ -157,7 +157,10 @@ export function parseTranscript(text) {
       last = t;
     } else {
       const uses = content.filter(b => b.type === 'tool_use');
-      if (last !== null && t - last > 5000 && t - last < MAX_CALL) gaps.push({ t: last, end: t });
+      // The model writes a file's whole content before the Write/Edit call is sent, so the gap before a write is
+      // drafting that file, not idle thinking.
+      const drafting = uses.some(b => classify(b.name, b.input).kind === 'write');
+      if (last !== null && t - last > 5000 && t - last < MAX_CALL) gaps.push({ t: last, end: t, draft: drafting });
       for (const b of uses) {
         const c = classify(b.name, b.input);
         open.set(b.id, { ...c, tool: b.name, t, label: `${b.name} ${shortPath(c.target)}`.slice(0, 160) });
@@ -368,7 +371,7 @@ function layout(rows) {
       turn: r.kind === 'build' ? (r.turnTo > r.turn ? `turns ${r.turn}–${r.turnTo} of ${r.turns}` : `turn ${r.turn} of ${r.turns}`) : r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent',
       prompts: r.prompts.slice(1).map(p => ({ x: x(p.t), text: p.text.replace(/\s+/g, ' ').slice(0, 200) })), note: (r.prompts[0]?.text ?? '').replace(/\s+/g, ' ').slice(0, 90),
       ttfw: s.ttfw, total, errors: s.errors, reads: s.readsBeforeWrite,
-      events, gaps: r.gaps.map(g => [x(g.t), x(g.end)]).filter(([a, b]) => b - a > 0), cuts: cuts.map(([c]) => x(c)),
+      events, gaps: r.gaps.map(g => [x(g.t), x(g.end), g.draft ? 1 : 0]).filter(([a, b]) => b - a > 0), cuts: cuts.map(([c]) => x(c)),
     };
   });
 }
@@ -406,7 +409,7 @@ function drawChart(data, px, maxMin) {
     svg += ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${y0 + HEAD}" y2="${ly}" class="grid"/>`).join('');
     for (const p of d.prompts || []) if (p.x < maxT) svg += `<g class="hit" data-tip="${esc(mmss(p.x) + ' · your next prompt\n' + p.text)}"><line x1="${sx(p.x)}" x2="${sx(p.x)}" y1="${y0 + HEAD}" y2="${ly}" class="turn"/><rect x="${sx(p.x) - 4}" y="${y0 + HEAD}" width="8" height="${ly - y0 - HEAD}" fill="transparent"/></g>`;
     for (const c of d.cuts) if (c < maxT) svg += `<text x="${sx(c)}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
-    for (const [a, b] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#hatch)"><title>composing ${mmss(b - a)}</title></rect>`; }
+    for (const [a, b, dr] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<g class="hit" data-tip="${esc(mmss(a) + ' · ' + (dr ? 'Drafting the next file (the model writes its content before saving it)' : 'Thinking — no tool running') + ' · ' + mmss(b - a))}"><rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#${dr ? 'draft' : 'hatch'})"/></g>`; }
     // Tags and pills: full label when there's room, otherwise a compact mark (hover still shows it).
     let tagEnd = [-1, -1], pillEnd = [-1, -1];
     for (const e of d.events) {
@@ -452,7 +455,7 @@ function render(rows) {
   const lay = rows.map(r => ({ r, s: summarize(r) }));
   const data = layout(rows);
   const legend = Object.values(READS).map(k => `<span class="key"><svg width="14" height="14">${marker(k.shape, 7, 7, k.color, 5)}</svg>${esc(k.label)}</span>`).join('')
-    + `<span class="key"><b class="tW">xW1</b>Write</span><span class="key"><b class="tF">xF1</b>Correction</span><span class="key"><b class="pF">✗</b>Failure</span><span class="key"><b class="pP">✓</b>Pass</span><span class="key"><svg width="22" height="10"><rect width="22" height="10" fill="url(#hatch)"/></svg>Composing (no tool)</span>`;
+    + `<span class="key"><b class="tW">xW1</b>Write</span><span class="key"><b class="tF">xF1</b>Correction</span><span class="key"><b class="pF">✗</b>Failure</span><span class="key"><b class="pP">✓</b>Pass</span><span class="key"><svg width="22" height="10"><rect width="22" height="10" fill="url(#hatch)"/></svg>Thinking (no tool)</span><span class="key"><svg width="22" height="10"><rect width="22" height="10" fill="url(#draft)"/></svg>Drafting a file (before it is saved)</span>`;
 
   const files = 'c contract · t types · x component · s css · y stories · d doc · e test · k tokens · m markdown · o other';
   const table = lay.map(({ r, s }) => `<tr><td>${esc(r.name)}</td><td>${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')}</td><td>${mmss(s.ttfw)}</td><td>${mmss(s.response)}</td><td>${s.readsBeforeWrite}</td>${Object.keys(READS).map(k => `<td>${s.reads[k] || ''}</td>`).join('')}<td>${s.writes}</td><td>${s.checks}</td><td>${s.errors || ''}</td><td class="rr">${s.rereads.map(([l, n]) => `${esc(l)} ×${n}`).join('<br>')}</td></tr>`).join('');
@@ -489,7 +492,7 @@ table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bot
 </div>
 <div class="wrap" id="chart"></div>
 <div id="info"></div>
-<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="draft" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#3a3a3a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#bbb" stroke-width="2"/></pattern><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern></defs></svg>
 <script>
 const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
 const READS = ${JSON.stringify(READS)};
@@ -537,7 +540,8 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       const bucket = e => e.kind === 'read' ? (e.sub === 'other' ? 'Shell & search' : 'Reading ' + READS[e.sub].label.toLowerCase()) : e.kind === 'write' ? 'Writing files' : e.kind === 'figma' ? 'Figma' : 'Running checks';
       const by = new Map();
       for (const e of r.events) by.set(bucket(e), (by.get(bucket(e)) ?? 0) + dur(e));
-      by.set('Composing (model thinking, no tool)', r.gaps.reduce((a, g) => a + x(g.end) - x(g.t), 0));
+      by.set('Drafting file content (before each write)', r.gaps.filter(g => g.draft).reduce((a, g) => a + x(g.end) - x(g.t), 0));
+      by.set('Thinking (no tool running)', r.gaps.filter(g => !g.draft).reduce((a, g) => a + x(g.end) - x(g.t), 0));
       const bar = ms => '█'.repeat(Math.round(ms / total * 40));
       console.log(`\n${r.name} ${r.created ? '(created)' : '(edited — created elsewhere)'} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
       console.log(`  Agent time ${mmss(total)} · first write at ${mmss(s.ttfw)} · ${s.readsBeforeWrite} reads before it · ${s.writes} writes · ${s.checks} checks, ${s.errors} failed\n`);
