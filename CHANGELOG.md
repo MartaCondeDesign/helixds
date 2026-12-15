@@ -99,12 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a (latest commit)
-- 2026-12-15 — Changeset: Alert build fix (patch) ([`1333ce4`](https://github.com/MartaCondeDesign/helixds/commit/1333ce4))
-- 2026-12-15 — Update CHANGELOG.md for #52 ([`e49eaf2`](https://github.com/MartaCondeDesign/helixds/commit/e49eaf2))
-- 2026-12-15 — Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI ([`b88b2d1`](https://github.com/MartaCondeDesign/helixds/commit/b88b2d1))
-- 2026-12-15 — Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height ([`b0fd829`](https://github.com/MartaCondeDesign/helixds/commit/b0fd829))
-- 2026-12-15 — Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill ([`7bf3eed`](https://github.com/MartaCondeDesign/helixds/commit/7bf3eed))
+- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([#52](https://github.com/MartaCondeDesign/helixds/pull/52))
+  - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
+  - Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height
+  - Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI
+  - Changeset: Alert build fix (patch)
 - 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([`b38ae79`](https://github.com/MartaCondeDesign/helixds/commit/b38ae79))
   - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
   - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
