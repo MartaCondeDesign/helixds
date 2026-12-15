@@ -101,7 +101,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Allow the Figma MCP tools without a prompt in every session (owner's choice) (latest commit)
+- 2026-12-15 — Alert in Figma: expected styles, snapshot, story order (latest commit)
+- 2026-12-15 — Allow the Figma MCP tools without a prompt in every session (owner's choice) ([`21d7d95`](https://github.com/MartaCondeDesign/helixds/commit/21d7d95))
 - 2026-12-15 — Dark status tints at .900 for every component, same in code and Figma ([`3361c4a`](https://github.com/MartaCondeDesign/helixds/commit/3361c4a))
 - 2026-12-15 — verify:stable --only: test one component in ~1 min; fix the run that never exited ([`b1cde40`](https://github.com/MartaCondeDesign/helixds/commit/b1cde40))
 - 2026-12-15 — Alert: beta — stability, aria snapshot, figma-map and Metrics snapshot ([`95d0ccc`](https://github.com/MartaCondeDesign/helixds/commit/95d0ccc))

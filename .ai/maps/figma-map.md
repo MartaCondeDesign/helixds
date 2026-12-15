@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 233 of 251 code props match Figma exactly.**
+**Parity today: 240 of 252 code props match Figma exactly.**
 **Story coverage: 213 of 216 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -81,15 +81,21 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `VARIANT` `variant` = `neutral` / `info` / `success` / `warning` / `danger` | same values as code · `union` | ✗ not in Figma |
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `dismissible` | `boolean` | `BOOLEAN` `dismissible` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `VARIANT` `variant` = `neutral` / `info` / `success` / `warning` / `danger` | same values as code · `union` | ✓ |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `dismissible` | `boolean` | `BOOLEAN` `dismissible` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `onDismiss` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
-| `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel` | exception, approved 2026-12-15 — the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text | ✗ not in Figma |
+| `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel` | exception, approved 2026-12-15 — the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text | ✓ |
 | `onPrimaryAction` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
 
 **Stories → Figma:** ✓ all 10 stories
 

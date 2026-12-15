@@ -9,6 +9,15 @@
       "defaultExpanded",
       "onExpandedChange"
     ],
+    "Alert": [
+      "variant",
+      "label",
+      "description",
+      "dismissible",
+      "primaryActionLabel",
+      "onDismiss",
+      "onPrimaryAction"
+    ],
     "Avatar": [
       "size",
       "src",
