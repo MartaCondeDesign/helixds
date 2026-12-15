@@ -5,7 +5,7 @@
 All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed
 split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.
 
-## [0.2.0] — unreleased
+## [0.2.1] — unreleased
 
 ### ⚠️ Breaking changes
 
@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([#4](https://github.com/MartaCondeDesign/helixds/pull/4))
+- 2026-12-15 — Version Packages (#49) ([#49](https://github.com/MartaCondeDesign/helixds/pull/49))
+  - Version Packages
+- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([`b325ea5`](https://github.com/MartaCondeDesign/helixds/commit/b325ea5))
   - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
 - 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helixds/commit/a3637e3))
   - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
