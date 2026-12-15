@@ -16,7 +16,7 @@
  * Waits for the human longer than 60 s are cut, so the axis is agent time.
  *
  *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
- *                      [--out <file.html>] [--json] [--no-subagents] [--components] [--debug]
+ *                      [--out <file.html>] [--json] [--subagents] [--components] [--max-minutes N] [--debug]
  *
  *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
  *   --components    only sessions that wrote a component or its contract (component builds)
@@ -35,11 +35,13 @@ const repo = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const dir = arg('--dir') ?? join(homedir(), '.claude', 'projects', process.cwd().replace(/[/.]/g, '-'));
 const since = arg('--since');
 const out = arg('--out') ?? join(repo, 'evals', 'traces', 'timeline', 'index.html');
-const withSubagents = !args.includes('--no-subagents');
+const withSubagents = args.includes('--subagents');
 const match = arg('--match');
 const limit = Number(arg('--limit') ?? 30);
 const debug = args.includes('--debug');
 const onlyComponents = args.includes('--components');
+const maxMinutes = Number(arg('--max-minutes') ?? 45);
+const PX_PER_MIN = 110;
 const MAX_CALL = 5 * 60000; // a call that runs longer (a dev server, a watcher) counts as 5 min on the axis
 
 // ── What a read is ────────────────────────────────────────────────────────────────────────────────
@@ -192,17 +194,34 @@ function componentName(row) {
   return m ? m[1] : (p.slice(0, 40) || 'session');
 }
 
+// One row per turn (a prompt from you → the agent's response), like Nathan's chart: a session that built
+// half the system over 5 hours is many rows, not one. Resumed / forked sessions repeat earlier turns,
+// so turns are de-duplicated by their prompt (time + text), keeping the copy with the most events.
+function splitTurns(id, parsed) {
+  const bounds = parsed.prompts.length ? parsed.prompts : [{ t: parsed.start, text: '' }];
+  return bounds.map((p, i) => {
+    const from = i === 0 ? Math.min(p.t, parsed.start) : p.t;
+    const to = bounds[i + 1]?.t ?? Infinity;
+    const events = parsed.events.filter(e => e.t >= from && e.t < to);
+    const gaps = parsed.gaps.filter(g => g.t >= from && g.t < to);
+    const end = Math.max(p.t, ...events.map(e => e.end), ...gaps.map(g => g.end));
+    return { id, turn: i + 1, turns: bounds.length, kind: 'turn', events, gaps, prompts: [p], start: p.t, end };
+  }).filter(t => t.events.length);
+}
+
 function collect() {
-  const rows = [];
+  const turns = new Map();
   for (const { dir, f } of transcriptFiles()) {
     const id = basename(f, '.jsonl');
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.events.length) continue;
-    if (since && new Date(parsed.start).toISOString().slice(0, 10) < since) continue;
-    if (onlyComponents && !parsed.events.some(e => e.kind === 'write' && /components\/[A-Z]\w+[/.]/.test(String(e.target)))) continue;
-    const row = { id, kind: 'session', ...parsed };
-    row.name = componentName(row);
-    rows.push(row);
+    for (const t of splitTurns(id, parsed)) {
+      if (since && new Date(t.start).toISOString().slice(0, 10) < since) continue;
+      if (onlyComponents && !t.events.some(e => e.kind === 'write' && /components\/[A-Z]\w+[/.]/.test(String(e.target)))) continue;
+      const key = `${t.start}|${t.prompts[0].text}`;
+      const prev = turns.get(key);
+      if (!prev || t.events.length > prev.events.length) turns.set(key, t);
+    }
     const subDir = join(dir, id, 'subagents');
     if (withSubagents && existsSync(subDir)) {
       for (const s of readdirSync(subDir).filter(s => s.endsWith('.jsonl'))) {
@@ -211,13 +230,13 @@ function collect() {
         let title = basename(s, '.jsonl');
         const meta = join(subDir, s.replace('.jsonl', '.meta.json'));
         if (existsSync(meta)) { try { const m = JSON.parse(readFileSync(meta, 'utf8')); title = m.description ?? m.agentType ?? title; } catch {} }
-        rows.push({ id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', parent: id, name: `↳ ${title}`, ...sub });
+        turns.set(`${id}/${s}`, { id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', name: `↳ ${title}`, ...sub });
       }
     }
   }
-  rows.sort((a, b) => a.start - b.start);
-  const keep = new Set(rows.filter(r => r.kind === 'session').slice(-limit).map(r => r.id));
-  return rows.filter(r => keep.has(r.kind === 'session' ? r.id : r.parent));
+  const rows = [...turns.values()].sort((a, b) => a.start - b.start).slice(-limit);
+  for (const r of rows) if (!r.name) r.name = componentName(r);
+  return rows;
 }
 
 // Compress waits for the human (> 60 s with nothing running) so the axis is agent time.
@@ -276,97 +295,109 @@ function marker(shape, cx, cy, color, r = 5.5) {
   return '';
 }
 
-function render(rows) {
-  const W = 1640, L = 150, R = 20;
-  const lay = rows.map(r => ({ r, ...compress(r), s: summarize(r) }));
-  const maxT = Math.max(60000, ...lay.map(l => l.total)) * 1.03;
-  const sx = t => L + t / maxT * (W - L - R);
-  const step = [30000, 60000, 2 * 60000, 5 * 60000, 10 * 60000, 15 * 60000, 30 * 60000, 60 * 60000, 120 * 60000].find(st => maxT / st <= 14) ?? 240 * 60000;
-  const ticks = []; for (let t = 0; t <= maxT; t += step) ticks.push(t);
+// Everything the browser needs to draw a row, in agent-time ms — drawn client-side so the zoom works.
+function layout(rows) {
+  return rows.map(r => {
+    const { x, cuts, total } = compress(r);
+    const s = summarize(r);
+    const firstWrite = r.events.find(e => e.kind === 'write');
+    const written = new Set(); const nums = {};
+    const events = r.events.map(e => {
+      const o = { x: x(e.t), kind: e.kind, sub: e.sub, label: e.label, ok: e.ok, hook: !!e.hookBlock };
+      if (e.kind === 'read') o.lane = firstWrite && e.t >= firstWrite.t ? 'review' : 'priming';
+      if (e.kind === 'write') {
+        const key = String(e.target); const fix = written.has(key); written.add(key);
+        const k = e.sub + (fix ? 'F' : 'W'); nums[k] = (nums[k] ?? 0) + 1;
+        o.tag = `${k}${nums[k]}`; o.fix = fix;
+      }
+      return o;
+    });
+    const day = new Date(r.start).toISOString().slice(0, 10), clock = new Date(r.start).toTimeString().slice(0, 5);
+    return {
+      name: r.name, when: `${day} ${clock}`, session: String(r.id).split('/').pop().slice(0, 8),
+      turn: r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent', note: (r.prompts[0]?.text ?? '').replace(/\s+/g, ' ').slice(0, 90),
+      ttfw: s.ttfw, total, errors: s.errors, reads: s.readsBeforeWrite,
+      events, gaps: r.gaps.map(g => [x(g.t), x(g.end)]).filter(([a, b]) => b - a > 0), cuts: cuts.map(([c]) => x(c)),
+    };
+  });
+}
 
+// Pure: runs in the browser (serialized into the page). px = pixels per minute, maxMin = longest row shown.
+function drawChart(data, px, maxMin) {
+  const L = 150, R = 30, HEAD = 34, AX = 26;
   const LANES = [
     { key: 'priming', label: 'Priming', h: 30 },
-    { key: 'writes', label: 'Writes', sub: 'contract · types · code · css · stories', h: 40 },
+    { key: 'writes', label: 'Writes', sub: 'contract · types · code · css', h: 40 },
     { key: 'checks', label: 'Checks · Figma', sub: 'verify · lint · a11y · tests', h: 34 },
     { key: 'review', label: 'Output review', h: 28 },
   ];
-  const HEAD = 34, blockH = HEAD + LANES.reduce((a, l) => a + l.h, 0) + 8;
-  const AX = 26;
-  let svg = '';
+  const blockH = HEAD + LANES.reduce((a, l) => a + l.h, 0) + 8;
+  const maxT = Math.min(maxMin * 60000, Math.max(60000, ...data.map(d => d.total))) + 15000;
+  const W = Math.max(900, L + R + maxT / 60000 * px);
+  const sx = t => L + Math.min(t, maxT) / 60000 * px;
+  const step = [15000, 30000, 60000, 120000, 300000, 600000, 900000, 1800000, 3600000].find(st => st / 60000 * px >= 90) ?? 7200000;
+  const ticks = []; for (let t = 0; t <= maxT; t += step) ticks.push(t);
   const axis = y => `<text x="10" y="${y + 16}" class="ax">elapsed</text>` + ticks.map(t => `<text x="${sx(t)}" y="${y + 16}" class="ax" text-anchor="middle">${mmss(t)}</text>`).join('');
-  svg += axis(0);
-  lay.forEach((l, i) => {
+  let svg = axis(0);
+  data.forEach((d, i) => {
     const y0 = AX + i * blockH;
-    const { r, x, s } = l;
-    const clock = new Date(r.start).toTimeString().slice(0, 5);
-    const day = new Date(r.start).toISOString().slice(0, 10);
-    const note = r.prompts[0]?.text?.replace(/\s+/g, ' ').slice(0, 70) ?? '';
     svg += `<rect x="0" y="${y0}" width="${W}" height="${blockH - 6}" class="block"/>`;
-    const nm = r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name;
-    svg += `<text x="12" y="${y0 + 22}" class="name">${esc(nm)}<title>${esc(r.name)}</title></text>`;
-    svg += `<text x="${12 + nm.length * 9.6 + 16}" y="${y0 + 22}" class="meta"><tspan class="dim">${day} ${clock} · session ${esc(r.id.split('/').pop().slice(0, 8))}</tspan>   TTFW <tspan class="b">${mmss(s.ttfw)}</tspan> · response <tspan class="b">${mmss(s.response)}</tspan> · ${s.errors} error${s.errors === 1 ? '' : 's'} · ${s.readsBeforeWrite} reads before first write · <tspan class="dim">${esc(note)}</tspan></text>`;
-    let ly = y0 + HEAD;
-    const laneY = {};
+    const nm = d.name.length > 22 ? d.name.slice(0, 21) + '…' : d.name;
+    svg += `<text x="12" y="${y0 + 22}" class="name">${esc(nm)}<title>${esc(d.name)}</title></text>`;
+    svg += `<text x="${12 + nm.length * 9.6 + 16}" y="${y0 + 22}" class="meta"><tspan class="dim">${d.when} · ${d.turn} · session ${esc(d.session)}</tspan>   TTFW <tspan class="b">${mmss(d.ttfw)}</tspan> · response <tspan class="b">${mmss(d.total)}</tspan> · ${d.errors} error${d.errors === 1 ? '' : 's'} · ${d.reads} reads before first write · <tspan class="dim">${esc(d.note)}</tspan></text>`;
+    let ly = y0 + HEAD; const laneY = {};
     for (const lane of LANES) {
       laneY[lane.key] = ly + lane.h / 2;
-      svg += `<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" class="lane"/>`;
-      svg += `<text x="12" y="${ly + lane.h / 2 + (lane.sub ? -2 : 4)}" class="ll">${lane.label}</text>`;
+      svg += `<line x1="0" x2="${W}" y1="${ly}" y2="${ly}" class="lane"/><text x="12" y="${ly + lane.h / 2 + (lane.sub ? -2 : 4)}" class="ll">${lane.label}</text>`;
       if (lane.sub) svg += `<text x="12" y="${ly + lane.h / 2 + 10}" class="ls">${lane.sub}</text>`;
       ly += lane.h;
     }
-    // grid
     svg += ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${y0 + HEAD}" y2="${ly}" class="grid"/>`).join('');
-    // turn boundaries (each new human prompt after the first)
-    for (const p of r.prompts.slice(1)) svg += `<line x1="${sx(x(p.t))}" x2="${sx(x(p.t))}" y1="${y0 + HEAD}" y2="${ly}" class="turn"><title>${esc(p.text)}</title></line>`;
-    // cuts (human waits removed)
-    for (const [a] of l.cuts) svg += `<text x="${sx(x(a))}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
-    // composing gaps — hatched, in the writes lane
-    for (const g of r.gaps) {
-      const a = sx(x(g.t)), b = sx(x(g.end));
-      if (b - a < 3) continue;
-      svg += `<rect x="${a}" y="${laneY.writes - 4}" width="${b - a}" height="8" fill="url(#hatch)" class="gap"><title>composing ${mmss(g.end - g.t)}</title></rect>`;
-    }
-    const firstWrite = r.events.find(e => e.kind === 'write');
-    const written = new Map(); const nums = {};
-    // stagger tags that would overlap
-    let lastTagX = -99, tagRow = 0, lastPillX = -99, pillRow = 0;
-    for (const e of r.events) {
-      const cx = sx(x(e.t));
-      const tip = `<title>${esc(mmss(x(e.t)))} · ${esc(e.label)}${e.kind === 'check' || e.kind === 'figma' ? (e.ok ? ' ✓' : ' ✗') : ''}${e.hookBlock ? ' (hook)' : ''}</title>`;
+    for (const c of d.cuts) if (c < maxT) svg += `<text x="${sx(c)}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
+    for (const [a, b] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#hatch)"><title>composing ${mmss(b - a)}</title></rect>`; }
+    // Tags and pills: full label when there's room, otherwise a compact mark (hover still shows it).
+    let tagEnd = [-1, -1], pillEnd = [-1, -1];
+    for (const e of d.events) {
+      if (e.x >= maxT) continue;
+      const cx = sx(e.x);
+      const tip = `<title>${mmss(e.x)} · ${esc(e.label)}${e.kind === 'check' || e.kind === 'figma' ? (e.ok ? ' ✓' : ' ✗') : ''}${e.hook ? ' (hook)' : ''}</title>`;
       if (e.kind === 'read') {
-        const lane = firstWrite && e.t >= firstWrite.t ? 'review' : 'priming';
         const k = READS[e.sub];
-        svg += `<g>${marker(k.shape, cx, laneY[lane], k.color)}${tip}</g>`;
+        svg += `<g>${marker(k.shape, cx, laneY[e.lane], k.color)}${tip}</g>`;
       } else if (e.kind === 'write') {
-        const key = String(e.target);
-        const fix = written.has(key) && !/\.(md)$/.test(key) ? true : written.has(key);
-        const letter = e.sub;
-        const tagKind = fix ? 'F' : 'W';
-        const n = (nums[letter + tagKind] = (nums[letter + tagKind] ?? 0) + 1);
-        written.set(key, true);
-        const tag = `${letter}${tagKind}${n}`;
-        tagRow = cx - lastTagX < 30 ? (tagRow + 1) % 2 : 0; lastTagX = cx;
-        const ty = laneY.writes - 8 + tagRow * 11 - 5;
-        const w = tag.length * 6.6 + 8;
-        svg += `<g><rect x="${cx}" y="${ty - 3}" width="${w}" height="15" rx="2" class="${fix ? 'tagF' : 'tagW'}"/><text x="${cx + 4}" y="${ty + 8}" class="tagt${fix ? 'F' : ''}">${tag}</text>${tip}</g>`;
+        const w = e.tag.length * 6.6 + 8;
+        const row = tagEnd[0] <= cx ? 0 : tagEnd[1] <= cx ? 1 : -1;
+        if (row >= 0) {
+          const ty = laneY.writes - 13 + row * 15;
+          svg += `<g><rect x="${cx}" y="${ty - 3}" width="${w}" height="14" rx="2" class="${e.fix ? 'tagF' : 'tagW'}"/><text x="${cx + 4}" y="${ty + 7.5}" class="tagt${e.fix ? 'F' : ''}">${e.tag}</text>${tip}</g>`;
+          tagEnd[row] = cx + w + 2;
+        } else svg += `<g><rect x="${cx - 1}" y="${laneY.writes - 9}" width="3" height="18" class="${e.fix ? 'tickF' : 'tickW'}"/>${tip}</g>`;
       } else {
-        const t = e.sub;
-        pillRow = cx - lastPillX < 26 ? (pillRow + 1) % 2 : 0; lastPillX = cx;
-        const py = laneY.checks - 8 + pillRow * 9 - 3;
-        const w = (t.length + 2) * 6.4 + 6;
-        const cls = e.ok ? 'pass' : 'fail';
-        svg += `<g><rect x="${cx}" y="${py}" width="${w}" height="14" rx="2" class="${cls}"/><text x="${cx + 3}" y="${py + 10.5}" class="${cls}t">${e.ok ? '✓' : '✗'} ${esc(e.kind === 'figma' ? '◇' + t : t)}</text>${tip}</g>`;
+        const t = e.kind === 'figma' ? '◇' + e.sub : e.sub;
+        const w = (t.length + 2) * 6.4 + 4, cls = e.ok ? 'pass' : 'fail';
+        const row = pillEnd[0] <= cx ? 0 : pillEnd[1] <= cx ? 1 : -1;
+        if (row >= 0) {
+          const py = laneY.checks - 15 + row * 15;
+          svg += `<g><rect x="${cx}" y="${py}" width="${w}" height="13" rx="2" class="${cls}"/><text x="${cx + 3}" y="${py + 10}" class="${cls}t">${e.ok ? '✓' : '✗'} ${esc(t)}</text>${tip}</g>`;
+          pillEnd[row] = cx + w + 2;
+        } else svg += `<g><rect x="${cx - 1}" y="${laneY.checks - 8}" width="3" height="16" class="${cls}"/>${tip}</g>`;
       }
     }
-    // response line + hatched remainder
-    const end = sx(l.total);
-    svg += `<rect x="${end}" y="${y0 + HEAD}" width="${W - R - end}" height="${ly - y0 - HEAD}" fill="url(#hatch2)"/>`;
-    svg += `<line x1="${end}" x2="${end}" y1="${y0 + HEAD}" y2="${ly}" class="resp"/>`;
-    svg += `<rect x="${end - 92}" y="${ly - 17}" width="90" height="14" class="respbg"/><text x="${end - 47}" y="${ly - 7}" class="respt" text-anchor="middle">RESPONSE ${mmss(l.total)}</text>`;
+    const end = sx(d.total);
+    if (d.total > maxT) svg += `<text x="${W - R - 4}" y="${y0 + HEAD + 14}" class="cut" text-anchor="end">continues → ${mmss(d.total)}</text>`;
+    else {
+      svg += `<rect x="${end}" y="${y0 + HEAD}" width="${Math.max(0, W - R - end)}" height="${ly - y0 - HEAD}" fill="url(#hatch2)"/><line x1="${end}" x2="${end}" y1="${y0 + HEAD}" y2="${ly}" class="resp"/>`;
+      svg += `<rect x="${end - 92}" y="${ly - 17}" width="90" height="14" class="respbg"/><text x="${end - 47}" y="${ly - 7}" class="respt" text-anchor="middle">RESPONSE ${mmss(d.total)}</text>`;
+    }
   });
-  const H = AX + lay.length * blockH + AX;
+  const H = AX + data.length * blockH + AX;
   svg += `<g transform="translate(0 ${H - AX})">${axis(0)}</g>`;
+  return `<svg width="${W}" height="${H}"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern><pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2a2a2a" stroke-width="2"/></pattern></defs>${svg}</svg>`;
+}
 
+function render(rows) {
+  const lay = rows.map(r => ({ r, s: summarize(r) }));
+  const data = layout(rows);
   const legend = Object.values(READS).map(k => `<span class="key"><svg width="14" height="14">${marker(k.shape, 7, 7, k.color, 5)}</svg>${esc(k.label)}</span>`).join('')
     + `<span class="key"><b class="tW">xW1</b>Write</span><span class="key"><b class="tF">xF1</b>Correction</span><span class="key"><b class="pF">✗</b>Failure</span><span class="key"><b class="pP">✓</b>Pass</span><span class="key"><svg width="22" height="10"><rect width="22" height="10" fill="url(#hatch)"/></svg>Composing (no tool)</span>`;
 
@@ -391,17 +422,39 @@ svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 2px;font:12px system-ui,sans-serif;color:#d4d4d4}.key{display:inline-flex;align-items:center;gap:6px}
 .key b{font:700 10px ui-monospace,monospace;padding:1px 4px;border-radius:2px}.tW{background:#fff;color:#111}.tF{border:1px solid #fff;color:#fff}.pF{border:1px solid #f85149;color:#ff7b72;background:#2d1414}.pP{border:1px solid #3fb950;color:#5fd16f;background:#132a17}
 table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bottom:1px solid #2c2c2c;padding:5px 8px;text-align:left;vertical-align:top}th{color:#8a8a8a;font-weight:500}td.rr{color:#9a9a9a;font-size:10.5px}
+.controls{display:flex;gap:24px;align-items:center;margin:0 0 12px;font:13px system-ui,sans-serif;color:#d4d4d4}.controls input[type=range]{width:260px;vertical-align:middle}.controls input[type=number],.controls input[type=search]{background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:3px 6px;width:70px}.controls input[type=search]{width:160px}
+.tickW{fill:#fff}.tickF{fill:none;stroke:#fff}
 .note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${lay.filter(l => l.r.kind === 'session').length} session(s) ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
-<div class="wrap"><svg width="${W}" height="${H}">
-<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern>
-<pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2a2a2a" stroke-width="2"/></pattern></defs>
-${svg}</svg></div>
+<p class="sub">${rows.length} turn(s) ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<div class="controls">
+  <label>Zoom <input id="px" type="range" min="10" max="400" value="${PX_PER_MIN}"> <span id="pxv"></span></label>
+  <label>Show up to <input id="mx" type="number" min="1" max="600" value="${maxMinutes}"> min per row</label>
+  <label>Filter <input id="q" type="search" placeholder="Button, Modal…"></label>
+</div>
+<div class="wrap" id="chart"></div>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern></defs></svg>
+<script>
+const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
+const READS = ${JSON.stringify(READS)};
+const mmss = ${mmss.toString()};
+const esc = ${esc.toString()};
+${marker.toString()}
+${drawChart.toString()}
+const $ = id => document.getElementById(id);
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const rows = q ? DATA.filter(d => (d.name + ' ' + d.note).toLowerCase().includes(q)) : DATA;
+  $('pxv').textContent = $('px').value + ' px/min';
+  $('chart').innerHTML = drawChart(rows, +$('px').value, +$('mx').value || 45);
+}
+for (const id of ['px', 'mx', 'q']) $(id).addEventListener('input', draw);
+draw();
+</script>
 <div class="legend">${legend}</div>
 <p class="note">Write tags: ${files}. W = first write of a file, F = a later edit to the same file (a correction).</p>
-<table><thead><tr><th>Session</th><th>Started</th><th>TTFW</th><th>Response</th><th>Reads before 1st write</th>${['Skills & rules', 'Refs & guides', 'Schema types', 'Tokens', 'Specs', 'Conventions', 'Code', 'Other'].map(h => `<th>${h}</th>`).join('')}<th>Writes</th><th>Checks</th><th>Errors</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
+<table><thead><tr><th>Turn</th><th>Started</th><th>TTFW</th><th>Response</th><th>Reads before 1st write</th>${['Skills & rules', 'Refs & guides', 'Schema types', 'Tokens', 'Specs', 'Conventions', 'Code', 'Other'].map(h => `<th>${h}</th>`).join('')}<th>Writes</th><th>Checks</th><th>Errors</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
 ${uncList ? `<p class="note">Not classified (grey dots): ${uncList}</p>` : ''}
 </body></html>`;
 }
