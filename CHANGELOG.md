@@ -101,8 +101,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Form fields: Figma audit recorded (label. BOOLEAN), all 6 stable (latest commit)
+- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a (latest commit)
+- 2026-12-15 — Form fields: Figma audit recorded (label. BOOLEAN), all 6 stable ([`f1d03ed`](https://github.com/MartaCondeDesign/helixds/commit/f1d03ed))
 - 2026-12-15 — Form fields in Figma: snapshot with label., Storybook order, SearchInput maps to label.=false ([`bb62ba2`](https://github.com/MartaCondeDesign/helixds/commit/bb62ba2))
+- 2026-12-15 — Update CHANGELOG.md for #51 ([`903e1b1`](https://github.com/MartaCondeDesign/helixds/commit/903e1b1))
 - 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a ([`efab555`](https://github.com/MartaCondeDesign/helixds/commit/efab555))
 - 2026-12-15 — Figma property changes: ask the owner once per batch, then run ([`20f88f7`](https://github.com/MartaCondeDesign/helixds/commit/20f88f7))
 - 2026-12-15 — Update CHANGELOG.md for #51 ([`b8c09eb`](https://github.com/MartaCondeDesign/helixds/commit/b8c09eb))
