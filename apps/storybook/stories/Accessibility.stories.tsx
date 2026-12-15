@@ -315,7 +315,7 @@ function AccessibilityPage() {
   );
 }
 
-const meta: Meta = { title: 'Data/Accessibility', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Metrics/Components/Accessibility', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 

@@ -61,7 +61,7 @@ function AIReadinessPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="AI Readiness"
+        title="Readability"
         description="Is Helix ready to be read — and used — by a coding agent? Readable is computed from the repo, deterministic and free. Used well comes from what agents actually wrote in the evals. Every number opens to show how it's computed, its evidence and the command that recomputes it. Refresh with pnpm readiness."
       />
 
@@ -129,7 +129,7 @@ function AIReadinessPage() {
 }
 
 // Hidden from the sidebar for now ('!dev'); drop the tag to show it again.
-const meta: Meta = { title: 'Data/AI Readiness', tags: ['!dev'], parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Metrics/AI/Readability', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 

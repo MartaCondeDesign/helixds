@@ -1,11 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
+// The health score, commit activity and agent eval sections that were the single Data/Metrics page, split
+// into Metrics/Health (Score, Activity) and Metrics/AI/Evals. Not a story file: the stories import these.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge, Button, Card, Chart, IconButton, Input, SegmentedControl, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
-import rawSnapshot from '../../../quality/dashboard.json';
-import history from '../../../quality/history.json';
-import rawChangelog from '../../../.ai/maps/changelog.json';
+import rawSnapshot from '../../../../quality/dashboard.json';
+import history from '../../../../quality/history.json';
+import rawChangelog from '../../../../.ai/maps/changelog.json';
 import { IconCalendar, IconChartBar, IconChevronLeft, IconChevronRight, IconTable } from '@tabler/icons-react';
-import { StoryHeader } from './_shared/StoryHeader';
+import { StoryHeader } from './StoryHeader';
 
 type HistoryPoint = { date: string; score: number | null; evalPassRate?: number | null; tokens?: number; components?: Record<string, number>; figma?: Record<string, number> };
 
@@ -74,7 +75,7 @@ function Metric({ label, value, detail }: { label: string; value: string | numbe
   );
 }
 
-function CommitCalendar() {
+export function CommitCalendar() {
   const commitsByDate = new Map(changelog.days.map(day => [day.date, day.commits.length]));
   const end = new Date(snapshot.generatedAt); end.setHours(0, 0, 0, 0);
   const start = new Date(end); start.setDate(end.getDate() - 364);
@@ -102,10 +103,9 @@ function CommitCalendar() {
   );
 }
 
-function DataAnalyticsPage() {
+export function HealthScore() {
   const [period, setPeriod] = useState('day');
   const [detail, setDetail] = useState('components');
-  const risks = snapshot.evals.globalChecks.filter(check => check.failed > 0).sort((a, b) => b.failed - a.failed);
   const recentMetricHistory = useMemo(() => {
     const end = new Date(snapshot.generatedAt); end.setHours(0, 0, 0, 0);
     const byDate = new Map(metricHistory.map(point => [point.date, point]));
@@ -155,8 +155,8 @@ function DataAnalyticsPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="Metrics"
-        description="A unified quality view of component readiness, design-source alignment, agent evals, and reviewed improvement decisions. Refresh its data with pnpm quality snapshot."
+        title="Health score"
+        description="How healthy Helix is, and how that changed: the health score — the average of component readiness, Figma alignment, agent reliability, rule compliance, governance coverage and accessibility — by day, month or year, and each signal behind it. Refresh with pnpm quality snapshot."
       />
 
       <Card header={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}><span>Design System Health Evolution</span><SegmentedControl label="Health period" value={period} onChange={setPeriod} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} /></div>}>
@@ -198,10 +198,26 @@ function DataAnalyticsPage() {
               : <Chart variant="area" label="Token inventory" description="Tokens indexed during the last 30 days. Historical points appear as quality snapshots are recorded." height={240} categories={recentMetricHistory.map(point => point.label)} series={[{ name: 'Tokens', data: recentMetricHistory.map(point => point.tokens) }]} />}
       </Card>
 
+      <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>
+        Snapshot generated {new Date(snapshot.generatedAt).toLocaleString()} · rolling eval window {snapshot.weekly.from}–{snapshot.weekly.to}
+      </p>
+    </div>
+  );
+}
+
+export function EvalsPage() {
+  const risks = snapshot.evals.globalChecks.filter(check => check.failed > 0).sort((a, b) => b.failed - a.failed);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
+      <StoryHeader
+        title="Evals"
+        description="How well AI agents build with Helix: the same tasks answered with more or less Helix context, how often each answer passes, what it costs in tokens, which Helix rules agents break most, and whether each round of changes made them better or worse. Refresh with pnpm eval:report and pnpm quality snapshot."
+      />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
+        <Metric label="Eval pass rate" value={pct(snapshot.evals.passRate)} detail={`${snapshot.evals.generations} current answers · ${snapshot.evals.promptsCovered} tasks — latest round of each, since the last breaking change, control group left out`} />
+        <Metric label="Improvement rounds" value={(snapshot.evals.improvements ?? []).length} detail="Eval rounds compared with the one before" />
+      </div>
       {snapshot.evals.ladder?.length ? <EvalResults levels={snapshot.evals.ladder} days={snapshot.evals.daily ?? []} rounds={snapshot.evals.rounds ?? []} /> : null}
-
-      <CommitCalendar />
-
       <Card header="Agent Generation Risks">
         {risks.length ? (
           // [CUSTOM] A bounded table keeps a long risk list readable without making the dashboard unbounded.
@@ -223,10 +239,21 @@ function DataAnalyticsPage() {
 
 
       <ImprovementHistory improvements={snapshot.evals.improvements ?? []} />
-
       <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>
         Snapshot generated {new Date(snapshot.generatedAt).toLocaleString()} · rolling eval window {snapshot.weekly.from}–{snapshot.weekly.to}
       </p>
+    </div>
+  );
+}
+
+export function ActivityPage() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
+      <StoryHeader
+        title="Activity"
+        description="Every commit to Helix over the last year, one cell per day — how much the system is moving. Built from git log (pnpm docs:changelog); the Changelog page lists each one."
+      />
+      <CommitCalendar />
     </div>
   );
 }
@@ -452,9 +479,3 @@ function ImprovementHistory({ improvements }: { improvements: RoundImprovement[]
     </Card>
   );
 }
-
-const meta: Meta = { title: 'Data/Metrics', parameters: { layout: 'padded' } };
-export default meta;
-type Story = StoryObj;
-
-export const Quality: Story = { render: () => <DataAnalyticsPage /> };

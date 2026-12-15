@@ -21,7 +21,7 @@ component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running).
 
-**`Usage.stories.tsx`** (Data/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
+**`Usage.stories.tsx`** (Metrics/Components/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
 (owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
 Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
 **Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In

@@ -15,33 +15,33 @@ type Group = { title: string; rows: Row[] };
 
 const GROUPS: Group[] = [
   { title: 'Design system health', rows: [
-    { metric: 'Health score', measures: 'Average of the six signals below, each a 0–100% rate, equal weight.', page: 'Data/Metrics', command: 'pnpm quality snapshot', source: 'quality/dashboard.json · history.json', scored: true },
-    { metric: 'Component readiness', measures: 'Share of components that are stable: the 8 automatic criteria pass and they are aligned in Figma.', page: 'Data/Metrics', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: true },
-    { metric: 'Figma alignment', measures: 'Share of components in Figma and aligned with code (colors, sizes, typography, variables).', page: 'Data/Metrics · Data/Status', command: 'pnpm verify:stable · pnpm figma:audit', source: 'contracts/figma-sync.json', scored: true },
-    { metric: 'Agent reliability', measures: 'Share of current eval answers that pass their task checklist.', page: 'Data/Metrics', command: 'pnpm eval:report', source: 'quality/dashboard.json', scored: true },
-    { metric: 'Rule compliance', measures: 'Share of eval answers free of each global mistake (doesn’t compile, invented props, raw colors…).', page: 'Data/Metrics', command: 'pnpm eval:report', source: 'quality/dashboard.json', scored: true },
-    { metric: 'Governance coverage', measures: 'Share of contracts with rationale, neverUseFor and governance boundaries.', page: 'Data/Metrics', command: 'pnpm verify:governance', source: 'quality/dashboard.json', scored: true },
-    { metric: 'Accessibility', measures: 'Average per-component accessibility score: share of the automatic checks (keys, focus, axe, contrast, target size, reflow…) that pass.', page: 'Data/Accessibility', command: 'pnpm a11y', source: 'quality/accessibility.json', scored: true },
+    { metric: 'Health score', measures: 'Average of the six signals below, each a 0–100% rate, equal weight.', page: 'Health', command: 'pnpm quality snapshot', source: 'quality/dashboard.json · history.json', scored: true },
+    { metric: 'Component readiness', measures: 'Share of components that are stable: the 8 automatic criteria pass and they are aligned in Figma.', page: 'Health', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: true },
+    { metric: 'Figma alignment', measures: 'Share of components in Figma and aligned with code (colors, sizes, typography, variables).', page: 'Health · Components/Status', command: 'pnpm verify:stable · pnpm figma:audit', source: 'contracts/figma-sync.json', scored: true },
+    { metric: 'Agent reliability', measures: 'Share of current eval answers that pass their task checklist.', page: 'AI/Evals · Health', command: 'pnpm eval:report', source: 'quality/dashboard.json', scored: true },
+    { metric: 'Rule compliance', measures: 'Share of eval answers free of each global mistake (doesn’t compile, invented props, raw colors…).', page: 'AI/Evals · Health', command: 'pnpm eval:report', source: 'quality/dashboard.json', scored: true },
+    { metric: 'Governance coverage', measures: 'Share of contracts with rationale, neverUseFor and governance boundaries.', page: 'Health', command: 'pnpm verify:governance', source: 'quality/dashboard.json', scored: true },
+    { metric: 'Accessibility', measures: 'Average per-component accessibility score: share of the automatic checks (keys, focus, axe, contrast, target size, reflow…) that pass.', page: 'Components/Accessibility', command: 'pnpm a11y', source: 'quality/accessibility.json', scored: true },
   ] },
   { title: 'Components', rows: [
-    { metric: 'Status (draft · beta · stable)', measures: 'Per component: contract, types, tokens, stories + axe, keyboard tests, AA contrast light and dark, reduced motion, eval — plus Figma.', page: 'Data/Status', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: true },
+    { metric: 'Status (draft · beta · stable)', measures: 'Per component: contract, types, tokens, stories + axe, keyboard tests, AA contrast light and dark, reduced motion, eval — plus Figma.', page: 'Components/Status', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: true },
     { metric: 'Code → Figma props match', measures: 'Props whose Figma property has the same name, type and order as in code (e.g. 240 of 252).', page: 'Each docs page (Code → Figma table)', command: 'pnpm docs:figma-map', source: '.ai/maps/figma-map.json', scored: false },
-    { metric: 'Uses · Used by · Impact', measures: 'Which components each one renders, and which ones a change can reach.', page: 'Data/Usage', command: 'pnpm docs:manifest', source: 'contracts/manifest.json', scored: false },
+    { metric: 'Uses · Used by · Impact', measures: 'Which components each one renders, and which ones a change can reach.', page: 'Components/Usage', command: 'pnpm docs:manifest', source: 'contracts/manifest.json', scored: false },
     { metric: 'Token usage', measures: 'Token references vs hardcoded colors and sizes in each component’s CSS.', page: '—', command: 'pnpm audit:token-usage', source: 'quality/token-audit.json', scored: false },
     { metric: 'Token exceptions', measures: 'Component tokens that skip the semantic layer, and why.', page: '—', command: 'pnpm docs:token-exceptions', source: '.ai/maps/component-token-exceptions.md', scored: false },
   ] },
   { title: 'AI agents', rows: [
-    { metric: 'Eval pass rate', measures: 'Share of agent answers to the eval prompts that pass every check of their task.', page: 'Data/Metrics', command: 'pnpm eval:run · pnpm eval:report', source: 'quality/dashboard.json', scored: true },
-    { metric: 'Context ladder · tokens per answer', measures: 'Pass rate and token cost of the same tasks with more or less Helix context (none → AGENTS.md → MCP).', page: 'Data/Metrics', command: 'pnpm quality snapshot', source: 'evals/ladder.json · rounds.json', scored: false },
-    { metric: 'Improvement rounds', measures: 'Each eval round compared with the one before it: better, worse or the same.', page: 'Data/Metrics', command: 'pnpm quality snapshot', source: 'quality/dashboard.json', scored: false },
-    { metric: 'AI readiness', measures: 'How readable Helix is for an agent (entry points, contracts, typed props, tokens, docs, guardrails) and how well agents use it.', page: 'Data/AI Readiness (hidden)', command: 'pnpm readiness', source: 'quality/ai-readiness.json', scored: false },
-    { metric: 'TTFW — time to first write', measures: 'Agent time from the request to the first file written while building a component. Lower = the system tells the agent what it needs sooner (Nathan Curtis).', page: 'Data/Agent speed', command: 'pnpm eval:speed', source: 'quality/agent-speed.json', scored: false },
-    { metric: 'Build time per component', measures: 'Agent time to build each component, code and Figma, with reads, writes, checks and Figma calls.', page: 'Data/Agent speed', command: 'pnpm eval:speed · eval:timeline --explain <Name>', source: 'quality/agent-speed.json', scored: false },
+    { metric: 'Eval pass rate', measures: 'Share of agent answers to the eval prompts that pass every check of their task.', page: 'AI/Evals', command: 'pnpm eval:run · pnpm eval:report', source: 'quality/dashboard.json', scored: true },
+    { metric: 'Context ladder · tokens per answer', measures: 'Pass rate and token cost of the same tasks with more or less Helix context (none → AGENTS.md → MCP).', page: 'AI/Evals', command: 'pnpm quality snapshot', source: 'evals/ladder.json · rounds.json', scored: false },
+    { metric: 'Improvement rounds', measures: 'Each eval round compared with the one before it: better, worse or the same.', page: 'AI/Evals', command: 'pnpm quality snapshot', source: 'quality/dashboard.json', scored: false },
+    { metric: 'AI readability', measures: 'How readable Helix is for an agent (entry points, contracts, typed props, tokens, docs, guardrails) and how well agents use it.', page: 'AI/Readability', command: 'pnpm readiness', source: 'quality/ai-readiness.json', scored: false },
+    { metric: 'TTFW — time to first write', measures: 'Agent time from the request to the first file written while building a component. Lower = the system tells the agent what it needs sooner (Nathan Curtis).', page: 'AI/Speed', command: 'pnpm eval:speed', source: 'quality/agent-speed.json', scored: false },
+    { metric: 'Build time per component', measures: 'Agent time to build each component, code and Figma, with reads, writes, checks and Figma calls.', page: 'AI/Speed', command: 'pnpm eval:speed · eval:timeline --explain <Name>', source: 'quality/agent-speed.json', scored: false },
     { metric: 'Hook catches', measures: 'What the guardrails stopped in real sessions: lint blocks, contracts not read, owner-gate asks, and whether the agent recovered.', page: '—', command: 'pnpm eval:traces', source: 'evals/traces/hooks/*.jsonl (local)', scored: false },
   ] },
   { title: 'Activity', rows: [
-    { metric: 'Commits per day', measures: 'Calendar of every commit, grouped by day.', page: 'Data/Metrics · Changelog', command: 'pnpm docs:changelog', source: '.ai/maps/changelog.json', scored: false },
-    { metric: 'Components and tokens', measures: 'How many components (by status) and tokens Helix has.', page: 'Data/Metrics', command: 'pnpm quality snapshot', source: 'quality/dashboard.json', scored: false },
+    { metric: 'Commits per day', measures: 'Calendar of every commit, grouped by day.', page: 'Health/Activity · Changelog', command: 'pnpm docs:changelog', source: '.ai/maps/changelog.json', scored: false },
+    { metric: 'Components and tokens', measures: 'How many components (by status) and tokens Helix has.', page: 'Health', command: 'pnpm quality snapshot', source: 'quality/dashboard.json', scored: false },
   ] },
 ];
 
@@ -80,13 +80,13 @@ function MetricsDashboard() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="All metrics"
+        title="Overview"
         description="Helix's numbers at a glance — the latest value of every metric, as cards. Scored metrics feed the health score; reports are shown but never scored. The Catalogue story lists how each one is measured."
       />
       <div style={grid(220)}>
         <Tile label="Health score" value={pct(snap.healthScore)} detail="Average of the six signals below" scored />
         <Tile label="Components" value={`${stable}/${snap.components.total}`} detail={`stable · ${snap.components.byStatus.beta ?? 0} beta · ${snap.components.byStatus.draft ?? 0} draft`} scored />
-        <Tile label="TTFW — median" value={mmss(median(codeTtfw))} detail={`Time to first write over ${codeTtfw.length} code builds (Data/Agent speed)`} scored={false} />
+        <Tile label="TTFW — median" value={mmss(median(codeTtfw))} detail={`Time to first write over ${codeTtfw.length} code builds (AI/Speed)`} scored={false} />
         <Tile label="Accessibility" value={`${accessibility.score}%`} detail={`${accessibility.meetsMinimum} components meet the minimum`} scored />
       </div>
       <Card header="Health score over time">
@@ -101,7 +101,7 @@ function MetricsDashboard() {
       <div style={grid(220)}>
         <Tile label="Figma" value={`${snap.figma.synced ?? 0}`} detail={`aligned · ${snap.figma.stale ?? 0} out of date · ${snap.figma.missing ?? 0} missing · ${snap.figma.exempt ?? 0} not required`} scored />
         <Tile label="Eval pass rate" value={pct(snap.evals.passRate)} detail={`${snap.evals.generations} current answers · ${snap.evals.promptsCovered} tasks`} scored />
-        <Tile label="AI readiness — readable" value={`${readiness.readable.score}`} detail={readiness.score === null ? 'Overall not rated yet: not enough eval answers' : `Overall ${readiness.score}`} scored={false} />
+        <Tile label="AI readability" value={`${readiness.readable.score}`} detail={readiness.score === null ? 'Overall not rated yet: not enough eval answers' : `Overall ${readiness.score}`} scored={false} />
         <Tile label="Tokens" value={`${snap.tokens.defined}`} detail={`${tokenAudit.totals.hardcodedColors} hardcoded colors · ${tokenAudit.totals.hardcodedDimensions} hardcoded sizes in component CSS`} scored={false} />
       </div>
       <span style={small}>Snapshot of {new Date(snap.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} — refresh with <code>pnpm quality snapshot</code>.</span>
@@ -113,7 +113,7 @@ function AllMetricsPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="All metrics — catalogue"
+        title="Overview — catalogue"
         description="Every number Helix measures about itself: what it means, which page shows it and the command that refreshes it. Scored metrics feed the health score; the rest are reports — a person’s review never counts in a score."
       />
       {GROUPS.map(group => (
@@ -151,7 +151,7 @@ function AllMetricsPage() {
   );
 }
 
-const meta: Meta = { title: 'Data/All metrics', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Metrics/Overview', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 

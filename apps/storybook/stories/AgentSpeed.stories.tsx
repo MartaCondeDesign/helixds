@@ -48,7 +48,7 @@ function AgentSpeedPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="Agent speed"
+        title="Speed"
         description="How long an AI agent takes to build a Helix component, measured from its own session. TTFW — time to first write — is the key number: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
@@ -124,7 +124,7 @@ function AgentSpeedPage() {
   );
 }
 
-const meta: Meta = { title: 'Data/Agent speed', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Metrics/AI/Speed', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 
@@ -136,8 +136,8 @@ function TimelineView() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Agent speed — timeline"
-        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (TTFW), every write, check and Figma call. Hover a marker for the file or command. Refresh with pnpm eval:speed."
+        title="Speed — timeline"
+        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (TTFW), every write, check and Figma call. Black and white: each kind of read has its own shape, a passed check is an outlined pill and a failed one solid. Hover a marker for the file or command. Refresh with pnpm eval:speed."
       />
       <iframe
         title="Agent session timeline"

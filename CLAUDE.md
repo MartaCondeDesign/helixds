@@ -274,9 +274,9 @@ pnpm eval:timeline          where agent time goes, from the Claude Code transcri
                             first write) is the key speed metric (ADR-020). --match helix --components: one row per
                             component build · --explain <Name>: why one build was slow
 pnpm eval:speed             record those builds (TTFW, agent time, reads, writes, checks, Figma calls) in
-                            quality/agent-speed.json + quality/agent-timeline.html (prompt text left out) — Storybook's Data/Agent speed
-                            page, Dashboard and Timeline stories; run it on the machine that built
-                            the component (transcripts are local). Data/All metrics lists every metric Helix measures
+                            quality/agent-speed.json + quality/agent-timeline.html (black and white, prompt text left out) — Storybook's
+                            Metrics/AI/Speed, Dashboard and Timeline stories; run it on the machine that built
+                            the component (transcripts are local). Metrics/Overview lists every metric Helix measures
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
@@ -392,6 +392,12 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
   caught — see `contracts/figma-sync.json`'s `contractDiscoveredLate2026-08-24` note for the full story.
 
 ## Storybook
+
+**Metrics section** (owner's structure 2026-12-15) — every page about Helix's own numbers lives under `Metrics/`, read from
+the general picture down: **Overview** (Dashboard of cards · Catalogue of every metric) · **Health** (Score, Activity) ·
+**Components** (Status, Usage, Accessibility) · **AI** (Evals, Readability, Speed — Dashboard and a black-and-white Timeline).
+A new metric goes into one of those groups and into Overview's catalogue (`AllMetrics.stories.tsx`); the order is
+`storySort`'s `metrics` list in `.storybook/preview.tsx`.
 
 Stories live co-located with components in `packages/core/src/components/`. Pattern stories in `apps/storybook/stories/`.
 Dev server: `pnpm --filter @helixds/storybook dev` (http://localhost:6006).

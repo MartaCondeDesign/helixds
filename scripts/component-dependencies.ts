@@ -186,7 +186,7 @@ export function computeDependencies(root: string, components: { name: string; ca
     const title = source.text.match(/title:\s*'([^']+)'/)?.[1];
     if (!title) continue;
     const kind = title.startsWith('Pages/') ? 'page' : title.startsWith('Patterns') ? 'pattern' : null;
-    if (!kind) continue; // Data/, Changelog, Getting Started… are docs pages, not compositions.
+    if (!kind) continue; // Metrics/, Changelog, Getting Started… are docs pages, not compositions.
     for (const [owner, count] of used) {
       compositions.get(owner)!.push({ story: path.relative(root, full), title, kind, count });
     }

@@ -7,7 +7,7 @@ import { StoryHeader } from './_shared/StoryHeader';
 import stability from '../../../contracts/stability.json';
 
 const meta: Meta = {
-  title: 'Data/Status',
+  title: 'Metrics/Components/Status',
   parameters: {
     layout: 'padded',
     docs: {
