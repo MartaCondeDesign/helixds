@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut (latest commit)
-- 2026-12-15 — tokens: chart series descriptions point at Metrics/Components/Usage ([`0bda989`](https://github.com/MartaCondeDesign/helixds/commit/0bda989))
+- 2026-12-15 — Token descriptions point at Metrics/Components/Usage · speed metrics count clean time only (#56) ([#56](https://github.com/MartaCondeDesign/helixds/pull/56))
+  - tokens: chart series descriptions point at Metrics/Components/Usage
+  - Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut
 - 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helixds/commit/7b267fc))
   - Metrics section: reorganize Data into Overview, Health, Components and AI; black-and-white timeline
 - 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helixds/commit/b04645a))
