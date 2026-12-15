@@ -101,7 +101,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Alert: stable — in Figma and aligned with code (audit passed light/dark) (latest commit)
+- 2026-12-15 — eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma) (latest commit)
+- 2026-12-15 — Alert: stable — in Figma and aligned with code (audit passed light/dark) ([`98f3246`](https://github.com/MartaCondeDesign/helixds/commit/98f3246))
 - 2026-12-15 — Alert in Figma: expected styles, snapshot, story order ([`5ea16f8`](https://github.com/MartaCondeDesign/helixds/commit/5ea16f8))
 - 2026-12-15 — Allow the Figma MCP tools without a prompt in every session (owner's choice) ([`21d7d95`](https://github.com/MartaCondeDesign/helixds/commit/21d7d95))
 - 2026-12-15 — Dark status tints at .900 for every component, same in code and Figma ([`3361c4a`](https://github.com/MartaCondeDesign/helixds/commit/3361c4a))

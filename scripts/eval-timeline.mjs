@@ -97,7 +97,7 @@ const pathsIn = cmd => cmd.match(/[\w@~.\/-]+\.(?:md|json|tsx?|css|mjs|jsx?|txt|
 /** One tool call → { kind: read|write|check|figma|other, sub, target } */
 export function classify(name, input = {}) {
   const path = String(input.file_path ?? input.path ?? input.notebook_path ?? input.filePath ?? '');
-  if (/figma/i.test(name)) return { kind: 'figma', sub: /use_figma|send_code|generate/i.test(name) ? 'fg' : /screenshot/i.test(name) ? 'sh' : 'fr', target: name };
+  if (/figma/i.test(name)) return { kind: 'figma', sub: /use_figma|send_code|generate/i.test(name) ? 'fg' : /screenshot/i.test(name) ? 'sh' : 'fr', target: `${name} ${input.description ?? ''}`.trim() };
   if (/helix_get_contract|helix_list_components/.test(name)) return { kind: 'read', sub: 'specs', target: name };
   if (/helix_search_tokens/.test(name)) return { kind: 'read', sub: 'tokens', target: name };
   if (/helix_get_pattern|helix_get_archetype/.test(name)) return { kind: 'read', sub: 'refs', target: name };
@@ -142,7 +142,7 @@ export function parseTranscript(text) {
       const results = content.filter(b => b.type === 'tool_result');
       if (!results.length && !m.isSidechain && !m.isMeta && m.origin?.kind !== 'task-notification') {
         const txt = String(content.find(b => b.type === 'text')?.text ?? '');
-        if (txt && !txt.startsWith('<')) prompts.push({ t, text: txt.slice(0, 140) });
+        if (txt && !txt.startsWith('<') && !txt.startsWith('This session is being continued')) prompts.push({ t, text: txt.slice(0, 140) });
       }
       for (const b of results) {
         const u = open.get(b.tool_use_id);
@@ -237,6 +237,24 @@ function createdIn(turn) {
 const explainName = turn => turn.events.map(e => e.kind === 'write' && componentOf(e.target)).find(c => c && c.toLowerCase() === String(explain).toLowerCase());
 const touches = (turn, name) => turn.events.some(e => e.kind === 'write' && componentOf(e.target) === name);
 
+// Figma work for a component (the last step of a build: .ai/skills/components-to-figma.md). A turn counts when it runs
+// Figma calls and either measures the component (`pnpm figma:expected <Name>`, .ai/figma-expected/<Name>.json) or
+// names it in those calls' descriptions; the component named most wins (a call that inspects Toast to copy its
+// conventions doesn't make Alert's Figma turn Toast's).
+const KNOWN = existsSync(join(repo, 'contracts/components')) ? readdirSync(join(repo, 'contracts/components')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) : [];
+export function figmaComponent(turn) {
+  // only calls that worked: a turn whose one Figma call was refused (no access yet) didn't do Figma work
+  const calls = turn.events.filter(e => e.kind === 'figma' && e.ok);
+  if (!calls.length) return null;
+  for (const e of turn.events) {
+    const m = String(e.target).match(/figma:expected\s+([A-Z]\w+)|\.ai\/figma-expected\/([A-Z]\w+)\.json/);
+    if (m) return m[1] ?? m[2];
+  }
+  const votes = new Map();
+  for (const e of calls) for (const n of KNOWN) if (new RegExp(`\\b${n}\\b`).test(e.target)) votes.set(n, (votes.get(n) ?? 0) + 1);
+  return [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
 function componentBuilds(id, turns) {
   const rows = [];
   // With --explain <Name>, a run of turns that only edits an existing component counts too (it may have been
@@ -258,6 +276,22 @@ function componentBuilds(id, turns) {
       });
     }
   });
+  // The Figma step, as its own row (phase 'figma'): consecutive turns doing Figma work for the same component. A turn
+  // with no Figma call in between (a question, a status reply) doesn't end it if the next one goes on with it.
+  const fig = turns.map(figmaComponent);
+  for (let i = 0; i < turns.length; i++) {
+    const name = fig[i];
+    if (!name || (i > 0 && fig[i - 1] === name)) continue;
+    const run = [turns[i]];
+    let j = i + 1;
+    while (j < turns.length && (fig[j] === name || (!fig[j] && fig[j + 1] === name))) run.push(turns[j++]);
+    i = j - 1;
+    rows.push({
+      id, kind: 'build', phase: 'figma', name, created: false, turn: run[0].turn, turnTo: run.at(-1).turn, turns: turns[0].turns,
+      events: run.flatMap(r => r.events), gaps: run.flatMap(r => r.gaps), prompts: run.flatMap(r => r.prompts),
+      start: run[0].start, end: Math.max(...run.map(r => r.end)),
+    });
+  }
   return rows;
 }
 
@@ -271,7 +305,7 @@ function collect() {
     const candidates = onlyComponents ? componentBuilds(id, turns) : turns;
     for (const t of candidates) {
       // resumed / forked transcripts repeat earlier turns: keep the copy with the most events
-      const key = `${t.name ?? ''}|${t.start}|${t.prompts[0]?.text}`;
+      const key = `${t.name ?? ''}|${t.phase ?? ''}|${t.start}|${t.prompts[0]?.text}`;
       const prev = rows.get(key);
       if (!prev || t.events.length > prev.events.length) rows.set(key, t);
     }
@@ -543,7 +577,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       by.set('Drafting file content (before each write)', r.gaps.filter(g => g.draft).reduce((a, g) => a + x(g.end) - x(g.t), 0));
       by.set('Thinking (no tool running)', r.gaps.filter(g => !g.draft).reduce((a, g) => a + x(g.end) - x(g.t), 0));
       const bar = ms => '█'.repeat(Math.round(ms / total * 40));
-      console.log(`\n${r.name} ${r.created ? '(created)' : '(edited — created elsewhere)'} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
+      console.log(`\n${r.name} ${r.phase === 'figma' ? '(in Figma)' : r.created ? '(created)' : '(edited — created elsewhere)'} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
       console.log(`  Agent time ${mmss(total)} · first write at ${mmss(s.ttfw)} · ${s.readsBeforeWrite} reads before it · ${s.writes} writes · ${s.checks} checks, ${s.errors} failed\n`);
       console.log('  Where the time went  (calls that run in parallel overlap, so it can add up to more than 100%)');
       for (const [k, v] of [...by].sort((a, b) => b[1] - a[1])) if (v > 1000) console.log(`   ${mmss(v).padStart(6)}  ${String(Math.round(v / total * 100)).padStart(3)}%  ${bar(v).padEnd(40)} ${k}`);
@@ -560,13 +594,13 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       if (r.prompts.length > 1) { console.log('\n  Your prompts during the build'); for (const p of r.prompts) console.log(`   ${mmss(x(p.t)).padStart(6)}  ${p.text.replace(/\s+/g, ' ').slice(0, 110)}`); }
     }
   } else if (args.includes('--json')) {
-    console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));
+    console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, ...(r.phase ? { phase: r.phase } : {}), started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));
   } else {
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(rows));
     for (const r of rows) {
       const s = summarize(r);
-      console.log(`${r.kind === 'subagent' ? '  ' : ''}${r.name} — TTFW ${mmss(s.ttfw)} · response ${mmss(s.response)} · ${s.readsBeforeWrite} reads before first write · ${s.writes} writes · ${s.errors} errors`);
+      console.log(`${r.kind === 'subagent' ? '  ' : ''}${r.name}${r.phase === 'figma' ? ' (Figma)' : ''} — TTFW ${mmss(s.ttfw)} · response ${mmss(s.response)} · ${s.readsBeforeWrite} reads before first write · ${s.writes} writes · ${s.errors} errors`);
       if (debug && s.unclassified.length) console.log(`   not classified: ${s.unclassified.map(([k, n]) => `${k} ×${n}`).join(' · ')}`);
     }
     console.log(`\n→ ${out}`);
