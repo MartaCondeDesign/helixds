@@ -11,6 +11,7 @@ coverage/
 evals/outputs/
 # Live traces the Claude Code hooks record on this machine (scripts/hook-trace.mjs) — summarize with pnpm eval:traces
 evals/traces/hooks/
+evals/traces/timeline/
 quality/reports/
 apps/storybook/.test-results/
 
