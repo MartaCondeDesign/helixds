@@ -17,7 +17,13 @@ const hdr = hasGroups ? 2 : 1;
 const R = []; for (const l of L.filter(l => l.c === 0 && l.r >= hdr).sort((a, b) => a.r - b.r)) { const props = parse(l.s); const label = show(props) || '—'; if (!R.some(r => r.label === label)) R.push({ label, props }); }
 const groupL = L.filter(l => hasGroups && l.r === 0 && l.c > 0).sort((a, b) => a.c - b.c);
 const C = L.filter(l => l.r === hdr - 1 && l.c > 0).sort((a, b) => a.c - b.c).map(l => { const g = groupL.find(g => l.c >= g.c && l.c < g.c + g.span); return { label: show(parse(l.s)), props: { ...(g ? parse(g.s) : {}), ...parse(l.s) } }; });
-const G = groupL.map(g => [show(parse(g.s)), g.span]);
+let G = groupL.map(g => [show(parse(g.s)), g.span]);
+// a group made only of a dropped axis (Switch's hideLabel=false / true) leaves empty, repeated groups: merge them —
+// keep each column once and drop the group header when no group label is left
+if (G.length && G.every(([l]) => !l)) {
+  const seen = new Set(); for (let i = C.length - 1; i >= 0; i--) { const k = JSON.stringify(C[i].props); if (seen.has(k)) C.splice(i, 1); else seen.add(k); }
+  G = [];
+}
 const base = Object.fromEntries(Object.entries(set0.defaultVariant.variantProperties).filter(([k]) => !CONFIG0.drop.includes(k)));
 const CONFIG = { setId: CONFIG0.setId, rows: R, cols: C, groups: G, base };
 // ── propstar.js drawing code ──

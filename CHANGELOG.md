@@ -9,6 +9,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
+- 2026-12-15 — propstar-rebuild: merge columns left repeated when a dropped axis was the group (Switch) (latest commit)
 - 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
@@ -101,7 +102,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a (latest commit)
+- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a ([`bfbcca1`](https://github.com/MartaCondeDesign/helixds/commit/bfbcca1))
 - 2026-12-15 — Form fields: Figma audit recorded (label. BOOLEAN), all 6 stable ([`f1d03ed`](https://github.com/MartaCondeDesign/helixds/commit/f1d03ed))
 - 2026-12-15 — Form fields in Figma: snapshot with label., Storybook order, SearchInput maps to label.=false ([`bb62ba2`](https://github.com/MartaCondeDesign/helixds/commit/bb62ba2))
 - 2026-12-15 — Update CHANGELOG.md for #51 ([`903e1b1`](https://github.com/MartaCondeDesign/helixds/commit/903e1b1))
