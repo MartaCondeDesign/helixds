@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Badge, Card, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import dashboard from '../../../quality/dashboard.json';
+import history from '../../../quality/history.json';
+import accessibility from '../../../quality/accessibility.json';
+import readiness from '../../../quality/ai-readiness.json';
+import tokenAudit from '../../../quality/token-audit.json';
+import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 
 // Every number Helix measures about itself, where it shows and how to refresh it. Only automatic checks are scored
@@ -39,11 +45,75 @@ const GROUPS: Group[] = [
   ] },
 ];
 
-function AllMetricsPage() {
+// ── Dashboard: the same metrics as cards, with their latest value ─────────────────────────────────────────────
+type Snapshot = { generatedAt: string; healthScore: number | null; healthScoreBreakdown: Record<string, number | null>; components: { total: number; byStatus: Record<string, number> }; figma: Record<string, number>; tokens: { defined: number }; evals: { generations: number; passRate: number | null; promptsCovered: number } };
+type HistoryPoint = { date: string; score: number | null; components?: Record<string, number> };
+type Speed = { builds: Array<{ phase: string; ttfwSec: number | null; activeSec: number }> };
+const snap = dashboard as unknown as Snapshot;
+const hist = history as unknown as HistoryPoint[];
+const speed = rawSpeed as unknown as Speed;
+const pct = (v: number | null | undefined) => v === null || v === undefined ? '—' : `${Math.round(v * 100)}%`;
+const mmss = (sec: number | null) => sec === null ? '—' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
+const codeTtfw = speed.builds.filter(b => b.phase === 'code' && b.ttfwSec !== null).map(b => b.ttfwSec as number);
+const SIGNALS: Array<[string, string]> = [['componentReadiness', 'Component readiness'], ['figmaAlignment', 'Figma alignment'], ['agentReliability', 'Agent reliability'], ['ruleCompliance', 'Rule compliance'], ['governanceCoverage', 'Governance coverage'], ['accessibility', 'Accessibility']];
+const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
+const grid = (min: number) => ({ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: 'var(--helix-spacing-m)' });
+
+function Tile({ label, value, detail, scored, size = 'xl' }: { label: string; value: string; detail: string; scored: boolean; size?: 'xl' | 'l' }) {
+  return (
+    <Card>
+      <div style={{ display: 'grid', gap: 'var(--helix-spacing-2xs)' }}>
+        <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
+          <span style={{ color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{label}</span>
+          <Badge size="xs" variant={scored ? 'success' : 'neutral'} label={scored ? 'Scored' : 'Report'} />
+        </span>
+        <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: `var(--helix-textStyle-heading-${size}-bold-fontSize)` }}>{value}</strong>
+        <span style={small}>{detail}</span>
+      </div>
+    </Card>
+  );
+}
+
+function MetricsDashboard() {
+  const stable = snap.components.byStatus.stable ?? 0;
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="All metrics"
+        description="Helix's numbers at a glance — the latest value of every metric, as cards. Scored metrics feed the health score; reports are shown but never scored. The Catalogue story lists how each one is measured."
+      />
+      <div style={grid(220)}>
+        <Tile label="Health score" value={pct(snap.healthScore)} detail="Average of the six signals below" scored />
+        <Tile label="Components" value={`${stable}/${snap.components.total}`} detail={`stable · ${snap.components.byStatus.beta ?? 0} beta · ${snap.components.byStatus.draft ?? 0} draft`} scored />
+        <Tile label="TTFW — median" value={mmss(median(codeTtfw))} detail={`Time to first write over ${codeTtfw.length} code builds (Data/Agent speed)`} scored={false} />
+        <Tile label="Accessibility" value={`${accessibility.score}%`} detail={`${accessibility.meetsMinimum} components meet the minimum`} scored />
+      </div>
+      <Card header="Health score over time">
+        <Chart variant="area" label="Design-system health score" description="Each point is a quality snapshot (pnpm quality snapshot)." categories={hist.map(h => h.date)} series={[{ name: 'Health score (%)', data: hist.map(h => h.score === null ? null : Math.round(h.score * 100)) }]} />
+      </Card>
+      <div style={grid(170)}>
+        {SIGNALS.map(([key, label]) => <Tile key={key} size="l" label={label} value={pct(snap.healthScoreBreakdown[key])} detail="Health signal" scored />)}
+      </div>
+      <Card header="Components by status">
+        <Chart variant="stacked-bar" label="Components by status" description="How many components were draft, beta and stable at each snapshot." categories={hist.map(h => h.date)} series={['stable', 'beta', 'draft'].map(k => ({ name: k, data: hist.map(h => h.components?.[k] ?? 0) }))} />
+      </Card>
+      <div style={grid(220)}>
+        <Tile label="Figma" value={`${snap.figma.synced ?? 0}`} detail={`aligned · ${snap.figma.stale ?? 0} out of date · ${snap.figma.missing ?? 0} missing · ${snap.figma.exempt ?? 0} not required`} scored />
+        <Tile label="Eval pass rate" value={pct(snap.evals.passRate)} detail={`${snap.evals.generations} current answers · ${snap.evals.promptsCovered} tasks`} scored />
+        <Tile label="AI readiness — readable" value={`${readiness.readable.score}`} detail={readiness.score === null ? 'Overall not rated yet: not enough eval answers' : `Overall ${readiness.score}`} scored={false} />
+        <Tile label="Tokens" value={`${snap.tokens.defined}`} detail={`${tokenAudit.totals.hardcodedColors} hardcoded colors · ${tokenAudit.totals.hardcodedDimensions} hardcoded sizes in component CSS`} scored={false} />
+      </div>
+      <span style={small}>Snapshot of {new Date(snap.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} — refresh with <code>pnpm quality snapshot</code>.</span>
+    </div>
+  );
+}
+
+function AllMetricsPage() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
+      <StoryHeader
+        title="All metrics — catalogue"
         description="Every number Helix measures about itself: what it means, which page shows it and the command that refreshes it. Scored metrics feed the health score; the rest are reports — a person’s review never counts in a score."
       />
       {GROUPS.map(group => (
@@ -85,4 +155,5 @@ const meta: Meta = { title: 'Data/All metrics', parameters: { layout: 'padded' }
 export default meta;
 type Story = StoryObj;
 
-export const Overview: Story = { render: () => <AllMetricsPage /> };
+export const Dashboard: Story = { render: () => <MetricsDashboard /> };
+export const Catalogue: Story = { render: () => <AllMetricsPage /> };
