@@ -52,13 +52,16 @@ const preview: Preview = {
       // so it must stay self-contained plain JavaScript (no outside references, no TS annotations).
       // @ts-expect-error -- untyped on purpose: Storybook evaluates this source as plain JS when indexing
       storySort: (a, b) => {
-        const sections = ['Getting Started', 'Data', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
+        const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
+        // Metrics reads from the general picture down to the detail (owner 2026-12-15): Overview, Health, Components, AI.
+        const metrics = ['Metrics/Overview', 'Metrics/Health', 'Metrics/Components/Status', 'Metrics/Components/Usage', 'Metrics/Components/Accessibility', 'Metrics/AI/Evals', 'Metrics/AI/Readability', 'Metrics/AI/Speed'];
         const section = a.title.split('/')[0];
         const ia = sections.indexOf(section);
         const ib = sections.indexOf(b.title.split('/')[0]);
         const ra = ia === -1 ? sections.length : ia;
         const rb = ib === -1 ? sections.length : ib;
         if (ra !== rb) return ra - rb;
+        if (section === 'Metrics') { const ma = metrics.indexOf(a.title), mb = metrics.indexOf(b.title); if (ma !== mb) return (ma === -1 ? 99 : ma) - (mb === -1 ? 99 : mb); return 0; }
         if (a.title === b.title || (section !== 'Components' && section !== 'Layout')) return 0;
         return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
       },

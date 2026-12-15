@@ -7,7 +7,7 @@ import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
 
 const meta: Meta = {
-  title: 'Data/Usage',
+  title: 'Metrics/Components/Usage',
   parameters: { layout: 'padded' },
 };
 // Overview (the table) and Graph (one component at a time, drawn) read the same manifest data.
@@ -274,7 +274,7 @@ function groupsFor(r: Row): { left: Group[]; right: Group[] } {
   };
 }
 
-const graphHref = (name: string) => `/?path=/story/data-usage--graph&args=component:${name}`;
+const graphHref = (name: string) => `/?path=/story/metrics-components-usage--graph&args=component:${name}`;
 
 const CHIP_STYLE: React.CSSProperties = {
   display: 'inline-flex',
