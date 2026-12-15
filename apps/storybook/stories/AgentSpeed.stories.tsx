@@ -1,0 +1,128 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import rawSpeed from '../../../quality/agent-speed.json';
+import { StoryHeader } from './_shared/StoryHeader';
+
+// One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
+// --record). Times are agent time: waits for the person longer than 60 s are cut.
+type Build = {
+  key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
+  ttfwSec: number; activeSec: number; readsBeforeWrite: number; writes: number; checks: number; errors: number; figmaCalls: number;
+};
+const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
+const builds = speed.builds;
+const code = builds.filter(b => b.phase === 'code');
+const figma = builds.filter(b => b.phase === 'figma');
+
+const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+const minutes = (sec: number) => Math.round(sec / 6) / 10;
+const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
+const orDash = (sec: number | null) => sec === null ? '—' : mmss(sec);
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const when = (iso: string) => `${day(iso)} ${iso.slice(11, 16)}`;
+
+const first = code[0]; const last = code.at(-1);
+const trend = first && last && first !== last ? last.ttfwSec - first.ttfwSec : null;
+
+// Total agent time per component, code and Figma side by side.
+const names = [...new Set(builds.map(b => b.name))];
+const total = (name: string, phase: Build['phase']) => builds.filter(b => b.name === name && b.phase === phase).reduce((a, b) => a + b.activeSec, 0);
+
+const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
+
+function Metric({ label, value, detail }: { label: string; value: string; detail: string }) {
+  return (
+    <Card>
+      <div style={{ display: 'grid', gap: 'var(--helix-spacing-2xs)' }}>
+        <span style={{ color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{label}</span>
+        <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
+        <span style={small}>{detail}</span>
+      </div>
+    </Card>
+  );
+}
+
+function AgentSpeedPage() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
+      <StoryHeader
+        title="Agent speed"
+        description="How long an AI agent takes to build a Helix component, measured from its own session. TTFW — time to first write — is the key number: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
+      />
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
+        <Metric label="TTFW — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
+        <Metric label="TTFW — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
+        <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
+        <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
+      </div>
+
+      <Card header="Time to first write, build after build">
+        <Chart
+          variant="line"
+          label="Time to first write per build (minutes)"
+          description="Each point is one code build of a component, oldest first. Lower is better: the agent found what it needed sooner."
+          categories={code.map(b => `${b.name} · ${when(b.started)}`)}
+          series={[{ name: 'TTFW (min)', data: code.map(b => minutes(b.ttfwSec)) }]}
+        />
+      </Card>
+
+      <Card header="Time per component — code and Figma">
+        <Chart
+          variant="stacked-bar"
+          label="Agent minutes per component, code and Figma"
+          description="Every recorded session of each component added up. Figma counts building the component set and later updates (tables, fixes)."
+          categories={names}
+          series={[{ name: 'Code', data: names.map(n => minutes(total(n, 'code'))) }, { name: 'Figma', data: names.map(n => minutes(total(n, 'figma'))) }]}
+        />
+      </Card>
+
+      <Card header="Every recorded session" padding="none">
+        <Table>
+          <TableHead>
+            <tr data-helix-part="table-row">
+              <TableHeaderCell>Component</TableHeaderCell>
+              <TableHeaderCell>Where</TableHeaderCell>
+              <TableHeaderCell>When</TableHeaderCell>
+              <TableHeaderCell>TTFW</TableHeaderCell>
+              <TableHeaderCell>Agent time</TableHeaderCell>
+              <TableHeaderCell>Reads before writing</TableHeaderCell>
+              <TableHeaderCell>Writes</TableHeaderCell>
+              <TableHeaderCell>Checks</TableHeaderCell>
+              <TableHeaderCell>Errors</TableHeaderCell>
+              <TableHeaderCell>Figma calls</TableHeaderCell>
+            </tr>
+          </TableHead>
+          <tbody data-helix-part="table-body">
+            {[...builds].reverse().map(b => (
+              <tr key={b.key} data-helix-part="table-row">
+                <TableCell><strong>{b.name}</strong></TableCell>
+                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
+                <TableCell>{when(b.started)}</TableCell>
+                <TableCell>{mmss(b.ttfwSec)}</TableCell>
+                <TableCell>{mmss(b.activeSec)}</TableCell>
+                <TableCell>{b.readsBeforeWrite}</TableCell>
+                <TableCell>{b.writes}</TableCell>
+                <TableCell>{b.checks}</TableCell>
+                <TableCell>{b.errors}</TableCell>
+                <TableCell>{b.figmaCalls}</TableCell>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Card>
+
+      <span style={small}>
+        {builds.length} sessions recorded · last updated {when(speed.updated)}. Transcripts stay on the machine where the agent ran,
+        so run <code>pnpm eval:speed</code> there after building a component; earlier builds stay in <code>quality/agent-speed.json</code>.
+        One build in detail: <code>pnpm eval:timeline --match helix --explain &lt;Name&gt;</code>.
+      </span>
+    </div>
+  );
+}
+
+const meta: Meta = { title: 'Data/Agent speed', parameters: { layout: 'padded' } };
+export default meta;
+type Story = StoryObj;
+
+export const Overview: Story = { render: () => <AgentSpeedPage /> };

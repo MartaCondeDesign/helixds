@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Version Packages (#49) ([#49](https://github.com/MartaCondeDesign/helixds/pull/49))
+- 2026-12-15 — Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53) ([#53](https://github.com/MartaCondeDesign/helixds/pull/53))
+  - Storybook: Data/Agent speed (TTFW and build time per component) and Data/All metrics; pnpm eval:speed records builds
+- 2026-12-15 — Version Packages (#49) ([`2c04458`](https://github.com/MartaCondeDesign/helixds/commit/2c04458))
   - Version Packages
 - 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([`b325ea5`](https://github.com/MartaCondeDesign/helixds/commit/b325ea5))
   - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
