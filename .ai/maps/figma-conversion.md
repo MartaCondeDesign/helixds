@@ -171,8 +171,11 @@ and proposes a value for each, never fills it alone.
 - **Booleans are toggled in the panel**, never expanded into extra variants or table columns.
 - **Propstar table:** rows = the main look axis (`checked`, `variant`…), columns = the other axes grouped
   (`invalid: false` × state · `invalid: true` × state · `disabled: true`).
-  Its labels show the `variant` axis by value alone (`neutral`, not `variant=neutral`) and every other axis
-  as `prop=value` (`state=hover`) — owner 2026-12-15, `scripts/figma/propstar.js` writes them that way.
+  Headers are grouped (owner 2026-12-15): each axis is its property name in bold with a bracket over its values —
+  column axes read horizontally, row axes vertically (the name rotated 90°), nested from the axis that changes least
+  inwards (`checked ⎴ false / true`, inside each `size ⎴ s / m`). A flag drawn only at state=default (`disabled`,
+  `isLoading`, `indeterminate`) is its own group beside `state` (`state ⎴ default hover focus` · `disabled ⎴ true`).
+  `scripts/figma/propstar.js` draws it; `propstar-rebuild.js` redraws the table on the page; the audit checks it.
   The variant names themselves keep `variant=neutral, state=default` (Figma needs the property name).
 
 ## Code-only components
