@@ -101,7 +101,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Figma property changes: ask the owner once per batch, then run (latest commit)
+- 2026-12-15 — Merge branch 'claude/inspiring-pascal-lkw33a' of https://github.com/MartaCondeDesign/helixds into claude/inspiring-pascal-lkw33a (latest commit)
+- 2026-12-15 — Figma property changes: ask the owner once per batch, then run ([`20f88f7`](https://github.com/MartaCondeDesign/helixds/commit/20f88f7))
+- 2026-12-15 — Update CHANGELOG.md for #51 ([`b8c09eb`](https://github.com/MartaCondeDesign/helixds/commit/b8c09eb))
 - 2026-12-15 — Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone ([`9af523f`](https://github.com/MartaCondeDesign/helixds/commit/9af523f))
 - 2026-12-15 — eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma) ([`36a84c0`](https://github.com/MartaCondeDesign/helixds/commit/36a84c0))
 - 2026-12-15 — Alert: stable — in Figma and aligned with code (audit passed light/dark) ([`98f3246`](https://github.com/MartaCondeDesign/helixds/commit/98f3246))
