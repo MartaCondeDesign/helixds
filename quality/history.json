@@ -113,18 +113,18 @@
   },
   {
     "date": "2026-12-15",
-    "score": 0.9885339885339886,
+    "score": 1,
     "evalPassRate": null,
     "tokens": 871,
     "components": {
       "draft": 0,
-      "beta": 1,
-      "stable": 36
+      "beta": 0,
+      "stable": 37
     },
     "figma": {
-      "synced": 32,
+      "synced": 33,
       "stale": 0,
-      "missing": 1,
+      "missing": 0,
       "exempt": 4
     }
   }

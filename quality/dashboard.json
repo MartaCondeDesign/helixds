@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-15T15:30:29.766Z",
+  "generatedAt": "2026-12-15T17:07:01.366Z",
   "sources": {
-    "stabilityGeneratedAt": "2026-12-15T15:30:07.224Z",
+    "stabilityGeneratedAt": "2026-12-15T17:06:57.393Z",
     "evalRuns": 0,
     "lastEvalRunAt": null,
     "weeklyEvalRuns": 0,
@@ -12,8 +12,8 @@
     "total": 37,
     "byStatus": {
       "draft": 0,
-      "beta": 1,
-      "stable": 36
+      "beta": 0,
+      "stable": 37
     },
     "failedCriteria": [
       {
@@ -59,9 +59,9 @@
     ]
   },
   "figma": {
-    "synced": 32,
+    "synced": 33,
     "stale": 0,
-    "missing": 1,
+    "missing": 0,
     "exempt": 4
   },
   "tokens": {
@@ -642,10 +642,10 @@
     "rate": 1,
     "incomplete": []
   },
-  "healthScore": 0.9885339885339886,
+  "healthScore": 1,
   "healthScoreBreakdown": {
-    "componentReadiness": 0.972972972972973,
-    "figmaAlignment": 0.9696969696969697,
+    "componentReadiness": 1,
+    "figmaAlignment": 1,
     "agentReliability": null,
     "ruleCompliance": 1,
     "governanceCoverage": 1,
