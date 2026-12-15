@@ -63,7 +63,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
           {description && <span data-helix-part="alert-description">{description}</span>}
           {primaryActionLabel && (
             <span data-helix-part="alert-action">
-              <Button variant="secondary" size="s" onClick={onPrimaryAction}>
+              <Button variant="secondary" size="s" onClick={() => onPrimaryAction?.()}>
                 {primaryActionLabel}
               </Button>
             </span>
@@ -73,7 +73,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
             spreading props (same as Toast's and Modal's close button). */}
         {dismissible && (
           <span data-helix-part="alert-close">
-            <IconButton icon={IconX} label="Dismiss" size="s" variant="ghost" onClick={onDismiss} />
+            <IconButton icon={IconX} label="Dismiss" size="s" variant="ghost" onClick={() => onDismiss?.()} />
           </span>
         )}
       </div>

@@ -5,7 +5,7 @@
 All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed
 split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.
 
-## [0.2.0] — unreleased
+## [0.2.1] — unreleased
 
 ### ⚠️ Breaking changes
 
@@ -99,8 +99,18 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53) ([#53](https://github.com/MartaCondeDesign/helixds/pull/53))
-  - Storybook: Data/Agent speed (TTFW and build time per component) and Data/All metrics; pnpm eval:speed records builds
+- 2026-12-15 — Merge remote-tracking branch 'origin/main' into claude/agent-speed-metrics-1797369544 (latest commit)
+- 2026-12-15 — Version Packages (#49) ([`2c04458`](https://github.com/MartaCondeDesign/helixds/commit/2c04458))
+  - Version Packages
+- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([`b325ea5`](https://github.com/MartaCondeDesign/helixds/commit/b325ea5))
+  - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
+- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helixds/commit/a3637e3))
+  - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
+  - Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height
+  - Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI
+  - Changeset: Alert build fix (patch)
+- 2026-12-15 — Update CHANGELOG.md for #53 ([`7abd97d`](https://github.com/MartaCondeDesign/helixds/commit/7abd97d))
+- 2026-12-15 — Storybook: Data/Agent speed (TTFW and build time per component) and Data/All metrics; pnpm eval:speed records builds ([`f4cf6b5`](https://github.com/MartaCondeDesign/helixds/commit/f4cf6b5))
 - 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([`b38ae79`](https://github.com/MartaCondeDesign/helixds/commit/b38ae79))
   - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
   - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
