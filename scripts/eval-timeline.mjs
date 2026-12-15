@@ -19,7 +19,8 @@
  *                      [--out <file.html>] [--json] [--subagents] [--components] [--max-minutes N] [--debug]
  *
  *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
- *   --components    only sessions that wrote a component or its contract (component builds)
+ *   --components    one row per Helix component built (a new contract or a new file in
+ *                   packages/core/src/components/<Name>/), its consecutive turns merged
  *   --debug         list the tool calls it could not classify (the grey markers)
  *
  * Default dir: ~/.claude/projects/<cwd with / and . → ->. Default out: evals/traces/timeline/index.html
@@ -209,18 +210,52 @@ function splitTurns(id, parsed) {
   }).filter(t => t.events.length);
 }
 
+// A Helix component's files: its folder in packages/core/src/components/ or its contract.
+const COMPONENT_FILE = /(?:packages\/core\/src\/components\/([A-Z]\w+)\/|contracts\/components\/([A-Z]\w+)\.json$)/;
+const componentOf = target => { const m = String(target).match(COMPONENT_FILE); return m ? (m[1] ?? m[2]) : null; };
+// Created in this turn: a new file written (Write, not Edit) in its folder or its contract, or scaffolded by
+// `pnpm contract X` / `pnpm helix scaffold…` / `pnpm generate:types X`.
+function createdIn(turn) {
+  const names = new Set();
+  for (const e of turn.events) {
+    if (e.kind === 'write' && /^(Write|create_file|write_file)$/.test(e.tool)) { const c = componentOf(e.target); if (c) names.add(c); }
+    const m = String(e.target).match(/pnpm\s+(?:contract|generate:types)\s+([A-Z]\w+)/);
+    if (m) names.add(m[1]);
+  }
+  return names;
+}
+const touches = (turn, name) => turn.events.some(e => e.kind === 'write' && componentOf(e.target) === name);
+
+function componentBuilds(id, turns) {
+  const rows = [];
+  turns.forEach((t, i) => {
+    for (const name of createdIn(t)) {
+      if (i > 0 && createdIn(turns[i - 1]).has(name)) continue; // already started in the previous turn
+      const run = [t];
+      for (let j = i + 1; j < turns.length && touches(turns[j], name); j++) run.push(turns[j]);
+      rows.push({
+        id, kind: 'build', name, turn: run[0].turn, turnTo: run.at(-1).turn, turns: t.turns,
+        events: run.flatMap(r => r.events), gaps: run.flatMap(r => r.gaps), prompts: run.flatMap(r => r.prompts),
+        start: run[0].start, end: Math.max(...run.map(r => r.end)),
+      });
+    }
+  });
+  return rows;
+}
+
 function collect() {
-  const turns = new Map();
+  const rows = new Map();
   for (const { dir, f } of transcriptFiles()) {
     const id = basename(f, '.jsonl');
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.events.length) continue;
-    for (const t of splitTurns(id, parsed)) {
-      if (since && new Date(t.start).toISOString().slice(0, 10) < since) continue;
-      if (onlyComponents && !t.events.some(e => e.kind === 'write' && /components\/[A-Z]\w+[/.]/.test(String(e.target)))) continue;
-      const key = `${t.start}|${t.prompts[0].text}`;
-      const prev = turns.get(key);
-      if (!prev || t.events.length > prev.events.length) turns.set(key, t);
+    const turns = splitTurns(id, parsed).filter(t => !since || new Date(t.start).toISOString().slice(0, 10) >= since);
+    const candidates = onlyComponents ? componentBuilds(id, turns) : turns;
+    for (const t of candidates) {
+      // resumed / forked transcripts repeat earlier turns: keep the copy with the most events
+      const key = `${t.name ?? ''}|${t.start}|${t.prompts[0]?.text}`;
+      const prev = rows.get(key);
+      if (!prev || t.events.length > prev.events.length) rows.set(key, t);
     }
     const subDir = join(dir, id, 'subagents');
     if (withSubagents && existsSync(subDir)) {
@@ -230,13 +265,13 @@ function collect() {
         let title = basename(s, '.jsonl');
         const meta = join(subDir, s.replace('.jsonl', '.meta.json'));
         if (existsSync(meta)) { try { const m = JSON.parse(readFileSync(meta, 'utf8')); title = m.description ?? m.agentType ?? title; } catch {} }
-        turns.set(`${id}/${s}`, { id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', name: `↳ ${title}`, ...sub });
+        rows.set(`${id}/${s}`, { id: `${id}/${basename(s, '.jsonl')}`, kind: 'subagent', name: `↳ ${title}`, ...sub });
       }
     }
   }
-  const rows = [...turns.values()].sort((a, b) => a.start - b.start).slice(-limit);
-  for (const r of rows) if (!r.name) r.name = componentName(r);
-  return rows;
+  const out = [...rows.values()].sort((a, b) => a.start - b.start).slice(-limit);
+  for (const r of out) if (!r.name) r.name = componentName(r);
+  return out;
 }
 
 // Compress waits for the human (> 60 s with nothing running) so the axis is agent time.
@@ -315,7 +350,8 @@ function layout(rows) {
     const day = new Date(r.start).toISOString().slice(0, 10), clock = new Date(r.start).toTimeString().slice(0, 5);
     return {
       name: r.name, when: `${day} ${clock}`, session: String(r.id).split('/').pop().slice(0, 8),
-      turn: r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent', note: (r.prompts[0]?.text ?? '').replace(/\s+/g, ' ').slice(0, 90),
+      turn: r.kind === 'build' ? (r.turnTo > r.turn ? `turns ${r.turn}–${r.turnTo} of ${r.turns}` : `turn ${r.turn} of ${r.turns}`) : r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent',
+      prompts: r.prompts.slice(1).map(p => ({ x: x(p.t), text: p.text.replace(/\s+/g, ' ').slice(0, 200) })), note: (r.prompts[0]?.text ?? '').replace(/\s+/g, ' ').slice(0, 90),
       ttfw: s.ttfw, total, errors: s.errors, reads: s.readsBeforeWrite,
       events, gaps: r.gaps.map(g => [x(g.t), x(g.end)]).filter(([a, b]) => b - a > 0), cuts: cuts.map(([c]) => x(c)),
     };
@@ -353,6 +389,7 @@ function drawChart(data, px, maxMin) {
       ly += lane.h;
     }
     svg += ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${y0 + HEAD}" y2="${ly}" class="grid"/>`).join('');
+    for (const p of d.prompts || []) if (p.x < maxT) svg += `<g class="hit" data-tip="${esc(mmss(p.x) + ' · your next prompt\n' + p.text)}"><line x1="${sx(p.x)}" x2="${sx(p.x)}" y1="${y0 + HEAD}" y2="${ly}" class="turn"/><rect x="${sx(p.x) - 4}" y="${y0 + HEAD}" width="8" height="${ly - y0 - HEAD}" fill="transparent"/></g>`;
     for (const c of d.cuts) if (c < maxT) svg += `<text x="${sx(c)}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
     for (const [a, b] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#hatch)"><title>composing ${mmss(b - a)}</title></rect>`; }
     // Tags and pills: full label when there's room, otherwise a compact mark (hover still shows it).
@@ -360,27 +397,28 @@ function drawChart(data, px, maxMin) {
     for (const e of d.events) {
       if (e.x >= maxT) continue;
       const cx = sx(e.x);
-      const tip = `<title>${mmss(e.x)} · ${esc(e.label)}${e.kind === 'check' || e.kind === 'figma' ? (e.ok ? ' ✓' : ' ✗') : ''}${e.hook ? ' (hook)' : ''}</title>`;
+      const what = e.kind === 'read' ? READS[e.sub].label + (e.lane === 'review' ? ' — re-read after writing' : '') : e.kind === 'write' ? (e.fix ? 'Correction of a file already written' : 'New file written') : e.kind === 'figma' ? 'Figma call' : (e.ok ? 'Check passed' : 'Check failed') + (e.hook ? ' (blocked by a hook)' : '');
+      const tip = ` data-tip="${esc(`${mmss(e.x)} · ${what}\n${e.label}`)}"`;
       if (e.kind === 'read') {
         const k = READS[e.sub];
-        svg += `<g>${marker(k.shape, cx, laneY[e.lane], k.color)}${tip}</g>`;
+        svg += `<g class="hit"${tip}><circle cx="${cx}" cy="${laneY[e.lane]}" r="8" fill="transparent"/>${marker(k.shape, cx, laneY[e.lane], k.color)}</g>`;
       } else if (e.kind === 'write') {
         const w = e.tag.length * 6.6 + 8;
         const row = tagEnd[0] <= cx ? 0 : tagEnd[1] <= cx ? 1 : -1;
         if (row >= 0) {
           const ty = laneY.writes - 13 + row * 15;
-          svg += `<g><rect x="${cx}" y="${ty - 3}" width="${w}" height="14" rx="2" class="${e.fix ? 'tagF' : 'tagW'}"/><text x="${cx + 4}" y="${ty + 7.5}" class="tagt${e.fix ? 'F' : ''}">${e.tag}</text>${tip}</g>`;
+          svg += `<g class="hit"${tip}><rect x="${cx}" y="${ty - 3}" width="${w}" height="14" rx="2" class="${e.fix ? 'tagF' : 'tagW'}"/><text x="${cx + 4}" y="${ty + 7.5}" class="tagt${e.fix ? 'F' : ''}">${e.tag}</text></g>`;
           tagEnd[row] = cx + w + 2;
-        } else svg += `<g><rect x="${cx - 1}" y="${laneY.writes - 9}" width="3" height="18" class="${e.fix ? 'tickF' : 'tickW'}"/>${tip}</g>`;
+        } else svg += `<g class="hit"${tip}><rect x="${cx - 1}" y="${laneY.writes - 9}" width="3" height="18" class="${e.fix ? 'tickF' : 'tickW'}"/></g>`;
       } else {
         const t = e.kind === 'figma' ? '◇' + e.sub : e.sub;
         const w = (t.length + 2) * 6.4 + 4, cls = e.ok ? 'pass' : 'fail';
         const row = pillEnd[0] <= cx ? 0 : pillEnd[1] <= cx ? 1 : -1;
         if (row >= 0) {
           const py = laneY.checks - 15 + row * 15;
-          svg += `<g><rect x="${cx}" y="${py}" width="${w}" height="13" rx="2" class="${cls}"/><text x="${cx + 3}" y="${py + 10}" class="${cls}t">${e.ok ? '✓' : '✗'} ${esc(t)}</text>${tip}</g>`;
+          svg += `<g class="hit"${tip}><rect x="${cx}" y="${py}" width="${w}" height="13" rx="2" class="${cls}"/><text x="${cx + 3}" y="${py + 10}" class="${cls}t">${e.ok ? '✓' : '✗'} ${esc(t)}</text></g>`;
           pillEnd[row] = cx + w + 2;
-        } else svg += `<g><rect x="${cx - 1}" y="${laneY.checks - 8}" width="3" height="16" class="${cls}"/>${tip}</g>`;
+        } else svg += `<g class="hit"${tip}><rect x="${cx - 1}" y="${laneY.checks - 8}" width="3" height="16" class="${cls}"/></g>`;
       }
     }
     const end = sx(d.total);
@@ -423,17 +461,19 @@ svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .key b{font:700 10px ui-monospace,monospace;padding:1px 4px;border-radius:2px}.tW{background:#fff;color:#111}.tF{border:1px solid #fff;color:#fff}.pF{border:1px solid #f85149;color:#ff7b72;background:#2d1414}.pP{border:1px solid #3fb950;color:#5fd16f;background:#132a17}
 table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bottom:1px solid #2c2c2c;padding:5px 8px;text-align:left;vertical-align:top}th{color:#8a8a8a;font-weight:500}td.rr{color:#9a9a9a;font-size:10.5px}
 .controls{display:flex;gap:24px;align-items:center;margin:0 0 12px;font:13px system-ui,sans-serif;color:#d4d4d4}.controls input[type=range]{width:260px;vertical-align:middle}.controls input[type=number],.controls input[type=search]{background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:3px 6px;width:70px}.controls input[type=search]{width:160px}
+.hit{cursor:help}#info{position:fixed;display:none;max-width:440px;background:#fff;color:#111;font:12px/1.45 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:6px;white-space:pre-wrap;pointer-events:none;box-shadow:0 4px 16px #0008;z-index:9}
 .tickW{fill:#fff}.tickF{fill:none;stroke:#fff}
 .note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} turn(s) ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
 <div class="controls">
   <label>Zoom <input id="px" type="range" min="10" max="400" value="${PX_PER_MIN}"> <span id="pxv"></span></label>
   <label>Show up to <input id="mx" type="number" min="1" max="600" value="${maxMinutes}"> min per row</label>
   <label>Filter <input id="q" type="search" placeholder="Button, Modal…"></label>
 </div>
 <div class="wrap" id="chart"></div>
+<div id="info"></div>
 <svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a2a2a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="2"/></pattern></defs></svg>
 <script>
 const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
@@ -449,12 +489,21 @@ function draw() {
   $('pxv').textContent = $('px').value + ' px/min';
   $('chart').innerHTML = drawChart(rows, +$('px').value, +$('mx').value || 45);
 }
+const info = $('info');
+document.addEventListener('mousemove', ev => {
+  const g = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!g) { info.style.display = 'none'; return; }
+  info.textContent = g.getAttribute('data-tip');
+  info.style.display = 'block';
+  info.style.left = Math.min(ev.clientX + 14, innerWidth - 460) + 'px';
+  info.style.top = (ev.clientY + 14) + 'px';
+});
 for (const id of ['px', 'mx', 'q']) $(id).addEventListener('input', draw);
 draw();
 </script>
 <div class="legend">${legend}</div>
 <p class="note">Write tags: ${files}. W = first write of a file, F = a later edit to the same file (a correction).</p>
-<table><thead><tr><th>Turn</th><th>Started</th><th>TTFW</th><th>Response</th><th>Reads before 1st write</th>${['Skills & rules', 'Refs & guides', 'Schema types', 'Tokens', 'Specs', 'Conventions', 'Code', 'Other'].map(h => `<th>${h}</th>`).join('')}<th>Writes</th><th>Checks</th><th>Errors</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
+<table><thead><tr><th>${onlyComponents ? "Component" : "Turn"}</th><th>Started</th><th>TTFW</th><th>Response</th><th>Reads before 1st write</th>${['Skills & rules', 'Refs & guides', 'Schema types', 'Tokens', 'Specs', 'Conventions', 'Code', 'Other'].map(h => `<th>${h}</th>`).join('')}<th>Writes</th><th>Checks</th><th>Errors</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
 ${uncList ? `<p class="note">Not classified (grey dots): ${uncList}</p>` : ''}
 </body></html>`;
 }
