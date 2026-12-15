@@ -6,8 +6,10 @@
  * gaps where the model is composing with no tool running. Idea: Nathan Curtis's per-session timing of
  * spec-first component authoring — measure what every session reloads before optimizing prompts.
  *
- *   pnpm eval:timeline [--dir <transcripts dir>] [--since YYYY-MM-DD] [--out <file.html>] [--json]
- *                      [--no-subagents]
+ *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
+ *                      [--out <file.html>] [--json] [--no-subagents]
+ *
+ *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
  *
  * Default dir: ~/.claude/projects/<cwd with / → ->. Default out: evals/traces/timeline/index.html
  * (git-ignored, like the hook traces). Never reads tool output contents, only names, paths and timing.
@@ -23,6 +25,8 @@ const dir = arg('--dir') ?? join(homedir(), '.claude', 'projects', process.cwd()
 const since = arg('--since');
 const out = arg('--out') ?? join(repo, 'evals', 'traces', 'timeline', 'index.html');
 const withSubagents = !args.includes('--no-subagents');
+const match = arg('--match');
+const limit = Number(arg('--limit') ?? 30);
 
 // ── Categories ────────────────────────────────────────────────────────────────────────────────────
 export const CATEGORIES = {
@@ -127,10 +131,30 @@ export function parseTranscript(text) {
 }
 
 // ── Collect sessions ──────────────────────────────────────────────────────────────────────────────
+function transcriptFiles() {
+  // --match <text>: every project folder under ~/.claude/projects, keeping the sessions whose folder name
+  // or transcript mentions <text> (case-insensitive) — sessions from the desktop app live in scratch folders.
+  if (match) {
+    const root = join(homedir(), '.claude', 'projects');
+    const needle = match.toLowerCase();
+    const files = [];
+    for (const d of readdirSync(root)) {
+      const full = join(root, d);
+      if (!statSync(full).isDirectory()) continue;
+      for (const f of readdirSync(full).filter(f => f.endsWith('.jsonl'))) {
+        const path = join(full, f);
+        if (d.toLowerCase().includes(needle) || readFileSync(path, 'utf8').toLowerCase().includes(needle)) files.push({ dir: full, f });
+      }
+    }
+    return files;
+  }
+  if (!existsSync(dir)) { console.error(`No transcripts at ${dir} — try --match helix to search every project folder`); process.exit(1); }
+  return readdirSync(dir).filter(f => f.endsWith('.jsonl')).map(f => ({ dir, f }));
+}
+
 function collect() {
-  if (!existsSync(dir)) { console.error(`No transcripts at ${dir} (use --dir)`); process.exit(1); }
   const rows = [];
-  for (const f of readdirSync(dir).filter(f => f.endsWith('.jsonl'))) {
+  for (const { dir, f } of transcriptFiles()) {
     const id = basename(f, '.jsonl');
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.spans.length) continue;
@@ -148,7 +172,10 @@ function collect() {
       }
     }
   }
-  return rows.sort((a, b) => a.start - b.start);
+  rows.sort((a, b) => a.start - b.start);
+  // keep the most recent --limit sessions (default 30), with their subagents
+  const sessions = rows.filter(r => r.kind === 'session').slice(-limit).map(r => r.id);
+  return rows.filter(r => sessions.includes(r.kind === 'session' ? r.id : r.parent));
 }
 
 export function summarize(row) {
@@ -211,7 +238,7 @@ function render(rows) {
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px;font-size:12px;color:#334155}.key{display:inline-flex;align-items:center;gap:6px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px}
 table{border-collapse:collapse;margin-top:24px;font-size:12px}th,td{border-bottom:1px solid #e2e8f0;padding:6px 10px;text-align:left;vertical-align:top}th{color:#64748b;font-weight:600}</style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} row(s) from ${esc(dir.replace(homedir(), '~'))} · each row starts at its own first prompt; waits for the human over 60 s are cut · hover a bar for the call</p>
+<p class="sub">${rows.length} row(s) from ${esc(match ? `sessions mentioning "${match}"` : dir.replace(homedir(), "~"))} · each row starts at its own first prompt; waits for the human over 60 s are cut · hover a bar for the call</p>
 <div class="legend">${legend}</div>
 <svg width="${W}" height="${H}" font-family="system-ui,sans-serif">${svgTicks}${svgRows}</svg>
 <table><thead><tr><th>Session</th><th>Active time</th><th>Priming<br>(to 1st write)</th><th>Rules</th><th>Component</th><th>Write</th><th>Valid. ✓ / ✗</th><th>Figma</th><th>Composing</th><th>Fails</th><th>Re-read most</th></tr></thead><tbody>${table}</tbody></table>
