@@ -101,7 +101,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone (latest commit)
+- 2026-12-15 — Figma property changes: ask the owner once per batch, then run (latest commit)
+- 2026-12-15 — Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone ([`9af523f`](https://github.com/MartaCondeDesign/helixds/commit/9af523f))
 - 2026-12-15 — eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma) ([`36a84c0`](https://github.com/MartaCondeDesign/helixds/commit/36a84c0))
 - 2026-12-15 — Alert: stable — in Figma and aligned with code (audit passed light/dark) ([`98f3246`](https://github.com/MartaCondeDesign/helixds/commit/98f3246))
 - 2026-12-15 — Alert in Figma: expected styles, snapshot, story order ([`5ea16f8`](https://github.com/MartaCondeDesign/helixds/commit/5ea16f8))

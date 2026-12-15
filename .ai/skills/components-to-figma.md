@@ -187,6 +187,13 @@ button-icon-end   ← visible only when iconEnd prop is set
 
 ### Phase 0 — Gap analysis
 
+**Ask once, then run (owner 2026-12-15).** Before the first Figma script that adds, renames or deletes a property,
+combines variants or renames one, write the whole plan to `.ai/figma-batch.json` and stop for that one approval:
+`{ "components": ["Input", "Select"], "changes": "Input: hideLabel VARIANT → BOOLEAN label. …", "expiresAt": "<now + 4h>" }`.
+The owner gate shows it to the owner once; after that, `claude-figma-props-hook.mjs` lets every Figma script on those
+components run without asking until `expiresAt`. Never ask per script, and never touch a component outside the plan
+(it asks again). Send the scripts one at a time, not in parallel: a parallel batch can be dropped.
+
 1. Read all 6 mandatory files
 2. List: variants × sizes → how many base components to create
 3. Check Figma for existing components on this page — note their IDs

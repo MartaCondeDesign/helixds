@@ -248,6 +248,10 @@ pnpm test:owner-gate-hook   test that Claude Code owner-gate hook
                             (every code prop, the Figma property it must be, what Figma has, order, Figma-only extras) —
                             rule 16's naming is approved by the owner, never chosen by the agent
 pnpm test:figma-props-hook  test that Figma properties hook
+                            **Ask once, then run** (owner 2026-12-15): before any Figma work that changes properties, write the
+                            whole plan to .ai/figma-batch.json — { components: [...], changes: "what each one gets", expiresAt }
+                            (git-ignored). The owner gate asks the owner once with that plan; until expiresAt, Figma scripts on
+                            those components run without asking. A component outside the plan still asks
                             scripts/claude-figma-mirror-hook.mjs (PostToolUse on use_figma): only when figmaFileKey and
                             figmaCommunityFileKey differ, tells the agent to repeat a write on the Community file. Since
                             2026-12-05 they're the same file (7w45…), so it stays quiet

@@ -54,6 +54,11 @@ const GATED = [
     what: 'Helix itself (node_modules/@helixds or a patch of it)',
     why: 'Patching Helix inside an app forks the design system: the next update overwrites it and no other app gets it. Each contract\'s governance.mustEscalateToDS lists what goes to the Helix team instead — or build a local [CUSTOM] component (pnpm helix scaffold:custom).',
   },
+  {
+    match: p => /(^|\/)\.ai\/figma-batch\.json$/.test(p),
+    what: '.ai/figma-batch.json (a batch of Figma property changes)',
+    why: 'One approval for a whole Figma batch (owner 2026-12-15): while it lasts, a Figma script that changes properties only on the components listed here runs without asking again (claude-figma-props-hook.mjs). Check the components, the changes and expiresAt before approving.',
+  },
 ];
 
 // Repo CLIs that write a gated file.
@@ -68,6 +73,7 @@ const GATED_IN_COMMAND = [
   { pattern: /\.ai\/maps\/prop-map\.md/, gate: GATED[2] },
   { pattern: /node_modules\/@helixds\/|patches\/@helixds/, gate: GATED[4] },
   { pattern: /contracts\/figma-conversion\.json/, gate: GATED[3] },
+  { pattern: /\.ai\/figma-batch\.json/, gate: GATED[5] },
 ];
 // Anything in a shell command that can change a file.
 // (`=>`/`->` aren't redirects; `2>&1` isn't a file.)
