@@ -3394,6 +3394,58 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     ALERT
+     Contract: contracts/components/Alert.json
+     A persistent, in-flow message: the whole surface tints per variant (Badge's convention), with a
+     border in every variant (border-always). Tokens: --helix-alert-*.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="alert"] {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--helix-alert-gap);
+    padding: var(--helix-alert-padding);
+    border: var(--helix-alert-borderWidth) solid var(--helix-alert-border-info);
+    border-radius: var(--helix-alert-radius);
+    background-color: var(--helix-alert-fill-info);
+  }
+  [data-helix-part="alert"][data-variant="neutral"] { background-color: var(--helix-alert-fill-neutral); border-color: var(--helix-alert-border-neutral); }
+  [data-helix-part="alert"][data-variant="info"]    { background-color: var(--helix-alert-fill-info);    border-color: var(--helix-alert-border-info); }
+  [data-helix-part="alert"][data-variant="success"] { background-color: var(--helix-alert-fill-success); border-color: var(--helix-alert-border-success); }
+  [data-helix-part="alert"][data-variant="warning"] { background-color: var(--helix-alert-fill-warning); border-color: var(--helix-alert-border-warning); }
+  [data-helix-part="alert"][data-variant="danger"]  { background-color: var(--helix-alert-fill-danger);  border-color: var(--helix-alert-border-danger); }
+
+  [data-helix-part="alert-icon"] {
+    flex-shrink: 0;
+    display: flex;
+    width: var(--helix-alert-iconSize);
+    height: var(--helix-alert-iconSize);
+  }
+  [data-helix-part="alert-content"] {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--helix-alert-contentGap);
+  }
+  [data-helix-part="alert-label"] {
+    font-size: var(--helix-primitive-fontSize-s);
+    font-weight: var(--helix-primitive-fontWeight-bold);
+    color: var(--helix-alert-text);
+  }
+  [data-helix-part="alert-description"] {
+    font-size: var(--helix-primitive-fontSize-s);
+    color: var(--helix-alert-textDescription);
+  }
+  /* The action sits under the text: its own top padding adds to the content gap (show/hide part). */
+  [data-helix-part="alert-action"] { display: flex; padding-top: var(--helix-alert-actionGap); }
+  /* flex, not the span's default inline — same as Toast's close (no extra line box around the button) */
+  [data-helix-part="alert-close"] { display: flex; flex-shrink: 0; }
+
+  /* ════════════════════════════════════════════════════════════════════════
      TOAST
      Contract: contracts/components/Toast.json
      Rationale: contracts/components/Toast.json — imperative API, portal to document.body,

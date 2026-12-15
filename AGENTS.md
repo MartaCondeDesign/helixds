@@ -53,6 +53,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | Component | Category | Purpose |
 |---|---|---|
 | `Accordion` | core | A single collapsible disclosure — a header that expands/collapses a panel of content, with no JS height measurement needed. |
+| `Alert` | core | An inline message that stays on the page to tell the user something about the current context — a warning about their plan, a confirmation that a setting was saved, an error the page can't recover from on its own. |
 | `AppShell` | layout | The top-level page shell — composes a SideNav, a TopBar, and the scrollable main content into one consistent full-height layout. |
 | `Avatar` | core | Represents a person or entity as a small circular image or initials indicator — a table row, a nav footer, a comment author. |
 | `AvatarGroup` | core | Shows several people or entities associated with the same record as a compact overlapping stack of Avatars, collapsing whatever doesn't fit into a '+N' count. |

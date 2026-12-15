@@ -82,5 +82,15 @@
       "xl": { "$value": "{primitive.shadow.dark.xl}", "$type": "shadow" },
       "xl-up": { "$value": "{primitive.shadow.dark.xl-up}", "$type": "shadow" }
     }
+  },
+  "component": {
+    "alert": {
+      "fill": {
+        "info": { "$value": "{primitive.color.turquoise.900}", "$type": "color", "$extensions": { "com.helixds": { "note": "Alert in dark: a whole tinted block at the status .800 fill read too saturated (owner, 2026-12-15), so Alert steps one rung darker, .900 — the darkest of each hue ramp. Badge and Chip keep .800. Label and description (text.neutral) stay 8.3–9.1:1 on it, the icon (text.{v}) 5.7–7.1:1." } } },
+        "success": { "$value": "{primitive.color.green.900}", "$type": "color" },
+        "warning": { "$value": "{primitive.color.orange.900}", "$type": "color" },
+        "danger": { "$value": "{primitive.color.red.900}", "$type": "color" }
+      }
+    }
   }
 }

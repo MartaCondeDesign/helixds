@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 233 of 245 code props match Figma exactly.**
-**Story coverage: 203 of 206 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 233 of 252 code props match Figma exactly.**
+**Story coverage: 203 of 216 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -76,6 +76,36 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardToggle` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `accordion-root`, `accordion-header`, `accordion-title`, `accordion-chevron`, `accordion-panel`, `accordion-panel-inner`
+
+### Alert (`v0.1.0`, draft)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `VARIANT` `variant` = `neutral` / `info` / `success` / `warning` / `danger` | same values as code · `union` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `dismissible` | `boolean` | `BOOLEAN` `dismissible` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `onDismiss` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `primaryActionLabel` | `string \| undefined` | `TEXT` `primaryActionLabel` | its text · `optional-text` | ✗ not in Figma |
+| `onPrimaryAction` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Neutral` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Info` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Success` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Warning` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Danger` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `AllVariants` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithActionAndClose` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `LabelOnly` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `alert`, `alert-icon`, `alert-content`, `alert-label`, `alert-description`, `alert-action`, `alert-close`
 
 ### AppShell (`v1.0.0`, stable)
 

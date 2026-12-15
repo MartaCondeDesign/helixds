@@ -107,6 +107,16 @@
       "disabled",
       "className"
     ],
+    "Alert": [
+      "variant",
+      "label",
+      "description",
+      "dismissible",
+      "onDismiss",
+      "primaryActionLabel",
+      "onPrimaryAction",
+      "className"
+    ],
     "AppShell": [
       "sidenav",
       "topbar",
@@ -746,6 +756,10 @@
     "Accordion",
     "AccordionDoc",
     "AccordionProps",
+    "Alert",
+    "AlertDoc",
+    "AlertProps",
+    "AlertVariant",
     "AppShell",
     "AppShellDoc",
     "AppShellProps",
