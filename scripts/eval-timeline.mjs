@@ -21,6 +21,8 @@
  *   --match helix   search every folder in ~/.claude/projects for sessions that mention "helix"
  *   --components    one row per Helix component built (a new contract or a new file in
  *                   packages/core/src/components/<Name>/), its consecutive turns merged
+ *   --explain <Name> why that build took so long: time by activity, longest calls, failed checks,
+ *                   corrections and re-reads (implies --components)
  *   --debug         list the tool calls it could not classify (the grey markers)
  *
  * Default dir: ~/.claude/projects/<cwd with / and . → ->. Default out: evals/traces/timeline/index.html
@@ -40,7 +42,8 @@ const withSubagents = args.includes('--subagents');
 const match = arg('--match');
 const limit = Number(arg('--limit') ?? 30);
 const debug = args.includes('--debug');
-const onlyComponents = args.includes('--components');
+const explain = arg('--explain');
+const onlyComponents = args.includes('--components') || !!explain;
 const maxMinutes = Number(arg('--max-minutes') ?? 45);
 const PX_PER_MIN = 110;
 const MAX_CALL = 5 * 60000; // a call that runs longer (a dev server, a watcher) counts as 5 min on the axis
@@ -512,7 +515,35 @@ ${uncList ? `<p class="note">Not classified (grey dots): ${uncList}</p>` : ''}
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const rows = collect();
   if (!rows.length) { console.error('No sessions found.'); process.exit(1); }
-  if (args.includes('--json')) {
+  if (explain) {
+    const builds = rows.filter(r => r.name.toLowerCase() === explain.toLowerCase());
+    if (!builds.length) { console.error(`No build of ${explain} found. Builds: ${[...new Set(rows.map(r => r.name))].join(', ')}`); process.exit(1); }
+    for (const r of builds) {
+      const { x, total } = compress(r);
+      const s = summarize(r);
+      const dur = e => Math.max(0, x(e.end) - x(e.t));
+      const bucket = e => e.kind === 'read' ? (e.sub === 'other' ? 'Shell & search' : 'Reading ' + READS[e.sub].label.toLowerCase()) : e.kind === 'write' ? 'Writing files' : e.kind === 'figma' ? 'Figma' : 'Running checks';
+      const by = new Map();
+      for (const e of r.events) by.set(bucket(e), (by.get(bucket(e)) ?? 0) + dur(e));
+      by.set('Composing (model thinking, no tool)', r.gaps.reduce((a, g) => a + x(g.end) - x(g.t), 0));
+      const bar = ms => '█'.repeat(Math.round(ms / total * 40));
+      console.log(`\n${r.name} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
+      console.log(`  Agent time ${mmss(total)} · first write at ${mmss(s.ttfw)} · ${s.readsBeforeWrite} reads before it · ${s.writes} writes · ${s.checks} checks, ${s.errors} failed\n`);
+      console.log('  Where the time went  (calls that run in parallel overlap, so it can add up to more than 100%)');
+      for (const [k, v] of [...by].sort((a, b) => b[1] - a[1])) if (v > 1000) console.log(`   ${mmss(v).padStart(6)}  ${String(Math.round(v / total * 100)).padStart(3)}%  ${bar(v).padEnd(40)} ${k}`);
+      console.log('\n  Longest single calls');
+      for (const e of [...r.events].sort((a, b) => dur(b) - dur(a)).slice(0, 8)) console.log(`   ${mmss(dur(e)).padStart(6)}  ${e.label.slice(0, 110)}${e.kind === 'check' || e.kind === 'figma' ? (e.ok ? '  ✓' : '  ✗') : ''}`);
+      const longGaps = [...r.gaps].map(g => x(g.end) - x(g.t)).sort((a, b) => b - a).slice(0, 3);
+      if (longGaps.length) console.log(`\n  Longest thinking pauses: ${longGaps.map(mmss).join(', ')}`);
+      const failed = r.events.filter(e => (e.kind === 'check' || e.kind === 'figma') && !e.ok || e.hookBlock);
+      if (failed.length) { console.log('\n  Failed checks / blocked calls'); for (const e of failed) console.log(`   ${mmss(x(e.t)).padStart(6)}  ${e.label.slice(0, 110)}`); }
+      const fixes = new Map(); const seen = new Set();
+      for (const e of r.events.filter(e => e.kind === 'write')) { const k = shortPath(e.target); if (seen.has(k)) fixes.set(k, (fixes.get(k) ?? 1) + 1); seen.add(k); }
+      if (fixes.size) { console.log('\n  Files edited again and again'); for (const [k, n] of [...fixes].sort((a, b) => b[1] - a[1]).slice(0, 6)) console.log(`   ×${n}  ${k}`); }
+      if (s.rereads.length) { console.log('\n  Read more than once'); for (const [l, n] of s.rereads) console.log(`   ×${n}  ${l.slice(0, 110)}`); }
+      if (r.prompts.length > 1) { console.log('\n  Your prompts during the build'); for (const p of r.prompts) console.log(`   ${mmss(x(p.t)).padStart(6)}  ${p.text.replace(/\s+/g, ' ').slice(0, 110)}`); }
+    }
+  } else if (args.includes('--json')) {
     console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));
   } else {
     mkdirSync(dirname(out), { recursive: true });
