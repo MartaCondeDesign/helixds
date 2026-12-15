@@ -703,11 +703,11 @@ has the old `prop=value` labels.
   categories 2–12 then `{ state: 'hover' }`, `base: {}`). Print the script with:
   `{ sed "s|__CONFIG__|{ setId: '602:362', drop: [] }|" scripts/figma/propstar-rebuild.js; sed '1,/── drawing ──/d' scripts/figma/propstar.js; }`
 
-**Charts stretch like the code** (owner 2026-12-15). A designer resizes a Chart instance wider and the plot must
-follow proportionally — grid lines and the x-axis stretch, bars/lines/points spread out with their category, y-axis
-labels stay left, the donut stays centred, the hover tooltip stays on its category. Each variant's `chart-canvas` is
-FILL with per-node constraints; x-axis labels and points sit in a `{name}-anchor` frame (SCALE) so they move without
-growing. `scripts/figma/chart-responsive.js` sets it (idempotent); run it after rebuilding any Chart variant, and give
+**Charts stretch like the code** (owner 2026-12-15). A designer resizes a Chart instance wider **or taller** and the
+plot must follow proportionally — grid lines stretch along and spread evenly across, bars/lines/points move with their
+category and value, y-axis labels stay left, the donut stays centred, the hover tooltip stays on its category and its
+dashed line runs the full height. Each variant's height is FIXED and its `chart-canvas` FILL both ways with per-node
+constraints; axis labels, points and the tooltip sit in a `{name}-anchor` frame (SCALE) so they move without growing. `scripts/figma/chart-responsive.js` sets it (idempotent); run it after rebuilding any Chart variant, and give
 any new chart-like component the same constraints before it's done.
 
 It reproduces Propstar's "Create property table": a `❖ {Name}` GRID frame, dashed `#9747FF` cells with 24px padding,
