@@ -227,17 +227,25 @@ function createdIn(turn) {
   }
   return names;
 }
+const explainName = turn => turn.events.map(e => e.kind === 'write' && componentOf(e.target)).find(c => c && c.toLowerCase() === String(explain).toLowerCase());
 const touches = (turn, name) => turn.events.some(e => e.kind === 'write' && componentOf(e.target) === name);
 
 function componentBuilds(id, turns) {
   const rows = [];
+  // With --explain <Name>, a run of turns that only edits an existing component counts too (it may have been
+  // created in a session that isn't on this machine).
+  const startsIn = (t, i) => {
+    const names = createdIn(t);
+    if (explain) { const n = explainName(t); if (n && !(i > 0 && touches(turns[i - 1], n))) names.add(n); }
+    return names;
+  };
   turns.forEach((t, i) => {
-    for (const name of createdIn(t)) {
-      if (i > 0 && createdIn(turns[i - 1]).has(name)) continue; // already started in the previous turn
+    for (const name of startsIn(t, i)) {
+      if (i > 0 && (createdIn(turns[i - 1]).has(name) || (explain && touches(turns[i - 1], name)))) continue; // already started in the previous turn
       const run = [t];
       for (let j = i + 1; j < turns.length && touches(turns[j], name); j++) run.push(turns[j]);
       rows.push({
-        id, kind: 'build', name, turn: run[0].turn, turnTo: run.at(-1).turn, turns: t.turns,
+        id, kind: 'build', name, created: createdIn(t).has(name), turn: run[0].turn, turnTo: run.at(-1).turn, turns: t.turns,
         events: run.flatMap(r => r.events), gaps: run.flatMap(r => r.gaps), prompts: run.flatMap(r => r.prompts),
         start: run[0].start, end: Math.max(...run.map(r => r.end)),
       });
@@ -527,7 +535,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       for (const e of r.events) by.set(bucket(e), (by.get(bucket(e)) ?? 0) + dur(e));
       by.set('Composing (model thinking, no tool)', r.gaps.reduce((a, g) => a + x(g.end) - x(g.t), 0));
       const bar = ms => '█'.repeat(Math.round(ms / total * 40));
-      console.log(`\n${r.name} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
+      console.log(`\n${r.name} ${r.created ? '(created)' : '(edited — created elsewhere)'} — ${new Date(r.start).toISOString().slice(0, 16).replace('T', ' ')} · ${r.prompts.length} prompt(s) from you`);
       console.log(`  Agent time ${mmss(total)} · first write at ${mmss(s.ttfw)} · ${s.readsBeforeWrite} reads before it · ${s.writes} writes · ${s.checks} checks, ${s.errors} failed\n`);
       console.log('  Where the time went  (calls that run in parallel overlap, so it can add up to more than 100%)');
       for (const [k, v] of [...by].sort((a, b) => b[1] - a[1])) if (v > 1000) console.log(`   ${mmss(v).padStart(6)}  ${String(Math.round(v / total * 100)).padStart(3)}%  ${bar(v).padEnd(40)} ${k}`);
