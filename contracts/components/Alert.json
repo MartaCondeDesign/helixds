@@ -1,0 +1,364 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Alert",
+  "version": "0.1.0",
+  "status": "stable",
+  "purpose": "An inline message that stays on the page to tell the user something about the current context — a warning about their plan, a confirmation that a setting was saved, an error the page can't recover from on its own.",
+  "import": "import { Alert } from '@helixds/react';",
+  "archetype": "feedback-status",
+  "neverUseFor": [
+    "Feedback on something the user just did that can disappear after a few seconds — use Toast",
+    "A decision the user must take before continuing — use Modal",
+    "Validation errors on a single form field — show them inline on the field (Input, Textarea…)",
+    "The status of one record in a list or table — use Badge"
+  ],
+  "rationale": "Alert is the persistent, in-flow sibling of Toast: it is rendered where the consumer places it and stays until the condition goes away or the user dismisses it, so it can be read and referred back to. It wraps a native <div>; there is no native alert element, and no primitive is needed because it has no popup, focus trap or positioning — only its close and action buttons are interactive, and those are the existing IconButton and Button. Unlike Toast (color only on the icon, on the page fill), Alert tints its whole surface per variant, Badge's convention, so it reads as a message and not as content or a floating notification. On a tinted fill, the icon takes its variant's text-* tone, not icon-* (root CLAUDE.md rule 10's exception): icon-* is tuned for the plain page and drops to about 2:1 on the dark-mode tints. Title and description both use text.neutral, because text.neutral-light falls to about 3:1 on the dark tints; the title is set apart by weight. The icon is fixed per variant (Toast's Filled shapes), not caller-supplied, so every danger alert looks the same. danger and warning use role=\"alert\" (announced at once); neutral, info and success use role=\"status\" (announced politely), since only a problem should interrupt a screen reader.",
+  "governance": {
+    "mayExtendLocally": [
+      "Write the label, description and action text, and pick the documented variant",
+      "Decide whether the user can dismiss it and what the action does"
+    ],
+    "mustEscalateToDS": [
+      "New variants or colors outside the five semantic tones",
+      "A custom icon, more than one action, or auto-dismissing (that is a Toast)",
+      "Floating or fixed positioning — Alert sits in the page flow"
+    ]
+  },
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "alert",
+      "element": "div",
+      "description": "Root. Tinted fill and border per variant, the border in every variant (border-always). role=\"alert\" for danger and warning, role=\"status\" otherwise."
+    },
+    {
+      "part": "alert-icon",
+      "element": "slot",
+      "description": "A Filled Tabler icon through the Icon component, fixed per variant (Toast's shapes: info-circle, circle-check, alert-triangle, alert-hexagon). Decorative: the label carries the meaning."
+    },
+    {
+      "part": "alert-content",
+      "element": "div",
+      "description": "Wraps label, description and action; takes the remaining width."
+    },
+    {
+      "part": "alert-label",
+      "element": "span",
+      "description": "The title, bold."
+    },
+    {
+      "part": "alert-description",
+      "element": "span",
+      "description": "Supporting text under the label.",
+      "optional": true
+    },
+    {
+      "part": "alert-action",
+      "element": "slot",
+      "description": "A Button (secondary, size s) under the text, shown when primaryActionLabel is set.",
+      "optional": true
+    },
+    {
+      "part": "alert-close",
+      "element": "slot",
+      "description": "An IconButton (IconX, ghost, size s) that calls onDismiss, shown when dismissible.",
+      "optional": true
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "info",
+      "description": "Semantic tone: sets the tint, border, icon and whether it interrupts a screen reader (danger and warning do)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The title of the message."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Supporting text under the label."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a close (×) button that calls onDismiss. Alert doesn't hide itself: the consumer stops rendering it in response."
+    },
+    {
+      "name": "onDismiss",
+      "type": "(() => void) | undefined",
+      "description": "Called when the close button is pressed."
+    },
+    {
+      "name": "primaryActionLabel",
+      "type": "string | undefined",
+      "description": "Text of the one action button under the message. Omit for no action."
+    },
+    {
+      "name": "onPrimaryAction",
+      "type": "(() => void) | undefined",
+      "description": "Called when the action button is pressed."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "content-driven",
+      "note": "Grows with the label, description and action; not on the control scale (ADR-004) — Alert is a message, not a control."
+    },
+    "width": {
+      "default": "fill",
+      "modes": {
+        "fill": "Width expands to 100% of its container — the default, it sits in the page flow."
+      }
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize",
+      "fontWeight",
+      "borderWidth"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "alert (variant danger or warning) / status (neutral, info, success) on the root; the close and action buttons are real buttons with accessible names",
+    "announces": [
+      "alert",
+      "status"
+    ],
+    "keyboardNav": [
+      "Tab — moves to the action button, then to the close button",
+      "Enter or Space on the close button — calls onDismiss",
+      "Enter or Space on the action button — calls onPrimaryAction"
+    ],
+    "wcag": [
+      "4.1.3 Status Messages",
+      "1.4.1 Use of Color (the label says it in words; the icon is decorative)",
+      "1.4.3 Contrast (AA) — label and description on each tint, light and dark",
+      "1.4.11 Non-text Contrast — the icon on its tint"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "(its inner controls)",
+          "delegatedTo": [
+            "Button",
+            "IconButton"
+          ],
+          "note": "focus is drawn by Button, IconButton — see their a11y.applied.focus"
+        }
+      ],
+      "aria": {
+        "alert": {
+          "role": [
+            "status",
+            "alert"
+          ]
+        }
+      },
+      "announced": [
+        "alert"
+      ],
+      "contrast": {
+        "alert-label (neutral)": {
+          "light": "16.29:1 — #0f172a on #f1f5f9",
+          "dark": "13.35:1 — #f1f5f9 on #1e293b"
+        },
+        "alert-description (neutral)": {
+          "light": "16.29:1 — #0f172a on #f1f5f9",
+          "dark": "13.35:1 — #f1f5f9 on #1e293b"
+        },
+        "alert-label (info)": {
+          "light": "16.74:1 — #0f172a on #f0f9ff",
+          "dark": "8.63:1 — #f1f5f9 on #0c4a6e"
+        },
+        "alert-description (info)": {
+          "light": "16.74:1 — #0f172a on #f0f9ff",
+          "dark": "8.63:1 — #f1f5f9 on #0c4a6e"
+        },
+        "alert-label (success)": {
+          "light": "17.05:1 — #0f172a on #f0fdf4",
+          "dark": "8.31:1 — #f1f5f9 on #14532d"
+        },
+        "alert-description (success)": {
+          "light": "17.05:1 — #0f172a on #f0fdf4",
+          "dark": "8.31:1 — #f1f5f9 on #14532d"
+        },
+        "alert-label (warning)": {
+          "light": "17.21:1 — #0f172a on #fffbeb",
+          "dark": "8.28:1 — #f1f5f9 on #78350f"
+        },
+        "alert-description (warning)": {
+          "light": "17.21:1 — #0f172a on #fffbeb",
+          "dark": "8.28:1 — #f1f5f9 on #78350f"
+        },
+        "alert-label (danger)": {
+          "light": "16.25:1 — #0f172a on #fff1f2",
+          "dark": "9.14:1 — #f1f5f9 on #7f1d1d"
+        },
+        "alert-description (danger)": {
+          "light": "16.25:1 — #0f172a on #fff1f2",
+          "dark": "9.14:1 — #f1f5f9 on #7f1d1d"
+        },
+        "alert-icon (icon neutral)": {
+          "light": "16.3:1 — #0f172a on #f1f5f9",
+          "dark": "13.35:1 — #f1f5f9 on #1e293b"
+        },
+        "alert-icon (icon info)": {
+          "light": "16.75:1 — #0f172a on #f0f9ff",
+          "dark": "8.63:1 — #f1f5f9 on #0c4a6e"
+        },
+        "alert-icon (icon success)": {
+          "light": "17.05:1 — #0f172a on #f0fdf4",
+          "dark": "8.32:1 — #f1f5f9 on #14532d"
+        },
+        "alert-icon (icon warning)": {
+          "light": "17.22:1 — #0f172a on #fffbeb",
+          "dark": "8.28:1 — #f1f5f9 on #78350f"
+        },
+        "alert-icon (icon danger)": {
+          "light": "16.25:1 — #0f172a on #fff1f2",
+          "dark": "9.15:1 — #f1f5f9 on #7f1d1d"
+        }
+      },
+      "targetSize": {},
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "n/a",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-15"
+    }
+  },
+  "figma": {
+    "states": [
+      "default"
+    ],
+    "properties": [
+      {
+        "name": "variant",
+        "type": "VARIANT",
+        "values": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "codeProp": "variant",
+        "description": "Sets the tint, border and the filled icon (InfoCircleFilled, CircleCheckFilled, AlertTriangleFilled, AlertHexagonFilled) and its color, alert.icon.{variant}."
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "codeProp": "label"
+      },
+      {
+        "name": "description.",
+        "type": "BOOLEAN",
+        "codeProp": "description",
+        "description": "Show/hide part: alert-content's gap carries its spacing (spacing/3xs), the paddings never change."
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "codeProp": "description"
+      },
+      {
+        "name": "dismissible",
+        "type": "BOOLEAN",
+        "codeProp": "dismissible",
+        "description": "Shows alert-close, a nested IconButton (IconX, ghost, s)."
+      },
+      {
+        "name": "primaryActionLabel",
+        "type": "BOOLEAN",
+        "codeProp": "primaryActionLabel",
+        "description": "Shows alert-action, a nested Button (secondary, s); its text is the Button's own children."
+      }
+    ],
+    "propertyMap": {
+      "primaryActionLabel": {
+        "codeType": "string | undefined",
+        "figma": [
+          {
+            "name": "primaryActionLabel",
+            "type": "BOOLEAN"
+          }
+        ],
+        "approved": "2026-12-15",
+        "reason": "the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text"
+      }
+    },
+    "childProps": {
+      "primaryActionLabel": [
+        {
+          "component": "Button",
+          "property": "children",
+          "note": "the action button's text"
+        }
+      ]
+    },
+    "structure": "One alert, 560px wide (code: fills its container): padding spacing/m, gap spacing/s, radius/l, 1px border in every variant; fill, border and icon per variant (alert.fill/border/icon.{variant} → Theme); filled icon 24px; label and description text/neutral; action = Button secondary s, close = IconButton ghost s.",
+    "stories": {
+      "Default": "default",
+      "Neutral": "variant=neutral",
+      "Info": "variant=info",
+      "Success": "variant=success",
+      "Warning": "variant=warning, primaryActionLabel=true",
+      "Danger": "variant=danger, primaryActionLabel=true, dismissible=true",
+      "AllVariants": "layout",
+      "WithActionAndClose": "variant=warning, primaryActionLabel=true, dismissible=true",
+      "LabelOnly": "variant=success, description.=false",
+      "KeyboardNavigation": {
+        "figma": "layout",
+        "reason": "keyboard focus is drawn on the nested Button and IconButton (their state=focus)"
+      }
+    }
+  }
+}

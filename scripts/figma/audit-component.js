@@ -280,15 +280,22 @@ if (EXPECTED.layout) {
 }
 
 // 11 propstar — the ❖ {Name} table is regenerated whenever a variant or property changes (scripts/figma/propstar.js):
-// every variant has a cell, and every row/column label names an axis value the set really has (no stale labels).
+// every variant has a cell, and every header names an axis / value the set really has (no stale labels). Headers are
+// grouped (owner's layout 2026-12-15): frames `Axis · {prop}` (bold name + bracket) and `Value · {prop}={value}`;
+// a table still drawn with the old `Label` frames is out of date.
 {
   const table = set.parent?.name?.startsWith('❖') ? set.parent : null;
   const axes = Object.fromEntries(Object.entries(set.componentPropertyDefinitions).filter(([, d]) => d.type === 'VARIANT').map(([k, d]) => [k, d.variantOptions]));
   if (!table) { if (Object.keys(axes).length) issues.propstar.push('no ❖ property table around the set — run scripts/figma/propstar.js'); }
   else {
-    const labels = table.findAll(n => n.type === 'TEXT' && n.parent?.name === 'Label').map(t => t.characters);
-    for (const l of labels) for (const [, k, v] of l.matchAll(/([\w.]+)=([\w-]+)/g))
-      if (!axes[k]?.includes(v)) issues.propstar.push(`label "${l}": ${k}=${v} is not a value of the set — regenerate the table`);
+    if (table.children.some(n => n.name === 'Label')) issues.propstar.push('old prop=value labels — redraw the table with grouped headers (scripts/figma/propstar-rebuild.js)');
+    for (const n of table.children) {
+      const a = n.name.match(/^Axis · (.+)$/), v = n.name.match(/^Value · ([^=]+)=(.*)$/);
+      if (a && !axes[a[1]]) issues.propstar.push(`header "${a[1]}" is not a variant property of the set — regenerate the table`);
+      if (v && !axes[v[1]]?.includes(v[2])) issues.propstar.push(`header ${v[1]}=${v[2]} is not a value of the set — regenerate the table`);
+      const t = n.findOne?.(x => x.type === 'TEXT')?.characters;
+      if ((a && t !== a[1]) || (v && t !== v[2])) issues.propstar.push(`header frame "${n.name}" shows "${t}" — regenerate the table`);
+    }
     const placed = set.children.filter(v => v.x >= 0 && v.y >= 0).length;
     if (placed < set.children.length) issues.propstar.push(`${set.children.length - placed} variant(s) outside the table`);
   }

@@ -79,7 +79,8 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    Building it also means creating everything the stability criteria check ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)):
    a story per variant, size and authored state; a keyboard `play` test per key in `a11y.keyboardNav`;
    `<MotionConfig reducedMotion="user">` around any Motion animation; an eval prompt. Then run
-   `pnpm verify:stable` (Storybook running).
+   `pnpm verify:stable --only {Name}` — the browser tests of that component only, ~1 min (owner's decision
+   2026-12-15: the full run, ~20 min over every component, is for a pull request, not for each component).
 6a. **One prop order, in Storybook and in Figma — every time a component is created or its props change**
    (owner's rule 2026-10-21): first the props that are Figma VARIANTs, then all the rest, each group in the same
    order on both sides. In Storybook it's the key order of the story file's `meta.args`; in Figma it's the variant-name
@@ -154,7 +155,10 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    `figmaFileKey` (7w45…, also the Figma Community source) — every build, fix and audit happens there (Phase 8); the old
    working file (`retiredFigmaFileKey`, 8iTi…) is retired. The Propstar table holds only the real
    COMPONENT_SET — boolean properties are toggled in the properties panel, never expanded into columns of
-   instance copies (they read as extra variants). Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
+   instance copies (they read as extra variants). Its headers are grouped (owner 2026-12-15): each axis is its name in bold
+   with a bracket over its values — column axes horizontal, row axes vertical (name rotated 90°), nested from the
+   outermost axis in; `disabled`/`isLoading` get their own group beside `state` (`scripts/figma/propstar.js`, Phase 7).
+   Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
 13. **Fixing a component never uses a hand-typed value — and the token is the owner's choice.** A fix only
    ever swaps in tokens that already exist in `tokens.json`. Before changing anything, present the candidate
    tokens (2–3 when there are), what each one does, and why one is the better option than the other — then
@@ -208,7 +212,11 @@ pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern for
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in
-                            ADR-018 — needs Storybook running; --details lists what's missing
+                            ADR-018 — needs Storybook running; --details lists what's missing.
+                            --only <Name,Name>: browser tests for those components only, the rest keep their last
+                            results (~1 min) — while building or changing a component. Run it in full before a PR.
+                            --skip-browser: recompute from the last results in seconds. A shallow git clone is
+                            unshallowed first (otherwise every component reads as changed since its Figma sync)
 pnpm verify:storybook-tokens every primitive.* and semantic.* token must appear (as its CSS var) on a Foundation story.
                             Renders the Foundation stories in Node (no Storybook needed, ~3 s) and runs in pre-commit, so
                             a commit that leaves a token off Storybook is refused. --url <storybook> checks a running one
@@ -241,6 +249,10 @@ pnpm test:owner-gate-hook   test that Claude Code owner-gate hook
                             (every code prop, the Figma property it must be, what Figma has, order, Figma-only extras) —
                             rule 16's naming is approved by the owner, never chosen by the agent
 pnpm test:figma-props-hook  test that Figma properties hook
+                            **Ask once, then run** (owner 2026-12-15): before any Figma work that changes properties, write the
+                            whole plan to .ai/figma-batch.json — { components: [...], changes: "what each one gets", expiresAt }
+                            (git-ignored). The owner gate asks the owner once with that plan; until expiresAt, Figma scripts on
+                            those components run without asking. A component outside the plan still asks
                             scripts/claude-figma-mirror-hook.mjs (PostToolUse on use_figma): only when figmaFileKey and
                             figmaCommunityFileKey differ, tells the agent to repeat a write on the Community file. Since
                             2026-12-05 they're the same file (7w45…), so it stays quiet
@@ -258,6 +270,9 @@ pnpm eval:traces            what the hooks caught in real sessions — every lin
                             ask is a line in evals/traces/hooks/*.jsonl (git-ignored, never code; HELIX_TRACES=off
                             to stop): rules broken most, contracts skipped, whether agents recover. Feeds
                             evals/error-analysis.md. `pnpm test:traces` tests it
+pnpm eval:timeline          where agent time goes, from the Claude Code transcripts on this machine. TTFW (time to
+                            first write) is the key speed metric (ADR-020). --match helix --components: one row per
+                            component build · --explain <Name>: why one build was slow
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)

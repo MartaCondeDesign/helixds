@@ -80,6 +80,113 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Alert": {
+      "variant": {
+        "description": "Semantic tone: sets the tint, border, icon and whether it interrupts a screen reader (danger and warning do).",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "neutral",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "label": {
+        "description": "The title of the message.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "description": {
+        "description": "Supporting text under the label.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "dismissible": {
+        "description": "Shows a close (×) button that calls onDismiss. Alert doesn't hide itself: the consumer stops rendering it in response.",
+        "figma": [
+          {
+            "name": "dismissible",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "onDismiss": {
+        "description": "Called when the close button is pressed.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "primaryActionLabel": {
+        "description": "Text of the one action button under the message. Omit for no action.",
+        "figma": [
+          {
+            "name": "primaryActionLabel",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "exception, approved 2026-12-15 — the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text",
+        "inChild": [
+          {
+            "component": "Button",
+            "property": "children",
+            "note": "the action button's text",
+            "figma": [
+              {
+                "name": "children",
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      "onPrimaryAction": {
+        "description": "Called when the action button is pressed.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "AppShell": {
       "sidenav": {
         "description": "A SideNav instance, rendered to the left.",
@@ -1394,17 +1501,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override.",
@@ -1699,17 +1802,13 @@
         "description": "Hides the label visually while keeping it announced by screen readers.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "invalid": {
         "description": "Shows error state and errorMessage.",
@@ -2349,17 +2448,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override (the combobox's id).",
@@ -3197,17 +3292,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "id": {
         "description": "Optional field id override.",
@@ -3383,17 +3474,13 @@
         "description": "Hides the label visually but keeps it accessible via the label/button association — use when a custom heading elsewhere already displays it visibly.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "description": {
         "description": "Helper text shown below the row.",
@@ -3719,17 +3806,13 @@
         "description": "Hides the label visually but keeps it accessible.",
         "figma": [
           {
-            "name": "hideLabel",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
+            "name": "label.",
+            "type": "BOOLEAN"
           }
         ],
         "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
       },
       "rows": {
         "description": "Controls the visible row count.",
@@ -4033,6 +4116,68 @@
         "layout": false,
         "ok": true,
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    },
+    "Alert": {
+      "Default": {
+        "figma": "default",
+        "layout": false,
+        "ok": true,
+        "why": "every Figma property at its default value"
+      },
+      "Neutral": {
+        "figma": "variant=neutral",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "Info": {
+        "figma": "variant=info",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "Success": {
+        "figma": "variant=success",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "Warning": {
+        "figma": "variant=warning, primaryActionLabel=true",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "Danger": {
+        "figma": "variant=danger, primaryActionLabel=true, dismissible=true",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "AllVariants": {
+        "figma": null,
+        "layout": true,
+        "ok": true,
+        "why": ""
+      },
+      "WithActionAndClose": {
+        "figma": "variant=warning, primaryActionLabel=true, dismissible=true",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "LabelOnly": {
+        "figma": "variant=success, description.=false",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": true,
+        "ok": true,
+        "why": "keyboard focus is drawn on the nested Button and IconButton (their state=focus)"
       }
     },
     "AppShell": {
@@ -4631,7 +4776,7 @@
         "why": ""
       },
       "SearchInput": {
-        "figma": "hideLabel=true, icon.=true, fullWidth=true",
+        "figma": "label.=false, icon.=true, fullWidth=true",
         "layout": false,
         "ok": true,
         "why": ""

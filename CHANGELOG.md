@@ -99,7 +99,33 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([#50](https://github.com/MartaCondeDesign/helixds/pull/50))
+- 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([#51](https://github.com/MartaCondeDesign/helixds/pull/51))
+  - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
+  - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
+  - eval:timeline: per-session lanes in the style of Nathan Curtis's chart
+  - eval:timeline: cap long-running calls on the axis, at most 14 ticks, --components filter
+  - eval:timeline: one row per turn, de-duplicated, with zoom, max-minutes and filter controls
+  - eval:timeline --components: one row per Helix component build, readable hover panel
+  - eval:timeline --explain <Name>: why a component build took so long
+  - eval:timeline --explain: also explain runs that edit a component created elsewhere
+  - eval:timeline: one-line labels for multi-line commands
+  - ADR-020: TTFW (time to first write) is the key agent speed metric, measured by eval:timeline
+  - eval:timeline: split drafting a file from thinking
+  - Alert: new component — inline persistent message
+  - Alert: beta — stability, aria snapshot, figma-map and Metrics snapshot
+  - verify:stable --only: test one component in ~1 min; fix the run that never exited
+  - Dark status tints at .900 for every component, same in code and Figma
+  - Allow the Figma MCP tools without a prompt in every session (owner's choice)
+  - Alert in Figma: expected styles, snapshot, story order
+  - Alert: stable — in Figma and aligned with code (audit passed light/dark)
+  - eval:timeline counts the Figma step: a component's Figma work is its own row (in Figma)
+  - Figma: hide{Part} props become a BOOLEAN {part}. helper, Propstar labels show the variant value alone
+  - Figma property changes: ask the owner once per batch, then run
+  - Form fields in Figma: snapshot with label., Storybook order, SearchInput maps to label.=false
+  - Form fields: Figma audit recorded (label. BOOLEAN), all 6 stable
+  - propstar-rebuild: merge columns left repeated when a dropped axis was the group (Switch)
+  - Figma Propstar tables: grouped headers — axis name in bold with a bracket, columns horizontal, rows vertical
+- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([`12db99d`](https://github.com/MartaCondeDesign/helixds/commit/12db99d))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps

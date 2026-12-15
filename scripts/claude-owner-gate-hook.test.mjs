@@ -88,4 +88,9 @@ describe('claude-owner-gate-hook', () => {
     const out = execFileSync('node', [hook], { input: 'not json' }).toString().trim();
     assert.equal(out, '');
   });
+
+  it('asks before writing a Figma batch plan (.ai/figma-batch.json), by Write or by a shell command', () => {
+    assert.ok(asks('Write', { file_path: `${root}/.ai/figma-batch.json`, content: '{}' }));
+    assert.ok(asks('Bash', { command: `echo '{}' > .ai/figma-batch.json` }));
+  });
 });

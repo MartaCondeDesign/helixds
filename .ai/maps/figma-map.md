@@ -5,12 +5,12 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 233 of 245 code props match Figma exactly.**
-**Story coverage: 203 of 206 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 240 of 252 code props match Figma exactly.**
+**Story coverage: 213 of 216 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
-From `contracts/figma-conversion.json` v1.16.0 (owner-approved 2026-10-21; explained with the
+From `contracts/figma-conversion.json` v1.18.0 (owner-approved 2026-12-15; explained with the
 common patterns in `.ai/maps/figma-conversion.md`). Every row below says which rule produced it; a component
 only needs its own approval for an exception (its contract's `figma.propertyMap`). The one Figma-only property
 is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are never in it.
@@ -25,6 +25,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `list-count` | a list of items the component draws one after another — any array-typed prop (options, avatars, actions, items, categories, series…) except listCount.exclude (selected values) | `VARIANT {name} = how many items: listCount.min … listCount.max (2 … 7)` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) |
 | `union` | a union of string or number literals | `VARIANT {name} = the same values` | same values as code |
 | `show-hide-boolean` | a boolean listed in showHideBooleans — it only shows or hides one part | `BOOLEAN {name}` | shows / hides a part |
+| `hide-boolean` | a boolean named hide{Part} (hideLabel…) — it only hides one part, the opposite way round from a Figma BOOLEAN (true = visible) | `BOOLEAN {part}. (Figma-only helper, on = the part shows = hide{Part}=false)` | shows the part — on = hide{Part} off (owner's decision 2026-12-15: a VARIANT doubled every set — Textarea had 224 variants) |
 | `look-boolean` | any other boolean — it changes a color, size or layout (a Figma BOOLEAN can only show/hide a layer) | `VARIANT {name} = false / true` | changes the look → false/true toggle |
 | `slot` | an optional ReactNode (header, actions, footer, start, end, sidenav, topbar…) | `BOOLEAN {name} (or {name}. + TEXT {name} for slotsWithText)` | shows the slot |
 | `text` | a required string that a part renders, a required ReactNode, placeholder, or children of a textChildren component | `TEXT {name}` | its text |
@@ -76,6 +77,41 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardToggle` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `accordion-root`, `accordion-header`, `accordion-title`, `accordion-chevron`, `accordion-panel`, `accordion-panel-inner`
+
+### Alert (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `VARIANT` `variant` = `neutral` / `info` / `success` / `warning` / `danger` | same values as code · `union` | ✓ |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `dismissible` | `boolean` | `BOOLEAN` `dismissible` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `onDismiss` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel` | exception, approved 2026-12-15 — the action is a nested Button instance, as in Modal: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Alert can't reach a nested instance's text | ✓ |
+| `onPrimaryAction` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
+**Stories → Figma:** ✓ all 10 stories
+
+- `Default` → ✓ `default` — every Figma property at its default value
+- `Neutral` → ✓ `variant=neutral`
+- `Info` → ✓ `variant=info`
+- `Success` → ✓ `variant=success`
+- `Warning` → ✓ `variant=warning, primaryActionLabel=true`
+- `Danger` → ✓ `variant=danger, primaryActionLabel=true, dismissible=true`
+- `AllVariants` → ✓ layout of existing variants
+- `WithActionAndClose` → ✓ `variant=warning, primaryActionLabel=true, dismissible=true`
+- `LabelOnly` → ✓ `variant=success, description.=false`
+- `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the nested Button and IconButton (their state=focus)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `alert`, `alert-icon`, `alert-content`, `alert-label`, `alert-description`, `alert-action`, `alert-close`
 
 ### AppShell (`v1.0.0`, stable)
 
@@ -445,7 +481,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
@@ -578,7 +614,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
@@ -613,7 +649,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `WithDescription` → ✓ `description.=true`
 - `WithLeadingIcon` → ✓ `icon.=true`
 - `WithTrailingIcon` → ✓ `iconEnd.=true`
-- `SearchInput` → ✓ `hideLabel=true, icon.=true, fullWidth=true`
+- `SearchInput` → ✓ `label.=false, icon.=true, fullWidth=true`
 - `Invalid` → ✓ `invalid=true, errorMessage.=true, icon.=true`
 - `Required` → ✓ `required=true, icon.=true`
 - `Disabled` → ✓ `disabled=true, description.=true`
@@ -712,7 +748,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
@@ -957,7 +993,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
@@ -1045,7 +1081,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
 | `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
 | `checked` | `boolean \| undefined` | `VARIANT` `checked` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
@@ -1139,7 +1175,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
-| `hideLabel` | `boolean` | `VARIANT` `hideLabel` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `rows` | `number \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `maxLength` | `number \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `resize` | `'none' \| 'vertical' \| 'horizontal' \| 'both'` | `VARIANT` `resize` = `none` / `vertical` / `horizontal` / `both` | same values as code · `union` | ✓ |

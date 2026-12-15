@@ -55,9 +55,10 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    contract's `figma.properties`.
 6. **Lay the set out as a Propstar property table** (Phase 7) — the same output as the
    [Propstar](https://www.figma.com/community/plugin/1116018586739867857) "Create property table" command,
-   **with `BOOLEANS = []`**: the table shows the real COMPONENT_SET only. Expanding a boolean puts a column of
-   instance copies next to the set, which reads as extra variants (cleaned off every page 2026-10-03 after it
-   confused exactly that way) — booleans are shown by toggling them in the properties panel.
+   showing the real COMPONENT_SET only. Expanding a boolean puts a column of instance copies next to the set,
+   which reads as extra variants (cleaned off every page 2026-10-03 after it confused exactly that way) — booleans
+   are shown by toggling them in the properties panel. Headers are grouped: each axis's name in bold over a bracket
+   and its values, columns horizontal, rows vertical (owner 2026-12-15).
 7. **Plugin-API traps that produce wrong colors silently** (all hit on 2026-10-02):
    - **Fallback color.** A bound paint still carries a plain `color`, and Figma paints *that* in some
      renders (main components edited by script showed solid black while instances looked right). Always
@@ -186,6 +187,13 @@ button-icon-end   ← visible only when iconEnd prop is set
 ## Process
 
 ### Phase 0 — Gap analysis
+
+**Ask once, then run (owner 2026-12-15).** Before the first Figma script that adds, renames or deletes a property,
+combines variants or renames one, write the whole plan to `.ai/figma-batch.json` and stop for that one approval:
+`{ "components": ["Input", "Select"], "changes": "Input: hideLabel VARIANT → BOOLEAN label. …", "expiresAt": "<now + 4h>" }`.
+The owner gate shows it to the owner once; after that, `claude-figma-props-hook.mjs` lets every Figma script on those
+components run without asking until `expiresAt`. Never ask per script, and never touch a component outside the plan
+(it asks again). Send the scripts one at a time, not in parallel: a parallel batch can be dropped.
 
 1. Read all 6 mandatory files
 2. List: variants × sizes → how many base components to create
@@ -679,19 +687,50 @@ layer.fills = [newFill]; // MUST reassign — setBoundVariableForPaint returns a
 ### Phase 7 — Property table (Propstar layout)
 
 **Regenerate it every time a variant or a property changes — in the same step, never later** (owner's rule
-2026-10-21). A new axis, a new value, a renamed property or a rebuilt variant leaves the old table's labels and
-cells wrong (Avatar and AvatarGroup shipped with stale labels before this rule). Run `scripts/figma/propstar.js`
-(CONFIG: `setId`, `rows`, `cols`, optional `groups`, labels written `prop=value` so the audit can check them); it
-replaces the old table in place. The Phase 6 audit's `propstar` check fails when a label names a value the set
-doesn't have, or a variant sits outside the table.
+2026-10-21). A new axis, a new value, a renamed property or a rebuilt variant leaves the old table's headers and
+cells wrong (Avatar and AvatarGroup shipped with stale labels before this rule). The Phase 6 audit's `propstar` check
+fails when a header names an axis or value the set doesn't have, a variant sits outside the table, or the table still
+has the old `prop=value` labels.
 
+- **New table:** `scripts/figma/propstar.js` — CONFIG `{ setId, rows: [{ props }], cols: [{ props }], base }`. A cell
+  shows the variant whose props = base + row.props + col.props.
+- **Redraw the table already on the page** (after any change, or to bring an old one up to date):
+  `scripts/figma/propstar-rebuild.js` reads where each variant sits — no labels — and runs propstar.js's drawing code.
+  `drop: ['hideLabel']` leaves an axis out when it stopped being a variant.
+  It needs every row to share its row axes and every column its column axes. A set drawn with a one-off column
+  breaks that — Chart's `state=hover` column holds one variant per chart type, each with its own `categories` — so
+  draw it with propstar.js and an explicit CONFIG instead (Chart: rows variant × series, cols `state=default` ×
+  categories 2–12 then `{ state: 'hover' }`, `base: {}`). Print the script with:
+  `{ sed "s|__CONFIG__|{ setId: '602:362', drop: [] }|" scripts/figma/propstar-rebuild.js; sed '1,/── drawing ──/d' scripts/figma/propstar.js; }`
 
-Run `scripts/figma/property-table.js` through `use_figma` (`PAGE_ID`, `SET_ID`, `BOOLEANS` = `[]` — see rule
-6: no boolean expansion, the table shows only the real set). It reproduces Propstar's "Create property table": a `❖ {Name}`
-GRID frame, values of the first variant axis as row labels, the other axes (booleans outermost) as nested
-column headers with brackets, dashed `#9747FF` cells with 24px padding, the real COMPONENT_SET placed over
-the all-booleans-false cells and instances in the rest. Labels are Propstar's purple annotation chrome, not
-design tokens.
+It reproduces Propstar's "Create property table": a `❖ {Name}` GRID frame, dashed `#9747FF` cells with 24px padding,
+the real COMPONENT_SET over them. Only the real set — booleans are toggled in the panel, never expanded (rule 6).
+
+**Grouped headers** (owner's layout 2026-12-15, first drawn on Switch). Every axis is **its property name in bold
+(Inter Semi Bold 12) with a bracket over its values**, values below in Inter Medium 12, all in Propstar purple — the
+annotation chrome, not design tokens:
+
+```
+                state                 disabled          ← column axes: name, bracket ⎴ ...
+         default  hover  focus          true            ← ... values underneath
+ c ┌ false ┌ s  [cell] [cell] [cell]   [cell]
+ h │       s └ m  ...                                   ← row axes: the same turned 90° — the name vertical,
+ e │ true  ┌ s                                            a bracket, the values beside it
+ c └       └ m
+```
+
+- **Horizontal groups stay horizontal, vertical groups stay vertical:** column axes read top to bottom, row axes
+  read left to right with their names rotated 90°. Never a horizontal axis name over the row labels.
+- **Nested from the outermost axis** — the one that changes least — inwards: `checked ⎴ false / true`, inside each
+  `size ⎴ s / m`. Each nested axis repeats its name and bracket inside every outer group.
+- **A look flag drawn only at state=default is its own group** (`disabled`, `isLoading`, and `indeterminate`, which
+  can't be checked): `state ⎴ default hover focus` beside `disabled ⎴ true` — never `disabled=false` repeated over every
+  state, never `state=default` over the disabled column. A group without `state` (`size ⎴ s` → `disabled ⎴ false true`)
+  keeps both values.
+- Every axis shows its name, `variant` included (`variant ⎴ neutral info…`); the value alone sits under it.
+- A row or column whose groups end early reaches its value down (or across) to the cells.
+- Frames are named `Axis · {prop}` and `Value · {prop}={value}` — the audit reads those names, so never rename them.
+  This is only the table's annotation: the variant *names* stay `variant=neutral, state=default`.
 
 ### Phase 7b — Doc card (every new component, and after every change)
 

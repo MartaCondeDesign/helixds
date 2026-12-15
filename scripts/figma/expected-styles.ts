@@ -419,6 +419,15 @@ const SPECS: Record<string, Spec> = {
     target: 'side-panel-root',
     scope: () => '[data-helix-part="side-panel-root"][open]',
   },
+  Alert: {
+    story: 'components-alert--all-variants',
+    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'] },
+    states: ['default'],
+    args: () => ({}),
+    parts: { '(root)': { part: 'alert', fill: true, stroke: true }, 'alert-icon': { part: 'alert-icon', text: true }, 'alert-label': { part: 'alert-label', text: true }, 'alert-description': { part: 'alert-description', text: true } },
+    target: 'alert',
+    scope: v => `[data-helix-part="alert"][data-variant="${v.variant}"]`,
+  },
   Toast: {
     story: 'components-toast--opened',
     axes: { variant: ['success', 'danger'] },

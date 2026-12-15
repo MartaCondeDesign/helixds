@@ -27,8 +27,9 @@ string is a Figma text field, a code union is a Figma dropdown with the same val
 | List of drawn items (`options`, `actions`, `avatars`, `items` — an array) | `VARIANT` same name = how many items: `2` / `3` / … / `7` | dropdown | `list-count` |
 | A list the component hands to another Helix component (`<Menu options={options}>` — Select, MultiSelect) | — on this component: an exposed nested instance of that component, whose own count VARIANT is picked | the nested component's properties, inside this one's panel | `list-delegated` |
 | Union `'a' \| 'b'`, `1 \| 2` | `VARIANT`, same name, same values | dropdown | `union` |
-| Boolean that changes the look (`disabled`, `invalid`, `checked`, `isLoading`, `fullWidth`, `hideLabel`…) | `VARIANT` `false` / `true` | toggle — Figma shows a false/true variant as one | `look-boolean` |
+| Boolean that changes the look (`disabled`, `invalid`, `checked`, `isLoading`, `fullWidth`…) | `VARIANT` `false` / `true` | toggle — Figma shows a false/true variant as one | `look-boolean` |
 | Boolean that only shows/hides a part (`required`, `showCount`, `showCloseButton`, `dismissible`) | `BOOLEAN`, same name | toggle | `show-hide-boolean` |
+| Boolean that only **hides** a part (`hideLabel` — any `hide{Part}`) | `BOOLEAN` `{part}.` (`label.`), Figma-only helper: **on = the part shows = `hide{Part}` off** | toggle | `hide-boolean` |
 | Required string a part renders (`label` → `{prefix}-label` / `-legend`), `placeholder`, the text `children` of Button/Accordion/Modal/SidePanel/Card | `TEXT`, same name | text field | `text` |
 | Optional string with its own part (`description`, `errorMessage`, `primaryActionLabel`…) | `BOOLEAN` `name.` + `TEXT` `name` | toggle + text field | `optional-text` |
 | Icon (`icon`, `iconEnd`) | `BOOLEAN` `name.` + `INSTANCE_SWAP` `name` (a required icon: only the swap, named `name`) | toggle + icon picker | `icon` |
@@ -57,8 +58,14 @@ no nested item is hovered, pressed or selected — those are the item component'
 drawn on the item, never inside the list. Audit check 12.
 
 **Why a look-changing boolean is a VARIANT, not a BOOLEAN:** a Figma BOOLEAN can only show or hide a layer. It
-can't change a color or a size, and `true` always means "visible" — so `hideLabel=true` could never hide the
-label. A two-value `false`/`true` VARIANT can, and the panel still shows it as a toggle.
+can't change a color or a size. A two-value `false`/`true` VARIANT can, and the panel still shows it as a toggle.
+
+**Why a `hide{Part}` boolean is a BOOLEAN `{part}.` and not a VARIANT** (owner's decision 2026-12-15): `hideLabel` only
+hides one part — exactly what a Figma BOOLEAN does — but the other way round (a Figma BOOLEAN on = visible). Named
+`hideLabel` it would read inverted, so Figma gets the part's own toggle, `label.` (the dot: Figma-only, like
+`description.`), **on = the label shows = `hideLabel={false}`**. As a VARIANT it doubled every set it was in — Textarea
+reached 224 variants. Never make a show/hide prop a VARIANT: a VARIANT is only for what changes a color, a size or
+the layout. Any future `hide{Part}` prop follows the same rule (`pnpm docs:figma-map` applies it by its name).
 
 **Props that never get a Figma property, and why** (owner's decisions 2026-10-21 — `skip.why` in the JSON, so
 nobody adds them again):
@@ -143,12 +150,17 @@ and proposes a value for each, never fills it alone.
 - **Disabled:** `disabled=true` only with `state=default` and `invalid=false` — a disabled control doesn't hover,
   take focus or validate. All its text (label, description, required `*`, legend) binds `text/disabled`
   ([disabled-state.md](patterns/disabled-state.md)).
-- **Secondary toggles** (`fullWidth`, `hideLabel`, `isLoading`, `resize`) are drawn like every other variant: at
+- **Secondary toggles** (`fullWidth`, `isLoading`, `resize`) are drawn like every other variant: at
   every `size` and in every state the code can reach — `fullWidth` with default / hover / press / focus and
   disabled (owner's decision 2026-10-21; until then each was drawn once, at the default size and state, which left
   `fullWidth` and `isLoading` with no hover, focus or other sizes). The one limit is what code can't show: a loading
   Button, IconButton or Input is disabled (`disabled={disabled || isLoading}`), so `isLoading=true` is drawn at
   `state=default`, enabled and valid, only (`variants.loadingDisables`).
+- **Values that look the same are drawn once** (`variants.sameLook`, owner's decision 2026-12-15): when several
+  values of a union draw the same thing, one of them is drawn in every state and the others only once, at the
+  default variant. Textarea's `resize`: `vertical`, `horizontal` and `both` show the same corner handle (only the
+  drag direction differs), so `none` and `vertical` are drawn everywhere, `horizontal` and `both` once. The VARIANT
+  keeps every code value. The contract records it in `figma.sameLook`.
 - **Impossible combinations aren't drawn** (Checkbox `checked` + `indeterminate`: code shows indeterminate). The
   contract's `figma.variantCombinations` lists what's left.
 - **Focus ring never clipped:** in a variant that draws the focus ring (`state=focus`, and `state=open` where it
@@ -159,6 +171,12 @@ and proposes a value for each, never fills it alone.
 - **Booleans are toggled in the panel**, never expanded into extra variants or table columns.
 - **Propstar table:** rows = the main look axis (`checked`, `variant`…), columns = the other axes grouped
   (`invalid: false` × state · `invalid: true` × state · `disabled: true`).
+  Headers are grouped (owner 2026-12-15): each axis is its property name in bold with a bracket over its values —
+  column axes read horizontally, row axes vertically (the name rotated 90°), nested from the axis that changes least
+  inwards (`checked ⎴ false / true`, inside each `size ⎴ s / m`). A flag drawn only at state=default (`disabled`,
+  `isLoading`, `indeterminate`) is its own group beside `state` (`state ⎴ default hover focus` · `disabled ⎴ true`).
+  `scripts/figma/propstar.js` draws it; `propstar-rebuild.js` redraws the table on the page; the audit checks it.
+  The variant names themselves keep `variant=neutral, state=default` (Figma needs the property name).
 
 ## Code-only components
 
@@ -177,7 +195,7 @@ converts exactly like its siblings.
 
 | Pattern | Components | Properties | `state` |
 |---|---|---|---|
-| **form-field** | Input, Textarea, Select, MultiSelect | `label` TEXT · `hideLabel`, `invalid`, `disabled`, `fullWidth` false/true · `required` BOOLEAN · `description`, `errorMessage` BOOLEAN + TEXT · `size` VARIANT · `icon`/`iconEnd` BOOLEAN + INSTANCE_SWAP | default / hover / focus |
+| **form-field** | Input, Textarea, Select, MultiSelect, Combobox | `label` TEXT · `label.` BOOLEAN (`hideLabel`) · `invalid`, `disabled`, `fullWidth` false/true · `required` BOOLEAN · `description`, `errorMessage` BOOLEAN + TEXT · `size` VARIANT · `icon`/`iconEnd` BOOLEAN + INSTANCE_SWAP | default / hover / focus |
 | **checkable** | Checkbox, RadioButton, Switch | `label` TEXT · `checked` (+ `indeterminate`), `invalid`, `disabled` false/true · `required` BOOLEAN · `description`, `errorMessage` BOOLEAN + TEXT | default / hover / focus |
 | **group** | CheckboxGroup, RadioGroup, ChipGroup | `label` TEXT (the legend) · `orientation` VARIANT · `invalid`, `disabled` false/true · `required` BOOLEAN · `description`, `errorMessage` BOOLEAN + TEXT — options are instances of the item component | none — hover/focus live in each item |
 | **action** | Button, IconButton, FAB, Chip, SegmentedControl, NavItem | `children`/`label` TEXT · `variant`, `size` VARIANT · `icon`/`iconEnd` BOOLEAN + INSTANCE_SWAP · `isLoading`, `disabled`, `fullWidth` false/true | default / hover / press / focus |

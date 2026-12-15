@@ -15,9 +15,9 @@ const meta: Meta<typeof Textarea> = {
     value: undefined, // Figma value. (empty / filled) — a variant, so it leads the props, like Select
     invalid: undefined,
     fullWidth: undefined,
-    hideLabel: undefined,
     resize: undefined,
     disabled: undefined,
+    hideLabel: undefined, // Figma label. (BOOLEAN, rule hide-boolean) — not a variant, right before label
     label: 'Description',
     placeholder: 'Write something…',
     onChange: fn(),

@@ -32,6 +32,18 @@ const TOKENS = 'packages/tokens/src/tokens.json';
 const CSS = 'packages/core/src/globals.css';
 
 const git = (cmd: string) => execSync(`git ${cmd}`, { cwd: root, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+// A shallow clone (cloud sessions, CI checkouts) has no commit a component was synced at, so every diff
+// against syncedCommit failed and every component read as "changed since the last Figma sync" — 25 false
+// ⚠ on 2026-12-15. Fetch the full history once, before the first comparison.
+try {
+  if (git('rev-parse --is-shallow-repository') === 'true') {
+    console.log('▶ Shallow git clone — fetching the full history so Figma drift compares against the synced commits…');
+    execSync('git fetch --unshallow --quiet', { cwd: root, stdio: 'ignore', timeout: 120_000 });
+  }
+} catch {
+  console.warn('⚠️  Could not fetch the full git history: Figma drift may report components as changed that are not.');
+}
 const showAt = (rev: string, file: string): string | null => {
   try { return git(`show ${rev}:${file}`); } catch { return null; }
 };

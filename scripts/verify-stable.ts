@@ -26,7 +26,9 @@
  * changes mid-run, which made play tests fail at random ("Execution context was destroyed", then timeouts)
  * — a different component each run. --url runs against a Storybook you already have running instead.
  *
- * Run: pnpm verify:stable [--no-build] [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ * Run: pnpm verify:stable [--only <Name,Name>] [--no-build] [--url http://localhost:6006] [--skip-browser] [--dry-run] [--details]
+ *   --only runs the browser tests for those components' story files only and keeps every other component's
+ *   last results — for building or changing one component (~1–2 min instead of ~20). Run it in full before a PR.
  *   --no-build reuses apps/storybook/dist as it is (faster when nothing changed since the last build).
  *   --details prints what each failing criterion is missing, per component.
  */
@@ -47,6 +49,9 @@ const useStatic = urlIdx === -1;
 const STATIC_PORT = 6107;
 const sbUrl = useStatic ? `http://127.0.0.1:${STATIC_PORT}` : args[urlIdx + 1]!;
 const dryRun = args.includes('--dry-run');
+const onlyIdx = args.indexOf('--only');
+const only: string[] = onlyIdx === -1 ? [] : (args[onlyIdx + 1] ?? '').split(',').map(s => s.trim()).filter(Boolean);
+if (onlyIdx !== -1 && !only.length) { console.error('❌ --only needs component names: --only Alert or --only Alert,Badge'); process.exit(1); }
 
 const sbDir = path.join(root, 'apps/storybook');
 const resultsDir = path.join(sbDir, '.test-results');
@@ -77,6 +82,8 @@ if (!skipBrowser && useStatic) {
     if (build.status !== 0) { console.error('❌ Storybook build failed.'); process.exit(1); }
   }
   const server = spawn(process.execPath, [path.join(root, 'scripts/serve-static.mjs'), dist, String(STATIC_PORT)], { stdio: 'ignore' });
+  // unref: the server must not keep this process alive once the work is done (it hung after its last line).
+  server.unref();
   process.on('exit', () => server.kill());
   for (let i = 0; i < 50; i++) {
     try { execSync(`curl -sf -o /dev/null --max-time 1 ${sbUrl}/index.json`); break; } catch { execSync('sleep 0.2'); }
@@ -89,9 +96,25 @@ if (!skipBrowser) {
     console.error(`❌ Storybook isn't reachable at ${sbUrl}. ${useStatic ? 'The static server didn\'t start' : 'Start it (pnpm sb)'} — or pass --skip-browser to reuse the last results.`);
     process.exit(1);
   }
-  fs.rmSync(resultsDir, { recursive: true, force: true });
+  // --only: the story files of those components, and only their old results go. Every other component keeps
+  // its last results, so its status is computed as before.
+  const onlyFiles = only.map(name => {
+    const rel = ['stories/Components', 'stories/Layout'].map(d => `${d}/${name}.stories.tsx`).find(f => fs.existsSync(path.join(sbDir, f)));
+    if (!rel) { console.error(`❌ --only ${name}: no stories/Components or stories/Layout/${name}.stories.tsx`); process.exit(1); }
+    return rel;
+  });
+  if (only.length) {
+    if (!fs.existsSync(jestJson)) { console.error('❌ --only needs the results of a full run first — run pnpm verify:stable once without it.'); process.exit(1); }
+    const titles = new Set(only.flatMap(n => [`Components/${n}`, `Layout/${n}`]));
+    for (const f of fs.readdirSync(a11yDir)) {
+      const r = JSON.parse(fs.readFileSync(path.join(a11yDir, f), 'utf-8'));
+      if (titles.has(r.title)) fs.rmSync(path.join(a11yDir, f));
+    }
+  } else {
+    fs.rmSync(resultsDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(a11yDir, { recursive: true });
-  console.log(`▶ Running the Storybook test-runner against ${sbUrl} (stories, keyboard tests, axe light + dark)…`);
+  console.log(`▶ Running the Storybook test-runner against ${sbUrl} (stories, keyboard tests, axe light + dark)${only.length ? ` — only ${only.join(', ')}` : ''}…`);
   // Non-zero exit just means some play test failed — that's data for criterion 5, not a crash.
   // test-runner doesn't forward jest's --outputFile (it's read as a test path pattern instead), so
   // --json prints the report to stdout — capture it and write jest.json ourselves.
@@ -100,10 +123,17 @@ if (!skipBrowser) {
     // and on a loaded machine Jest's default 15 s cut stories off mid-check. A story cut off leaves its
     // page.evaluate running while the runner moves to the next story, so the next one fails too ("Execution
     // context was destroyed", "Axe is already running") — the random keyboard failures.
-    'stories/Components', 'stories/Layout', '--maxWorkers=4', '--testTimeout=60000'],
+    ...(only.length ? onlyFiles : ['stories/Components', 'stories/Layout']), '--maxWorkers=4', '--testTimeout=60000'],
     { cwd: sbDir, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   const report = (run.stdout ?? '').split('\n').find(l => l.startsWith('{"num'));
-  if (report) fs.writeFileSync(jestJson, report);
+  if (report && only.length) {
+    // Merge: the new results replace those story files' old ones; the rest stay.
+    const fresh = JSON.parse(report);
+    const prev = JSON.parse(fs.readFileSync(jestJson, 'utf-8'));
+    const ran = (name: string) => onlyFiles.some(f => name.endsWith(f));
+    prev.testResults = [...(prev.testResults ?? []).filter((t: any) => !ran(t.name)), ...(fresh.testResults ?? [])];
+    fs.writeFileSync(jestJson, JSON.stringify(prev));
+  } else if (report) fs.writeFileSync(jestJson, report);
 }
 if (!fs.existsSync(a11yDir) || !fs.existsSync(jestJson)) {
   console.error('❌ No test-runner results found — run without --skip-browser first.');

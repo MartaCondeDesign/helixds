@@ -1,5 +1,5 @@
 {
-  "$comment": "Snapshot of every Helix component property in the Figma file (7w45h4vr4gBrsPKIkj3TfM), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-05. Never edit by hand: run the read again after changing a component in Figma.",
+  "$comment": "Snapshot of every Helix component property in the Figma file (7w45h4vr4gBrsPKIkj3TfM), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-15. Never edit by hand: run the read again after changing a component in Figma.",
   "components": {
     "Accordion": {
       "nodeId": "468:42",
@@ -36,6 +36,44 @@
           "values": [
             "default",
             "focus"
+          ]
+        }
+      ]
+    },
+    "Alert": {
+      "nodeId": "812:225",
+      "type": "COMPONENT_SET",
+      "page": "Alert",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "dismissible",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "primaryActionLabel",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "danger"
           ]
         }
       ]
@@ -628,6 +666,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -681,14 +723,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",
@@ -822,6 +856,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -871,14 +909,6 @@
           "values": [
             "empty",
             "filled"
-          ]
-        },
-        {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
           ]
         },
         {
@@ -1028,6 +1058,10 @@
       "page": "MultiSelect",
       "properties": [
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1081,14 +1115,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",
@@ -1397,6 +1423,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1457,14 +1487,6 @@
           ]
         },
         {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
           "name": "state",
           "type": "VARIANT",
           "values": [
@@ -1509,6 +1531,10 @@
       "page": "Switch",
       "properties": [
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1526,14 +1552,6 @@
           "values": [
             "s",
             "m"
-          ]
-        },
-        {
-          "name": "hideLabel",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
           ]
         },
         {
@@ -1684,6 +1702,10 @@
           "type": "TEXT"
         },
         {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
           "name": "label",
           "type": "TEXT"
         },
@@ -1733,14 +1755,6 @@
         },
         {
           "name": "fullWidth",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ]
-        },
-        {
-          "name": "hideLabel",
           "type": "VARIANT",
           "values": [
             "false",

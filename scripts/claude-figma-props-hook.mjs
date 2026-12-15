@@ -13,6 +13,11 @@
  * Read-only scripts, layout, fills and bindings go straight through. Components are recognised by the node ids
  * the script names (looked up in .ai/figma-props.json) and by contract names it quotes. Fails open: a payload
  * it can't read lets the call through.
+ *
+ * Batch approval (owner 2026-12-15): instead of one question per script, the agent first writes the whole plan to
+ * .ai/figma-batch.json — { components: [...], changes: "...", expiresAt: ISO } — and the owner approves it once
+ * (claude-owner-gate-hook.mjs guards that file). Until expiresAt, a script whose components are all in that list
+ * runs without asking. A script on any other component, or one whose component can't be told, still asks.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,6 +49,16 @@ const ids = [...code.matchAll(/['"`](\d+:\d+)['"`]/g)].map(m => m[1]);
 const quoted = new Set([...code.matchAll(/['"`]([A-Z][A-Za-z]+)['"`]/g)].map(m => m[1]));
 const components = [...new Set([...ids.map(id => byId[id]).filter(Boolean), ...contracts.filter(n => quoted.has(n))])];
 
+// An approved batch covers this script: every component it touches is in the plan, and the plan hasn't expired.
+let batch = null;
+try { batch = JSON.parse(read('.ai/figma-batch.json')); } catch {}
+const batchCovers = batch && Array.isArray(batch.components) && components.length > 0
+  && Date.parse(batch.expiresAt) > Date.now() && components.every(c => batch.components.includes(c));
+if (batchCovers) {
+  recordHookTrace({ hook: 'figma-props', decision: 'allow', payload, findings: [{ gate: 'Figma component properties', message: `batch-approved: ${calls.join(', ')} — ${components.join(', ')}` }] });
+  process.exit(0);
+}
+
 const map = read('.ai/maps/figma-map.md');
 const sectionOf = name => {
   const sec = map.split(/^### /m).find(s => s.startsWith(`${name} (`));
@@ -65,5 +80,6 @@ console.log(JSON.stringify(ask(payload,
   'Rule 16: every Figma property has the code prop\'s exact name and kind, in the code\'s order. Check the table — ' +
   'code prop · the Figma property it must be · what Figma has today (last snapshot) — and approve only if the ' +
   'names the script creates or renames are the ones in the "Figma property" column. Anything else (a new name, a ' +
-  'Figma-only property) is your decision: deny and ask the agent for the options.\n\n' + tables,
+  'Figma-only property) is your decision: deny and ask the agent for the options.\n' +
+  'Tip: to be asked once for a whole batch, have the agent write the plan to .ai/figma-batch.json first.\n\n' + tables,
 )));
