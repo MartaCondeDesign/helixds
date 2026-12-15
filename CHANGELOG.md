@@ -99,8 +99,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([#4](https://github.com/MartaCondeDesign/helixds/pull/4))
-  - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
+- 2026-12-15 — Merge remote-tracking branch 'origin/main' into fix-chart-drawin-on-load (latest commit)
+- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helixds/commit/a3637e3))
+  - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
+  - Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height
+  - Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI
+  - Changeset: Alert build fix (patch)
+- 2026-12-15 — Update CHANGELOG.md for #4 ([`28d092e`](https://github.com/MartaCondeDesign/helixds/commit/28d092e))
+- 2026-12-15 — Merge remote-tracking branch 'origin/main' into fix-chart-drawin-on-load ([`ba2d2c6`](https://github.com/MartaCondeDesign/helixds/commit/ba2d2c6))
 - 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([`b38ae79`](https://github.com/MartaCondeDesign/helixds/commit/b38ae79))
   - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
   - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
@@ -463,6 +469,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Mobile font sizes via the resolver's viewport modifier
   - Dark mode on the palette: every dark value is now an alias
 - 2026-10-14 — Motion: transitions.dev effects on Toast, Menu, Button and the donut Chart (#5) ([`f5df45f`](https://github.com/MartaCondeDesign/helixds/commit/f5df45f))
+- 2026-10-12 — Chart: keep the draw-in order on first load — restart it if an update lands mid-animation ([`7c5f856`](https://github.com/MartaCondeDesign/helixds/commit/7c5f856))
 - 2026-10-12 — Evals: record answer duration and post the eval score on a PR (#1) ([`d9ed415`](https://github.com/MartaCondeDesign/helixds/commit/d9ed415))
 - 2026-10-12 — Charts: all-blue palette and draw-in motion; NavItem: tinted current item with a blue bar; one motion family (#2) ([`b266608`](https://github.com/MartaCondeDesign/helixds/commit/b266608))
 - 2026-10-12 — a11y.applied in every contract — the accessibility layer each component applies, read from the real code: focus rule and its tokens (or the inner components that draw it), ARIA per part, what a screen reader announces, measured contrast for text AND icons in light and dark, smallest target, reduced motion. Written by pnpm a11y; verify:a11y-contracts fails a contract without it ([`b921459`](https://github.com/MartaCondeDesign/helixds/commit/b921459))
