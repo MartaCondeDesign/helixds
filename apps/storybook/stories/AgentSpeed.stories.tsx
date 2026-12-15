@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import timelineHtml from '../../../quality/agent-timeline.html?raw';
 import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 
@@ -7,11 +9,11 @@ import { StoryHeader } from './_shared/StoryHeader';
 // --record). Times are agent time: waits for the person longer than 60 s are cut.
 type Build = {
   key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
-  ttfwSec: number; activeSec: number; readsBeforeWrite: number; writes: number; checks: number; errors: number; figmaCalls: number;
+  ttfwSec: number | null; activeSec: number; readsBeforeWrite: number; writes: number; checks: number; errors: number; figmaCalls: number;
 };
 const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
 const builds = speed.builds;
-const code = builds.filter(b => b.phase === 'code');
+const code = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null) as Array<Build & { ttfwSec: number }>;
 const figma = builds.filter(b => b.phase === 'figma');
 
 const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -54,6 +56,7 @@ function AgentSpeedPage() {
         <Metric label="TTFW — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
         <Metric label="TTFW — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
         <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
+        <Metric label="Figma TTFW — median" value={orDash(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
         <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
       </div>
 
@@ -99,7 +102,7 @@ function AgentSpeedPage() {
                 <TableCell><strong>{b.name}</strong></TableCell>
                 <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
                 <TableCell>{when(b.started)}</TableCell>
-                <TableCell>{mmss(b.ttfwSec)}</TableCell>
+                <TableCell>{orDash(b.ttfwSec)}</TableCell>
                 <TableCell>{mmss(b.activeSec)}</TableCell>
                 <TableCell>{b.readsBeforeWrite}</TableCell>
                 <TableCell>{b.writes}</TableCell>
@@ -125,4 +128,26 @@ const meta: Meta = { title: 'Data/Agent speed', parameters: { layout: 'padded' }
 export default meta;
 type Story = StoryObj;
 
-export const Overview: Story = { render: () => <AgentSpeedPage /> };
+// The report `pnpm eval:timeline` opens in the browser, as it is: one block per build in the style of Nathan Curtis's
+// session timing — reads as shaped markers, writes as W/F tags, checks as ✓/✗ pills. Written by `pnpm eval:speed`,
+// without the text of the person's prompts (their dashed line stays).
+function TimelineView() {
+  const [height, setHeight] = useState(900);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
+      <StoryHeader
+        title="Agent speed — timeline"
+        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (TTFW), every write, check and Figma call. Hover a marker for the file or command. Refresh with pnpm eval:speed."
+      />
+      <iframe
+        title="Agent session timeline"
+        srcDoc={timelineHtml}
+        onLoad={e => { const doc = e.currentTarget.contentDocument; if (doc) setHeight(doc.documentElement.scrollHeight + 16); }}
+        style={{ width: '100%', height, border: 0, borderRadius: 'var(--helix-radius-l)' }}
+      />
+    </div>
+  );
+}
+
+export const Dashboard: Story = { render: () => <AgentSpeedPage /> };
+export const Timeline: Story = { render: () => <TimelineView /> };

@@ -274,7 +274,8 @@ pnpm eval:timeline          where agent time goes, from the Claude Code transcri
                             first write) is the key speed metric (ADR-020). --match helix --components: one row per
                             component build · --explain <Name>: why one build was slow
 pnpm eval:speed             record those builds (TTFW, agent time, reads, writes, checks, Figma calls) in
-                            quality/agent-speed.json — Storybook's Data/Agent speed page; run it on the machine that built
+                            quality/agent-speed.json + quality/agent-timeline.html (prompt text left out) — Storybook's Data/Agent speed
+                            page, Dashboard and Timeline stories; run it on the machine that built
                             the component (transcripts are local). Data/All metrics lists every metric Helix measures
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
