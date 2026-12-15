@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-14T14:59:21.501Z",
+  "generatedAt": "2026-12-15T15:30:29.766Z",
   "sources": {
-    "stabilityGeneratedAt": "2026-10-13T18:13:48.437Z",
+    "stabilityGeneratedAt": "2026-12-15T15:30:07.224Z",
     "evalRuns": 0,
     "lastEvalRunAt": null,
     "weeklyEvalRuns": 0,
@@ -9,11 +9,11 @@
     "unscoredComponents": []
   },
   "components": {
-    "total": 33,
+    "total": 37,
     "byStatus": {
       "draft": 0,
-      "beta": 22,
-      "stable": 11
+      "beta": 1,
+      "stable": 36
     },
     "failedCriteria": [
       {
@@ -59,12 +59,13 @@
     ]
   },
   "figma": {
-    "synced": 11,
-    "stale": 9,
-    "missing": 13
+    "synced": 32,
+    "stale": 0,
+    "missing": 1,
+    "exempt": 4
   },
   "tokens": {
-    "defined": 808
+    "defined": 871
   },
   "evals": {
     "generations": 0,
@@ -134,9 +135,9 @@
     ],
     "basis": {
       "since": {
-        "hash": "de180c5",
-        "subject": "Remove blog images from the repo — they live on the Desktop; ignore docs/blog/ (#3)",
-        "at": 1791818754000
+        "hash": "eb1c3c4",
+        "subject": "Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36)",
+        "at": 1793292657000
       },
       "olderExcluded": 0,
       "superseded": 0
@@ -632,27 +633,27 @@
   },
   "accessibility": {
     "score": 1,
-    "meetsMinimum": 33,
-    "generatedAt": "2026-10-13T18:05:09.421Z"
+    "meetsMinimum": 37,
+    "generatedAt": "2026-12-15T14:56:02.233Z"
   },
   "governance": {
-    "total": 33,
-    "complete": 33,
+    "total": 37,
+    "complete": 37,
     "rate": 1,
     "incomplete": []
   },
-  "healthScore": 0.7333333333333333,
+  "healthScore": 0.9885339885339886,
   "healthScoreBreakdown": {
-    "componentReadiness": 0.3333333333333333,
-    "figmaAlignment": 0.3333333333333333,
+    "componentReadiness": 0.972972972972973,
+    "figmaAlignment": 0.9696969696969697,
     "agentReliability": null,
     "ruleCompliance": 1,
     "governanceCoverage": 1,
     "accessibility": 1
   },
   "weekly": {
-    "from": "2026-10-07",
-    "to": "2026-10-14",
+    "from": "2026-12-08",
+    "to": "2026-12-15",
     "evals": {
       "generations": 0,
       "passRate": null,

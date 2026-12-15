@@ -1,12 +1,18 @@
 {
-  "generatedAt": "2026-10-14T14:59:21.468Z",
-  "commit": "a01c7c4",
+  "generatedAt": "2026-12-15T15:30:29.741Z",
+  "commit": "650a840",
   "components": {
     "Accordion": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
       "tokenCoverage": 0
+    },
+    "Alert": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
     },
     "Avatar": {
       "tokenReferences": 0,
@@ -39,22 +45,22 @@
       "tokenCoverage": 0
     },
     "Chart": {
-      "tokenReferences": 0,
+      "tokenReferences": 1,
       "hardcodedColors": 1,
       "hardcodedDimensions": 0,
-      "tokenCoverage": 0
+      "tokenCoverage": 0.5
     },
     "Checkbox": {
-      "tokenReferences": 1,
+      "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
-      "tokenCoverage": 0.3333333333333333
+      "tokenCoverage": 0
     },
     "CheckboxGroup": {
-      "tokenReferences": 1,
+      "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 0,
-      "tokenCoverage": 1
+      "tokenCoverage": null
     },
     "Chip": {
       "tokenReferences": 16,
@@ -66,6 +72,12 @@
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
+      "tokenCoverage": 0
+    },
+    "Combobox": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
     "FAB": {
@@ -89,7 +101,7 @@
     "Input": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 4,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
     "Menu": {
@@ -116,6 +128,12 @@
       "hardcodedDimensions": 2,
       "tokenCoverage": 0
     },
+    "Popover": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
+      "tokenCoverage": 0
+    },
     "RadioButton": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
@@ -123,10 +141,10 @@
       "tokenCoverage": null
     },
     "RadioGroup": {
-      "tokenReferences": 1,
+      "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
-      "tokenCoverage": 0.5
+      "tokenCoverage": 0
     },
     "SegmentedControl": {
       "tokenReferences": 0,
@@ -153,6 +171,12 @@
       "tokenCoverage": 0
     },
     "Table": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
+    },
+    "Tabs": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 0,

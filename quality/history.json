@@ -110,5 +110,22 @@
       "stale": 9,
       "missing": 13
     }
+  },
+  {
+    "date": "2026-12-15",
+    "score": 0.9885339885339886,
+    "evalPassRate": null,
+    "tokens": 871,
+    "components": {
+      "draft": 0,
+      "beta": 1,
+      "stable": 36
+    },
+    "figma": {
+      "synced": 32,
+      "stale": 0,
+      "missing": 1,
+      "exempt": 4
+    }
   }
 ]

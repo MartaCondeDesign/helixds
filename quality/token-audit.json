@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-10-14T14:59:21.468Z",
-  "commit": "a01c7c4",
+  "generatedAt": "2026-12-15T15:30:29.741Z",
+  "commit": "650a840",
   "totals": {
-    "tokenRefs": 20,
+    "tokenRefs": 18,
     "hardcodedColors": 1,
-    "hardcodedDimensions": 81,
-    "componentsWithGaps": 21,
-    "coverage": 0.19607843137254902
+    "hardcodedDimensions": 84,
+    "componentsWithGaps": 23,
+    "coverage": 0.17475728155339806
   },
   "components": [
     {
@@ -15,6 +15,13 @@
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
       "coverage": 0
+    },
+    {
+      "component": "Alert",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
     },
     {
       "component": "Avatar",
@@ -53,24 +60,24 @@
     },
     {
       "component": "Chart",
-      "tokenRefs": 0,
+      "tokenRefs": 1,
       "hardcodedColors": 1,
       "hardcodedDimensions": 0,
-      "coverage": 0
+      "coverage": 0.5
     },
     {
       "component": "Checkbox",
-      "tokenRefs": 1,
+      "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
-      "coverage": 0.3333333333333333
+      "coverage": 0
     },
     {
       "component": "CheckboxGroup",
-      "tokenRefs": 1,
+      "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 0,
-      "coverage": 1
+      "coverage": null
     },
     {
       "component": "Chip",
@@ -84,6 +91,13 @@
       "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
+      "coverage": 0
+    },
+    {
+      "component": "Combobox",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
@@ -111,7 +125,7 @@
       "component": "Input",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 4,
+      "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
@@ -143,6 +157,13 @@
       "coverage": 0
     },
     {
+      "component": "Popover",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
+      "coverage": 0
+    },
+    {
       "component": "RadioButton",
       "tokenRefs": 0,
       "hardcodedColors": 0,
@@ -151,10 +172,10 @@
     },
     {
       "component": "RadioGroup",
-      "tokenRefs": 1,
+      "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
-      "coverage": 0.5
+      "coverage": 0
     },
     {
       "component": "SegmentedControl",
@@ -186,6 +207,13 @@
     },
     {
       "component": "Table",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
+    },
+    {
+      "component": "Tabs",
       "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 0,
