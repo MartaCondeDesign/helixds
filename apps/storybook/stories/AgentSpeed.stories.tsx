@@ -18,6 +18,7 @@ const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
 const builds = speed.builds;
 const code = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null) as Array<Build & { ttfwSec: number }>;
 const figma = builds.filter(b => b.phase === 'figma');
+const figmaRead = figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec]);
 
 const minutes = (sec: number) => Math.round(sec / 6) / 10;
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
@@ -51,11 +52,13 @@ function AgentSpeedPage() {
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Metric label="AI Speed (last build)" value={last ? minSec(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
-        <Metric label="AI Speed (median)" value={minSec(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? 'faster' : 'slower'} by ${minSec(Math.abs(trend))} than the first one`}`} />
-        <Metric label="Build time (median)" value={minSec(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
-        <Metric label="AI Speed in Figma (median)" value={minSec(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
-        <Metric label="Figma time (median)" value={minSec(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
+        {/* One card per step of a build, so it reads at a glance where the time goes (owner 2026-12-16).
+            Reading = the time before the first write (AI Speed); the rest of the session is the writing. */}
+        <Metric label="Reading files" value={minSec(median(code.map(b => b.ttfwSec)))} detail={`AI Speed: files the agent reads before its first line of code · over ${code.length} builds${trend === null ? '' : `, ${trend <= 0 ? 'faster' : 'slower'} by ${minSec(Math.abs(trend))} than the first`}`} />
+        <Metric label="Writing code" value={minSec(median(code.map(b => Math.max(0, b.activeSec - b.ttfwSec))))} detail="From the first file written to the last, checks and fixes included" />
+        <Metric label="Figma planning" value={minSec(median(figmaRead))} detail="Reading the contract and the file before the first change on the canvas" />
+        <Metric label="Figma design" value={minSec(median(figma.flatMap(b => b.ttfwSec === null ? [] : [Math.max(0, b.activeSec - b.ttfwSec)])))} detail={`Building or updating the component set · over ${figma.length} sessions`} />
+        <Metric label="Figma review" value="—" detail="Not measured yet: the audit runs inside the Figma session, so its time is part of Figma design" />
       </div>
 
       <Card header="AI Speed, build after build">
