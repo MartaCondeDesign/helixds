@@ -753,6 +753,8 @@
     white-space:   nowrap;
     line-height:   var(--helix-badge-lineHeight);
     border:        1px solid transparent;
+    /* Hug: as wide as its content, never stretched by a grid or flex column (contract sizing.width, owner 2026-12-16). */
+    width:         fit-content;
   }
 
   /* Side padding = badge padding + badge-content's 2px: xs 4+2 = 6px, s 8+2 = 10px — scale tokens only,
@@ -2996,6 +2998,8 @@
     padding:       var(--helix-segmentedControl-padding);
     border-radius: var(--helix-segmentedControl-radius);
     background-color: var(--helix-segmentedControl-fill-track);
+    /* Hug: as wide as its options, never stretched by a grid or flex column (contract sizing.width, owner 2026-12-16). */
+    width:         fit-content;
   }
   /* Real disabled colors, not opacity — .ai/maps/patterns/disabled-state.md */
   [data-helix-part="segmented-control-root"][data-disabled] {

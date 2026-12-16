@@ -99,7 +99,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([#58](https://github.com/MartaCondeDesign/helixds/pull/58))
+- 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([#60](https://github.com/MartaCondeDesign/helixds/pull/60))
+  - Health: metric switch beside Over time, Day/Month/Year on the right
+  - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
+  - Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card
+  - AI Speed: one card per build step (reading files, writing code, Figma planning, design, review)
+- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helixds/commit/e913056))
   - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes
   - Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text
 - 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([`515c4c8`](https://github.com/MartaCondeDesign/helixds/commit/515c4c8))

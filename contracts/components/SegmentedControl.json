@@ -61,7 +61,8 @@
       "note": "semantic.size.s — one rung below Button's default height/Input's default field height on the same shared scale. No size prop; this control has one fixed size."
     },
     "width": {
-      "default": "hug"
+      "default": "hug",
+      "note": "Hug: as wide as its content, never stretched to its container's width — a grid or flex column doesn't widen it (owner's rule 2026-12-16; CSS width: fit-content on the root)."
     }
   },
 
