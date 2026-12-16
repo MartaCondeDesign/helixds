@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Changeset for the date pickers (latest commit)
+- 2026-12-16 — Merge branch 'claude/project-thread-qa364c' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-qa364c (latest commit)
+- 2026-12-16 — Changeset for the date pickers ([`9fea935`](https://github.com/MartaCondeDesign/helixds/commit/9fea935))
+- 2026-12-16 — Update CHANGELOG.md for #69 ([`370e20c`](https://github.com/MartaCondeDesign/helixds/commit/370e20c))
 - 2026-12-16 — DatePicker, DateRangePicker and Calendar ([`493e2f7`](https://github.com/MartaCondeDesign/helixds/commit/493e2f7))
   - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
   - DatePicker and DateRangePicker: Input's field with real text inputs (locale order via Intl) and a calendar IconButton opening Popover's panel, anchored to the field
