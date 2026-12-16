@@ -99,14 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Merge branch 'claude/metrics-over-time-17974183062322' of https://github.com/MartaCondeDesign/helixds into claude/metrics-over-time-17974183062322 (latest commit)
-- 2026-12-16 — AI Speed: one card per build step (reading files, writing code, Figma planning, design, review) ([`5e77bbb`](https://github.com/MartaCondeDesign/helixds/commit/5e77bbb))
-- 2026-12-16 — Update CHANGELOG.md for #60 ([`71c5018`](https://github.com/MartaCondeDesign/helixds/commit/71c5018))
-- 2026-12-16 — Merge branch 'claude/metrics-over-time-17974183062322' of https://github.com/MartaCondeDesign/helixds into claude/metrics-over-time-17974183062322 ([`65c441d`](https://github.com/MartaCondeDesign/helixds/commit/65c441d))
-- 2026-12-16 — Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card ([`25cc389`](https://github.com/MartaCondeDesign/helixds/commit/25cc389))
-- 2026-12-16 — Update CHANGELOG.md for #60 ([`4a60be1`](https://github.com/MartaCondeDesign/helixds/commit/4a60be1))
-- 2026-12-16 — Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles ([`c759172`](https://github.com/MartaCondeDesign/helixds/commit/c759172))
-- 2026-12-16 — Health: metric switch beside Over time, Day/Month/Year on the right ([`f555cf3`](https://github.com/MartaCondeDesign/helixds/commit/f555cf3))
+- 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([#60](https://github.com/MartaCondeDesign/helixds/pull/60))
+  - Health: metric switch beside Over time, Day/Month/Year on the right
+  - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
+  - Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card
+  - AI Speed: one card per build step (reading files, writing code, Figma planning, design, review)
 - 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helixds/commit/e913056))
   - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes
   - Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text
