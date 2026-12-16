@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (latest commit)
+- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([#67](https://github.com/MartaCondeDesign/helixds/pull/67))
+  - Figma in one call: blueprint + build, helix brief, contract templates
 - 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helixds/commit/c0d0dc6))
   - Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md
 - 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
