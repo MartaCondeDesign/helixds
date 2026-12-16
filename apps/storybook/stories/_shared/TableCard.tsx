@@ -2,7 +2,7 @@
 // (owner 2026-12-16): a Helix Card with a border, its title in the Card header, the table edge to edge inside it, and
 // the first and last column lined up with the title — the cell padding on the outer edges is the Card's own padding.
 // Not a story file: stories import it. Put controls (a picker, a period switch) in `actions`, on the title's row.
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Card } from '@helixds/react';
 
 const CSS = `
@@ -26,14 +26,31 @@ export function CardTitle({ title, actions }: { title: ReactNode; actions?: Reac
   );
 }
 
-export function TableCard({ title, actions, scroll = false, children }: { title: ReactNode; actions?: ReactNode; scroll?: boolean; children: ReactNode }) {
+// columns: fixed widths, one per column (e.g. ['20%', '14%', 'auto']). Use it when a cell opens or closes (an
+// Accordion): the columns then keep the same width collapsed and expanded (owner 2026-12-16) instead of reflowing.
+export function TableCard({ title, actions, scroll = false, columns, children }: { title: ReactNode; actions?: ReactNode; scroll?: boolean; columns?: string[]; children: ReactNode }) {
+  const id = useId().replace(/:/g, '');
+  const fixed = columns
+    ? `[data-table-card="${id}"] table { table-layout: fixed; }\n` + columns.map((w, i) => `[data-table-card="${id}"] th:nth-child(${i + 1}) { width: ${w}; }`).join('\n')
+    : '';
   return (
-    <div data-table-card="" style={{ minWidth: 0 }}>
-      <style>{CSS}</style>
+    <div data-table-card={id} style={{ minWidth: 0 }}>
+      <style>{CSS + fixed}</style>
       <Card header={<CardTitle title={title} actions={actions} />} padding="none">
         {/* scroll: a wide table scrolls sideways inside the card (it then can't show tooltips above its header) */}
         {scroll ? <div style={{ overflowX: 'auto' }}>{children}</div> : children}
       </Card>
     </div>
   );
+}
+
+// A table inside a padded Card, next to a chart or a sentence (Eval Results…): the outer cells lose their side
+// padding, so the first column lines up with the Card's title and text (owner 2026-12-16), same as TableCard.
+const IN_CARD_CSS = `
+[data-table-in-card] :is(th, td):first-child { padding-left: 0 !important; }
+[data-table-in-card] :is(th, td):last-child { padding-right: 0 !important; }
+[data-table-in-card] table { width: 100%; }
+`;
+export function InCardTable({ children }: { children: ReactNode }) {
+  return <div data-table-in-card=""><style>{IN_CARD_CSS}</style>{children}</div>;
 }

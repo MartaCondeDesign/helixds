@@ -4,6 +4,7 @@ import { Badge, Button, Card, Chart, IconButton, Input, SegmentedControl, Table,
 import rawSnapshot from '../../../../quality/dashboard.json';
 import { IconCalendar, IconChartBar, IconChevronLeft, IconChevronRight, IconTable } from '@tabler/icons-react';
 import { StoryHeader } from './StoryHeader';
+import { InCardTable } from './TableCard';
 
 
 // One row per context level (evals/ladder.json) — `pnpm quality snapshot` computes it from the eval runs.
@@ -72,7 +73,7 @@ export function EvalsPage() {
         {risks.length ? (
           // [CUSTOM] A bounded table keeps a long risk list readable without making the dashboard unbounded.
           <div style={{ maxHeight: '24rem', overflowY: 'auto' }}>
-            <Table>
+            <InCardTable><Table>
               <TableHead><tr data-helix-part="table-row"><TableHeaderCell>Rule</TableHeaderCell><TableHeaderCell>Occurrences</TableHeaderCell><TableHeaderCell>Rate</TableHeaderCell><TableHeaderCell>Priority</TableHeaderCell></tr></TableHead>
               <tbody data-helix-part="table-body">
                 {risks.map(risk => (
@@ -82,7 +83,7 @@ export function EvalsPage() {
                   </tr>
                 ))}
               </tbody>
-            </Table>
+            </Table></InCardTable>
           </div>
         ) : <p style={{ color: 'var(--helix-color-text-neutral-light)' }}>No agent-rule failures are recorded in this snapshot.</p>}
       </Card>
@@ -139,7 +140,7 @@ function EvalResults({ levels, days, rounds }: { levels: LadderLevel[]; days: La
   return (
     <Card header={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)', flexWrap: 'wrap' }}><span>Eval Results</span><div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-s)' }}><Button size="m" variant="secondary" disabled={!date} onClick={() => setDate('')}>All time</Button><EvalDatePicker value={date} onChange={setDate} onPreview={setPreview} dataDates={dates} min={dates[0] ?? today} max={today} /><SegmentedControl label="Eval results view" value={view} onChange={setView} options={[{ value: 'chart', label: 'Chart view', icon: IconChartBar }, { value: 'table', label: 'Table view', icon: IconTable }]} /></div></div>}>
       {preview && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Previewing {periodName} — click the day to keep it.</p>}
-      {empty && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>No evals were run on {periodName}. Pick another date, or All time.</p>}
+      {empty && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>{shown ? `No evals were run on ${periodName}. Pick another date, or All time.` : 'No eval answers are counted yet.'}</p>}
       {view === 'chart' ? (
         <Chart variant="bar" label={`Eval results by context level — ${periodName}`} description="One block per context level the agent was given; in each block, a bar per measure — answers and tasks measured, the share of answers that pass (%), their mean score (0–100) and the tokens one answer cost, in thousands. Pick a date to see that day alone, or All time; hide a measure from the legend to compare the rest. Levels with no answers in the period have no bars." height={300} categories={levels.map(level => level.label)} series={[
           { name: 'Answers', data: bars(row => row.answers) },
@@ -149,7 +150,7 @@ function EvalResults({ levels, days, rounds }: { levels: LadderLevel[]; days: La
           { name: 'Tokens / answer (k)', data: bars(row => row.tokensPerAnswer === null ? null : Math.round(row.tokensPerAnswer / 100) / 10) },
         ]} />
       ) : (
-        <>
+        <InCardTable>
           <Table>
             <TableHead><tr data-helix-part="table-row"><TableHeaderCell>Level</TableHeaderCell><TableHeaderCell>Answers</TableHeaderCell><TableHeaderCell>Tasks</TableHeaderCell><TableHeaderCell>Pass rate</TableHeaderCell><TableHeaderCell>Mean score</TableHeaderCell><TableHeaderCell>Tokens / answer</TableHeaderCell></tr></TableHead>
             <tbody data-helix-part="table-body">
@@ -184,7 +185,7 @@ function EvalResults({ levels, days, rounds }: { levels: LadderLevel[]; days: La
               </tbody>
             </Table>
           )}
-        </>
+        </InCardTable>
       )}
     </Card>
   );
@@ -238,7 +239,7 @@ function EvalDatePicker({ value, onChange, onPreview, dataDates, min, max }: { v
 
   return (
     <div ref={root} style={{ position: 'relative', width: '11rem' }}>
-      <Input label="Date" hideLabel readOnly fullWidth placeholder="All time" value={value ? new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).format(fromIso(value)) : ''} iconEnd={IconCalendar}
+      <Input label="Date" hideLabel readOnly fullWidth placeholder="Pick a date" value={value ? new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).format(fromIso(value)) : ''} iconEnd={IconCalendar}
         aria-haspopup="dialog" aria-expanded={open} style={{ cursor: 'pointer' }}
         onClick={() => (open ? close(false) : openAt())}
         onKeyDown={event => { if (['Enter', ' ', 'ArrowDown'].includes(event.key)) { event.preventDefault(); openAt(); } }} />
@@ -298,7 +299,7 @@ function ImprovementHistory({ improvements }: { improvements: RoundImprovement[]
   return (
     <Card header="Improvement history">
       {improvements.length ? (
-        <Table>
+        <InCardTable><Table>
           <TableHead><tr data-helix-part="table-row"><TableHeaderCell>Round</TableHeaderCell><TableHeaderCell>What changed</TableHeaderCell><TableHeaderCell>Effect (mean score)</TableHeaderCell><TableHeaderCell>Result</TableHeaderCell></tr></TableHead>
           <tbody data-helix-part="table-body">
             {improvements.map(item => (
@@ -310,7 +311,7 @@ function ImprovementHistory({ improvements }: { improvements: RoundImprovement[]
               </tr>
             ))}
           </tbody>
-        </Table>
+        </Table></InCardTable>
       ) : <p style={{ color: 'var(--helix-color-text-neutral-light)' }}>Fills in by itself from your second eval round on: each round is compared with the one before — the commits in between are what changed, the score difference per level is what it did.</p>}
     </Card>
   );

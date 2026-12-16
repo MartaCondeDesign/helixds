@@ -89,7 +89,8 @@
       "note": "Badge uses a local density model; this does not redefine the global scale."
     },
     "width": {
-      "default": "hug"
+      "default": "hug",
+      "note": "Hug: as wide as its content, never stretched to its container's width — a grid or flex column doesn't widen it (owner's rule 2026-12-16; CSS width: fit-content on the root)."
     }
   },
   "tokenPolicy": {

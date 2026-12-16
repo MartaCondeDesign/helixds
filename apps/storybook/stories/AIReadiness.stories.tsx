@@ -35,7 +35,7 @@ function Evidence({ check }: { check: Check }) {
 
 function ChecksTable({ title, checks }: { title: string; checks: Check[] }) {
   return (
-    <TableCard title={title}>
+    <TableCard title={title} columns={['20%', '14%', 'auto']}>
     <Table>
       <TableHead>
         <TableRow>
