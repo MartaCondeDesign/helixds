@@ -53,8 +53,8 @@ const preview: Preview = {
       // @ts-expect-error -- untyped on purpose: Storybook evaluates this source as plain JS when indexing
       storySort: (a, b) => {
         const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
-        // Metrics (owner 2026-12-16): Health Score first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
-        const metrics = ['Metrics/Health Score', 'Metrics/Usage', 'Metrics/Status', 'Metrics/AI/Readability', 'Metrics/AI/Evals', 'Metrics/AI/Speed', 'Metrics/Accessibility'];
+        // Metrics (owner 2026-12-16): Health first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
+        const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Status', 'Metrics/AI/Readability', 'Metrics/AI/Evals', 'Metrics/AI/Speed', 'Metrics/Accessibility'];
         const section = a.title.split('/')[0];
         const ia = sections.indexOf(section);
         const ib = sections.indexOf(b.title.split('/')[0]);

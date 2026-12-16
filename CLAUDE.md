@@ -276,7 +276,7 @@ pnpm eval:timeline          where agent time goes, from the Claude Code transcri
 pnpm eval:speed             record those builds (TTFW, agent time, reads, writes, checks, Figma calls) in
                             quality/agent-speed.json + quality/agent-timeline.html (in color on white, prompt text left out) — Storybook's
                             Metrics/AI/Speed, Dashboard and Timeline stories; run it on the machine that built
-                            the component (transcripts are local). Metrics/Health Score › Catalogue lists every metric
+                            the component (transcripts are local). Metrics/Health › Table lists every metric
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
@@ -394,9 +394,9 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 ## Storybook
 
 **Metrics section** (owner's structure 2026-12-16) — every page about Helix's own numbers lives under `Metrics/`, in this
-order: **Health Score** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability and
+order: **Health** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability and
 Component Status, equal weight; AI Speed is a time, shown on its card and chart but never averaged in (owner 2026-12-16) — the design system in numbers (components, semantic tokens by type), one card
-per metric and a by-day chart of each · Catalogue) · **Usage** (Table, Graph) · **Status** (Table, Overview — status by day)
+per metric and a chart of each by day, month or year · Table: every metric Helix measures, then what the Health Score measures today) · **Usage** (Table, Graph) · **Status** (Table, Overview — status by day)
 · **AI** (Readability, Evals, Speed — Dashboard and a colored Timeline) · **Accessibility** (Table, Graph). One name per
 metric, everywhere: **AI Speed** (the median time to first write — never "TTFW" as a label), **AI Readability**, **Figma
 Alignment**, **Component Status**. Every daily value comes from `apps/storybook/stories/_shared/metrics-data.ts` (a day with no

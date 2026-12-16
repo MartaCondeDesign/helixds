@@ -301,7 +301,7 @@ function AccessibilityTable() {
 }
 
 // Graph: the same results as charts — the pass rate of each check, and the score by day (the same daily values as
-// the Health Score page, _shared/metrics-data.ts: a day with no run keeps the day before's score).
+// the Health page, _shared/metrics-data.ts: a day with no run keeps the day before's score).
 const RANGES = { '30': 30, '90': 90, all: Infinity } as const;
 function AccessibilityGraph() {
   // A check nobody has run yet has no rate — it's left out of the chart rather than drawn as 0%.

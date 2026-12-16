@@ -206,7 +206,7 @@ export const Table: Story = {
   },
 };
 
-// Overview: how the status changed, day by day — the same daily values as the Health Score page
+// Overview: how the status changed, day by day — the same daily values as the Health page
 // (_shared/metrics-data.ts). A day with no new run keeps the day before's counts.
 const RANGES = { '30': 30, '90': 90, all: Infinity } as const;
 function StatusOverTime() {
