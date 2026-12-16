@@ -3,6 +3,7 @@ import { Accordion, Badge, Card, Chart, Table, TableBody, TableCell, TableHead, 
 import report from '../../../quality/ai-readiness.json';
 import history from '../../../quality/ai-readiness-history.json';
 import { StoryHeader } from './_shared/StoryHeader';
+import { TableCard } from './_shared/TableCard';
 
 // Data from `pnpm readiness` (scripts/ai-readiness.ts). Every number on this page carries how it's computed,
 // its evidence and the command that recomputes it — so it can be checked, not just believed.
@@ -32,8 +33,9 @@ function Evidence({ check }: { check: Check }) {
   );
 }
 
-function ChecksTable({ checks }: { checks: Check[] }) {
+function ChecksTable({ title, checks }: { title: string; checks: Check[] }) {
   return (
+    <TableCard title={title}>
     <Table>
       <TableHead>
         <TableRow>
@@ -52,6 +54,7 @@ function ChecksTable({ checks }: { checks: Check[] }) {
         ))}
       </TableBody>
     </Table>
+    </TableCard>
   );
 }
 
@@ -94,12 +97,10 @@ function AIReadinessPage() {
       </div>
 
       <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Can an agent read Helix?</h2>
-        <ChecksTable checks={report.readable.checks as Check[]} />
+        <ChecksTable title="Can an agent read Helix?" checks={report.readable.checks as Check[]} />
       </section>
 
       <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Do agents use it well?</h2>
         {!used.enough ? (
           <Card>
             <span style={muted}>
@@ -108,7 +109,7 @@ function AIReadinessPage() {
             </span>
           </Card>
         ) : null}
-        <ChecksTable checks={used.checks as Check[]} />
+        <ChecksTable title="Do agents use it well?" checks={used.checks as Check[]} />
       </section>
 
       {points.length > 1 ? (

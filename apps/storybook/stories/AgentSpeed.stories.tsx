@@ -4,6 +4,8 @@ import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from
 import timelineHtml from '../../../quality/agent-timeline.html?raw';
 import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
+import { minSec } from './_shared/metrics-data';
+import { TableCard } from './_shared/TableCard';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
 // --record). Times are agent time: waits for the person longer than 60 s are cut.
@@ -16,10 +18,8 @@ const builds = speed.builds;
 const code = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null) as Array<Build & { ttfwSec: number }>;
 const figma = builds.filter(b => b.phase === 'figma');
 
-const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 const minutes = (sec: number) => Math.round(sec / 6) / 10;
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
-const orDash = (sec: number | null) => sec === null ? '—' : mmss(sec);
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const when = (iso: string) => `${day(iso)} ${iso.slice(11, 16)}`;
 
@@ -53,11 +53,11 @@ function AgentSpeedPage() {
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Metric label="AI Speed — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
-        <Metric label="AI Speed — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
-        <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
-        <Metric label="AI Speed in Figma — median" value={orDash(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
-        <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
+        <Metric label="AI Speed (last build)" value={last ? minSec(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
+        <Metric label="AI Speed (median)" value={minSec(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? 'faster' : 'slower'} by ${minSec(Math.abs(trend))} than the first one`}`} />
+        <Metric label="Build time (median)" value={minSec(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
+        <Metric label="AI Speed in Figma (median)" value={minSec(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
+        <Metric label="Figma time (median)" value={minSec(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
       </div>
 
       <Card header="AI Speed, build after build">
@@ -70,7 +70,7 @@ function AgentSpeedPage() {
         />
       </Card>
 
-      <Card header="Time per component — code and Figma">
+      <Card header="Time per component, code and Figma">
         <Chart
           variant="stacked-bar"
           label="Agent minutes per component, code and Figma"
@@ -80,7 +80,7 @@ function AgentSpeedPage() {
         />
       </Card>
 
-      <Card header="Every recorded session" padding="none">
+      <TableCard title="Every recorded session">
         <Table>
           <TableHead>
             <tr data-helix-part="table-row">
@@ -102,8 +102,8 @@ function AgentSpeedPage() {
                 <TableCell><strong>{b.name}</strong></TableCell>
                 <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
                 <TableCell>{when(b.started)}</TableCell>
-                <TableCell>{orDash(b.ttfwSec)}</TableCell>
-                <TableCell>{mmss(b.activeSec)}</TableCell>
+                <TableCell>{minSec(b.ttfwSec)}</TableCell>
+                <TableCell>{minSec(b.activeSec)}</TableCell>
                 <TableCell>{b.readsBeforeWrite}</TableCell>
                 <TableCell>{b.writes}</TableCell>
                 <TableCell>{b.checks}</TableCell>
@@ -113,7 +113,7 @@ function AgentSpeedPage() {
             ))}
           </tbody>
         </Table>
-      </Card>
+      </TableCard>
 
       <span style={small}>
         {builds.length} sessions recorded · last updated {when(speed.updated)}. Transcripts stay on the machine where the agent ran,
@@ -136,7 +136,7 @@ function TimelineView() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="AI Speed — timeline"
+        title="AI Speed Timeline"
         description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (AI Speed), every write, check and Figma call. Each kind of read has its own color and shape, a passed check is a green pill and a failed one red. Hover a marker for the file or command. Refresh with pnpm eval:speed."
       />
       <iframe

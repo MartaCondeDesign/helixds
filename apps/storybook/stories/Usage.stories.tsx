@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Badge, Combobox, Tooltip } from '@helixds/react';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
+import { TableCard } from './_shared/TableCard';
 import manifest from '../../../contracts/manifest.json';
 
 const meta: Meta = {
@@ -136,11 +137,12 @@ export const Table: Story = {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-2xs)', marginBottom: 'var(--helix-spacing-l)' }}>
           <span style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)', marginRight: 'var(--helix-spacing-xs)' }}>Widest impact</span>
           {topImpact.map(r => (
-            <Badge key={r.name} variant="info" label={`${r.name} ${r.impact.length}`} />
+            <Badge key={r.name} variant="neutral" label={`${r.name} ${r.impact.length}`} />
           ))}
         </div>
 
         {/* No overflow wrapper: it would clip the header tooltips, which open above the header row. */}
+        <TableCard title="Every component">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
@@ -176,6 +178,7 @@ export const Table: Story = {
             ))}
           </tbody>
         </table>
+        </TableCard>
 
         <dl style={{
           display: 'grid',
@@ -530,7 +533,7 @@ export const Graph: Story = {
   render: ({ component }) => (
     <div>
       <StoryHeader
-        title="Usage graph"
+        title="Usage Graph"
         description="One component at a time: what it uses to the left, what it is used by to the right. Search or pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
       />
       <DependencyGraph initial={component as string} />

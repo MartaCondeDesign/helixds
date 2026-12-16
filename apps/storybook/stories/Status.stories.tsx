@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { DAYS, shortDate } from './_shared/metrics-data';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
+import { CardTitle, TableCard } from './_shared/TableCard';
 import stability from '../../../contracts/stability.json';
 
 const meta: Meta = {
@@ -136,6 +137,7 @@ export const Table: Story = {
 
         {/* No overflow wrapper around the table: any overflow other than visible would clip the
             header tooltips, which open above the header row. */}
+        <TableCard title="Every component">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
@@ -171,6 +173,7 @@ export const Table: Story = {
             ))}
           </tbody>
         </table>
+        </TableCard>
 
         <dl style={{
           display: 'grid',
@@ -216,11 +219,10 @@ function StatusOverTime() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="Status — overview"
+        title="Status Overview"
         description="How every component's status changed, day by day: how many were stable, beta and draft, and how many were aligned in Figma. A day with no new run of pnpm verify:stable keeps the counts of the day before."
       />
-      <SegmentedControl label="Range" value={range} onChange={v => setRange(v as keyof typeof RANGES)} options={[{ value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: 'all', label: 'All' }]} />
-      <Card header="Components by status">
+      <Card header={<CardTitle title="Components by status" actions={<SegmentedControl label="Range" value={range} onChange={v => setRange(v as keyof typeof RANGES)} options={[{ value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: 'all', label: 'All' }]} />} />}>
         <Chart variant="stacked-bar" label="Components by status, by day" description="How many components were stable, beta and draft each day." categories={categories}
           series={['stable', 'beta', 'draft'].map(k => ({ name: k[0]!.toUpperCase() + k.slice(1), data: days.map(d => d.components?.[k] ?? null) }))} />
       </Card>

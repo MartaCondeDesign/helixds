@@ -108,6 +108,16 @@ export const MyStory: Story = {
 just token content, with any explanation buried in `parameters.docs.description.story` (only visible in
 the separate "Docs" tab, never in "Canvas" view, which is what most people actually look at first).
 
+## Every table goes through `TableCard`
+
+**Every table on a Storybook page (Metrics, Status, Usage, Accessibility…) is wrapped in `TableCard`**
+(`stories/_shared/TableCard.tsx`, owner 2026-12-16): a bordered Helix Card, the table's title in the Card header, the table
+edge to edge inside it, and its first and last column lined up with that title. A picker or a period switch goes in
+`actions` (same row as the title, right-aligned, wrapping under it on a narrow page — `CardTitle` does the same for a
+chart Card). Never a bare `<Table>`/`<table>` under an `<h2>`, and never a label like Scored/Report stacked under a cell's
+text: it gets its own column. A wide table passes `scroll`. Titles of these pages read "Status Overview", "Accessibility
+Table" — the words with a space, never a dash ("Status — overview").
+
 ## Every story has Controls
 
 Every `Components/*` and `Layout/*` story shows a working Controls panel — changing a control changes the canvas.
