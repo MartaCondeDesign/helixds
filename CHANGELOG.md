@@ -9,7 +9,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
-- 2026-12-16 — AI Speed: drop Time per component chart, open component picker on latest build, sortable session table (latest commit)
+- 2026-12-16 — AI Speed: drop Time per component chart, open component picker on latest build, sortable session table ([`1fd9ddf`](https://github.com/MartaCondeDesign/helixds/commit/1fd9ddf))
 - 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
@@ -100,6 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-16 — Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form) (latest commit)
 - 2026-12-16 — Merge remote-tracking branch 'origin/main' into claude/timeline-dashboard-1797421139 ([`53c84b6`](https://github.com/MartaCondeDesign/helixds/commit/53c84b6))
 - 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
   - AI Speed timeline without em or en dashes, checked by verify:no-dashes

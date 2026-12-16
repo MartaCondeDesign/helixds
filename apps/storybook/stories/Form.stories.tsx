@@ -10,7 +10,7 @@ import {
 
 const meta: Meta = {
   title: 'Pages/Form',
-  tags: ['autodocs'],
+  tags: ['!autodocs'], // one story: its Docs page would repeat it (owner 2026-12-16)
   parameters: {
     layout: 'fullscreen',
     docs: {
