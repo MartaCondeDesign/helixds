@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline (latest commit)
+- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([#57](https://github.com/MartaCondeDesign/helixds/pull/57))
+  - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
 - 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helixds/commit/7b267fc))
   - Metrics section: reorganize Data into Overview, Health, Components and AI; black-and-white timeline
 - 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helixds/commit/b04645a))
