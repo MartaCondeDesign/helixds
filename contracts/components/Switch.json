@@ -116,8 +116,8 @@
       "announced": [
         "switch \"Auto-save enabled\" [checked]",
         "switch \"Dark mode\"",
-        "switch \"Disabled off\" [disabled]",
-        "switch \"Disabled on\" [checked] [disabled]",
+        "switch \"Disabled\" [disabled]",
+        "switch \"Disabled\" [checked] [disabled]",
         "switch \"Enable notifications\""
       ],
       "contrast": {
