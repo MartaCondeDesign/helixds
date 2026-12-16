@@ -100,7 +100,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form) (latest commit)
+- 2026-12-16 — Merge branch 'claude/timeline-dashboard-1797421139' of https://github.com/MartaCondeDesign/helixds into claude/timeline-dashboard-1797421139 (latest commit)
+- 2026-12-16 — Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form) ([`4fb6ea5`](https://github.com/MartaCondeDesign/helixds/commit/4fb6ea5))
+- 2026-12-16 — Update CHANGELOG.md for #63 ([`afe2aca`](https://github.com/MartaCondeDesign/helixds/commit/afe2aca))
 - 2026-12-16 — Merge remote-tracking branch 'origin/main' into claude/timeline-dashboard-1797421139 ([`53c84b6`](https://github.com/MartaCondeDesign/helixds/commit/53c84b6))
 - 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
   - AI Speed timeline without em or en dashes, checked by verify:no-dashes
