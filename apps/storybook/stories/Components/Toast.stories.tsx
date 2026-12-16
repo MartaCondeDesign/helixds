@@ -22,8 +22,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   args: { variant: 'success', label: 'Published', description: 'Your changes are now live.' },
   argTypes: {
     variant:     { control: 'select', options: ['neutral', 'info', 'success', 'warning', 'danger'], description: 'Which call: toast.neutral / info / success / warning / danger' },
-    label:       { control: 'text', description: 'First argument — the title' },
-    description: { control: 'text', description: 'Second argument — optional supporting line' },
+    label:       { control: 'text', description: 'First argument: the title' },
+    description: { control: 'text', description: 'Second argument: optional supporting line' },
   },
   render: ({ variant, label, description }) => (
     <>
@@ -43,16 +43,16 @@ export const Default: Story = {
     <>
       <div style={{ display: 'flex', gap: 'var(--helix-spacing-s)', flexWrap: 'wrap' }}>
         <Button variant="secondary" onClick={() => toast.neutral('Draft saved', 'Your changes were saved automatically.')}>Neutral</Button>
-        <Button variant="secondary" onClick={() => toast.info('Update available', 'A new version is ready — refresh to update.')}>Info</Button>
+        <Button variant="secondary" onClick={() => toast.info('Update available', 'A new version is ready: refresh to update.')}>Info</Button>
         <Button variant="secondary" onClick={() => toast.success('Published', 'Your changes are now live.')}>Success</Button>
         <Button variant="secondary" onClick={() => toast.warning('Session expiring', 'You’ll be signed out in 5 minutes.')}>Warning</Button>
-        <Button variant="secondary" onClick={() => toast.danger('Connection lost', 'Could not reach the server — check your network.')}>Danger</Button>
+        <Button variant="secondary" onClick={() => toast.danger('Connection lost', 'Could not reach the server: check your network.')}>Danger</Button>
       </div>
       <Toast className={className} />
     </>
   ),
   parameters: {
-    docs: { description: { story: 'Fire a few in a row to see the stack (newest on top, older ones peek behind). Hover the stack to spread them apart and read the older ones — the stack expands downward, since it\'s pinned to the top of the screen. Each auto-dismisses after 4s unless hovered.' } },
+    docs: { description: { story: 'Fire a few in a row to see the stack (newest on top, older ones peek behind). Hover the stack to spread them apart and read the older ones: the stack expands downward, since it\'s pinned to the top of the screen. Each auto-dismisses after 4s unless hovered.' } },
   },
 };
 
@@ -67,11 +67,11 @@ export const KeyboardReach: Story = {
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Show toast' });
     toast.success('Published', 'Your changes are now live.');
-    toast.info('Update available', { description: 'A new version is ready — refresh to update.' }); // Sonner-style form
+    toast.info('Update available', { description: 'A new version is ready: refresh to update.' }); // Sonner-style form
     const page = within(canvasElement.ownerDocument.body);
     await waitFor(() => expect(page.getAllByRole('button', { name: 'Dismiss' })).toHaveLength(2));
     const [first, second] = page.getAllByRole('button', { name: 'Dismiss' });
-    await expect(page.getByText('A new version is ready — refresh to update.')).toBeInTheDocument();
+    await expect(page.getByText('A new version is ready: refresh to update.')).toBeInTheDocument();
 
     // Tab reaches each visible toast's close button, in order
     trigger.focus();

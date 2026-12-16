@@ -74,7 +74,7 @@ export const Wrapping: Story = {
   args: { defaultValue: ['design', 'research', 'frontend', 'backend', 'writing'] },
   argTypes: { placeholder: { control: false } }, // chosen values hide the placeholder
   parameters: {
-    docs: { description: { story: 'When the chips don\'t fit on one line the field grows downward — 32px is a minimum, rows sit 4px apart.' } },
+    docs: { description: { story: 'When the chips don\'t fit on one line the field grows downward: 32px is a minimum, rows sit 4px apart.' } },
   },
 };
 

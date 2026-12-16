@@ -99,7 +99,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Merge #56 (clean time only) and re-record August and October with it (latest commit)
+- 2026-12-16 — Merge main (latest commit)
+- 2026-12-16 — Merge #56 (clean time only) and re-record August and October with it ([`16c51ec`](https://github.com/MartaCondeDesign/helixds/commit/16c51ec))
+- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helixds/commit/2ad7cdf))
+  - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
+  - Modal dev warning: colon instead of a comma splice
+  - Health: Over time switches on their own row under the title
 - 2026-12-16 — Update CHANGELOG.md for #62 ([`47bf799`](https://github.com/MartaCondeDesign/helixds/commit/47bf799))
 - 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed ([`293837c`](https://github.com/MartaCondeDesign/helixds/commit/293837c))
 - 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helixds/commit/d8d6ac2))

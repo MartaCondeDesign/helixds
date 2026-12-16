@@ -45,7 +45,7 @@ export const AllTypes: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'Default (interactive), Checked, and Indeterminate — indeterminate is used in a parent checkbox when only some children are checked.' } },
+    docs: { description: { story: 'Default (interactive), Checked, and Indeterminate: indeterminate is used in a parent checkbox when only some children are checked.' } },
   },
 };
 
@@ -126,7 +126,7 @@ export const Group: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'Parent–child checkbox group with indeterminate state on the parent.' } },
+    docs: { description: { story: 'Parent-child checkbox group with indeterminate state on the parent.' } },
   },
 };
 

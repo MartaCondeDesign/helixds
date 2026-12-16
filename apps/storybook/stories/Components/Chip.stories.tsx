@@ -42,19 +42,19 @@ const meta: Meta<typeof Chip> = {
     onDismiss: {
       control: false,
       table: { category: 'Events' },
-      description: 'Fires after a Motion fade+scale exit finishes, not on click itself (ADR-007) — the chip stays visible until the exit animation completes, then this callback runs, so removing it from a list lands exactly as it goes invisible. See .ai/maps/patterns/motion-effects.md.',
+      description: 'Fires after a Motion fade+scale exit finishes, not on click itself (ADR-007): the chip stays visible until the exit animation completes, then this callback runs, so removing it from a list lands exactly as it goes invisible. See .ai/maps/patterns/motion-effects.md.',
     },
     icon: {
       control: 'select',
       options: ['None', 'IconFilter', 'IconCheck', 'IconAlertTriangle', 'IconClock', 'IconX'],
       mapping: { None: undefined, IconFilter, IconCheck, IconAlertTriangle, IconClock, IconX },
-      description: 'Leading icon — pass the icon component by reference, or "None" to remove it.',
+      description: 'Leading icon: pass the icon component by reference, or "None" to remove it.',
     },
     iconEnd: {
       control: 'select',
       options: ['None', 'IconFilter', 'IconCheck', 'IconAlertTriangle', 'IconClock', 'IconX'],
       mapping: { None: undefined, IconFilter, IconCheck, IconAlertTriangle, IconClock, IconX },
-      description: 'Trailing icon — same reference convention as `icon`, or "None" to remove it.',
+      description: 'Trailing icon: same reference convention as `icon`, or "None" to remove it.',
     },
   },
 };
@@ -115,7 +115,7 @@ export const Sizes: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 's 24px (default — also the size inside MultiSelect\'s 32px field) · m 32px.' } },
+    docs: { description: { story: 's 24px (default: also the size inside MultiSelect\'s 32px field) · m 32px.' } },
   },
 };
 

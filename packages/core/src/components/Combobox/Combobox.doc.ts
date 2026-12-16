@@ -8,7 +8,7 @@ export const doc: ComponentDoc = {
   a11y: [
     'The `label` prop is required. `placeholder` is a hint, never the value.',
     'The field is a real `<input role="combobox" aria-autocomplete="list">`; the list is Helix\'s `Menu` (see the Menu and Combobox contracts). Real DOM focus stays on the input and `aria-activedescendant` points at the highlighted option.',
-    'Keyboard: typing filters and opens, Arrow Up/Down move, Enter picks, Escape and Tab close and put the chosen label back — see the contract\'s keyboardNav.',
+    'Keyboard: typing filters and opens, Arrow Up/Down move, Enter picks, Escape and Tab close and put the chosen label back, see the contract\'s keyboardNav.',
   ],
   variants: [],
   sizes: [],
@@ -22,8 +22,8 @@ export const doc: ComponentDoc = {
     { part: 'combobox-input', label: 'Value text', token: '--helix-select-text-value', kind: 'color' },
     { part: 'combobox-input', label: 'Placeholder text', token: '--helix-select-text-placeholder', kind: 'color' },
     { part: 'combobox-icon', label: 'Icon', token: '--helix-select-icon-default', kind: 'color' },
-    { part: 'combobox-root', label: 'gap', token: '--helix-select-gap', kind: 'space', axis: 'vertical', meta: '8px, label↔field and field↔description/error — form-field-spacing pattern' },
-    { part: 'combobox-input', label: 'field.height', token: '--helix-select-height', kind: 'space', meta: 'One fixed size (semantic.size.m, 32px), Select\'s — no size prop' },
+    { part: 'combobox-root', label: 'gap', token: '--helix-select-gap', kind: 'space', axis: 'vertical', meta: '8px, label↔field and field↔description/error: form-field-spacing pattern' },
+    { part: 'combobox-input', label: 'field.height', token: '--helix-select-height', kind: 'space', meta: 'One fixed size (semantic.size.m, 32px), Select\'s: no size prop' },
     { part: 'combobox-icon', label: 'padding.start', token: '--helix-primitive-spacing-75', kind: 'space', axis: 'horizontal', meta: 'Search icon to the field\'s start edge' },
     { part: 'combobox-input', label: 'radius', token: '--helix-select-radius', kind: 'radius' },
   ],
@@ -32,7 +32,7 @@ export const doc: ComponentDoc = {
     'A search icon always marks the field as searchable',
     'Opening from a chosen value shows every option; the filter starts once the user types',
     'A disabled "No results" row when nothing matches',
-    'Leaving the field never keeps half-typed text — the chosen label comes back',
+    'Leaving the field never keeps half-typed text: the chosen label comes back',
     'One fixed size (32px) and Select\'s tokens, so it reads as the same field',
   ],
   examples: [

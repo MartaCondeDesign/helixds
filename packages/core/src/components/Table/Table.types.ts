@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
 export interface TableProps {
-  /** Table content — typically a TableHead and a TableBody. */
+  /** Table content: typically a TableHead and a TableBody. */
   children: React.ReactNode;
   /** Additional className for the root <table>. */
   className?: string;

@@ -7,9 +7,9 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/Tabs.json',
   a11y: [
     '`role="tablist"` on the row, `role="tab"` + `aria-selected` + `aria-controls` on each tab, `role="tabpanel"` + `aria-labelledby` on the panel slot, labelled by the selected tab (the Tabs contract). With no children there is no tabpanel and no `aria-controls`.',
-    'Roving `tabIndex` with automatic activation — only the selected tab is in the Tab order; Arrow Left/Right (wrapping) and Home/End move focus and select at once. Disabled tabs are skipped.',
+    'Roving `tabIndex` with automatic activation: only the selected tab is in the Tab order; Arrow Left/Right (wrapping) and Home/End move focus and select at once. Disabled tabs are skipped.',
     'The panel has `tabIndex={0}`, so Tab moves from the tab row into the panel even when it holds no focusable element.',
-    '`label` is required and becomes the tablist\'s `aria-label` — the row has no visible heading.',
+    '`label` is required and becomes the tablist\'s `aria-label`: the row has no visible heading.',
   ],
   variants: [],
   sizes: [],
@@ -29,11 +29,11 @@ export const doc: ComponentDoc = {
     { part: 'tabs-panel', label: 'space above the panel', token: '--helix-tabs-panelGap', kind: 'space', padding: 'top' },
   ],
   features: [
-    'label — required, the tablist\'s accessible name',
-    'options — array of { value, label, icon?, disabled? }',
-    'children — the panel slot: any content, swapped by the consumer from `value`; leave it out for only the tab row',
-    'value / defaultValue — controlled or uncontrolled; defaults to the first enabled tab',
-    'onChange — called when the selected tab changes',
+    'label: required, the tablist\'s accessible name',
+    'options: array of { value, label, icon?, disabled? }',
+    'children: the panel slot: any content, swapped by the consumer from `value`; leave it out for only the tab row',
+    'value / defaultValue: controlled or uncontrolled; defaults to the first enabled tab',
+    'onChange: called when the selected tab changes',
     'The indicator slides between tabs with Motion layoutId + SPRING_SNAPPY, like NavItem and SegmentedControl.',
   ],
   examples: [

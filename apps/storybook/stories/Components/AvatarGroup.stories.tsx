@@ -45,7 +45,7 @@ export const Default: Story = {
 export const WithOverflow: Story = {
   args: { avatars: PEOPLE_WITH_PHOTOS, max: 3 },
   parameters: {
-    docs: { description: { story: "3 visible photos + max=3 against 5 people — the remaining 2 collapse into a neutral '+2', always last (rightmost, on top)." } },
+    docs: { description: { story: "3 visible photos + max=3 against 5 people: the remaining 2 collapse into a neutral '+2', always last (rightmost, on top)." } },
   },
 };
 

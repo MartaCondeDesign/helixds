@@ -49,7 +49,7 @@ export const Stack: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Several independent Accordions stacked — each opens/closes on its own, no exclusive-open group behavior.' } },
+    docs: { description: { story: 'Several independent Accordions stacked: each opens/closes on its own, no exclusive-open group behavior.' } },
   },
 };
 
@@ -64,7 +64,7 @@ export const Controlled: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'Controlled: `expanded` + `onExpandedChange` hold the open state in the parent — here it starts expanded.' } },
+    docs: { description: { story: 'Controlled: `expanded` + `onExpandedChange` hold the open state in the parent, here it starts expanded.' } },
   },
 };
 

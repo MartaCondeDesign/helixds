@@ -17,7 +17,7 @@ const meta: Meta<typeof Modal> = {
   argTypes: { expanded: { control: false }, primaryActionLabel: { control: false } },
   args: {
     label: 'Project settings',
-    children: 'Modal content goes here — centered on screen, with a backdrop and focus trapped inside until dismissed.',
+    children: 'Modal content goes here: centered on screen, with a backdrop and focus trapped inside until dismissed.',
   },
 };
 
@@ -103,7 +103,7 @@ export const WithoutCloseButton: Story = {
   argTypes: { secondaryActionLabel: { control: false }, showCloseButton: { control: false } }, // the story sets these actions itself
   args: {
     label: 'Confirm subscription',
-    children: 'Choose an option below to continue — this dialog has no close (X) button, so a footer action is required.',
+    children: 'Choose an option below to continue: this dialog has no close (X) button, so a footer action is required.',
   },
   render: (args) => {
     const [open, setOpen] = useState(false);
@@ -124,7 +124,7 @@ export const WithoutCloseButton: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'showCloseButton={false} always pairs with at least one footer action — otherwise Modal logs a dev warning, since there would be no on-screen way to dismiss it.' } },
+    docs: { description: { story: 'showCloseButton={false} always pairs with at least one footer action: otherwise Modal logs a dev warning, since there would be no on-screen way to dismiss it.' } },
   },
 };
 

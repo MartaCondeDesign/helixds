@@ -11,7 +11,7 @@ export interface AppShellProps {
   sidenavExpanded?: boolean;
   /** Initial open state of the collapsed SideNav, for uncontrolled usage. Default: false */
   defaultSidenavExpanded?: boolean;
-  /** Fires whenever the collapsed SideNav opens or closes — the menu button, Escape, following a nav link or tabbing out of it. */
+  /** Fires whenever the collapsed SideNav opens or closes: the menu button, Escape, following a nav link or tabbing out of it. */
   onSidenavExpandedChange?: (expanded: boolean) => void;
   /** Additional className for the root. */
   className?: string;

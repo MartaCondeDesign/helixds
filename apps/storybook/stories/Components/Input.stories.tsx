@@ -148,7 +148,7 @@ export const Loading: Story = {
     description:  'Checking that the name is free…',
   },
   parameters: {
-    docs: { description: { story: '`isLoading` locks the field and shows a spinner where `iconEnd` sits — the same spinner Button uses — while an async check runs (`aria-busy`).' } },
+    docs: { description: { story: '`isLoading` locks the field and shows a spinner where `iconEnd` sits (the same spinner Button uses) while an async check runs (`aria-busy`).' } },
   },
 };
 

@@ -10,7 +10,7 @@ export interface FABAction {
 export interface FABProps {
   /** The trigger's icon, passed by reference (e.g. IconPlus). */
   icon: HelixIconComponent;
-  /** Accessible name for the trigger — required, there is no visible text. */
+  /** Accessible name for the trigger: required, there is no visible text. */
   label: string;
   /** Speed-dial actions revealed when expanded. Omit for a plain FAB with no speed-dial. */
   actions?: FABAction[];
@@ -24,8 +24,8 @@ export interface FABProps {
   disabled?: boolean;
   /** Additional className for the root wrapper. */
   className?: string;
-  /** Trigger press handler — React's own `onClick` (ADR-022). `onPress` is an anti-synonym.
-   *  No other native <button> passthrough is supported — Motion's HTMLMotionProps redefines several native
+  /** Trigger press handler: React's own `onClick` (ADR-022). `onPress` is an anti-synonym.
+   *  No other native <button> passthrough is supported: Motion's HTMLMotionProps redefines several native
    *  event names (style, onDrag, onAnimationStart, ...) for its own gesture/animation system, so FAB's
    *  root no longer extends ButtonHTMLAttributes wholesale (it did before the Motion migration, ADR-007). */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;

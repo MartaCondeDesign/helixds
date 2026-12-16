@@ -56,14 +56,14 @@ export const OnAvatar: Story = {
     children: <Avatar label="Ana García" />,
   },
   parameters: {
-    docs: { description: { story: "Tooltip's other real usage — AvatarGroup wraps every Avatar in one of these to show the person's name on hover." } },
+    docs: { description: { story: "Tooltip's other real usage: AvatarGroup wraps every Avatar in one of these to show the person's name on hover." } },
   },
 };
 
 export const AlwaysExpanded: Story = {
   args: { expanded: true },
   parameters: {
-    docs: { description: { story: 'A controlled/always-visible case via the `expanded` prop — bypasses hover/focus entirely.' } },
+    docs: { description: { story: 'A controlled/always-visible case via the `expanded` prop: bypasses hover/focus entirely.' } },
   },
 };
 

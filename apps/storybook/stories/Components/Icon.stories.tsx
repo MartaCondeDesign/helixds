@@ -53,7 +53,7 @@ export const Default: Story = { args: { icon: mapped('Plus') } };
 export const IconOnly: Story = {
   args: { icon: mapped('Trash'), decorative: false, label: 'Delete' },
   parameters: {
-    docs: { description: { story: 'decorative=false with a label renders role="img" aria-label instead of aria-hidden — required whenever the icon is the only content, with no adjacent visible text.' } },
+    docs: { description: { story: 'decorative=false with a label renders role="img" aria-label instead of aria-hidden: required whenever the icon is the only content, with no adjacent visible text.' } },
   },
 };
 
@@ -72,7 +72,7 @@ export const Sizes: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Fixed pixel sizes — never scales with font-size.' } },
+    docs: { description: { story: 'Fixed pixel sizes: never scales with font-size.' } },
   },
 };
 
@@ -90,7 +90,7 @@ export const Colors: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Color always comes from a --helix-color-icon-* token, set explicitly — never inherited from a text/* token.' } },
+    docs: { description: { story: 'Color always comes from a --helix-color-icon-* token, set explicitly: never inherited from a text/* token.' } },
   },
 };
 
@@ -110,7 +110,7 @@ export const CustomIconSet: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Icon is icon-set-agnostic (ADR-014) — Tabler is the default, not a requirement. A foreign icon set whose props don\'t match Tabler\'s dialect (here, strokeWidth instead of stroke) is wrapped once with createIconAdapter, then passed to icon/iconEnd like any Tabler icon.' } },
+    docs: { description: { story: 'Icon is icon-set-agnostic (ADR-014): Tabler is the default, not a requirement. A foreign icon set whose props don\'t match Tabler\'s dialect (here, strokeWidth instead of stroke) is wrapped once with createIconAdapter, then passed to icon/iconEnd like any Tabler icon.' } },
   },
 };
 

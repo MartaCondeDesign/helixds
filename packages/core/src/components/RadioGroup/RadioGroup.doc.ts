@@ -6,12 +6,12 @@ export const doc: ComponentDoc = {
   purpose: 'Lets users pick exactly one option from a small, visible set of mutually exclusive choices.',
   contract: 'contracts/components/RadioGroup.json',
   a11y: [
-    'Renders a real `<fieldset>`/`<legend>` — the group `label` is the legend, not a per-option label.',
+    'Renders a real `<fieldset>`/`<legend>`: the group `label` is the legend, not a per-option label.',
     'Pair `invalid` with `errorMessage` so screen readers get a clear validation message.',
     'Each option is a real `<input type="radio">` sharing one `name`, so arrow-key navigation works natively.',
   ],
   variants: [
-    { name: 'vertical', description: 'Default orientation — options stack top to bottom.' },
+    { name: 'vertical', description: 'Default orientation: options stack top to bottom.' },
     { name: 'horizontal', description: 'Options lay out left to right. Use for short option sets only.' },
   ],
   sizes: [],
@@ -39,7 +39,7 @@ export const doc: ComponentDoc = {
     { part: 'radio-item', label: 'gap.control.content', token: '--helix-primitive-spacing-50', kind: 'space', axis: 'horizontal' },
     { part: 'radio-item-content', label: 'gap.label.description', token: '--helix-primitive-spacing-25', kind: 'space', axis: 'vertical' },
     { part: 'radio-legend', label: 'gap.legend.options', token: '--helix-primitive-spacing-25', kind: 'space', axis: 'vertical' },
-    { part: 'radio-control', label: 'radio.control', value: '9999px', kind: 'radius', meta: 'Always a full circle — no semantic.radius token, radios are round by definition' },
+    { part: 'radio-control', label: 'radio.control', value: '9999px', kind: 'radius', meta: 'Always a full circle: no semantic.radius token, radios are round by definition' },
     { part: 'radio-group', label: 'display', value: 'block' },
     { part: 'radio-options', label: 'display', value: 'flex' },
     { part: 'radio-options', label: 'flex-direction', value: 'column' },
@@ -54,12 +54,12 @@ export const doc: ComponentDoc = {
     { part: 'radio-control', label: 'flex-shrink', value: '0' },
   ],
   features: [
-    'label — required legend for the whole group',
-    'options — array of { value, label, description?, disabled? }',
-    'orientation — vertical (default) or horizontal layout',
-    'value / defaultValue — controlled or uncontrolled selection',
-    'invalid / errorMessage — group-level validation state and helper copy',
-    'disabled — disables the whole group; individual options can also disable themselves',
+    'label: required legend for the whole group',
+    'options: array of { value, label, description?, disabled? }',
+    'orientation: vertical (default) or horizontal layout',
+    'value / defaultValue: controlled or uncontrolled selection',
+    'invalid / errorMessage: group-level validation state and helper copy',
+    'disabled: disables the whole group; individual options can also disable themselves',
   ],
   examples: [
     {

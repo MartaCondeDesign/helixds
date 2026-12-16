@@ -47,7 +47,7 @@ export const BottomPlacement: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: "placement=\"bottom\" — full width, slides up from the bottom edge instead of in from the right." } },
+    docs: { description: { story: "placement=\"bottom\": full width, slides up from the bottom edge instead of in from the right." } },
   },
 };
 
@@ -62,7 +62,7 @@ export const RightPlacement: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'placement="right" (the default) — full height, slides in from the right edge.' } },
+    docs: { description: { story: 'placement="right" (the default): full height, slides in from the right edge.' } },
   },
 };
 

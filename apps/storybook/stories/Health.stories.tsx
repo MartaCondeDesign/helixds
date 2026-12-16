@@ -80,16 +80,16 @@ function OverTime() {
       : <Chart variant="area" label={`${label} by ${by} (%)`} description={`${label} in %, by ${by}. A day with no new measurement keeps the value of the day before; a month or year is the average of its days.`} categories={categories}
           series={[{ name: `${label} (%)`, data: bs.map(b => avg(b.days.map(d => d[metric as Exclude<ChartKey, 'aiSpeed' | 'componentStatus'>]))) }]} />;
   return (
-    // Metric on the left, next to the title; Day/Month/Year on the right (owner 2026-12-16: two switches read apart).
-    <Card header={<CardTitle
-      title={<span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}>
-        Over time
-        <span style={{ fontWeight: 'normal' }}>
-          <SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
-        options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />
-        </span>
-      </span>}
-      actions={<SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />} />}>
+    // The title on its own line; under it, the two switches in the same order: metric on the left, Day/Month/Year on
+    // the right (owner 2026-12-16).
+    <Card header={<span style={{ display: 'grid', gap: 'var(--helix-spacing-m)' }}>
+      Over time
+      <span style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-s)', fontWeight: 'normal' }}>
+        <SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
+          options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />
+        <SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />
+      </span>
+    </span>}>
       {chart}
     </Card>
   );
@@ -102,7 +102,7 @@ function HealthScoreDashboard() {
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="Health"
-        description="How healthy Helix is today: the Health Score — the average of Accessibility, Figma Alignment, AI Readability and Component Status — the design system in numbers, each metric on its own card (AI Speed too, a time that isn't averaged in) and every one of them by day."
+        description="How healthy Helix is today: the Health Score (the average of Accessibility, Figma Alignment, AI Readability and Component Status) the design system in numbers, each metric on its own card (AI Speed too, a time that isn't averaged in) and every one of them by day."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
@@ -156,7 +156,7 @@ function HealthScoreDashboard() {
 
       <OverTime />
 
-      <span style={caption}>Last measured {longDate(TODAY.date)}. Each metric is refreshed by its own command — see the Table story.</span>
+      <span style={caption}>Last measured {longDate(TODAY.date)}. Each metric is refreshed by its own command: see the Table story.</span>
     </div>
   );
 }
@@ -172,11 +172,11 @@ const GROUPS: Array<{ title: string; rows: Row[] }> = [
     ...METRICS.map(m => ({ metric: m.label, measures: m.measures, page: m.page.replace('Metrics/', ''), command: m.command, source: SOURCES[m.key], scored: (SCORED as string[]).includes(m.key) })),
   ] },
   { title: 'The design system', rows: [
-    { metric: 'Components and semantic tokens', measures: 'How many components (by status) and semantic tokens by type (color, typography, spacing…) Helix has — never component tokens.', page: 'Health', command: 'pnpm quality snapshot', source: 'quality/dashboard.json · packages/tokens/src/tokens.json', scored: false },
+    { metric: 'Components and semantic tokens', measures: 'How many components (by status) and semantic tokens by type (color, typography, spacing…) Helix has: never component tokens.', page: 'Health', command: 'pnpm quality snapshot', source: 'quality/dashboard.json · packages/tokens/src/tokens.json', scored: false },
     { metric: 'Governance coverage', measures: 'Share of contracts with rationale, neverUseFor and governance boundaries.', page: '—', command: 'pnpm verify:governance', source: 'quality/dashboard.json', scored: false },
   ] },
   { title: 'Components', rows: [
-    { metric: 'Status (draft · beta · stable)', measures: 'Per component: contract, types, tokens, stories + axe, keyboard tests, AA contrast light and dark, reduced motion, eval — plus Figma.', page: 'Status', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: false },
+    { metric: 'Status (draft · beta · stable)', measures: 'Per component: contract, types, tokens, stories + axe, keyboard tests, AA contrast light and dark, reduced motion, eval, plus Figma.', page: 'Status', command: 'pnpm verify:stable', source: 'contracts/stability.json', scored: false },
     { metric: 'Code → Figma props match', measures: 'Props whose Figma property has the same name, type and order as in code (e.g. 240 of 252).', page: 'Each docs page (Code → Figma table)', command: 'pnpm docs:figma-map', source: '.ai/maps/figma-map.json', scored: false },
     { metric: 'Uses · Used by · Impact', measures: 'Which components each one renders, and which ones a change can reach.', page: 'Usage', command: 'pnpm docs:manifest', source: 'contracts/manifest.json', scored: false },
     { metric: 'Token usage', measures: 'Token references vs hardcoded colors and sizes in each component’s CSS.', page: '—', command: 'pnpm audit:token-usage', source: 'quality/token-audit.json', scored: false },
@@ -198,7 +198,7 @@ function TablePage() {
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="Health Table"
-        description="Every number Helix measures about itself: what it means, which page shows it and the command that refreshes it, then what the Health Score measures today. Scored metrics feed the Health Score; the rest are reports — a person’s review never counts in a score."
+        description="Every number Helix measures about itself: what it means, which page shows it and the command that refreshes it, then what the Health Score measures today. Scored metrics feed the Health Score; the rest are reports: a person’s review never counts in a score."
       />
       {GROUPS.map(group => (
         <TableCard key={group.title} title={group.title}>

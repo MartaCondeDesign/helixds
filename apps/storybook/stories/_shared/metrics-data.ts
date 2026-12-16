@@ -48,7 +48,7 @@ export const METRICS: Array<{ key: MetricKey; label: string; measures: string; p
   { key: 'figmaAlignment', label: 'Figma Alignment', measures: 'Share of components that are in Figma and aligned with code (no drift in tokens, CSS, props or anatomy). Layout components aren’t required in Figma and aren’t counted.', page: 'Metrics/Status', command: 'pnpm verify:stable' },
   { key: 'aiReadability', label: 'AI Readability', measures: 'How well an agent understands Helix: the overall readiness score once agents’ answers are rated, the Readable score (entry points, contracts, types, tokens, docs, guardrails) until then.', page: 'Metrics/AI/Readability', command: 'pnpm readiness' },
   { key: 'componentStatus', label: 'Component Status', measures: 'Share of components that are stable: the 8 automatic criteria pass and they are aligned in Figma.', page: 'Metrics/Status', command: 'pnpm verify:stable' },
-  { key: 'aiSpeed', label: 'AI Speed', measures: `Median time to first write of the last ${AI_SPEED_WINDOW} component builds — how long an agent reads before it can start writing. A time, not a %: shown on its own, never averaged into the Health Score (owner 2026-12-16).`, page: 'Metrics/AI/Speed', command: 'pnpm eval:speed' },
+  { key: 'aiSpeed', label: 'AI Speed', measures: `Median time to first write of the last ${AI_SPEED_WINDOW} component builds: how long an agent reads before it can start writing. A time, not a %: shown on its own, never averaged into the Health Score (owner 2026-12-16).`, page: 'Metrics/AI/Speed', command: 'pnpm eval:speed' },
 ];
 
 export const SCORED: ScoredKey[] = ['accessibility', 'figmaAlignment', 'aiReadability', 'componentStatus'];
