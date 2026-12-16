@@ -71,7 +71,7 @@ export const Disabled: Story = {
 export const Required: Story = {
   args: { required: true },
   parameters: {
-    docs: { description: { story: '`required`: a value must be chosen before the form submits — adds the required indicator and `aria-required`.' } },
+    docs: { description: { story: '`required`: a value must be chosen before the form submits, adds the required indicator and `aria-required`.' } },
   },
 };
 
@@ -81,7 +81,7 @@ export const Open: Story = {
     await userEvent.click(within(canvasElement).getByRole('combobox', { name: /Country/ }));
   },
   parameters: {
-    docs: { description: { story: 'The open state — every option, `aria-expanded="true"` on the field.' } },
+    docs: { description: { story: 'The open state: every option, `aria-expanded="true"` on the field.' } },
   },
 };
 
@@ -93,7 +93,7 @@ export const Filtered: Story = {
     await waitFor(() => expect(within(document.body).getAllByRole('option')).toHaveLength(5));
   },
   parameters: {
-    docs: { description: { story: 'Typing filters the list by label — "land" keeps Finland, Ireland, Netherlands, Poland and Switzerland, and highlights the first match.' } },
+    docs: { description: { story: 'Typing filters the list by label: "land" keeps Finland, Ireland, Netherlands, Poland and Switzerland, and highlights the first match.' } },
   },
 };
 
@@ -163,7 +163,7 @@ export const KeyboardNavigation: Story = {
     controlsCheck: { skip: ['placeholder'], reason: 'the play test leaves a value, which hides the placeholder' },
     docs: {
       description: {
-        story: 'Keyboard test (contract `a11y.keyboardNav`): arrows open and move the highlight, typing filters, Enter picks, Escape closes, Tab closes and moves focus on — half-typed text never stays.',
+        story: 'Keyboard test (contract `a11y.keyboardNav`): arrows open and move the highlight, typing filters, Enter picks, Escape closes, Tab closes and moves focus on, half-typed text never stays.',
       },
     },
   },

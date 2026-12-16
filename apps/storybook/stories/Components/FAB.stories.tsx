@@ -25,11 +25,11 @@ const meta: Meta<typeof FAB> = {
       control: 'select',
       options: ['IconPlus', 'IconPencil'],
       mapping: { IconPlus, IconPencil },
-      description: "The trigger's icon — pass the icon component by reference.",
+      description: "The trigger's icon: pass the icon component by reference.",
     },
     label: {
       control: 'text',
-      description: 'Required accessible name — rendered as `aria-label`, since there is no visible text.',
+      description: 'Required accessible name: rendered as `aria-label`, since there is no visible text.',
     },
     disabled: { control: 'boolean' },
   },
@@ -49,7 +49,7 @@ export const Default: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'A plain FAB with no speed-dial — `onClick` fires directly.' } },
+    docs: { description: { story: 'A plain FAB with no speed-dial: `onClick` fires directly.' } },
   },
 };
 
@@ -73,7 +73,7 @@ export const SpeedDial: Story = {
     docs: {
       description: {
         story:
-          'Two revealed actions. Press the trigger to expand/collapse — a Motion spring (ADR-007) fades/scales the actions out of and back into the trigger.',
+          'Two revealed actions. Press the trigger to expand/collapse: a Motion spring (ADR-007) fades/scales the actions out of and back into the trigger.',
       },
     },
   },

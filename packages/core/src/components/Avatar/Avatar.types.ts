@@ -1,7 +1,7 @@
 export type AvatarSize = 's' | 'm' | 'l';
 
 export interface AvatarProps {
-  /** The person's full name — source for the initials fallback, and the accessible name (image alt / aria-label). */
+  /** The person's full name: source for the initials fallback, and the accessible name (image alt / aria-label). */
   label: string;
   /** Image URL. Falls back to initials when absent or on load error. */
   src?: string;
@@ -9,6 +9,6 @@ export interface AvatarProps {
   size?: AvatarSize;
   /** Additional className for the root. */
   className?: string;
-  /** Forwarded to the root — set by Tooltip when Avatar is used as its trigger (e.g. inside AvatarGroup). */
+  /** Forwarded to the root: set by Tooltip when Avatar is used as its trigger (e.g. inside AvatarGroup). */
   'aria-describedby'?: string;
 }

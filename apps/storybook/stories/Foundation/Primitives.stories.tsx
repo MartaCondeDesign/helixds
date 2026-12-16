@@ -68,7 +68,7 @@ export const Spacing: Story = {
 export const Size: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Size" description="The raw size scale for a control's own dimensions (same 100 = 16px key as spacing, kept separate on purpose — ADR-004). semantic.size is built on it." />
+      <StoryHeader title="Size" description="The raw size scale for a control's own dimensions (same 100 = 16px key as spacing, kept separate on purpose: ADR-004). semantic.size is built on it." />
       <TokenTable path="primitive.size" preview="square" />
     </div>
   ),
@@ -79,7 +79,7 @@ export const Size: Story = {
 export const Typography: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Typography" description="Font size, weight, line-height ratio, letter spacing and font family — the raw building blocks Text Styles combine." />
+      <StoryHeader title="Typography" description="Font size, weight, line-height ratio, letter spacing and font family: the raw building blocks Text Styles combine." />
       <TokenTable title="Font size" path="primitive.fontSize" preview="fontSize" />
       <TokenTable title="Font weight" path="primitive.fontWeight" preview="fontWeight" />
       <TokenTable title="Line height ratio" path="primitive.lineHeight" preview="lineHeight" />
@@ -151,7 +151,7 @@ export const Shadows: Story = {
                   </td>
                   <td style={{ ...shadowTd, borderRight: 'none' }}>
                     {twin ? <ShadowSample cssVar={twin.cssVar} dark /> : null}
-                    <code style={shadowValue}>{twin ? resolvedCss(twin.token).css : '— same in both themes'}</code>
+                    <code style={shadowValue}>{twin ? resolvedCss(twin.token).css : ': same in both themes'}</code>
                   </td>
                 </tr>
               );
@@ -179,7 +179,7 @@ export const ZIndex: Story = {
   name: 'Z-index',
   render: () => (
     <div>
-      <StoryHeader title="Z-index" description="Stacking order for layers that sit above the page — a higher value covers a lower one." />
+      <StoryHeader title="Z-index" description="Stacking order for layers that sit above the page: a higher value covers a lower one." />
       <TokenTable path="primitive.zIndex" preview="none" />
     </div>
   ),

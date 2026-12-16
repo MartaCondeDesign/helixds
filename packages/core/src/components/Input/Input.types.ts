@@ -12,7 +12,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   required?: boolean;
   /** Async validation in progress. */
   isLoading?: boolean;
-  /** Leading icon — a Tabler icon component, passed by reference (e.g. IconSearch). Always 16px — form fields have one size, m. */
+  /** Leading icon: a Tabler icon component, passed by reference (e.g. IconSearch). Always 16px: form fields have one size, m. */
   icon?: HelixIconComponent;
   /** Trailing icon. 16px, like `icon`. */
   iconEnd?: HelixIconComponent;
@@ -21,7 +21,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   /** Error text shown when invalid=true. */
   errorMessage?: string;
   /** Bump this (e.g. an attempt counter) on each failed validation to retrigger the error shake even
-   * when `invalid` was already true — a plain `invalid` false→true edge won't fire again on its own
+   * when `invalid` was already true: a plain `invalid` false→true edge won't fire again on its own
    * if a consumer sets it back to true without an intervening render where it was false (common with
    * React 18 batching: `setInvalid(false); setInvalid(true)` inside one handler collapses to a no-op). */
   invalidAttempt?: number;

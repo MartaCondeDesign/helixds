@@ -45,7 +45,7 @@ export const All: Story = {
       <div style={{ maxWidth: 1020 }}>
         <StoryHeader
           title="Text Styles"
-          description="Named {role} / {size} / {weight} combinations — every semantic.textStyle token in tokens.json, mirroring the Figma Text Styles. Each sample uses the style's own CSS vars."
+          description="Named {role} / {size} / {weight} combinations: every semantic.textStyle token in tokens.json, mirroring the Figma Text Styles. Each sample uses the style's own CSS vars."
         />
         {groups.map(group => (
           <TableGroup key={group} title={group}>

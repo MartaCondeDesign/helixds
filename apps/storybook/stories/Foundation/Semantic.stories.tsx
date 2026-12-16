@@ -21,7 +21,7 @@ const isContextKey = (row: TokenRow) => row.key.includes('-');
 export const Spacing: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Spacing" description="The t-shirt spacing scale components actually consume — aliases the raw primitive.spacing.* percentage scale." />
+      <StoryHeader title="Spacing" description="The t-shirt spacing scale components actually consume: aliases the raw primitive.spacing.* percentage scale." />
       <TokenTable title="T-shirt scale" path="semantic.spacing" preview="bar" only={row => !isContextKey(row)} />
       <TokenTable title="Context scale" path="semantic.spacing" preview="bar" only={isContextKey} />
     </div>
@@ -31,7 +31,7 @@ export const Spacing: Story = {
 export const Radius: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Radius" description="No primitive layer exists for radius — these values ARE the scale, defined directly at the semantic layer." />
+      <StoryHeader title="Radius" description="No primitive layer exists for radius: these values ARE the scale, defined directly at the semantic layer." />
       <TokenTable path="semantic.radius" preview="radius" />
     </div>
   ),
@@ -40,7 +40,7 @@ export const Radius: Story = {
 export const Sizing: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Sizing" description="semantic.size — the shared t-shirt height ladder for Button and Input/Select (ADR-004)." />
+      <StoryHeader title="Sizing" description="semantic.size: the shared t-shirt height ladder for Button and Input/Select (ADR-004)." />
       <TokenTable path="semantic.size" preview="square" />
     </div>
   ),
@@ -50,7 +50,7 @@ export const BorderWidth: Story = {
   name: 'Border width',
   render: () => (
     <div>
-      <StoryHeader title="Border width" description="Stroke widths for borders. A component with a border keeps the same width in every state — only its color changes." />
+      <StoryHeader title="Border width" description="Stroke widths for borders. A component with a border keeps the same width in every state: only its color changes." />
       <TokenTable path="semantic.borderWidth" preview="border" />
     </div>
   ),
@@ -59,7 +59,7 @@ export const BorderWidth: Story = {
 export const Shadows: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Shadows" description="The shadow scale components actually consume. Each one aliases primitive.shadow.* in light and primitive.shadow.dark.* in dark — switch the theme in the toolbar to see both." />
+      <StoryHeader title="Shadows" description="The shadow scale components actually consume. Each one aliases primitive.shadow.* in light and primitive.shadow.dark.* in dark: switch the theme in the toolbar to see both." />
       <TokenTable path="semantic.shadow" preview="shadow" />
     </div>
   ),

@@ -1,13 +1,13 @@
 import type * as React from 'react';
 
 export interface ModalProps {
-  /** The modal's title — rendered visibly and used as its accessible name. */
+  /** The modal's title: rendered visibly and used as its accessible name. */
   label: string;
   /** The modal's body content. */
   children: React.ReactNode;
-  /** Whether the modal is open. Always controlled — see the Modal contract. */
+  /** Whether the modal is open. Always controlled: see the Modal contract. */
   expanded: boolean;
-  /** Called when the modal should close (close button, Escape, or a backdrop click). Modal never closes itself — set `expanded` to false in response. */
+  /** Called when the modal should close (close button, Escape, or a backdrop click). Modal never closes itself: set `expanded` to false in response. */
   onDismiss: () => void;
   /** Whether to render the header's close (X) button. Default: true */
   showCloseButton?: boolean;

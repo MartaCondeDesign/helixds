@@ -63,7 +63,7 @@ export function EvalsPage() {
         description="How well AI agents build with Helix: the same tasks answered with more or less Helix context, how often each answer passes, what it costs in tokens, which Helix rules agents break most, and whether each round of changes made them better or worse. Refresh with pnpm eval:report and pnpm quality snapshot."
       />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Metric label="Eval pass rate" value={pct(snapshot.evals.passRate)} detail={`${snapshot.evals.generations} current answers · ${snapshot.evals.promptsCovered} tasks — latest round of each, since the last breaking change, control group left out`} />
+        <Metric label="Eval pass rate" value={pct(snapshot.evals.passRate)} detail={`${snapshot.evals.generations} current answers · ${snapshot.evals.promptsCovered} tasks: latest round of each, since the last breaking change, control group left out`} />
         <Metric label="Improvement rounds" value={(snapshot.evals.improvements ?? []).length} detail="Eval rounds compared with the one before" />
       </div>
       {snapshot.evals.ladder?.length ? <EvalResults levels={snapshot.evals.ladder} days={snapshot.evals.daily ?? []} rounds={snapshot.evals.rounds ?? []} /> : null}
@@ -137,14 +137,14 @@ function EvalResults({ levels, days, rounds }: { levels: LadderLevel[]; days: La
 
   return (
     <Card header={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)', flexWrap: 'wrap' }}><span>Eval Results</span><div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-s)' }}><Button size="m" variant="secondary" disabled={!date} onClick={() => setDate('')}>All time</Button><EvalDatePicker value={date} onChange={setDate} onPreview={setPreview} dataDates={dates} min={dates[0] ?? today} max={today} /><SegmentedControl label="Eval results view" value={view} onChange={setView} options={[{ value: 'chart', label: 'Chart view', icon: IconChartBar }, { value: 'table', label: 'Table view', icon: IconTable }]} /></div></div>}>
-      {preview && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Previewing {periodName} — click the day to keep it.</p>}
+      {preview && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>Previewing {periodName} : click the day to keep it.</p>}
       {empty && <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>{shown ? `No evals were run on ${periodName}. Pick another date, or All time.` : 'No eval answers are counted yet.'}</p>}
       {view === 'chart' ? (
-        <Chart variant="bar" label={`Eval results by context level — ${periodName}`} description="One block per context level the agent was given; in each block, a bar per measure — answers and tasks measured, the share of answers that pass (%), their mean score (0–100) and the tokens one answer cost, in thousands. Pick a date to see that day alone, or All time; hide a measure from the legend to compare the rest. Levels with no answers in the period have no bars." height={300} categories={levels.map(level => level.label)} series={[
+        <Chart variant="bar" label={`Eval results by context level: ${periodName}`} description="One block per context level the agent was given; in each block, a bar per measure: answers and tasks measured, the share of answers that pass (%), their mean score (0-100) and the tokens one answer cost, in thousands. Pick a date to see that day alone, or All time; hide a measure from the legend to compare the rest. Levels with no answers in the period have no bars." height={300} categories={levels.map(level => level.label)} series={[
           { name: 'Answers', data: bars(row => row.answers) },
           { name: 'Tasks', data: bars(row => row.tasks) },
           { name: 'Pass rate (%)', data: bars(row => row.passRate === null ? null : Math.round(row.passRate * 100)) },
-          { name: 'Mean score (0–100)', data: bars(row => row.meanScore === null ? null : Math.round(row.meanScore * 100)) },
+          { name: 'Mean score (0-100)', data: bars(row => row.meanScore === null ? null : Math.round(row.meanScore * 100)) },
           { name: 'Tokens / answer (k)', data: bars(row => row.tokensPerAnswer === null ? null : Math.round(row.tokensPerAnswer / 100) / 10) },
         ]} />
       ) : (
@@ -292,7 +292,7 @@ function ImprovementHistory({ improvements }: { improvements: RoundImprovement[]
     const shown = commits.slice(0, 3).join(' · ');
     const more = commits.length > 3 ? ` · +${commits.length - 3} more` : '';
     const dirty = uncommitted ? `${commits.length ? ' · ' : ''}uncommitted edits` : '';
-    return commits.length || uncommitted ? `${shown}${more}${dirty}` : 'No changes between rounds — run-to-run variation only';
+    return commits.length || uncommitted ? `${shown}${more}${dirty}` : 'No changes between rounds: run-to-run variation only';
   };
   return (
     <Card header="Improvement history">
@@ -310,7 +310,7 @@ function ImprovementHistory({ improvements }: { improvements: RoundImprovement[]
             ))}
           </tbody>
         </Table></InCardTable>
-      ) : <p style={{ color: 'var(--helix-color-text-neutral-light)' }}>Fills in by itself from your second eval round on: each round is compared with the one before — the commits in between are what changed, the score difference per level is what it did.</p>}
+      ) : <p style={{ color: 'var(--helix-color-text-neutral-light)' }}>Fills in by itself from your second eval round on: each round is compared with the one before, the commits in between are what changed, the score difference per level is what it did.</p>}
     </Card>
   );
 }

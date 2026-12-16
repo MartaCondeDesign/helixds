@@ -228,7 +228,7 @@ export function OtherTokens({ layer, claimed }: { layer: 'primitive' | 'semantic
   return (
     <TableGroup title={`Not on a page yet: new ${layer} categories`}>
       <p style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)', margin: 0 }}>
-        In tokens.json but with no story of their own — add one, and the category to CLAIMED in _tokens.tsx.
+        In tokens.json but with no story of their own: add one, and the category to CLAIMED in _tokens.tsx.
       </p>
       {rest.map(category => <TokenTable key={category} title={category} path={`${layer}.${category}`} />)}
     </TableGroup>

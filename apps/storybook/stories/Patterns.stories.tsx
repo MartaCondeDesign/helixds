@@ -96,7 +96,7 @@ export const EmptyState: Story = {
   ),
   parameters: {
     docs: {
-      description: { story: '**Pattern: Empty State** — `.ai/maps/patterns/empty-state.md`. Use when a list/table has zero items.' },
+      description: { story: '**Pattern: Empty State**, `.ai/maps/patterns/empty-state.md`. Use when a list/table has zero items.' },
     },
   },
 };
@@ -131,7 +131,7 @@ export const ActionBarPageHeader: Story = {
   ),
   parameters: {
     docs: {
-      description: { story: '**Pattern: Action Bar** — page header variant. One primary CTA, one secondary.' },
+      description: { story: '**Pattern: Action Bar**, page header variant. One primary CTA, one secondary.' },
     },
   },
 };
@@ -160,7 +160,7 @@ export const ActionBarBatchSelection: Story = {
   },
   parameters: {
     docs: {
-      description: { story: '**Batch action bar** — danger action separated by extra gap on the right.' },
+      description: { story: '**Batch action bar**: danger action separated by extra gap on the right.' },
     },
   },
 };
@@ -236,7 +236,7 @@ export const StatusRows: Story = {
   },
   parameters: {
     docs: {
-      description: { story: '**Pattern: Status Row** — `.ai/maps/patterns/status-row.md`. Status communicated via label + color + icon.' },
+      description: { story: '**Pattern: Status Row**, `.ai/maps/patterns/status-row.md`. Status communicated via label + color + icon.' },
     },
   },
 };
@@ -299,7 +299,7 @@ export const SearchAndFilter: Story = {
   parameters: {
     docs: {
       description: {
-        story: '**Pattern: Search + Filter** — active filters are real neutral `<Chip>`s (`dismissible`), not a `<Button>` with an X nor a `<Badge>` (not interactive). Try removing a filter with its ×.',
+        story: '**Pattern: Search + Filter**, active filters are real neutral `<Chip>`s (`dismissible`), not a `<Button>` with an X nor a `<Badge>` (not interactive). Try removing a filter with its ×.',
       },
     },
   },
@@ -380,7 +380,7 @@ export const StatCardPattern: Story = {
   parameters: {
     docs: {
       description: {
-        story: '**Pattern: Stat Card** — `.ai/maps/patterns/stat-card.md`. A `Card` composed with a fixed label/value/delta layout — not its own component, copy the recipe.',
+        story: '**Pattern: Stat Card**, `.ai/maps/patterns/stat-card.md`. A `Card` composed with a fixed label/value/delta layout: not its own component, copy the recipe.',
       },
     },
   },

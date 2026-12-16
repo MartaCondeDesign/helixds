@@ -89,7 +89,7 @@ type Story = StoryObj<typeof Menu>;
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Menu is normally consumed internally by Select (see Components/Select) — this story exercises it directly to show the primitive on its own.' } },
+    docs: { description: { story: 'Menu is normally consumed internally by Select (see Components/Select): this story exercises it directly to show the primitive on its own.' } },
   },
 };
 

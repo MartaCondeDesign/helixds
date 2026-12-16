@@ -3,10 +3,10 @@ import type { ComponentDoc } from '../../lib/component-doc';
 
 export const doc: ComponentDoc = {
   name: 'TopBar',
-  purpose: 'The fixed-height chrome bar at the top of a page — search, quick actions, and the current user.',
+  purpose: 'The fixed-height chrome bar at the top of a page: search, quick actions, and the current user.',
   contract: 'contracts/components/TopBar.json',
   a11y: [
-    'Always a native <header> — carries the banner landmark role when it is a direct child of <body> in a real page.',
+    'Always a native <header>: carries the banner landmark role when it is a direct child of <body> in a real page.',
   ],
   variants: [],
   sizes: [],
@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     { part: 'topbar-root', label: 'border-bottom', token: '--helix-topBar-border', kind: 'color' },
   ],
   features: [
-    'start/end — slot pattern, not fixed single-purpose props, so TopBar isn’t over-fitted to one exact button count',
+    'start/end: slot pattern, not fixed single-purpose props, so TopBar isn’t over-fitted to one exact button count',
   ],
   examples: [
     {

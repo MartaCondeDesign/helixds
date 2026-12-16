@@ -49,7 +49,7 @@ export const BrokenImageFallsBackToInitials: Story = {
   args: { label: 'Sara Navarro', src: 'https://broken.invalid/none.jpg' },
   parameters: {
     controlsCheck: { skip: ['src'], reason: 'after a failed load Avatar keeps the initials until it remounts' },
-    docs: { description: { story: 'When the image URL fails to load, Avatar falls back to initials automatically — no consumer handling needed.' } },
+    docs: { description: { story: 'When the image URL fails to load, Avatar falls back to initials automatically: no consumer handling needed.' } },
   },
 };
 

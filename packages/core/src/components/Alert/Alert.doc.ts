@@ -3,11 +3,11 @@ import type { ComponentDoc } from '../../lib/component-doc';
 
 export const doc: ComponentDoc = {
   name: 'Alert',
-  purpose: 'An inline message that stays on the page to tell the user something about the current context — a warning about their plan, a confirmation that a setting was saved, an error the page can\'t recover from on its own.',
+  purpose: 'An inline message that stays on the page to tell the user something about the current context: a warning about their plan, a confirmation that a setting was saved, an error the page can\'t recover from on its own.',
   contract: 'contracts/components/Alert.json',
   a11y: [
     'danger and warning use role="alert" (announced at once); neutral, info and success use role="status" (announced politely).',
-    'The label says the message in words — the icon is decorative, color is never the only signal.',
+    'The label says the message in words: the icon is decorative, color is never the only signal.',
     'The close button is a real IconButton named "Dismiss"; the action is a real Button.',
   ],
   variants: [
@@ -31,10 +31,10 @@ export const doc: ComponentDoc = {
     { part: 'alert-action', label: 'padding.top', token: '--helix-alert-actionGap', kind: 'space', axis: 'vertical' },
   ],
   features: [
-    'Stays in the page flow until the condition changes or the user closes it — it never hides itself.',
-    'description — optional supporting text under the label.',
-    'dismissible + onDismiss — a close (×) button; the consumer stops rendering the Alert in response.',
-    'primaryActionLabel + onPrimaryAction — one secondary Button under the message.',
+    'Stays in the page flow until the condition changes or the user closes it: it never hides itself.',
+    'description: optional supporting text under the label.',
+    'dismissible + onDismiss: a close (×) button; the consumer stops rendering the Alert in response.',
+    'primaryActionLabel + onPrimaryAction: one secondary Button under the message.',
   ],
   examples: [
     { label: 'Default', code: `<Alert label="New export format" description="Reports can now be downloaded as CSV." />` },

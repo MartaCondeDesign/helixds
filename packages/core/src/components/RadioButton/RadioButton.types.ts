@@ -1,7 +1,7 @@
 export interface RadioButtonProps {
   /** Visible label. */
   label: string;
-  /** Native radio group name, shared with any sibling RadioButtons it should be mutually exclusive with. Auto-generated (unique to this instance) if omitted — meaning it won't group with anything unless set explicitly. */
+  /** Native radio group name, shared with any sibling RadioButtons it should be mutually exclusive with. Auto-generated (unique to this instance) if omitted: meaning it won't group with anything unless set explicitly. */
   name?: string;
   /** Native radio value, read from the form on submit. Defaults to the native 'on' if omitted. */
   value?: string;
@@ -13,7 +13,7 @@ export interface RadioButtonProps {
   onChange?: (checked: boolean) => void;
   /** Helper text shown under the label. Not shown when `errorMessage` is also set. */
   description?: string;
-  /** Error text shown under the label when `invalid` is true — takes over from `description`. */
+  /** Error text shown under the label when `invalid` is true: takes over from `description`. */
   errorMessage?: string;
   /** Shows error styling. Default: false */
   invalid?: boolean;

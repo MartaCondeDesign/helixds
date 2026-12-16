@@ -6,12 +6,12 @@ export const doc: ComponentDoc = {
   purpose: 'Lets users choose zero or more options from a small, visible set of independent choices.',
   contract: 'contracts/components/CheckboxGroup.json',
   a11y: [
-    'Renders a real `<fieldset>`/`<legend>` — the group `label` is the legend, not a per-option label.',
-    'Each option renders a real, standalone `Checkbox` — no bespoke markup, so it inherits all of Checkbox\'s own a11y and CSS unchanged.',
+    'Renders a real `<fieldset>`/`<legend>`: the group `label` is the legend, not a per-option label.',
+    'Each option renders a real, standalone `Checkbox`: no bespoke markup, so it inherits all of Checkbox\'s own a11y and CSS unchanged.',
     'Pair `invalid` with `errorMessage` so screen readers get a clear validation message.',
   ],
   variants: [
-    { name: 'vertical', description: 'Default orientation — options stack top to bottom.' },
+    { name: 'vertical', description: 'Default orientation: options stack top to bottom.' },
     { name: 'horizontal', description: 'Options lay out left to right. Use for short option sets only.' },
   ],
   sizes: [],
@@ -28,14 +28,14 @@ export const doc: ComponentDoc = {
     { part: 'checkbox-group-options', label: 'flex-direction', value: 'column' },
   ],
   features: [
-    'label — required legend for the whole group',
-    'options — array of { value, label, description?, disabled? }',
-    'orientation — vertical (default) or horizontal layout',
-    'value / defaultValue — controlled or uncontrolled multi-selection, as string[]',
-    'onChange — receives the full updated set of selected values, not a single toggle event',
-    'invalid / errorMessage — group-level validation state and helper copy',
-    'disabled — disables the whole group; individual options can also disable themselves',
-    'Composes real `Checkbox` instances internally — no duplicated visuals or tokens.',
+    'label: required legend for the whole group',
+    'options: array of { value, label, description?, disabled? }',
+    'orientation: vertical (default) or horizontal layout',
+    'value / defaultValue: controlled or uncontrolled multi-selection, as string[]',
+    'onChange: receives the full updated set of selected values, not a single toggle event',
+    'invalid / errorMessage: group-level validation state and helper copy',
+    'disabled: disables the whole group; individual options can also disable themselves',
+    'Composes real `Checkbox` instances internally: no duplicated visuals or tokens.',
   ],
   examples: [
     {

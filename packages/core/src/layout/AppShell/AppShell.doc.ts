@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../../lib/component-doc';
 
 export const doc: ComponentDoc = {
   name: 'AppShell',
-  purpose: 'The top-level page shell — composes SideNav, TopBar, and scrollable main content into one full-height layout.',
+  purpose: 'The top-level page shell: composes SideNav, TopBar, and scrollable main content into one full-height layout.',
   contract: 'contracts/components/AppShell.json',
   a11y: [
     'app-shell-main is the page\'s one <main> landmark.',
@@ -18,9 +18,9 @@ export const doc: ComponentDoc = {
     { part: 'app-shell-nav', label: 'slide duration', token: '--helix-duration-slow', kind: 'other' },
   ],
   features: [
-    'sidenav/topbar — pass a SideNav/TopBar instance, or omit either for a shell with no nav or no chrome bar',
-    'sidenavExpanded / defaultSidenavExpanded / onSidenavExpandedChange — below 768px of the shell\'s width the SideNav collapses behind a menu button in the TopBar; controlled or uncontrolled, like Accordion\'s expanded',
-    'Renders the full-height flex structure itself — no consumer ever writes display:flex; height:100vh again. Exactly one viewport tall; only main scrolls',
+    'sidenav/topbar: pass a SideNav/TopBar instance, or omit either for a shell with no nav or no chrome bar',
+    'sidenavExpanded / defaultSidenavExpanded / onSidenavExpandedChange: below 768px of the shell\'s width the SideNav collapses behind a menu button in the TopBar; controlled or uncontrolled, like Accordion\'s expanded',
+    'Renders the full-height flex structure itself: no consumer ever writes display:flex; height:100vh again. Exactly one viewport tall; only main scrolls',
   ],
   examples: [
     {

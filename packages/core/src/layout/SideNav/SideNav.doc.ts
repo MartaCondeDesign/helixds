@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   purpose: 'The persistent vertical navigation rail of an app shell.',
   contract: 'contracts/components/SideNav.json',
   a11y: [
-    'Always a native <nav> — carries the navigation landmark role.',
+    'Always a native <nav>: carries the navigation landmark role.',
   ],
   variants: [],
   sizes: [],
@@ -17,8 +17,8 @@ export const doc: ComponentDoc = {
     { part: 'side-nav-footer', label: 'border-top', token: '--helix-sideNav-border', kind: 'color' },
   ],
   features: [
-    'children — a list of NavItem, not a config array, keeps composition explicit',
-    'brand/footer — optional slots at the top and bottom',
+    'children: a list of NavItem, not a config array, keeps composition explicit',
+    'brand/footer: optional slots at the top and bottom',
   ],
   examples: [
     {

@@ -13,7 +13,7 @@ const meta: Meta<typeof Card> = {
       control: 'select',
       options: ['default', 'none'],
     },
-    header:    { control: 'text', description: 'The title row — any node; type text here to see it. Leave empty for no header.' },
+    header:    { control: 'text', description: 'The title row: any node; type text here to see it. Leave empty for no header.' },
     children:  { control: 'text' },
     className: { control: 'text' },
   },
@@ -25,7 +25,7 @@ type Story = StoryObj<typeof Card>;
 // The Default story is the interactive playground: its controls are Card's real props (header, children, padding).
 export const Default = {
   args: {
-    children: 'Card is a flat, bordered container for grouping related content. It has no shadow by design — Helix reserves elevation for surfaces that float above the page, like Modal and Tooltip. Use it to group a form section, a settings block, or a summary of related fields.',
+    children: 'Card is a flat, bordered container for grouping related content. It has no shadow by design: Helix reserves elevation for surfaces that float above the page, like Modal and Tooltip. Use it to group a form section, a settings block, or a summary of related fields.',
     padding: 'default',
     header: 'Card title',
   },
@@ -63,7 +63,7 @@ export const CardGrid = {
     children: { control: false }, // each card's content comes from items
     items: {
       control: 'object',
-      description: 'Array of { label, value } — edit here to change the card texts.',
+      description: 'Array of { label, value }: edit here to change the card texts.',
     },
   },
   // header / className are shared args: every card in the grid gets them (empty header = no header row)
@@ -95,6 +95,6 @@ export const CardGrid = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'A row of Cards used as metric widgets — edit the `items` control to change the texts. See the full recipe (label + value + delta) in Patterns → StatCard, `.ai/maps/patterns/stat-card.md`.' } },
+    docs: { description: { story: 'A row of Cards used as metric widgets: edit the `items` control to change the texts. See the full recipe (label + value + delta) in Patterns → StatCard, `.ai/maps/patterns/stat-card.md`.' } },
   },
 };

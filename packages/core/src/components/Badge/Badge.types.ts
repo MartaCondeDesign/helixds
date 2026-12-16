@@ -8,9 +8,9 @@ export interface BadgeProps {
   variant?: BadgeVariant;
   /** Visual size. Default: 's' */
   size?: BadgeSize;
-  /** Text content — required. Max 24 characters recommended. */
+  /** Text content: required. Max 24 characters recommended. */
   label: string;
-  /** Leading icon — a Tabler icon component, passed by reference (e.g. IconClock). Always rendered at size=12 (stroke follows the ADR-014 rule via Icon). */
+  /** Leading icon: a Tabler icon component, passed by reference (e.g. IconClock). Always rendered at size=12 (stroke follows the ADR-014 rule via Icon). */
   icon?: HelixIconComponent;
   /** Additional className for container. */
   className?: string;

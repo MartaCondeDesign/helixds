@@ -143,7 +143,7 @@ export const Color: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'The Theme collection — every semantic color token, the primitive it aliases, and its usage description (both read live from `tokens.json`, so this table updates automatically on any token change). Switch light/dark with the theme button in the toolbar. Component tokens (`--helix-button-*`, `--helix-input-*`…) are internal implementation; never use them outside their component.',
+        story: 'The Theme collection: every semantic color token, the primitive it aliases, and its usage description (both read live from `tokens.json`, so this table updates automatically on any token change). Switch light/dark with the theme button in the toolbar. Component tokens (`--helix-button-*`, `--helix-input-*`…) are internal implementation; never use them outside their component.',
       },
     },
   },
@@ -155,7 +155,7 @@ function ColorPage() {
     <div style={{ maxWidth: 760 }}>
       <StoryHeader
         title="Color"
-        description="Every semantic color token, the primitive it aliases, its resolved hex, and its usage description — all read live from tokens.json. Switch light/dark with the theme button in the toolbar."
+        description="Every semantic color token, the primitive it aliases, its resolved hex, and its usage description: all read live from tokens.json. Switch light/dark with the theme button in the toolbar."
       />
       <div style={{ background: 'var(--helix-color-fill-page)', borderRadius: 12 }}>
         {/* Every color group in tokens.json (fill, text, icon, border, chart…) — a new group shows up on its own. */}

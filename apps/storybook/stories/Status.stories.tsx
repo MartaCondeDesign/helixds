@@ -15,7 +15,7 @@ const meta: Meta = {
     layout: 'padded',
     docs: {
       description: {
-        story: 'Every component’s status, computed from 8 automatic criteria + Figma — generated from `contracts/stability.json` (`pnpm verify:stable`), nothing here is hand-written.',
+        story: 'Every component’s status, computed from 8 automatic criteria + Figma: generated from `contracts/stability.json` (`pnpm verify:stable`), nothing here is hand-written.',
       },
     },
   },
@@ -34,9 +34,9 @@ const STATUS_VARIANT: Record<string, BadgeVariant> = {
 
 const STATUS_LEGEND: { status: string; description: string }[] = [
   { status: 'draft',      description: 'The component exists and works, but at least one of the 8 automatic criteria still fails (hover a ✗ to see what).' },
-  { status: 'beta',       description: 'All 8 automatic criteria pass — built, in Storybook, tokens applied, accessible and tested in light and dark. Not in Figma yet (✗), or in Figma but out of date (⚠).' },
+  { status: 'beta',       description: 'All 8 automatic criteria pass: built, in Storybook, tokens applied, accessible and tested in light and dark. Not in Figma yet (✗), or in Figma but out of date (⚠).' },
   { status: 'stable',     description: 'Beta, and in Figma aligned with code (✓). A component falls back to beta as soon as its tokens, CSS, props or anatomy change in code until Figma is updated.' },
-  { status: 'deprecated', description: 'Scheduled for removal — do not use in new work; existing usages should migrate off it. The only status set by hand.' },
+  { status: 'deprecated', description: 'Scheduled for removal: do not use in new work; existing usages should migrate off it. The only status set by hand.' },
 ];
 
 type CriterionKey = keyof typeof stability.criteria;
@@ -69,7 +69,7 @@ const FIGMA_MARK = {
   synced:  { icon: IconCircleCheckFilled,   color: 'var(--helix-color-icon-success)', label: 'In Figma and aligned with code' },
   drift:   { icon: IconAlertTriangleFilled, color: 'var(--helix-color-icon-warning)', label: 'In Figma but out of date' },
   missing: { icon: IconCircleXFilled,       color: 'var(--helix-color-icon-danger)',  label: 'Not in Figma' },
-  exempt:  { icon: IconMinus,               color: 'var(--helix-color-icon-neutral-light)', label: 'Not required — Layout components aren\'t built in Figma for now' },
+  exempt:  { icon: IconMinus,               color: 'var(--helix-color-icon-neutral-light)', label: 'Not required: Layout components aren\'t built in Figma for now' },
 } as const;
 
 function FigmaMark({ state, details }: { state: keyof typeof FIGMA_MARK; details: string[] }) {
@@ -126,7 +126,7 @@ export const Table: Story = {
       <div>
         <StoryHeader
           title="Status"
-          description={`Status of ${rows.length} components, computed by pnpm verify:stable (ADR-018) from 8 automatic criteria — real checks run in a browser, in light and dark mode, not opinions — plus Figma (${figmaCount('synced')} aligned, ${figmaCount('drift')} out of date, ${figmaCount('missing')} not in Figma, ${figmaCount('exempt')} not required). Hover a ✗ or ⚠ to see what's missing or what changed. Last run: ${new Date(stability.generatedAt).toLocaleString()}.`}
+          description={`Status of ${rows.length} components, computed by pnpm verify:stable (ADR-018) from 8 automatic criteria (real checks run in a browser, in light and dark mode, not opinions) plus Figma (${figmaCount('synced')} aligned, ${figmaCount('drift')} out of date, ${figmaCount('missing')} not in Figma, ${figmaCount('exempt')} not required). Hover a ✗ or ⚠ to see what's missing or what changed. Last run: ${new Date(stability.generatedAt).toLocaleString()}.`}
         />
 
         <div style={{ display: 'flex', gap: 'var(--helix-spacing-s)', marginBottom: 'var(--helix-spacing-l)' }}>

@@ -46,7 +46,7 @@ const meta: Meta<typeof Tabs> = {
   },
   argTypes: {
     value: { control: false },
-    children: { control: 'text', description: 'The panel slot — any content; leave it empty for only the tab row.' },
+    children: { control: 'text', description: 'The panel slot: any content; leave it empty for only the tab row.' },
   },
   render: (args) => <WithPanel {...args} />,
 };

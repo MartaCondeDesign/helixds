@@ -7,7 +7,7 @@ export interface CardProps {
   header?: React.ReactNode;
   /** Card body content. */
   children: React.ReactNode;
-  /** 'none' removes the body's internal padding — use when content manages its own edge-to-edge spacing. Default: 'default' */
+  /** 'none' removes the body's internal padding: use when content manages its own edge-to-edge spacing. Default: 'default' */
   padding?: CardPadding;
   /** Additional className for the root. */
   className?: string;
