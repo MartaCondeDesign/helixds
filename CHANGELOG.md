@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (latest commit)
+- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([#62](https://github.com/MartaCondeDesign/helixds/pull/62))
+  - AI Speed: recover August and October builds, fix eval:speed
 - 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helixds/commit/d8d6ac2))
   - Health: metric switch beside Over time, Day/Month/Year on the right
   - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
