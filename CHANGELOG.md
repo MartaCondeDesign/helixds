@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility (latest commit)
+- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([#63](https://github.com/MartaCondeDesign/helixds/pull/63))
+  - AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility
 - 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helixds/commit/2ad7cdf))
   - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
   - Modal dev warning: colon instead of a comma splice
