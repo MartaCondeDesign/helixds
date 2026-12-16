@@ -399,7 +399,7 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 order: **Health** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability and
 Component Status, equal weight; AI Speed is a time, shown on its card and chart but never averaged in (owner 2026-12-16) — the design system in numbers (components, semantic tokens by type), one card
 per metric and a chart of each by day, month or year · Table: every metric Helix measures, then what the Health Score measures today) · **Usage** (Table, Graph) · **Status** (Table, Overview — status by day)
-· **AI** (Readability, Evals, Speed — Dashboard and a colored Timeline) · **Accessibility** (Table, Graph). One name per
+· **Accessibility** (Table, Graph) · **AI** last (Readability, Speed — Dashboard and a colored Timeline, Evals). One name per
 metric, everywhere: **AI Speed** (the median time to first write — never "TTFW" as a label), **AI Readability**, **Figma
 Alignment**, **Component Status**. Every daily value comes from `apps/storybook/stories/_shared/metrics-data.ts` (a day with no
 new measurement keeps the day before's value, so a chart never disappears). A new metric goes into `METRICS` there (and

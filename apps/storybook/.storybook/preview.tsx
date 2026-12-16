@@ -54,7 +54,7 @@ const preview: Preview = {
       storySort: (a, b) => {
         const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
         // Metrics (owner 2026-12-16): Health first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
-        const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Status', 'Metrics/AI/Readability', 'Metrics/AI/Evals', 'Metrics/AI/Speed', 'Metrics/Accessibility'];
+        const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Status', 'Metrics/Accessibility', 'Metrics/AI/Readability', 'Metrics/AI/Speed', 'Metrics/AI/Evals'];
         const section = a.title.split('/')[0];
         const ia = sections.indexOf(section);
         const ib = sections.indexOf(b.title.split('/')[0]);
