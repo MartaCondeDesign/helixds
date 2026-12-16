@@ -459,7 +459,7 @@ function layout(rows) {
     const day = new Date(r.start).toISOString().slice(0, 10), clock = new Date(r.start).toTimeString().slice(0, 5);
     return {
       name: r.name, when: `${day} ${clock}`, session: String(r.id).split('/').pop().slice(0, 8),
-      turn: r.kind === 'build' ? (r.turnTo > r.turn ? `turns ${r.turn}–${r.turnTo} of ${r.turns}` : `turn ${r.turn} of ${r.turns}`) : r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent',
+      turn: r.kind === 'build' ? (r.turnTo > r.turn ? `turns ${r.turn}-${r.turnTo} of ${r.turns}` : `turn ${r.turn} of ${r.turns}`) : r.turn ? `turn ${r.turn}/${r.turns}` : 'subagent',
       prompts: r.prompts.slice(1).map(p => ({ x: x(p.t), text: p.text.replace(/\s+/g, ' ').slice(0, 200) })), note: (r.prompts[0]?.text ?? '').replace(/\s+/g, ' ').slice(0, 90),
       ttfw: s.ttfw, total, errors: s.errors, reads: s.readsBeforeWrite,
       events, gaps: r.gaps.map(g => [x(g.t), x(g.end), g.draft ? 1 : 0]).filter(([a, b]) => b - a > 0), cuts: cuts.map(([c]) => x(c)),
@@ -500,13 +500,13 @@ function drawChart(data, px, maxMin) {
     svg += ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${y0 + HEAD}" y2="${ly}" class="grid"/>`).join('');
     for (const p of d.prompts || []) if (p.x < maxT) svg += `<g class="hit" data-tip="${esc(mmss(p.x) + ' · your next prompt\n' + p.text)}"><line x1="${sx(p.x)}" x2="${sx(p.x)}" y1="${y0 + HEAD}" y2="${ly}" class="turn"/><rect x="${sx(p.x) - 4}" y="${y0 + HEAD}" width="8" height="${ly - y0 - HEAD}" fill="transparent"/></g>`;
     for (const c of d.cuts) if (c < maxT) svg += `<text x="${sx(c)}" y="${y0 + HEAD + 9}" class="cut" text-anchor="middle">≈</text>`;
-    for (const [a, b, dr] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<g class="hit" data-tip="${esc(mmss(a) + ' · ' + (dr ? 'Drafting the next file (the model writes its content before saving it)' : 'Thinking — no tool running') + ' · ' + mmss(b - a))}"><rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#${dr ? 'draft' : 'hatch'})"/></g>`; }
+    for (const [a, b, dr] of d.gaps) { if (a >= maxT) continue; const xa = sx(a), xb = sx(b); if (xb - xa >= 2) svg += `<g class="hit" data-tip="${esc(mmss(a) + ' · ' + (dr ? 'Drafting the next file (the model writes its content before saving it)' : 'Thinking (no tool running)') + ' · ' + mmss(b - a))}"><rect x="${xa}" y="${laneY.writes - 4}" width="${xb - xa}" height="8" fill="url(#${dr ? 'draft' : 'hatch'})"/></g>`; }
     // Tags and pills: full label when there's room, otherwise a compact mark (hover still shows it).
     let tagEnd = [-1, -1], pillEnd = [-1, -1];
     for (const e of d.events) {
       if (e.x >= maxT) continue;
       const cx = sx(e.x);
-      const what = e.kind === 'read' ? READS[e.sub].label + (e.lane === 'review' ? ' — re-read after writing' : '') : e.kind === 'write' ? (e.fix ? 'Correction of a file already written' : 'New file written') : e.kind === 'figma' ? 'Figma call' : (e.ok ? 'Check passed' : 'Check failed') + (e.hook ? ' (blocked by a hook)' : '');
+      const what = e.kind === 'read' ? READS[e.sub].label + (e.lane === 'review' ? ' (re-read after writing)' : '') : e.kind === 'write' ? (e.fix ? 'Correction of a file already written' : 'New file written') : e.kind === 'figma' ? 'Figma call' : (e.ok ? 'Check passed' : 'Check failed') + (e.hook ? ' (blocked by a hook)' : '');
       const tip = ` data-tip="${esc(`${mmss(e.x)} · ${what}\n${e.label}`)}"`;
       if (e.kind === 'read') {
         const k = READS[e.sub];
@@ -575,7 +575,7 @@ table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bot
 .note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · clean agent time: every wait for you is cut (≈) — between prompts, permission prompts, questions · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · clean agent time: every wait for you is cut (≈): between prompts, permission prompts, questions · dashed line = a new prompt from you · hover any marker for the file or command</p>
 <div class="controls">
   <label>Zoom <input id="px" type="range" min="10" max="400" value="${PX_PER_MIN}"> <span id="pxv"></span></label>
   <label>Show up to <input id="mx" type="number" min="1" max="600" value="${maxMinutes}"> min per row</label>
@@ -645,8 +645,11 @@ export function publicLabel(label) {
       const last = path.split('/').filter(Boolean).at(-1);
       return /\.\w{1,5}$/.test(last) ? `…/${last}` : '…';
     })
-    .replace(/-Users-[\w-]+/g, '…');
+    .replace(/-Users-[\w-]+/g, '…')
+    .replace(DASHES, '-');
 }
+// Storybook shows no em or en dash (owner 2026-12-16, pnpm verify:no-dashes); a lone one is an empty cell and stays.
+const DASHES = /(?<![>'])[—–]|[—–](?![<'])/g;
 
 // The blocks of builds recorded on another machine (the cloud) stay in the timeline: their transcripts aren't here to
 // redraw them. A block drawn again replaces its earlier copy.
@@ -655,7 +658,7 @@ export function keepBlocks(before, after) {
     const data = html.match(/^const DATA = (.*);$/m); const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/);
     if (!data || !body) return [];
     const trs = body[1].match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
-    return JSON.parse(data[1]).map((d, i) => ({ d, tr: trs[i] ?? '' }));
+    return JSON.parse(data[1].replace(DASHES, '-')).map((d, i) => ({ d, tr: (trs[i] ?? '').replace(DASHES, '-') }));
   };
   const id = b => `${b.d.session}|${b.d.name}|${b.d.turn.split(' of ')[0]}`;
   const now = read(after); const drawn = new Set(now.map(id));
@@ -724,7 +727,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
     }
     const builds = [...byKey.values()].sort((a, b) => a.started.localeCompare(b.started));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record` — clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
+    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record`: clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
     // The same timeline as the HTML report, on white and in color, for Storybook's Metrics/AI/Speed › Timeline story. Storybook is public, so
     // the person's prompts keep their dashed line but lose their text, and labels lose the folders of their computer.
     const quiet = rows.filter(r => r.kind === 'build').map(r => ({ ...r, prompts: r.prompts.map(p => ({ ...p, text: '' })), events: r.events.map(e => ({ ...e, label: publicLabel(e.label) })) }));
