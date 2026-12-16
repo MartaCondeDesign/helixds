@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([#63](https://github.com/MartaCondeDesign/helixds/pull/63))
+- 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([#65](https://github.com/MartaCondeDesign/helixds/pull/65))
+  - Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md
+- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
   - AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility
   - AI Speed: drop Time per component chart, open component picker on latest build, sortable session table
   - Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form)
