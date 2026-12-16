@@ -36,6 +36,8 @@ const codeBuilds = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null).
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
 const speedUpTo = (date: string) => median(codeBuilds.filter(b => b.started.slice(0, 10) <= date).slice(-AI_SPEED_WINDOW).map(b => b.ttfwSec as number));
 export const mmss = (sec: number | null) => sec === null ? '—' : `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+// "2 min 11 s" — how a time reads on a card (owner 2026-12-16: "2:11" alone wasn't clear).
+export const minSec = (sec: number | null) => { if (sec === null) return '—'; const m = Math.floor(sec / 60), r = Math.round(sec % 60); return m ? `${m} min${r ? ` ${r} s` : ''}` : `${r} s`; };
 
 // ── The metrics, in the order they're shown ──────────────────────────────────────────────────────────────────
 // The four % metrics the Health Score averages; AI Speed is a time and stays out of it (owner 2026-12-16).
@@ -123,11 +125,10 @@ export const TODAY = DAYS.at(-1)!;
 export const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-// The value of a metric `days` days before the last one — for "▲ 3 in 7 days".
-export function change(key: ScoredKey | 'healthScore' | 'aiSpeedSec', days = 7) {
-  const now = TODAY[key];
-  const then = DAYS[Math.max(0, DAYS.length - 1 - days)]?.[key] ?? null;
-  return now === null || then === null ? null : now - then;
+// A metric `days` days before the last one, and that day — for "Up from 33% on 9 Dec".
+export function before(key: ScoredKey | 'healthScore' | 'aiSpeedSec', days = 7) {
+  const day = DAYS[Math.max(0, DAYS.length - 1 - days)];
+  return { value: day?.[key] ?? null, date: day?.date ?? null };
 }
 
 // ── The design system in numbers: components and semantic tokens by type (never component tokens) ─────────────

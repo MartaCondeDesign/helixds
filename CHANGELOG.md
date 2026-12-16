@@ -99,7 +99,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([#57](https://github.com/MartaCondeDesign/helixds/pull/57))
+- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([#58](https://github.com/MartaCondeDesign/helixds/pull/58))
+  - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes
+  - Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text
+- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([`515c4c8`](https://github.com/MartaCondeDesign/helixds/commit/515c4c8))
   - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
   - Health Score: AI Speed shown, not averaged in (owner's choice)
   - Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score)

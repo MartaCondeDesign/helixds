@@ -5,6 +5,7 @@ import { Badge, Card, Chart, Input, Menu, SegmentedControl, Select, Table as Dat
 import report from '../../../quality/accessibility.json';
 import rawHistory from '../../../quality/accessibility-history.json';
 import { StoryHeader } from './_shared/StoryHeader';
+import { TableCard } from './_shared/TableCard';
 import { DAYS, shortDate } from './_shared/metrics-data';
 
 // Data from `pnpm a11y` (scripts/a11y.ts): every accessibility check, run on every component in code — Figma
@@ -102,9 +103,7 @@ function ComponentDetails() {
   const failing = (n: string) => checks.filter(c => c.kind !== 'review' && components[n]?.[c.id]?.status === 'fail').length; // reviews aren't scored
   const [current, setCurrent] = useState<string>(names.find(n => failing(n)) ?? names[0]!);
   return (
-    <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-      <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Component details</h2>
-      <ComponentPicker value={current} onChange={setCurrent} />
+    <TableCard title="Component details" actions={<ComponentPicker value={current} onChange={setCurrent} />}>
       <DataTable>
         <TableHead>
           <TableRow>
@@ -130,7 +129,7 @@ function ComponentDetails() {
           })}
         </TableBody>
       </DataTable>
-    </section>
+    </TableCard>
   );
 }
 
@@ -167,6 +166,7 @@ function ByDay() {
           </div>
           {!prev ? <span style={muted}>This is the first recorded day — nothing to compare with yet.</span>
             : !changes.length && !added.length ? <span style={muted}>Nothing changed since {longDate(prev.date)}.</span> : (
+              <TableCard title={`What changed since ${longDate(prev.date)}`}>
               <DataTable>
                 <TableHead>
                   <TableRow>
@@ -190,6 +190,7 @@ function ByDay() {
                   ))}
                 </TableBody>
               </DataTable>
+              </TableCard>
             )}
         </>
       )}
@@ -204,7 +205,7 @@ function AccessibilityTable() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Accessibility — table"
+        title="Accessibility Table"
         description="Every accessibility check, run on every component in code, and every component's result. Each check is independent: run it alone with pnpm a11y:<check> [Name,…], or all at once with pnpm a11y. Reviews (AI visual, human) are recorded for people and never block."
       />
 
@@ -235,8 +236,7 @@ function AccessibilityTable() {
         </Card>
       </div>
 
-      <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>The checks</h2>
+      <TableCard title="The checks">
         <DataTable>
           <TableHead>
             <TableRow>
@@ -267,11 +267,9 @@ function AccessibilityTable() {
             })}
           </TableBody>
         </DataTable>
-      </section>
+      </TableCard>
 
-      <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Every component, every check</h2>
-        <div style={{ overflowX: 'auto' }}>
+      <TableCard title="Every component, every check" scroll>
           <DataTable>
             <TableHead>
               <TableRow>
@@ -292,8 +290,7 @@ function AccessibilityTable() {
               ))}
             </TableBody>
           </DataTable>
-        </div>
-      </section>
+      </TableCard>
 
       <ComponentDetails />
     </div>
@@ -311,7 +308,7 @@ function AccessibilityGraph() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Accessibility — graph"
+        title="Accessibility Graph"
         description="The accessibility results as charts: how many components pass each check, and how the Accessibility score changed day by day. Pick a day below to see what changed since the run before."
       />
       <Card header="Pass rate per check">
