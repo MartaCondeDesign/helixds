@@ -279,6 +279,9 @@ pnpm eval:speed             record those builds (TTFW, agent time, reads, writes
                             quality/agent-speed.json + quality/agent-timeline.html (in color on white, prompt text left out) — Storybook's
                             Metrics/AI/Speed, Dashboard and Timeline stories; run it on the machine that built
                             the component (transcripts are local). Metrics/Health › Table lists every metric
+                            It keeps every build in folders named after Helix, and the timeline keeps the blocks recorded
+                            on other machines. Components created in one turn get only their own files' writing time
+                            (`batch`, ≈ in the table) and no TTFW
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)

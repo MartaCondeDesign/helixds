@@ -2,7 +2,8 @@
  * verify:no-dashes — no em dash (—) or en dash (–) as a separator in any text Storybook shows (owner's rule
  * 2026-12-16). Checks every string, template and JSX text in the stories, the component .doc.ts files and the
  * JSDoc of the .types.ts files (the props table). Hyphens in names stay (ADR-018, pre-commit); a lone "—" as an
- * empty cell ("no value") is allowed. Code comments aren't shown, so they aren't checked.
+ * empty cell ("no value") is allowed. Also reads quality/agent-timeline.html, the page `pnpm eval:speed` generates for
+ * Metrics/AI/Speed › Timeline. Code comments aren't shown, so they aren't checked.
  *
  * Write a colon, a comma or parentheses instead: "8 criteria (real checks in a browser) plus Figma".
  */
@@ -40,6 +41,12 @@ for (const f of files) {
     ts.forEachChild(node, visit);
   };
   visit(sf);
+}
+const timeline = 'quality/agent-timeline.html';
+if (fs.existsSync(path.join(root, timeline))) {
+  const html = fs.readFileSync(path.join(root, timeline), 'utf8');
+  // a lone dash is an empty cell: <td>—</td>, or '—' in the page's script
+  for (const m of html.matchAll(/(?<![>'])[—–]|[—–](?![<'])/g)) problems.push(`${timeline}  …${html.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, ' ')}…`);
 }
 const unique = [...new Set(problems)];
 if (unique.length) {

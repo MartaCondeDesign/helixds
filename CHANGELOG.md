@@ -99,8 +99,15 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([#63](https://github.com/MartaCondeDesign/helixds/pull/63))
-  - AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility
+- 2026-12-16 — Merge remote-tracking branch 'origin/main' into claude/timeline-dashboard-1797421139 (latest commit)
+- 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
+  - AI Speed timeline without em or en dashes, checked by verify:no-dashes
+- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([`e4094ef`](https://github.com/MartaCondeDesign/helixds/commit/e4094ef))
+  - tokens: chart series descriptions point at Metrics/Components/Usage
+  - Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut
+  - AI Speed: recover August and October builds, fix eval:speed
+- 2026-12-16 — Update CHANGELOG.md for #63 ([`4dc1f6c`](https://github.com/MartaCondeDesign/helixds/commit/4dc1f6c))
+- 2026-12-16 — AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility ([`7e2a56f`](https://github.com/MartaCondeDesign/helixds/commit/7e2a56f))
 - 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helixds/commit/2ad7cdf))
   - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
   - Modal dev warning: colon instead of a comma splice
