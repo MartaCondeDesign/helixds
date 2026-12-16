@@ -167,7 +167,7 @@ export const SPECS: Record<string, Spec> = {
     states: ['default', 'hover', 'focus'],
     args: v => ({ checked: v.checked === 'true', indeterminate: v.indeterminate === 'true', invalid: v.invalid === 'true', disabled: v.disabled === 'true', required: true }),
     // code shows the error INSTEAD of the description: only the invalid variants get it
-    blueprintArgs: v => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
+    blueprintArgs: (v): Record<string, string> => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
     parts: {
       'checkbox-control': { part: 'checkbox-control', fill: true, stroke: true },
       'checkbox-text': { part: 'checkbox-text', text: true },

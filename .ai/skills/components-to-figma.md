@@ -121,6 +121,13 @@ for what it does, and the way to change an existing set in place.
    instances other components hold — that's a decision for the owner, not a side effect).
 6. Its result has a `todo` list (a missing variable, an icon not on the Icons page…): fix those, then the Phase 6 audit.
 
+`--as "<Name> (prueba)"` builds the same set under another page and set name, beside the real one, which it never touches:
+the way to try a change to the builder on the real file. The script is minified and each shared layer tree is sent once,
+because `use_figma` takes at most 50 000 characters of code; past that the command says so (Input and Button don't fit
+yet: build their variants in two batches). First real run, Switch, 2026-12-16: 16 variants, 4 properties, table and
+card in one call with no errors. It found two blueprint bugs the fake couldn't: a thumb measured mid-transition (the
+blueprint now turns motion off) and a `border-radius: 50%` with no token (now reported as a gap).
+
 What it doesn't do yet — build those parts by hand, with the phases below: instances of other Helix components inside the
 set (Select's Menu, a group's items, an overlay's trigger), list-count variants, `state-layer` children for a `color-mix`,
 `figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every blueprint against a fake
@@ -894,6 +901,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | Icon appears too large | created at the icon's native 24×24 | resize the instance to the display size before nesting | builder |
 | `editComponentProperty` can't change a VARIANT default | API limitation | the first variant in the array is the default: put it first | builder |
 | The call times out | one script loops over a big set (Chart: 347 variants) searching the set per cell | cache lookups by key; over ~200 variants build in two batches | builder warns |
+| `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and says when it still doesn't fit; then split the variants in batches | builder |
 | A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | — |
 | Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 

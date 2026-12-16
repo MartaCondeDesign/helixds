@@ -18,6 +18,11 @@
  * Returns what it built and every gap it couldn't close (`todo`) — fix those, then run the audit (Phase 6).
  */
 const BUILD = __BUILD__;
+// unpack (build.ts pack): each variant gets its own copy of its shared tree, with its paints put back by layer id
+if (BUILD.trees) for (const v of BUILD.variants) {
+  v.tree = JSON.parse(JSON.stringify(BUILD.trees[v.t]));
+  (function put(n) { if (v.paints[n.id]) n.paint = v.paints[n.id]; (n.children ?? []).forEach(put); })(v.tree);
+}
 const built = await (async () => {
   const norm = s => String(s).toLowerCase().replace(/[\s/.\-]+/g, '.').replace(/^\.|\.$/g, '');
   const todo = [];

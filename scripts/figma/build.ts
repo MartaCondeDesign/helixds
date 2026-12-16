@@ -1,5 +1,5 @@
 /**
- * `pnpm figma:build <Name> [--out file.js] [--json]` — prints ONE use_figma script that builds the component's whole Figma
+ * `pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--json]` — prints ONE use_figma script that builds the component's whole Figma
  * set: page, every variant with its layers, bindings and colors, the set (one combineAsVariants), its BOOLEAN / TEXT /
  * INSTANCE_SWAP properties, the Propstar table and the doc card. One call instead of the 20 to 150 a build took (AI Speed:
  * ~43 s of agent time per Figma call, 2026-12-16).
@@ -15,6 +15,7 @@
  * The script refuses to touch a page that already has the set, and returns a `todo` list of what it couldn't close.
  * Then: Phase 6 audit (scripts/figma/audit-component.js) — the build is done when it passes.
  */
+import { createRequire } from 'node:module';
 import fs from 'fs';
 import path from 'path';
 import { ICON_STROKE_PX_BY_SIZE } from '../../packages/core/src/components/Icon/iconStroke.ts';
@@ -220,24 +221,45 @@ export function plan(name: string) {
   };
 }
 
+const USE_FIGMA_MAX = 50_000;
+
+/** States of one variant share its layer tree and differ only in paints: send each tree once (`trees`) and, per
+ *  variant, its tree's index and its paints by layer id. build-component.js unpacks it before building. */
+export function pack<B extends { variants: { tree: any }[] }>(build: B) {
+  const trees: string[] = [];
+  const variants = build.variants.map(({ tree, ...v }) => {
+    const paints: Record<string, unknown> = {};
+    const bare = JSON.stringify(tree, function (k, val) { if (k === 'paint') { paints[this.id] = val; return undefined; } return val; });
+    let t = trees.indexOf(bare); if (t < 0) t = trees.push(bare) - 1;
+    return { ...v, t, paints };
+  });
+  return { ...build, trees: trees.map(x => JSON.parse(x)), variants };
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  const name = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--out');
-  if (!name) { console.error('Usage: pnpm figma:build <Name> [--out file.js] [--json]'); process.exit(1); }
+  const name = args.find(a => !a.startsWith('--') && !['--out', '--as'].includes(args[args.indexOf(a) - 1]!));
+  if (!name) { console.error('Usage: pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--json]'); process.exit(1); }
+  // --as: build under another page/set name (a trial run beside the real page, never touching it)
+  const as = args.includes('--as') ? args[args.indexOf('--as') + 1]! : name;
   let p: ReturnType<typeof plan>;
   try { p = plan(name); } catch (e) { console.error(`❌ ${(e as Error).message}`); process.exit(1); }
   const description = p.docFile ? (await import(p.docFile)).doc?.purpose ?? '' : '';
   const scripts = path.join(root, 'scripts/figma');
-  const builder = fs.readFileSync(path.join(scripts, 'build-component.js'), 'utf8').replace('__BUILD__', JSON.stringify(p.build));
+  const builder = fs.readFileSync(path.join(scripts, 'build-component.js'), 'utf8').replace('__BUILD__', JSON.stringify(pack({ ...p.build, name: as })));
   const propstar = fs.readFileSync(path.join(scripts, 'propstar.js'), 'utf8').split('// ── drawing ──')[1]!.replace(/^[^\n]*\n/, '');
   const docCard = fs.readFileSync(path.join(scripts, 'doc-card.js'), 'utf8').replace(/^\/\*\*[\s\S]*?\*\/\n/, '')
-    .replace('const CONFIGS = __CONFIG__;', `const CONFIGS = ${JSON.stringify([{ page: name, name, description, main: name }])};`);
+    .replace('const CONFIGS = __CONFIG__;', `const CONFIGS = ${JSON.stringify([{ page: as, name: as, description, main: as }])};`);
   const script = [
     builder,
     `const table = await (async () => {\nconst CONFIG = { setId: built.setId, ...${JSON.stringify(p.propstar)} };\n${propstar}\n})();`,
     `const card = await (async () => {\n${docCard}\n})();`,
     `return { ...built, table, card };`,
   ].join('\n');
+  // use_figma takes at most 50 000 characters of code: minify it (esbuild comes with tsx), wrapped so the top-level
+  // await and return survive, and refuse a script that still doesn't fit
+  const esbuild = createRequire(createRequire(import.meta.url).resolve('tsx/package.json'))('esbuild') as { transformSync: (code: string, o: object) => { code: string } };
+  const min = `return await ${esbuild.transformSync(`(async () => {\n${script}\n})()`, { minify: true, loader: 'js' }).code.trim().replace(/;$/, '')};`;
 
   const v = p.build.variants.length, props = p.build.properties;
   const report = [
@@ -250,8 +272,9 @@ async function main() {
   console.error(report);
   if (v > 200) console.error(`\n⚠ ${v} variants in one call may time out — build it in two batches of variants if it does.`);
   const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
-  if (args.includes('--json')) { console.log(JSON.stringify({ ...p, script }, null, 2)); return; }
-  if (out) { fs.writeFileSync(out, script); console.error(`\n→ ${out} (${Math.round(script.length / 1024)} KB): pass it as use_figma's code, once.`); }
-  else process.stdout.write(script);
+  if (args.includes('--json')) { console.log(JSON.stringify({ ...p, script: min }, null, 2)); return; }
+  if (min.length > USE_FIGMA_MAX) console.error(`\n✗ ${min.length} characters after minifying: use_figma takes at most ${USE_FIGMA_MAX}. Build it in batches of variants (not automated yet).`);
+  if (out) { fs.writeFileSync(out, min); console.error(`\n→ ${out} (${min.length} characters, limit ${USE_FIGMA_MAX}): pass it as use_figma's code, once.`); }
+  else process.stdout.write(min);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();

@@ -167,7 +167,9 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (declared === null || declared === 'auto' || /fit-content|max-content|min-content/.test(declared ?? '')) continue;
       if (declared === '100%') { if (figmaProp === 'width') sizing.h = 'FILL'; else sizing.v = 'FILL'; continue; }
       const raw = await cs(cssProp);
-      const value = /px$/.test(raw) ? Math.round(parseFloat(raw) * 100) / 100 : raw === 'normal' ? 0 : NaN;
+      // a % radius (`border-radius: 50%` on Switch's thumb) is drawn at its px size and reported: it comes from no token
+      const pct = figmaProp === 'cornerRadius' && /%$/.test(raw) ? parseFloat(raw) / 100 * Math.min(s.size.w, s.size.h) : NaN;
+      const value = /px$/.test(raw) ? Math.round(parseFloat(raw) * 100) / 100 : Number.isFinite(pct) ? Math.round(pct * 100) / 100 : raw === 'normal' ? 0 : NaN;
       if (!Number.isFinite(value) || (value === 0 && figmaProp !== 'width' && figmaProp !== 'height')) continue;
       let v = await declaredVar(page, cdp, cssProp);
       // `gap: inherit` (Chip's button takes its shell's gap): the token is declared on the parent
@@ -181,7 +183,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (figmaProp === 'width') sizing.h = 'FIXED';
       if (figmaProp === 'height') sizing.v = 'FIXED';
       // a hand-typed number is allowed for sizes (min/max/width, CLAUDE.md rule 3) — never for padding, gap or radius
-      if (!v && !['width', 'height', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token`);
+      if (!v && !['width', 'height', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token${Number.isFinite(pct) ? ` (code: ${raw})` : ''}`);
     }
   }
   if (s.kind === 'text') {
@@ -290,7 +292,8 @@ async function main() {
   if (!spec) { console.error(`Usage: pnpm figma:blueprint <${Object.keys(SPECS).join('|')}>\n(a component needs a spec in scripts/figma/expected-styles.ts first)`); process.exit(1); }
   const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
   const browser = await chromium.launch();
-  const page = await browser.newPage();
+  // reduced motion + no CSS transitions: a thumb or indicator is measured where it ends, never mid-slide
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   // tsx keeps function names with a __name() helper the page doesn't have: the in-page walkers define named arrows
   await page.addInitScript('globalThis.__name = (f) => f');
   const cdp = await page.context().newCDPSession(page);
@@ -301,6 +304,7 @@ async function main() {
     const args = [args0, Object.entries(ba).map(([k, x]) => `${k}:${typeof x === 'boolean' ? '!' + x : x}`).join(';')].filter(Boolean).join(';');
     await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}&args=${encodeURIComponent(args)}`);
     await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
+    await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
     const sel = await rootSelector(page, vScoped, scopeSel);
     const sk = await skeleton(page, sel);

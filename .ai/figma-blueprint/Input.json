@@ -294,13 +294,13 @@
                   "kind": "icon",
                   "id": "6",
                   "size": {
-                    "w": 22.61,
-                    "h": 22.61
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 23
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -691,13 +691,13 @@
                   "kind": "icon",
                   "id": "6",
                   "size": {
-                    "w": 22.24,
-                    "h": 22.24
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 22
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -966,13 +966,13 @@
                   "kind": "icon",
                   "id": "4",
                   "size": {
-                    "w": 21.85,
-                    "h": 21.85
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 22
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -1241,13 +1241,13 @@
                   "kind": "icon",
                   "id": "4",
                   "size": {
-                    "w": 22.23,
-                    "h": 22.23
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 22
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -2774,13 +2774,13 @@
                   "kind": "icon",
                   "id": "6",
                   "size": {
-                    "w": 18.2,
-                    "h": 18.2
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 18
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -3171,13 +3171,13 @@
                   "kind": "icon",
                   "id": "6",
                   "size": {
-                    "w": 22.61,
-                    "h": 22.61
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 23
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -3446,13 +3446,13 @@
                   "kind": "icon",
                   "id": "4",
                   "size": {
-                    "w": 20,
-                    "h": 20
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 20
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",
@@ -3721,13 +3721,13 @@
                   "kind": "icon",
                   "id": "4",
                   "size": {
-                    "w": 20.74,
-                    "h": 20.74
+                    "w": 16,
+                    "h": 16
                   },
                   "children": [],
                   "icon": {
                     "name": null,
-                    "size": 21
+                    "size": 16
                   },
                   "sizing": {
                     "h": "HUG",

@@ -59,6 +59,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -235,6 +240,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -411,6 +421,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -567,6 +582,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -723,6 +743,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -899,6 +924,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -1075,6 +1105,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -1231,6 +1266,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -1373,7 +1413,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 8,
+                    "x": 14,
                     "y": 2
                   },
                   "layout": {
@@ -1387,6 +1427,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -1549,7 +1594,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 8,
+                    "x": 14,
                     "y": 2
                   },
                   "layout": {
@@ -1563,6 +1608,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -1739,6 +1789,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -1881,7 +1936,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 13,
+                    "x": 14,
                     "y": 2
                   },
                   "layout": {
@@ -1895,6 +1950,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 6,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 12,
                       "token": "component.switch.thumb-size.s",
@@ -2037,7 +2097,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 5,
+                    "x": 18,
                     "y": 2
                   },
                   "layout": {
@@ -2051,6 +2111,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -2213,7 +2278,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 3,
+                    "x": 18,
                     "y": 2
                   },
                   "layout": {
@@ -2227,6 +2292,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -2389,7 +2459,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 11,
+                    "x": 18,
                     "y": 2
                   },
                   "layout": {
@@ -2403,6 +2473,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -2545,7 +2620,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 12,
+                    "x": 18,
                     "y": 2
                   },
                   "layout": {
@@ -2559,6 +2634,11 @@
                     "v": "FIXED"
                   },
                   "bind": {
+                    "cornerRadius": {
+                      "value": 8,
+                      "token": null,
+                      "figma": null
+                    },
                     "width": {
                       "value": 16,
                       "token": "component.switch.thumb-size.m",
@@ -3675,5 +3755,8 @@
       }
     }
   },
-  "warnings": []
+  "warnings": [
+    "switch-thumb cornerRadius = 6px comes from no --helix-* token (code: 50%) (8 variants)",
+    "switch-thumb cornerRadius = 8px comes from no --helix-* token (code: 50%) (8 variants)"
+  ]
 }
