@@ -81,16 +81,16 @@ function OverTime() {
       : <Chart variant="area" label={`${label} by ${by} (%)`} description={`${label} in %, by ${by}. A day with no new measurement keeps the value of the day before; a month or year is the average of its days.`} categories={categories}
           series={[{ name: `${label} (%)`, data: bs.map(b => avg(b.days.map(d => d[metric as Exclude<ChartKey, 'aiSpeed' | 'componentStatus'>]))) }]} />;
   return (
-    // Period on the left, next to the title; the metric on the right (owner 2026-12-16: two switches read apart).
+    // Metric on the left, next to the title; Day/Month/Year on the right (owner 2026-12-16: two switches read apart).
     <Card header={<CardTitle
       title={<span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}>
         Over time
         <span style={{ fontWeight: 'normal' }}>
-          <SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />
+          <SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
+        options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />
         </span>
       </span>}
-      actions={<SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
-        options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />} />}>
+      actions={<SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />} />}>
       {chart}
     </Card>
   );
