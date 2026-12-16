@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Record every session's tool errors; a monthly report with proposals (latest commit)
+- 2026-12-16 — Record every session's tool errors; a monthly report with proposals (#68) ([#68](https://github.com/MartaCondeDesign/helixds/pull/68))
+  - Record every session's tool errors; a monthly report with proposals
 - 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
   - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius
