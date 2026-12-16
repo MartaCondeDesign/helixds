@@ -2,8 +2,9 @@
 // (owner 2026-12-16): a Helix Card with a border, its title in the Card header, the table edge to edge inside it, and
 // the first and last column lined up with the title — the cell padding on the outer edges is the Card's own padding.
 // Not a story file: stories import it. Put controls (a picker, a period switch) in `actions`, on the title's row.
-import { useId, type ReactNode } from 'react';
-import { Card } from '@helixds/react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
+import { Button, Card, TableHeaderCell } from '@helixds/react';
+import { IconArrowDown, IconArrowUp, IconArrowsSort } from '@tabler/icons-react';
 
 const CSS = `
 [data-table-card] [data-helix-part="card-root"] { overflow: visible; }
@@ -12,6 +13,7 @@ const CSS = `
 [data-table-card] table { width: 100%; border-collapse: collapse; }
 [data-table-card] tbody tr:last-child td { padding-bottom: var(--helix-card-padding) !important; }
 [data-table-card] tbody tr:last-child { border-bottom: none !important; }
+[data-table-card] th [data-helix-part="button"] { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; padding-inline: 0; height: auto; min-height: 0; gap: var(--helix-spacing-3xs); }
 `;
 
 // A title row: the title on the left, the actions on the right; on a narrow page the actions wrap under it.
@@ -59,4 +61,38 @@ const IN_CARD_CSS = `
 `;
 export function InCardTable({ children }: { children: ReactNode }) {
   return <div data-table-in-card=""><style>{IN_CARD_CSS}</style>{children}</div>;
+}
+
+// Sortable columns (owner 2026-12-16): every header is a ghost Button with an arrow; a click sorts by that column,
+// a second click flips the order. useSort keeps the rows and the state; SortHeader draws one header cell.
+export type SortValue = string | number | null | undefined;
+export interface SortState { key: string; dir: 'asc' | 'desc' }
+
+export function useSort<T>(rows: T[], by: Record<string, (row: T) => SortValue>, initial: SortState) {
+  const [sort, setSort] = useState<SortState>(initial);
+  const sorted = useMemo(() => {
+    const get = by[sort.key];
+    if (!get) return rows;
+    const sign = sort.dir === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      const x = get(a), y = get(b);
+      if (x == null && y == null) return 0;
+      if (x == null) return 1; // empty cells always last
+      if (y == null) return -1;
+      return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * sign;
+    });
+  }, [rows, by, sort]);
+  const toggle = (key: string) => setSort(s => s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' });
+  return { rows: sorted, sort, toggle };
+}
+
+export function SortHeader({ label, sortKey, sort, onSort }: { label: string; sortKey: string; sort: SortState; onSort: (key: string) => void }) {
+  const active = sort.key === sortKey;
+  const icon = !active ? IconArrowsSort : sort.dir === 'asc' ? IconArrowUp : IconArrowDown;
+  const state = active ? (sort.dir === 'asc' ? ', sorted ascending' : ', sorted descending') : '';
+  return (
+    <TableHeaderCell>
+      <Button variant="ghost" size="s" iconEnd={icon} onClick={() => onSort(sortKey)} aria-label={`Sort by ${label}${state}`}>{label}</Button>
+    </TableHeaderCell>
+  );
 }

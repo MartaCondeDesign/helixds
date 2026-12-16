@@ -3,7 +3,7 @@ import { StoryHeader } from './_shared/StoryHeader';
 
 const meta: Meta = {
   title: 'Getting Started',
-  tags: ['autodocs'],
+  tags: ['!autodocs'], // one story: its Docs page would repeat it (owner 2026-12-16)
   parameters: {
     layout: 'padded',
     docs: {

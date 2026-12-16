@@ -50,7 +50,7 @@ const debug = args.includes('--debug');
 const explain = arg('--explain');
 const onlyComponents = args.includes('--components') || !!explain;
 const maxMinutes = Number(arg('--max-minutes') ?? 45);
-const PX_PER_MIN = 110;
+const PX_PER_MIN = 400; // opens at the closest zoom; zoom out by hand (owner 2026-12-16)
 const MAX_CALL = 5 * 60000; // a call that runs longer (a dev server, a watcher) counts as 5 min on the axis
 
 // ── What a read is ────────────────────────────────────────────────────────────────────────────────
@@ -476,7 +476,8 @@ function drawChart(data, px, maxMin) {
     { key: 'checks', label: 'Checks · Figma', sub: 'verify · lint · a11y · tests', h: 34 },
     { key: 'review', label: 'Output review', h: 28 },
   ];
-  const blockH = HEAD + LANES.reduce((a, l) => a + l.h, 0) + 8;
+  const GAP = 40; // between components: room, and a line in the middle (owner 2026-12-16)
+  const blockH = HEAD + LANES.reduce((a, l) => a + l.h, 0) + GAP;
   const maxT = Math.min(maxMin * 60000, Math.max(60000, ...data.map(d => d.total))) + 15000;
   const W = Math.max(900, L + R + maxT / 60000 * px);
   const sx = t => L + Math.min(t, maxT) / 60000 * px;
@@ -486,7 +487,8 @@ function drawChart(data, px, maxMin) {
   let svg = axis(0);
   data.forEach((d, i) => {
     const y0 = AX + i * blockH;
-    svg += `<rect x="0" y="${y0}" width="${W}" height="${blockH - 6}" class="block"/>`;
+    if (i) svg += `<line x1="0" x2="${W}" y1="${y0 - GAP / 2}" y2="${y0 - GAP / 2}" class="sep"/>`;
+    svg += `<rect x="0" y="${y0}" width="${W}" height="${blockH - GAP}" class="block"/>`;
     const nm = d.name.length > 22 ? d.name.slice(0, 21) + '…' : d.name;
     svg += `<text x="12" y="${y0 + 22}" class="name">${esc(nm)}<title>${esc(d.name)}</title></text>`;
     svg += `<text x="${12 + nm.length * 9.6 + 16}" y="${y0 + 22}" class="meta"><tspan class="dim">${d.when} · ${d.turn} · session ${esc(d.session)}</tspan>   AI Speed <tspan class="b">${mmss(d.ttfw)}</tspan> · response <tspan class="b">${mmss(d.total)}</tspan> · ${d.errors} error${d.errors === 1 ? '' : 's'} · ${d.reads} reads before first write · <tspan class="dim">${esc(d.note)}</tspan></text>`;
@@ -556,23 +558,23 @@ function render(rows) {
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Helix · agent session timeline</title>
 <style>
-body{margin:0;padding:24px;background:#151515;color:#d4d4d4;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
-h1{font:600 18px system-ui,sans-serif;color:#f5f5f5;margin:0 0 4px}.sub{color:#8a8a8a;margin:0 0 16px;font-family:system-ui,sans-serif}
+body{margin:0;padding:24px;background:#151515;color:#d4d4d4;font:13px/1.4 var(--timeline-font, system-ui, sans-serif)}
+h1{font:600 18px var(--timeline-font, system-ui, sans-serif);color:#f5f5f5;margin:0 0 4px}.sub{color:#8a8a8a;margin:0 0 16px;font-family:var(--timeline-font, system-ui, sans-serif)}
 .wrap{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:8px;overflow-x:auto}
-svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+svg text{font-family:var(--timeline-font, system-ui, sans-serif)}.sep{stroke:#2c2c2c;stroke-width:1}
 .ax{fill:#7a7a7a;font-size:11px}.block{fill:#1c1c1c}.name{fill:#fff;font-size:15px;font-weight:700}.meta{fill:#d4d4d4;font-size:11.5px}.dim{fill:#8a8a8a}.b{font-weight:700;fill:#fff}
 .lane{stroke:#2e2e2e}.grid{stroke:#262626}.ll{fill:#d4d4d4;font-size:11px}.ls{fill:#7a7a7a;font-size:9.5px}
 .turn{stroke:#5b5b5b;stroke-dasharray:2 3}.cut{fill:#6b7280;font-size:11px}
 .tagW{fill:#fff}.tagF{fill:#151515;stroke:#fff;stroke-width:1.2}.tagt{fill:#111;font-size:10.5px;font-weight:700}.tagtF{fill:#fff;font-size:10.5px;font-weight:700}
 .pass{fill:#132a17;stroke:#3fb950}.passt{fill:#5fd16f;font-size:10px}.fail{fill:#2d1414;stroke:#f85149}.failt{fill:#ff7b72;font-size:10px}
 .resp{stroke:#fff;stroke-width:2}.respbg{fill:#fff}.respt{fill:#111;font-size:9.5px;font-weight:700}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 2px;font:12px system-ui,sans-serif;color:#d4d4d4}.key{display:inline-flex;align-items:center;gap:6px}
-.key b{font:700 10px ui-monospace,monospace;padding:1px 4px;border-radius:2px}.tW{background:#fff;color:#111}.tF{border:1px solid #fff;color:#fff}.pF{border:1px solid #f85149;color:#ff7b72;background:#2d1414}.pP{border:1px solid #3fb950;color:#5fd16f;background:#132a17}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 2px;font:12px var(--timeline-font, system-ui, sans-serif);color:#d4d4d4}.key{display:inline-flex;align-items:center;gap:6px}
+.key b{font:700 10px var(--timeline-font, system-ui, sans-serif);padding:1px 4px;border-radius:2px}.tW{background:#fff;color:#111}.tF{border:1px solid #fff;color:#fff}.pF{border:1px solid #f85149;color:#ff7b72;background:#2d1414}.pP{border:1px solid #3fb950;color:#5fd16f;background:#132a17}
 table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bottom:1px solid #2c2c2c;padding:5px 8px;text-align:left;vertical-align:top}th{color:#8a8a8a;font-weight:500}td.rr{color:#9a9a9a;font-size:10.5px}
-.controls{display:flex;gap:24px;align-items:center;margin:0 0 12px;font:13px system-ui,sans-serif;color:#d4d4d4}.controls input[type=range]{width:260px;vertical-align:middle}.controls input[type=number],.controls input[type=search]{background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:3px 6px;width:70px}.controls input[type=search]{width:160px}
-.hit{cursor:help}#info{position:fixed;display:none;max-width:440px;background:#fff;color:#111;font:12px/1.45 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:6px;white-space:pre-wrap;pointer-events:none;box-shadow:0 4px 16px #0008;z-index:9}
+.controls{display:flex;gap:24px;align-items:center;margin:0 0 12px;font:13px var(--timeline-font, system-ui, sans-serif);color:#d4d4d4}.controls input[type=range]{width:260px;vertical-align:middle}.controls input[type=number],.controls input[type=search]{background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:3px 6px;width:70px}.controls input[type=search]{width:160px}
+.hit{cursor:help}#info{position:fixed;display:none;max-width:440px;background:#fff;color:#111;font:12px/1.45 var(--timeline-font, system-ui, sans-serif);padding:8px 10px;border-radius:6px;white-space:pre-wrap;pointer-events:none;box-shadow:0 4px 16px #0008;z-index:9}
 .tickW{fill:#fff}.tickF{fill:none;stroke:#fff}
-.note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
+.note{color:#8a8a8a;font:12px var(--timeline-font, system-ui, sans-serif);margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
 <p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · clean agent time: every wait for you is cut (≈): between prompts, permission prompts, questions · dashed line = a new prompt from you · hover any marker for the file or command</p>
