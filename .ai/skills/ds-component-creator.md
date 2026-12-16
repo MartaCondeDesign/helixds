@@ -24,8 +24,12 @@ Before writing any `.tsx` file:
       Check `.ai/maps/patterns/motion-effects.md` for the approved component↔effect table and the token/
       reduced-motion rules **before** inventing ad-hoc motion — don't reach for a new animation approach
       per component when one is already governed
-- [ ] Run `pnpm contract <ComponentName>` — scaffolds the contract **and** a matching eval prompt
-      (`evals/prompts/{name}-basic.md`) in one step, so the component gets vibe-test coverage from day one
+- [ ] Run `pnpm contract <ComponentName> --like <ClosestSibling>` (or `--archetype <family>`) — scaffolds the contract
+      **and** a matching eval prompt (`evals/prompts/{name}-basic.md`) in one step, so the component gets vibe-test
+      coverage from day one. `--like` starts it from its family's template: the props it shares with that sibling's
+      Figma pattern (form-field, checkable…) copied with their types and descriptions, their anatomy parts renamed,
+      sizing, token policy, states, keyboard/WCAG and figma.states — you fill the `TODO:`s instead of writing from
+      zero. `--dry-run` prints it first. `pnpm helix brief <ClosestSibling>` shows what you're starting from
 - [ ] Read the generated contract stub and fill in: purpose, archetype, states, anatomy, props, tokenPolicy, sizing
 - [ ] If its archetype has a playbook (`.ai/maps/archetypes/<archetype>.md`), add the component to the playbook's
       `components`, its decision tree and its "don't use X" rules, each rule with an evidence tag; take it out

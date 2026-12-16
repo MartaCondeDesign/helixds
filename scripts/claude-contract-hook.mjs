@@ -10,7 +10,7 @@
  *   - MCP:   helix_get_contract { name: "<Name>" } or helix_get_contracts { names: ["<Name>", …] }
  *   - Read:  contracts/components/<Name>.json, node_modules/@helixds/react/dist/contracts/<Name>.json,
  *            or <Name>.types.ts / <Name>.types.d.ts
- *   - Bash:  pnpm helix component <Name>
+ *   - Bash:  pnpm helix component <Name> or pnpm helix brief <Name>
  * Read from Claude Code's transcript format; other agents' transcripts (Codex, Gemini, Cursor) are searched as
  * text for the same evidence — the contract file's path, `helix component <Name>`, or a helix_get_contract(s)
  * call naming it.
@@ -153,7 +153,7 @@ for (const line of transcript.split('\n')) {
       const m = use.file_path.match(/(?:contracts\/(?:components\/)?([A-Za-z]+)\.json|([A-Za-z]+)\.types\.(?:d\.)?ts)$/);
       if (m) read.add(m[1] ?? m[2]);
     } else if (name === 'Bash' && typeof use.command === 'string') {
-      for (const m of use.command.matchAll(/helix\s+component\s+([A-Za-z]+)/g)) read.add(m[1]);
+      for (const m of use.command.matchAll(/helix\s+(?:component|brief)\s+([A-Za-z]+)/g)) read.add(m[1]);
     }
   }
 }

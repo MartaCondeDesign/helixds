@@ -98,6 +98,34 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    sits in **one doc card** (owner's layout, 2026-10-22 — Phase 7b): a white rounded frame named like the component
    with the title, the description, a divider edge to edge and below it the `❖` table(s).
 
+## Fast path: the whole set in ONE call (`pnpm figma:build`, 2026-12-16)
+
+AI Speed showed where a build's time goes: ~43 s of agent time per Figma call, 20 to 150 calls per component, and a
+session with 3+ API errors taking 35 min instead of 11. The builder writes the whole set in one `use_figma` call, from
+code, with every rule below built in. Use it for every **new** set; the manual phases further down are the reference
+for what it does, and the way to change an existing set in place.
+
+1. `pnpm helix brief <Name>` — one read instead of ~10: contract, its tokens resolved, patterns, family rules, the code →
+   Figma table, status, files. (It counts as reading the contract for the contract hook.)
+2. The component needs a spec in `scripts/figma/expected-styles.ts` (axes, states, the story, the parts). Give it
+   `blueprintArgs` that render **every optional part** (`icon`, `iconEnd`, `errorMessage`…), or its BOOLEAN /
+   INSTANCE_SWAP properties have no layer to toggle.
+3. Storybook running: `pnpm figma:expected <Name>` (the audit's input) and `pnpm figma:blueprint <Name>` (the builder's:
+   each variant's layers, auto layout, bound tokens, text styles, icons, and every layer's light/dark colors).
+4. `pnpm figma:build <Name> --out /tmp/<Name>.js` prints the plan first: variants, properties and the layer each one
+   toggles, the Propstar rows × columns, **gaps** it can't close and colors where two tokens share a value (it says which it
+   picked). Close the gaps in code or in the spec and re-run steps 3–4 — a gap fixed before the call costs nothing.
+5. Write `.ai/figma-batch.json` (Phase 0, "ask once") with the plan, then pass the file as `use_figma`'s code — **one call**.
+   It makes the page at its alphabetical place, every variant, ONE `combineAsVariants`, the properties wired in every
+   variant, the Propstar table and the doc card. It refuses a page that already has the set (a rebuild deletes the
+   instances other components hold — that's a decision for the owner, not a side effect).
+6. Its result has a `todo` list (a missing variable, an icon not on the Icons page…): fix those, then the Phase 6 audit.
+
+What it doesn't do yet — build those parts by hand, with the phases below: instances of other Helix components inside the
+set (Select's Menu, a group's items, an overlay's trigger), list-count variants, `state-layer` children for a `color-mix`,
+`figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every blueprint against a fake
+Figma (`scripts/figma/fake-figma.ts`) that throws on the errors in "Common API errors" below.
+
 ## Files to read BEFORE starting (mandatory, in this order)
 
 | File | What it gives you |
@@ -591,9 +619,10 @@ const boolKey = compSet.addComponentProperty('icon', 'BOOLEAN', false);
 const swapKey = compSet.addComponentProperty('icon', 'INSTANCE_SWAP', defaultIconId);
 
 // Set preferred values to every imported Tabler icon
-const preferredValues = Object.entries(iconMap).map(([name, id]) => ({
-  type: 'COMPONENT', key: id
-}));
+// preferredValues take each component's KEY (component.key), not its node id
+const preferredValues = await Promise.all(Object.values(iconMap).map(async id => ({
+  type: 'COMPONENT', key: (await figma.getNodeByIdAsync(id)).key
+})));
 compSet.editComponentProperty(swapKey, { preferredValues });
 
 // Link BOTH properties to the same layer in every child component
@@ -835,14 +864,38 @@ After building the component:
 
 ## Common API errors and fixes
 
-| Error | Cause | Fix |
-|-------|-------|-----|
-| Fill didn't change | `setBoundVariableForPaint` return value ignored | Capture return value and reassign `node.fills = [newFill]` |
-| `editComponentProperty` can't change VARIANT default | API limitation | Set default by ordering components — first created variant is the default |
-| `componentPropertyReferences` key wrong | Using prop name instead of propId | Read `compSet.componentPropertyDefinitions` to get the `name#nodeId` key |
-| Text layer has no font | Font not loaded | Call `await figma.loadFontAsync({ family: 'Inter', style: 'Medium' })` before setText |
-| `findOne` callback crashes with "Node with id X not found" | `findOne` recurses into instances with dangling component refs | Use `node.children.find(n => n.name === '...')` for direct children only |
-| Icon appears too large inside component | Icon slot created at component's native size (24×24) instead of display size | Resize instance to display size (e.g. 16×16) BEFORE nesting — check code for `size={N}` prop |
+Every row cost a real session time. Figma's message first, as it prints it, so a search for the error finds the row.
+**Fake** = `scripts/figma/fake-figma.ts` throws it too, so `pnpm test:figma-build` catches it before a real call;
+**builder** = `pnpm figma:build` never does it.
+
+| Figma says / what you see | Cause | Fix | Caught |
+|-------|-------|-----|---|
+| `Cannot write to node with unloaded font "Inter Regular"` | `characters` (or a Text Style) set before its font is loaded — a new text node starts in Inter Regular, whatever style you apply next | `await figma.loadFontAsync(style.fontName)` for every style you'll use, **and** Inter Regular, before the first `characters` | fake · builder |
+| `FILL can only be set on children of auto-layout frames` | `layoutSizingHorizontal = 'FILL'` before the node is appended, or inside a frame with `layoutMode = 'NONE'` | `parent.appendChild(node)` first, then set the sizing; the parent needs `layoutMode` | fake · builder |
+| `HUG can only be set on auto-layout frames and text nodes` | HUG on a frame without `layoutMode` | set `layoutMode` first | fake · builder |
+| A FILL child in a HUG parent snaps the parent to FIXED | Figma has no fill-inside-hug | the child hugs too (the builder rewrites it); FILL only where the parent's size is fixed | builder |
+| `ABSOLUTE can only be set on children of auto-layout frames` | `layoutPositioning = 'ABSOLUTE'` before appending | append, then ABSOLUTE, then `x`/`y` | fake · builder |
+| `Component set for node has existing errors`, child names turn into `=value, =value` | `combineAsVariants` called a second time on components that were in a set | **once per set, ever.** No repair API: delete and rebuild from fresh `createComponent()` calls | fake · builder |
+| `Can only add component properties to a component set…` | `addComponentProperty` on a variant | call it on the COMPONENT_SET | fake · builder |
+| `Can only set component property references on a node inside a component` | `componentPropertyReferences` on an instance still at page level | nest it first (style its vectors BEFORE nesting, wire the reference AFTER) | fake · builder |
+| A property toggles only one of two things | `componentPropertyReferences` assigned twice on one node: the second replaces the first | one assignment with every field: `{ visible: boolKey, mainComponent: swapKey }` | builder |
+| `componentPropertyReferences` key wrong | the property name instead of its key | use the key `addComponentProperty` returns (`name#id`), or `componentPropertyDefinitions` | builder |
+| INSTANCE_SWAP preferred values do nothing / error | `preferredValues` given the node **id** | `{ type: 'COMPONENT', key: component.key }` — the component's *key*; the property's default is its *id* | fake · builder |
+| `Setting figma.currentPage is not supported` | dynamic-page access | `await figma.setCurrentPageAsync(page)`; `await page.loadAsync()` before reading another page | fake · builder |
+| `getLocalVariables` / `getLocalTextStyles` not supported | the sync APIs | `getLocalVariablesAsync`, `getLocalVariableCollectionsAsync`, `getLocalTextStylesAsync` | fake · builder |
+| Padding is 0 after `setBoundVariable` | the variable was `undefined` (no Figma variable of that name) — it doesn't throw | look it up with a guard that reports the miss (`.ai/memory/agnostic-lessons.md`) | builder (`todo`) |
+| Fill didn't change | `setBoundVariableForPaint` returns a NEW paint, the return value was dropped | `node.fills = [figma.variables.setBoundVariableForPaint(paint, 'color', v)]` | builder |
+| Main component renders black, instances look right | the bound paint's own `color` is a black placeholder Figma falls back to | build it with the variable's resolved value: `{ type: 'SOLID', color: v.resolveForConsumer(node).value }` | builder |
+| A `color-mix` state is the wrong color | paint opacity is ignored on a bound paint | a `state-layer` child with LAYER opacity (rule 2) | — (by hand) |
+| Focus ring missing or cut | spread only draws on a clipping frame, and a clipping parent cuts it | ring layer `clipsContent = true`, every frame around it `false`; a transparent control gets a fill/page fill | builder |
+| Line too thin on a resized icon | `resize` never scales `strokeWeight` (the 24px master is 1.8) | set the ADR-014 weight for the display size (`ICON_STROKE_PX_BY_SIZE`) | builder |
+| Icon stroke color won't stick | the instance is already nested: its children are inaccessible | style the vectors while the instance is at page level, then nest it | builder |
+| `findOne` crashes with "Node with id X not found" | it recurses into instances with dangling component refs | walk direct children; never into an INSTANCE | builder |
+| Icon appears too large | created at the icon's native 24×24 | resize the instance to the display size before nesting | builder |
+| `editComponentProperty` can't change a VARIANT default | API limitation | the first variant in the array is the default: put it first | builder |
+| The call times out | one script loops over a big set (Chart: 347 variants) searching the set per cell | cache lookups by key; over ~200 variants build in two batches | builder warns |
+| A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | — |
+| Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 
 ## References
 

@@ -24,9 +24,9 @@ import { chromium, type CDPSession, type Page } from 'playwright';
 import { figmaTarget, tokenChain } from './token-chain.ts';
 import { setComponent, delegateOf } from './prop-rule.ts';
 
-type State = 'default' | 'hover' | 'press' | 'focus' | 'disabled' | 'invalid' | 'loading' | 'open' | 'checked' | 'indeterminate';
-type PartSpec = { part: string; fill?: boolean; stroke?: boolean; text?: boolean; placeholder?: boolean; svg?: boolean }; // svg: size is the icon inside the slot, not the padded slot
-type Spec = {
+export type State = 'default' | 'hover' | 'press' | 'focus' | 'disabled' | 'invalid' | 'loading' | 'open' | 'checked' | 'indeterminate';
+export type PartSpec = { part: string; fill?: boolean; stroke?: boolean; text?: boolean; placeholder?: boolean; svg?: boolean }; // svg: size is the icon inside the slot, not the padded slot
+export type Spec = {
   story: string;                              // a story rendering exactly one instance from its args
   axes: Record<string, string[]>;             // Figma variant axes (besides state) -> values
   states: State[];                            // the `state` axis values, in order
@@ -49,11 +49,14 @@ type Spec = {
   skip?: (v: Record<string, string>, state: State) => boolean;
   /** A different story for some variants that still takes the URL args (unlike locate) — e.g. one with a selection. */
   storyOf?: (v: Record<string, string>) => string | undefined;
+  /** pnpm figma:blueprint only: extra story args that render every optional part (an icon, an error message), so the
+   *  blueprint has a layer for each BOOLEAN / INSTANCE_SWAP property to toggle. Colors measured here are unaffected. */
+  blueprintArgs?: Record<string, string | boolean> | ((v: Record<string, string>) => Record<string, string | boolean>);
 };
 
 // Stories with NO `play` function only: a play that fails puts Storybook's error overlay on top of the
 // component, and every pointer state (hover/press) silently measures the overlay instead.
-const SPECS: Record<string, Spec> = {
+export const SPECS: Record<string, Spec> = {
   Chip: {
     story: 'components-chip--variants',
     axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['s'], disabled: ['false', 'true'] },
@@ -107,6 +110,7 @@ const SPECS: Record<string, Spec> = {
     args: v => ({ children: 'Label', variant: v.variant!, size: v.size!, disabled: v.disabled === 'true', isLoading: v.isLoading === 'true', fullWidth: v.fullWidth === 'true' }),
     parts: { '(root)': { part: 'button', fill: true, stroke: true }, 'button-label': { part: 'button-label', text: true } },
     target: 'button',
+    blueprintArgs: { icon: 'IconPlus', iconEnd: 'IconArrowRight' },
   },
   IconButton: {
     story: 'components-iconbutton--primary',
@@ -162,6 +166,8 @@ const SPECS: Record<string, Spec> = {
     axes: { checked: ['false', 'true'], indeterminate: ['false', 'true'], invalid: ['false', 'true'], disabled: ['false', 'true'] },
     states: ['default', 'hover', 'focus'],
     args: v => ({ checked: v.checked === 'true', indeterminate: v.indeterminate === 'true', invalid: v.invalid === 'true', disabled: v.disabled === 'true', required: true }),
+    // code shows the error INSTEAD of the description: only the invalid variants get it
+    blueprintArgs: v => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
     parts: {
       'checkbox-control': { part: 'checkbox-control', fill: true, stroke: true },
       'checkbox-text': { part: 'checkbox-text', text: true },
@@ -253,6 +259,7 @@ const SPECS: Record<string, Spec> = {
     parts: { '(root)': { part: 'badge', fill: true, stroke: true }, 'badge-label': { part: 'badge-label', text: true } },
     target: 'badge',
     scope: v => `[data-helix-part="badge"][data-variant="${v.variant}"]`,
+    blueprintArgs: { icon: 'Check' },
   },
   Accordion: {
     story: 'components-accordion--default',
@@ -448,7 +455,7 @@ const SPECS: Record<string, Spec> = {
   },
 };
 
-const toHex = (css: string): string => {
+export const toHex = (css: string): string => {
   if (!css || css === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(css)) return 'none';
   let m = css.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
   if (m) return '#' + m.slice(1, 4).map(x => Number(x).toString(16).padStart(2, '0')).join('');
@@ -520,15 +527,17 @@ function fromShorthand(shorthand: string, value: string, prop: string): string |
   }
   if (shorthand === 'gap' && (prop === 'row-gap' || prop === 'column-gap')) return prop === 'row-gap' ? at(0) : at(1);
   if (shorthand === 'border-radius' && prop === 'border-top-left-radius') return at(0);
+  // colors (pnpm figma:blueprint): the one var() of a background / border shorthand
+  if ((shorthand === 'background' && prop === 'background-color') || (/^border(-top|-color)?$/.test(shorthand) && prop === 'border-top-color')) return value.match(/var\([^()]*(?:\([^()]*\))?[^()]*\)/)?.[0];
   return undefined;
 }
-const SHORTHAND: Record<string, string> = { 'padding-top': 'padding', 'padding-right': 'padding', 'padding-bottom': 'padding', 'padding-left': 'padding', 'row-gap': 'gap', 'column-gap': 'gap', 'border-top-left-radius': 'border-radius' };
+const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding'], 'padding-right': ['padding'], 'padding-bottom': ['padding'], 'padding-left': ['padding'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
 
 /** Which --helix-* variable sets `prop` on the element marked [data-figma-measure]: every declaration the
  *  cascade matched for it (inline first, then the most specific rule), and the first whose value — resolved
  *  on that element — equals the computed one. Checking the value makes the answer right whatever the
  *  cascade order (layers, specificity) the protocol lists rules in. */
-async function declaredVar(page: Page, cdp: CDPSession, prop: string): Promise<string | null> {
+export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Promise<string | null> {
   const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
   const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '[data-figma-measure]' });
   if (!nodeId) return null;
@@ -538,7 +547,7 @@ async function declaredVar(page: Page, cdp: CDPSession, prop: string): Promise<s
   for (const st of styles) for (const cp of st.cssProperties ?? []) {
     if (cp.disabled || cp.parsedOk === false || !cp.value?.includes('var(')) continue;
     if (cp.name === prop) candidates.push(cp.value);
-    else if (SHORTHAND[prop] === cp.name) { const v = fromShorthand(cp.name, cp.value, prop); if (v?.includes('var(')) candidates.push(v); }
+    else if (SHORTHAND[prop]?.includes(cp.name)) { const v = fromShorthand(cp.name, cp.value, prop); if (v?.includes('var(')) candidates.push(v); }
   }
   for (const c of candidates) {
     const same = await page.evaluate(({ prop, c }) => {
@@ -623,28 +632,16 @@ async function measureLayout(page: Page, cdp: CDPSession, spec: Spec, scope: str
   return out;
 }
 
-async function main() {
-  const name = process.argv[2];
-  const spec = name ? SPECS[name] : undefined;
-  if (!spec) { console.error(`Usage: pnpm figma:expected <${Object.keys(SPECS).join('|')}>`); process.exit(1); }
-  const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  // The standard's variant rules (contracts/figma-conversion.json → variants)
+
+/** Every variant × state the spec measures, in order, after the standard's variant rules
+ *  (contracts/figma-conversion.json → variants) — shared with pnpm figma:blueprint, so both visit the same combos. */
+export function visits(name: string, spec: Spec) {
   const STD = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/figma-conversion.json'), 'utf8'));
-  const contractFile = path.resolve(import.meta.dirname, `../../contracts/components/${name}.json`);
-  const defaults: Record<string, unknown> = fs.existsSync(contractFile)
-    ? Object.fromEntries((JSON.parse(fs.readFileSync(contractFile, 'utf8')).props ?? []).map((p: { name: string; default?: unknown }) => [p.name, p.default])) : {};
-  const def = (k: string) => String(defaults[k] ?? (k === 'size' ? 'm' : 'false'));
   // every size and state (owner's decision 2026-10-21); a loading Button/IconButton is disabled in code → default, enabled only
   const loadingDisables = ((STD.variants?.loadingDisables ?? []) as string[]).includes(name);
   const combos = Object.entries(spec.axes).reduce<Record<string, string>[]>((acc, [k, vals]) => acc.flatMap(a => vals.map(v => ({ ...a, [k]: v }))), [{}])
     .filter(v => !(loadingDisables && v.isLoading === 'true' && (v.disabled === 'true' || v.invalid === 'true')));
-  const colors: Record<string, { light: unknown; dark: unknown }> = {};
-  const layout: Record<string, unknown> = {};
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send('DOM.enable');
-  await cdp.send('CSS.enable');
+  const out: { v: Record<string, string>; state: State; storyId: string; args: string; scopeSel: string | null; vScoped: Spec; variantName: string; layoutKey: string; first: boolean }[] = [];
   for (const v of combos) for (const state of spec.states) {
     if (spec.skip?.(v, state)) continue;
     // the standard's variant rules: disabled only at state=default and valid; a secondary toggle only at state=default
@@ -652,16 +649,36 @@ async function main() {
     if (loadingDisables && v.isLoading === 'true' && state !== 'default') continue;
     const loc = spec.locate ? spec.locate(v, state) : undefined;
     if (loc === null) continue; // combo not shown in any story
-    const args = Object.entries(spec.args(v, state)).map(([k, x]) => `${k}:${typeof x === 'boolean' ? '!' + x : x}`).join(';');
+    const args = loc ? '' : Object.entries(spec.args(v, state)).map(([k, x]) => `${k}:${typeof x === 'boolean' ? '!' + x : x}`).join(';');
     const storyId = loc?.story ?? spec.storyFor?.[state] ?? spec.storyOf?.(v) ?? spec.story;
-    await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}&args=${encodeURIComponent(loc ? '' : args)}`);
     const scopeSel = loc?.scope ?? (spec.scope ? spec.scope(v) : null);
     const vScoped = loc ? { ...spec, scope: () => loc.scope } : spec;
-    await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
     const variantName = [...Object.entries(v).map(([k, x]) => `${k}=${x}`), ...(spec.states.length > 1 ? [`state=${state}`] : [])].join(', ');
+    const layoutKey = spec.layoutPerState ? variantName : Object.entries(v).map(([k, x]) => `${k}=${x}`).join(', ');
+    out.push({ v, state, storyId, args, scopeSel, vScoped, variantName, layoutKey, first: spec.layoutPerState || state === spec.states[0] });
+  }
+  return out;
+}
+
+async function main() {
+  const name = process.argv[2];
+  const spec = name ? SPECS[name] : undefined;
+  if (!spec) { console.error(`Usage: pnpm figma:expected <${Object.keys(SPECS).join('|')}>`); process.exit(1); }
+  const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const colors: Record<string, { light: unknown; dark: unknown }> = {};
+  const layout: Record<string, unknown> = {};
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const STD = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/figma-conversion.json'), 'utf8'));
+  const contractFile = path.resolve(import.meta.dirname, `../../contracts/components/${name}.json`);
+  for (const { v, state, storyId, args, scopeSel, vScoped, variantName, layoutKey } of visits(name, spec)) {
+    await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}&args=${encodeURIComponent(args)}`);
+    await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
     colors[variantName] = { light: await measure(page, vScoped, v, state, 'light'), dark: await measure(page, vScoped, v, state, 'dark') };
     // Layout doesn't change by state or theme: measured once per variant, at its first state, light.
-    const layoutKey = spec.layoutPerState ? variantName : Object.entries(v).map(([k, x]) => `${k}=${x}`).join(', ');
     if (!(layoutKey in layout) && (spec.layoutPerState || state === spec.states[0])) {
       await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
       await page.mouse.move(0, 0);
@@ -684,4 +701,5 @@ async function main() {
   const props = Object.values(layout).flatMap(l => Object.values(l as object).flatMap(e => Object.values(e as object))).filter(x => typeof x === 'object');
   console.log(`✅ ${path.relative(process.cwd(), out)} — ${Object.keys(colors).length} variants × light/dark colors; ${props.length} layout values (${props.filter((x: any) => x.token).length} from a token)`);
 }
-main();
+// Run as a command (pnpm figma:expected), not when pnpm figma:blueprint imports the specs.
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();
