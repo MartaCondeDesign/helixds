@@ -6,7 +6,7 @@ import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 import { StatCard } from './_shared/StatCard';
 import { minSec } from './_shared/metrics-data';
-import { CardTitle, TableCard } from './_shared/TableCard';
+import { CardTitle, SortHeader, TableCard, useSort, type SortValue } from './_shared/TableCard';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
 // --record). Times are clean agent time: every wait for the person is cut
@@ -58,8 +58,55 @@ const perComponent = names.map(name => {
 }).sort((a, b) => a.first.localeCompare(b.first));
 
 // Pick one component and see each of its builds, step by step.
+// Every recorded session: alphabetical by component first, each column sortable (owner 2026-12-16).
+const SESSION_SORT: Record<string, (b: Build) => SortValue> = {
+  name: b => b.name, where: b => b.phase, when: b => b.started, speed: b => b.ttfwSec, time: b => b.activeSec,
+  reads: b => b.readsBeforeWrite, writes: b => b.writes, checks: b => b.checks, errors: b => b.errors, figma: b => b.figmaCalls,
+};
+function SessionsTable() {
+  const { rows, sort, toggle } = useSort(builds, SESSION_SORT, { key: 'name', dir: 'asc' });
+  return (
+      <TableCard title="Every recorded session" scroll>
+        <Table>
+          <TableHead>
+            <tr data-helix-part="table-row">
+              <SortHeader label="Component" sortKey="name" sort={sort} onSort={toggle} />
+              <SortHeader label="Where" sortKey="where" sort={sort} onSort={toggle} />
+              <SortHeader label="When" sortKey="when" sort={sort} onSort={toggle} />
+              <SortHeader label="AI Speed" sortKey="speed" sort={sort} onSort={toggle} />
+              <SortHeader label="Agent time" sortKey="time" sort={sort} onSort={toggle} />
+              <SortHeader label="Reads before writing" sortKey="reads" sort={sort} onSort={toggle} />
+              <SortHeader label="Writes" sortKey="writes" sort={sort} onSort={toggle} />
+              <SortHeader label="Checks" sortKey="checks" sort={sort} onSort={toggle} />
+              <SortHeader label="Errors" sortKey="errors" sort={sort} onSort={toggle} />
+              <SortHeader label="Figma calls" sortKey="figma" sort={sort} onSort={toggle} />
+            </tr>
+          </TableHead>
+          <tbody data-helix-part="table-body">
+            {rows.map(b => (
+              <tr key={b.key} data-helix-part="table-row">
+                <TableCell><strong>{b.name}</strong></TableCell>
+                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
+                <TableCell>{when(b.started)}</TableCell>
+                <TableCell>{minSec(b.ttfwSec)}</TableCell>
+                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
+                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
+                <TableCell>{b.writes}</TableCell>
+                <TableCell>{b.checks ?? '—'}</TableCell>
+                <TableCell>{b.errors ?? '—'}</TableCell>
+                <TableCell>{b.figmaCalls}</TableCell>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </TableCard>
+  );
+}
+
 function OneComponent() {
-  const [name, setName] = useState(names[0] ?? '');
+  // Opens on the latest component built, not the first one (Button's long first Figma session squashed the chart).
+  const latest = [...builds].sort((a, b) => b.started.localeCompare(a.started))[0]?.name;
+  const [name, setName] = useState(latest ?? names[0] ?? '');
   const mine = builds.filter(b => b.name === name);
   return (
     <Card header={<CardTitle title="One component, build by build" actions={
@@ -142,40 +189,7 @@ function AgentSpeedPage() {
         </Table>
       </TableCard>
 
-      <TableCard title="Every recorded session">
-        <Table>
-          <TableHead>
-            <tr data-helix-part="table-row">
-              <TableHeaderCell>Component</TableHeaderCell>
-              <TableHeaderCell>Where</TableHeaderCell>
-              <TableHeaderCell>When</TableHeaderCell>
-              <TableHeaderCell>AI Speed</TableHeaderCell>
-              <TableHeaderCell>Agent time</TableHeaderCell>
-              <TableHeaderCell>Reads before writing</TableHeaderCell>
-              <TableHeaderCell>Writes</TableHeaderCell>
-              <TableHeaderCell>Checks</TableHeaderCell>
-              <TableHeaderCell>Errors</TableHeaderCell>
-              <TableHeaderCell>Figma calls</TableHeaderCell>
-            </tr>
-          </TableHead>
-          <tbody data-helix-part="table-body">
-            {[...builds].reverse().map(b => (
-              <tr key={b.key} data-helix-part="table-row">
-                <TableCell><strong>{b.name}</strong></TableCell>
-                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
-                <TableCell>{when(b.started)}</TableCell>
-                <TableCell>{minSec(b.ttfwSec)}</TableCell>
-                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
-                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
-                <TableCell>{b.writes}</TableCell>
-                <TableCell>{b.checks ?? '—'}</TableCell>
-                <TableCell>{b.errors ?? '—'}</TableCell>
-                <TableCell>{b.figmaCalls}</TableCell>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </TableCard>
+      <SessionsTable />
 
       <span style={small}>
         ≈ the component was created together with others, so this is only the time its own files took to write, without reading or checks: don’t compare it with the rest.{' '}
