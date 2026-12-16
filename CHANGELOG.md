@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card (latest commit)
+- 2026-12-16 — Merge branch 'claude/metrics-over-time-17974183062322' of https://github.com/MartaCondeDesign/helixds into claude/metrics-over-time-17974183062322 (latest commit)
+- 2026-12-16 — Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card ([`25cc389`](https://github.com/MartaCondeDesign/helixds/commit/25cc389))
+- 2026-12-16 — Update CHANGELOG.md for #60 ([`4a60be1`](https://github.com/MartaCondeDesign/helixds/commit/4a60be1))
 - 2026-12-16 — Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles ([`c759172`](https://github.com/MartaCondeDesign/helixds/commit/c759172))
 - 2026-12-16 — Health: metric switch beside Over time, Day/Month/Year on the right ([`f555cf3`](https://github.com/MartaCondeDesign/helixds/commit/f555cf3))
 - 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helixds/commit/e913056))
