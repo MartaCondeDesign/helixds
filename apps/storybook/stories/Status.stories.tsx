@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type * as React from 'react';
 import { IconAlertTriangleFilled, IconCircleCheckFilled, IconCircleXFilled, IconMinus } from '@tabler/icons-react';
-import { Badge, Icon, Tooltip } from '@helixds/react';
+import { Badge, Card, Chart, Icon, SegmentedControl, Tooltip } from '@helixds/react';
+import { useState } from 'react';
+import { DAYS, shortDate } from './_shared/metrics-data';
 import type { BadgeVariant } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import stability from '../../../contracts/stability.json';
 
 const meta: Meta = {
-  title: 'Metrics/Components/Status',
+  title: 'Metrics/Status',
   parameters: {
     layout: 'padded',
     docs: {
@@ -110,7 +112,7 @@ const TD_STYLE: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral)',
 };
 
-export const Overview: Story = {
+export const Table: Story = {
   render: () => {
     const rows = [...stability.components].sort((a, b) => a.name.localeCompare(b.name));
     const byStatus = rows.reduce<Record<string, number>>((acc, r) => {
@@ -203,3 +205,31 @@ export const Overview: Story = {
     );
   },
 };
+
+// Overview: how the status changed, day by day — the same daily values as the Health Score page
+// (_shared/metrics-data.ts). A day with no new run keeps the day before's counts.
+const RANGES = { '30': 30, '90': 90, all: Infinity } as const;
+function StatusOverTime() {
+  const [range, setRange] = useState<keyof typeof RANGES>('30');
+  const days = DAYS.slice(-Math.min(DAYS.length, RANGES[range]));
+  const categories = days.map(d => shortDate(d.date));
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
+      <StoryHeader
+        title="Status — overview"
+        description="How every component's status changed, day by day: how many were stable, beta and draft, and how many were aligned in Figma. A day with no new run of pnpm verify:stable keeps the counts of the day before."
+      />
+      <SegmentedControl label="Range" value={range} onChange={v => setRange(v as keyof typeof RANGES)} options={[{ value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: 'all', label: 'All' }]} />
+      <Card header="Components by status">
+        <Chart variant="stacked-bar" label="Components by status, by day" description="How many components were stable, beta and draft each day." categories={categories}
+          series={['stable', 'beta', 'draft'].map(k => ({ name: k[0]!.toUpperCase() + k.slice(1), data: days.map(d => d.components?.[k] ?? null) }))} />
+      </Card>
+      <Card header="Figma Alignment">
+        <Chart variant="stacked-bar" label="Components in Figma, by day" description="How many components were aligned with code in Figma, drifted (changed in code since) or not in Figma yet, each day. Layout components aren't required in Figma." categories={categories}
+          series={[['synced', 'Aligned'], ['stale', 'Drifted'], ['missing', 'Not in Figma']].map(([k, name]) => ({ name: name!, data: days.map(d => d.figma ? d.figma[k!] ?? 0 : null) }))} />
+      </Card>
+    </div>
+  );
+}
+
+export const Overview: Story = { render: () => <StatusOverTime /> };

@@ -23,7 +23,7 @@
  * reviews aren't scored); the Accessibility score is their average, and feeds Design System Health.
  * Statuses: pass · fail · n/a (doesn't apply) · pending (not run / not reviewed yet). The reviews (ai-visual,
  * human) never fail the command — they're judgement, recorded for people. Results are merged into
- * quality/accessibility.json, which the Storybook page Metrics/Components/Accessibility shows.
+ * quality/accessibility.json, which the Storybook page Metrics/Accessibility shows.
  */
 import fs from 'fs';
 import path from 'path';
@@ -380,6 +380,6 @@ for (const ch of checks) {
   for (const c of fails) for (const d of results[c.name]![ch.id]!.details.slice(0, 4)) console.log(`   ${c.name}: ${d}`);
 }
 console.log(`\nAccessibility score ${overall ?? '—'}/100 (average of per-component scores) · ${Object.values(scores).filter(x => x.meetsMinimum).length} of ${allComponents.length} components meet every automatic check`);
-console.log(`quality/accessibility.json updated · Storybook: Metrics/Components/Accessibility`);
+console.log(`quality/accessibility.json updated · Storybook: Metrics/Accessibility`);
 const blocking = checks.filter(c => c.kind !== 'review').some(ch => components.some(c => results[c.name]![ch.id]!.status === 'fail'));
 process.exit(blocking ? 1 : 0);

@@ -7,10 +7,10 @@ import { StoryHeader } from './_shared/StoryHeader';
 import manifest from '../../../contracts/manifest.json';
 
 const meta: Meta = {
-  title: 'Metrics/Components/Usage',
+  title: 'Metrics/Usage',
   parameters: { layout: 'padded' },
 };
-// Overview (the table) and Graph (one component at a time, drawn) read the same manifest data.
+// Table and Graph (one component at a time, drawn) read the same manifest data.
 // One vocabulary on both: a component Uses (Subcomponents, Nested instances, Slots, In examples) and is
 // Used by (Components, Indirect, Compositions, In examples). Never "usage" or "dependencies" on their own.
 
@@ -121,7 +121,7 @@ function HeaderHint({ term }: { term: string }) {
   );
 }
 
-export const Overview: Story = {
+export const Table: Story = {
   render: () => {
     const sorted = [...rows].sort((a, b) => a.name.localeCompare(b.name));
     const topImpact = [...rows].filter(r => r.impact.length).sort((a, b) => b.impact.length - a.impact.length || a.name.localeCompare(b.name)).slice(0, 5);
@@ -274,7 +274,7 @@ function groupsFor(r: Row): { left: Group[]; right: Group[] } {
   };
 }
 
-const graphHref = (name: string) => `/?path=/story/metrics-components-usage--graph&args=component:${name}`;
+const graphHref = (name: string) => `/?path=/story/metrics-usage--graph&args=component:${name}`;
 
 const CHIP_STYLE: React.CSSProperties = {
   display: 'inline-flex',
@@ -484,7 +484,7 @@ function DependencyGraph({ initial }: { initial: string }) {
         </p>
       )}
 
-      {/* Same layout as the Overview legend: the term on the left, what it means on the right — first what a chip is
+      {/* Same layout as the Table legend: the term on the left, what it means on the right — first what a chip is
           (its border color), then how it's related (the line's pattern). */}
       <dl style={{
         display: 'grid',

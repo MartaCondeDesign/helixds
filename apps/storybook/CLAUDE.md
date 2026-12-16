@@ -15,18 +15,19 @@ automatically (on `pnpm install`, `dev`/`build` here, after every commit and aft
 always current. A PR merged with squash lists the commits it folded in under its own entry (the `* subject` lines
 of its message).
 
-**`Status.stories.tsx`** (top-level, right after Changelog) renders `contracts/stability.json` — every
+**`Status.stories.tsx`** (Metrics/Status) — **Table** renders `contracts/stability.json` — every
 component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column per automatic criterion
 (contract, types, tokens, stories + a11y, keyboard, contrast light + dark, reduced motion, eval) plus
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
-Regenerate the source with `pnpm verify:stable` (Storybook running).
+Regenerate the source with `pnpm verify:stable` (Storybook running). **Overview** charts the status and Figma alignment by day
+(`_shared/metrics-data.ts`).
 
-**`Usage.stories.tsx`** (Metrics/Components/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
+**`Usage.stories.tsx`** (Metrics/Usage) renders the dependency graph in `contracts/manifest.json` with one vocabulary
 (owner's naming 2026-12-05 — never "usage" or "dependencies" alone as a label): a component **Uses** — Subcomponents,
 Nested instances (its code renders ×N or imports it), Slots (`figma.childProps`), In examples (its stories) — and is
 **Used by** — Components (directly), Indirect (through another component), Compositions (Pages/Patterns stories), In
 examples (other components' stories). **Impact** = Used by, direct + indirect. Nothing is hand-written: `pnpm
-docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Overview** (the table) and
+docs:manifest` regenerates the source (`scripts/component-dependencies.ts`). Two stories: **Table** and
 **Graph** (one component in the middle, what it uses to the left, what it's used by to the right, drawn as curves
 measured from the laid-out chips with open arrowheads pointing at the component being used; the line says only how it's
 related — Instance (solid), Slot (dashed), Example (round dots), one neutral color — and the chip's background (chart.series-1/8/9-light) says whether it is a component, subcomponent or composition; a chip shows how many times it's used in parentheses, outside the chip — `Modal (3)`, only when more

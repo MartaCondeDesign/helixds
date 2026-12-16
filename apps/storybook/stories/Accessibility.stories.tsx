@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { IconSearch } from '@tabler/icons-react';
-import { Badge, Card, Chart, Input, Menu, Select, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
+import { Badge, Card, Chart, Input, Menu, SegmentedControl, Select, Table as DataTable, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
 import report from '../../../quality/accessibility.json';
 import rawHistory from '../../../quality/accessibility-history.json';
 import { StoryHeader } from './_shared/StoryHeader';
+import { DAYS, shortDate } from './_shared/metrics-data';
 
 // Data from `pnpm a11y` (scripts/a11y.ts): every accessibility check, run on every component in code — Figma
 // isn't involved. Each check runs on its own too (`pnpm a11y:<check> [Name,…]`), and this page shows the latest
@@ -104,7 +105,7 @@ function ComponentDetails() {
     <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
       <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Component details</h2>
       <ComponentPicker value={current} onChange={setCurrent} />
-      <Table>
+      <DataTable>
         <TableHead>
           <TableRow>
             <TableHeaderCell>Check</TableHeaderCell>
@@ -128,7 +129,7 @@ function ComponentDetails() {
             );
           })}
         </TableBody>
-      </Table>
+      </DataTable>
     </section>
   );
 }
@@ -166,7 +167,7 @@ function ByDay() {
           </div>
           {!prev ? <span style={muted}>This is the first recorded day — nothing to compare with yet.</span>
             : !changes.length && !added.length ? <span style={muted}>Nothing changed since {longDate(prev.date)}.</span> : (
-              <Table>
+              <DataTable>
                 <TableHead>
                   <TableRow>
                     <TableHeaderCell>Component</TableHeaderCell>
@@ -188,36 +189,30 @@ function ByDay() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+              </DataTable>
             )}
-          {historyDays.length > 1 ? (
-            <Chart variant="line" label="Accessibility score by day" description="The Accessibility score after the last run of each day."
-              categories={historyDays.map(d => d.date)} series={[{ name: 'Score', data: historyDays.map(d => d.score) }]} />
-          ) : null}
         </>
       )}
     </section>
   );
 }
 
-function AccessibilityPage() {
-  // A check nobody has run yet has no rate — it's left out of the chart rather than drawn as 0%.
-  const rated = checks.filter(c => rate(summary.find(s => s.id === c.id)!) !== null);
+function AccessibilityTable() {
   const blocking = summary.filter(s => checks.find(c => c.id === s.id)?.kind !== 'review');
   const failing = blocking.reduce((n, s) => n + s.fail, 0);
   const allPass = names.filter(n => checks.filter(c => c.kind !== 'review').every(c => ['pass', 'n/a'].includes(components[n]?.[c.id]?.status ?? 'pending')));
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Accessibility"
-        description="Every accessibility check, run on every component in code. Each check is independent: run it alone with pnpm a11y:<check> [Name,…], or all at once with pnpm a11y. Reviews (AI visual, human) are recorded for people and never block."
+        title="Accessibility — table"
+        description="Every accessibility check, run on every component in code, and every component's result. Each check is independent: run it alone with pnpm a11y:<check> [Name,…], or all at once with pnpm a11y. Reviews (AI visual, human) are recorded for people and never block."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
         <Card header="Accessibility score">
           <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
             <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{report.score ?? '—'} / 100</strong>
-            <span style={muted}>Average of the component scores below — each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds Design System Health.</span>
+            <span style={muted}>Average of the component scores below — each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds the Health Score.</span>
           </div>
         </Card>
         <Card header="Automatic checks">
@@ -240,17 +235,9 @@ function AccessibilityPage() {
         </Card>
       </div>
 
-      <Chart
-        variant="bar"
-        label="Pass rate per accessibility check"
-        description="Per check, the share of components that pass, among those it applies to and has run on. Doesn't-apply and pending results aren't counted as passes — the table below shows them."
-        categories={rated.map(c => c.label)}
-        series={[{ name: 'Components passing (%)', data: rated.map(c => rate(summary.find(s => s.id === c.id)!)) }]}
-      />
-
       <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
         <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>The checks</h2>
-        <Table>
+        <DataTable>
           <TableHead>
             <TableRow>
               <TableHeaderCell>Check</TableHeaderCell>
@@ -279,13 +266,13 @@ function AccessibilityPage() {
               );
             })}
           </TableBody>
-        </Table>
+        </DataTable>
       </section>
 
       <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
         <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>Every component, every check</h2>
         <div style={{ overflowX: 'auto' }}>
-          <Table>
+          <DataTable>
             <TableHead>
               <TableRow>
                 <TableHeaderCell>Component</TableHeaderCell>
@@ -304,19 +291,51 @@ function AccessibilityPage() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+          </DataTable>
         </div>
       </section>
 
       <ComponentDetails />
+    </div>
+  );
+}
 
+// Graph: the same results as charts — the pass rate of each check, and the score by day (the same daily values as
+// the Health Score page, _shared/metrics-data.ts: a day with no run keeps the day before's score).
+const RANGES = { '30': 30, '90': 90, all: Infinity } as const;
+function AccessibilityGraph() {
+  // A check nobody has run yet has no rate — it's left out of the chart rather than drawn as 0%.
+  const rated = checks.filter(c => rate(summary.find(s => s.id === c.id)!) !== null);
+  const [range, setRange] = useState<keyof typeof RANGES>('30');
+  const days = DAYS.slice(-Math.min(DAYS.length, RANGES[range]));
+  return (
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
+      <StoryHeader
+        title="Accessibility — graph"
+        description="The accessibility results as charts: how many components pass each check, and how the Accessibility score changed day by day. Pick a day below to see what changed since the run before."
+      />
+      <Card header="Pass rate per check">
+        <Chart
+          variant="bar"
+          label="Pass rate per accessibility check"
+          description="Per check, the share of components that pass, among those it applies to and has run on. Doesn't-apply and pending results aren't counted as passes — the Table story shows them."
+          categories={rated.map(c => c.label)}
+          series={[{ name: 'Components passing (%)', data: rated.map(c => rate(summary.find(s => s.id === c.id)!)) }]}
+        />
+      </Card>
+      <Card header={<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}><span>Accessibility score by day</span>
+        <SegmentedControl label="Range" value={range} onChange={v => setRange(v as keyof typeof RANGES)} options={[{ value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: 'all', label: 'All' }]} /></div>}>
+        <Chart variant="area" label="Accessibility score by day (%)" description="The Accessibility score each day, after that day's last run of pnpm a11y. A day with no run keeps the day before's score."
+          categories={days.map(d => shortDate(d.date))} series={[{ name: 'Accessibility (%)', data: days.map(d => d.accessibility) }]} />
+      </Card>
       <ByDay />
     </div>
   );
 }
 
-const meta: Meta = { title: 'Metrics/Components/Accessibility', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Metrics/Accessibility', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 
-export const Report: Story = { render: () => <AccessibilityPage /> };
+export const Table: Story = { render: () => <AccessibilityTable /> };
+export const Graph: Story = { render: () => <AccessibilityGraph /> };
