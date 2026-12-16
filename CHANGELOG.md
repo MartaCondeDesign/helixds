@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: one card per build step (reading files, writing code, Figma planning, design, review) (latest commit)
+- 2026-12-16 — Merge branch 'claude/metrics-over-time-17974183062322' of https://github.com/MartaCondeDesign/helixds into claude/metrics-over-time-17974183062322 (latest commit)
+- 2026-12-16 — AI Speed: one card per build step (reading files, writing code, Figma planning, design, review) ([`5e77bbb`](https://github.com/MartaCondeDesign/helixds/commit/5e77bbb))
+- 2026-12-16 — Update CHANGELOG.md for #60 ([`71c5018`](https://github.com/MartaCondeDesign/helixds/commit/71c5018))
 - 2026-12-16 — Merge branch 'claude/metrics-over-time-17974183062322' of https://github.com/MartaCondeDesign/helixds into claude/metrics-over-time-17974183062322 ([`65c441d`](https://github.com/MartaCondeDesign/helixds/commit/65c441d))
 - 2026-12-16 — Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card ([`25cc389`](https://github.com/MartaCondeDesign/helixds/commit/25cc389))
 - 2026-12-16 — Update CHANGELOG.md for #60 ([`4a60be1`](https://github.com/MartaCondeDesign/helixds/commit/4a60be1))
