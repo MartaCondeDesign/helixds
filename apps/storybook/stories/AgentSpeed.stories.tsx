@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
-import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import { useEffect, useRef, useState } from 'react';
+import { Badge, Card, Chart, Select, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
 import timelineHtml from '../../../quality/agent-timeline.html?raw';
 import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 import { StatCard } from './_shared/StatCard';
 import { minSec } from './_shared/metrics-data';
-import { TableCard } from './_shared/TableCard';
+import { CardTitle, SortHeader, TableCard, useSort, type SortValue } from './_shared/TableCard';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
 // --record). Times are clean agent time: every wait for the person is cut
@@ -30,9 +30,7 @@ const when = (iso: string) => `${day(iso)} ${iso.slice(11, 16)}`;
 const first = code[0]; const last = code.at(-1);
 const trend = first && last && first !== last ? last.ttfwSec - first.ttfwSec : null;
 
-// Total agent time per component, code and Figma side by side.
 const names = [...new Set(builds.map(b => b.name))];
-const total = (name: string, phase: Build['phase']) => builds.filter(b => b.name === name && b.phase === phase).reduce((a, b) => a + b.activeSec, 0);
 
 const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
 
@@ -42,6 +40,88 @@ function Metric({ label, value, detail }: { label: string; value: string; detail
       <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
       <span style={small}>{detail}</span>
     </StatCard>
+  );
+}
+
+// Per component, every session added up by step: reading before the first write, then the rest (writing).
+const sum = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) : null);
+const readOf = (b: Build) => b.ttfwSec ?? 0;
+const writeOf = (b: Build) => Math.max(0, b.activeSec - (b.ttfwSec ?? 0));
+const perComponent = names.map(name => {
+  const mine = builds.filter(b => b.name === name);
+  const c = mine.filter(b => b.phase === 'code'); const f = mine.filter(b => b.phase === 'figma');
+  return {
+    name, first: mine.map(b => b.started).sort()[0]!,
+    codeRead: sum(c.map(readOf)), codeWrite: sum(c.map(writeOf)), figmaRead: sum(f.map(readOf)), figmaWrite: sum(f.map(writeOf)),
+    total: sum(mine.map(b => b.activeSec)),
+  };
+}).sort((a, b) => a.first.localeCompare(b.first));
+
+// Pick one component and see each of its builds, step by step.
+// Every recorded session: alphabetical by component first, each column sortable (owner 2026-12-16).
+const SESSION_SORT: Record<string, (b: Build) => SortValue> = {
+  name: b => b.name, where: b => b.phase, when: b => b.started, speed: b => b.ttfwSec, time: b => b.activeSec,
+  reads: b => b.readsBeforeWrite, writes: b => b.writes, checks: b => b.checks, errors: b => b.errors, figma: b => b.figmaCalls,
+};
+function SessionsTable() {
+  const { rows, sort, toggle } = useSort(builds, SESSION_SORT, { key: 'name', dir: 'asc' });
+  return (
+      <TableCard title="Every recorded session" scroll>
+        <Table>
+          <TableHead>
+            <tr data-helix-part="table-row">
+              <SortHeader label="Component" sortKey="name" sort={sort} onSort={toggle} />
+              <SortHeader label="Where" sortKey="where" sort={sort} onSort={toggle} />
+              <SortHeader label="When" sortKey="when" sort={sort} onSort={toggle} />
+              <SortHeader label="AI Speed" sortKey="speed" sort={sort} onSort={toggle} />
+              <SortHeader label="Agent time" sortKey="time" sort={sort} onSort={toggle} />
+              <SortHeader label="Reads before writing" sortKey="reads" sort={sort} onSort={toggle} />
+              <SortHeader label="Writes" sortKey="writes" sort={sort} onSort={toggle} />
+              <SortHeader label="Checks" sortKey="checks" sort={sort} onSort={toggle} />
+              <SortHeader label="Errors" sortKey="errors" sort={sort} onSort={toggle} />
+              <SortHeader label="Figma calls" sortKey="figma" sort={sort} onSort={toggle} />
+            </tr>
+          </TableHead>
+          <tbody data-helix-part="table-body">
+            {rows.map(b => (
+              <tr key={b.key} data-helix-part="table-row">
+                <TableCell><strong>{b.name}</strong></TableCell>
+                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
+                <TableCell>{when(b.started)}</TableCell>
+                <TableCell>{minSec(b.ttfwSec)}</TableCell>
+                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
+                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
+                <TableCell>{b.writes}</TableCell>
+                <TableCell>{b.checks ?? '—'}</TableCell>
+                <TableCell>{b.errors ?? '—'}</TableCell>
+                <TableCell>{b.figmaCalls}</TableCell>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </TableCard>
+  );
+}
+
+function OneComponent() {
+  // Opens on the latest component built, not the first one (Button's long first Figma session squashed the chart).
+  const latest = [...builds].sort((a, b) => b.started.localeCompare(a.started))[0]?.name;
+  const [name, setName] = useState(latest ?? names[0] ?? '');
+  const mine = builds.filter(b => b.name === name);
+  return (
+    <Card header={<CardTitle title="One component, build by build" actions={
+      <Select label="Component" hideLabel value={name} onChange={setName} options={[...names].sort().map(n => ({ value: n, label: n }))} />} />}>
+      <Chart
+        variant="stacked-bar"
+        label={`${name}: minutes per build, by step`}
+        description="Each bar is one session of this component, oldest first: the minutes the agent read before its first write, then the minutes it spent writing (code, or the component set in Figma)."
+        categories={mine.map(b => `${b.phase === 'figma' ? 'Figma' : 'Code'} · ${when(b.started)}`)}
+        series={[
+          { name: 'Reading (min)', data: mine.map(b => minutes(readOf(b))) },
+          { name: 'Writing (min)', data: mine.map(b => minutes(writeOf(b))) },
+        ]}
+      />
+    </Card>
   );
 }
 
@@ -63,60 +143,53 @@ function AgentSpeedPage() {
         <Metric label="Figma review" value="—" detail="Not measured yet: the audit runs inside the Figma session, so its time is part of Figma design" />
       </div>
 
+      {/* Build after build: every code build, oldest first, with the running median, so the trend reads at a glance. */}
       <Card header="AI Speed, build after build">
         <Chart
           variant="line"
           label="AI Speed per build (minutes)"
-          description="Each point is one code build of a component, oldest first. Lower is better: the agent found what it needed sooner."
-          categories={code.map(b => `${b.name} · ${when(b.started)}`)}
-          series={[{ name: 'AI Speed (min)', data: code.map(b => minutes(b.ttfwSec)) }]}
+          description="Each point is one code build of a component, oldest first: the minutes the agent read before its first line of code. The second line is the median of every build so far."
+          categories={code.map(b => `${b.name} · ${day(b.started)}`)}
+          series={[
+            { name: 'This build (min)', data: code.map(b => minutes(b.ttfwSec)) },
+            { name: 'Median so far (min)', data: code.map((_, i) => minutes(median(code.slice(0, i + 1).map(b => b.ttfwSec))!)) },
+          ]}
         />
       </Card>
 
-      <Card header="Time per component, code and Figma">
-        <Chart
-          variant="stacked-bar"
-          label="Agent minutes per component, code and Figma"
-          description="Every recorded session of each component added up. Figma counts building the component set and later updates (tables, fixes). Components created together with others (≈ in the table) count only the time their own files took to write."
-          categories={names}
-          series={[{ name: 'Code', data: names.map(n => minutes(total(n, 'code'))) }, { name: 'Figma', data: names.map(n => minutes(total(n, 'figma'))) }]}
-        />
-      </Card>
+      <OneComponent />
 
-      <TableCard title="Every recorded session">
+      {/* Overview: how long each component took to make, step by step (owner 2026-12-16). */}
+      <TableCard title="Every component" scroll>
         <Table>
           <TableHead>
             <tr data-helix-part="table-row">
               <TableHeaderCell>Component</TableHeaderCell>
-              <TableHeaderCell>Where</TableHeaderCell>
-              <TableHeaderCell>When</TableHeaderCell>
-              <TableHeaderCell>AI Speed</TableHeaderCell>
-              <TableHeaderCell>Agent time</TableHeaderCell>
-              <TableHeaderCell>Reads before writing</TableHeaderCell>
-              <TableHeaderCell>Writes</TableHeaderCell>
-              <TableHeaderCell>Checks</TableHeaderCell>
-              <TableHeaderCell>Errors</TableHeaderCell>
-              <TableHeaderCell>Figma calls</TableHeaderCell>
+              <TableHeaderCell>Built</TableHeaderCell>
+              <TableHeaderCell>Reading files</TableHeaderCell>
+              <TableHeaderCell>Writing code</TableHeaderCell>
+              <TableHeaderCell>Figma planning</TableHeaderCell>
+              <TableHeaderCell>Figma design</TableHeaderCell>
+              <TableHeaderCell>Total</TableHeaderCell>
             </tr>
           </TableHead>
           <tbody data-helix-part="table-body">
-            {[...builds].reverse().map(b => (
-              <tr key={b.key} data-helix-part="table-row">
-                <TableCell><strong>{b.name}</strong></TableCell>
-                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
-                <TableCell>{when(b.started)}</TableCell>
-                <TableCell>{minSec(b.ttfwSec)}</TableCell>
-                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
-                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
-                <TableCell>{b.writes}</TableCell>
-                <TableCell>{b.checks ?? '—'}</TableCell>
-                <TableCell>{b.errors ?? '—'}</TableCell>
-                <TableCell>{b.figmaCalls}</TableCell>
+            {perComponent.map(c => (
+              <tr key={c.name} data-helix-part="table-row">
+                <TableCell><strong>{c.name}</strong></TableCell>
+                <TableCell>{day(c.first)}</TableCell>
+                <TableCell>{minSec(c.codeRead)}</TableCell>
+                <TableCell>{minSec(c.codeWrite)}</TableCell>
+                <TableCell>{minSec(c.figmaRead)}</TableCell>
+                <TableCell>{minSec(c.figmaWrite)}</TableCell>
+                <TableCell><strong>{minSec(c.total)}</strong></TableCell>
               </tr>
             ))}
           </tbody>
         </Table>
       </TableCard>
+
+      <SessionsTable />
 
       <span style={small}>
         ≈ the component was created together with others, so this is only the time its own files took to write, without reading or checks: don’t compare it with the rest.{' '}
@@ -135,18 +208,54 @@ type Story = StoryObj;
 // The report `pnpm eval:timeline` opens in the browser, as it is: one block per build in the style of Nathan Curtis's
 // session timing — reads as colored, shaped markers, writes as W/F tags, checks as green ✓ / red ✗ pills. Written by `pnpm eval:speed`,
 // without the text of the person's prompts (their dashed line stays).
+// The report's own controls are hidden: Helix ones drive it (owner 2026-12-16: "use the components of my design system").
+// It opens at the closest zoom (400 px/min), in Storybook's font, one component block after another with a line between.
+const ZOOMS = ['50', '100', '200', '400'];
+const ROWS = ['15', '30', '45', '60', '90', '120'];
 function TimelineView() {
   const [height, setHeight] = useState(900);
+  const [zoom, setZoom] = useState('400');
+  const [rowMin, setRowMin] = useState('45');
+  const [component, setComponent] = useState('');
+  const frame = useRef<HTMLIFrameElement>(null);
+  const components = [...new Set(builds.map(b => b.name))].sort();
+
+  // Push the Helix controls' values into the report and redraw it.
+  const apply = () => {
+    const doc = frame.current?.contentDocument;
+    if (!doc?.getElementById('px')) return;
+    const set = (id: string, v: string) => { const el = doc.getElementById(id) as HTMLInputElement; el.value = v; el.dispatchEvent(new Event('input')); };
+    set('px', zoom); set('mx', rowMin); set('q', component);
+    setHeight(doc.documentElement.scrollHeight + 16);
+  };
+  useEffect(apply, [zoom, rowMin, component]);
+
+  const onLoad = () => {
+    const doc = frame.current?.contentDocument;
+    if (!doc) return;
+    const style = doc.createElement('style');
+    // Storybook's own font (read from this page, so it follows the theme) and no second set of controls.
+    style.textContent = `:root{--timeline-font:${getComputedStyle(document.body).fontFamily}}.controls{display:none}`;
+    doc.head.appendChild(style);
+    apply();
+  };
+
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
         title="AI Speed Timeline"
-        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (AI Speed), every write, check and Figma call. Each kind of read has its own color and shape, a passed check is a green pill and a failed one red. Hover a marker for the file or command. Refresh with pnpm eval:speed."
+        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (AI Speed), every write, check and Figma call. One block per build: a component built in code and then in Figma shows once per build. Each kind of read has its own color and shape, a passed check is a green pill and a failed one red. Hover a marker for the file or command. Refresh with pnpm eval:speed."
       />
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 'var(--helix-spacing-m)' }}>
+        <Select label="Zoom" value={zoom} onChange={setZoom} options={ZOOMS.map(z => ({ value: z, label: `${z} px per minute` }))} />
+        <Select label="Minutes per row" value={rowMin} onChange={setRowMin} options={ROWS.map(m => ({ value: m, label: `${m} min` }))} />
+        <Select label="Component" value={component} onChange={setComponent} options={[{ value: '', label: 'All components' }, ...components.map(n => ({ value: n, label: n }))]} />
+      </div>
       <iframe
+        ref={frame}
         title="Agent session timeline"
         srcDoc={timelineHtml}
-        onLoad={e => { const doc = e.currentTarget.contentDocument; if (doc) setHeight(doc.documentElement.scrollHeight + 16); }}
+        onLoad={onLoad}
         style={{ width: '100%', height, border: 0, borderRadius: 'var(--helix-radius-l)' }}
       />
     </div>

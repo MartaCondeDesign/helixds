@@ -8,7 +8,7 @@ import changelog from '../../../.ai/maps/changelog.json';
 
 const meta: Meta = {
   title: 'Changelog',
-  tags: ['autodocs'],
+  tags: ['!autodocs'], // one story: its Docs page would repeat it (owner 2026-12-16)
   parameters: {
     layout: 'padded',
     docs: {

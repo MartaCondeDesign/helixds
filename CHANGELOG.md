@@ -99,7 +99,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md (latest commit)
+- 2026-12-16 — Merge remote-tracking branch 'origin/main' into claude/foundation-cards-1797422241 (latest commit)
+- 2026-12-16 — Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md ([`164ae8b`](https://github.com/MartaCondeDesign/helixds/commit/164ae8b))
+- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
+  - AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility
+  - AI Speed: drop Time per component chart, open component picker on latest build, sortable session table
+  - Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form)
 - 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
   - AI Speed timeline without em or en dashes, checked by verify:no-dashes
 - 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([`e4094ef`](https://github.com/MartaCondeDesign/helixds/commit/e4094ef))
