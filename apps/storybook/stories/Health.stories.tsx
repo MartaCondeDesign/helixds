@@ -4,7 +4,7 @@ import { Badge, Card, Chart, SegmentedControl, Table as DataTable, TableCell, Ta
 import { StoryHeader } from './_shared/StoryHeader';
 import { CardTitle, TableCard } from './_shared/TableCard';
 import {
-  AI_SPEED_WINDOW, COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
+  COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
   SCORED, before, longDate, minSec, shortDate, type Day, type MetricKey,
 } from './_shared/metrics-data';
 
@@ -76,16 +76,21 @@ function OverTime() {
     ? <Chart variant="stacked-bar" label={`Component Status by ${by}`} description={`How many components were stable, beta and draft, by ${by} (a month or year shows its last day).`} categories={categories}
         series={['stable', 'beta', 'draft'].map(k => ({ name: k[0]!.toUpperCase() + k.slice(1), data: bs.map(b => b.days.at(-1)?.components?.[k] ?? null) }))} />
     : metric === 'aiSpeed'
-      ? <Chart variant="line" label={`AI Speed by ${by} (minutes before the first write)`} description={`How many minutes an agent reads before it writes its first file — median of the last ${AI_SPEED_WINDOW} component builds, by ${by}. 2.5 = 2 and a half minutes. Lower is faster.`} categories={categories}
-          series={[{ name: 'Minutes before the first write (lower is faster)', data: bs.map(b => { const sec = avg(b.days.map(d => d.aiSpeedSec)); return sec === null ? null : Math.round(sec / 6) / 10; }) }]} />
+      ? <Chart variant="line" label={`AI Speed by ${by} (minutes before the first write)`} description={`How many minutes an agent reads before it writes its first file, by ${by}. 2.5 = 2 and a half minutes.`} categories={categories}
+          series={[{ name: 'Minutes before the first write', data: bs.map(b => { const sec = avg(b.days.map(d => d.aiSpeedSec)); return sec === null ? null : Math.round(sec / 6) / 10; }) }]} />
       : <Chart variant="area" label={`${label} by ${by} (%)`} description={`${label} in %, by ${by}. A day with no new measurement keeps the value of the day before; a month or year is the average of its days.`} categories={categories}
           series={[{ name: `${label} (%)`, data: bs.map(b => avg(b.days.map(d => d[metric as Exclude<ChartKey, 'aiSpeed' | 'componentStatus'>]))) }]} />;
   return (
-    <Card header={<CardTitle title="Over time" actions={<>
-      <SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />
-      <SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
-        options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />
-    </>} />}>
+    // Period on the left, next to the title; the metric on the right (owner 2026-12-16: two switches read apart).
+    <Card header={<CardTitle
+      title={<span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}>
+        Over time
+        <span style={{ fontWeight: 'normal' }}>
+          <SegmentedControl label="Period" value={period} onChange={v => setPeriod(v as Period)} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} />
+        </span>
+      </span>}
+      actions={<SegmentedControl label="Metric" value={metric} onChange={v => setMetric(v as ChartKey)}
+        options={[{ value: 'healthScore', label: 'Health Score' }, ...METRICS.map(m => ({ value: m.key, label: m.label }))]} />} />}>
       {chart}
     </Card>
   );
@@ -105,7 +110,7 @@ function HealthScoreDashboard() {
         <Card header="Health Score">
           <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)', justifyItems: 'start' }}>
             <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-display-6xl-bold-fontSize)', lineHeight: 'var(--helix-textStyle-display-6xl-bold-lineHeight)' }}>{pct(TODAY.healthScore)}</strong>
-            <span style={small}>Average of the {counted} % metrics below, equal weight · AI Speed isn’t averaged in</span>
+            <span style={small}>Average of the {counted} % metrics below, equal weight</span>
             <Trend metric="healthScore" />
           </div>
         </Card>
@@ -117,18 +122,25 @@ function HealthScoreDashboard() {
               <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{COMPONENTS.total}</strong>
               <span style={small}>components</span>
             </span>
-            <span aria-hidden="true" style={{ alignSelf: 'stretch', borderLeft: '1px solid var(--helix-color-border-neutral-light)' }} />
+            <span aria-hidden="true" style={{ alignSelf: 'stretch', borderLeft: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)' }} />
             <span style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
               <span style={{ display: 'grid' }}>
                 <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{SEMANTIC_TOTAL}</strong>
                 <span style={small}>semantic tokens</span>
               </span>
-              <ul aria-label="Semantic tokens by type" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: 'var(--helix-spacing-2xs) var(--helix-spacing-m)', margin: 0, padding: 0, listStyle: 'none' }}>
-                {SEMANTIC_TOKENS.map(t => (
-                  <li key={t.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--helix-spacing-xs)', ...small }}>
-                    <span>{t.label}</span><strong style={{ color: 'var(--helix-color-text-neutral)' }}>{t.count}</strong>
-                  </li>
-                ))}
+              {/* Types in 3 columns split by vertical dividers; a dotted leader runs from each type to its count, so the
+                  eye follows Color to 78, not to the column beside it (owner 2026-12-16). */}
+              <ul aria-label="Semantic tokens by type" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridAutoFlow: 'column', gridTemplateRows: `repeat(${Math.ceil(SEMANTIC_TOKENS.length / 3)}, auto)`, rowGap: 'var(--helix-spacing-2xs)', margin: 0, padding: 0, listStyle: 'none' }}>
+                {SEMANTIC_TOKENS.map((t, i) => {
+                  const col = Math.floor(i / Math.ceil(SEMANTIC_TOKENS.length / 3));
+                  return (
+                    <li key={t.label} style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--helix-spacing-2xs)', paddingInline: 'var(--helix-spacing-s)', borderLeft: col > 0 ? 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)' : undefined, ...(col === 0 ? { paddingLeft: 0 } : {}), ...small }}>
+                      <span>{t.label}</span>
+                      <span aria-hidden="true" style={{ flex: 1, borderBottom: 'var(--helix-borderWidth-thin) dotted var(--helix-color-border-neutral-light)' }} />
+                      <strong style={{ color: 'var(--helix-color-text-neutral)' }}>{t.count}</strong>
+                    </li>
+                  );
+                })}
               </ul>
             </span>
           </div>
@@ -140,7 +152,7 @@ function HealthScoreDashboard() {
         <MetricCard label="Figma Alignment" value={pct(TODAY.figmaAlignment)} detail={`${TODAY.figma?.synced ?? 0} aligned · ${TODAY.figma?.stale ?? 0} drifted · ${TODAY.figma?.missing ?? 0} not in Figma`} trend={<Trend metric="figmaAlignment" />} />
         <MetricCard label="AI Readability" value={pct(TODAY.aiReadability)} detail="How well an agent understands Helix" trend={<Trend metric="aiReadability" />} />
         <MetricCard label="Component Status" value={`${stable} of ${COMPONENTS.total}`} detail={`stable · ${COMPONENTS.byStatus.beta ?? 0} beta · ${COMPONENTS.byStatus.draft ?? 0} draft`} trend={<Trend metric="componentStatus" />} />
-        <MetricCard label="AI Speed" value={minSec(TODAY.aiSpeedSec)} detail="Before an agent writes its first file · lower is faster" trend={<Trend metric="aiSpeedSec" time />} />
+        <MetricCard label="AI Speed" value={minSec(TODAY.aiSpeedSec)} detail="Before an agent writes its first file" trend={<Trend metric="aiSpeedSec" time />} />
       </div>
 
       <OverTime />
