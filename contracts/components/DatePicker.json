@@ -1,0 +1,364 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "DatePicker",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Lets users enter one date, by typing it or by picking it on a calendar.",
+  "archetype": "text-input",
+  "neverUseFor": [
+    "A span of dates (from, to): use DateRangePicker, one field for both days",
+    "A time of day, or a date and a time: not covered by Helix yet",
+    "A month or a year alone"
+  ],
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus"
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "description": "The date fails validation: danger border and the error message.",
+        "aria": "aria-invalid='true'"
+      },
+      {
+        "name": "disabled",
+        "description": "The field and its calendar button are non-interactive; every text dims to text.disabled.",
+        "aria": "disabled (native)"
+      },
+      {
+        "name": "required",
+        "description": "The field must have a date before form submission (native required on the text input).",
+        "aria": "aria-required='true'"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "date-picker-root",
+      "element": "div",
+      "description": "Layout wrapper for label, field and messages (form-field spacing: 8px between them)."
+    },
+    {
+      "part": "date-picker-label",
+      "element": "label",
+      "description": "Accessible label. Always rendered, visible or sr-only. Disabled: dims to text.disabled with the rest of the text."
+    },
+    {
+      "part": "date-picker-required",
+      "element": "span",
+      "optional": true,
+      "description": "The required indicator (*) inside the label, shown by `required`."
+    },
+    {
+      "part": "date-picker-wrapper",
+      "element": "div",
+      "description": "The bordered 32px field (Input's tokens): the text input and the calendar button; the calendar panel is anchored to it. Focus ring while focused or open."
+    },
+    {
+      "part": "date-picker-input",
+      "element": "input",
+      "description": "The visible field, a native text input showing the date in the locale's order; the placeholder is the format (dd/mm/yyyy)."
+    },
+    {
+      "part": "date-picker-button",
+      "element": "button",
+      "description": "Calendar IconButton (ghost, s) at the end of the field: opens the calendar (Popover, aria-haspopup=dialog)."
+    },
+    {
+      "part": "date-picker-description",
+      "element": "p",
+      "optional": true,
+      "description": "Helper text below the field."
+    },
+    {
+      "part": "date-picker-error",
+      "element": "p",
+      "optional": true,
+      "description": "Error text shown when invalid=true (role=alert)."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible or screen-reader-only label. Required for a11y."
+    },
+    {
+      "name": "value",
+      "type": "Date | null | undefined",
+      "description": "Controlled value. null = no date."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Date | null | undefined",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: Date | null) => void | undefined",
+      "description": "Called with the new date when the user picks a day or types a full date (null when the field is cleared)."
+    },
+    {
+      "name": "min",
+      "type": "Date | undefined",
+      "description": "Earliest day that can be picked or typed. Days before it are dimmed in the calendar and a typed one is not accepted."
+    },
+    {
+      "name": "max",
+      "type": "Date | undefined",
+      "description": "Latest day that can be picked or typed. Days after it are dimmed in the calendar and a typed one is not accepted."
+    },
+    {
+      "name": "placeholder",
+      "type": "string | undefined",
+      "description": "Hint while empty. Default: the locale's format, e.g. dd/mm/yyyy."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Helper text shown below the field."
+    },
+    {
+      "name": "errorMessage",
+      "type": "string | undefined",
+      "description": "Error text shown when invalid=true."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows error styling and message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Non-interactive state: the field and its calendar button."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks field as required: native required on the text input, so an empty DatePicker blocks form submit."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Expands to container width."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually but keeps it accessible."
+    },
+    {
+      "name": "id",
+      "type": "string | undefined",
+      "description": "Optional field id override."
+    },
+    {
+      "name": "name",
+      "type": "string | undefined",
+      "description": "Native form field name: a hidden input submits the date as yyyy-mm-dd."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "fixed",
+      "values": {
+        "default": 32
+      },
+      "unit": "px",
+      "note": "One fixed size only, no size prop: Input's field height (component.input.height.m = semantic.size.m). Form fields share one size set (owner's decision 2026-10-21, pnpm verify:field-sizes)."
+    },
+    "width": {
+      "default": "fixed",
+      "value": 320,
+      "unit": "px",
+      "modes": {
+        "fixed": "320px, like every form field (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.",
+        "fill": "fullWidth=true: 100% of the container."
+      },
+      "exceptions": "None: the calendar panel is as wide as its months, not as the field."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "textbox (native text input) + a button with aria-haspopup=dialog opening Popover's dialog with a Calendar grid (WAI-ARIA Date Picker Dialog) - see rationale.",
+    "keyboardNav": [
+      "Typing - enters the date in the locale's order; read on blur or Enter",
+      "Enter - reads the typed date",
+      "Alt+Arrow Down - opens the calendar from the field, focus on the chosen day",
+      "Escape - closes the calendar and returns focus to the calendar button",
+      "Tab - moves from the field to the calendar button"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (AA)",
+      "2.1.1 Keyboard",
+      "2.4.3 Focus Order",
+      "2.4.7 Focus Visible",
+      "3.3.1 Error Identification",
+      "3.3.2 Labels or Instructions",
+      "4.1.2 Name Role Value"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "Calendar",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "date-picker-wrapper",
+          "when": ":focus-within",
+          "border-color": "var(--helix-input-border-hover)"
+        },
+        {
+          "part": "date-picker-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "var(--helix-input-shadow-focus)",
+          "border-color": "var(--helix-input-border-focus)"
+        },
+        {
+          "part": "date-picker-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--helix-input-border-invalid) 20%, transparent)"
+        }
+      ],
+      "aria": {
+        "date-picker-input": {
+          "aria-invalid": [
+            "true"
+          ],
+          "aria-describedby": [
+            "helix-date-picker-_r_a_-error",
+            "(id)"
+          ],
+          "aria-required": [
+            "true"
+          ]
+        },
+        "date-picker-error": {
+          "role": [
+            "alert"
+          ]
+        },
+        "date-picker-required": {
+          "aria-hidden": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "textbox \"Delivery date\"",
+        "textbox \"Delivery date\" [disabled]",
+        "textbox \"Delivery date\" [invalid]"
+      ],
+      "contrast": {
+        "date-picker-label": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "date-picker-input": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "date-picker-error": {
+          "light": "6.47:1 — #b91c1c on #ffffff",
+          "dark": "12.65:1 — #fecdd3 on #0f172a"
+        },
+        "date-picker-description": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        }
+      },
+      "targetSize": {
+        "date-picker-input": "smallest 274×30 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "pass",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-16"
+    }
+  },
+  "figma": {
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "open"
+    ],
+    "properties": [
+      {
+        "name": "state",
+        "type": "VARIANT",
+        "values": [
+          "default",
+          "hover",
+          "focus",
+          "open"
+        ],
+        "figmaOnly": true,
+        "description": "Figma-only axis: hover/focus are CSS pseudo-classes, open is the calendar showing (aria-expanded on the button). invalid and disabled are their own variants (form-field pattern), like Input."
+      }
+    ]
+  },
+  "import": "import { DatePicker } from '@helixds/react';",
+  "rationale": "DatePicker is a text field plus a calendar, built by hand on Helix's own pieces (owner's choice 2026-12-16): a real <input type=\"text\"> per date, so the date can always be typed in the locale's order (Intl.DateTimeFormat: dd/mm/yyyy in Spain), and a calendar IconButton that opens Popover's panel (native popover=\"manual\", see the Popover contract) holding a Calendar (the WAI-ARIA Date Picker Dialog pattern). Rejected: <input type=\"date\">, because every browser draws its picker differently, it can't be styled with tokens and there is no native range, the same reason Select and Combobox don't use the native control; and a primitive library (React Aria's useDatePicker, react-day-picker), because ADR-001 keeps Helix free of primitive dependencies. The field reuses Input's --helix-input-* tokens on purpose, so it reads as the same field and a change to Input's look reaches it. The panel is anchored to the whole field, not to the button, and focus goes to the chosen day (else today) when it opens. Nothing is a locale prop: month and weekday names and the first day of the week also come from the browser (Intl.Locale weekInfo, Monday when unknown). A typed date is read on blur or Enter: a real date inside min/max is taken and reformatted, an emptied field gives null, anything else stays as typed for the product to flag with invalid.",
+  "governance": {
+    "mayExtendLocally": [
+      "Provide the label, helper and error text",
+      "Control the value, min, max and validation from product logic"
+    ],
+    "mustEscalateToDS": [
+      "Adding a size prop or new heights",
+      "Disabling arbitrary days, times of day, or another typed format",
+      "Changing the field, the calendar or their keyboard model"
+    ]
+  }
+}

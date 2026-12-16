@@ -1,0 +1,284 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Calendar",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Shows a month of days so users can pick one day, or a start and an end day for a span.",
+  "archetype": "form-selection",
+  "neverUseFor": [
+    "A form field for a date: use DatePicker (one day) or DateRangePicker (a span), which put a typeable field around the Calendar",
+    "Showing events or a schedule: Calendar picks days, it is not an agenda",
+    "Picking a month or a year alone"
+  ],
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus"
+    ],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "calendar-root",
+      "element": "div",
+      "description": "role=group named by `label`: the header and the month(s), 12px apart (calendar.gap)."
+    },
+    {
+      "part": "calendar-header",
+      "element": "div",
+      "description": "Previous-month IconButton, the month title(s), next-month IconButton. The buttons disable at min/max."
+    },
+    {
+      "part": "calendar-titles",
+      "element": "div",
+      "description": "The month titles, aria-live=polite so a month change is announced."
+    },
+    {
+      "part": "calendar-title",
+      "element": "p",
+      "description": "\"December 2026\" in the locale, first letter capitalised; names its grid (aria-labelledby). One per month shown."
+    },
+    {
+      "part": "calendar-months",
+      "element": "div",
+      "description": "The month grid(s) side by side, 24px apart in a range (calendar.monthGap)."
+    },
+    {
+      "part": "calendar-grid",
+      "element": "table",
+      "description": "One month: role=grid, weekday header row, a row per week. Holds the keyboard handling."
+    },
+    {
+      "part": "calendar-weekday",
+      "element": "th",
+      "description": "Weekday initial, scope=col with the full name in abbr."
+    },
+    {
+      "part": "calendar-day",
+      "element": "td",
+      "description": "A day, 32×32px: its number, named with the full date. data-selected / data-in-range / data-range-start / data-range-end / data-disabled drive its look; aria-current=date marks today."
+    },
+    {
+      "part": "calendar-empty",
+      "element": "td",
+      "optional": true,
+      "description": "An empty cell before day 1 or after the last day: neighbouring months are not drawn."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the calendar (the field it fills in, e.g. \"Delivery date\"). Required for a11y."
+    },
+    {
+      "name": "range",
+      "type": "boolean",
+      "default": false,
+      "description": "Picks a span ({ start, end }, two months shown) instead of one day."
+    },
+    {
+      "name": "value",
+      "type": "Date | DateRange | null | undefined",
+      "description": "Controlled value: a Date, or a DateRange when range is true. null = nothing chosen."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Date | DateRange | null | undefined",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: Date | DateRange) => void | undefined",
+      "description": "Called when the user picks a day: a Date, or the DateRange so far when range is true."
+    },
+    {
+      "name": "min",
+      "type": "Date | undefined",
+      "description": "Earliest day that can be picked. Days before it are dimmed and can't be chosen."
+    },
+    {
+      "name": "max",
+      "type": "Date | undefined",
+      "description": "Latest day that can be picked. Days after it are dimmed and can't be chosen."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "hug",
+      "note": "Hugs its weeks: header 32px + weekday row + 4 to 6 weeks of 32px cells."
+    },
+    "width": {
+      "default": "hug",
+      "note": "7 cells of 32px per month (224px); a range is two months plus the 24px month gap."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "group (named by label) holding one role=grid per month (WAI-ARIA Date Picker Dialog grid) - see rationale.",
+    "keyboardNav": [
+      "Arrow Left/Right - moves focus one day back or forward",
+      "Arrow Up/Down - moves focus one week back or forward",
+      "Home/End - moves focus to the first or last day of the week",
+      "Page Up/Page Down - moves focus to the same day of the previous or next month",
+      "Shift+Page Up/Page Down - moves focus to the same day of the previous or next year",
+      "Enter/Space - picks the focused day",
+      "Tab - moves between the month buttons and the days (one tab stop for all the days)"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (AA)",
+      "1.4.11 Non-text Contrast",
+      "2.1.1 Keyboard",
+      "2.4.7 Focus Visible",
+      "4.1.2 Name Role Value"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "calendar-day",
+          "when": ":focus-visible",
+          "outline": "2px solid var(--helix-calendar-day-border-focus)",
+          "outline-offset": "-2px"
+        },
+        {
+          "part": "calendar-day",
+          "when": ":focus-visible",
+          "outline-offset": "1px"
+        }
+      ],
+      "aria": {
+        "calendar-root": {
+          "role": [
+            "group"
+          ],
+          "aria-label": [
+            "Delivery date",
+            "Stay"
+          ]
+        },
+        "calendar-titles": {
+          "aria-live": [
+            "polite"
+          ]
+        },
+        "calendar-grid": {
+          "role": [
+            "grid"
+          ],
+          "aria-labelledby": [
+            "(id)"
+          ]
+        },
+        "calendar-day": {
+          "aria-label": [
+            "Tuesday, December 1, 2026",
+            "Wednesday, December 2, 2026",
+            "Thursday, December 3, 2026",
+            "Friday, December 4, 2026"
+          ],
+          "aria-selected": [
+            "false",
+            "true"
+          ],
+          "aria-current": [
+            "date"
+          ],
+          "aria-disabled": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "group \"Delivery date\"",
+        "group \"Stay\""
+      ],
+      "contrast": {
+        "calendar-title": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "calendar-weekday": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "calendar-day": {
+          "light": "5.16:1 — #ffffff on #2563eb",
+          "dark": "5.16:1 — #ffffff on #2563eb"
+        }
+      },
+      "targetSize": {
+        "calendar-day": "smallest 32×32 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "n/a",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-16"
+    }
+  },
+  "import": "import { Calendar } from '@helixds/react';",
+  "rationale": "Calendar is the month grid DatePicker and DateRangePicker open, the way Menu is Select's popup, and it can also sit inline (a booking panel). It follows the WAI-ARIA Date Picker Dialog's grid: one <table role=\"grid\"> per month, named by its month title, weekday <th abbr> headers, and the days as gridcells with a roving tabindex, each named with its full date (aria-selected for the chosen days, aria-current=\"date\" for today, aria-disabled outside min/max). Built by hand (owner's choice 2026-12-16): no native element exists, and a library (React Aria, react-day-picker) would add the primitive dependency ADR-001 rules out. Days of the neighbouring months are not drawn, the cells stay empty: dimmed, they would not reach AA contrast, and they repeat what the next month already shows. range=true shows two months side by side and picks a span, drawn as one band per week row whose two ends are rounded like a chosen day (owner 2026-12-16): the first click is the start, the second the end (a day before the start starts again), and before the second click the span is previewed under the pointer or the focus. Its colors are the owner's choice 2026-12-16 (all option A): chosen day = fill.primary-interactive-default with text.inverse, days inside a span = fill.primary-interactive-light-default, hover = fill.secondary-interactive-default (MenuItem's hover), today = text.primary in medium weight, not a border that would read as the focus ring; a 32px cell (semantic.size.m).",
+  "governance": {
+    "mayExtendLocally": [
+      "Set the value, min and max from product logic"
+    ],
+    "mustEscalateToDS": [
+      "Disabling arbitrary days (weekends, holidays)",
+      "More than two months, week numbers, or a month/year picker",
+      "Changing the keyboard model or the colors of a day"
+    ]
+  },
+  "figma": {
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ],
+    "properties": []
+  }
+}

@@ -99,7 +99,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([#67](https://github.com/MartaCondeDesign/helixds/pull/67))
+- 2026-12-16 — DatePicker, DateRangePicker and Calendar (latest commit)
+  - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
+  - DatePicker and DateRangePicker: Input's field with real text inputs (locale order via Intl) and a calendar IconButton opening Popover's panel, anchored to the field
+  - Popover: internal PopoverBase (anchorRef, initialFocus, hideLabel, contentProps) for the pickers; Popover's own behaviour unchanged
+  - Tokens component.calendar.* (owner's choices, option A), prop-map min/max/range, figma-conversion skips min like max
+  - Contracts, playbooks (DatePicker gap closed), stories with keyboard tests, eval prompts; all three beta (8/8)
+- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
   - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius
   - Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16)
