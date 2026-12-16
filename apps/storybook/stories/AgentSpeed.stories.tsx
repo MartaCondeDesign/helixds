@@ -9,7 +9,8 @@ import { minSec } from './_shared/metrics-data';
 import { TableCard } from './_shared/TableCard';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
-// --record). Times are agent time: waits for the person longer than 60 s are cut.
+// --record). Times are clean agent time: every wait for the person is cut
+// (between prompts, permission prompts, questions).
 type Build = {
   key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
   ttfwSec: number | null; activeSec: number; readsBeforeWrite: number | null; writes: number; checks: number | null; errors: number | null; figmaCalls: number;
@@ -49,7 +50,7 @@ function AgentSpeedPage() {
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="AI Speed"
-        description="How fast an AI agent builds a Helix component, measured from its own session. AI Speed is the time to first write: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
+        description="How fast an AI agent builds a Helix component, measured from its own session. AI Speed is the time to first write: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Every time here is clean time: waits for the person (between prompts, permission prompts, questions) never count. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>

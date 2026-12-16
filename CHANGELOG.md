@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([#62](https://github.com/MartaCondeDesign/helixds/pull/62))
-  - AI Speed: recover August and October builds, fix eval:speed
+- 2026-12-16 — Merge #56 (clean time only) and re-record August and October with it (latest commit)
+- 2026-12-16 — Update CHANGELOG.md for #62 ([`47bf799`](https://github.com/MartaCondeDesign/helixds/commit/47bf799))
+- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed ([`293837c`](https://github.com/MartaCondeDesign/helixds/commit/293837c))
 - 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helixds/commit/d8d6ac2))
   - Health: metric switch beside Over time, Day/Month/Year on the right
   - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
@@ -113,6 +114,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
   - Health Score: AI Speed shown, not averaged in (owner's choice)
   - Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score)
+- 2026-12-15 — Update CHANGELOG.md for #56 ([`346a895`](https://github.com/MartaCondeDesign/helixds/commit/346a895))
+- 2026-12-15 — Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut ([`499e1e0`](https://github.com/MartaCondeDesign/helixds/commit/499e1e0))
+- 2026-12-15 — tokens: chart series descriptions point at Metrics/Components/Usage ([`0bda989`](https://github.com/MartaCondeDesign/helixds/commit/0bda989))
 - 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helixds/commit/7b267fc))
   - Metrics section: reorganize Data into Overview, Health, Components and AI; black-and-white timeline
 - 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helixds/commit/b04645a))
