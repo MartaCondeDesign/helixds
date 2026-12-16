@@ -38,7 +38,9 @@ export type BpNode = {
   vars?: { fill?: string; stroke?: string; text?: string }; // the token each color comes from (first state, light) — build.ts prefers it
   children: BpNode[];
 };
-export type Paint = { fill?: string; stroke?: string; text?: string; opacity?: number };
+export type Paint = { fill?: string; stroke?: string; text?: string; opacity?: number;
+  /** the fill is a CSS `color-mix(in srgb, var(--a) pct%, var(--b))`: Figma draws `b` with a state-layer of `a` at pct */
+  mix?: { a: string; pct: number; b: string } };
 export type Blueprint = {
   $comment: string;
   name: string;
@@ -233,6 +235,8 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
 }
 
 /** Computed colors of every marked layer, in the current interaction state and theme. */
+const frames = (t: Skel): Skel[] => [...(t.kind === 'frame' ? [t] : []), ...t.children.flatMap(frames)];
+
 async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
   const flat: { layer: string; id: string; kind: string; textChild: boolean }[] = [];
   (function f(n: Skel) { flat.push({ layer: n.layer, id: n.id, kind: n.kind, textChild: n.layer.endsWith('-text') && n.kind === 'text' }); n.children.forEach(f); })(tree);
@@ -316,6 +320,13 @@ async function main() {
     }
     await interact(page, vScoped, scopeSel, state);
     const light = await paints(page, sk.tree as Skel);
+    // a color-mix fill (Chip's hover / press) has no variable: record what it mixes, while the state is on
+    for (const n of frames(sk.tree as Skel)) {
+      await mark(page, n.id);
+      const decl = (await declaredAny(cdp, 'background-color')) ?? (await declaredAny(cdp, 'background'));
+      const m = decl?.match(/color-mix\(in srgb,\s*var\((--helix-[\w-]+)\)\s+([\d.]+)%\s*,\s*var\((--helix-[\w-]+)\)\s*\)/);
+      if (m && light[n.layer]) light[n.layer]!.mix = { a: m[1]!, pct: Number(m[2]), b: m[3]! };
+    }
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
     await page.waitForTimeout(150);
     const dark = await paints(page, sk.tree as Skel);

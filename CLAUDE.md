@@ -269,6 +269,9 @@ pnpm test:figma-props-hook  test that Figma properties hook
                             figmaCommunityFileKey differ, tells the agent to repeat a write on the Community file. Since
                             2026-12-05 they're the same file (7w45…), so it stays quiet
 pnpm test:figma-mirror-hook test that Figma mirror hook
+                            scripts/claude-figma-serial-hook.mjs (PreToolUse + PostToolUse on use_figma): one Figma script at a
+                            time — a second use_figma call while one is still running is stopped (the MCP loses parallel calls)
+pnpm test:figma-serial-hook test that one-call-at-a-time hook
 pnpm setup:ai <app>         install Helix's agent context in an app: AGENTS.md, plus the MCP server (.mcp.json) and
                             the three hooks above (.claude/settings.json), run from this clone (${HELIX_DS_DIR:-path}).
                             In an app, the owner gate guards node_modules/@helixds and patches/ instead of tokens.json

@@ -10,6 +10,17 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "mcp__.*use_figma",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-figma-serial-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix: one Figma call at a time"
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
         "hooks": [
           {
@@ -63,6 +74,17 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-figma-mirror-hook.mjs\"",
             "timeout": 10,
             "statusMessage": "Helix: both Figma files"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*use_figma",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-figma-serial-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix: one Figma call at a time"
           }
         ]
       }

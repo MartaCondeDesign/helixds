@@ -154,8 +154,23 @@ const built = await (async () => {
       }
       if (c.kind === 'frame') sizeFrame(k, c, `${vname} › ${c.layer}`);
     }
+    // a CSS color-mix(a X%, b): the frame is filled with b, and a `state-layer` of a at LAYER opacity X sits behind its
+    // content (skill rule 2: a bound paint's opacity is lost) — stretched to the frame once the variant is sized
+    if (p.stateLayer) {
+      const r = figma.createRectangle();
+      r.name = 'state-layer';
+      const sl = paintOf(p.stateLayer.fill, comp, `${where} › state-layer`);
+      r.fills = sl ? [sl] : [];
+      r.opacity = p.stateLayer.opacity;
+      f.insertChild(0, r);
+      r.layoutPositioning = 'ABSOLUTE';
+      r.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+      if (n.bind?.cornerRadius) { r.cornerRadius = n.bind.cornerRadius.value; bindNum(r, 'cornerRadius', n.bind.cornerRadius, `${where} › state-layer`); }
+      stateLayers.push(r);
+    }
     return f;
   };
+  const stateLayers = [];
   const sizeFrame = (f, n, where) => {
     const w = n.bind?.width, h = n.bind?.height;
     if (n.sizing.h === 'FIXED' && w) { f.resize(w.value, f.height); if (!n.absolute && f.parent?.layoutMode && f.parent.layoutMode !== 'NONE') f.layoutSizingHorizontal = 'FIXED'; bindNum(f, 'width', w, where); }
@@ -189,6 +204,7 @@ const built = await (async () => {
     if (rs.v === 'FIXED' && v.tree.bind?.height) { comp.resize(comp.width, v.tree.bind.height.value); comp.layoutSizingVertical = 'FIXED'; bindNum(comp, 'height', v.tree.bind.height, v.name); }
     else comp.layoutSizingVertical = 'HUG';
     if (v.ring) applyRing(comp, v.name);
+    for (const r of stateLayers.splice(0)) { r.resize(Math.max(1, r.parent.width), Math.max(1, r.parent.height)); r.x = 0; r.y = 0; }
     comps.push(comp);
   }
   // ── ONE combineAsVariants (calling it twice corrupts the set, with no repair API) ──

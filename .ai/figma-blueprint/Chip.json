@@ -1197,7 +1197,12 @@
       "light": {
         "chip-shell": {
           "fill": "#f2faff",
-          "stroke": "#0284c7"
+          "stroke": "#0284c7",
+          "mix": {
+            "a": "--helix-color-fill-info-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1219,7 +1224,12 @@
       "light": {
         "chip-shell": {
           "fill": "#f4fbff",
-          "stroke": "#0284c7"
+          "stroke": "#0284c7",
+          "mix": {
+            "a": "--helix-color-fill-info-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1307,7 +1317,12 @@
       "light": {
         "chip-shell": {
           "fill": "#f2fdf6",
-          "stroke": "#16a34a"
+          "stroke": "#16a34a",
+          "mix": {
+            "a": "--helix-color-fill-success-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1329,7 +1344,12 @@
       "light": {
         "chip-shell": {
           "fill": "#f4fef7",
-          "stroke": "#16a34a"
+          "stroke": "#16a34a",
+          "mix": {
+            "a": "--helix-color-fill-success-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1417,7 +1437,12 @@
       "light": {
         "chip-shell": {
           "fill": "#fffcee",
-          "stroke": "#d97706"
+          "stroke": "#d97706",
+          "mix": {
+            "a": "--helix-color-fill-warning-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1439,7 +1464,12 @@
       "light": {
         "chip-shell": {
           "fill": "#fffcf1",
-          "stroke": "#d97706"
+          "stroke": "#d97706",
+          "mix": {
+            "a": "--helix-color-fill-warning-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1527,7 +1557,12 @@
       "light": {
         "chip-shell": {
           "fill": "#fff3f4",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "mix": {
+            "a": "--helix-color-fill-danger-interactive-light-default",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {
@@ -1549,7 +1584,12 @@
       "light": {
         "chip-shell": {
           "fill": "#fff5f6",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "mix": {
+            "a": "--helix-color-fill-danger-interactive-light-default",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
         },
         "chip": {},
         "chip-label": {

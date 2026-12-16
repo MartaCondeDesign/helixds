@@ -102,6 +102,7 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     createAutoLayout(dir: string, o?: Any) { const f = autoLayout(dir, o); current.appendChild(f); return f; },
     createComponent() { const c = new Comp(); current.appendChild(c); return c; },
     createText() { const t = new Text(); current.appendChild(t); return t; },
+    createRectangle() { const r = new N('RECTANGLE'); current.appendChild(r); r.fills = [{ type: 'SOLID', color: { r: 0.85, g: 0.85, b: 0.85 } }]; (r as Any).constraints = { horizontal: 'MIN', vertical: 'MIN' }; return r; },
     combineAsVariants(nodes: Comp[], parent: N) {
       for (const n of nodes) { if (combined.has(n)) throw new Error('combineAsVariants: a component was already combined — the set would be corrupted ("Component set for node has existing errors")'); if (n.type !== 'COMPONENT') throw new Error('combineAsVariants: only COMPONENT nodes'); combined.add(n); }
       const set = new Comp('COMPONENT_SET'); parent.appendChild(set); for (const n of nodes) set.appendChild(n); return set;

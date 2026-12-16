@@ -44,6 +44,16 @@ function colorTokens() {
   }
   return out;
 }
+/** The --helix-color-* a CSS var resolves to (a component var follows its var() chain), without the prefix. */
+function colorVar(name: string): string | null {
+  const css = fs.readFileSync(path.join(root, 'packages/tokens/dist/helix.css'), 'utf8');
+  const light = new Map([...css.slice(0, css.indexOf(':root[data-theme="dark"]')).matchAll(/(--helix-[\w-]+):\s*([^;]+);/g)].map(m => [m[1]!, m[2]!.trim()]));
+  for (let n: string | undefined = name, i = 0; n && i < 20; i++) {
+    if (n.startsWith('--helix-color-')) return n.slice('--helix-color-'.length);
+    n = light.get(n)?.match(/^var\((--helix-[\w-]+)\)/)?.[1];
+  }
+  return null;
+}
 function hex(v: string | undefined): string | null {
   if (!v) return null;
   v = v.trim().toLowerCase();
@@ -57,7 +67,7 @@ function hex(v: string | undefined): string | null {
 }
 
 type Prop = { name: string; type: 'BOOLEAN' | 'TEXT' | 'INSTANCE_SWAP'; default?: unknown; layer: string };
-type Node = BpNode & { paint?: Paint & { strokeHidden?: boolean }; fixedWidth?: number };
+type Node = BpNode & { paint?: Paint & { strokeHidden?: boolean; stateLayer?: { fill: string; opacity: number } }; fixedWidth?: number };
 
 export function plan(name: string) {
   const problems: string[] = [], notes: string[] = [];
@@ -129,7 +139,12 @@ export function plan(name: string) {
       const l = colors.light[n.layer] ?? {}, d = colors.dark[n.layer] ?? {};
       const where = `${vname} › ${n.layer}`;
       const paint: NonNullable<Node['paint']> = {};
-      if (l.fill) paint.fill = tokenFor(l.fill, d.fill, ['fill-'], words, where, n.vars?.fill) ?? undefined;
+      const mixA = l.mix && colorVar(l.mix.a), mixB = l.mix && colorVar(l.mix.b);
+      if (l.mix && mixA && mixB) {
+        // color-mix(a X%, b): b underneath, a on a state-layer at X% (skill rule 2)
+        paint.fill = `semantic.color.${mixB}`;
+        paint.stateLayer = { fill: `semantic.color.${mixA}`, opacity: Math.round(l.mix.pct) / 100 };
+      } else if (l.fill) paint.fill = tokenFor(l.fill, d.fill, ['fill-'], words, where, n.vars?.fill) ?? undefined;
       if (l.stroke) paint.stroke = tokenFor(l.stroke, d.stroke, ['border-'], words, where, n.vars?.stroke) ?? undefined;
       else if (strokeLayers.has(n.layer)) {
         // border always (.ai/maps/patterns/border-always.md): no visible border here → the stroke takes the fill's color

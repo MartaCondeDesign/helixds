@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16) (latest commit)
+- 2026-12-16 — Switch thumb shadow token; figma:build draws color-mix as a state-layer; one Figma call at a time (latest commit)
+- 2026-12-16 — Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16) ([`3b27adc`](https://github.com/MartaCondeDesign/helixds/commit/3b27adc))
 - 2026-12-16 — Update CHANGELOG.md for #67 ([`3df06f9`](https://github.com/MartaCondeDesign/helixds/commit/3df06f9))
 - 2026-12-16 — figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius ([`7867949`](https://github.com/MartaCondeDesign/helixds/commit/7867949))
 - 2026-12-16 — Update CHANGELOG.md for #67 ([`4789bb0`](https://github.com/MartaCondeDesign/helixds/commit/4789bb0))

@@ -129,7 +129,7 @@ card in one call with no errors. It found two blueprint bugs the fake couldn't: 
 blueprint now turns motion off) and a `border-radius: 50%` with no token (now reported as a gap).
 
 What it doesn't do yet — build those parts by hand, with the phases below: instances of other Helix components inside the
-set (Select's Menu, a group's items, an overlay's trigger), list-count variants, `state-layer` children for a `color-mix`,
+set (Select's Menu, a group's items, an overlay's trigger), list-count variants,
 `figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every blueprint against a fake
 Figma (`scripts/figma/fake-figma.ts`) that throws on the errors in "Common API errors" below.
 
@@ -893,7 +893,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | Padding is 0 after `setBoundVariable` | the variable was `undefined` (no Figma variable of that name) — it doesn't throw | look it up with a guard that reports the miss (`.ai/memory/agnostic-lessons.md`) | builder (`todo`) |
 | Fill didn't change | `setBoundVariableForPaint` returns a NEW paint, the return value was dropped | `node.fills = [figma.variables.setBoundVariableForPaint(paint, 'color', v)]` | builder |
 | Main component renders black, instances look right | the bound paint's own `color` is a black placeholder Figma falls back to | build it with the variable's resolved value: `{ type: 'SOLID', color: v.resolveForConsumer(node).value }` | builder |
-| A `color-mix` state is the wrong color | paint opacity is ignored on a bound paint | a `state-layer` child with LAYER opacity (rule 2) | — (by hand) |
+| A `color-mix` state is the wrong color | paint opacity is ignored on a bound paint | a `state-layer` child with LAYER opacity (rule 2) | builder (the blueprint records the mix) |
 | Focus ring missing or cut | spread only draws on a clipping frame, and a clipping parent cuts it | ring layer `clipsContent = true`, every frame around it `false`; a transparent control gets a fill/page fill | builder |
 | Line too thin on a resized icon | `resize` never scales `strokeWeight` (the 24px master is 1.8) | set the ADR-014 weight for the display size (`ICON_STROKE_PX_BY_SIZE`) | builder |
 | Icon stroke color won't stick | the instance is already nested: its children are inaccessible | style the vectors while the instance is at page level, then nest it | builder |
@@ -902,7 +902,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | `editComponentProperty` can't change a VARIANT default | API limitation | the first variant in the array is the default: put it first | builder |
 | The call times out | one script loops over a big set (Chart: 347 variants) searching the set per cell | cache lookups by key; over ~200 variants build in two batches | builder warns |
 | `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and says when it still doesn't fit; then split the variants in batches | builder |
-| A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | — |
+| A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | hook (`claude-figma-serial-hook.mjs` stops a second call while one runs) |
 | Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 
 ## References

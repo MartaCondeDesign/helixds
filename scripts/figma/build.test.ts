@@ -56,6 +56,16 @@ for (const name of blueprints) {
       const ring = p.build.ring === p.build.rootLayer ? v : v.findAll(() => true).find((n: { name: string }) => n.name === p.build.ring);
       assert.equal(ring?.effects.length, 2, `${v.name}: focus ring`);
     }
+    // a color-mix: a state-layer behind the content, stretched to its frame, at layer opacity
+    const mixes = p.build.variants.filter(v => JSON.stringify(v.tree).includes('"stateLayer"'));
+    for (const v of mixes) {
+      const comp = set.children.find((c: { name: string }) => c.name === v.name);
+      const sl = comp.findAll((n: { name: string }) => n.name === 'state-layer')[0];
+      assert.ok(sl, `${v.name}: no state-layer`);
+      assert.equal(sl.parent.children[0], sl, `${v.name}: state-layer is not behind the content`);
+      assert.ok(sl.opacity > 0 && sl.opacity < 1, `${v.name}: state-layer opacity ${sl.opacity}`);
+      assert.deepEqual([sl.width, sl.constraints.horizontal], [sl.parent.width, 'STRETCH'], `${v.name}: state-layer not stretched`);
+    }
     // properties: as many as planned, each wired somewhere
     for (const prop of result.props) assert.ok(prop.wired > 0 || result.todo.some((t: string) => t.includes(prop.name)), `${prop.type} ${prop.name} wired to nothing`);
     // the table and the card
