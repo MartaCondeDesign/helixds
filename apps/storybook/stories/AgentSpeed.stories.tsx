@@ -12,7 +12,8 @@ import { TableCard } from './_shared/TableCard';
 // --record). Times are agent time: waits for the person longer than 60 s are cut.
 type Build = {
   key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
-  ttfwSec: number | null; activeSec: number; readsBeforeWrite: number; writes: number; checks: number; errors: number; figmaCalls: number;
+  ttfwSec: number | null; activeSec: number; readsBeforeWrite: number | null; writes: number; checks: number | null; errors: number | null; figmaCalls: number;
+  batch?: number; // created in one turn with others (this many): activeSec is only the time its own files took to write
 };
 const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
 const builds = speed.builds;
@@ -75,7 +76,7 @@ function AgentSpeedPage() {
         <Chart
           variant="stacked-bar"
           label="Agent minutes per component, code and Figma"
-          description="Every recorded session of each component added up. Figma counts building the component set and later updates (tables, fixes)."
+          description="Every recorded session of each component added up. Figma counts building the component set and later updates (tables, fixes). Components created together with others (≈ in the table) count only the time their own files took to write."
           categories={names}
           series={[{ name: 'Code', data: names.map(n => minutes(total(n, 'code'))) }, { name: 'Figma', data: names.map(n => minutes(total(n, 'figma'))) }]}
         />
@@ -104,11 +105,11 @@ function AgentSpeedPage() {
                 <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
                 <TableCell>{when(b.started)}</TableCell>
                 <TableCell>{minSec(b.ttfwSec)}</TableCell>
-                <TableCell>{minSec(b.activeSec)}</TableCell>
-                <TableCell>{b.readsBeforeWrite}</TableCell>
+                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
+                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
                 <TableCell>{b.writes}</TableCell>
-                <TableCell>{b.checks}</TableCell>
-                <TableCell>{b.errors}</TableCell>
+                <TableCell>{b.checks ?? '—'}</TableCell>
+                <TableCell>{b.errors ?? '—'}</TableCell>
                 <TableCell>{b.figmaCalls}</TableCell>
               </tr>
             ))}
@@ -117,6 +118,7 @@ function AgentSpeedPage() {
       </TableCard>
 
       <span style={small}>
+        ≈ the component was created together with others, so this is only the time its own files took to write, without reading or checks: don’t compare it with the rest.{' '}
         {builds.length} sessions recorded · last updated {when(speed.updated)}. Transcripts stay on the machine where the agent ran,
         so run <code>pnpm eval:speed</code> there after building a component; earlier builds stay in <code>quality/agent-speed.json</code>.
         One build in detail: <code>pnpm eval:timeline --match helix --explain &lt;Name&gt;</code>.
