@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { StoryHeader, TableGroup, type TokenLeaf } from './_shared';
+import { StoryHeader, TableFrame, TableGroup, type TokenLeaf } from './_shared';
 import { cssVarOf } from './_tokens';
 // Read from tokens.json: the styles (TEXT_STYLES, scripts/text-styles.ts — also what scripts/audit-token-exceptions.ts
 // matches against) and each style's $description. Every sample is drawn with the style's own
@@ -49,7 +49,8 @@ export const All: Story = {
         />
         {groups.map(group => (
           <TableGroup key={group} title={group}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid var(--helix-color-border-neutral)', borderRadius: 12, overflow: 'hidden' }}>
+            <TableFrame>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--helix-color-fill-surface)' }}>
                   <th style={th}>Style</th>
@@ -97,6 +98,7 @@ export const All: Story = {
                 })}
               </tbody>
             </table>
+            </TableFrame>
           </TableGroup>
         ))}
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { IconFolder } from '@tabler/icons-react';
-import { SectionHead, StoryHeader } from './_shared';
+import { SectionHead, StoryHeader, TableFrame } from './_shared';
 // Imported directly from source (not dist/index.ts, which only holds resolved values) so this table
 // reflects $value (the primitive it aliases) and $description automatically on every token change —
 // no hardcoded list to keep in sync by hand. resolveJsonModule is enabled in tsconfig.json.
@@ -98,10 +98,8 @@ const tdStyle: React.CSSProperties = {
 
 function ColorTable({ kind, tokens, hexes }: { kind: ColorKind; tokens: ColorGroup; hexes: Record<string, string> }) {
   return (
-    <table style={{
-      width: '100%', borderCollapse: 'collapse', marginTop: 'var(--helix-spacing-l)', marginBottom: 'var(--helix-spacing-xl)',
-      border: '1px solid var(--helix-color-border-neutral)', borderRadius: 8, overflow: 'hidden',
-    }}>
+    <TableFrame spaced>
+    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
       <thead>
         <tr style={{ background: 'var(--helix-color-fill-surface)' }}>
           <th style={thStyle}>Color</th>
@@ -135,6 +133,7 @@ function ColorTable({ kind, tokens, hexes }: { kind: ColorKind; tokens: ColorGro
         })}
       </tbody>
     </table>
+    </TableFrame>
   );
 }
 

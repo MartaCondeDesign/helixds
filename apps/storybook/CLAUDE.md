@@ -215,8 +215,17 @@ flat list of token categories:
 - `_tokens.tsx` — reads `tokens.json`: `tokenRows(path)`, `TokenTable`, the CSS-var previews, and `OtherTokens`,
   which renders any category not in the file's `CLAIMED` list at the end of that file's last story — a new
   category shows up there by itself, and nothing shows while every category has a page.
-- `_shared.tsx` — layout helpers local to Foundation (`SectionHead`, `TableGroup`, `TokenLeaf`).
-  Neither is a `*.stories.tsx` file, so Storybook's glob doesn't pick them up as stories.
+- `_shared.tsx` — layout helpers local to Foundation (`SectionHead`, `TableGroup`, `TableFrame`, `FrameBlock`,
+  `TokenLeaf`). Neither is a `*.stories.tsx` file, so Storybook's glob doesn't pick them up as stories.
+
+**Every token table has a border around it, the same on every Foundation page** (owner 2026-12-16): Primitives,
+Semantic, Text Styles and Theme. Wrap the `<table>` in `TableFrame` (`_shared.tsx`), which draws the frame with Helix
+Card's own tokens (`--helix-card-fill`, `--helix-card-border`, `--helix-card-radius`), and give the table no border,
+radius or overflow of its own. A block of swatches that isn't a table (one primitive color family: blue, gray…) goes in
+its own `FrameBlock`, titled with the Card header's typography, so the page scans block by block. Icons in Assets › Icons
+are each a tile with a border of its own (border always: hover changes only the fill). Foundation can't import
+`@helixds/react`: `pnpm verify:storybook-tokens` renders these pages in Node, where it doesn't resolve, so the frame
+copies Card's tokens instead of using Card.
 
 `packages/tokens/src/tokens.json` is the SSOT for semantic-token descriptions: if a `$description`
 changes there, Storybook should reflect it automatically by reading the same JSON, not by adding a

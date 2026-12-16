@@ -174,23 +174,21 @@ function IconBrowser() {
             onClick={() => copyName(name)}
             style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-              gap: 'var(--helix-spacing-xs)', padding: 'var(--helix-spacing-s) var(--helix-spacing-xs)', border: '1px solid transparent', borderRadius: 8,
+              gap: 'var(--helix-spacing-xs)', padding: 'var(--helix-spacing-s) var(--helix-spacing-xs)', border: '1px solid var(--helix-color-border-neutral)', borderRadius: 'var(--helix-radius-l)',
               background: copied === name ? 'var(--helix-color-fill-success-light)' : 'transparent',
               color: copied === name ? 'var(--helix-color-text-success)' : 'var(--helix-color-text-neutral)',
-              cursor: 'pointer', transition: 'background 120ms, border-color 120ms',
+              cursor: 'pointer', transition: 'background 120ms',
             }}
             onMouseEnter={e => {
               if (copied !== name) {
                 const btn = e.currentTarget as HTMLButtonElement;
                 btn.style.background = 'var(--helix-color-fill-secondary)';
-                btn.style.borderColor = 'var(--helix-color-border-neutral)';
               }
             }}
             onMouseLeave={e => {
               if (copied !== name) {
                 const btn = e.currentTarget as HTMLButtonElement;
                 btn.style.background = 'transparent';
-                btn.style.borderColor = 'transparent';
               }
             }}
           >

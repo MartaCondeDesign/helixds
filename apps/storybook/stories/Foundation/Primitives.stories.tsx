@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { label12, StoryHeader } from './_shared';
+import { FrameBlock, label12, StoryHeader, TableFrame } from './_shared';
 // Every list on this page comes from tokens.json through _tokens.tsx — add, rename or change a primitive
 // there and it shows here with no edit. A new primitive category shows at the end of the last story until it gets its own.
 import { CLAIMED, OtherTokens, resolvedCss, tokenRows, TokenTable } from './_tokens';
@@ -18,10 +18,8 @@ type Story = StoryObj;
 function PaletteRow({ family }: { family: string }) {
   const steps = tokenRows(`primitive.color.${family}`);
   return (
-    <div style={{ marginBottom: 'var(--helix-spacing-l)' }}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--helix-color-text-neutral)', marginBottom: 'var(--helix-spacing-xs)' }}>
-        {family}
-      </div>
+    // Each family in its own frame, so the page scans block by block (owner 2026-12-16).
+    <FrameBlock title={family}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--helix-spacing-xs)' }}>
         {steps.map(step => (
           <div key={step.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
@@ -35,7 +33,7 @@ function PaletteRow({ family }: { family: string }) {
           </div>
         ))}
       </div>
-    </div>
+    </FrameBlock>
   );
 }
 
@@ -48,7 +46,9 @@ export const Color: Story = {
           title="Color"
           description="Raw color scales, every step of every family in tokens.json. Always use --helix-color-* (Theme) in components, never these primitives directly."
         />
-        {families.map(family => <PaletteRow key={family} family={family} />)}
+        <div style={{ display: 'grid', gap: 'var(--helix-spacing-m)' }}>
+          {families.map(family => <PaletteRow key={family} family={family} />)}
+        </div>
       </div>
     );
   },
@@ -131,7 +131,8 @@ export const Shadows: Story = {
           title="Shadows"
           description="Raw elevation values: primitive.shadow.* for the light theme and primitive.shadow.dark.* for the dark theme, which semantic.shadow.* switches to in dark mode. xl-up is xl cast upward, for a sheet sliding in from the bottom edge."
         />
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 'var(--helix-spacing-l)', border: '1px solid var(--helix-color-border-neutral)', borderRadius: 8, overflow: 'hidden' }}>
+        <TableFrame>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: 'var(--helix-color-fill-surface)' }}>
               <th style={shadowTh}>Token</th>
@@ -158,6 +159,7 @@ export const Shadows: Story = {
             })}
           </tbody>
         </table>
+        </TableFrame>
       </div>
     );
   },

@@ -13,7 +13,7 @@
 import { useEffect, useState } from 'react';
 import tokensJson from '../../../../packages/tokens/src/tokens.json';
 import { isAlias, toCss } from '../../../../packages/tokens/src/dtcg.mjs';
-import { TableGroup, type TokenLeaf } from './_shared';
+import { TableFrame, TableGroup, type TokenLeaf } from './_shared';
 
 type Group = { [key: string]: Group | TokenLeaf | unknown };
 const root = tokensJson as unknown as Group;
@@ -164,7 +164,8 @@ export function TokenTable({ path, preview, title, label, only }: {
   const prefix = label ?? path.split('.').slice(1).join('.');
   const pick = (row: TokenRow) => (typeof preview === 'function' ? preview(row) : preview ?? previewForType(row.token.$type));
   const table = (
-    <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 'var(--helix-spacing-s)', border: '1px solid var(--helix-color-border-neutral)', borderRadius: 8, overflow: 'hidden' }}>
+    <TableFrame>
+    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
       <thead>
         <tr style={{ background: 'var(--helix-color-fill-surface)' }}>
           <th style={th}>Token</th>
@@ -193,6 +194,7 @@ export function TokenTable({ path, preview, title, label, only }: {
         })}
       </tbody>
     </table>
+    </TableFrame>
   );
   return title ? <TableGroup title={title}>{table}</TableGroup> : table;
 }

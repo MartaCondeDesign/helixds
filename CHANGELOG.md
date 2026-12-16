@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([#64](https://github.com/MartaCondeDesign/helixds/pull/64))
+- 2026-12-16 — Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md (latest commit)
+- 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
   - AI Speed timeline without em or en dashes, checked by verify:no-dashes
 - 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([`e4094ef`](https://github.com/MartaCondeDesign/helixds/commit/e4094ef))
   - tokens: chart series descriptions point at Metrics/Components/Usage
