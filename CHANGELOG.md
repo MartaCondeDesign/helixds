@@ -99,9 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text (latest commit)
-- 2026-12-16 — Update CHANGELOG.md for #58 ([`dec2be8`](https://github.com/MartaCondeDesign/helixds/commit/dec2be8))
-- 2026-12-16 — Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes ([`d603dde`](https://github.com/MartaCondeDesign/helixds/commit/d603dde))
+- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([#58](https://github.com/MartaCondeDesign/helixds/pull/58))
+  - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes
+  - Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text
 - 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([`515c4c8`](https://github.com/MartaCondeDesign/helixds/commit/515c4c8))
   - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
   - Health Score: AI Speed shown, not averaged in (owner's choice)
