@@ -4,6 +4,7 @@ import { Badge, Button, Card, Chart, IconButton, Input, SegmentedControl, Table,
 import rawSnapshot from '../../../../quality/dashboard.json';
 import { IconCalendar, IconChartBar, IconChevronLeft, IconChevronRight, IconTable } from '@tabler/icons-react';
 import { StoryHeader } from './StoryHeader';
+import { StatCard } from './StatCard';
 import { InCardTable } from './TableCard';
 
 
@@ -46,13 +47,10 @@ const riskLabel: Record<string, string> = {
 
 function Metric({ label, value, detail }: { label: string; value: string | number; detail: string }) {
   return (
-    <Card>
-      <div style={{ display: 'grid', gap: 'var(--helix-spacing-2xs)' }}>
-        <span style={{ color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{label}</span>
-        <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
-        <span style={{ color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{detail}</span>
-      </div>
-    </Card>
+    <StatCard label={label}>
+      <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
+      <span style={{ color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{detail}</span>
+    </StatCard>
   );
 }
 

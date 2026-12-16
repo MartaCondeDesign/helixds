@@ -5,7 +5,8 @@ import { Badge, Card, Chart, Input, Menu, SegmentedControl, Select, Table as Dat
 import report from '../../../quality/accessibility.json';
 import rawHistory from '../../../quality/accessibility-history.json';
 import { StoryHeader } from './_shared/StoryHeader';
-import { TableCard } from './_shared/TableCard';
+import { StatCard } from './_shared/StatCard';
+import { CardTitle, TableCard } from './_shared/TableCard';
 import { DAYS, shortDate } from './_shared/metrics-data';
 
 // Data from `pnpm a11y` (scripts/a11y.ts): every accessibility check, run on every component in code — Figma
@@ -149,22 +150,25 @@ function ByDay() {
       .map(ch => ({ name, check: ch, before: (prev.components[name]?.checks[ch.id] ?? 'pending') as Status, after: c.checks[ch.id] as Status })));
   const added = !day || !prev ? [] : Object.keys(day.components).filter(n => !prev.components[n]);
   return (
-    <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-      <h2 style={{ margin: 0, fontSize: 'var(--helix-textStyle-heading-l-bold-fontSize)' }}>By day</h2>
-      <span style={muted}>Each run of <code style={mono}>pnpm a11y</code> saves that day’s results (the last run of the day). Pick a day to see it and what changed since the previous test.</span>
-      <div style={{ maxWidth: 360 }}>
-        <Select label="Day" options={[...historyDays].reverse().map(d => ({ value: d.date, label: longDate(d.date), labelEnd: `${d.score ?? '—'}/100` }))} value={date} onChange={setDate} />
-      </div>
+    // Same shape as every other section (owner 2026-12-16): a Card with its name in the header and the day picker
+    // on the title's row; the day's numbers inside it; what changed, in its own TableCard under it.
+    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
+      <Card header={<CardTitle title="By day" actions={
+        <Select label="Day" hideLabel options={[...historyDays].reverse().map(d => ({ value: d.date, label: longDate(d.date), labelEnd: `${d.score ?? '—'}/100` }))} value={date} onChange={setDate} />} />}>
+        <div style={{ display: 'grid', gap: 'var(--helix-spacing-m)' }}>
+          <span style={muted}>Each run of <code style={mono}>pnpm a11y</code> saves that day’s results (the last run of the day). Pick a day to see it and what changed since the previous test.</span>
       {!day ? <span style={muted}>No runs recorded yet.</span> : (
-        <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
             <Card header="Score that day"><strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{day.score ?? '—'} / 100</strong>
               {prev ? <div style={muted}>{day.score === prev.score ? 'Same as' : (day.score ?? 0) > (prev.score ?? 0) ? `Up ${(day.score ?? 0) - (prev.score ?? 0)} from` : `Down ${(prev.score ?? 0) - (day.score ?? 0)} from`} {longDate(prev.date)}</div> : null}
             </Card>
             <Card header="Meet every check"><strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{day.meetsMinimum} / {Object.keys(day.components).length}</strong><div style={muted}>components</div></Card>
-            <Card header="Tested"><strong>{fmt(day.generatedAt)}</strong><div style={muted}>Helix version {day.commit}</div></Card>
+            <Card header="Tested"><strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{fmt(day.generatedAt)}</strong><div style={muted}>Helix version {day.commit}</div></Card>
           </div>
-          {!prev ? <span style={muted}>This is the first recorded day — nothing to compare with yet.</span>
+      )}
+        </div>
+      </Card>
+      {day && (!prev ? <span style={muted}>This is the first recorded day — nothing to compare with yet.</span>
             : !changes.length && !added.length ? <span style={muted}>Nothing changed since {longDate(prev.date)}.</span> : (
               <TableCard title={`What changed since ${longDate(prev.date)}`}>
               <DataTable>
@@ -191,10 +195,8 @@ function ByDay() {
                 </TableBody>
               </DataTable>
               </TableCard>
-            )}
-        </>
-      )}
-    </section>
+            ))}
+    </div>
   );
 }
 
@@ -210,30 +212,22 @@ function AccessibilityTable() {
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Card header="Accessibility score">
-          <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
-            <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{report.score ?? '—'} / 100</strong>
-            <span style={muted}>Average of the component scores below — each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds the Health Score.</span>
-          </div>
-        </Card>
-        <Card header="Automatic checks">
-          <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
-            <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{allPass.length} / {names.length} components</strong>
-            <span style={muted}>pass every automatic check that applies to them · {failing} failing result{failing === 1 ? '' : 's'}</span>
-          </div>
-        </Card>
-        <Card header="Human review">
-          <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
-            <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{summary.find(s => s.id === 'human')!.pass} / {names.length}</strong>
-            <span style={muted}>reviewed by a person with a real screen reader. Record one with <code style={mono}>pnpm a11y:review</code>.</span>
-          </div>
-        </Card>
-        <Card header="Last run">
-          <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)' }}>
-            <strong>{fmt(report.generatedAt)}</strong>
-            <span style={muted}>Helix version {report.commit}. Each check below shows when it last ran.</span>
-          </div>
-        </Card>
+        <StatCard label="Accessibility score">
+          <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{report.score ?? '—'} / 100</strong>
+          <span style={muted}>Average of the component scores below — each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds the Health Score.</span>
+        </StatCard>
+        <StatCard label="Automatic checks">
+          <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{allPass.length} / {names.length} components</strong>
+          <span style={muted}>pass every automatic check that applies to them · {failing} failing result{failing === 1 ? '' : 's'}</span>
+        </StatCard>
+        <StatCard label="Human review">
+          <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{summary.find(s => s.id === 'human')!.pass} / {names.length}</strong>
+          <span style={muted}>reviewed by a person with a real screen reader. Record one with <code style={mono}>pnpm a11y:review</code>.</span>
+        </StatCard>
+        <StatCard label="Last run">
+          <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{fmt(report.generatedAt)}</strong>
+          <span style={muted}>Helix version {report.commit}. Each check below shows when it last ran.</span>
+        </StatCard>
       </div>
 
       <TableCard title="The checks">

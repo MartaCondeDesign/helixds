@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles (latest commit)
+- 2026-12-16 — Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card (latest commit)
+- 2026-12-16 — Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles ([`c759172`](https://github.com/MartaCondeDesign/helixds/commit/c759172))
 - 2026-12-16 — Health: metric switch beside Over time, Day/Month/Year on the right ([`f555cf3`](https://github.com/MartaCondeDesign/helixds/commit/f555cf3))
 - 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helixds/commit/e913056))
   - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes

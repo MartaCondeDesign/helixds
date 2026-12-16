@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ReactNode } from 'react';
 import { Accordion, Badge, Card, Chart, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
 import report from '../../../quality/ai-readiness.json';
 import history from '../../../quality/ai-readiness-history.json';
 import { StoryHeader } from './_shared/StoryHeader';
 import { TableCard } from './_shared/TableCard';
+import { shortDate } from './_shared/metrics-data';
 
 // Data from `pnpm readiness` (scripts/ai-readiness.ts). Every number on this page carries how it's computed,
 // its evidence and the command that recomputes it — so it can be checked, not just believed.
@@ -33,9 +35,9 @@ function Evidence({ check }: { check: Check }) {
   );
 }
 
-function ChecksTable({ title, checks }: { title: string; checks: Check[] }) {
+function ChecksTable({ title, description, checks }: { title: string; description?: ReactNode; checks: Check[] }) {
   return (
-    <TableCard title={title} columns={['20%', '14%', 'auto']}>
+    <TableCard title={title} description={description} columns={['20%', '14%', 'auto']}>
     <Table>
       <TableHead>
         <TableRow>
@@ -60,6 +62,8 @@ function ChecksTable({ title, checks }: { title: string; checks: Check[] }) {
 
 function AIReadinessPage() {
   const points = history as Point[];
+  // One point per day (its last run), labelled like every other Metrics chart: "9 Oct", not "2026-10-09 cf9bb48".
+  const byDay = [...new Map(points.map(p => [p.date.slice(0, 10), { ...p, date: p.date.slice(0, 10) }])).values()];
   const used = report.used;
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
@@ -96,34 +100,32 @@ function AIReadinessPage() {
         </Card>
       </div>
 
-      <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        <ChecksTable title="Can an agent read Helix?" checks={report.readable.checks as Check[]} />
-      </section>
+      <ChecksTable title="Can an agent read Helix?" checks={report.readable.checks as Check[]} />
 
-      <section style={{ display: 'grid', gap: 'var(--helix-spacing-s)' }}>
-        {!used.enough ? (
-          <Card>
-            <span style={muted}>
-              Not enough data to rate: {used.coverageNote}. Tasks answered: {used.tasksCovered.join(', ') || 'none'}.
-              Run the screen tasks, e.g. <code style={mono}>pnpm eval:ladder --prompt screen-delete-account,screen-signup-errors,screen-notification-settings,screen-save-feedback,screen-team-members --levels no-context,mcp --runs 1 --yes</code>, then <code style={mono}>pnpm eval:judge</code> and <code style={mono}>pnpm readiness</code>.
-            </span>
-          </Card>
-        ) : null}
-        <ChecksTable title="Do agents use it well?" checks={used.checks as Check[]} />
-      </section>
+      {/* The "not enough data" note belongs to this table: it says why its scores are empty (owner 2026-12-16). */}
+      <ChecksTable
+        title="Do agents use it well?"
+        description={used.enough ? undefined : <>
+          Not enough data to rate yet: {used.coverageNote}. Tasks answered: {used.tasksCovered.join(', ') || 'none'}.
+          Run the screen tasks, e.g. <code style={mono}>pnpm eval:ladder --prompt screen-delete-account,screen-signup-errors,screen-notification-settings,screen-save-feedback,screen-team-members --levels no-context,mcp --runs 1 --yes</code>, then <code style={mono}>pnpm eval:judge</code> and <code style={mono}>pnpm readiness</code>.
+        </>}
+        checks={used.checks as Check[]}
+      />
 
-      {points.length > 1 ? (
-        <Chart
-          variant="line"
-          label="AI Readability over time"
-          description="One point per commit where pnpm readiness ran. Gaps mean that part wasn't rated."
-          categories={points.map(p => `${p.date} ${p.commit}`)}
-          series={[
-            { name: 'Readable', data: points.map(p => p.readable) },
-            { name: 'Used well', data: points.map(p => p.used) },
-            { name: 'Overall', data: points.map(p => p.score) },
-          ]}
-        />
+      {byDay.length > 1 ? (
+        <Card header="AI Readability by day">
+          <Chart
+            variant="line"
+            label="AI Readability by day"
+            description="Each day's last run of pnpm readiness. Gaps mean that part wasn't rated."
+            categories={byDay.map(p => shortDate(p.date))}
+            series={[
+              { name: 'Readable', data: byDay.map(p => p.readable) },
+              { name: 'Used well', data: byDay.map(p => p.used) },
+              { name: 'Overall', data: byDay.map(p => p.score) },
+            ]}
+          />
+        </Card>
       ) : null}
     </div>
   );

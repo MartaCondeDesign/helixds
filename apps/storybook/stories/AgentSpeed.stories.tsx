@@ -4,6 +4,7 @@ import { Badge, Card, Chart, Table, TableCell, TableHead, TableHeaderCell } from
 import timelineHtml from '../../../quality/agent-timeline.html?raw';
 import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
+import { StatCard } from './_shared/StatCard';
 import { minSec } from './_shared/metrics-data';
 import { TableCard } from './_shared/TableCard';
 
@@ -34,13 +35,10 @@ const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(-
 
 function Metric({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <Card>
-      <div style={{ display: 'grid', gap: 'var(--helix-spacing-2xs)' }}>
-        <span style={{ color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{label}</span>
-        <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
-        <span style={small}>{detail}</span>
-      </div>
-    </Card>
+    <StatCard label={label}>
+      <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
+      <span style={small}>{detail}</span>
+    </StatCard>
   );
 }
 

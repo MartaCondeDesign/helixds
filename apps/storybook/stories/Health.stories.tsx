@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState, type ReactNode } from 'react';
 import { Badge, Card, Chart, SegmentedControl, Table as DataTable, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
+import { StatCard } from './_shared/StatCard';
 import { CardTitle, TableCard } from './_shared/TableCard';
 import {
   COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
@@ -31,16 +32,14 @@ function Trend({ metric, time = false }: { metric: TrendKey; time?: boolean }) {
   return <Badge size="xs" variant={good ? 'success' : 'danger'} label={`${word} ${shown} on ${shortDate(date)}`} />;
 }
 
-// Every card has its name in the Card header, so "Health Score", "Accessibility"… and "UI Kit" share one typography.
+// A metric's small card (StatCard): its name bold in the Card header, like every card on these pages.
 function MetricCard({ label, value, detail, trend }: { label: string; value: string; detail: string; trend: ReactNode }) {
   return (
-    <Card header={label}>
-      <div style={{ display: 'grid', gap: 'var(--helix-spacing-2xs)', justifyItems: 'start' }}>
-        <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
-        <span style={small}>{detail}</span>
-        {trend}
-      </div>
-    </Card>
+    <StatCard label={label}>
+      <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
+      <span style={small}>{detail}</span>
+      {trend}
+    </StatCard>
   );
 }
 
