@@ -108,15 +108,24 @@ export const MyStory: Story = {
 just token content, with any explanation buried in `parameters.docs.description.story` (only visible in
 the separate "Docs" tab, never in "Canvas" view, which is what most people actually look at first).
 
+## No dashes in any text Storybook shows
+
+**Never write an em dash (—) or an en dash (–) as a separator** in text Storybook shows (owner 2026-12-16): a story
+title or description, a StoryHeader, a card or table title, a chart label, a `.doc.ts` purpose/a11y/variant line, a
+`.types.ts` JSDoc (the props table). Write a colon, a comma or parentheses instead: "from 8 automatic criteria (real
+checks in a browser) plus Figma", "Eval results by context level: 9 Oct". Hyphens inside names stay (ADR-018,
+pre-commit, 0-100); a lone "—" as an empty cell ("no value") is fine. `pnpm verify:no-dashes` (pre-commit) refuses a
+commit that adds one. Code comments aren't shown, so they're not checked.
+
 ## Every table goes through `TableCard`
 
 **Every table on a Storybook page (Metrics, Status, Usage, Accessibility…) is wrapped in `TableCard`**
 (`stories/_shared/TableCard.tsx`, owner 2026-12-16): a bordered Helix Card, the table's title in the Card header, the table
 edge to edge inside it, and its first and last column lined up with that title. A picker or a period switch goes in
-`actions` (same row as the title, right-aligned, wrapping under it on a narrow page — `CardTitle` does the same for a
+`actions` (same row as the title, right-aligned, wrapping under it on a narrow page; `CardTitle` does the same for a
 chart Card). Never a bare `<Table>`/`<table>` under an `<h2>`, and never a label like Scored/Report stacked under a cell's
 text: it gets its own column. A wide table passes `scroll`. Titles of these pages read "Status Overview", "Accessibility
-Table" — the words with a space, never a dash ("Status — overview").
+Table": the words with a space, never a dash ("Status - overview").
 
 ## Every story has Controls
 

@@ -42,7 +42,7 @@ const meta: Meta<typeof Button> = {
     size: {
       control: 'select',
       options: ['s', 'm', 'l'],
-      description: "Physical size: s → 24px, m → 32px (default — use unless there's a specific reason to deviate), l → 40px.",
+      description: "Physical size: s → 24px, m → 32px (default, use unless there's a specific reason to deviate), l → 40px.",
     },
     isLoading: {
       control: 'boolean',
@@ -62,7 +62,7 @@ const meta: Meta<typeof Button> = {
         IconSearch:   IconSearch,
         IconDownload: IconDownload,
       },
-      description: 'Leading icon — pass the icon component by reference. Select an icon or "none".',
+      description: 'Leading icon: pass the icon component by reference. Select an icon or "none".',
     },
     iconEnd: {
       control: 'select',
@@ -72,7 +72,7 @@ const meta: Meta<typeof Button> = {
         IconArrowRight: IconArrowRight,
         IconSend:       IconSend,
       },
-      description: 'Trailing icon — same reference convention as icon. Select an icon or "none".',
+      description: 'Trailing icon: same reference convention as icon. Select an icon or "none".',
     },
   },
 };
@@ -114,7 +114,7 @@ export const Loading: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`isLoading` shows a spinner and sets `aria-busy="true"` — each variant keeps its own color, it never grays out.',
+        story: '`isLoading` shows a spinner and sets `aria-busy="true"`: each variant keeps its own color, it never grays out.',
       },
     },
   },
@@ -134,7 +134,7 @@ export const Disabled: Story = {
   ),
   parameters: {
     docs: {
-      description: { story: 'A solid gray disabled state via dedicated disabled tokens — not opacity.' },
+      description: { story: 'A solid gray disabled state via dedicated disabled tokens: not opacity.' },
     },
   },
 };

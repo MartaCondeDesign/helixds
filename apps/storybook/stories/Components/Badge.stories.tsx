@@ -50,7 +50,7 @@ export const AllVariants: Story = {
   ),
   parameters: {
     docs: {
-      description: { story: 'All variants — size and icon apply to every badge. Each must communicate its meaning through the label text, not color alone.' },
+      description: { story: 'All variants: size and icon apply to every badge. Each must communicate its meaning through the label text, not color alone.' },
     },
   },
 };
@@ -67,7 +67,7 @@ export const WithIcons: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Leading icon at 10px — size applies to every badge. Icon is `aria-hidden` — label still required.' } },
+    docs: { description: { story: 'Leading icon at 10px: size applies to every badge. Icon is `aria-hidden`: label still required.' } },
   },
 };
 

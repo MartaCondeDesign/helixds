@@ -105,7 +105,7 @@ const renderShell = (width?: number): Story['render'] => (args) => (
 export const Default: Story = {
   render: renderShell(),
   parameters: {
-    docs: { description: { story: 'The full page shell — SideNav + TopBar + scrollable main content, no hand-rolled display:flex anywhere.' } },
+    docs: { description: { story: 'The full page shell: SideNav + TopBar + scrollable main content, no hand-rolled display:flex anywhere.' } },
   },
 };
 

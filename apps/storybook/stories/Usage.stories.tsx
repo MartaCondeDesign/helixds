@@ -36,9 +36,9 @@ const categoryOf = new Map(rows.map(r => [r.name, r.category]));
 const STATUS_VARIANT: Record<string, BadgeVariant> = { stable: 'success', beta: 'warning', draft: 'neutral', deprecated: 'danger' };
 
 const LEGEND: { term: string; description: string }[] = [
-  { term: 'Uses', description: 'Nested instances — other components its own code renders (×N times) or imports without rendering (code: a context or helper) — and Slots: what a prop of it takes as content (from the contract’s figma.childProps).' },
+  { term: 'Uses', description: 'Nested instances (other components its own code renders (×N times) or imports without rendering (code: a context or helper)) and Slots: what a prop of it takes as content (from the contract’s figma.childProps).' },
   { term: 'Used by', description: 'The other side: the components whose code renders this one or take it in a slot.' },
-  { term: 'In examples', description: 'Other components’ stories that show it — documentation, not a real use, so it isn’t counted in Uses or Used by.' },
+  { term: 'In examples', description: 'Other components’ stories that show it: documentation, not a real use, so it isn’t counted in Uses or Used by.' },
   { term: 'Compositions', description: 'Pages and Patterns stories that compose it.' },
   { term: 'Impact', description: 'Every component a change to this one reaches: Used by, directly and indirectly (through another component). A stable one drops to beta until re-verified (ADR-018).' },
 ];
@@ -131,7 +131,7 @@ export const Table: Story = {
       <div>
         <StoryHeader
           title="Usage"
-          description={`What each of the ${rows.length} components uses and what it is used by — read from the code, the contracts and the stories by pnpm docs:manifest (contracts/manifest.json), nothing here is hand-written. Before changing a component, check its Impact: those are the components the change reaches.`}
+          description={`What each of the ${rows.length} components uses and what it is used by: read from the code, the contracts and the stories by pnpm docs:manifest (contracts/manifest.json), nothing here is hand-written. Before changing a component, check its Impact: those are the components the change reaches.`}
         />
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-2xs)', marginBottom: 'var(--helix-spacing-l)' }}>
@@ -219,9 +219,9 @@ const LINE_COLOR = 'var(--helix-color-icon-neutral-light)';
 // subcomponent, a composition or an indirect user is rendered by code, so its line is an instance line.
 type Relation = 'instance' | 'slot' | 'example';
 const EDGE: Record<Relation, { label: string; dash?: string; description: string }> = {
-  instance: { label: 'Instance', description: 'rendered by code (or imported) — nested, as a part, in a composition, or through another component' },
+  instance: { label: 'Instance', description: 'rendered by code (or imported): nested, as a part, in a composition, or through another component' },
   slot:     { label: 'Slot',     dash: '8 5', description: 'a prop takes it as content (figma.childProps)' },
-  example:  { label: 'Example',  dash: '0.1 5', description: 'only shown in a story — doesn’t count as a use' },
+  example:  { label: 'Example',  dash: '0.1 5', description: 'only shown in a story: doesn’t count as a use' },
 };
 const relationOf = (kind: EdgeKind): Relation => kind === 'slot' ? 'slot' : kind === 'example' ? 'example' : 'instance';
 
@@ -457,7 +457,7 @@ function DependencyGraph({ initial }: { initial: string }) {
 
         <Column heading="Uses" groups={left} align="start" onPick={setName} refFor={refFor} emptyText="Doesn’t use any other component." />
 
-        <div ref={card} role="group" aria-label={`${r.name} — component`} style={{
+        <div ref={card} role="group" aria-label={`${r.name}: component`} style={{
           position: 'relative',
           padding: 'var(--helix-spacing-m)',
           border: '1px solid var(--helix-color-border-neutral)',
@@ -503,14 +503,14 @@ function DependencyGraph({ initial }: { initial: string }) {
         fontSize: 13,
         lineHeight: 1.5,
       }}>
-        <div style={LEGEND_HEADING_STYLE}>What it is — the chip’s background</div>
+        <div style={LEGEND_HEADING_STYLE}>What it is: the chip’s background</div>
         {(Object.keys(NODE_TYPE) as NodeType[]).flatMap(type => [
           <dt key={`${type}-t`} style={LEGEND_TERM_STYLE}>
             <span style={{ ...CHIP_STYLE, background: NODE_TYPE[type].color, borderColor: NODE_TYPE[type].color }}>{NODE_TYPE[type].label}</span>
           </dt>,
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
-        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-l)' }}>How it’s related — the line</div>
+        <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-l)' }}>How it’s related: the line</div>
         {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
             <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
@@ -534,7 +534,7 @@ export const Graph: Story = {
     <div>
       <StoryHeader
         title="Usage Graph"
-        description="One component at a time: what it uses to the left, what it is used by to the right. Search or pick a component, or click one in the graph to move to it — same data as the table, from contracts/manifest.json."
+        description="One component at a time: what it uses to the left, what it is used by to the right. Search or pick a component, or click one in the graph to move to it: same data as the table, from contracts/manifest.json."
       />
       <DependencyGraph initial={component as string} />
     </div>

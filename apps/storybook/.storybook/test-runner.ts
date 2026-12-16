@@ -70,7 +70,7 @@ const config: TestRunnerConfig = {
       const dead = await checkControls(page, context.id);
       if (dead.length) {
         throw new Error(
-          `${context.title} › ${context.name}: ${dead.map(d => `\`${d.arg}\``).join(', ')} ${dead.length > 1 ? 'controls change' : 'control changes'} nothing on the canvas — ` +
+          `${context.title} › ${context.name}: ${dead.map(d => `\`${d.arg}\``).join(', ')} ${dead.length > 1 ? 'controls change' : 'control changes'} nothing on the canvas: ` +
           'the story\'s render drops ' + (dead.length > 1 ? 'those args' : 'that arg') + '. Fix it without asking: apply the shared args to every instance, ' +
           'or turn off only the controls the story fixes per instance (`argTypes: { x: { control: false } }`). See apps/storybook/CLAUDE.md → "Every story has Controls".',
         );

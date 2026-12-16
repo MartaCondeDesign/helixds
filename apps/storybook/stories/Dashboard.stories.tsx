@@ -390,7 +390,7 @@ export const TeamDashboard: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Full admin dashboard, built from Helix DS components — AppShell, SideNav, NavItem, TopBar, PageHeader, Card (KPI row uses the StatCard pattern, see .ai/maps/patterns/stat-card.md), Avatar, Table, Badge, Button, IconButton, Input, Select, Icon, FAB. Table rows drag-reorder via Motion Reorder (ADR-007); the FAB speed-dial uses Motion springs.',
+        story: 'Full admin dashboard, built from Helix DS components: AppShell, SideNav, NavItem, TopBar, PageHeader, Card (KPI row uses the StatCard pattern, see .ai/maps/patterns/stat-card.md), Avatar, Table, Badge, Button, IconButton, Input, Select, Icon, FAB. Table rows drag-reorder via Motion Reorder (ADR-007); the FAB speed-dial uses Motion springs.',
       },
     },
   },

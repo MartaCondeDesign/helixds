@@ -162,7 +162,7 @@ function IconBrowser() {
       </div>
 
       <p style={{ margin: '0 0 var(--helix-spacing-m)', fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>
-        Curated set from <strong>@tabler/icons-react v3</strong> — 5 000+ icons total at{' '}
+        Curated set from <strong>@tabler/icons-react v3</strong> : 5 000+ icons total at{' '}
         <strong>tabler.io/icons</strong>. Click any icon to copy its import name.
       </p>
 
@@ -215,7 +215,7 @@ export const Browse: Story = {
     docs: {
       description: {
         story: `
-**@tabler/icons-react** — curated set of the most-used icons. Click to copy the import name.
+**@tabler/icons-react**: curated set of the most-used icons. Click to copy the import name.
 
 \`\`\`tsx
 import { Icon } from '@helixds/react';

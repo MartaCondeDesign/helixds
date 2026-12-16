@@ -168,7 +168,7 @@ function ByDay() {
       )}
         </div>
       </Card>
-      {day && (!prev ? <span style={muted}>This is the first recorded day — nothing to compare with yet.</span>
+      {day && (!prev ? <span style={muted}>This is the first recorded day: nothing to compare with yet.</span>
             : !changes.length && !added.length ? <span style={muted}>Nothing changed since {longDate(prev.date)}.</span> : (
               <TableCard title={`What changed since ${longDate(prev.date)}`}>
               <DataTable>
@@ -214,7 +214,7 @@ function AccessibilityTable() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
         <StatCard label="Accessibility score">
           <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{report.score ?? '—'} / 100</strong>
-          <span style={muted}>Average of the component scores below — each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds the Health Score.</span>
+          <span style={muted}>Average of the component scores below: each one the % of automatic checks that apply to it and pass (not run = not passed; reviews aren’t scored). Feeds the Health Score.</span>
         </StatCard>
         <StatCard label="Automatic checks">
           <strong style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{allPass.length} / {names.length} components</strong>
@@ -309,7 +309,7 @@ function AccessibilityGraph() {
         <Chart
           variant="bar"
           label="Pass rate per accessibility check"
-          description="Per check, the share of components that pass, among those it applies to and has run on. Doesn't-apply and pending results aren't counted as passes — the Table story shows them."
+          description="Per check, the share of components that pass, among those it applies to and has run on. Doesn't-apply and pending results aren't counted as passes: the Table story shows them."
           categories={rated.map(c => c.label)}
           series={[{ name: 'Components passing (%)', data: rated.map(c => rate(summary.find(s => s.id === c.id)!)) }]}
         />

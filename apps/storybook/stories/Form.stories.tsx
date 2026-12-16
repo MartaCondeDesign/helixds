@@ -26,9 +26,9 @@ type Story = StoryObj;
 
 const TEAM_SIZES = [
   { value: 'solo',   label: 'Just me' },
-  { value: '2-10',   label: '2–10 people' },
-  { value: '11-50',  label: '11–50 people' },
-  { value: '51-200', label: '51–200 people' },
+  { value: '2-10',   label: '2-10 people' },
+  { value: '11-50',  label: '11-50 people' },
+  { value: '51-200', label: '51-200 people' },
   { value: '200+',   label: 'More than 200' },
 ];
 
@@ -179,7 +179,7 @@ function WorkspacePage() {
             "We cut design-to-code time in half. The AI context alone is worth the switch."
           </p>
           <footer style={{ color: 'var(--helix-primitive-color-gray-300)', fontSize: 13 }}>
-            Sara M. — Lead Designer, Lumino
+            Sara M.: Lead Designer, Lumino
           </footer>
         </blockquote>
       </div>

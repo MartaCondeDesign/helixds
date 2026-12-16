@@ -28,12 +28,12 @@ function CodeToFigma() {
   try { primary = (useOf('story', ['story']) as { story: { argTypes?: Record<string, ArgType> } }).story.argTypes; } catch { primary = undefined; }
   const argTypes = primary ?? ((meta.preparedMeta as { argTypes?: Record<string, ArgType> }).argTypes ?? {});
   const shown = Object.entries(argTypes).filter(([, a]) => !a?.table?.disable).map(([k]) => k);
-  const missing = (prop: string): FigmaConv => ({ figma: null, codeOnly: true, rule: 'missing', why: `not in contracts/components/${name}.json — add it there so it converts (pnpm docs:figma-map)` });
+  const missing = (prop: string): FigmaConv => ({ figma: null, codeOnly: true, rule: 'missing', why: `not in contracts/components/${name}.json: add it there so it converts (pnpm docs:figma-map)` });
   const props = Object.fromEntries(shown.map(k => [k, conv[k] ?? missing(k)]));
   return (
     <>
       <h3 id="code-to-figma">Code → Figma</h3>
-      <p style={{ fontSize: 14 }}>How each prop reaches Figma: 🎨 the Figma property it becomes — on the component itself, or on the nested child component that holds it — or 👾 code only: no design property, and why. Generated from <code>contracts/figma-conversion.json</code> by <code>pnpm docs:figma-map</code>.</p>
+      <p style={{ fontSize: 14 }}>How each prop reaches Figma: 🎨 the Figma property it becomes (on the component itself, or on the nested child component that holds it) or 👾 code only: no design property, and why. Generated from <code>contracts/figma-conversion.json</code> by <code>pnpm docs:figma-map</code>.</p>
       <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
         <thead>
           <tr>{['Prop', 'Figma', 'Why'].map(h => <th key={h} style={{ ...cell, borderTop: 'none', fontWeight: 700 }}>{h}</th>)}</tr>

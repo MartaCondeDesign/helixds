@@ -47,7 +47,7 @@ export const AllTypes: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'Default (interactive) and Checked — no indeterminate state, radios are mutually exclusive, not partial.' } },
+    docs: { description: { story: 'Default (interactive) and Checked: no indeterminate state, radios are mutually exclusive, not partial.' } },
   },
 };
 
@@ -121,7 +121,7 @@ export const Group: Story = {
     );
   },
   parameters: {
-    docs: { description: { story: 'Standalone RadioButtons sharing one `name` — native mutual exclusivity, same as RadioGroup\'s own options, without the fieldset wrapper.' } },
+    docs: { description: { story: 'Standalone RadioButtons sharing one `name`: native mutual exclusivity, same as RadioGroup\'s own options, without the fieldset wrapper.' } },
   },
 };
 

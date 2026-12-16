@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/MultiSelect.json',
   a11y: [
     'The `label` prop is required. The combobox button owns focus and announces the selection ("2 selected: …").',
-    'Same select-only combobox model as Select (the Menu contract), with the Menu listbox in `multiple` mode (`aria-multiselectable`) — the MultiSelect contract.',
+    'Same select-only combobox model as Select (the Menu contract), with the Menu listbox in `multiple` mode (`aria-multiselectable`): the MultiSelect contract.',
     'Enter/Space toggle the highlighted option and keep the menu open; Backspace (menu closed) removes the last chip; each chip\'s × is focusable and removes that value.',
   ],
   variants: [],
@@ -23,12 +23,12 @@ export const doc: ComponentDoc = {
     { part: 'multi-select-placeholder', label: 'Placeholder text', token: '--helix-select-text-placeholder', kind: 'color' },
     { part: 'multi-select-field', label: 'gap (chips)', token: '--helix-spacing-2xs', kind: 'space', axis: 'horizontal', meta: '4px between chips' },
     { part: 'multi-select-field', label: 'gap (rows)', token: '--helix-spacing-2xs', kind: 'space', axis: 'vertical', meta: '4px between wrapped rows' },
-    { part: 'multi-select-root', label: 'gap', token: '--helix-select-gap', kind: 'space', axis: 'vertical', meta: '8px, label↔field and field↔description/error — form-field-spacing pattern' },
+    { part: 'multi-select-root', label: 'gap', token: '--helix-select-gap', kind: 'space', axis: 'vertical', meta: '8px, label↔field and field↔description/error: form-field-spacing pattern' },
   ],
   features: [
-    'Select\'s field — same tokens, 32px minimum height, chevron, label/description/error and form participation',
+    'Select\'s field: same tokens, 32px minimum height, chevron, label/description/error and form participation',
     'Selected values as dismissible Chips (size s, 24px) inside the field, 4px from its outer edge; the field grows downward when they wrap',
-    'Menu in multiple mode — picking an option toggles it without closing the menu',
+    'Menu in multiple mode: picking an option toggles it without closing the menu',
     'Backspace removes the last chip; each chip\'s × removes its value',
   ],
   examples: [

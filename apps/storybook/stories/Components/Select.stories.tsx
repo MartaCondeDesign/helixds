@@ -104,7 +104,7 @@ export const WithLabelEnd: Story = {
     await expect(option.querySelector('[data-helix-part="menu-item-label-end"]')).not.toBeNull();
   },
   parameters: {
-    docs: { description: { story: 'Each option can carry a `labelEnd` — a value, count or percentage on its end edge. The trigger shows only the label.' } },
+    docs: { description: { story: 'Each option can carry a `labelEnd`: a value, count or percentage on its end edge. The trigger shows only the label.' } },
   },
 };
 
@@ -156,7 +156,7 @@ export const MinimumWidth: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Width rule: the trigger has no minimum and hugs its content, but the menu does — word options ("PM", "QA") open a menu at least 150px wide; an all-numeric list (1, 2, 1000, 2000) has no minimum. Shown with the word menu open.',
+        story: 'Width rule: the trigger has no minimum and hugs its content, but the menu does, word options ("PM", "QA") open a menu at least 150px wide; an all-numeric list (1, 2, 1000, 2000) has no minimum. Shown with the word menu open.',
       },
     },
   },
@@ -165,7 +165,7 @@ export const MinimumWidth: Story = {
 export const Required: Story = {
   args: { required: true },
   parameters: {
-    docs: { description: { story: '`required`: a value must be chosen before the form submits — adds the required indicator and `aria-required`.' } },
+    docs: { description: { story: '`required`: a value must be chosen before the form submits, adds the required indicator and `aria-required`.' } },
   },
 };
 
@@ -174,7 +174,7 @@ export const Open: Story = {
     await userEvent.click(within(canvasElement).getByRole('combobox', { name: /Role/ }));
   },
   parameters: {
-    docs: { description: { story: 'The open state — the popup listbox showing, `aria-expanded="true"` on the trigger.' } },
+    docs: { description: { story: 'The open state: the popup listbox showing, `aria-expanded="true"` on the trigger.' } },
   },
 };
 

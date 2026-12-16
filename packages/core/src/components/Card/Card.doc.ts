@@ -6,8 +6,8 @@ export const doc: ComponentDoc = {
   purpose: 'Groups related content in a visually distinct, flat surface.',
   contract: 'contracts/components/Card.json',
   a11y: [
-    'Card has no implicit landmark role — add one at the usage site only if the card represents a distinct region.',
-    'Never Card-wrap individual rows in a dense list — use Table or List/Item edge-to-edge instead.',
+    'Card has no implicit landmark role: add one at the usage site only if the card represents a distinct region.',
+    'Never Card-wrap individual rows in a dense list: use Table or List/Item edge-to-edge instead.',
   ],
   variants: [],
   sizes: [],
@@ -20,7 +20,7 @@ export const doc: ComponentDoc = {
     { part: 'card-body', label: 'padding.end', token: '--helix-card-padding', kind: 'space', paddingSides: ['end'] },
     { part: 'card-body', label: 'padding.bottom', token: '--helix-card-padding', kind: 'space', paddingSides: ['bottom'] },
     { part: 'card-body', label: 'padding.start', token: '--helix-card-padding', kind: 'space', paddingSides: ['start'] },
-    { part: 'card-body', label: 'padding.top', token: '--helix-card-padding', kind: 'space', paddingSides: ['top'], meta: 'Without a header only — after a header the body starts right below its 8px gap' },
+    { part: 'card-body', label: 'padding.top', token: '--helix-card-padding', kind: 'space', paddingSides: ['top'], meta: 'Without a header only: after a header the body starts right below its 8px gap' },
     { part: 'card-header', label: 'padding.top', token: '--helix-card-padding', kind: 'space', paddingSides: ['top'] },
     { part: 'card-header', label: 'padding.end', token: '--helix-card-padding', kind: 'space', paddingSides: ['end'] },
     { part: 'card-header', label: 'padding.start', token: '--helix-card-padding', kind: 'space', paddingSides: ['start'] },
@@ -35,8 +35,8 @@ export const doc: ComponentDoc = {
     { part: 'card-body', label: 'lineHeight', token: '--helix-textStyle-body-m-regular-lineHeight', kind: 'typography', meta: 'Body / m / Regular' },
   ],
   features: [
-    'header — optional title/actions row, 8px above the body, no divider',
-    "padding='none' — removes body padding for edge-to-edge content like a Table",
+    'header: optional title/actions row, 8px above the body, no divider',
+    "padding='none': removes body padding for edge-to-edge content like a Table",
   ],
   examples: [
     { label: 'Default', code: `<Card>Widget content</Card>` },

@@ -209,6 +209,8 @@ pnpm verify:archetypes      the family playbooks (.ai/maps/archetypes/*.md) agre
                             on the owner; --proposed lists them). No AI. Runs in pre-commit
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
+pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,
+                            .types.ts JSDoc); colon, comma or parentheses instead (owner 2026-12-16). Runs in pre-commit
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in

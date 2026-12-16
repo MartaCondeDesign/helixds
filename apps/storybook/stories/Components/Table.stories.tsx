@@ -22,7 +22,7 @@ const meta: Meta<typeof Table> = {
     dragReorder: {
       control: false,
       table: { disable: true }, // not a prop: the props table lists Table's props only — the pattern is in the DragReorder story
-      description: 'Not a Table prop. Rows can be composed with Motion\'s `Reorder.Group`/`Reorder.Item` (`as="tbody"`/`as="tr"`) for drag-to-reorder — see Pages/Team Dashboard for a live example and `.ai/maps/patterns/motion-effects.md` for the pattern.',
+      description: 'Not a Table prop. Rows can be composed with Motion\'s `Reorder.Group`/`Reorder.Item` (`as="tbody"`/`as="tr"`) for drag-to-reorder: see Pages/Team Dashboard for a live example and `.ai/maps/patterns/motion-effects.md` for the pattern.',
     },
     // The `as any` below is required, not a shortcut: TableProps has no `dragReorder` key (correctly —
     // it isn't a real prop), so Storybook's ArgTypes<TableProps> type rejects the object literal outright.
@@ -147,7 +147,7 @@ export const DragReorder: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Drag a row by its grip ⋮⋮ — or, without dragging, use its ⋯ menu (Move to top / up / down / to bottom), or the keyboard: Space on the grip picks the row up, ↑/↓ move it, Space drops, Escape cancels (WCAG 2.1.1 and 2.5.7). Focus stays on the moved row and the new position is announced. Not a Table prop — real rows composed with Motion\'s Reorder.Group/Reorder.Item (as="tbody"/as="tr"), see the "dragReorder" entry above and .ai/maps/patterns/motion-effects.md.',
+        story: 'Drag a row by its grip ⋮⋮: or, without dragging, use its ⋯ menu (Move to top / up / down / to bottom), or the keyboard: Space on the grip picks the row up, ↑/↓ move it, Space drops, Escape cancels (WCAG 2.1.1 and 2.5.7). Focus stays on the moved row and the new position is announced. Not a Table prop: real rows composed with Motion\'s Reorder.Group/Reorder.Item (as="tbody"/as="tr"), see the "dragReorder" entry above and .ai/maps/patterns/motion-effects.md.',
       },
     },
   },

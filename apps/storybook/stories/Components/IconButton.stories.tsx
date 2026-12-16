@@ -31,7 +31,7 @@ const meta: Meta<typeof IconButton> = {
     variant: {
       control: 'select',
       options: ['primary', 'secondary', 'ghost', 'danger'],
-      description: 'Visual style. `ghost` = no background/border (default — the common case for toolbar/row-action icons).',
+      description: 'Visual style. `ghost` = no background/border (default: the common case for toolbar/row-action icons).',
     },
     size: {
       control: 'select',
@@ -49,11 +49,11 @@ const meta: Meta<typeof IconButton> = {
         IconPencil:   IconPencil,
         IconSettings: IconSettings,
       },
-      description: 'The single icon — pass the icon component by reference.',
+      description: 'The single icon: pass the icon component by reference.',
     },
     label: {
       control: 'text',
-      description: 'Required accessible name — rendered as `aria-label`, since there is no visible text.',
+      description: 'Required accessible name: rendered as `aria-label`, since there is no visible text.',
     },
     isLoading: {
       control: 'boolean',

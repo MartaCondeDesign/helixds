@@ -30,7 +30,7 @@ const Modal = ({
   if (process.env.NODE_ENV !== 'production' && !showCloseButton && !hasFooter) {
     // eslint-disable-next-line no-console
     console.warn(
-      'Modal: showCloseButton is false and no footer action (primaryActionLabel/secondaryActionLabel/tertiaryActionLabel) was given — this modal has no visible way to dismiss it (Escape and closeOnBackdropClick still work, if enabled, but there is no on-screen affordance). Add at least one footer action or re-enable showCloseButton.',
+      'Modal: showCloseButton is false and no footer action (primaryActionLabel/secondaryActionLabel/tertiaryActionLabel) was given, this modal has no visible way to dismiss it (Escape and closeOnBackdropClick still work, if enabled, but there is no on-screen affordance). Add at least one footer action or re-enable showCloseButton.',
     );
   }
 

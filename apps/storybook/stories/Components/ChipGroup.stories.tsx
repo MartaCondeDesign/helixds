@@ -51,14 +51,14 @@ export const Wrapping: Story = {
   },
   decorators: [Story => <div style={{ maxWidth: 280 }}><Story /></div>],
   parameters: {
-    docs: { description: { story: 'When the chips don\'t fit on one line they wrap — rows sit 4px apart, same as the chips.' } },
+    docs: { description: { story: 'When the chips don\'t fit on one line they wrap: rows sit 4px apart, same as the chips.' } },
   },
 };
 
 export const Disabled: Story = {
   args: { disabled: true },
   parameters: {
-    docs: { description: { story: '`disabled` — every chip disabled.' } },
+    docs: { description: { story: '`disabled`: every chip disabled.' } },
   },
 };
 

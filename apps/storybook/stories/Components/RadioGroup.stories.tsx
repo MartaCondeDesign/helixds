@@ -13,8 +13,8 @@ const PLAN_OPTIONS = [
 
 const SIZE_OPTIONS = [
   { value: 'solo',  label: 'Just me' },
-  { value: 'small', label: '2–10 people' },
-  { value: 'mid',   label: '11–50 people' },
+  { value: 'small', label: '2-10 people' },
+  { value: 'mid',   label: '11-50 people' },
   { value: 'large', label: '50+ people' },
 ];
 

@@ -13,7 +13,7 @@ const meta: Meta = {
     layout: 'padded',
     docs: {
       description: {
-        story: 'Every commit on this branch, generated from `git log` — nothing here is hand-written.',
+        story: 'Every commit on this branch, generated from `git log`: nothing here is hand-written.',
       },
     },
   },
