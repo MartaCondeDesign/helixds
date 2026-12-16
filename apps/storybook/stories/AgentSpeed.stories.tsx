@@ -48,25 +48,25 @@ function AgentSpeedPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
-        title="Speed"
-        description="How long an AI agent takes to build a Helix component, measured from its own session. TTFW — time to first write — is the key number: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
+        title="AI Speed"
+        description="How fast an AI agent builds a Helix component, measured from its own session. AI Speed is the time to first write: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Metric label="TTFW — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
-        <Metric label="TTFW — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
+        <Metric label="AI Speed — last build" value={last ? mmss(last.ttfwSec) : '—'} detail={last ? `${last.name}, ${when(last.started)} · ${last.readsBeforeWrite} reads before the first write` : 'No build recorded yet'} />
+        <Metric label="AI Speed — median" value={orDash(median(code.map(b => b.ttfwSec)))} detail={`Over ${code.length} code builds${trend === null ? '' : ` · ${trend <= 0 ? '↓' : '↑'} ${mmss(Math.abs(trend))} since the first one`}`} />
         <Metric label="Build time — median" value={orDash(median(code.map(b => b.activeSec)))} detail="Agent time from the first prompt to the last file, code side" />
-        <Metric label="Figma TTFW — median" value={orDash(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
+        <Metric label="AI Speed in Figma — median" value={orDash(median(figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec])))} detail="In Figma the first write is the first call that changes the canvas" />
         <Metric label="Figma time — median" value={orDash(median(figma.map(b => b.activeSec)))} detail={`Over ${figma.length} Figma sessions (building or updating a component set)`} />
       </div>
 
-      <Card header="Time to first write, build after build">
+      <Card header="AI Speed, build after build">
         <Chart
           variant="line"
-          label="Time to first write per build (minutes)"
+          label="AI Speed per build (minutes)"
           description="Each point is one code build of a component, oldest first. Lower is better: the agent found what it needed sooner."
           categories={code.map(b => `${b.name} · ${when(b.started)}`)}
-          series={[{ name: 'TTFW (min)', data: code.map(b => minutes(b.ttfwSec)) }]}
+          series={[{ name: 'AI Speed (min)', data: code.map(b => minutes(b.ttfwSec)) }]}
         />
       </Card>
 
@@ -87,7 +87,7 @@ function AgentSpeedPage() {
               <TableHeaderCell>Component</TableHeaderCell>
               <TableHeaderCell>Where</TableHeaderCell>
               <TableHeaderCell>When</TableHeaderCell>
-              <TableHeaderCell>TTFW</TableHeaderCell>
+              <TableHeaderCell>AI Speed</TableHeaderCell>
               <TableHeaderCell>Agent time</TableHeaderCell>
               <TableHeaderCell>Reads before writing</TableHeaderCell>
               <TableHeaderCell>Writes</TableHeaderCell>
@@ -129,15 +129,15 @@ export default meta;
 type Story = StoryObj;
 
 // The report `pnpm eval:timeline` opens in the browser, as it is: one block per build in the style of Nathan Curtis's
-// session timing — reads as shaped markers, writes as W/F tags, checks as ✓/✗ pills. Written by `pnpm eval:speed`,
+// session timing — reads as colored, shaped markers, writes as W/F tags, checks as green ✓ / red ✗ pills. Written by `pnpm eval:speed`,
 // without the text of the person's prompts (their dashed line stays).
 function TimelineView() {
   const [height, setHeight] = useState(900);
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Speed — timeline"
-        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (TTFW), every write, check and Figma call. Black and white: each kind of read has its own shape, a passed check is an outlined pill and a failed one solid. Hover a marker for the file or command. Refresh with pnpm eval:speed."
+        title="AI Speed — timeline"
+        description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (AI Speed), every write, check and Figma call. Each kind of read has its own color and shape, a passed check is a green pill and a failed one red. Hover a marker for the file or command. Refresh with pnpm eval:speed."
       />
       <iframe
         title="Agent session timeline"

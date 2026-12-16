@@ -1,14 +1,10 @@
-// The health score, commit activity and agent eval sections that were the single Data/Metrics page, split
-// into Metrics/Health (Score, Activity) and Metrics/AI/Evals. Not a story file: the stories import these.
-import { useEffect, useMemo, useRef, useState } from 'react';
+// The agent eval sections of Metrics/AI/Evals. Not a story file: the story imports these.
+import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Card, Chart, IconButton, Input, SegmentedControl, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
 import rawSnapshot from '../../../../quality/dashboard.json';
-import history from '../../../../quality/history.json';
-import rawChangelog from '../../../../.ai/maps/changelog.json';
 import { IconCalendar, IconChartBar, IconChevronLeft, IconChevronRight, IconTable } from '@tabler/icons-react';
 import { StoryHeader } from './StoryHeader';
 
-type HistoryPoint = { date: string; score: number | null; evalPassRate?: number | null; tokens?: number; components?: Record<string, number>; figma?: Record<string, number> };
 
 // One row per context level (evals/ladder.json) — `pnpm quality snapshot` computes it from the eval runs.
 type LadderLevel = { variant: string; label: string; detail: string; answers: number; tasks: number; passRate: number | null; meanScore: number | null; tokensPerAnswer: number | null; totalTokens: number | null };
@@ -34,19 +30,6 @@ type DashboardSnapshot = {
 
 const snapshot = rawSnapshot as unknown as DashboardSnapshot;
 
-// What the health score averages — equal weight, each a 0–1 rate (scripts/quality-lib.ts → createHelixSnapshot).
-const HEALTH_SIGNALS: Array<{ key: string; label: string; measures: string; command: string }> = [
-  { key: 'componentReadiness', label: 'Component readiness', measures: 'Share of components that are stable: the 8 automatic criteria pass and they are aligned in Figma.', command: 'pnpm verify:stable' },
-  { key: 'figmaAlignment', label: 'Figma alignment', measures: 'Share of components in Figma and aligned with code (colors, sizes, typography, variables).', command: 'pnpm verify:stable · pnpm figma:audit' },
-  { key: 'agentReliability', label: 'Agent reliability', measures: 'Share of current eval answers that pass their task checklist.', command: 'pnpm eval:report' },
-  { key: 'ruleCompliance', label: 'Rule compliance', measures: 'Share of current eval answers free of each global mistake (doesn’t compile, invented props…), averaged over the rules.', command: 'pnpm eval:report' },
-  { key: 'governanceCoverage', label: 'Governance coverage', measures: 'Share of contracts with rationale, neverUseFor and governance boundaries.', command: 'pnpm verify:governance' },
-  { key: 'accessibility', label: 'Accessibility', measures: 'Average of the per-component accessibility scores: % of the automatic checks (contract, keys, focus return, keyboard, axe, contrast, focus visible, target size, reflow, screen reader) that apply and pass.', command: 'pnpm a11y' },
-];
-const metricHistory = history as HistoryPoint[];
-type Changelog = { commitCount: number; days: Array<{ date: string; commits: unknown[] }> };
-const changelog = rawChangelog as Changelog;
-
 const pct = (value: number | null) => value === null ? '—' : `${Math.round(value * 100)}%`;
 const fmtTokens = (n: number | null) => n === null ? '—' : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(Math.round(n));
 const riskLabel: Record<string, string> = {
@@ -59,9 +42,6 @@ const riskLabel: Record<string, string> = {
   'on-press': 'Usó onPress en vez de onClick',
   'raw-native-control': 'Control HTML nativo en vez de componente Helix',
 };
-const localDateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-// The annual view starts with 2024–2026 and grows by one calendar year thereafter.
-const HEALTH_HISTORY_START_YEAR = 2024;
 
 function Metric({ label, value, detail }: { label: string; value: string | number; detail: string }) {
   return (
@@ -72,136 +52,6 @@ function Metric({ label, value, detail }: { label: string; value: string | numbe
         <span style={{ color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>{detail}</span>
       </div>
     </Card>
-  );
-}
-
-export function CommitCalendar() {
-  const commitsByDate = new Map(changelog.days.map(day => [day.date, day.commits.length]));
-  const end = new Date(snapshot.generatedAt); end.setHours(0, 0, 0, 0);
-  const start = new Date(end); start.setDate(end.getDate() - 364);
-  const leadingDays = start.getDay();
-  const cells = Array.from({ length: leadingDays + 365 }, (_, index) => {
-    if (index < leadingDays) return null;
-    const date = new Date(start); date.setDate(start.getDate() + index - leadingDays);
-    const key = localDateKey(date);
-    return { key, commits: commitsByDate.get(key) ?? 0 };
-  });
-  const colorFor = (commits: number) => commits === 0 ? 'var(--helix-color-fill-surface-dark)'
-    : commits === 1 ? 'var(--helix-color-fill-primary-interactive-light-default)'
-      : commits === 2 ? 'var(--helix-color-fill-primary-interactive-light-hover)'
-        : commits < 5 ? 'var(--helix-color-fill-primary-interactive-default)'
-          : 'var(--helix-color-fill-primary-interactive-hover)';
-
-  return (
-    <Card header={`Commit activity · ${changelog.commitCount} commits total`}>
-      {/* [CUSTOM] GitHub-style contribution calendar; Helix has no calendar heatmap component. */}
-      <div aria-label="Commit activity during the last 365 days" style={{ display: 'grid', gridTemplateRows: 'repeat(7, 12px)', gridAutoFlow: 'column', gridAutoColumns: '12px', gap: 'var(--helix-spacing-3xs)', overflowX: 'auto', paddingBottom: 'var(--helix-spacing-2xs)' }}>
-        {cells.map((cell, index) => cell ? <span key={cell.key} aria-label={`${cell.commits} commits on ${cell.key}`} style={{ background: colorFor(cell.commits), borderRadius: 'var(--helix-radius-xs)' }} /> : <span key={`empty-${index}`} aria-hidden="true" />)}
-      </div>
-      <p style={{ margin: 'var(--helix-spacing-s) 0 0', color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>Last 365 days. Darker primary cells represent more commits made that day.</p>
-    </Card>
-  );
-}
-
-export function HealthScore() {
-  const [period, setPeriod] = useState('day');
-  const [detail, setDetail] = useState('components');
-  const recentMetricHistory = useMemo(() => {
-    const end = new Date(snapshot.generatedAt); end.setHours(0, 0, 0, 0);
-    const byDate = new Map(metricHistory.map(point => [point.date, point]));
-    return Array.from({ length: 30 }, (_, index) => {
-      const date = new Date(end); date.setDate(end.getDate() - 29 + index);
-      const key = localDateKey(date);
-      const point = byDate.get(key);
-      return { label: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(date), passRate: point?.evalPassRate === undefined ? (index === 29 ? snapshot.evals.passRate : null) : point.evalPassRate, tokens: point?.tokens === undefined ? (index === 29 ? snapshot.tokens.defined : null) : point.tokens, components: point?.components ?? (index === 29 ? snapshot.components.byStatus : undefined), figma: point?.figma ?? (index === 29 ? snapshot.figma : undefined) };
-    });
-  }, []);
-  const healthHistory = useMemo(() => {
-    const today = new Date(snapshot.generatedAt); today.setHours(0, 0, 0, 0);
-    const scoresByPeriod = new Map<string, number[]>();
-    for (const point of history) {
-      if (point.score === null) continue;
-      const key = period === 'month' ? point.date.slice(0, 7) : point.date.slice(0, 4);
-      scoresByPeriod.set(key, [...(scoresByPeriod.get(key) ?? []), Math.round(point.score * 100)]);
-    }
-    const average = (key: string) => {
-      const scores = scoresByPeriod.get(key);
-      return scores?.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null;
-    };
-
-    if (period === 'day') {
-      const byDate = new Map(history.map(point => [point.date, point.score === null ? null : Math.round(point.score * 100)]));
-      return Array.from({ length: 30 }, (_, index) => {
-        const date = new Date(today); date.setDate(today.getDate() - 29 + index);
-        const key = localDateKey(date);
-        return { date: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(date), score: byDate.get(key) ?? null };
-      });
-    }
-
-    if (period === 'month') {
-      return Array.from({ length: 12 }, (_, index) => {
-        const date = new Date(today.getFullYear(), today.getMonth() - 11 + index, 1);
-        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-        return { date: new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' }).format(date), score: average(key) };
-      });
-    }
-
-    return Array.from({ length: today.getFullYear() - HEALTH_HISTORY_START_YEAR + 1 }, (_, index) => {
-      const year = HEALTH_HISTORY_START_YEAR + index;
-      return { date: String(year), score: average(String(year)) };
-    });
-  }, [period]);
-
-  return (
-    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
-      <StoryHeader
-        title="Health score"
-        description="How healthy Helix is, and how that changed: the health score — the average of component readiness, Figma alignment, agent reliability, rule compliance, governance coverage and accessibility — by day, month or year, and each signal behind it. Refresh with pnpm quality snapshot."
-      />
-
-      <Card header={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}><span>Design System Health Evolution</span><SegmentedControl label="Health period" value={period} onChange={setPeriod} options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]} /></div>}>
-        <Chart variant="bar" label="Design-system health score" description="Average of component readiness, Figma alignment, agent reliability, Helix-rule compliance, governance coverage (contracts with rationale, neverUseFor and governance boundaries) and accessibility (the average of per-component accessibility scores, pnpm a11y — from 11 Oct 2026). Agent reliability and rule compliance count only current answers (latest round of each task × level since the last breaking change, no control group) — from 10 Oct 2026; earlier points counted every saved answer. Day shows the rolling 30-day window; Month the rolling 12-month window; Year starts at 2024 and adds each calendar year. Missing periods have no bar." categories={healthHistory.map(point => point.date)} series={[{ name: 'Health score', data: healthHistory.map(point => point.score) }]} />
-        <Table>
-          <TableHead>
-            <tr data-helix-part="table-row">
-              <TableHeaderCell>What it measures (today: {pct(snapshot.healthScore)})</TableHeaderCell>
-              <TableHeaderCell>Value</TableHeaderCell>
-              <TableHeaderCell>How</TableHeaderCell>
-              <TableHeaderCell>Recompute</TableHeaderCell>
-            </tr>
-          </TableHead>
-          <tbody data-helix-part="table-body">
-            {HEALTH_SIGNALS.map(signal => (
-              <tr key={signal.key} data-helix-part="table-row">
-                <TableCell><strong>{signal.label}</strong></TableCell>
-                <TableCell>{pct(snapshot.healthScoreBreakdown?.[signal.key] ?? null)}</TableCell>
-                <TableCell>{signal.measures}</TableCell>
-                <TableCell><code>{signal.command}</code></TableCell>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Card>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <Metric label="Components" value={snapshot.components.total} detail={`${snapshot.components.byStatus.stable ?? 0} stable · ${snapshot.components.byStatus.beta ?? 0} beta`} />
-        <Metric label="Figma alignment" value={snapshot.figma.synced ?? 0} detail={`${snapshot.figma.missing ?? 0} components not modelled`} />
-        <Metric label="Agent eval pass rate" value={pct(snapshot.evals.passRate)} detail={`${snapshot.evals.generations} current answers · ${snapshot.evals.promptsCovered} tasks — latest round of each, since the last breaking change, control group left out`} />
-        <Metric label="Design tokens" value={snapshot.tokens.defined} detail="Tokens indexed in this snapshot" />
-      </div>
-
-      <Card header={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}><span>Explore Metrics</span>{(detail === 'components' || detail === 'figma') && <Button size="s" variant="secondary" onClick={() => window.top?.location.assign('/?path=/story/data-status--overview')}>View more</Button>}</div>}>
-        <SegmentedControl label="Metric detail" value={detail} onChange={setDetail} options={[{ value: 'components', label: 'Components' }, { value: 'figma', label: 'Figma' }, { value: 'agents', label: 'Agents' }, { value: 'tokens', label: 'Tokens' }]} />
-        {detail === 'components' ? <Chart variant="bar" label="Component status over time" description="Daily percentage of components in Draft, Beta, and Stable status across the rolling 30-day window." height={240} categories={recentMetricHistory.map(point => point.label)} series={[{ name: 'Draft', data: recentMetricHistory.map(point => point.components ? Math.round(((point.components.draft ?? 0) / snapshot.components.total) * 100) : null) }, { name: 'Beta', data: recentMetricHistory.map(point => point.components ? Math.round(((point.components.beta ?? 0) / snapshot.components.total) * 100) : null) }, { name: 'Stable', data: recentMetricHistory.map(point => point.components ? Math.round(((point.components.stable ?? 0) / snapshot.components.total) * 100) : null) }]} />
-          : detail === 'figma' ? <Chart variant="bar" label="Figma alignment over time" description="Daily percentage of components aligned, out of date, or not modelled in Figma across the rolling 30-day window." height={240} categories={recentMetricHistory.map(point => point.label)} series={[{ name: 'Aligned', data: recentMetricHistory.map(point => point.figma ? Math.round(((point.figma.synced ?? 0) / snapshot.components.total) * 100) : null) }, { name: 'Out of date', data: recentMetricHistory.map(point => point.figma ? Math.round(((point.figma.stale ?? 0) / snapshot.components.total) * 100) : null) }, { name: 'Not modelled', data: recentMetricHistory.map(point => point.figma ? Math.round(((point.figma.missing ?? 0) / snapshot.components.total) * 100) : null) }]} />
-          : detail === 'agents' ? <Chart variant="area" label="Agent evaluation pass rate" description="Pass rate over the last 30 days. Historical points appear as quality snapshots are recorded." height={240} categories={recentMetricHistory.map(point => point.label)} series={[{ name: 'Pass rate', data: recentMetricHistory.map(point => point.passRate === null ? null : Math.round(point.passRate * 100)) }]} />
-              : <Chart variant="area" label="Token inventory" description="Tokens indexed during the last 30 days. Historical points appear as quality snapshots are recorded." height={240} categories={recentMetricHistory.map(point => point.label)} series={[{ name: 'Tokens', data: recentMetricHistory.map(point => point.tokens) }]} />}
-      </Card>
-
-      <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-lightest)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}>
-        Snapshot generated {new Date(snapshot.generatedAt).toLocaleString()} · rolling eval window {snapshot.weekly.from}–{snapshot.weekly.to}
-      </p>
-    </div>
   );
 }
 
@@ -245,20 +95,6 @@ export function EvalsPage() {
     </div>
   );
 }
-
-export function ActivityPage() {
-  return (
-    <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
-      <StoryHeader
-        title="Activity"
-        description="Every commit to Helix over the last year, one cell per day — how much the system is moving. Built from git log (pnpm docs:changelog); the Changelog page lists each one."
-      />
-      <CommitCalendar />
-    </div>
-  );
-}
-
-
 
 // Eval results — one card for "how do agents do at each context level" and "how did that change over
 // time". The chart groups by level (bare … full repo): each block holds a bar per measure (answers, tasks,

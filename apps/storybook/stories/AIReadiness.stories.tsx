@@ -61,7 +61,7 @@ function AIReadinessPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)' }}>
       <StoryHeader
-        title="Readability"
+        title="AI Readability"
         description="Is Helix ready to be read — and used — by a coding agent? Readable is computed from the repo, deterministic and free. Used well comes from what agents actually wrote in the evals. Every number opens to show how it's computed, its evidence and the command that recomputes it. Refresh with pnpm readiness."
       />
 
@@ -114,7 +114,7 @@ function AIReadinessPage() {
       {points.length > 1 ? (
         <Chart
           variant="line"
-          label="AI Readiness over time"
+          label="AI Readability over time"
           description="One point per commit where pnpm readiness ran. Gaps mean that part wasn't rated."
           categories={points.map(p => `${p.date} ${p.commit}`)}
           series={[

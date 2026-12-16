@@ -99,7 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([#55](https://github.com/MartaCondeDesign/helixds/pull/55))
+- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([#57](https://github.com/MartaCondeDesign/helixds/pull/57))
+  - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
+  - Health Score: AI Speed shown, not averaged in (owner's choice)
+  - Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score)
+- 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helixds/commit/7b267fc))
   - Metrics section: reorganize Data into Overview, Health, Components and AI; black-and-white timeline
 - 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helixds/commit/b04645a))
   - Metrics views: All metrics Dashboard (cards) + Catalogue, Agent speed Dashboard + Timeline (Nathan Curtis style); Figma TTFW = first canvas change
