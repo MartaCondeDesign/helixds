@@ -87,6 +87,6 @@ again and again, and files read more than once.
 ### Limits
 
 - Only sessions run on that machine are measured; cloud sessions keep their transcripts elsewhere.
-- Durations are agent time: long-running calls (a dev server) count at most 5 minutes; waits for the human over
-  60 s are cut.
+- Durations are agent time: long-running calls (a dev server) count at most 5 minutes; waits for the person are
+  cut (between prompts, questions, permission prompts, and any stretch over 15 s with nothing running).
 - An "error" is a failed automatic check during the build, not a judgement on the final design.

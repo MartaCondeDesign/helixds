@@ -13,7 +13,9 @@
  *   Output review  reads after the first write
  *
  * Header: component · clock · session · TTFW (active time to first write) · response (active time) · errors.
- * Waits for the human longer than 60 s are cut, so the axis is agent time.
+ * Clean time only: every wait for the person is cut — between turns, a permission prompt (a call the person
+ * approved by hand counts only as long as that tool usually runs), a question to them, any stretch over 15 s with
+ * nothing running. The axis and every number (TTFW, response) are the agent's own working time.
  *
  *   pnpm eval:timeline [--dir <transcripts dir> | --match <text>] [--since YYYY-MM-DD] [--limit N]
  *                      [--out <file.html>] [--json] [--record] [--subagents] [--components] [--max-minutes N] [--debug]
@@ -41,7 +43,9 @@ const since = arg('--since');
 const out = arg('--out') ?? join(repo, 'evals', 'traces', 'timeline', 'index.html');
 const withSubagents = args.includes('--subagents');
 const match = arg('--match');
-const limit = Number(arg('--limit') ?? 30);
+const recording = args.includes('--record');
+// The HTML report shows the latest 30 rows; --record keeps every build it finds, or the oldest ones are lost for good.
+const limit = Number(arg('--limit') ?? (recording ? Infinity : 30));
 const debug = args.includes('--debug');
 const explain = arg('--explain');
 const onlyComponents = args.includes('--components') || !!explain;
@@ -152,7 +156,10 @@ export function parseTranscript(text) {
         const hookBlock = b.is_error && /hook|PreToolUse|PostToolUse|denied|blocked/i.test(out);
         let ok = !b.is_error;
         if (u.kind === 'check') ok = !b.is_error && !/\b(FAIL(ED)?|✗|❌|error TS\d|\d+ problems?|Command failed|exit code [1-9])/.test(out);
-        events.push({ ...u, end: Math.min(Math.max(t, u.t + 200), u.t + MAX_CALL), ok, hookBlock, longRun: t - u.t > MAX_CALL });
+        // the person had to answer: a question, or a permission prompt they approved by hand (permissionDecision.source
+        // 'user_…'). The call's time then includes their wait, which is cut (see compress).
+        const asked = /AskUserQuestion|ExitPlanMode/.test(u.tool) || /^user/.test(String(m.permissionDecision?.source ?? ''));
+        events.push({ ...u, end: Math.min(Math.max(t, u.t + 200), u.t + MAX_CALL), ok, hookBlock, asked, longRun: t - u.t > MAX_CALL });
         open.delete(b.tool_use_id);
       }
       last = t;
@@ -164,7 +171,7 @@ export function parseTranscript(text) {
       if (last !== null && t - last > 5000 && t - last < MAX_CALL) gaps.push({ t: last, end: t, draft: drafting });
       for (const b of uses) {
         const c = classify(b.name, b.input);
-        open.set(b.id, { ...c, tool: b.name, t, label: `${b.name} ${shortPath(c.target)}`.slice(0, 160) });
+        open.set(b.id, { ...c, tool: b.name, t, msg: m.message.id, label: `${b.name} ${shortPath(c.target)}`.slice(0, 160) });
       }
       last = t;
     }
@@ -186,7 +193,8 @@ function transcriptFiles() {
       if (!statSync(full).isDirectory()) continue;
       for (const f of readdirSync(full).filter(f => f.endsWith('.jsonl'))) {
         const path = join(full, f);
-        if (d.toLowerCase().includes(needle) || readFileSync(path, 'utf8').toLowerCase().includes(needle)) files.push({ dir: full, f });
+        // Recording goes by the project folder only: a session of another design system that mentions Helix isn't a Helix build.
+        if (d.toLowerCase().includes(needle) || (!recording && readFileSync(path, 'utf8').toLowerCase().includes(needle))) files.push({ dir: full, f });
       }
     }
     return files;
@@ -217,7 +225,9 @@ function splitTurns(id, parsed) {
     const events = parsed.events.filter(e => e.t >= from && e.t < to);
     const gaps = parsed.gaps.filter(g => g.t >= from && g.t < to);
     const end = Math.max(p.t, ...events.map(e => e.end), ...gaps.map(g => g.end));
-    return { id, turn: i + 1, turns: bounds.length, kind: 'turn', events, gaps, prompts: [p], start: p.t, end };
+    // The first turn can have calls before its first readable prompt: start there, or the time to first write is negative.
+    const start = Math.min(p.t, ...events.map(e => e.t), ...gaps.map(g => g.t));
+    return { id, turn: i + 1, turns: bounds.length, kind: 'turn', events, gaps, prompts: [p], start, end };
   }).filter(t => t.events.length);
 }
 
@@ -256,8 +266,36 @@ export function figmaComponent(turn) {
   return [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 }
 
-function componentBuilds(id, turns) {
+// Several components created in one turn share its clock, so each one's own time is what its files took to write:
+// from the end of the call before to the end of the write, once per new file (contract, code, first story), in the whole
+// session. Files sent together share that time equally. Approximate: reading and checks aren't in it.
+export function ownWriting(parsed) {
+  const own = new Map(); const seen = new Set();
+  const { events, prompts } = parsed;
+  for (let i = 0; i < events.length; i++) {
+    if (events[i].kind !== 'write') continue;
+    const group = [events[i]];
+    while (events[i + 1]?.kind === 'write' && (events[i + 1].t < group[0].end || (group[0].msg && events[i + 1].msg === group[0].msg))) group.push(events[++i]);
+    const t = group[0].t;
+    let from = 0;
+    for (const e of events) if (e.t < t) from = Math.max(from, Math.min(e.end, t));
+    for (const p of prompts) if (p.t <= t) from = Math.max(from, p.t);
+    // a write the person approved by hand ends when it was sent: the rest is their wait
+    const ms = Math.min(Math.max(...group.map(e => e.asked ? e.t : e.end)) - (from || t), MAX_CALL) / group.length;
+    for (const e of group) {
+      const name = componentOf(e.target);
+      if (!name || !/^(Write|create_file|write_file)$/.test(e.tool) || seen.has(e.target)) continue;
+      seen.add(e.target);
+      const o = own.get(name) ?? { ms: 0, writes: 0 };
+      own.set(name, { ms: o.ms + ms, writes: o.writes + 1 });
+    }
+  }
+  return own;
+}
+
+function componentBuilds(id, turns, own = new Map()) {
   const rows = [];
+  const batched = new Set(); // created in an earlier turn together with others: its later files are already in its own time
   // With --explain <Name>, a run of turns that only edits an existing component counts too (it may have been
   // created in a session that isn't on this machine).
   const startsIn = (t, i) => {
@@ -266,16 +304,19 @@ function componentBuilds(id, turns) {
     return names;
   };
   turns.forEach((t, i) => {
+    const batch = explain ? [] : [...createdIn(t)].filter(n => !batched.has(n));
     for (const name of startsIn(t, i)) {
+      if (batched.has(name)) continue;
       if (i > 0 && (createdIn(turns[i - 1]).has(name) || (explain && touches(turns[i - 1], name)))) continue; // already started in the previous turn
       const run = [t];
       for (let j = i + 1; j < turns.length && touches(turns[j], name); j++) run.push(turns[j]);
       rows.push({
-        id, kind: 'build', name, created: createdIn(t).has(name), turn: run[0].turn, turnTo: run.at(-1).turn, turns: t.turns,
+        id, kind: 'build', name, created: createdIn(t).has(name), ...(batch.length > 1 ? { batch, own: own.get(name) } : {}), turn: run[0].turn, turnTo: run.at(-1).turn, turns: t.turns,
         events: run.flatMap(r => r.events), gaps: run.flatMap(r => r.gaps), prompts: run.flatMap(r => r.prompts),
         start: run[0].start, end: Math.max(...run.map(r => r.end)),
       });
     }
+    if (batch.length > 1) for (const n of batch) batched.add(n);
   });
   // The Figma step, as its own row (phase 'figma'): consecutive turns doing Figma work for the same component. A turn
   // with no Figma call in between (a question, a status reply) doesn't end it if the next one goes on with it.
@@ -303,7 +344,7 @@ function collect() {
     const parsed = parseTranscript(readFileSync(join(dir, f), 'utf8'));
     if (!parsed.events.length) continue;
     const turns = splitTurns(id, parsed).filter(t => !since || new Date(t.start).toISOString().slice(0, 10) >= since);
-    const candidates = onlyComponents ? componentBuilds(id, turns) : turns;
+    const candidates = onlyComponents ? componentBuilds(id, turns, ownWriting(parsed)) : turns;
     for (const t of candidates) {
       // resumed / forked transcripts repeat earlier turns: keep the copy with the most events
       const key = `${t.name ?? ''}|${t.phase ?? ''}|${t.start}|${t.prompts[0]?.text}`;
@@ -327,13 +368,23 @@ function collect() {
   return out;
 }
 
-// Compress waits for the human (> 60 s with nothing running) so the axis is agent time.
+// Clean time (owner's rule 2026-12-15): never count a wait for the person. Cut every stretch with nothing running
+// over IDLE, and the wait inside a call the person had to answer: a question counts 0, a call approved by hand counts
+// only as long as that tool usually runs when nobody has to approve it (its median, else 5 s).
+const IDLE = 15000;
+function usualRun(row) {
+  const by = new Map();
+  for (const e of row.events) if (!e.asked) { const k = e.tool; if (!by.has(k)) by.set(k, []); by.get(k).push(e.end - e.t); }
+  return tool => { const d = (by.get(tool) ?? []).sort((a, b) => a - b); return d.length ? d[Math.floor(d.length / 2)] : 5000; };
+}
 function compress(row) {
-  const pts = [...row.events.flatMap(e => [[e.t, e.end]]), ...row.gaps.map(g => [g.t, g.end])].sort((a, b) => a[0] - b[0]);
+  const usual = usualRun(row);
+  const span = e => !e.asked ? [e.t, e.end] : [e.t, /AskUserQuestion|ExitPlanMode/.test(e.tool) ? e.t : Math.min(e.end, e.t + usual(e.tool))];
+  const pts = [...row.events.map(span), ...row.gaps.map(g => [g.t, g.end])].sort((a, b) => a[0] - b[0]);
   const cuts = [];
   let reach = row.start;
-  for (const [s, e] of pts) { if (s - reach > 60000) cuts.push([reach, s]); reach = Math.max(reach, e); }
-  const x = t => { let off = 0; for (const [a, b] of cuts) { if (t >= b) off += b - a - 1500; else if (t > a) off += t - a; } return t - row.start - off; };
+  for (const [s, e] of pts) { if (s - reach > IDLE) cuts.push([reach, s]); reach = Math.max(reach, e); }
+  const x = t => { let off = 0; for (const [a, b] of cuts) { if (t >= b) off += b - a; else if (t > a) off += t - a; } return t - row.start - off; };
   return { x, cuts, total: x(reach) };
 }
 
@@ -524,7 +575,7 @@ table{border-collapse:collapse;margin-top:18px;font-size:11.5px}th,td{border-bot
 .note{color:#8a8a8a;font:12px system-ui,sans-serif;margin-top:10px}
 </style></head><body>
 <h1>Where agent sessions spend their time</h1>
-<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · agent time: waits for the human over 60 s are cut (≈) · dashed line = a new prompt from you · hover any marker for the file or command</p>
+<p class="sub">${rows.length} ${onlyComponents ? 'component build(s)' : 'turn(s)'} ${match ? `mentioning “${esc(match)}”` : `from ${esc(dir.replace(homedir(), '~'))}`} · clean agent time: every wait for you is cut (≈) — between prompts, permission prompts, questions · dashed line = a new prompt from you · hover any marker for the file or command</p>
 <div class="controls">
   <label>Zoom <input id="px" type="range" min="10" max="400" value="${PX_PER_MIN}"> <span id="pxv"></span></label>
   <label>Show up to <input id="mx" type="number" min="1" max="600" value="${maxMinutes}"> min per row</label>
@@ -583,6 +634,38 @@ export function onWhite(html) {
   });
 }
 
+// A label for the public page: a path inside a Helix clone becomes relative to it, any other path on the person's computer
+// keeps only its last part, and a Figma upload or asset link (they work without signing in) keeps only its host.
+export function publicLabel(label) {
+  return label
+    .replace(/https:\/\/(?:mcp\.figma\.com|www\.figma\.com\/ap)[^\s"')]*/g, 'figma.com/…')
+    .replace(/(?:~|\/Users\/[^\/\s]+|\/private\/tmp|\/tmp|\/var\/folders)\/(?:Application Support|\\ |[^\s"'`;|&)])*/g, path => {
+      const inClone = path.match(/\/(?:helixds|helix-ds|Design-system-ai-ready)(?:\/\.claude\/worktrees\/[^/]+)?(?:\/(.*))?$/);
+      if (inClone) return inClone[1] || '.';
+      const last = path.split('/').filter(Boolean).at(-1);
+      return /\.\w{1,5}$/.test(last) ? `…/${last}` : '…';
+    })
+    .replace(/-Users-[\w-]+/g, '…');
+}
+
+// The blocks of builds recorded on another machine (the cloud) stay in the timeline: their transcripts aren't here to
+// redraw them. A block drawn again replaces its earlier copy.
+export function keepBlocks(before, after) {
+  const read = html => {
+    const data = html.match(/^const DATA = (.*);$/m); const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/);
+    if (!data || !body) return [];
+    const trs = body[1].match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
+    return JSON.parse(data[1]).map((d, i) => ({ d, tr: trs[i] ?? '' }));
+  };
+  const id = b => `${b.d.session}|${b.d.name}|${b.d.turn.split(' of ')[0]}`;
+  const now = read(after); const drawn = new Set(now.map(id));
+  const all = [...read(before).filter(b => !drawn.has(id(b))), ...now].sort((a, b) => a.d.when.localeCompare(b.d.when));
+  return after
+    .replace(/^const DATA = .*;$/m, () => `const DATA = ${JSON.stringify(all.map(b => b.d)).replace(/</g, '\\u003c')};`)
+    .replace(/<tbody>[\s\S]*?<\/tbody>/, () => `<tbody>${all.map(b => b.tr).join('')}</tbody>`)
+    .replace(/(<p class="sub">)\d+/, (_, p) => p + all.length);
+}
+
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const rows = collect();
@@ -616,7 +699,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       if (s.rereads.length) { console.log('\n  Read more than once'); for (const [l, n] of s.rereads) console.log(`   ×${n}  ${l.slice(0, 110)}`); }
       if (r.prompts.length > 1) { console.log('\n  Your prompts during the build'); for (const p of r.prompts) console.log(`   ${mmss(x(p.t)).padStart(6)}  ${p.text.replace(/\s+/g, ' ').slice(0, 110)}`); }
     }
-  } else if (args.includes('--record')) {
+  } else if (recording) {
     // Storybook's Metrics/AI/Speed page reads quality/agent-speed.json. Builds from earlier runs are kept (transcripts
     // live on one machine and get cleaned up); a build seen again is updated in place. Numbers only — no paths,
     // commands or prompt text leave the transcript.
@@ -629,17 +712,27 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       const started = new Date(r.start).toISOString();
       const key = `${r.name}|${phase}|${started.slice(0, 16)}`;
       if (!byKey.has(key)) added++;
+      if (r.batch) {
+        // One of several components created in the same turn: only its own writing time is its own.
+        byKey.set(key, { key, name: r.name, phase, created: !!r.created, started, batch: r.batch.length,
+          ttfwSec: null, activeSec: Math.round((r.own?.ms ?? 0) / 1000), readsBeforeWrite: null, writes: r.own?.writes ?? 0, checks: null, errors: null, figmaCalls: 0 });
+        continue;
+      }
       byKey.set(key, { key, name: r.name, phase, created: !!r.created, started,
         ttfwSec: s.ttfw === null ? null : Math.round(s.ttfw / 1000), activeSec: Math.round(s.response / 1000), readsBeforeWrite: s.readsBeforeWrite,
         writes: s.writes, checks: s.checks, errors: s.errors, figmaCalls: s.figma });
     }
     const builds = [...byKey.values()].sort((a, b) => a.started.localeCompare(b.started));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record` — agent time per component build (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
+    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record` — clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
     // The same timeline as the HTML report, on white and in color, for Storybook's Metrics/AI/Speed › Timeline story. Storybook is public, so
-    // the person's prompts keep their dashed line but lose their text.
-    const quiet = rows.filter(r => r.kind === 'build').map(r => ({ ...r, prompts: r.prompts.map(p => ({ ...p, text: '' })) }));
-    writeFileSync(join(repo, 'quality', 'agent-timeline.html'), onWhite(render(quiet)));
+    // the person's prompts keep their dashed line but lose their text, and labels lose the folders of their computer.
+    const quiet = rows.filter(r => r.kind === 'build').map(r => ({ ...r, prompts: r.prompts.map(p => ({ ...p, text: '' })), events: r.events.map(e => ({ ...e, label: publicLabel(e.label) })) }));
+    const page = join(repo, 'quality', 'agent-timeline.html');
+    // components created in the same turn are one block, not the same block once each
+    const blocks = quiet.filter((r, i) => !r.batch || quiet.findIndex(q => q.batch && q.id === r.id && q.start === r.start) === i)
+      .map(r => r.batch ? { ...r, name: r.batch.join(' + ') } : r);
+    writeFileSync(page, keepBlocks(existsSync(page) ? readFileSync(page, 'utf8') : '', onWhite(render(blocks))));
     console.log(`✅ quality/agent-speed.json — ${builds.length} builds (${added} new) · quality/agent-timeline.html`);
   } else if (args.includes('--json')) {
     console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, ...(r.phase ? { phase: r.phase } : {}), started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));

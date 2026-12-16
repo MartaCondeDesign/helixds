@@ -99,7 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([#61](https://github.com/MartaCondeDesign/helixds/pull/61))
+- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([#62](https://github.com/MartaCondeDesign/helixds/pull/62))
+  - tokens: chart series descriptions point at Metrics/Components/Usage
+  - Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut
+  - AI Speed: recover August and October builds, fix eval:speed
+- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helixds/commit/2ad7cdf))
   - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
   - Modal dev warning: colon instead of a comma splice
   - Health: Over time switches on their own row under the title
