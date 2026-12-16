@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Modal dev warning: colon instead of a comma splice (latest commit)
-- 2026-12-16 — Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way ([`95661c0`](https://github.com/MartaCondeDesign/helixds/commit/95661c0))
+- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([#61](https://github.com/MartaCondeDesign/helixds/pull/61))
+  - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
+  - Modal dev warning: colon instead of a comma splice
 - 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helixds/commit/d8d6ac2))
   - Health: metric switch beside Over time, Day/Month/Year on the right
   - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
