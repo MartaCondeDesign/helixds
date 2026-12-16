@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score) (latest commit)
+- 2026-12-16 — Merge branch 'claude/project-thread-cl3iat' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-cl3iat (latest commit)
+- 2026-12-16 — Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score) ([`8ee5612`](https://github.com/MartaCondeDesign/helixds/commit/8ee5612))
+- 2026-12-16 — Update CHANGELOG.md for #57 ([`4583963`](https://github.com/MartaCondeDesign/helixds/commit/4583963))
 - 2026-12-16 — Merge branch 'claude/project-thread-cl3iat' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-cl3iat ([`04dcd53`](https://github.com/MartaCondeDesign/helixds/commit/04dcd53))
 - 2026-12-16 — Health Score: AI Speed shown, not averaged in (owner's choice) ([`70a886c`](https://github.com/MartaCondeDesign/helixds/commit/70a886c))
 - 2026-12-16 — Update CHANGELOG.md for #57 ([`5e3ae06`](https://github.com/MartaCondeDesign/helixds/commit/5e3ae06))
