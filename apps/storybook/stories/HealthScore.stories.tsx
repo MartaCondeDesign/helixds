@@ -3,12 +3,12 @@ import { useState, type ReactNode } from 'react';
 import { Badge, Card, Chart, SegmentedControl, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
 import { StoryHeader } from './_shared/StoryHeader';
 import {
-  AI_SPEED_TARGET_SEC, COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
-  change, longDate, mmss, shortDate, type Day, type MetricKey,
+  AI_SPEED_WINDOW, COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
+  SCORED, change, longDate, mmss, shortDate, type Day, type MetricKey,
 } from './_shared/metrics-data';
 
 // Metrics/Health Score (owner's structure 2026-12-16): the Health Score — the average of Accessibility, Figma Alignment,
-// AI Readability, Component Status and AI Speed — big, the design system in numbers, one card per metric, and every
+// AI Readability and Component Status (AI Speed is a time, shown on its own) — big, the design system in numbers, one card per metric, and every
 // metric by day. Every value comes from _shared/metrics-data.ts, the same one the other Metrics pages read.
 
 const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
@@ -51,10 +51,10 @@ function OverTime() {
     ? <Chart variant="stacked-bar" label="Component Status by day" description="How many components were stable, beta and draft each day." categories={categories}
         series={['stable', 'beta', 'draft'].map(k => ({ name: k[0]!.toUpperCase() + k.slice(1), data: days.map(d => d.components?.[k] ?? null) }))} />
     : metric === 'aiSpeed'
-      ? <Chart variant="line" label="AI Speed by day (minutes)" description={`Median time to first write of the last component builds, in minutes. Lower is faster. Target: ${mmss(AI_SPEED_TARGET_SEC)}.`} categories={categories}
+      ? <Chart variant="line" label="AI Speed by day (minutes)" description={`Median time to first write of the last ${AI_SPEED_WINDOW} component builds, in minutes. Lower is faster.`} categories={categories}
           series={[{ name: 'AI Speed (min)', data: days.map(d => d.aiSpeedSec === null ? null : Math.round(d.aiSpeedSec / 6) / 10) }]} />
       : <Chart variant="area" label={`${label} by day (%)`} description={`${label} each day, in %. A day with no new measurement keeps the value of the day before.`} categories={categories}
-          series={[{ name: `${label} (%)`, data: days.map(d => (d as Day)[metric]) }]} />;
+          series={[{ name: `${label} (%)`, data: days.map(d => (d as Day)[metric as Exclude<ChartKey, 'aiSpeed' | 'componentStatus'>]) }]} />;
   return (
     <Card header={<div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--helix-spacing-m)' }}><span>Over time</span>
       <SegmentedControl label="Range" value={range} onChange={v => setRange(v as keyof typeof RANGES)} options={[{ value: '30', label: '30 days' }, { value: '90', label: '90 days' }, { value: 'all', label: 'All' }]} /></div>}>
@@ -69,12 +69,12 @@ function OverTime() {
 
 function HealthScoreDashboard() {
   const stable = COMPONENTS.byStatus.stable ?? 0;
-  const counted = METRICS.filter(m => TODAY[m.key] !== null).length;
+  const counted = SCORED.filter(k => TODAY[k] !== null).length;
   return (
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="Health Score"
-        description="How healthy Helix is today: the Health Score — the average of Accessibility, Figma Alignment, AI Readability, Component Status and AI Speed — the design system in numbers, each metric on its own card and every one of them by day."
+        description="How healthy Helix is today: the Health Score — the average of Accessibility, Figma Alignment, AI Readability and Component Status — the design system in numbers, each metric on its own card (AI Speed too, a time that isn't averaged in) and every one of them by day."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
@@ -82,7 +82,7 @@ function HealthScoreDashboard() {
           <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)', justifyItems: 'start' }}>
             <span style={caption}>Health Score</span>
             <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-display-6xl-bold-fontSize)', lineHeight: 'var(--helix-textStyle-display-6xl-bold-lineHeight)' }}>{pct(TODAY.healthScore)}</strong>
-            <span style={small}>Average of the {counted} metrics below, equal weight</span>
+            <span style={small}>Average of the {counted} % metrics below, equal weight · AI Speed isn’t averaged in</span>
             <Trend delta={change('healthScore')} />
           </div>
         </Card>
@@ -105,7 +105,7 @@ function HealthScoreDashboard() {
         <MetricCard label="Figma Alignment" value={pct(TODAY.figmaAlignment)} detail={`${TODAY.figma?.synced ?? 0} aligned · ${TODAY.figma?.stale ?? 0} drifted · ${TODAY.figma?.missing ?? 0} not in Figma`} trend={<Trend delta={change('figmaAlignment')} />} />
         <MetricCard label="AI Readability" value={pct(TODAY.aiReadability)} detail="How well an agent understands Helix" trend={<Trend delta={change('aiReadability')} />} />
         <MetricCard label="Component Status" value={`${stable} of ${COMPONENTS.total}`} detail={`stable · ${COMPONENTS.byStatus.beta ?? 0} beta · ${COMPONENTS.byStatus.draft ?? 0} draft`} trend={<Trend delta={change('componentStatus')} />} />
-        <MetricCard label="AI Speed" value={mmss(TODAY.aiSpeedSec)} detail={`Median time to first write · ${pct(TODAY.aiSpeed)} of the ${mmss(AI_SPEED_TARGET_SEC)} target`} trend={<Trend delta={change('aiSpeedSec')} unit="time" lowerIsBetter />} />
+        <MetricCard label="AI Speed" value={mmss(TODAY.aiSpeedSec)} detail={`Median time to first write, last ${AI_SPEED_WINDOW} builds · not in the Health Score`} trend={<Trend delta={change('aiSpeedSec')} unit="time" lowerIsBetter />} />
       </div>
 
       <OverTime />
@@ -137,14 +137,14 @@ function CataloguePage() {
             <tr data-helix-part="table-row">
               <TableCell><strong>Health Score</strong></TableCell>
               <TableCell>{pct(TODAY.healthScore)}</TableCell>
-              <TableCell>Average of the metrics below, equal weight. A metric not measured yet is left out rather than counted as 0.</TableCell>
+              <TableCell>Average of Accessibility, Figma Alignment, AI Readability and Component Status, equal weight. A metric not measured yet is left out rather than counted as 0. AI Speed is a time and isn’t averaged in.</TableCell>
               <TableCell>Metrics/Health Score</TableCell>
               <TableCell><code>—</code></TableCell>
             </tr>
             {METRICS.map(m => (
               <tr key={m.key} data-helix-part="table-row">
                 <TableCell><strong>{m.label}</strong></TableCell>
-                <TableCell>{m.key === 'aiSpeed' ? `${mmss(TODAY.aiSpeedSec)} (${pct(TODAY.aiSpeed)})` : pct(TODAY[m.key])}</TableCell>
+                <TableCell>{m.key === 'aiSpeed' ? mmss(TODAY.aiSpeedSec) : pct(TODAY[m.key])}</TableCell>
                 <TableCell>{m.measures}</TableCell>
                 <TableCell>{m.page}</TableCell>
                 <TableCell><code>{m.command}</code></TableCell>

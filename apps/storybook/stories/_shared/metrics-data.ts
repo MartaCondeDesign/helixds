@@ -6,7 +6,7 @@
 //   Figma Alignment    quality/history.json · dashboard.json  pnpm verify:stable · pnpm quality snapshot
 //   AI Readability     quality/ai-readiness(-history).json    pnpm readiness
 //   Component Status   quality/history.json · dashboard.json  pnpm verify:stable · pnpm quality snapshot
-//   AI Speed           quality/agent-speed.json               pnpm eval:speed
+//   AI Speed           quality/agent-speed.json               pnpm eval:speed   (a time: shown, not averaged)
 //
 // A metric that didn't change on a day keeps the day before's value, so a chart is drawn every day — it never
 // appears one day and disappears the next. Days before a metric was first measured have no value (a gap).
@@ -32,23 +32,24 @@ const builds = (rawSpeed as unknown as { builds: Build[] }).builds;
 // ── AI Speed ──────────────────────────────────────────────────────────────────────────────────────────────────
 // The median time to first write of the last few code builds: how fast an agent starts building a component now.
 export const AI_SPEED_WINDOW = 5;
-// Its share in the Health Score: 100% at or under the target, falling in proportion above it (twice the target = 50%).
-export const AI_SPEED_TARGET_SEC = 5 * 60;
 const codeBuilds = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null).sort((a, b) => a.started.localeCompare(b.started));
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
 const speedUpTo = (date: string) => median(codeBuilds.filter(b => b.started.slice(0, 10) <= date).slice(-AI_SPEED_WINDOW).map(b => b.ttfwSec as number));
-export const aiSpeedScore = (sec: number | null) => sec === null ? null : Math.round(Math.min(1, AI_SPEED_TARGET_SEC / Math.max(sec, 1)) * 100);
 export const mmss = (sec: number | null) => sec === null ? '—' : `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 
 // ── The metrics, in the order they're shown ──────────────────────────────────────────────────────────────────
-export type MetricKey = 'accessibility' | 'figmaAlignment' | 'aiReadability' | 'componentStatus' | 'aiSpeed';
+// The four % metrics the Health Score averages; AI Speed is a time and stays out of it (owner 2026-12-16).
+export type ScoredKey = 'accessibility' | 'figmaAlignment' | 'aiReadability' | 'componentStatus';
+export type MetricKey = ScoredKey | 'aiSpeed';
 export const METRICS: Array<{ key: MetricKey; label: string; measures: string; page: string; command: string }> = [
   { key: 'accessibility', label: 'Accessibility', measures: 'Average of the per-component accessibility scores: the share of automatic checks (keys, focus, axe, contrast, target size, reflow…) that apply and pass. A person’s review never counts.', page: 'Metrics/Accessibility', command: 'pnpm a11y' },
   { key: 'figmaAlignment', label: 'Figma Alignment', measures: 'Share of components that are in Figma and aligned with code (no drift in tokens, CSS, props or anatomy). Layout components aren’t required in Figma and aren’t counted.', page: 'Metrics/Status', command: 'pnpm verify:stable' },
   { key: 'aiReadability', label: 'AI Readability', measures: 'How well an agent understands Helix: the overall readiness score once agents’ answers are rated, the Readable score (entry points, contracts, types, tokens, docs, guardrails) until then.', page: 'Metrics/AI/Readability', command: 'pnpm readiness' },
   { key: 'componentStatus', label: 'Component Status', measures: 'Share of components that are stable: the 8 automatic criteria pass and they are aligned in Figma.', page: 'Metrics/Status', command: 'pnpm verify:stable' },
-  { key: 'aiSpeed', label: 'AI Speed', measures: `Median time to first write of the last ${AI_SPEED_WINDOW} component builds — how long an agent reads before it can start writing. In the Health Score: 100% at ${mmss(AI_SPEED_TARGET_SEC)} or less, in proportion above it.`, page: 'Metrics/AI/Speed', command: 'pnpm eval:speed' },
+  { key: 'aiSpeed', label: 'AI Speed', measures: `Median time to first write of the last ${AI_SPEED_WINDOW} component builds — how long an agent reads before it can start writing. A time, not a %: shown on its own, never averaged into the Health Score (owner 2026-12-16).`, page: 'Metrics/AI/Speed', command: 'pnpm eval:speed' },
 ];
+
+export const SCORED: ScoredKey[] = ['accessibility', 'figmaAlignment', 'aiReadability', 'componentStatus'];
 
 export type Day = {
   date: string;
@@ -56,8 +57,7 @@ export type Day = {
   figmaAlignment: number | null;
   aiReadability: number | null;
   componentStatus: number | null;
-  aiSpeed: number | null; // 0–100, its share in the Health Score
-  aiSpeedSec: number | null; // the time itself
+  aiSpeedSec: number | null; // median time to first write, seconds
   components: Record<string, number> | null; // draft / beta / stable counts
   figma: Record<string, number> | null;
   healthScore: number | null;
@@ -88,8 +88,8 @@ const sortedHist = [...hist].sort((a, b) => a.date.localeCompare(b.date));
 const sortedA11y = [...(accessibilityHistory as A11yDay[])].sort((a, b) => a.date.localeCompare(b.date));
 const sortedReadiness = [...(readinessHistory as ReadinessPoint[])].sort((a, b) => a.date.localeCompare(b.date));
 
-export const healthOf = (d: Pick<Day, MetricKey>) => {
-  const values = METRICS.map(m => d[m.key]).filter((v): v is number => v !== null);
+export const healthOf = (d: Pick<Day, ScoredKey>) => {
+  const values = SCORED.map(k => d[k]).filter((v): v is number => v !== null);
   return values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null;
 };
 
@@ -110,7 +110,6 @@ export const DAYS: Day[] = (() => {
       figmaAlignment: figmaPct(figma),
       aiReadability: isToday ? (readiness.score ?? readiness.readable.score) : r ? r.score ?? r.readable : null,
       componentStatus: stablePct(components),
-      aiSpeed: aiSpeedScore(sec),
       aiSpeedSec: sec,
       components,
       figma,
@@ -125,7 +124,7 @@ export const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleD
 export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // The value of a metric `days` days before the last one — for "▲ 3 in 7 days".
-export function change(key: MetricKey | 'healthScore' | 'aiSpeedSec', days = 7) {
+export function change(key: ScoredKey | 'healthScore' | 'aiSpeedSec', days = 7) {
   const now = TODAY[key];
   const then = DAYS[Math.max(0, DAYS.length - 1 - days)]?.[key] ?? null;
   return now === null || then === null ? null : now - then;
