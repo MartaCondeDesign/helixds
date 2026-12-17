@@ -99,7 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/missing-tokens-1797531827210 (latest commit)
+- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category ([`bc64254`](https://github.com/MartaCondeDesign/helixds/commit/bc64254))
+- 2026-12-17 — Spinner: a circular three-quarter arc (#80) ([`527280c`](https://github.com/MartaCondeDesign/helixds/commit/527280c))
+  - Spinner: a circular three-quarter arc in place of the 8 rays
+  - Record the Figma sync of the arc Spinner
 - 2026-12-17 — Tokens panel reads each component's contract (#79) ([`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59))
   - Tokens panel reads each component's contract, not its .doc.ts
   - Changeset: Tokens panel reads the contract
