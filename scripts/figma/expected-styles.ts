@@ -546,6 +546,9 @@ async function measure(page: Page, spec: Spec, v: Record<string, string>, state:
       out[layer] = {};
       if (p.fill) out[layer]!.fill = cs.backgroundColor;
       if (p.stroke) out[layer]!.stroke = parseFloat(cs.borderTopWidth) > 0 ? cs.borderTopColor : 'transparent';
+      // the focus indicator code draws on this part: an outline (Button: Figma's two-shadow ring) or a spread-only
+      // box-shadow glow (form fields: Figma's shadow / focus effect style), in every state that shows it (open too)
+      if (p.fill || p.stroke) { const ring = (cs => cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 ? 'outline' : (m => m ? 'glow:' + parseFloat(m[1]) : null)((/inset/.test(cs.boxShadow) ? null : /(?:^|[\s)])0px 0px 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow))))(cs); if (ring) out[layer]!.ring = ring; }
       // a Figma TEXT layer's fill is its text color; an icon part's is its svg's (Icon can set its own color)
       const svg = /icon|chevron/.test(p.part) ? el.querySelector('svg') : null;
       // Tabler's `color` prop is the svg's stroke attribute (currentColor unless Icon is given a color)
@@ -559,7 +562,7 @@ async function measure(page: Page, spec: Spec, v: Record<string, string>, state:
   }, { parts: spec.parts, scope });
   // release away from the target: down + up on it would be a click (a toggle like Chart's legend flips)
   if (state === 'press') { await page.mouse.move(0, 0); await page.mouse.up(); }
-  return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([p, c]) => [p, toHex(c)]))]));
+  return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([p, c]) => [p, p === 'ring' ? c : toHex(c)]))]));
 }
 
 // ── Layout ──────────────────────────────────────────────────────────────────

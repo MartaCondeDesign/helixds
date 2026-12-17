@@ -153,7 +153,7 @@ export function plan(name: string) {
     return null;
   };
 
-  const variants: { name: string; props: Record<string, string>; ring: boolean; tree: Node }[] = [];
+  const variants: { name: string; props: Record<string, string>; ring: boolean; glow?: { layer: string; spread: number }; tree: Node }[] = [];
   const seen = new Set<string>();
   for (const [key, colors] of Object.entries(bp.colors)) {
     const all = parse(key);
@@ -220,7 +220,13 @@ export function plan(name: string) {
     const art = tree.children.length === 1 && tree.children[0]!.kind === 'icon' && tree.children[0]!.icon?.svg ? tree.children[0]! : null;
     if (art) { tree.sizing = { h: 'FIXED', v: 'FIXED' }; tree.bind = { ...(tree.bind ?? {}), width: { value: art.icon!.size, figma: null, token: null }, height: { value: art.icon!.size, figma: null, token: null } }; }
     if (tree.sizing.v === 'FILL') tree.sizing.v = 'HUG';
-    variants.push({ name: vname, props, ring: props.state === 'focus', tree });
+    // the focus indicator code draws in this state: an outline → Figma's ring (focus state); a spread-only glow on a
+    // field → the shadow / focus effect style on that layer, in every state code shows it (a field's open state too)
+    const rings = Object.entries(colors.light ?? {}).filter(([, x]) => (x as Paint).ring);
+    const glowAt = rings.find(([, x]) => (x as Paint).ring!.startsWith('glow:'));
+    const outlined = rings.some(([, x]) => (x as Paint).ring === 'outline');
+    const glow = !outlined && glowAt ? { layer: glowAt[0], spread: Number((glowAt[1] as Paint).ring!.slice(5)) } : undefined;
+    variants.push({ name: vname, props, ring: props.state === 'focus' && !glow, ...(glow ? { glow } : {}), tree });
   }
   if (!variants.length) problems.push('no variant to build');
   // the default variant first: Figma makes the first one the set's default
@@ -375,7 +381,7 @@ export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: st
   if (opts.auditOnly) return { build: [], audits, inOne: false };
 
   // ── the build: every variant in one call when it fits, else in parts ──
-  const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, tree: slim(v.tree) }));
+  const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, ...(v.glow ? { glow: v.glow } : {}), tree: slim(v.tree) }));
   const { variants: _v, ...head } = p.build;
   const part = (vs: typeof all, i: number, n: number, last: boolean, audit: boolean) => {
     const used = new Set(JSON.stringify(vs).match(/"component":"\w+"/g)?.map(s => s.slice(13, -1)) ?? []);

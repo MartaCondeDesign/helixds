@@ -127,6 +127,7 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     }
     editComponentProperty(key: string, v: Any) { if (!this.defs[key]) throw new Error(`editComponentProperty: no property ${key}`); for (const p of v.preferredValues ?? []) if (!p.key) throw new Error('preferredValues need each component\'s key'); Object.assign(this.defs[key], v); return key; }
   }
+  const effectStyles: Any[] = [{ id: 'S:focus,', name: 'shadow / focus', effects: [{ type: 'DROP_SHADOW', color: { r: 0.15, g: 0.39, b: 0.92, a: 0.25 }, offset: { x: 0, y: 0 }, radius: 0, spread: 3, visible: true }] }];
   const root = new N('DOCUMENT');
   let current: N = new N('PAGE');
   for (const name of opts.pages ?? ['Cover', '-', '✨ Icons', '-', 'Button', 'Tooltip']) { const p = new N('PAGE'); p.name = name; root.appendChild(p); }
@@ -175,6 +176,7 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     },
     async loadFontAsync(f: { family: string; style: string }) { loaded.add(fontKey(f)); },
     async getLocalTextStylesAsync() { return styles; },
+    async getLocalEffectStylesAsync() { return effectStyles; },
     async getStyleByIdAsync(id: string) { return styles.find(s => s.id === id) ?? null; },
     getLocalTextStyles() { throw new Error('getLocalTextStyles is not supported with documentAccess: dynamic-page — use getLocalTextStylesAsync'); },
     async getNodeByIdAsync(id: string) { const all = (n: N): N[] => [n, ...n.children.flatMap(all)]; return all(root).find(n => n.id === id) ?? null; },
@@ -189,6 +191,8 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
   };
   // instances answer getMainComponentAsync; text nodes and frames of the GRID table need a couple of fields
   (N.prototype as Any).getMainComponentAsync = async function (this: Any) { return this.main ?? null; };
+  // an Effect Style sets the node's effects, as in Figma (tokens-to-figma's shadow / focus: the field's focus glow)
+  (N.prototype as Any).setEffectStyleIdAsync = async function (this: Any, id: string) { const s = effectStyles.find(x => x.id === id); if (!s) throw new Error('setEffectStyleIdAsync: no such style'); this.effectStyleId = id; this.effects = s.effects.map((e: Any) => ({ ...e })); };
   Object.defineProperty(N.prototype, 'gridRowSizes', { get() { return (this._rows ??= Array.from({ length: this.gridRowCount ?? 0 }, () => ({}))); } });
   Object.defineProperty(N.prototype, 'gridColumnSizes', { get() { return (this._cols ??= Array.from({ length: this.gridColumnCount ?? 0 }, () => ({}))); } });
   return figma;

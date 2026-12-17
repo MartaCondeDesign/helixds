@@ -32,6 +32,9 @@
  *  10 clip       in a variant that draws the focus ring (state=focus / open) every frame around the ring layer has
  *                Clip Content off (a clipping parent cuts the ring) and the ring layer keeps it on (Figma only draws a
  *                shadow's spread on a clipping frame) — contracts/figma-conversion.json → variants.focusClip
+ *  10b ring     the focus indicator is where code draws it, in every state code shows it: an outline → a ring;
+ *               a spread-only box-shadow glow (a field's focus and open) → that spread on that layer; none where code has none
+ *  10c inside    an absolute layer (a chevron) stays inside its parent at every width (fullWidth): anchored to its side
  *  13 toggles    every BOOLEAN shows something: the layer it toggles isn't inside a hidden layer, nothing inside a
  *                toggled part is hidden with no toggle of its own, and it toggles the same part in every variant
  *  14 names      every variant's name lists the axes in the set's property order
@@ -59,7 +62,7 @@ const colById = Object.fromEntries(cols.map(c => [c.id, c]));
 const vars = await figma.variables.getLocalVariablesAsync();
 const varById = Object.fromEntries(vars.map(v => [v.id, v]));
 const theme = cols.find(c => c.name === 'Theme');
-const issues = { colors: [], spacing: [], spacers: [], states: [], parity: [], border: [], fallback: [], layout: [], binding: [], clip: [], propstar: [], lists: [], docCard: [], toggles: [], names: [] };
+const issues = { colors: [], spacing: [], spacers: [], states: [], parity: [], border: [], fallback: [], layout: [], binding: [], clip: [], ring: [], propstar: [], lists: [], docCard: [], toggles: [], names: [] };
 const where = (variant, node) => `${variant.name} › ${node === variant ? '(root)' : node.name}`;
 
 function checkPaints(variant, node, key) {
@@ -108,6 +111,31 @@ for (const variant of VARIANTS) walk(variant, variant);
 // 10 clip — the focus ring is a spread shadow outside the control: the frames around it must not clip it, and the
 // ring layer itself must (Figma only draws a shadow's spread on a clipping frame)
 const hasRing = n => (n.effects || []).some(e => e.type === 'DROP_SHADOW' && e.visible !== false && (e.spread || 0) > 0);
+// 10b ring — the focus indicator is where and how code draws it, in every state code shows it: an outline (Button)
+// → a ring in that variant; a spread-only box-shadow glow (form fields, focus AND open) → that spread on that layer
+// (only with an expected file measured since rings are: one from before has no ring rows, so it can't say "none")
+const ringsKnown = !!EXPECTED.colors && Object.values(EXPECTED.colors).some(c => Object.values(c.light ?? {}).some(p => p.ring));
+if (ringsKnown) for (const variant of VARIANTS) {
+  const want = Object.entries(EXPECTED.colors).find(([k]) => k === variant.name)?.[1]?.light ?? {};
+  const rings = Object.entries(want).filter(([, p]) => p.ring);
+  const glow = rings.find(([, p]) => p.ring.startsWith('glow:') ) , outline = rings.some(([, p]) => p.ring === 'outline');
+  const drawn = [variant, ...variant.findAll(n => 'effects' in n && n.type !== 'INSTANCE')].filter(hasRing);
+  if (outline) { if (!drawn.length) issues.ring.push(`${variant.name}: code draws a focus outline here — no ring in Figma`); }
+  else if (glow) {
+    const [layer, p] = glow, spread = Number(p.ring.slice(5));
+    const node = layer === '(root)' ? variant : variant.findOne(n => n.name === layer);
+    const fx = node && (node.effects || []).find(e => e.type === 'DROP_SHADOW' && e.visible !== false && (e.spread || 0) > 0);
+    if (!fx) issues.ring.push(`${variant.name}: code shows a ${spread}px focus glow on ${layer} — Figma has none there${drawn.length ? ` (it's on ${drawn.map(n => n === variant ? '(root)' : n.name).join(', ')})` : ''}`);
+    else if (fx.spread !== spread) issues.ring.push(`${where(variant, node)}: focus glow spread ${fx.spread} ≠ code ${spread}`);
+  } else if (Object.keys(want).length && drawn.length) issues.ring.push(`${variant.name}: a focus ring in Figma where code shows none`);
+}
+// 10c inside — an absolute layer (a field's chevron) sits inside its parent at every width: fullWidth moves the parent's
+// edge, so a layer placed at code's x for 320px falls outside a 600px field unless it's anchored to its side
+for (const variant of VARIANTS) for (const n of variant.findAll(n => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer')) {
+  const p = n.parent;
+  if (!p || !('width' in p)) continue;
+  if (n.x < -0.5 || n.y < -0.5 || n.x + n.width > p.width + 0.5 || n.y + n.height > p.height + 0.5) issues.layout.push(`${where(variant, n)}: outside its parent ${p.name} (x ${Math.round(n.x)}, width ${Math.round(n.width)} in ${Math.round(p.width)}) — anchor it to its side (constraints)`);
+}
 for (const variant of VARIANTS) {
   const st = variant.variantProperties?.state;
   if (st !== 'focus' && st !== 'open') continue;
@@ -206,6 +234,7 @@ if (EXPECTED.colors && theme) {
           const node = layer === '(root)' ? inst : inst.findOne(n => n.name === layer);
           if (!node) { issues.parity.push(`${variantName} › ${layer}: layer missing`); continue; }
           for (const [prop, hex] of Object.entries(props)) {
+            if (prop === 'ring') continue; // the focus indicator: check 10b
             const key = prop === 'stroke' ? 'strokes' : 'fills';
             const got = await resolvedColor(node, key, layer !== '(root)' && hex !== 'none'); // a part with no fill in code: its own fill, not its text's
             const close = (a, b) => a && b && [1, 3, 5].every(i => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 5);

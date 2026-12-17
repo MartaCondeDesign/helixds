@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — figma:build draws Combobox (bordered input field, open Menu) (#83) ([#83](https://github.com/MartaCondeDesign/helixds/pull/83))
-  - figma:build draws Combobox: a bordered <input> field and the open Menu
+- 2026-12-17 — figma:build anchors absolute icons, draws the field focus glow, audits both (latest commit)
+- 2026-12-17 — Update CHANGELOG.md for #83 ([`99fc258`](https://github.com/MartaCondeDesign/helixds/commit/99fc258))
+- 2026-12-17 — figma:build draws Combobox: a bordered <input> field and the open Menu ([`df9be77`](https://github.com/MartaCondeDesign/helixds/commit/df9be77))
 - 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (#81) ([`cbaf7d6`](https://github.com/MartaCondeDesign/helixds/commit/cbaf7d6))
   - Foundation › Missing Tokens: every value with no token, by category
 - 2026-12-17 — AI Speed charts: series names without "(min)" (#82) ([`3555d59`](https://github.com/MartaCondeDesign/helixds/commit/3555d59))

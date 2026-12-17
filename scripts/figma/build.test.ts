@@ -50,11 +50,18 @@ for (const name of blueprints) {
       if (n.type === 'INSTANCE') continue;
       for (const k of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'itemSpacing']) if (n[k]) assert.ok(n.boundVariables[k] || result.todo.some((t: string) => t.includes(k)), `${n.name} ${k} = ${n[k]} unbound`);
     }
-    // the focus ring on every focus variant
-    for (const v of set.children.filter((c: { name: string }) => c.name.includes('state=focus'))) {
-      const ring = p.build.ring === p.build.rootLayer ? v : v.findAll(() => true).find((n: { name: string }) => n.name === p.build.ring);
-      assert.equal(ring?.effects.length, 2, `${v.name}: focus ring`);
+    // the focus indicator: the two-shadow ring on every focus variant of a control with an outline (Button), the
+    // shadow / focus glow on the field in every state code shows it (a field's focus and open: Combobox)
+    for (const v of p.build.variants.filter(v => v.ring || v.glow)) {
+      const comp = set.children.find((c: { name: string }) => c.name === v.name);
+      const layer = v.glow?.layer ?? p.build.ring;
+      const node = layer === p.build.rootLayer ? comp : comp.findAll(() => true).find((n: { name: string }) => n.name === layer);
+      if (v.glow) assert.deepEqual(node?.effects.map((e: any) => e.spread), [v.glow.spread], `${v.name}: focus glow`);
+      else assert.equal(node?.effects.length, 2, `${v.name}: focus ring`);
     }
+    // an absolute layer stays inside its parent at every width (the fullWidth chevron)
+    for (const n of nodes.filter((n: any) => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer'))
+      assert.ok(n.x >= 0 && n.x + n.width <= n.parent.width + 0.5, `${n.name}: x ${n.x} outside its ${n.parent.width}px parent`);
     // a color-mix: a state-layer behind the content, stretched to its frame, at layer opacity
     const mixes = p.build.variants.filter(v => JSON.stringify(v.tree).includes('"stateLayer"'));
     for (const v of mixes) {
@@ -102,8 +109,8 @@ test('the fake is strict where Figma is', async () => {
 
 test('a set that does not fit in one call is built in parts, each safe to repeat', async () => {
   const p = plan('Badge');
-  const { build, audits } = scripts(p, { as: 'Badge', name: 'Badge', description: 'x', max: 22_000 });
-  assert.ok(build.length > 1 && [...build, ...audits].every(c => c.length <= 22_000), `${build.map(c => c.length)}`);
+  const { build, audits } = scripts(p, { as: 'Badge', name: 'Badge', description: 'x', max: 26_000 }); // the last call alone (builder + table + card) is ~23 000 since 2026-12-17
+  assert.ok(build.length > 1 && [...build, ...audits].every(c => c.length <= 26_000), `${build.map(c => c.length)}`);
   const figma = helixFile(p);
   const early = await runScript(build.at(-1)!, figma);
   assert.match(early.error, /0 of 5 variants/); // nothing to combine yet

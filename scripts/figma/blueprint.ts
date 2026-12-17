@@ -37,14 +37,14 @@ export type BpNode = {
   layout?: { mode: 'HORIZONTAL' | 'VERTICAL'; primary: string; counter: string; wrap: boolean };
   sizing: { h: 'HUG' | 'FILL' | 'FIXED'; v: 'HUG' | 'FILL' | 'FIXED' };
   size: { w: number; h: number };
-  absolute?: { x: number; y: number };
+  absolute?: { x: number; y: number; right?: number; bottom?: number };
   textAlign?: 'LEFT' | 'CENTER' | 'RIGHT';
   bind?: Record<string, Bound>;       // paddingTop… itemSpacing, cornerRadius, strokeWeight, width, height
   textStyle?: string | null;          // the semantic.textStyle key (caption-semibold)
   vars?: { fill?: string; stroke?: string; text?: string }; // the token each color comes from (first state, light) — build.ts prefers it
   children: BpNode[];
 };
-export type Paint = { fill?: string; stroke?: string; text?: string; opacity?: number;
+export type Paint = { fill?: string; stroke?: string; text?: string; opacity?: number; ring?: string;
   /** the fill is a CSS `color-mix(in srgb, var(--a) pct%, var(--b))`: Figma draws `b` with a state-layer of `a` at pct */
   mix?: { a: string; pct: number; b: string } };
 export type Blueprint = {
@@ -126,7 +126,8 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       for (const pe of ['::before', '::after']) { const ps = getComputedStyle(el, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${layer}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
       const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 }, children: [],
         grow: parseFloat(cs.flexGrow) || 0, selfAlign: cs.alignSelf, css: { display: cs.display, width: cs.width, textAlign: cs.textAlign } };
-      if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y) };
+      // its gaps to all four sides: Figma anchors it to the nearer side (a chevron at the end stays at the end when the field is wider)
+      if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y), right: Math.round(pr!.right - r.right), bottom: Math.round(pr!.bottom - r.bottom) };
       if (kind === 'frame') out.layout = { mode: modeOf(el, cs), primary: ALIGN[cs.justifyContent] ?? 'MIN', counter: ALIGN[cs.alignItems] ?? 'MIN', wrap: cs.flexWrap === 'wrap', stretch: /normal|stretch/.test(cs.alignItems) };
       if (kind === 'text') out.textAlign = cs.textAlign === 'center' ? 'CENTER' : /right|end/.test(cs.textAlign) ? 'RIGHT' : 'LEFT';
       return out;
@@ -365,6 +366,8 @@ async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
       const cs = getComputedStyle(el), p: Record<string, string | number> = {};
       if (n.kind === 'frame' || (n.kind === 'icon' && !(el instanceof SVGElement) && !n.textChild)) {
         if (!n.textChild) { p.fill = cs.backgroundColor; if (parseFloat(cs.borderTopWidth) > 0) p.stroke = cs.borderTopColor; }
+        // the focus indicator on this layer, in this state: an outline, or a spread-only box-shadow glow (see expected-styles)
+        if (!n.textChild && n.kind === 'frame') { const ring = (cs => cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 ? 'outline' : (m => m ? 'glow:' + parseFloat(m[1]) : null)((/inset/.test(cs.boxShadow) ? null : /(?:^|[\s)])0px 0px 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow))))(cs); if (ring) p.ring = ring; }
       }
       // an empty field shows its placeholder
       if (n.kind === 'text') p.text = /^(input|textarea)$/i.test(el.tagName) && !(el as HTMLInputElement).value ? getComputedStyle(el, '::placeholder').color : cs.color;
@@ -377,7 +380,7 @@ async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
     }
     return out;
   }, flat);
-  return Object.fromEntries(Object.entries(raw).map(([k, p]) => [k, Object.fromEntries(Object.entries(p).map(([q, x]) => [q, typeof x === 'number' ? x : toHex(x)]).filter(([, x]) => x !== 'none'))]));
+  return Object.fromEntries(Object.entries(raw).map(([k, p]) => [k, Object.fromEntries(Object.entries(p).map(([q, x]) => [q, typeof x === 'number' || q === 'ring' ? x : toHex(x)]).filter(([, x]) => x !== 'none'))]));
 }
 
 async function interact(page: Page, spec: Spec, scopeSel: string | null, state: string) {
@@ -414,50 +417,75 @@ async function main() {
   if (!spec) { console.error(`Usage: pnpm figma:blueprint <${Object.keys(SPECS).join('|')}>\n(a component needs a spec in scripts/figma/expected-styles.ts first)`); process.exit(1); }
   const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); // another installed browser than Playwright's own
-  // reduced motion + no CSS transitions: a thumb or indicator is measured where it ends, never mid-slide
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
-  // tsx keeps function names with a __name() helper the page doesn't have: the in-page walkers define named arrows
-  await page.addInitScript('globalThis.__name = (f) => f');
-  await page.addInitScript(fixToday, FIXED_TODAY); // a calendar marks today: the same day on every run
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
   const bp: Blueprint = { $comment: `Generated by pnpm figma:blueprint ${name} from Storybook — do not hand-edit.`, name, states: spec.states, ring: spec.focusTarget ?? spec.target, ...(spec.layerFor ? { layerFor: spec.layerFor } : {}), ...(spec.propertyWhen ? { propertyWhen: spec.propertyWhen } : {}), trees: {}, colors: {}, warnings: [] };
   const components = (JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/manifest.json'), 'utf8')).components as { name: string; category: string }[]).filter(c => c.name !== name && c.name !== 'Icon' && c.category !== 'layout').map(c => c.name);
-  for (const { v, state, storyId, args: args0, scopeSel, vScoped, variantName, layoutKey } of visits(name, spec)) {
-    const ba = typeof spec.blueprintArgs === 'function' ? spec.blueprintArgs(v) : spec.blueprintArgs ?? {};
-    await openStory(page, url, storyId, { ...args0, ...ba });
-    await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
-    await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
-    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
-    const sel = await rootSelector(page, vScoped, scopeSel);
-    const sk = await skeleton(page, sel, components);
-    if (!sk) { bp.warnings.push(`${variantName}: no root at ${sel}`); continue; }
-    if (!(layoutKey in bp.trees)) {
-      for (const w of sk.warnings) if (!bp.warnings.includes(w)) bp.warnings.push(w);
-      await cdp.send('CSS.disable').catch(() => {}); await cdp.send('CSS.enable');
-      bp.trees[layoutKey] = await measureTree(page, cdp, sk.tree as Skel, null, false, bp.warnings, layoutKey);
-      if (spec.inlineStart) {
-        await inlineStart(bp.trees[layoutKey]!, spec.inlineStart, page);
-        // its calc padding is replaced by the bound tokens: no warning for it
-        bp.warnings = bp.warnings.filter(w => !w.includes(`${spec.inlineStart!.into} paddingLeft =`));
+  // the visits of one variant (its states) stay together, so its tree is measured once; the variants run in parallel
+  // pages (BLUEPRINT_WORKERS, default 4: Combobox went from 3 min 25 s to about a minute) and are written back in visit order
+  const all = visits(name, spec);
+  const groups = new Map<string, typeof all>();
+  for (const x of all) (groups.get(x.layoutKey) ?? groups.set(x.layoutKey, []).get(x.layoutKey)!).push(x);
+  const queue = [...groups.values()];
+  const trees: Record<string, BpNode> = {}, colors: Blueprint['colors'] = {};
+  const warn: Record<string, { skeleton: string[]; tree: string[] }> = {};
+  const worker = async () => {
+    // reduced motion + no CSS transitions: a thumb or indicator is measured where it ends, never mid-slide
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    // tsx keeps function names with a __name() helper the page doesn't have: the in-page walkers define named arrows
+    await page.addInitScript('globalThis.__name = (f) => f');
+    await page.addInitScript(fixToday, FIXED_TODAY); // a calendar marks today: the same day on every run
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    for (let g = queue.shift(); g; g = queue.shift()) for (const { v, state, storyId, args: args0, scopeSel, vScoped, variantName, layoutKey } of g) {
+      const w = (warn[layoutKey] ??= { skeleton: [], tree: [] });
+      const ba = typeof spec.blueprintArgs === 'function' ? spec.blueprintArgs(v) : spec.blueprintArgs ?? {};
+      await openStory(page, url, storyId, { ...args0, ...ba });
+      await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
+      await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+      const sel = await rootSelector(page, vScoped, scopeSel);
+      const sk = await skeleton(page, sel, components);
+      if (!sk) { w.tree.push(`${variantName}: no root at ${sel}`); continue; }
+      if (!(layoutKey in trees)) {
+        for (const x of sk.warnings) if (!w.skeleton.includes(x)) w.skeleton.push(x);
+        await cdp.send('CSS.disable').catch(() => {}); await cdp.send('CSS.enable');
+        trees[layoutKey] = await measureTree(page, cdp, sk.tree as Skel, null, false, w.tree, layoutKey);
+        if (spec.inlineStart) {
+          await inlineStart(trees[layoutKey]!, spec.inlineStart, page);
+          // its calc padding is replaced by the bound tokens: no warning for it
+          w.tree = w.tree.filter(x => !x.includes(`${spec.inlineStart!.into} paddingLeft =`));
+        }
       }
+      await interact(page, vScoped, scopeSel, state);
+      const light = await paints(page, sk.tree as Skel);
+      // a color-mix fill (Chip's hover / press) has no variable: record what it mixes, while the state is on
+      for (const n of frames(sk.tree as Skel)) {
+        await mark(page, n.id);
+        const decl = (await declaredAny(cdp, 'background-color')) ?? (await declaredAny(cdp, 'background'));
+        const m = decl?.match(/color-mix\(in srgb,\s*var\((--helix-[\w-]+)\)\s+([\d.]+)%\s*,\s*var\((--helix-[\w-]+)\)\s*\)/);
+        if (m && light[n.layer]) light[n.layer]!.mix = { a: m[1]!, pct: Number(m[2]), b: m[3]! };
+      }
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+      await page.waitForTimeout(150);
+      const dark = await paints(page, sk.tree as Skel);
+      if (state === 'press') { await page.mouse.move(0, 0); await page.mouse.up(); }
+      colors[variantName] = { light, dark };
     }
-    await interact(page, vScoped, scopeSel, state);
-    const light = await paints(page, sk.tree as Skel);
-    // a color-mix fill (Chip's hover / press) has no variable: record what it mixes, while the state is on
-    for (const n of frames(sk.tree as Skel)) {
-      await mark(page, n.id);
-      const decl = (await declaredAny(cdp, 'background-color')) ?? (await declaredAny(cdp, 'background'));
-      const m = decl?.match(/color-mix\(in srgb,\s*var\((--helix-[\w-]+)\)\s+([\d.]+)%\s*,\s*var\((--helix-[\w-]+)\)\s*\)/);
-      if (m && light[n.layer]) light[n.layer]!.mix = { a: m[1]!, pct: Number(m[2]), b: m[3]! };
-    }
-    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
-    await page.waitForTimeout(150);
-    const dark = await paints(page, sk.tree as Skel);
-    if (state === 'press') { await page.mouse.move(0, 0); await page.mouse.up(); }
-    bp.colors[variantName] = { light, dark };
-  }
+    await page.close();
+  };
+  const workers = Math.max(1, Math.min(Number(process.env.BLUEPRINT_WORKERS) || 4, groups.size));
+  await Promise.all(Array.from({ length: workers }, worker));
   await browser.close();
+  // back in visit order, so the file doesn't change from one run to the next
+  const merged = new Set<string>();
+  for (const x of all) {
+    if (!merged.has(x.layoutKey)) {
+      merged.add(x.layoutKey);
+      if (x.layoutKey in trees) bp.trees[x.layoutKey] = trees[x.layoutKey]!;
+      for (const w of warn[x.layoutKey]?.skeleton ?? []) if (!bp.warnings.includes(w)) bp.warnings.push(w);
+      bp.warnings.push(...(warn[x.layoutKey]?.tree ?? []));
+    }
+    if (colors[x.variantName]) bp.colors[x.variantName] = colors[x.variantName]!;
+  }
   // one line per problem, with how many variants have it (not one per variant)
   const count = new Map<string, number>();
   for (const w of bp.warnings) { const k = w.replace(/^[^<›]*? › /, ''); count.set(k, (count.get(k) ?? 0) + 1); }

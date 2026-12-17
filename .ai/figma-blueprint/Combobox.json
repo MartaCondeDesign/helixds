@@ -208,7 +208,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -465,7 +467,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -656,7 +660,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -852,7 +858,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -1105,7 +1113,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -1363,7 +1373,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -1555,7 +1567,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -1752,7 +1766,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -2005,7 +2021,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -2263,7 +2281,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -2455,7 +2475,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -2652,7 +2674,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -2904,7 +2928,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -3161,7 +3187,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -3352,7 +3380,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -3548,7 +3578,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -3801,7 +3833,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -4059,7 +4093,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -4251,7 +4287,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -4448,7 +4486,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -4701,7 +4741,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -4959,7 +5001,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -5151,7 +5195,9 @@
               "children": [],
               "absolute": {
                 "x": 292,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -5348,7 +5394,9 @@
               "children": [],
               "absolute": {
                 "x": 1220,
-                "y": 8
+                "y": 8,
+                "right": 12,
+                "bottom": 8
               },
               "icon": {
                 "name": "IconChevronDown",
@@ -5543,7 +5591,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -5570,7 +5619,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -5599,7 +5649,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -5626,7 +5677,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -5767,7 +5819,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -5794,7 +5847,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -5823,7 +5877,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -5850,7 +5905,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -5956,7 +6012,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -5976,7 +6033,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -5998,7 +6056,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6018,7 +6077,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6124,7 +6184,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6144,7 +6205,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6166,7 +6228,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6186,7 +6249,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6523,7 +6587,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6550,7 +6615,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6579,7 +6645,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6606,7 +6673,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6747,7 +6815,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6774,7 +6843,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6803,7 +6873,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6830,7 +6901,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6936,7 +7008,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6956,7 +7029,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -6978,7 +7052,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -6998,7 +7073,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -7104,7 +7180,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -7124,7 +7201,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -7146,7 +7224,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#64748b"
@@ -7166,7 +7245,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#94a3b8"
@@ -7307,7 +7387,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7334,7 +7415,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7363,7 +7445,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7390,7 +7473,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7531,7 +7615,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7558,7 +7643,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7587,7 +7673,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7614,7 +7701,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7720,7 +7808,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7740,7 +7829,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7762,7 +7852,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7782,7 +7873,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7888,7 +7980,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7908,7 +8001,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -7930,7 +8024,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -7950,7 +8045,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8287,7 +8383,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8314,7 +8411,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8343,7 +8441,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8370,7 +8469,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8511,7 +8611,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8538,7 +8639,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8567,7 +8669,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8594,7 +8697,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8700,7 +8804,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8720,7 +8825,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8742,7 +8848,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8762,7 +8869,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8868,7 +8976,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8888,7 +8997,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8910,7 +9020,8 @@
         },
         "combobox-input": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#0f172a"
@@ -8930,7 +9041,8 @@
         },
         "combobox-input": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "combobox-input-text": {
           "text": "#f1f5f9"
@@ -8944,7 +9056,5 @@
       }
     }
   },
-  "warnings": [
-    "combobox-input paddingLeft = 36px comes from no --helix-* token (24 variants)"
-  ]
+  "warnings": []
 }
