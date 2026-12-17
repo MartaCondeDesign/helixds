@@ -140,6 +140,31 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "alert-label", "label": "text", "token": "--helix-alert-text", "kind": "color"},
+    {"part": "alert-description", "label": "text", "token": "--helix-alert-textDescription", "kind": "color"},
+    {"part": "alert", "label": "radius", "token": "--helix-alert-radius", "kind": "radius"},
+    {"part": "alert", "label": "padding", "token": "--helix-alert-padding", "kind": "space"},
+    {"part": "alert", "label": "gap", "token": "--helix-alert-gap", "kind": "space", "axis": "horizontal"},
+    {"part": "alert-content", "label": "gap", "token": "--helix-alert-contentGap", "kind": "space", "axis": "vertical"},
+    {"part": "alert-action", "label": "padding.top", "token": "--helix-alert-actionGap", "kind": "space", "axis": "vertical"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-borderWidth", "kind": "space"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-border-info", "kind": "space"},
+    {"part": "alert", "label": "fill", "token": "--helix-alert-fill-info", "kind": "color"},
+    {"part": "alert", "label": "fill", "token": "--helix-alert-fill-neutral", "kind": "color", "variant": "neutral"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-border-neutral", "kind": "color", "variant": "neutral"},
+    {"part": "alert", "label": "fill", "token": "--helix-alert-fill-success", "kind": "color", "variant": "success"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-border-success", "kind": "color", "variant": "success"},
+    {"part": "alert", "label": "fill", "token": "--helix-alert-fill-warning", "kind": "color", "variant": "warning"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-border-warning", "kind": "color", "variant": "warning"},
+    {"part": "alert", "label": "fill", "token": "--helix-alert-fill-danger", "kind": "color", "variant": "danger"},
+    {"part": "alert", "label": "border", "token": "--helix-alert-border-danger", "kind": "color", "variant": "danger"},
+    {"part": "alert-icon", "label": "width", "token": "--helix-alert-iconSize", "kind": "space", "axis": "horizontal"},
+    {"part": "alert-label", "label": "font-size", "token": "--helix-primitive-fontSize-s", "kind": "typography"},
+    {"part": "alert-label", "label": "font-weight", "token": "--helix-primitive-fontWeight-bold", "kind": "typography"},
+    {"part": "alert-description", "label": "font-size", "token": "--helix-primitive-fontSize-s", "kind": "typography"}
+  ],
   "a11y": {
     "role": "alert (variant danger or warning) / status (neutral, info, success) on the root; the close and action buttons are real buttons with accessible names",
     "announces": [

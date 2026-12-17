@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([#78](https://github.com/MartaCondeDesign/helixds/pull/78))
+- 2026-12-17 — Tokens panel reads each component's contract, not its .doc.ts (latest commit)
+- 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([`8d2846b`](https://github.com/MartaCondeDesign/helixds/commit/8d2846b))
   - AI Speed: older versions start where the component name starts
   - Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns
 - 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([`101e533`](https://github.com/MartaCondeDesign/helixds/commit/101e533))

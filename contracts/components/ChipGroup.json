@@ -97,6 +97,12 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "chip-group", "label": "gap.chips", "token": "--helix-spacing-2xs", "kind": "space", "meta": "4px, between chips and between wrapped rows: group-spacing.md"},
+    {"part": "chip-group", "label": "display", "value": "flex"},
+    {"part": "chip-group", "label": "flex-wrap", "value": "wrap"}
+  ],
   "a11y": {
     "role": "group (role=\"group\" + aria-label holding the chips' own buttons)",
     "keyboardNav": [

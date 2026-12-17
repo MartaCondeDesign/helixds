@@ -132,7 +132,7 @@ export type { TopBarProps }                                          from './lay
 export type { SideNavProps }                                         from './layout/SideNav';
 export type { AppShellProps }                                        from './layout/AppShell';
 export type { PageHeaderProps, PageHeaderLevel }                     from './layout/PageHeader';
-export type { ComponentDoc }                                         from './lib/component-doc';
+export type { ComponentDoc, ComponentTokenRow }                      from './lib/component-doc';
 
 // Utilities
 export { cn } from './lib/utils';

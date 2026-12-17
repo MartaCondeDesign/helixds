@@ -132,6 +132,28 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "popover-content", "label": "Background", "token": "--helix-popover-fill", "kind": "color", "colorRole": "background"},
+    {"part": "popover-content", "label": "Text", "token": "--helix-popover-text", "kind": "color", "colorRole": "text"},
+    {"part": "popover-content", "label": "Border", "token": "--helix-popover-border", "kind": "color", "colorRole": "border"},
+    {"part": "popover-content", "label": "border width", "token": "--helix-popover-borderWidth", "kind": "space"},
+    {"part": "popover-content", "label": "radius", "token": "--helix-popover-radius", "kind": "radius"},
+    {"part": "popover-content", "label": "shadow", "token": "--helix-popover-shadow", "kind": "shadow"},
+    {"part": "popover-content", "label": "padding", "token": "--helix-popover-padding", "kind": "space", "padding": "all"},
+    {"part": "popover-content", "label": "gap (title → body)", "token": "--helix-popover-gap", "kind": "space"},
+    {"part": "popover-content", "label": "distance from the trigger", "token": "--helix-popover-offset", "kind": "space"},
+    {"part": "popover-title", "label": "title fontSize", "token": "--helix-popover-titleFontSize", "kind": "typography"},
+    {"part": "popover-title", "label": "title fontWeight", "token": "--helix-popover-titleFontWeight", "kind": "typography"},
+    {"part": "popover-body", "label": "body fontSize", "token": "--helix-popover-fontSize", "kind": "typography"},
+    {"part": "popover-body", "label": "body fontWeight", "token": "--helix-popover-fontWeight", "kind": "typography"},
+    {"part": "popover-content", "label": "max-width", "value": "320px"},
+    {"part": "popover-content", "label": "max-width", "token": "--helix-spacing-xs", "kind": "space"},
+    {"part": "popover-content", "label": "transition", "token": "--helix-popover-duration", "kind": "animation"},
+    {"part": "popover-content", "label": "transition", "token": "--helix-popover-easing", "kind": "animation"},
+    {"part": "popover-content", "label": "outline", "token": "--helix-color-border-focus", "kind": "color", "state": "focus"},
+    {"part": "popover-content", "label": "outline", "value": "2px solid var(--helix-color-border-focus)", "kind": "space", "state": "focus"}
+  ],
   "a11y": {
     "role": "dialog (non-modal) on popover-content, labelled by popover-title",
     "keyboardNav": [

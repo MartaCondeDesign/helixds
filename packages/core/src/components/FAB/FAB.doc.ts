@@ -16,20 +16,6 @@ export const doc: ComponentDoc = {
 
   sizes: ['m'],
 
-  tokens: [
-    { part: 'fab-root', label: 'fill.default', token: '--helix-fab-fill-default', kind: 'color' },
-    { part: 'fab-root', label: 'fill.hover', token: '--helix-fab-fill-hover', kind: 'color', state: 'hover' },
-    { part: 'fab-root', label: 'fill.press', token: '--helix-fab-fill-press', kind: 'color', state: 'press' },
-    { part: 'fab-root', label: 'icon', token: '--helix-fab-icon', kind: 'color' },
-    { part: 'fab-root', label: 'radius', token: '--helix-fab-radius', kind: 'radius', meta: 'semantic.radius.full: true circle' },
-    { part: 'fab-root', label: 'shadow', token: '--helix-fab-shadow', kind: 'shadow', meta: 'ADR-005 amendment: FAB is the first non-overlay component allowed a shadow' },
-    { part: 'fab-root', label: 'size.m', token: '--helix-fab-height', kind: 'space', size: 'm', meta: 'width = height (circle), single size: reuses semantic.size.xl (48px)' },
-    { part: 'fab-action', label: 'size', token: '--helix-fab-action-height', kind: 'space', meta: '36px, local exception: revealed actions are smaller than the trigger' },
-    { part: 'fab-action', label: 'fill', token: '--helix-fab-action-fill', kind: 'color', meta: 'White: same look as an IconButton secondary variant' },
-    { part: 'fab-action', label: 'border', token: '--helix-fab-action-border', kind: 'color' },
-    { part: 'fab-action', label: 'icon', token: '--helix-fab-action-icon', kind: 'color' },
-  ],
-
   features: [
     'forwardRef: accepts a ref to the trigger <button>',
     'Speed-dial expand/collapse: actions fade/scale/slide in and out via Motion springs (ADR-007); see .ai/maps/patterns/motion-effects.md',

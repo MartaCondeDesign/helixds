@@ -10,11 +10,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'topbar-root', label: 'height', token: '--helix-topBar-height', kind: 'space' },
-    { part: 'topbar-root', label: 'fill', token: '--helix-topBar-fill', kind: 'color' },
-    { part: 'topbar-root', label: 'border-bottom', token: '--helix-topBar-border', kind: 'color' },
-  ],
   features: [
     'start/end: slot pattern, not fixed single-purpose props, so TopBar isn’t over-fitted to one exact button count',
   ],

@@ -12,11 +12,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: ['s', 'm'],
-  tokens: [
-    { part: 'chip-group', label: 'gap.chips', token: '--helix-spacing-2xs', kind: 'space', meta: '4px, between chips and between wrapped rows: group-spacing.md' },
-    { part: 'chip-group', label: 'display', value: 'flex' },
-    { part: 'chip-group', label: 'flex-wrap', value: 'wrap' },
-  ],
   features: [
     'label: required accessible name for the group (aria-label); never shown',
     'options: array of { value, label, icon?, disabled? }',

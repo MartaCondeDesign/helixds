@@ -66,6 +66,37 @@
     "forbidden": ["primitive.color", "shadow"]
   },
 
+  "tokens": [
+    {"part": "accordion-root", "label": "fill", "token": "--helix-accordion-fill", "kind": "color"},
+    {"part": "accordion-root", "label": "border", "token": "--helix-accordion-border", "kind": "color"},
+    {"part": "accordion-header", "label": "text", "token": "--helix-accordion-text", "kind": "color"},
+    {"part": "accordion-chevron", "label": "chevron", "token": "--helix-accordion-chevron", "kind": "color"},
+    {"part": "accordion-root", "label": "border-radius", "token": "--helix-accordion-radius", "kind": "radius"},
+    {"part": "accordion-header", "label": "gap", "token": "--helix-accordion-padding-y", "kind": "space"},
+    {"part": "accordion-header", "label": "padding", "token": "--helix-accordion-padding-x", "kind": "space"},
+    {"part": "accordion-header", "label": "font-size", "token": "--helix-accordion-fontSize", "kind": "typography"},
+    {"part": "accordion-header", "label": "font-weight", "token": "--helix-accordion-fontWeight", "kind": "typography"},
+    {"part": "accordion-header", "label": "text", "token": "--helix-accordion-text-disabled", "kind": "color", "state": "disabled"},
+    {"part": "accordion-header", "label": "fill", "token": "--helix-accordion-fill-disabled", "kind": "color", "state": "disabled"},
+    {"part": "accordion-header", "label": "border", "token": "--helix-accordion-border-disabled", "kind": "color", "state": "disabled"},
+    {"part": "accordion-chevron", "label": "icon", "token": "--helix-accordion-chevron-disabled", "kind": "color", "state": "disabled"},
+    {"part": "accordion-panel", "label": "transition", "token": "--helix-accordion-duration-collapse", "kind": "animation"},
+    {"part": "accordion-panel", "label": "transition", "token": "--helix-accordion-easing-collapse", "kind": "animation"},
+    {"part": "accordion-panel", "label": "transition", "token": "--helix-accordion-duration-expand", "kind": "animation", "meta": "When state open"},
+    {"part": "accordion-panel", "label": "transition", "token": "--helix-accordion-easing", "kind": "animation", "meta": "When state open"},
+    {"part": "accordion-panel-inner", "label": "filter", "token": "--helix-accordion-blur-enter", "kind": "space"},
+    {"part": "accordion-panel-inner", "label": "padding", "token": "--helix-accordion-padding-x", "kind": "space"},
+    {"part": "accordion-panel-inner", "label": "padding", "token": "--helix-accordion-padding-y", "kind": "space"},
+    {"part": "accordion-panel-inner", "label": "transition", "token": "--helix-accordion-duration-collapse", "kind": "animation"},
+    {"part": "accordion-panel-inner", "label": "transition", "token": "--helix-accordion-easing-collapse", "kind": "animation"},
+    {"part": "accordion-panel-inner", "label": "transition", "token": "--helix-accordion-duration-expand", "kind": "animation", "meta": "When state open"},
+    {"part": "accordion-panel-inner", "label": "transition", "token": "--helix-accordion-easing", "kind": "animation", "meta": "When state open"},
+    {"part": "accordion-chevron", "label": "transition", "token": "--helix-accordion-duration-chevron", "kind": "animation"},
+    {"part": "accordion-chevron", "label": "transition", "token": "--helix-accordion-easing-collapse", "kind": "animation"},
+    {"part": "accordion-chevron", "label": "transition", "token": "--helix-accordion-easing", "kind": "animation", "meta": "When state open"},
+    {"part": "accordion-root", "label": "border", "value": "1px solid var(--helix-accordion-border)", "kind": "space"}
+  ],
+
   "a11y": {
     "role": "native <details>/<summary> disclosure — no hand-rolled role needed",
     "announces": ["group"],

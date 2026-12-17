@@ -196,7 +196,8 @@ specific one instead of grepping blind:
 4. `packages/core/src/globals.css` — every `var(--helix-{old-name})` reference.
 5. Figma "Theme" (and other) variable collections — rename the matching variable by hand via
    `use_figma` (see `.ai/skills/tokens-to-figma.md`). Nothing syncs code → Figma automatically.
-6. `apps/storybook/stories/**/*.tsx` — `helixTokens` documentation arrays and any inline
+6. `contracts/components/*.json` → `tokens` (the Tokens panel's rows; `pnpm verify:contract-tokens` flags a
+   name helix.css no longer defines) and `apps/storybook/stories/**/*.tsx` — any inline
    `style={{ color: 'var(--helix-*)' }}` usage. These are the most numerous and easiest to miss.
 7. `.ai/maps/patterns/*.md`, `AGENTS.md`, and any other prose docs with example code.
 8. Run `pnpm verify:contract && pnpm verify:props && pnpm eval:run && pnpm lint:ai` — none of these

@@ -2,6 +2,12 @@
 
 The Storybook addon reads `parameters.helixTokens` from the active story and renders a custom tab.
 
+**In Helix, `parameters.helixTokens` is each component's own contract** (`contracts/components/{Name}.json`
+→ `tokens`), set by `apps/storybook/stories/_shared/component-docs.tsx`. The `.doc.ts` holds no tokens.
+`pnpm verify:contract-tokens` (pre-commit) keeps that list true to the component's CSS in `globals.css`:
+every token it lists exists, every `var(--helix-*)` the CSS applies is listed, and every raw value
+(hex, rgb(), px…) the CSS applies has a `value` row. `--fix` appends the missing rows from the CSS.
+
 Helix's own `data-helix-part`/`data-variant` DOM convention and lilac highlight color are
 just this addon's *defaults* — a project using this addon outside Helix can override both
 via `parameters.helixTokensConfig` in its own `.storybook/preview.ts`, with no fork
@@ -134,10 +140,13 @@ Rules:
   visible (a closed Modal, a Toast before it fires, a Tooltip before hover), every row is shown
   and tagged `HIDDEN`; values are read from the token itself. A component that is on screen
   still hides sub-parts the story doesn't render (Card without a header).
-- **Applied tokens first, hardcoded values last — a token is never shown as hardcoded.** Text
-  on screen that no row documents is looked up in the CSS: if a token colors it, the row shows
-  that token (and is skipped if the token is already documented); only text with no token
-  behind it shows its raw value, tagged `hardcoded`.
+- **Applied tokens first, values with no token last — a token is never shown as hardcoded.** A
+  `value` row (a raw value the contract records) is tagged `no token` under its value.
+- **Nothing the CSS applies is hidden, but a gap is marked.** Text on screen that no contract row
+  documents is looked up in the CSS: if a token colors it, the row shows that token (skipped if the
+  token is already documented on that element or one containing it); text with no token behind it
+  shows its raw value, tagged `no token`. Either way the Element cell gets a `NOT IN CONTRACT` badge
+  (warning colors): it's a row to add to the contract.
 - **Color is split into sections:** BACKGROUND, BORDER, one TEXT section per kind of text
   (`TEXT · VALUE`, `TEXT · PLACEHOLDER`, `TEXT · LABEL`…), ICON. Value and placeholder are
   different categories, never one "text" pile.
@@ -232,6 +241,6 @@ icon-only slot, or a padding row, or `isSizing`), it returns `null` and `drawDim
 falls back to the generic container-relative line described in the table above.
 
 This depends on every component rendering `data-helix-part="<part>"` (matching the
-`part` used in its `.doc.ts` `tokens[]`, per the naming rule above) on the DOM node the
+`part` used in its contract's `tokens[]`, per the naming rule above) on the DOM node the
 token actually affects, and `data-variant="<variant>"` on that same node when the
 component has variants.

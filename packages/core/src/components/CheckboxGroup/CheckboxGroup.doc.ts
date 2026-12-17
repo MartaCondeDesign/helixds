@@ -15,18 +15,6 @@ export const doc: ComponentDoc = {
     { name: 'horizontal', description: 'Options lay out left to right. Use for short option sets only.' },
   ],
   sizes: [],
-  tokens: [
-    { part: 'checkbox-group-legend', label: 'Group label text', token: '--helix-checkbox-text-label', kind: 'color' },
-    { part: 'checkbox-group-error', label: 'Error text', token: '--helix-checkbox-text-error', kind: 'color' },
-    { part: 'checkbox-group-legend', label: 'legend', token: '--helix-primitive-fontSize-s', kind: 'typography', meta: 'Label' },
-    { part: 'checkbox-group-legend', label: 'legend.weight', token: '--helix-primitive-fontWeight-medium', kind: 'typography', meta: 'Medium' },
-    { part: 'checkbox-group', label: 'gap.legend.options', token: '--helix-primitive-spacing-50', kind: 'space', axis: 'vertical' },
-    { part: 'checkbox-group-options', label: 'gap.options', token: '--helix-primitive-spacing-75', kind: 'space', axis: 'vertical' },
-    { part: 'checkbox-group', label: 'display', value: 'flex' },
-    { part: 'checkbox-group', label: 'flex-direction', value: 'column' },
-    { part: 'checkbox-group-options', label: 'display', value: 'flex' },
-    { part: 'checkbox-group-options', label: 'flex-direction', value: 'column' },
-  ],
   features: [
     'label: required legend for the whole group',
     'options: array of { value, label, description?, disabled? }',

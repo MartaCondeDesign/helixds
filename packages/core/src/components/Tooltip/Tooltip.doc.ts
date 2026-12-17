@@ -13,16 +13,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'tooltip-content', label: 'fill', token: '--helix-tooltip-fill', kind: 'color' },
-    { part: 'tooltip-content', label: 'text', token: '--helix-tooltip-text', kind: 'color' },
-    { part: 'tooltip-content', label: 'radius', token: '--helix-tooltip-radius', kind: 'radius' },
-    { part: 'tooltip-content', label: 'shadow', token: '--helix-tooltip-shadow', kind: 'shadow' },
-    { part: 'tooltip-content', label: 'padding-x', token: '--helix-tooltip-padding-x', kind: 'space' },
-    { part: 'tooltip-content', label: 'padding-y', token: '--helix-tooltip-padding-y', kind: 'space' },
-    { part: 'tooltip-content', label: 'offset', token: '--helix-tooltip-offset', kind: 'space' },
-    { part: 'tooltip-content', label: 'delay', token: '--helix-tooltip-delay', kind: 'other' },
-  ],
   features: [
     'label: the tooltip text (short, plain text only)',
     'placement: top/bottom/left/right, a preference: auto-flips to the opposite side (and clamps sideways) if that would clip the viewport (see the Tooltip contract)',

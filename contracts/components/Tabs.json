@@ -149,6 +149,28 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "tabs-tab-label", "label": "Default text", "token": "--helix-tabs-text-default", "kind": "color", "colorRole": "text"},
+    {"part": "tabs-tab-label", "label": "Selected text", "token": "--helix-tabs-text-selected", "kind": "color", "colorRole": "text", "meta": "aria-selected=\"true\", and hover"},
+    {"part": "tabs-tab-label", "label": "Disabled text", "token": "--helix-tabs-text-disabled", "kind": "color", "colorRole": "text", "state": "disabled"},
+    {"part": "tabs-indicator", "label": "Indicator", "token": "--helix-tabs-indicator", "kind": "color", "colorRole": "background"},
+    {"part": "tabs-indicator", "label": "indicator.height", "token": "--helix-tabs-indicatorWidth", "kind": "space"},
+    {"part": "tabs-list", "label": "Bottom border", "token": "--helix-tabs-border", "kind": "color", "colorRole": "border"},
+    {"part": "tabs-list", "label": "border width", "token": "--helix-tabs-borderWidth", "kind": "space"},
+    {"part": "tabs-list", "label": "gap", "token": "--helix-tabs-gap", "kind": "space", "axis": "horizontal"},
+    {"part": "tabs-tab", "label": "tab.height", "token": "--helix-tabs-height", "kind": "space", "meta": "semantic.size.m"},
+    {"part": "tabs-tab", "label": "tab.paddingX", "token": "--helix-tabs-paddingX", "kind": "space", "axis": "horizontal"},
+    {"part": "tabs-tab", "label": "tab.fontSize", "token": "--helix-tabs-fontSize", "kind": "typography"},
+    {"part": "tabs-tab", "label": "tab.fontWeight", "token": "--helix-tabs-fontWeight", "kind": "typography"},
+    {"part": "tabs-panel", "label": "space above the panel", "token": "--helix-tabs-panelGap", "kind": "space", "padding": "top"},
+    {"part": "tabs-tab", "label": "transition", "token": "--helix-primitive-duration-fast", "kind": "animation"},
+    {"part": "tabs-tab", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "tabs-tab", "label": "outline", "token": "--helix-color-border-focus", "kind": "color", "state": "focus"},
+    {"part": "tabs-panel", "label": "outline", "token": "--helix-color-border-focus", "kind": "color", "state": "focus"},
+    {"part": "tabs-tab", "label": "outline", "value": "2px solid var(--helix-color-border-focus)", "kind": "space", "state": "focus"},
+    {"part": "tabs-panel", "label": "outline", "value": "2px solid var(--helix-color-border-focus)", "kind": "space", "state": "focus"}
+  ],
   "a11y": {
     "role": "tablist / tab / tabpanel (hand-rolled — see rationale)",
     "keyboardNav": [
