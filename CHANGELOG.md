@@ -35,7 +35,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-17 — Add Spinner component and use it in Button, IconButton and Input ([`8e24eda`](https://github.com/MartaCondeDesign/helixds/commit/8e24eda))
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -100,14 +99,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — eslint-plugin test: use a name Helix doesn't have (Spinner now exists) (latest commit)
-- 2026-12-17 — Update CHANGELOG.md for #77 ([`576bd85`](https://github.com/MartaCondeDesign/helixds/commit/576bd85))
-- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/project-thread-g69moa ([`c240172`](https://github.com/MartaCondeDesign/helixds/commit/c240172))
+- 2026-12-17 — Spinner component, used by Button, IconButton and Input (code and Figma) (#77) ([#77](https://github.com/MartaCondeDesign/helixds/pull/77))
+  - Add Spinner component and use it in Button, IconButton and Input
+  - Record the Figma sync of Spinner, Button, IconButton and Input
+  - Spinner: map its stories to Figma (owner's choice)
+  - eslint-plugin test: use a name Helix doesn't have (Spinner now exists)
 - 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([`8d2846b`](https://github.com/MartaCondeDesign/helixds/commit/8d2846b))
   - AI Speed: older versions start where the component name starts
   - Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns
-- 2026-12-17 — Spinner: map its stories to Figma (owner's choice) ([`82b2f78`](https://github.com/MartaCondeDesign/helixds/commit/82b2f78))
-- 2026-12-17 — Record the Figma sync of Spinner, Button, IconButton and Input ([`32042c9`](https://github.com/MartaCondeDesign/helixds/commit/32042c9))
 - 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([`101e533`](https://github.com/MartaCondeDesign/helixds/commit/101e533))
   - AI Speed: one row per component with older versions folded, every component in one chart, AI Speed by month; drop Every recorded session
 - 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
