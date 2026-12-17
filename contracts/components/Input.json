@@ -266,11 +266,6 @@
             "true"
           ]
         },
-        "input-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "input-spinner": {
           "aria-hidden": [
             "true"
@@ -294,7 +289,7 @@
           "light": "17.06:1 — #0f172a on #f8fafc",
           "dark": "13.35:1 — #f1f5f9 on #1e293b"
         },
-        "input-field (m)": {
+        "input-field": {
           "light": "17.85:1 — #0f172a on #ffffff",
           "dark": "16.29:1 — #f1f5f9 on #0f172a"
         },
@@ -306,37 +301,21 @@
           "light": "6.47:1 — #b91c1c on #ffffff",
           "dark": "12.65:1 — #fecdd3 on #0f172a"
         },
-        "input-icon (icon m)": {
+        "input-icon (icon)": {
           "light": "7.58:1 — #475569 on #ffffff",
           "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
-        "input-spinner (icon m)": {
+        "input-spinner (icon)": {
           "light": "7.58:1 — #475569 on #ffffff",
           "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
-        "input-field (s)": {
-          "light": "17.85:1 — #0f172a on #ffffff",
-          "dark": "16.29:1 — #f1f5f9 on #0f172a"
-        },
-        "input-field (l)": {
-          "light": "17.85:1 — #0f172a on #ffffff",
-          "dark": "16.29:1 — #f1f5f9 on #0f172a"
-        },
-        "input-icon (icon s)": {
-          "light": "7.58:1 — #475569 on #ffffff",
-          "dark": "6.96:1 — #94a3b8 on #0f172a"
-        },
-        "input-icon (icon l)": {
-          "light": "7.58:1 — #475569 on #ffffff",
-          "dark": "6.96:1 — #94a3b8 on #0f172a"
-        },
-        "input-icon-end (icon m)": {
+        "input-icon-end (icon)": {
           "light": "7.58:1 — #475569 on #ffffff",
           "dark": "6.96:1 — #94a3b8 on #0f172a"
         }
       },
       "targetSize": {
-        "input-field": "smallest 169×22 px"
+        "input-field": "smallest 260×30 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

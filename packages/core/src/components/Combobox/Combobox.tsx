@@ -237,7 +237,7 @@ export function Combobox({
         </span>
       )}
       {invalid && errorMessage && (
-        <span id={errId} data-helix-part="combobox-error" role="alert">
+        <span id={errId} data-helix-part="combobox-error">
           {errorMessage}
         </span>
       )}

@@ -96,7 +96,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </span>
         )}
         {invalid && errorMessage && (
-          <span id={errId} data-helix-part="textarea-error" role="alert">
+          <span id={errId} data-helix-part="textarea-error">
             {errorMessage}
           </span>
         )}

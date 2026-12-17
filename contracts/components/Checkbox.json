@@ -173,6 +173,11 @@
       "name": "value",
       "type": "string | undefined",
       "description": "Native form field value."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string | undefined",
+      "description": "Ids of more text that describes the checkbox, added after its own description and error. CheckboxGroup sets it to the group's error, so each option reads it. Screen-reader only."
     }
   ],
   "sizing": {
@@ -239,11 +244,6 @@
             "true"
           ]
         },
-        "checkbox-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "checkbox-required": {
           "aria-hidden": [
             "true"
@@ -254,8 +254,8 @@
         "checkbox \"Default\"",
         "checkbox \"Checked\" [checked]",
         "checkbox \"Indeterminate\" [checked=mixed]",
-        "checkbox \"Disabled unchecked\" [disabled]",
-        "checkbox \"Disabled checked\" [checked] [disabled]"
+        "checkbox \"Disabled\" [disabled]",
+        "checkbox \"Disabled\" [checked] [disabled]"
       ],
       "contrast": {
         "checkbox-text": {
@@ -272,7 +272,7 @@
         }
       },
       "targetSize": {
-        "checkbox-input": "smallest 71×21 px"
+        "checkbox-input": "smallest 72×21 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
@@ -299,7 +299,7 @@
         "ai-visual",
         "human"
       ],
-      "changed": "2026-10-12"
+      "changed": "2026-12-17"
     }
   },
   "figma": {

@@ -145,11 +145,6 @@
             "true"
           ]
         },
-        "multi-select-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "multi-select-required": {
           "aria-hidden": [
             "true"
@@ -178,7 +173,7 @@
         }
       },
       "targetSize": {
-        "multi-select-trigger": "smallest 68×24 px"
+        "multi-select-trigger": "smallest 88×24 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

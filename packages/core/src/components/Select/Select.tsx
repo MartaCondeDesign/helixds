@@ -234,7 +234,7 @@ export function Select({
         </span>
       )}
       {invalid && errorMessage && (
-        <span id={errId} data-helix-part="select-error" role="alert">
+        <span id={errId} data-helix-part="select-error">
           {errorMessage}
         </span>
       )}

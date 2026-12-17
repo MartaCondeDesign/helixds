@@ -99,12 +99,18 @@ export async function checkFocusVisible(page: Page, maxStops = 12): Promise<Focu
     return els.flatMap(el => {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return [];
+      // Scrolled out of sight inside a scroller of its own (a page's form column after errors made it taller):
+      // the page screenshot can't reach it, so it has no baseline here. Tabbing to it scrolls it into view.
+      if (r.bottom <= 0 || r.right <= 0 || r.top >= innerHeight || r.left >= innerWidth) return [];
       // Already open (a Select whose list is showing): its open state draws the same ring as focus by design,
       // so the unfocused crop isn't a neutral baseline — it can't be judged here, in either direction.
       if (el.getAttribute('aria-expanded') === 'true') return [];
       if (!el.dataset.a11yFocusId) el.dataset.a11yFocusId = String(Math.random()).slice(2);
       // Padded: rings are often drawn outside the box (outline-offset, box-shadow spread).
-      return [{ id: el.dataset.a11yFocusId, clip: { x: Math.max(0, r.left - 6), y: Math.max(0, r.top - 6), width: r.width + 12, height: r.height + 12 } }];
+      return [{ id: el.dataset.a11yFocusId, clip: (() => {
+        const x = Math.max(0, r.left - 6), y = Math.max(0, r.top - 6);
+        return { x, y, width: Math.min(r.right + 6, innerWidth) - x, height: Math.min(r.bottom + 6, innerHeight) - y };
+      })() }];
     });
   }, ROOT);
   const baseline = new Map<string, { clip: { x: number; y: number; width: number; height: number }; png: Buffer }>();

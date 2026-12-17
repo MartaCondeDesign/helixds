@@ -72,7 +72,8 @@
       "required",
       "id",
       "name",
-      "value"
+      "value",
+      "aria-describedby"
     ],
     "CheckboxGroup": [
       "options",

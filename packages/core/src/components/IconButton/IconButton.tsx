@@ -59,11 +59,16 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         data-variant={variant}
         data-size={size}
         data-loading={isLoading ? 'true' : undefined}
-        disabled={isDisabled}
+        // Loading keeps the button focusable: native `disabled` would drop focus to <body> mid-submit, and a
+        // keyboard or screen-reader user loses their place (WCAG 2.4.3). aria-disabled + the click guard
+        // below make it inert instead. See .ai/maps/patterns/form-validation.md.
+        disabled={disabled}
+        aria-disabled={isLoading && !disabled ? 'true' : undefined}
         aria-busy={isLoading ? 'true' : undefined}
         aria-label={label}
         className={cn(className)}
-        onClick={onClick}
+        // While loading, a click (or Enter submitting its form) does nothing, as native disabled would.
+        onClick={isLoading ? (e: React.MouseEvent<HTMLButtonElement>) => e.preventDefault() : onClick}
         transition={{ duration: 0.1 }}
         {...(isDisabled ? {} : { whileTap: { scale: PRESS_SCALE_COMPACT } })}
         {...props}

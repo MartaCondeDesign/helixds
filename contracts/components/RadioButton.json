@@ -106,18 +106,13 @@
           "aria-describedby": [
             "(id)"
           ]
-        },
-        "radio-item-error": {
-          "role": [
-            "alert"
-          ]
         }
       },
       "announced": [
         "radio \"Default\"",
         "radio \"Checked\" [checked]",
-        "radio \"Disabled unchecked\" [disabled]",
-        "radio \"Disabled checked\" [checked] [disabled]",
+        "radio \"Disabled\" [disabled]",
+        "radio \"Disabled\" [checked] [disabled]",
         "radio \"Free\" [checked]"
       ],
       "contrast": {
