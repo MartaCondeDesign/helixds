@@ -53,6 +53,7 @@ jobs:
       - name: Contracts, props and tokens
         run: |
           pnpm verify:contract
+          pnpm -s verify:contract-tokens
           pnpm -s verify:a11y-contracts
           pnpm verify:props
           pnpm verify:types
@@ -94,6 +95,7 @@ jobs:
         run: |
           pnpm -s docs:contract-imports
           pnpm docs:token-exceptions
+          pnpm -s docs:missing-tokens
           pnpm docs:figma-map
           pnpm docs:readme
           node scripts/sync-skills.mjs

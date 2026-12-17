@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export interface TokenRow { part: string; label: string; token?: string; value?: string }
+export interface TokenRow { part: string; label: string; token?: string; value?: string; source?: 'css' | 'js' }
 export interface Contract { name: string; anatomy?: { part: string }[]; tokens?: TokenRow[] }
 export interface CssDecl { part: string; scope: string; selector: string; property: string; value: string }
 export interface ComponentReport {
@@ -24,6 +24,8 @@ export interface ComponentReport {
   unknownTokens: { part: string; token: string }[];
   missingTokens: { part: string; property: string; token: string; selector: string }[];
   missingValues: { part: string; property: string; value: string; selector: string }[];
+  /** A `value` row whose raw literal the CSS doesn't apply on that part any more (copied from an old .doc.ts). */
+  staleValues: { part: string; label: string; value: string }[];
 }
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -100,7 +102,13 @@ export function checkComponent(contract: Contract, decls: CssDecl[], defined: Se
     seen.add(key);
     missingValues.push({ part: d.part, property: d.property, value: d.value, selector: d.selector });
   }
-  return { name: contract.name, rows: rows.length, unknownTokens, missingTokens, missingValues };
+  const staleValues = rows.filter(r => r.value !== undefined && !r.token && r.source !== 'js').filter(r => {
+    const literals = rawLiterals(r.value!);
+    if (!literals.length) return false;
+    const onPart = mine.filter(d => d.part === r.part);
+    return !onPart.some(d => literals.every(l => rawLiterals(d.value).map(norm).includes(norm(l))));
+  }).map(r => ({ part: r.part, label: r.label, value: r.value! }));
+  return { name: contract.name, rows: rows.length, unknownTokens, missingTokens, missingValues, staleValues };
 }
 
 export function loadInputs() {

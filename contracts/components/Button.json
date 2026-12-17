@@ -189,7 +189,6 @@
     {"part": "button", "label": "align-items", "value": "center"},
     {"part": "button", "label": "justify-content", "value": "center"},
     {"part": "button", "label": "font-family", "value": "inherit"},
-    {"part": "button", "label": "border", "value": "1px solid transparent"},
     {"part": "button", "label": "cursor", "value": "pointer"},
     {"part": "button", "label": "white-space", "value": "nowrap"},
     {"part": "button", "label": "user-select", "value": "none"},

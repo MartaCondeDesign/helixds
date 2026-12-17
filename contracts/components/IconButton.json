@@ -125,7 +125,6 @@
     {"part": "icon-button", "label": "display", "value": "inline-flex"},
     {"part": "icon-button", "label": "align-items", "value": "center"},
     {"part": "icon-button", "label": "justify-content", "value": "center"},
-    {"part": "icon-button", "label": "border", "value": "1px solid transparent"},
     {"part": "icon-button", "label": "cursor", "value": "pointer"},
     {"part": "icon-button", "label": "outline", "value": "none"},
     {"part": "icon-button", "label": "flex-shrink", "value": "0"},

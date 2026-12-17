@@ -109,7 +109,6 @@
     {"part": "radio-item", "label": "gap.control.content", "token": "--helix-primitive-spacing-50", "kind": "space", "axis": "horizontal"},
     {"part": "radio-item-content", "label": "gap.label.description", "token": "--helix-primitive-spacing-25", "kind": "space", "axis": "vertical"},
     {"part": "radio-legend", "label": "gap.legend.options", "token": "--helix-primitive-spacing-25", "kind": "space", "axis": "vertical"},
-    {"part": "radio-control", "label": "radio.control", "value": "9999px", "kind": "radius", "meta": "Always a full circle: no semantic.radius token, radios are round by definition"},
     {"part": "radio-group", "label": "display", "value": "block"},
     {"part": "radio-options", "label": "display", "value": "flex"},
     {"part": "radio-options", "label": "flex-direction", "value": "column"},

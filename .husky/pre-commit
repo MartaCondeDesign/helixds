@@ -3,6 +3,7 @@
 pnpm verify:contract && (test -f packages/tokens/dist/helix.css || pnpm -s --filter @helixds/tokens build >/dev/null) && pnpm -s verify:contract-tokens && pnpm -s verify:archetypes && pnpm -s verify:field-sizes && pnpm -s verify:no-dashes && pnpm -s lint:stories && pnpm -s figma:props --staged && pnpm -s verify:a11y-contracts && pnpm verify:props && pnpm verify:tokens && pnpm -s verify:dtcg && pnpm -s verify:storybook-tokens && pnpm -s test:storybook-tokens && pnpm eval:run && pnpm eval:calibrate &&
 pnpm -s docs:contract-imports && git add contracts/components &&
 pnpm docs:token-exceptions && git add .ai/maps/component-token-exceptions.md &&
+pnpm -s docs:missing-tokens && git add .ai/maps/missing-tokens.json &&
 pnpm docs:figma-map && git add .ai/maps/figma-map.md &&
 pnpm docs:readme && git add README.md AGENTS.md llms.txt &&
 node scripts/sync-skills.mjs && git add -A .agents/skills .claude/skills .gemini/skills .github/skills &&

@@ -224,6 +224,10 @@ pnpm verify:contract-tokens a component's contract (`tokens`, the one source of 
                             in globals.css: every token listed exists in helix.css, every var(--helix-*) the CSS applies
                             is listed, every raw value (hex, rgb(), px…) has a `value` row. --fix appends the missing
                             rows from the CSS (never removes one, never picks a token); --only <Name,Name>. Runs in pre-commit
+pnpm docs:missing-tokens    every raw value a component applies with no token (contract `value` rows), grouped by category,
+                            each value once with the components that use it and their count → .ai/maps/missing-tokens.json,
+                            shown in Storybook's Foundation › Missing Tokens (owner 2026-12-17). Pre-commit regenerates it;
+                            CI checks it's current. min/max sizes and distances above 128px (rule 3) are listed apart as allowed
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
 pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,
