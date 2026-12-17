@@ -1,0 +1,404 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "DateRangePicker",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Lets users enter a span of dates, a start and an end, by typing them or by picking them on a two-month calendar.",
+  "archetype": "text-input",
+  "neverUseFor": [
+    "One date: use DatePicker",
+    "Two unrelated dates (a birth date and a start date): two DatePickers",
+    "A time span within a day: not covered by Helix yet"
+  ],
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus"
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "description": "The span fails validation: danger border and the error message.",
+        "aria": "aria-invalid='true'"
+      },
+      {
+        "name": "disabled",
+        "description": "Both inputs and the calendar button are non-interactive; every text dims to text.disabled.",
+        "aria": "disabled (native)"
+      },
+      {
+        "name": "required",
+        "description": "Both days must be filled in before form submission (native required on each input).",
+        "aria": "aria-required='true'"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "date-range-picker-root",
+      "element": "div",
+      "description": "Layout wrapper for label, field and messages (form-field spacing: 8px between them)."
+    },
+    {
+      "part": "date-range-picker-label",
+      "element": "label",
+      "description": "Accessible label, also part of each input's name. Disabled: dims to text.disabled."
+    },
+    {
+      "part": "date-range-picker-required",
+      "element": "span",
+      "optional": true,
+      "description": "The required indicator (*) inside the label, shown by `required`."
+    },
+    {
+      "part": "date-range-picker-wrapper",
+      "element": "div",
+      "description": "The bordered 32px field (Input's tokens): start, arrow, end and the calendar button; the calendar panel is anchored to it."
+    },
+    {
+      "part": "date-range-picker-start",
+      "element": "input",
+      "description": "Start date, a native text input in the locale's order."
+    },
+    {
+      "part": "date-range-picker-separator",
+      "element": "slot",
+      "description": "Arrow icon between the two dates, 16px, Input's icon color (aria-hidden)."
+    },
+    {
+      "part": "date-range-picker-end",
+      "element": "input",
+      "description": "End date, a native text input in the locale's order."
+    },
+    {
+      "part": "date-range-picker-button",
+      "element": "button",
+      "description": "Calendar IconButton (ghost, s) at the end of the field: opens the two-month calendar (Popover, aria-haspopup=dialog)."
+    },
+    {
+      "part": "date-range-picker-description",
+      "element": "p",
+      "optional": true,
+      "description": "Helper text below the field."
+    },
+    {
+      "part": "date-range-picker-error",
+      "element": "p",
+      "optional": true,
+      "description": "Error text shown when invalid=true (role=alert)."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible or screen-reader-only label. Required for a11y."
+    },
+    {
+      "name": "value",
+      "type": "DateRange | undefined",
+      "description": "Controlled value: { start, end }, either one null while not chosen."
+    },
+    {
+      "name": "defaultValue",
+      "type": "DateRange | undefined",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: DateRange) => void | undefined",
+      "description": "Called with the span so far each time the user picks a day or types a full date."
+    },
+    {
+      "name": "min",
+      "type": "Date | undefined",
+      "description": "Earliest day that can be picked or typed. Days before it are dimmed in the calendar and a typed one is not accepted."
+    },
+    {
+      "name": "max",
+      "type": "Date | undefined",
+      "description": "Latest day that can be picked or typed. Days after it are dimmed in the calendar and a typed one is not accepted."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Helper text shown below the field."
+    },
+    {
+      "name": "errorMessage",
+      "type": "string | undefined",
+      "description": "Error text shown when invalid=true."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows error styling and message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Non-interactive state: the field and its calendar button."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks field as required: both days must be filled in (native required on each input)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Expands to container width."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually but keeps it accessible."
+    },
+    {
+      "name": "id",
+      "type": "string | undefined",
+      "description": "Optional field id override."
+    },
+    {
+      "name": "name",
+      "type": "string | undefined",
+      "description": "Native form field name: the days submit as {name}-start and {name}-end, yyyy-mm-dd."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "fixed",
+      "values": {
+        "default": 32
+      },
+      "unit": "px",
+      "note": "One fixed size only, no size prop: Input's field height (component.input.height.m = semantic.size.m). Form fields share one size set (owner's decision 2026-10-21, pnpm verify:field-sizes)."
+    },
+    "width": {
+      "default": "fixed",
+      "value": 320,
+      "unit": "px",
+      "modes": {
+        "fixed": "320px, like every form field (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.",
+        "fill": "fullWidth=true: 100% of the container."
+      },
+      "exceptions": "None: the calendar panel is as wide as its months, not as the field."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+  "a11y": {
+    "role": "two textboxes (native text inputs) + a button with aria-haspopup=dialog opening Popover's dialog with a range Calendar (WAI-ARIA Date Picker Dialog) - see rationale.",
+    "keyboardNav": [
+      "Typing - enters each date in the locale's order; read on blur or Enter",
+      "Enter - reads the typed date",
+      "Alt+Arrow Down - opens the calendar from either input, focus on the start day",
+      "Escape - closes the calendar and returns focus to the calendar button",
+      "Tab - moves from start to end to the calendar button"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (AA)",
+      "2.1.1 Keyboard",
+      "2.4.3 Focus Order",
+      "2.4.7 Focus Visible",
+      "3.3.1 Error Identification",
+      "3.3.2 Labels or Instructions",
+      "4.1.2 Name Role Value"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "Calendar",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "date-range-picker-wrapper",
+          "when": ":focus-within",
+          "border-color": "var(--helix-input-border-hover)"
+        },
+        {
+          "part": "date-range-picker-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "var(--helix-input-shadow-focus)",
+          "border-color": "var(--helix-input-border-focus)"
+        },
+        {
+          "part": "date-range-picker-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--helix-input-border-invalid) 20%, transparent)"
+        }
+      ],
+      "aria": {
+        "date-range-picker-start": {
+          "aria-labelledby": [
+            "(id)",
+            "helix-date-range-picker-_r_c_-label helix-date-range-picker-",
+            "helix-date-range-picker-_r_a_-label helix-date-range-picker-",
+            "helix-date-range-picker-_r_j_-label helix-date-range-picker-"
+          ],
+          "aria-invalid": [
+            "true"
+          ],
+          "aria-describedby": [
+            "helix-date-range-picker-_r_a_-error",
+            "(id)"
+          ],
+          "aria-required": [
+            "true"
+          ]
+        },
+        "date-range-picker-end": {
+          "aria-labelledby": [
+            "(id)",
+            "helix-date-range-picker-_r_c_-label helix-date-range-picker-",
+            "helix-date-range-picker-_r_a_-label helix-date-range-picker-",
+            "helix-date-range-picker-_r_j_-label helix-date-range-picker-"
+          ],
+          "aria-invalid": [
+            "true"
+          ],
+          "aria-describedby": [
+            "helix-date-range-picker-_r_a_-error",
+            "(id)"
+          ],
+          "aria-required": [
+            "true"
+          ]
+        },
+        "date-range-picker-error": {
+          "role": [
+            "alert"
+          ]
+        },
+        "date-range-picker-required": {
+          "aria-hidden": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "button \"Choose Stay\"",
+        "button \"Choose Stay\" [disabled]",
+        "button \"After\"",
+        "button \"Choose Stay\" [expanded]",
+        "button \"Previous month\""
+      ],
+      "contrast": {
+        "date-range-picker-label": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "date-range-picker-start": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "date-range-picker-end": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "date-range-picker-separator (icon)": {
+          "light": "7.58:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "date-range-picker-error": {
+          "light": "6.47:1 — #b91c1c on #ffffff",
+          "dark": "12.65:1 — #fecdd3 on #0f172a"
+        },
+        "date-range-picker-description": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        }
+      },
+      "targetSize": {
+        "date-range-picker-start": "smallest 125×30 px",
+        "date-range-picker-end": "smallest 125×30 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "pass",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-16"
+    }
+  },
+  "figma": {
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "open"
+    ],
+    "properties": [
+      {
+        "name": "state",
+        "type": "VARIANT",
+        "values": [
+          "default",
+          "hover",
+          "focus",
+          "open"
+        ],
+        "figmaOnly": true,
+        "description": "Figma-only axis: hover/focus are CSS pseudo-classes, open is the calendar showing (aria-expanded on the button). invalid and disabled are their own variants (form-field pattern), like Input."
+      }
+    ]
+  },
+  "import": "import { DateRangePicker } from '@helixds/react';",
+  "rationale": "DateRangePicker is a text field plus a calendar, built by hand on Helix's own pieces (owner's choice 2026-12-16): a real <input type=\"text\"> per date, so the date can always be typed in the locale's order (Intl.DateTimeFormat: dd/mm/yyyy in Spain), and a calendar IconButton that opens Popover's panel (native popover=\"manual\", see the Popover contract) holding a Calendar (the WAI-ARIA Date Picker Dialog pattern). Rejected: <input type=\"date\">, because every browser draws its picker differently, it can't be styled with tokens and there is no native range, the same reason Select and Combobox don't use the native control; and a primitive library (React Aria's useDatePicker, react-day-picker), because ADR-001 keeps Helix free of primitive dependencies. The field reuses Input's --helix-input-* tokens on purpose, so it reads as the same field and a change to Input's look reaches it. The panel is anchored to the whole field, not to the button, and focus goes to the chosen day (else today) when it opens. Nothing is a locale prop: month and weekday names and the first day of the week also come from the browser (Intl.Locale weekInfo, Monday when unknown). One field holds both dates (start, an arrow icon, end) so they read as one value; each input is named \"{label} start date\" / \"{label} end date\". The calendar is the range Calendar (two months); it closes once the second day is picked. A typed end before the start clears the start, and the other way round.",
+  "governance": {
+    "mayExtendLocally": [
+      "Provide the label, helper and error text",
+      "Control the value, min, max and validation from product logic"
+    ],
+    "mustEscalateToDS": [
+      "Adding a size prop or new heights",
+      "Preset spans (Last 7 days…), a maximum length, or times of day",
+      "Changing the field, the calendar or their keyboard model"
+    ]
+  }
+}

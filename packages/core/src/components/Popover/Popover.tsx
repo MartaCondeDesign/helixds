@@ -19,7 +19,7 @@ function readOffset(el: HTMLElement): number {
  * ancestor scroll (capture phase) while open.
  */
 function usePlacement(
-  triggerRef: React.RefObject<HTMLElement | null>,
+  anchorRef: React.RefObject<HTMLElement | null>,
   contentRef: React.RefObject<HTMLDivElement | null>,
   requested: PopoverPlacement,
   expanded: boolean,
@@ -31,7 +31,7 @@ function usePlacement(
   });
 
   const recalculate = React.useCallback(() => {
-    const trigger = triggerRef.current;
+    const trigger = anchorRef.current;
     const content = contentRef.current;
     if (!trigger || !content) return;
     const t = trigger.getBoundingClientRect();
@@ -67,7 +67,7 @@ function usePlacement(
       left = placement === 'right' ? t.right + offset : t.left - c.width - offset;
     }
     setState({ placement, top, left });
-  }, [requested, triggerRef, contentRef]);
+  }, [requested, anchorRef, contentRef]);
 
   React.useLayoutEffect(() => {
     if (!expanded) return;
@@ -84,7 +84,27 @@ function usePlacement(
   return expanded ? state : { ...state, placement: requested };
 }
 
-const Popover = ({
+/**
+ * Internal options for the components built on Popover's panel (DatePicker, DateRangePicker). Not part of
+ * Popover's public props (Popover.types.ts): Popover itself always anchors to its trigger, focuses the
+ * panel's first control and shows its title.
+ */
+export interface PopoverBaseProps extends PopoverProps {
+  /** Element the panel is placed against instead of the trigger (a whole field, not its calendar button). */
+  anchorRef?: React.RefObject<HTMLElement | null>;
+  /** Element to focus when the user opens the panel, instead of its first focusable control. */
+  initialFocus?: () => HTMLElement | null;
+  /** Keeps the title as the panel's accessible name but hides it visually. */
+  hideLabel?: boolean;
+  /** Extra attributes for the panel (popover-content), such as a data-* hook for its width. */
+  contentProps?: React.HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string>;
+}
+
+const SR_ONLY: React.CSSProperties = {
+  position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap',
+};
+
+const PopoverBase = ({
   label,
   children,
   trigger,
@@ -93,7 +113,11 @@ const Popover = ({
   defaultExpanded = false,
   onExpandedChange,
   className,
-}: PopoverProps) => {
+  anchorRef,
+  initialFocus,
+  hideLabel = false,
+  contentProps,
+}: PopoverBaseProps) => {
   const uid = React.useId();
   const contentId = `helix-popover-${uid}`;
   const titleId = `${contentId}-title`;
@@ -116,7 +140,7 @@ const Popover = ({
     [isControlled, onExpandedChange],
   );
 
-  const position = usePlacement(triggerRef, contentRef, placement, open);
+  const position = usePlacement(anchorRef ?? triggerRef, contentRef, placement, open);
 
   // Native popover="manual": the browser puts it in the top layer (no z-index, no portal) — the Popover contract.
   // Light dismiss is "manual" on purpose: Escape has to return focus to the trigger, and an outside
@@ -132,7 +156,7 @@ const Popover = ({
   React.useEffect(() => {
     if (!open || !focusOnOpen.current) return;
     focusOnOpen.current = false;
-    const first = contentRef.current?.querySelector<HTMLElement>(FOCUSABLE);
+    const first = initialFocus?.() ?? contentRef.current?.querySelector<HTMLElement>(FOCUSABLE);
     (first ?? contentRef.current)?.focus();
   }, [open]);
 
@@ -179,6 +203,7 @@ const Popover = ({
     >
       {triggerElement}
       <div
+        {...contentProps}
         ref={contentRef}
         id={contentId}
         popover="manual"
@@ -191,7 +216,7 @@ const Popover = ({
         // Only the computed geometry is inline; every visual property stays in CSS.
         style={{ top: `${position.top}px`, left: `${position.left}px` }}
       >
-        <p id={titleId} data-helix-part="popover-title">
+        <p id={titleId} data-helix-part="popover-title" style={hideLabel ? SR_ONLY : undefined}>
           {label}
         </p>
         <div data-helix-part="popover-body">{children}</div>
@@ -200,6 +225,10 @@ const Popover = ({
   );
 };
 
+PopoverBase.displayName = 'PopoverBase';
+
+const Popover = (props: PopoverProps) => <PopoverBase {...props} />;
+
 Popover.displayName = 'Popover';
 
-export { Popover };
+export { Popover, PopoverBase };
