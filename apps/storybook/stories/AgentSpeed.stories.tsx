@@ -176,10 +176,6 @@ function AgentSpeedPage() {
             </StatCard>
           );
         })}
-        <StatCard label="Figma review">
-          <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>—</strong>
-          <span style={small}>Not measured yet: the audit runs inside the Figma session, so its time is part of Figma design</span>
-        </StatCard>
       </div>
 
       {/* Build after build: every code build, oldest first, with the running median, so the trend reads at a glance. */}
