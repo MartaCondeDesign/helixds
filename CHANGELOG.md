@@ -99,9 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — DateRangePicker: arrow right after the start date; Calendar: dot under today (latest commit)
-  - Each date in the range field is as wide as its text, so the arrow follows the start and the calendar button sits at the end
-  - Today draws a 4px dot under its number (component.calendar.day.today-dot*, white on a selected day)
+- 2026-12-17 — DateRangePicker arrow after the start date, dot under today (#74) ([#74](https://github.com/MartaCondeDesign/helixds/pull/74))
+  - DateRangePicker: arrow right after the start date; Calendar: dot under today
 - 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helixds/commit/88d13d5))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
   - AI Speed: big Estimated time per component card, green/red change badge on every step
