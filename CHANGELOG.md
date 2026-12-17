@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([#75](https://github.com/MartaCondeDesign/helixds/pull/75))
+- 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([#76](https://github.com/MartaCondeDesign/helixds/pull/76))
+  - AI Speed: one row per component with older versions folded, every component in one chart, AI Speed by month; drop Every recorded session
+- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
   - Figma build: find the icons page by its real name (✨ Icons)
   - Figma tables follow Button's layout; skills find the ✨ Icons page
 - 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([`3e101c8`](https://github.com/MartaCondeDesign/helixds/commit/3e101c8))
