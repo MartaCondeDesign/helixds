@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Changeset: Tokens panel reads the contract (latest commit)
-- 2026-12-17 — Tokens panel reads each component's contract, not its .doc.ts ([`6144efb`](https://github.com/MartaCondeDesign/helixds/commit/6144efb))
+- 2026-12-17 — Tokens panel reads each component's contract (#79) ([#79](https://github.com/MartaCondeDesign/helixds/pull/79))
+  - Tokens panel reads each component's contract, not its .doc.ts
+  - Changeset: Tokens panel reads the contract
 - 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([`8d2846b`](https://github.com/MartaCondeDesign/helixds/commit/8d2846b))
   - AI Speed: older versions start where the component name starts
   - Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns
