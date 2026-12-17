@@ -117,10 +117,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         data-size={size}
         data-loading={isLoading ? 'true' : undefined}
         data-full-width={fullWidth ? 'true' : undefined}
-        disabled={isDisabled}
+        // Loading keeps the button focusable: native `disabled` would drop focus to <body> mid-submit, and a
+        // keyboard or screen-reader user loses their place (WCAG 2.4.3). aria-disabled + the click guard
+        // below make it inert instead. See .ai/maps/patterns/form-validation.md.
+        disabled={disabled}
+        aria-disabled={isLoading && !disabled ? 'true' : undefined}
         aria-busy={isLoading ? 'true' : undefined}
         className={cn(className)}
-        onClick={onClick}
+        // While loading, a click (or Enter submitting its form) does nothing, as native disabled would.
+        onClick={isLoading ? (e: React.MouseEvent<HTMLButtonElement>) => e.preventDefault() : onClick}
         // Subtle press feedback — Motion, not CSS, so it composes with the loading/disabled states via
         // the same isDisabled check rather than fighting a :active pseudo-class. See ADR-007 /
         // .ai/maps/patterns/motion-effects.md.

@@ -100,7 +100,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Figma build: nested components, big sets in parts, audit and rehearsal included (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/project-thread-vrgn0k (latest commit)
+- 2026-12-17 — Figma build: nested components, big sets in parts, audit and rehearsal included ([`b53fd02`](https://github.com/MartaCondeDesign/helix-ds/commit/b53fd02))
+- 2026-12-17 — Keyboard-only safety nets for forms (a11y:flows) + Button keeps focus while loading (#72) ([`9d941c7`](https://github.com/MartaCondeDesign/helix-ds/commit/9d941c7))
 - 2026-12-17 — Update CHANGELOG.md for #73 ([`c282c4e`](https://github.com/MartaCondeDesign/helix-ds/commit/c282c4e))
 - 2026-12-17 — AI Speed: overall, code, Figma and documentation cards, details below ([`18c635a`](https://github.com/MartaCondeDesign/helix-ds/commit/18c635a))
 - 2026-12-17 — Update CHANGELOG.md for #73 ([`3392f7c`](https://github.com/MartaCondeDesign/helix-ds/commit/3392f7c))

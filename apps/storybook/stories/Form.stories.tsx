@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import {
   Button, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Badge,
 } from '@helixds/react';
@@ -47,6 +48,10 @@ function WorkspacePage() {
   const [errors, setErrors]     = useState<Record<string, string>>({});
   const [loading, setLoading]   = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  // Success is announced: the confirmation's heading takes focus (.ai/maps/patterns/form-validation.md rule 4).
+  useEffect(() => { if (submitted) doneRef.current?.focus(); }, [submitted]);
 
   function set(key: string, value: string | boolean) {
     setForm(f => ({ ...f, [key]: value }));
@@ -64,7 +69,12 @@ function WorkspacePage() {
     if (!form.primaryUse) next.primaryUse = 'Choose your primary use case';
     if (!form.terms)     next.terms     = 'You must accept the terms to continue';
 
-    if (Object.keys(next).length > 0) { setErrors(next); return; }
+    if (Object.keys(next).length > 0) {
+      setErrors(next);
+      // Failed submit: focus goes to the first invalid field, never stays on the button (form-validation rule 1).
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
+    }
 
     setLoading(true);
     await new Promise(r => setTimeout(r, 1800));
@@ -92,7 +102,7 @@ function WorkspacePage() {
           }}>
             <IconCheck size={28} />
           </div>
-          <h1 style={{ margin: 0, fontSize: 'var(--helix-primitive-fontSize-2xl)', fontWeight: 'var(--helix-primitive-fontWeight-bold)', color: 'var(--helix-color-text-neutral)' }}>
+          <h1 ref={doneRef} tabIndex={-1} style={{ margin: 0, outline: 'none', fontSize: 'var(--helix-primitive-fontSize-2xl)', fontWeight: 'var(--helix-primitive-fontWeight-bold)', color: 'var(--helix-color-text-neutral)' }}>
             Workspace created!
           </h1>
           <p style={{ margin: 0, color: 'var(--helix-color-text-neutral-light)' }}>
@@ -211,7 +221,7 @@ function WorkspacePage() {
 
           {/* Between blocks (a labeled section of fields, or the divider that separates one from
               the next) is 24px (primitive.spacing.150) — see .ai/maps/patterns/form-field-spacing.md. */}
-          <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-150)' }}>
+          <form ref={formRef} onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-150)' }}>
 
             {/* Section: personal */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-100)' }}>
@@ -376,4 +386,59 @@ export const Form: Story = {
       },
     },
   },
+};
+
+// Keyboard-only journeys (the check the arXiv 2612.02028 paper asks every pipeline to have): no click, only
+// Tab, typing, arrows, Space and Enter, as a keyboard user would. Run by the test-runner and by
+// `pnpm a11y:flows`. Separate stories so the Form story above opens on the empty form.
+const tabTo = async (name: RegExp, max = 30) => {
+  for (let i = 0; i < max; i++) {
+    await userEvent.tab();
+    const el = document.activeElement as HTMLElement | null;
+    const label = (el as HTMLInputElement | null)?.labels?.[0]?.textContent ?? el?.getAttribute('aria-label') ?? el?.textContent ?? '';
+    if (name.test(label)) return el!;
+  }
+  throw new Error(`Tab never reached ${name}`);
+};
+
+export const KeyboardOnly: Story = {
+  name: 'Keyboard only',
+  render: () => <WorkspacePage />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await tabTo(/Full name/);          await userEvent.keyboard('Ana Pérez');
+    await tabTo(/Work email/);         await userEvent.keyboard('ana@acme.com');
+    await tabTo(/Password/);           await userEvent.keyboard('long-enough-password');
+    await tabTo(/Workspace name/);     await userEvent.keyboard('Acme');
+    await tabTo(/Team size/);          await userEvent.keyboard('{ArrowDown}');
+    await within(document.body).findByRole('listbox');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await expect(document.activeElement).toHaveAttribute('role', 'combobox');
+    await tabTo(/Design & Prototyping/); await userEvent.keyboard(' ');
+    await tabTo(/I agree/);            await userEvent.keyboard(' ');
+    const submit = await tabTo(/Create workspace/);
+    await userEvent.keyboard('{Enter}');
+    // While it runs the button keeps focus (Button isLoading is aria-disabled, never native disabled).
+    await waitFor(() => expect(submit).toHaveAttribute('aria-busy', 'true'));
+    await expect(document.activeElement).toBe(submit);
+    // Done: the confirmation's heading has focus, so a screen reader announces it.
+    const heading = await canvas.findByRole('heading', { name: /Workspace created/ }, { timeout: 4000 });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+  },
+  parameters: { docs: { description: { story: 'The whole form filled and sent with the keyboard only, and focus followed at each step: loading keeps it on the button, success moves it to the confirmation.' } } },
+};
+
+export const FailedSubmit: Story = {
+  name: 'Failed submit',
+  render: () => <WorkspacePage />,
+  play: async () => {
+    await tabTo(/Create workspace/);
+    await userEvent.keyboard('{Enter}');
+    // Focus goes to the first invalid field, and the field says why (aria-describedby → its message).
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('aria-invalid', 'true'));
+    const field = document.activeElement as HTMLInputElement;
+    await expect(field.labels?.[0]).toHaveTextContent(/Full name/);
+    await expect(field).toHaveAccessibleDescription(/Full name is required/);
+  },
+  parameters: { docs: { description: { story: 'Sent empty with the keyboard: focus moves to the first field with an error, which announces its message. It never stays on the button.' } } },
 };

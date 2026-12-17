@@ -24,7 +24,10 @@ const meta: Meta<typeof Checkbox> = {
     id: undefined,
     name: undefined,
     value: undefined,
+    'aria-describedby': undefined,
   },
+  // Screen-reader only: ids of text elsewhere on the page, nothing to show or edit on the canvas.
+  argTypes: { 'aria-describedby': { control: false } },
 };
 
 export default meta;
