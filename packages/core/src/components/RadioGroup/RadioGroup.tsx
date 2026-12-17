@@ -61,6 +61,9 @@ export function RadioGroup({
                 disabled={opt.disabled || disabled}
                 required={required}
                 aria-invalid={invalid || undefined}
+                // The error on each radio too, not only on the fieldset: many screen readers never read a
+                // group's aria-describedby, so arrowing into an invalid group said nothing about why.
+                aria-describedby={errId}
                 data-helix-part="radio-input"
                 onChange={() => onChange?.(opt.value)}
               />
@@ -84,7 +87,7 @@ export function RadioGroup({
         </span>
       )}
       {errorMessage && (
-        <span id={errId} data-helix-part="radio-error" role="alert">
+        <span id={errId} data-helix-part="radio-error">
           {errorMessage}
         </span>
       )}

@@ -133,7 +133,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {invalid && errorMessage && (
-          <p id={errorId} data-helix-part="input-error" role="alert">
+          <p id={errorId} data-helix-part="input-error">
             {errorMessage}
           </p>
         )}

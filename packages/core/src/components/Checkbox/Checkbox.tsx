@@ -83,7 +83,7 @@ export function Checkbox({
         </span>
       )}
       {errorMessage && (
-        <span id={errId} data-helix-part="checkbox-error" role="alert">
+        <span id={errId} data-helix-part="checkbox-error">
           {errorMessage}
         </span>
       )}

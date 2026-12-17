@@ -89,10 +89,17 @@ for (const b of BARRIERS) {
   });
 }
 
-test('counts announcements: three role=alert at once is an advisory, not a failure', async () => {
+test('catches every field announcing its own error at once (role=alert on each message)', async () => {
   const html = good().replace("err.textContent = msg; err.hidden = !msg;", "err.setAttribute('role', 'alert'); err.textContent = msg; err.hidden = !msg;");
   const r = await run(html);
-  assert.deepEqual(r.issues, []);
   assert.equal(r.announcements, 3);
-  assert.ok(r.advisories.some(a => a.includes('3 live announcements')));
+  assert.ok(r.issues.some(i => i.check === 'one-voice'), JSON.stringify(r.issues));
+});
+
+test('one announcement (a form-level message) is fine', async () => {
+  const html = good().replace('<button type="submit"', '<p role="alert" id="sum"></p><button type="submit"')
+    .replace('if (bad) return window.focusFirst();', "if (bad) { document.getElementById('sum').textContent = 'Fix the errors'; return window.focusFirst(); }");
+  const r = await run(html);
+  assert.equal(r.announcements, 1);
+  assert.deepEqual(r.issues, []);
 });

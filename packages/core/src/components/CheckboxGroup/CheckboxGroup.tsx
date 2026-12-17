@@ -79,7 +79,7 @@ export function CheckboxGroup({
         </span>
       )}
       {errorMessage && (
-        <span id={errId} data-helix-part="checkbox-group-error" role="alert">
+        <span id={errId} data-helix-part="checkbox-group-error">
           {errorMessage}
         </span>
       )}

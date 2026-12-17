@@ -12,13 +12,13 @@
  *   error-linked every aria-invalid field has a non-empty message linked by aria-describedby          3.3.1 · 1.3.1
  *   focus-kept   if the form goes through instead (nothing to validate), focus never falls to <body>
  *                while it runs or when it's done                                                         2.4.3
- *   one-voice    advisory: how many live announcements fire at once (role=alert / aria-live). More than one
- *                and screen readers talk over themselves. Reported, never fails yet: Helix's fields each
- *                announce their own error today (decision pending with the owner).                       4.1.3
+ *   one-voice    at most one live announcement fires on submit (role=alert / aria-live): more than one and
+ *                screen readers talk over themselves. Field errors are not live regions: focus brings them.  4.1.3
+ *   advisory     a group (CheckboxGroup) whose error is linked on the fieldset only, not on its options
  */
 import type { Page } from 'playwright';
 
-export type FlowCheck = 'reach' | 'focus-error' | 'error-linked' | 'focus-kept';
+export type FlowCheck = 'reach' | 'focus-error' | 'error-linked' | 'focus-kept' | 'one-voice';
 export type FlowIssue = { check: FlowCheck; detail: string };
 export type FlowResult = { issues: FlowIssue[]; announcements: number; tabStops: number; advisories: string[] };
 
@@ -136,7 +136,7 @@ export async function checkFormFlow(page: Page, opts: { maxTabs?: number; settle
       issues.push({ check: 'focus-error', detail: `sent empty: ${after.invalid.length} field(s) invalid, but focus is on ${after.onSubmit ? `the submit button ${submit}` : after.onBody ? '<body>' : await page.evaluate(`(${describe})(document.activeElement)`)}, not on the first invalid field or an error summary` });
     for (const f of after.invalid) {
       if (f.own) continue;
-      if (f.group && f.radio) { const note = 'a radio group\'s message is linked on the group only (aria-describedby on the fieldset), not on its radios: some screen readers don\'t read it'; if (!advisories.includes(note)) advisories.push(note); continue; }
+      if (f.group) { const note = `a group's message is linked on the group only (aria-describedby on the fieldset), not on its ${f.radio ? 'radios' : 'options'}: some screen readers don't read it`; if (!advisories.includes(note)) advisories.push(note); continue; }
       issues.push({ check: 'error-linked', detail: `"${f.name}" is aria-invalid but no message is linked by aria-describedby` });
     }
   } else {
@@ -146,7 +146,7 @@ export async function checkFormFlow(page: Page, opts: { maxTabs?: number; settle
     const done = await page.evaluate(() => document.activeElement === document.body || !document.activeElement);
     if (done && !after.onBody) issues.push({ check: 'focus-kept', detail: 'sent: when it finished, focus fell to <body>: the result is not announced' });
   }
-  if (after.live > 1) advisories.push(`${after.live} live announcements at once on submit: screen readers talk over themselves (one error summary or one focus move would say it once)`);
+  if (after.live > 1) issues.push({ check: 'one-voice', detail: `${after.live} live announcements at once on submit: screen readers talk over themselves (one error summary or one focus move says it once)` });
 
   return { issues, announcements: after.live, tabStops, advisories };
 }

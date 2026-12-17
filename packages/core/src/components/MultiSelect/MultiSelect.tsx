@@ -282,7 +282,7 @@ export function MultiSelect({
         </span>
       )}
       {invalid && errorMessage && (
-        <span id={errId} data-helix-part="multi-select-error" role="alert">
+        <span id={errId} data-helix-part="multi-select-error">
           {errorMessage}
         </span>
       )}

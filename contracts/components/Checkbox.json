@@ -239,11 +239,6 @@
             "true"
           ]
         },
-        "checkbox-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "checkbox-required": {
           "aria-hidden": [
             "true"
@@ -254,8 +249,8 @@
         "checkbox \"Default\"",
         "checkbox \"Checked\" [checked]",
         "checkbox \"Indeterminate\" [checked=mixed]",
-        "checkbox \"Disabled unchecked\" [disabled]",
-        "checkbox \"Disabled checked\" [checked] [disabled]"
+        "checkbox \"Disabled\" [disabled]",
+        "checkbox \"Disabled\" [checked] [disabled]"
       ],
       "contrast": {
         "checkbox-text": {
@@ -272,7 +267,7 @@
         }
       },
       "targetSize": {
-        "checkbox-input": "smallest 71×21 px"
+        "checkbox-input": "smallest 72×21 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

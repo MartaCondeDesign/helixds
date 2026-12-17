@@ -135,11 +135,6 @@
             "true"
           ]
         },
-        "select-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "select-required": {
           "aria-hidden": [
             "true"
@@ -172,7 +167,7 @@
         }
       },
       "targetSize": {
-        "select-trigger": "smallest 60×32 px"
+        "select-trigger": "smallest 320×32 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

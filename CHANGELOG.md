@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — IconButton contract: record aria-disabled on loading (pnpm a11y) (latest commit)
+- 2026-12-17 — Field errors stop announcing all at once; RadioGroup links its error on each radio (latest commit)
+- 2026-12-17 — IconButton contract: record aria-disabled on loading (pnpm a11y) ([`9d2ba79`](https://github.com/MartaCondeDesign/helixds/commit/9d2ba79))
 - 2026-12-17 — Keyboard-only safety nets for forms: a11y:flows, planted-barrier tests, Button keeps focus while loading ([`7aaba7a`](https://github.com/MartaCondeDesign/helixds/commit/7aaba7a))
 - 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
