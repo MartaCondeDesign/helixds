@@ -77,16 +77,16 @@ describe('@helixds/mcp', () => {
   });
 
   it('helix_get_contracts returns several contracts at once and names the unknown ones', async () => {
-    const { data } = await call('helix_get_contracts', { names: ['PageHeader', 'card', 'Spinner'] });
+    const { data } = await call('helix_get_contracts', { names: ['PageHeader', 'card', 'Loader'] });
     assert.deepEqual(data.contracts.map((c: { name: string }) => c.name), ['PageHeader', 'Card']);
     assert.ok(data.contracts[0].props.some((p: { name: string }) => p.name === 'label'));
-    assert.deepEqual(data.unknown, ['Spinner']);
+    assert.deepEqual(data.unknown, ['Loader']);
   });
 
   it('helix_get_contract explains an unknown component instead of guessing', async () => {
-    const { isError, text } = await call('helix_get_contract', { name: 'Spinner' });
+    const { isError, text } = await call('helix_get_contract', { name: 'Loader' });
     assert.ok(isError);
-    assert.match(text, /No Helix component named "Spinner"/);
+    assert.match(text, /No Helix component named "Loader"/);
     assert.match(text, /\[CUSTOM\]/);
   });
 
@@ -139,9 +139,9 @@ describe('@helixds/mcp', () => {
   });
 
   it('helix_validate_snippet flags a component Helix doesn\'t have, but not the snippet\'s own undeclared handlers', async () => {
-    const { data } = await call('helix_validate_snippet', { code: "import { Spinner } from '@helixds/react';\nexport const L = () => <Spinner onDone={finish} />;\n" });
+    const { data } = await call('helix_validate_snippet', { code: "import { Loader } from '@helixds/react';\nexport const L = () => <Loader onDone={finish} />;\n" });
     assert.equal(data.compiles, false);
-    assert.ok(data.compileErrors.some((e: string) => /Spinner/.test(e)));
+    assert.ok(data.compileErrors.some((e: string) => /Loader/.test(e)));
     assert.ok(!data.compileErrors.some((e: string) => /'finish'/.test(e)));
   });
 
