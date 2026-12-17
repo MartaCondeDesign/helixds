@@ -24,8 +24,8 @@ the submit button, not knowing what failed (arXiv 2612.02028). This pattern is t
 2. **Every `aria-invalid` field has a non-empty message linked by `aria-describedby`.** Use the component's
    `errorMessage` prop: never render the message as a sibling `<p>` of your own.
    A field's message is **not** a live region (no `role="alert"`): when ten fields fail at once, ten alerts
-   talk over each other. Focus (rule 1) brings each message as the person reaches its field, and a radio
-   group links it on every radio, not only on the fieldset. One form-level message (a server error) may be
+   talk over each other. Focus (rule 1) brings each message as the person reaches its field, and RadioGroup /
+   CheckboxGroup link it on every option, not only on the fieldset. One form-level message (a server error) may be
    `role="alert"`: one voice per submit (`pnpm a11y:flows` fails on more).
 3. **Loading keeps focus.** Use `Button`'s `isLoading`: the button stays focusable (`aria-disabled`, not
    native `disabled`) and ignores clicks and Enter while it runs. Never set `disabled` on the submit

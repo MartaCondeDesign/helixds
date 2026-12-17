@@ -69,6 +69,8 @@ export function CheckboxGroup({
             // checked, while the group's contract means "at least one". The consumer enforces that
             // through `invalid` + `errorMessage`.
             invalid={invalid}
+            // The group's error on each option too: many screen readers never read a fieldset's description.
+            aria-describedby={errId}
           />
         ))}
       </div>

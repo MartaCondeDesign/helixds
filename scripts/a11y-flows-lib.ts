@@ -9,12 +9,12 @@
  *                and never gets stuck (a field that eats Tab is a keyboard trap, WCAG 2.1.2)        2.1.1 · 2.1.2
  *   focus-error  sent empty, focus moves to the first invalid field or to an error summary, never stays
  *                on the submit button                                                               3.3.1 · 2.4.3
- *   error-linked every aria-invalid field has a non-empty message linked by aria-describedby          3.3.1 · 1.3.1
+ *   error-linked every aria-invalid field has a non-empty message linked by aria-describedby on itself
+ *                (a radio or checkbox too, not only its group's fieldset)                             3.3.1 · 1.3.1
  *   focus-kept   if the form goes through instead (nothing to validate), focus never falls to <body>
  *                while it runs or when it's done                                                         2.4.3
  *   one-voice    at most one live announcement fires on submit (role=alert / aria-live): more than one and
  *                screen readers talk over themselves. Field errors are not live regions: focus brings them.  4.1.3
- *   advisory     a group (CheckboxGroup) whose error is linked on the fieldset only, not on its options
  */
 import type { Page } from 'playwright';
 
@@ -136,7 +136,7 @@ export async function checkFormFlow(page: Page, opts: { maxTabs?: number; settle
       issues.push({ check: 'focus-error', detail: `sent empty: ${after.invalid.length} field(s) invalid, but focus is on ${after.onSubmit ? `the submit button ${submit}` : after.onBody ? '<body>' : await page.evaluate(`(${describe})(document.activeElement)`)}, not on the first invalid field or an error summary` });
     for (const f of after.invalid) {
       if (f.own) continue;
-      if (f.group) { const note = `a group's message is linked on the group only (aria-describedby on the fieldset), not on its ${f.radio ? 'radios' : 'options'}: some screen readers don't read it`; if (!advisories.includes(note)) advisories.push(note); continue; }
+      if (f.group) { issues.push({ check: 'error-linked', detail: `"${f.name}": its group's message is linked on the fieldset only, not on the option itself (many screen readers never read a fieldset's description)` }); continue; }
       issues.push({ check: 'error-linked', detail: `"${f.name}" is aria-invalid but no message is linked by aria-describedby` });
     }
   } else {

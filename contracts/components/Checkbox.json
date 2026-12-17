@@ -173,6 +173,11 @@
       "name": "value",
       "type": "string | undefined",
       "description": "Native form field value."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string | undefined",
+      "description": "Ids of more text that describes the checkbox, added after its own description and error. CheckboxGroup sets it to the group's error, so each option reads it. Screen-reader only."
     }
   ],
   "sizing": {
@@ -294,7 +299,7 @@
         "ai-visual",
         "human"
       ],
-      "changed": "2026-10-12"
+      "changed": "2026-12-17"
     }
   },
   "figma": {

@@ -146,7 +146,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 |---|---|---|---|---|
 | `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
 | `src` | `string \| undefined` | `VARIANT` `src.` = `false` / `true` | exception, approved 2026-10-21 — Figma can't load a photo from a URL: src.=true draws the photo (Storybook's With image story — change its image fill per instance), false the initials (Initials story). A variant, not two booleans: code shows one or the other, never both | ✓ |
-| `aria-describedby` | `string \| undefined` | — no Figma property | aria-describedby, aria-label… are read by screen readers only and are set by code (Tooltip sets aria-describedby on its trigger) — nothing to draw, never a Figma property (owner's decision 2026-10-21). Components on a native element accept them without declaring them; only Avatar (a <span>) and Tooltip declare aria-describedby, so it can be a Tooltip trigger. · `skip` | — |
+| `aria-describedby` | `string \| undefined` | — no Figma property | aria-describedby, aria-label… are read by screen readers only and are set by code (Tooltip sets aria-describedby on its trigger) — nothing to draw, never a Figma property (owner's decision 2026-10-21). Components on a native element accept them without declaring them; only Avatar (a <span>) and Tooltip declare aria-describedby, so it can be a Tooltip trigger, and Checkbox, so CheckboxGroup can link its error on each option. · `skip` | — |
 | `size` | `'s' \| 'm' \| 'l'` | `VARIANT` `size` = `s` / `m` / `l` | same values as code · `union` | ✓ |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
@@ -337,12 +337,13 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `value` | `string \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `aria-describedby` | `string \| undefined` | — no Figma property | aria-describedby, aria-label… are read by screen readers only and are set by code (Tooltip sets aria-describedby on its trigger) — nothing to draw, never a Figma property (owner's decision 2026-10-21). Components on a native element accept them without declaring them; only Avatar (a <span>) and Tooltip declare aria-describedby, so it can be a Tooltip trigger, and Checkbox, so CheckboxGroup can link its error on each option. · `skip` | — |
 
 **Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✓ the same props as the contract
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `aria-describedby`
 
 **Figma-only `state`:** `default` / `hover` / `focus`
 

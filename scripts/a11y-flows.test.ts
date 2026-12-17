@@ -103,3 +103,15 @@ test('one announcement (a form-level message) is fine', async () => {
   assert.equal(r.announcements, 1);
   assert.deepEqual(r.issues, []);
 });
+
+test('catches a group whose error is linked on the fieldset only', async () => {
+  const html = `<!doctype html><html><body><form novalidate>
+    <fieldset role="radiogroup" aria-describedby="g-err"><legend>Plan</legend>
+      <label><input type="radio" name="plan" aria-invalid="true"> Free</label>
+      <label><input type="radio" name="plan" aria-invalid="true"> Pro</label>
+    </fieldset><p id="g-err">Choose a plan</p>
+    <button type="submit">Send</button></form>
+    <script>document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); document.querySelector('input').focus(); });</script></body></html>`;
+  const r = await run(html);
+  assert.ok(r.issues.some(i => i.check === 'error-linked'), JSON.stringify(r.issues));
+});

@@ -313,10 +313,11 @@ pnpm verify:icons           check every Tabler icon renders through the Icon com
 pnpm a11y:flows             (Storybook running) sends every form in Storybook with the keyboard only: Tab reaches every
                             control and the submit, a failed submit moves focus to the first invalid field (never left
                             on the button), every aria-invalid has a linked message, focus never falls to <body> while
-                            it runs or after. Advisories (never fail yet): live announcements at once, radio messages
-                            on the group only. Rules: .ai/maps/patterns/form-validation.md. Runs in CI
+                            it runs or after, one announcement per submit at most, a group's error linked on each option.
+                            Rules: .ai/maps/patterns/form-validation.md. Runs in CI
 pnpm test:a11y-flows        tests that check on planted barriers (tabindex=-1, Tab trap, <div> submit, focus left on the
-                            button, unlinked message, native disabled while loading, silent success): each must be caught
+                            button, unlinked message, native disabled while loading, silent success, alerts at once, group-only
+                            message): each must be caught
 pnpm helix scaffold:custom <Name> --reason "<why>" [--dir <path>]
                             scaffold a local [CUSTOM] component for a consuming app (governance header,
                             semantic tokens, accessible base, story with a play test) — refuses Helix names and overwrites

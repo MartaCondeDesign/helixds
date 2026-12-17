@@ -19,13 +19,14 @@ export function Checkbox({
   id: idProp,
   name,
   value,
+  'aria-describedby': ariaDescribedBy,
 }: CheckboxProps) {
   const uid    = `helix-checkbox-${++idCounter}`;
   const id     = idProp ?? uid;
   const inputRef = useRef<HTMLInputElement>(null);
   const descId   = description  ? `${id}-desc` : undefined;
   const errId    = errorMessage ? `${id}-err`  : undefined;
-  const describedby = [descId, errId].filter(Boolean).join(' ') || undefined;
+  const describedby = [descId, errId, ariaDescribedBy].filter(Boolean).join(' ') || undefined;
 
   useEffect(() => {
     if (inputRef.current) {
