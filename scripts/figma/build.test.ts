@@ -38,7 +38,8 @@ for (const name of blueprints) {
     assert.equal(set.children.length, p.build.variants.length);
     // the page sits at its alphabetical place, after Icons
     const names = figma.root.children.map((n: { name: string }) => n.name);
-    assert.ok(names.indexOf(name) > names.indexOf('Icons'), `page order: ${names.join(', ')}`);
+    const icons = names.indexOf('✨ Icons'); // its name in the real file
+    assert.ok(icons >= 0 && names.indexOf(name) > icons, `page order: ${names.join(', ')}`);
     // default variant first
     assert.equal(set.children[0].name, p.build.variants[0]!.name);
     // every visible fill / stroke bound, every non-zero padding / gap bound or reported
@@ -121,4 +122,13 @@ test('pack sends what repeats once, and loses nothing', () => {
   const unpack = (x: any): any => Array.isArray(x) ? x.map(unpack) : !x || typeof x !== 'object' ? x : '$' in x ? unpack(table[x.$]) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unpack(v)]));
   assert.deepEqual(unpack(packed), data);
   assert.equal(JSON.stringify({ table, packed }).match(/semantic\.spacing\.2xs/g)!.length, 1);
+});
+
+test("the property table follows Button's in the file: rows variant > size, columns fullWidth > state, disabled, isLoading", () => {
+  const { rows, cols } = plan('Button').propstar;
+  assert.deepEqual(Object.keys(rows[0]!.props), ['variant', 'size']);
+  assert.equal(rows.length, 4 * 3);
+  const col = (c: { props: Record<string, string> }) => c.props.disabled === 'true' ? 'disabled' : c.props.isLoading === 'true' ? 'isLoading' : c.props.state;
+  const half = ['default', 'hover', 'press', 'focus', 'disabled', 'isLoading'];
+  assert.deepEqual(cols.map(c => `${c.props.fullWidth}:${col(c)}`), [...half.map(h => `false:${h}`), ...half.map(h => `true:${h}`)]);
 });

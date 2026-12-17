@@ -99,7 +99,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([#73](https://github.com/MartaCondeDesign/helixds/pull/73))
+- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([#75](https://github.com/MartaCondeDesign/helixds/pull/75))
+  - Figma build: find the icons page by its real name (✨ Icons)
+  - Figma tables follow Button's layout; skills find the ✨ Icons page
+- 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([`3e101c8`](https://github.com/MartaCondeDesign/helixds/commit/3e101c8))
   - AI Speed: remove the empty Figma review card
   - AI Speed: time per process, change badges that stay inside their card
   - AI Speed: overall, code, Figma and documentation cards, details below

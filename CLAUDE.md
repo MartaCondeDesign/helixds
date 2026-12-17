@@ -136,8 +136,8 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    `text-*` tone (Badge's `badge-icon-*`, Chip's CSS).
 11. **Alphabetical component order — Storybook and Figma match.** Components are listed alphabetically
    (English, case-insensitive) in Storybook's Components and Layout sections (`storySort` in
-   `apps/storybook/.storybook/preview.tsx`) **and** as Figma pages: `Cover · - · Icons · - ·` every core
-   component A→Z. A new component's Figma page is inserted at its alphabetical position, never appended at the
+   `apps/storybook/.storybook/preview.tsx`) **and** as Figma pages: `🌁 Cover · 📖 About Helix · - · ✨ Icons · - · --- COMPONENTS ·` every core
+   component A→Z. Pages are found by their name without the emoji before it (`✨ Icons` is the Icons page). A new component's Figma page is inserted at its alphabetical position, never appended at the
    end. Stories inside one component keep their file order.
 11b. **Nothing from Storybook's Layout or Pages sections is built in Figma — for now** (owner decision
    2026-10-21). AppShell, PageHeader, SideNav, TopBar and the page stories (Dashboard, Form, Data analytics…)

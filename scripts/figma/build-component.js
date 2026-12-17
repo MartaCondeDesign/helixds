@@ -69,6 +69,8 @@ const built = await (async () => {
   };
 
   // ── the page, at its alphabetical place, and its doc frame ──
+  // the real page is called '✨ Icons': whatever comes before the name doesn't count
+  const isIcons = p => p.name.replace(/^[^\p{L}\p{N}]+/u, '').trim() === 'Icons';
   let page = figma.root.children.find(p => p.name.trim() === BUILD.name);
   if (page) {
     await page.loadAsync();
@@ -76,7 +78,7 @@ const built = await (async () => {
       return { error: `${BUILD.name} already has a component set on its page. The builder only builds new sets: a rebuild deletes the instances other components hold. Rebuild on purpose (delete the old set first, with the owner) or change the set in place.` };
   } else {
     page = figma.createPage(); page.name = BUILD.name;
-    const pages = figma.root.children, icons = pages.findIndex(p => p.name.trim() === 'Icons');
+    const pages = figma.root.children, icons = pages.findIndex(p => isIcons(p));
     let at = pages.length - 1;
     for (let i = Math.max(icons + 1, 0); i < pages.length - 1; i++) {
       const n = pages[i].name.trim();
@@ -89,7 +91,7 @@ const built = await (async () => {
   if (!doc) { doc = figma.createFrame(); doc.name = BUILD.name; doc.fills = []; page.appendChild(doc); doc.x = 0; doc.y = 0; }
 
   // ── icons ──
-  const iconsPage = figma.root.children.find(p => p.name.trim() === 'Icons');
+  const iconsPage = figma.root.children.find(p => isIcons(p));
   if (iconsPage) await iconsPage.loadAsync();
   const iconComps = iconsPage ? iconsPage.findAllWithCriteria({ types: ['COMPONENT'] }) : [];
   const iconByName = new Map(iconComps.map(c => [c.name.replace(/^Icon/, ''), c]));

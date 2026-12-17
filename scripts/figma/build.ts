@@ -241,16 +241,20 @@ export function plan(name: string) {
   // a flag is its own column group only when it's drawn at state=default alone (disabled always; indeterminate on
   // Checkbox has hover/focus, so there it's a row axis like any other)
   const FLAGS = ['disabled', 'isLoading', 'indeterminate'].filter(f => variants.filter(v => v.props[f] === 'true').every(v => (v.props.state ?? 'default') === 'default'));
+  // the layout axes (how wide, which way) are the outermost column group, like Button's table in the file: rows
+  // variant > size, columns fullWidth > state, disabled, isLoading (owner 2026-12-17) — Input, Select, Textarea… and the
+  // groups' orientation are drawn the same way
+  const outerAxes = TABLE_OUTER_COLUMNS.filter(n => axes.some(a => a.name === n));
   const colAxes = axes.filter(a => a.name === 'state' || a.name === 'invalid').map(a => a.name);
-  const rowAxes = axes.map(a => a.name).filter(a => !colAxes.includes(a) && !FLAGS.includes(a));
+  const rowAxes = axes.map(a => a.name).filter(a => !colAxes.includes(a) && !FLAGS.includes(a) && !outerAxes.includes(a));
   const product = (ks: string[]) => ks.reduce<Record<string, string>[]>((acc, k) => acc.flatMap(o => axes.find(a => a.name === k)!.values.map(v => ({ ...o, [k]: v }))), [{}]);
   const exists = (p: Record<string, string>) => variants.some(v => Object.entries(p).every(([k, x]) => v.props[k] === x));
   const flagsOff = Object.fromEntries(FLAGS.filter(f => axisNames.has(f)).map(f => [f, 'false']));
   const rows = product(rowAxes).filter(r => exists(r)).map(props => ({ props }));
-  const cols = [
-    ...product(colAxes).map(c => ({ props: { ...c, ...flagsOff } })),
-    ...FLAGS.filter(f => axisNames.has(f)).map(f => ({ props: { ...flagsOff, [f]: 'true', ...(axisNames.has('state') ? { state: 'default' } : {}), ...(axisNames.has('invalid') ? { invalid: 'false' } : {}) } })),
-  ].filter(c => rows.some(r => exists({ ...r.props, ...c.props })));
+  const cols = product(outerAxes).flatMap(outer => [
+    ...product(colAxes).map(c => ({ props: { ...outer, ...c, ...flagsOff } })),
+    ...FLAGS.filter(f => axisNames.has(f)).map(f => ({ props: { ...outer, ...flagsOff, [f]: 'true', ...(axisNames.has('state') ? { state: 'default' } : {}), ...(axisNames.has('invalid') ? { invalid: 'false' } : {}) } })),
+  ]).filter(c => rows.some(r => exists({ ...r.props, ...c.props })));
 
   // the layer that draws the focus ring: the contract's focus part when it is a layer, else the spec's target; a hidden
   // native input (Checkbox's) isn't a layer, so its visible control takes the ring
@@ -271,6 +275,8 @@ export function plan(name: string) {
   };
 }
 
+/** Propstar: the variant axes drawn as the outermost column group, before state (owner 2026-12-17: Button's table). */
+export const TABLE_OUTER_COLUMNS = ['fullWidth', 'orientation'];
 const USE_FIGMA_MAX = 50_000;
 
 const MAX_VARIANTS = 200; // more in one call may time out
