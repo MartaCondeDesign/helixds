@@ -14,7 +14,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -44,12 +44,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -163,12 +163,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -252,7 +252,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 88.83,
+        "w": 79.41,
         "h": 24
       },
       "children": [
@@ -282,12 +282,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -380,12 +380,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -448,7 +448,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -470,7 +470,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -478,19 +478,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -511,7 +511,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -558,8 +558,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=primary, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -589,7 +589,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -597,19 +597,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -630,7 +630,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -677,8 +677,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -686,7 +686,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -716,12 +716,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -835,12 +835,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -924,7 +924,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 96.83,
+        "w": 87.41,
         "h": 32
       },
       "children": [
@@ -954,12 +954,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1052,12 +1052,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1120,7 +1120,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -1142,7 +1142,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -1150,19 +1150,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -1183,7 +1183,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -1230,8 +1230,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=primary, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -1261,7 +1261,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -1269,19 +1269,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -1302,7 +1302,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -1349,8 +1349,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -1358,7 +1358,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -1388,12 +1388,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1507,12 +1507,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1596,7 +1596,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 111.64,
+        "w": 100.64,
         "h": 40
       },
       "children": [
@@ -1626,12 +1626,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1724,12 +1724,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -1792,7 +1792,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -1814,7 +1814,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -1822,19 +1822,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -1855,7 +1855,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -1902,8 +1902,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=primary, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -1933,7 +1933,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -1941,19 +1941,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -1974,7 +1974,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -2021,8 +2021,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -2030,7 +2030,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -2060,12 +2060,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2179,12 +2179,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2268,7 +2268,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 88.83,
+        "w": 79.41,
         "h": 24
       },
       "children": [
@@ -2298,12 +2298,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2396,12 +2396,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2464,7 +2464,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -2486,7 +2486,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -2494,19 +2494,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -2527,7 +2527,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -2574,8 +2574,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -2605,7 +2605,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -2613,19 +2613,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -2646,7 +2646,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -2693,8 +2693,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -2702,7 +2702,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -2732,12 +2732,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2851,12 +2851,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -2940,7 +2940,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 96.83,
+        "w": 87.41,
         "h": 32
       },
       "children": [
@@ -2970,12 +2970,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3068,12 +3068,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3136,7 +3136,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -3158,7 +3158,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -3166,19 +3166,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -3199,7 +3199,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -3246,8 +3246,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -3277,7 +3277,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -3285,19 +3285,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -3318,7 +3318,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -3365,8 +3365,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -3374,7 +3374,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -3404,12 +3404,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3523,12 +3523,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3612,7 +3612,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 111.64,
+        "w": 100.64,
         "h": 40
       },
       "children": [
@@ -3642,12 +3642,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3740,12 +3740,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -3808,7 +3808,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -3830,7 +3830,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -3838,19 +3838,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -3871,7 +3871,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -3918,8 +3918,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=secondary, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -3949,7 +3949,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -3957,19 +3957,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -3990,7 +3990,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -4037,8 +4037,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.page",
-        "stroke": "semantic.color.border.neutral"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -4046,7 +4046,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -4076,12 +4076,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4191,12 +4191,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4276,7 +4276,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 88.83,
+        "w": 79.41,
         "h": 24
       },
       "children": [
@@ -4306,12 +4306,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4400,12 +4400,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4464,7 +4464,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -4486,7 +4486,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -4494,19 +4494,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -4527,7 +4527,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -4572,6 +4572,10 @@
           "token": "component.button.height.s",
           "figma": "semantic.size.s"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -4601,7 +4605,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -4609,19 +4613,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -4642,7 +4646,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -4687,6 +4691,10 @@
           "token": "component.button.height.s",
           "figma": "semantic.size.s"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -4694,7 +4702,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -4724,12 +4732,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4839,12 +4847,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -4924,7 +4932,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 96.83,
+        "w": 87.41,
         "h": 32
       },
       "children": [
@@ -4954,12 +4962,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5048,12 +5056,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5112,7 +5120,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -5134,7 +5142,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -5142,19 +5150,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -5175,7 +5183,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -5220,6 +5228,10 @@
           "token": "component.button.height.m",
           "figma": "semantic.size.m"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -5249,7 +5261,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -5257,19 +5269,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -5290,7 +5302,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -5335,6 +5347,10 @@
           "token": "component.button.height.m",
           "figma": "semantic.size.m"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -5342,7 +5358,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -5372,12 +5388,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5487,12 +5503,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5572,7 +5588,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 111.64,
+        "w": 100.64,
         "h": 40
       },
       "children": [
@@ -5602,12 +5618,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5696,12 +5712,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -5760,7 +5776,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -5782,7 +5798,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -5790,19 +5806,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -5823,7 +5839,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -5868,6 +5884,10 @@
           "token": "component.button.height.l",
           "figma": "semantic.size.l"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=ghost, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -5897,7 +5917,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -5905,19 +5925,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.neutral"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -5938,7 +5958,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.neutral"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -5983,6 +6003,10 @@
           "token": "component.button.height.l",
           "figma": "semantic.size.l"
         }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -5990,7 +6014,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -6020,12 +6044,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6139,12 +6163,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6228,7 +6252,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 88.83,
+        "w": 79.41,
         "h": 24
       },
       "children": [
@@ -6258,12 +6282,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6356,12 +6380,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6424,7 +6448,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 114.83,
+        "w": 105.41,
         "h": 24
       },
       "children": [
@@ -6446,7 +6470,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -6454,19 +6478,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -6487,7 +6511,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -6534,8 +6558,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -6565,7 +6589,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -6573,19 +6597,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -6606,7 +6630,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -6653,8 +6677,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -6662,7 +6686,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -6692,12 +6716,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6811,12 +6835,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -6900,7 +6924,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 96.83,
+        "w": 87.41,
         "h": 32
       },
       "children": [
@@ -6930,12 +6954,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7028,12 +7052,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7096,7 +7120,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 122.83,
+        "w": 113.41,
         "h": 32
       },
       "children": [
@@ -7118,7 +7142,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -7126,19 +7150,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -7159,7 +7183,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -7206,8 +7230,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -7237,7 +7261,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -7245,19 +7269,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 40.83,
+            "w": 31.41,
             "h": 18
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "caption-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -7278,7 +7302,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -7325,8 +7349,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -7334,7 +7358,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -7364,12 +7388,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7483,12 +7507,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7572,7 +7596,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 111.64,
+        "w": 100.64,
         "h": 40
       },
       "children": [
@@ -7602,12 +7626,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7700,12 +7724,12 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -7768,7 +7792,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 137.64,
+        "w": 126.64,
         "h": 40
       },
       "children": [
@@ -7790,7 +7814,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -7798,19 +7822,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -7831,7 +7855,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -7878,8 +7902,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     },
     "variant=danger, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -7909,7 +7933,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         },
         {
@@ -7917,19 +7941,19 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 55.64,
+            "w": 44.64,
             "h": 21
           },
           "children": [],
           "textAlign": "CENTER",
-          "text": "Submit",
+          "text": "Label",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
           },
           "textStyle": "body-m-semibold",
           "vars": {
-            "text": "semantic.color.text.inverse"
+            "text": "semantic.color.text.disabled"
           }
         },
         {
@@ -7950,7 +7974,7 @@
             "v": "HUG"
           },
           "vars": {
-            "text": "semantic.color.icon.inverse"
+            "text": "semantic.color.icon.disabled"
           }
         }
       ],
@@ -7997,8 +8021,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
       }
     }
   },
@@ -8314,64 +8338,64 @@
     "variant=primary, size=s, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=primary, size=s, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
@@ -8686,64 +8710,64 @@
     "variant=primary, size=m, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=primary, size=m, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
@@ -9058,64 +9082,64 @@
     "variant=primary, size=l, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=primary, size=l, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
@@ -9430,64 +9454,64 @@
     "variant=secondary, size=s, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=secondary, size=s, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -9802,64 +9826,64 @@
     "variant=secondary, size=m, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=secondary, size=m, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -10174,64 +10198,64 @@
     "variant=secondary, size=l, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=secondary, size=l, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -10501,53 +10525,65 @@
     },
     "variant=ghost, size=s, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=ghost, size=s, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -10817,53 +10853,65 @@
     },
     "variant=ghost, size=m, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=ghost, size=m, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -11133,53 +11181,65 @@
     },
     "variant=ghost, size=l, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
     "variant=ghost, size=l, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
-        "button": {},
+        "button": {
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
+        },
         "button-icon": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#0f172a"
+          "text": "#94a3b8"
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
+        },
         "button-icon": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#f1f5f9"
+          "text": "#475569"
         }
       }
     },
@@ -11494,64 +11554,64 @@
     "variant=danger, size=s, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=danger, size=s, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
@@ -11866,64 +11926,64 @@
     "variant=danger, size=m, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=danger, size=m, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
@@ -12238,64 +12298,64 @@
     "variant=danger, size=l, disabled=true, isLoading=false, fullWidth=false, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     },
     "variant=danger, size=l, disabled=true, isLoading=false, fullWidth=true, state=default": {
       "light": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#f1f5f9",
+          "stroke": "#f1f5f9"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#94a3b8"
         }
       },
       "dark": {
         "button": {
-          "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "fill": "#1e293b",
+          "stroke": "#1e293b"
         },
         "button-icon": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-label": {
-          "text": "#ffffff"
+          "text": "#475569"
         },
         "button-icon-end": {
-          "text": "#ffffff"
+          "text": "#475569"
         }
       }
     }

@@ -5,6 +5,10 @@
     "default"
   ],
   "ring": "alert",
+  "layerFor": {
+    "dismissible": "alert-close",
+    "primaryActionLabel": "alert-action"
+  },
   "trees": {
     "variant=neutral": {
       "layer": "alert",
@@ -12,7 +16,7 @@
       "id": "0",
       "size": {
         "w": 560,
-        "h": 72
+        "h": 110
       },
       "children": [
         {
@@ -32,6 +36,18 @@
             "h": "HUG",
             "v": "HUG"
           },
+          "bind": {
+            "width": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            },
+            "height": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            }
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -41,8 +57,8 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 490,
-            "h": 38
+            "w": 454,
+            "h": 76
           },
           "children": [
             {
@@ -50,12 +66,12 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 109.5,
+                "w": 110.02,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "New export format",
+              "text": "Storage almost full",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
@@ -69,18 +85,68 @@
               "kind": "text",
               "id": "4",
               "size": {
-                "w": 233.23,
+                "w": 196.3,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Reports can now be downloaded as CSV.",
+              "text": "You have used 92% of your 10 GB.",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "alert-action",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 119.98,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "button",
+                  "kind": "instance",
+                  "id": "6",
+                  "size": {
+                    "w": 119.98,
+                    "h": 24
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "size": "s",
+                      "children": "Manage storage"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 12,
+                  "token": "component.alert.actionGap",
+                  "figma": "semantic.spacing.s"
+                }
               }
             }
           ],
@@ -100,6 +166,50 @@
               "token": "component.alert.contentGap",
               "figma": "semantic.spacing.3xs"
             }
+          }
+        },
+        {
+          "layer": "alert-close",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-button",
+              "kind": "instance",
+              "id": "8",
+              "size": {
+                "w": 24,
+                "h": 24
+              },
+              "children": [],
+              "of": {
+                "component": "IconButton",
+                "props": {
+                  "icon": "IconX",
+                  "label": "Dismiss",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
           }
         }
       ],
@@ -161,7 +271,7 @@
       "id": "0",
       "size": {
         "w": 560,
-        "h": 72
+        "h": 110
       },
       "children": [
         {
@@ -181,6 +291,18 @@
             "h": "HUG",
             "v": "HUG"
           },
+          "bind": {
+            "width": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            },
+            "height": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            }
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -190,8 +312,8 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 490,
-            "h": 38
+            "w": 454,
+            "h": 76
           },
           "children": [
             {
@@ -199,12 +321,12 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 109.5,
+                "w": 110.02,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "New export format",
+              "text": "Storage almost full",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
@@ -218,18 +340,68 @@
               "kind": "text",
               "id": "4",
               "size": {
-                "w": 233.23,
+                "w": 196.3,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Reports can now be downloaded as CSV.",
+              "text": "You have used 92% of your 10 GB.",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "alert-action",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 119.98,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "button",
+                  "kind": "instance",
+                  "id": "6",
+                  "size": {
+                    "w": 119.98,
+                    "h": 24
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "size": "s",
+                      "children": "Manage storage"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 12,
+                  "token": "component.alert.actionGap",
+                  "figma": "semantic.spacing.s"
+                }
               }
             }
           ],
@@ -249,6 +421,50 @@
               "token": "component.alert.contentGap",
               "figma": "semantic.spacing.3xs"
             }
+          }
+        },
+        {
+          "layer": "alert-close",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-button",
+              "kind": "instance",
+              "id": "8",
+              "size": {
+                "w": 24,
+                "h": 24
+              },
+              "children": [],
+              "of": {
+                "component": "IconButton",
+                "props": {
+                  "icon": "IconX",
+                  "label": "Dismiss",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
           }
         }
       ],
@@ -310,7 +526,7 @@
       "id": "0",
       "size": {
         "w": 560,
-        "h": 72
+        "h": 110
       },
       "children": [
         {
@@ -330,6 +546,18 @@
             "h": "HUG",
             "v": "HUG"
           },
+          "bind": {
+            "width": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            },
+            "height": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            }
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -339,8 +567,8 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 490,
-            "h": 38
+            "w": 454,
+            "h": 76
           },
           "children": [
             {
@@ -348,12 +576,12 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 109.5,
+                "w": 110.02,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "New export format",
+              "text": "Storage almost full",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
@@ -367,18 +595,68 @@
               "kind": "text",
               "id": "4",
               "size": {
-                "w": 233.23,
+                "w": 196.3,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Reports can now be downloaded as CSV.",
+              "text": "You have used 92% of your 10 GB.",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "alert-action",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 119.98,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "button",
+                  "kind": "instance",
+                  "id": "6",
+                  "size": {
+                    "w": 119.98,
+                    "h": 24
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "size": "s",
+                      "children": "Manage storage"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 12,
+                  "token": "component.alert.actionGap",
+                  "figma": "semantic.spacing.s"
+                }
               }
             }
           ],
@@ -398,6 +676,50 @@
               "token": "component.alert.contentGap",
               "figma": "semantic.spacing.3xs"
             }
+          }
+        },
+        {
+          "layer": "alert-close",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-button",
+              "kind": "instance",
+              "id": "8",
+              "size": {
+                "w": 24,
+                "h": 24
+              },
+              "children": [],
+              "of": {
+                "component": "IconButton",
+                "props": {
+                  "icon": "IconX",
+                  "label": "Dismiss",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
           }
         }
       ],
@@ -459,7 +781,7 @@
       "id": "0",
       "size": {
         "w": 560,
-        "h": 72
+        "h": 110
       },
       "children": [
         {
@@ -479,6 +801,18 @@
             "h": "HUG",
             "v": "HUG"
           },
+          "bind": {
+            "width": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            },
+            "height": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            }
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -488,8 +822,8 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 490,
-            "h": 38
+            "w": 454,
+            "h": 76
           },
           "children": [
             {
@@ -497,12 +831,12 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 109.5,
+                "w": 110.02,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "New export format",
+              "text": "Storage almost full",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
@@ -516,18 +850,68 @@
               "kind": "text",
               "id": "4",
               "size": {
-                "w": 233.23,
+                "w": 196.3,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Reports can now be downloaded as CSV.",
+              "text": "You have used 92% of your 10 GB.",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "alert-action",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 119.98,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "button",
+                  "kind": "instance",
+                  "id": "6",
+                  "size": {
+                    "w": 119.98,
+                    "h": 24
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "size": "s",
+                      "children": "Manage storage"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 12,
+                  "token": "component.alert.actionGap",
+                  "figma": "semantic.spacing.s"
+                }
               }
             }
           ],
@@ -547,6 +931,50 @@
               "token": "component.alert.contentGap",
               "figma": "semantic.spacing.3xs"
             }
+          }
+        },
+        {
+          "layer": "alert-close",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-button",
+              "kind": "instance",
+              "id": "8",
+              "size": {
+                "w": 24,
+                "h": 24
+              },
+              "children": [],
+              "of": {
+                "component": "IconButton",
+                "props": {
+                  "icon": "IconX",
+                  "label": "Dismiss",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
           }
         }
       ],
@@ -608,7 +1036,7 @@
       "id": "0",
       "size": {
         "w": 560,
-        "h": 72
+        "h": 110
       },
       "children": [
         {
@@ -628,6 +1056,18 @@
             "h": "HUG",
             "v": "HUG"
           },
+          "bind": {
+            "width": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            },
+            "height": {
+              "value": 24,
+              "token": "component.alert.iconSize",
+              "figma": "semantic.size.s"
+            }
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -637,8 +1077,8 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 490,
-            "h": 38
+            "w": 454,
+            "h": 76
           },
           "children": [
             {
@@ -646,12 +1086,12 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 109.5,
+                "w": 110.02,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "New export format",
+              "text": "Storage almost full",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
@@ -665,18 +1105,68 @@
               "kind": "text",
               "id": "4",
               "size": {
-                "w": 233.23,
+                "w": 196.3,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Reports can now be downloaded as CSV.",
+              "text": "You have used 92% of your 10 GB.",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "alert-action",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 119.98,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "button",
+                  "kind": "instance",
+                  "id": "6",
+                  "size": {
+                    "w": 119.98,
+                    "h": 24
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "size": "s",
+                      "children": "Manage storage"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 12,
+                  "token": "component.alert.actionGap",
+                  "figma": "semantic.spacing.s"
+                }
               }
             }
           ],
@@ -696,6 +1186,50 @@
               "token": "component.alert.contentGap",
               "figma": "semantic.spacing.3xs"
             }
+          }
+        },
+        {
+          "layer": "alert-close",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-button",
+              "kind": "instance",
+              "id": "8",
+              "size": {
+                "w": 24,
+                "h": 24
+              },
+              "children": [],
+              "of": {
+                "component": "IconButton",
+                "props": {
+                  "icon": "IconX",
+                  "label": "Dismiss",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
           }
         }
       ],
@@ -768,7 +1302,9 @@
         },
         "alert-description": {
           "text": "#0f172a"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       },
       "dark": {
         "alert": {
@@ -784,7 +1320,9 @@
         },
         "alert-description": {
           "text": "#f1f5f9"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       }
     },
     "variant=info": {
@@ -802,7 +1340,9 @@
         },
         "alert-description": {
           "text": "#0f172a"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       },
       "dark": {
         "alert": {
@@ -818,7 +1358,9 @@
         },
         "alert-description": {
           "text": "#f1f5f9"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       }
     },
     "variant=success": {
@@ -836,7 +1378,9 @@
         },
         "alert-description": {
           "text": "#0f172a"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       },
       "dark": {
         "alert": {
@@ -852,7 +1396,9 @@
         },
         "alert-description": {
           "text": "#f1f5f9"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       }
     },
     "variant=warning": {
@@ -870,7 +1416,9 @@
         },
         "alert-description": {
           "text": "#0f172a"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       },
       "dark": {
         "alert": {
@@ -886,7 +1434,9 @@
         },
         "alert-description": {
           "text": "#f1f5f9"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       }
     },
     "variant=danger": {
@@ -904,7 +1454,9 @@
         },
         "alert-description": {
           "text": "#0f172a"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       },
       "dark": {
         "alert": {
@@ -920,7 +1472,9 @@
         },
         "alert-description": {
           "text": "#f1f5f9"
-        }
+        },
+        "alert-action": {},
+        "alert-close": {}
       }
     }
   },

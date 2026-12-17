@@ -206,7 +206,7 @@ if (EXPECTED.colors && theme) {
           if (!node) { issues.parity.push(`${variantName} › ${layer}: layer missing`); continue; }
           for (const [prop, hex] of Object.entries(props)) {
             const key = prop === 'stroke' ? 'strokes' : 'fills';
-            const got = await resolvedColor(node, key, layer !== '(root)');
+            const got = await resolvedColor(node, key, layer !== '(root)' && hex !== 'none'); // a part with no fill in code: its own fill, not its text's
             const close = (a, b) => a && b && [1, 3, 5].every(i => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 5);
             // A transparent border in code is still a border (border-always.md): in Figma it's a stroke in the
             // same color as the fill underneath, so it's invisible but keeps the size — accept that too.
@@ -373,5 +373,17 @@ if (set.type === 'COMPONENT_SET') {
   if (off.length) issues.names.push(`${off.length} variant name(s) not in the property order (${axes.join(', ')}), e.g. "${off[0].name}" — rename them`);
 }
 
+// a set too big for one call is audited in parts: the checks on the set itself are part 1's, the rest compare colors and layout
+if (EXPECTED.part > 1) for (const k of Object.keys(issues)) if (!['parity', 'layout', 'binding'].includes(k)) issues[k] = [];
+// the same finding in many variants is one line with how many have it: the whole list fits in one answer, so it's fixed in one go
+const grouped = list => {
+  const by = new Map();
+  for (const s of list) {
+    const m = s.match(/^((?:light|dark) )?([\w.]+=.*?) › (.*)$/);
+    const k = m ? (m[1] ?? '') + m[3] : s;
+    const e = by.get(k) ?? by.set(k, { n: 0, first: m?.[2] }).get(k); e.n++;
+  }
+  return [...by].map(([k, e]) => !e.first ? k : `${k} (${e.n > 1 ? `${e.n} variants, e.g. ` : ''}${e.first})`);
+};
 const counts = Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, v.length]));
-return { set: set.name, variants: VARIANTS.length, stateAxis, pass: Object.values(counts).every(n => n === 0), counts, issues: Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, v.slice(0, 25)])) };
+return { set: set.name, variants: VARIANTS.length, stateAxis, pass: Object.values(counts).every(n => n === 0), counts, issues: Object.fromEntries(Object.entries(issues).filter(([, v]) => v.length).map(([k, v]) => { const g = grouped(v); return [k, g.length > 60 ? [...g.slice(0, 60), `… ${g.length - 60} more`] : g]; })) };

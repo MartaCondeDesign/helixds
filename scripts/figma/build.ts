@@ -1,5 +1,5 @@
 /**
- * `pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--json]` — prints ONE use_figma script that builds the component's whole Figma
+ * `pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--audit] [--json]` — prints ONE use_figma script that builds the component's whole Figma
  * set: page, every variant with its layers, bindings and colors, the set (one combineAsVariants), its BOOLEAN / TEXT /
  * INSTANCE_SWAP properties, the Propstar table and the doc card. One call instead of the 20 to 150 a build took (AI Speed:
  * ~43 s of agent time per Figma call, 2026-12-16).
@@ -10,10 +10,14 @@
  *   .ai/storybook-prop-order.json     the property order (pnpm figma:story-order)
  *   contracts/components/{Name}.json  figma.states, defaults
  *   {Name}.doc.ts                     the doc card's description (its purpose)
+ *   .ai/figma-expected/{Name}.json    what the audit compares with (pnpm figma:expected)
  *   packages/tokens/dist/helix.css    each light/dark color pair → the Theme variable that produces it
  * The plan goes to stderr first (variants, properties, colors it had to choose, gaps): read it before running the script.
  * The script refuses to touch a page that already has the set, and returns a `todo` list of what it couldn't close.
- * Then: Phase 6 audit (scripts/figma/audit-component.js) — the build is done when it passes.
+ * The Phase 6 audit (scripts/figma/audit-component.js) runs at the end of the same script, and returns every failure at once:
+ * the build is done when it passes. After a fix, `--audit` prints the audit alone.
+ * use_figma takes at most 50 000 characters: a script that doesn't fit is split into as many calls as it needs (--out writes
+ * {file}-1.js, {file}-2.js…, run in order), the audit in its own call(s) when it doesn't fit with the last one.
  */
 import { createRequire } from 'node:module';
 import fs from 'fs';
@@ -67,7 +71,7 @@ function hex(v: string | undefined): string | null {
 }
 
 type Prop = { name: string; type: 'BOOLEAN' | 'TEXT' | 'INSTANCE_SWAP'; default?: unknown; layer: string };
-type Node = BpNode & { paint?: Paint & { strokeHidden?: boolean; stateLayer?: { fill: string; opacity: number } }; fixedWidth?: number };
+type Node = Omit<BpNode, 'of'> & { of?: BpNode['of'] & { variant?: Record<string, string>; expose?: boolean }; paint?: Paint & { strokeHidden?: boolean; stateLayer?: { fill: string; opacity: number } }; fixedWidth?: number };
 
 export function plan(name: string) {
   const problems: string[] = [], notes: string[] = [];
@@ -82,6 +86,29 @@ export function plan(name: string) {
   const propsInOrder = Object.keys(map).sort((a, b) => rank(a) - rank(b));
   const defaults: Record<string, string> = Object.fromEntries((contract.props ?? []).map((p: any) => [p.name, String(p.default ?? (p.type?.includes('boolean') ? 'false' : ''))]));
   const prefix = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+
+  // ── another Helix component inside this one: its code props → its Figma properties, by the same map ──
+  const maps = read<{ components: Record<string, typeof map> }>('.ai/maps/figma-map.json').components;
+  const inFigma = new Set(read<any>('contracts/figma-sync.json').components.filter((c: any) => c.inFigma).map((c: any) => c.name));
+  const exposedChildren = new Set(Object.values(contract.figma?.childProps ?? {}).flat().map((c: any) => c.component));
+  const uses = new Set<string>();
+  const instanceOf = (of: NonNullable<BpNode['of']>) => {
+    const { component: child, props: given } = of;
+    uses.add(child);
+    if (!inFigma.has(child)) problems.push(`${child} is used inside ${name} and isn't in Figma yet: build ${child} first (a placeholder frame stands in)`);
+    const childContract = has(`contracts/components/${child}.json`) ? read<any>(`contracts/components/${child}.json`) : {};
+    const variant: Record<string, string> = {}, props: Record<string, unknown> = {};
+    for (const [p, x] of Object.entries(maps[child] ?? {})) for (const f of x.figma ?? []) {
+      const value = given[p], def = childContract.props?.find((c: any) => c.name === p)?.default;
+      if (f.type === 'VARIANT') {
+        if (f.name === p) { const v = value ?? def; if (v !== undefined) variant[p] = String(v); }
+        else if (f.values?.length === 2) variant[f.name] = f.values[value ? 1 : 0]!; // value. = empty / filled
+      } else if (f.type === 'BOOLEAN') props[f.name] = /^hide[A-Z]/.test(p) ? !value : !!value;
+      else if (f.type === 'TEXT') { if (value !== undefined && value !== '') props[f.name] = String(value); }
+      else if (typeof value === 'string') props[f.name] = { icon: value };
+    }
+    return { component: child, variant, props, ...(exposedChildren.has(child) ? { expose: true } : {}) } as Node['of'];
+  };
 
   // ── the VARIANT axes, in order, then state ──
   const axes: { name: string; values: string[] }[] = [];
@@ -107,7 +134,8 @@ export function plan(name: string) {
     for (const role of [...roles, '']) {
       const hits = tokens.filter(t => t.name.startsWith(role) && t.light === light && t.dark === (dark ?? light));
       if (!hits.length) continue;
-      const score = (t: string) => words.filter(w => t.split('-').includes(w)).length * 10 - t.split('-').length;
+      // a disabled token shares its value with a live one (fill-disabled = the hover fill): only a disabled variant takes it
+      const score = (t: string) => words.filter(w => t.split('-').includes(w)).length * 10 - t.split('-').length - (t.includes('disabled') && !words.includes('disabled') ? 100 : 0);
       hits.sort((a, b) => score(b.name) - score(a.name) || a.name.localeCompare(b.name));
       const key = `${where}:${pair}`;
       if (!role) notes.push(`${where} ${pair}: no ${roles.join('/')} token has it — color-${hits[0]!.name} does (another role: check it)`);
@@ -136,6 +164,7 @@ export function plan(name: string) {
     const sw = new Map<string, number>(); // a stroked layer's weight, for its stroke-less variants
     for (const t of Object.values(bp.trees)) for (const n of layers(t)) if (n.bind?.strokeWeight) sw.set(n.layer, n.bind.strokeWeight.value);
     (function annotate(n: Node, parent: Node | null) {
+      if (n.kind === 'instance') { n.of = instanceOf(n.of!); return; } // its colors and layers are its own set's
       const l = colors.light[n.layer] ?? {}, d = colors.dark[n.layer] ?? {};
       const where = `${vname} › ${n.layer}`;
       const paint: NonNullable<Node['paint']> = {};
@@ -156,8 +185,13 @@ export function plan(name: string) {
       if (l.text) paint.text = tokenFor(l.text, d.text, n.kind === 'icon' ? ['icon-', 'text-'] : ['text-'], words, where, n.vars?.text) ?? undefined;
       if (l.opacity != null) paint.opacity = l.opacity;
       n.paint = paint;
-      // Figma has no FILL child in a HUG parent: it hugs too
+      if (n.kind === 'icon' && !n.icon?.name) problems.push(`${n.layer}: its svg isn't a Tabler icon (a spinner): no icon to place — a placeholder frame stands in`);
+      // Figma has no FILL child in a HUG parent: it hugs too — or, when its own children need its width to spread
+      // (Calendar's header: button, title, button), it's drawn at the width code gives it
       if (parent) {
+        if (n.sizing.h === 'FILL' && parent.sizing.h === 'HUG' && n.kind === 'frame' && n.layout?.mode === 'HORIZONTAL' && n.size.w && (n.layout.primary === 'SPACE_BETWEEN' || n.children.some(c => c.sizing.h === 'FILL'))) {
+          n.sizing.h = 'FIXED'; n.bind = { ...(n.bind ?? {}), width: { value: n.size.w, figma: null, token: null } };
+        }
         if (n.sizing.h === 'FILL' && parent.sizing.h === 'HUG' && parent.layout?.mode === 'VERTICAL') n.sizing.h = 'HUG';
         if (n.sizing.v === 'FILL' && parent.sizing.v === 'HUG' && parent.layout?.mode === 'HORIZONTAL') n.sizing.v = 'HUG';
         if (n.sizing.h === 'FILL' && parent.sizing.h === 'HUG' && parent.layout?.mode === 'HORIZONTAL') n.sizing.h = 'HUG';
@@ -181,6 +215,7 @@ export function plan(name: string) {
   const kebab = (s: string) => s.replace(/\.$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const layerOf = (figmaName: string, type: string) => {
     const base = figmaName.replace(/\.$/, '');
+    if (bp.layerFor?.[base] && layerNames.has(bp.layerFor[base]!)) return bp.layerFor[base]!;
     const part = base === 'children' ? 'label' : suffix[base] ?? kebab(base);
     const cands = [`${prefix}-${part}`, `${prefix}-${part}-text`, ...(base === 'children' || base === 'label' ? [`${prefix}-label`, `${prefix}-label-text`, `${prefix}-title`, `${prefix}-content`] : [])];
     if (type === 'TEXT') { for (const c of cands) if (layerNames.has(c) && variants.some(v => layers(v.tree).some(n => n.layer === c && n.kind === 'text'))) return c; }
@@ -225,10 +260,10 @@ export function plan(name: string) {
   if (ring !== bp.ring) notes.push(`focus ring drawn on ${ring} (the focus target ${bp.ring} is not a layer)`);
   const docFile = path.join(root, `packages/core/src/components/${name}/${name}.doc.ts`);
   return {
-    problems, notes, warnings: bp.warnings,
+    problems: [...new Set(problems)], notes, warnings: bp.warnings, states, defaults,
     build: {
       name, rootLayer: bp.trees[Object.keys(bp.trees)[0]!]?.layer, ring,
-      iconStroke: ICON_STROKE_PX_BY_SIZE, variants, properties,
+      iconStroke: ICON_STROKE_PX_BY_SIZE, variants, properties, uses: [...uses],
       setDescription: `Built by pnpm figma:build ${name} from code (blueprint ${new Date().toISOString().slice(0, 10)}).`,
     },
     propstar: { rows, cols, base: {} },
@@ -238,43 +273,141 @@ export function plan(name: string) {
 
 const USE_FIGMA_MAX = 50_000;
 
-/** States of one variant share its layer tree and differ only in paints: send each tree once (`trees`) and, per
- *  variant, its tree's index and its paints by layer id. build-component.js unpacks it before building. */
-export function pack<B extends { variants: { tree: any }[] }>(build: B) {
-  const trees: string[] = [];
-  const variants = build.variants.map(({ tree, ...v }) => {
-    const paints: Record<string, unknown> = {};
-    const bare = JSON.stringify(tree, function (k, val) { if (k === 'paint') { paints[this.id] = val; return undefined; } return val; });
-    let t = trees.indexOf(bare); if (t < 0) t = trees.push(bare) - 1;
-    return { ...v, t, paints };
-  });
-  return { ...build, trees: trees.map(x => JSON.parse(x)), variants };
+const MAX_VARIANTS = 200; // more in one call may time out
+
+/** What repeats in `data` — a layer, its bindings, its paints, a long token name — is sent once, in `table`, and `{ $: i }`
+ *  stands for entry i. The variants of a set are mostly the same layers: Button goes from 139 000 characters to what its
+ *  differences take. build-component.js and the audit unpack it. */
+export function pack(data: unknown) {
+  const seen = new Map<string, number>();
+  const worth = (x: unknown, k: string) => k.length > 12 && (typeof x === 'object' || typeof x === 'string');
+  (function count(x: unknown) {
+    if (x === null || (typeof x !== 'object' && typeof x !== 'string')) return;
+    const k = JSON.stringify(x), n = seen.get(k) ?? 0;
+    seen.set(k, n + 1);
+    if (!n && typeof x === 'object') Object.values(x as object).forEach(count); // its parts count once per distinct owner
+  })(data);
+  const table: unknown[] = [], at = new Map<string, number>();
+  const put = (x: any): any => {
+    if (x === null || (typeof x !== 'object' && typeof x !== 'string')) return x;
+    const k = JSON.stringify(x);
+    const body = () => typeof x === 'string' ? x : Array.isArray(x) ? x.map(put) : Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).map(([p, v]) => [p, put(v)]));
+    if (seen.get(k)! < 2 || !worth(x, k)) return body();
+    if (!at.has(k)) { const b = body(); at.set(k, table.push(b) - 1); }
+    return { $: at.get(k) };
+  };
+  const packed = put(data);
+  return { table, data: packed };
+}
+
+/** Only what the script reads: the blueprint's own bookkeeping (ids, measured sizes, token names) stays here. */
+function slim(n: Node): unknown {
+  const { layer, kind, text, icon, of, layout, sizing, absolute, textAlign, bind, textStyle, paint, fixedWidth } = n;
+  return {
+    layer, kind, sizing,
+    ...(text !== undefined ? { text } : {}), ...(icon ? { icon } : {}), ...(of ? { of } : {}), ...(layout ? { layout } : {}), ...(absolute ? { absolute } : {}),
+    ...(textAlign && textAlign !== 'LEFT' ? { textAlign } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(fixedWidth ? { fixedWidth } : {}),
+    ...(bind ? { bind: Object.fromEntries(Object.entries(bind).map(([k, b]) => [k, { value: b.value, figma: b.figma }])) } : {}),
+    ...(paint && Object.keys(paint).length ? { paint } : {}),
+    ...(n.children.length ? { children: (n.children as Node[]).map(slim) } : {}),
+  };
+}
+
+/** A script as use_figma takes it: minified (esbuild comes with tsx), wrapped so the top-level await and return survive. */
+function minify(script: string) {
+  const esbuild = createRequire(createRequire(import.meta.url).resolve('tsx/package.json'))('esbuild') as { transformSync: (code: string, o: object) => { code: string } };
+  return `return await ${esbuild.transformSync(`(async () => {\n${script}\n})()`, { minify: true, loader: 'js', charset: 'utf8' }).code.trim().replace(/;$/, '')};`;
+}
+
+/** The use_figma scripts, in the order to run them, each under the limit. */
+export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: string; description: string; auditOnly?: boolean; max?: number }) {
+  const max = opts.max ?? USE_FIGMA_MAX, dir = path.join(root, 'scripts/figma');
+  const file = (f: string) => fs.readFileSync(path.join(dir, f), 'utf8');
+  const builderCode = file('build-component.js'), auditCode = file('audit-component.js');
+  const propstar = file('propstar.js').split('// ── drawing ──')[1]!.replace(/^[^\n]*\n/, '');
+  const docCard = file('doc-card.js').replace(/^\/\*\*[\s\S]*?\*\/\n/, '')
+    .replace('const CONFIGS = __CONFIG__;', `const CONFIGS = ${JSON.stringify([{ page: opts.as, name: opts.as, description: opts.description, main: opts.as }])};`);
+  // replacements are functions: a `$&` in the data must not be read as a pattern
+  const fill = (code: string, key: string, value: string) => code.replace(key, () => value);
+
+  // ── the audit, with what code measures (pnpm figma:expected) ──
+  const expectedFile = `.ai/figma-expected/${opts.name}.json`;
+  const { $comment: _, colors = {}, layout = {}, ...rest } = has(expectedFile) ? read<any>(expectedFile) : { states: p.states } as any;
+  // measured by an axis Figma doesn't have as a variant (Switch's hideLabel is a BOOLEAN): only its default is in the set
+  const axes = new Set(p.build.variants.flatMap(v => Object.keys(v.props)));
+  const inSet = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => {
+    const pairs = k.split(', ').filter(Boolean).map(x => x.split('=') as [string, string]), extra = pairs.filter(([a]) => !axes.has(a));
+    return extra.some(([a, x]) => x !== (p.defaults[a] || 'false')) ? [] : [[pairs.filter(([a]) => axes.has(a)).map(x => x.join('=')).join(', '), v]];
+  })) as Record<string, T>;
+  const auditScript = (setId: string, expected: object) =>
+    `await (async () => {\n${fill(fill(auditCode, "'__SET_ID__'", setId), '__EXPECTED__', `(({ table, data }) => (function u(x) { return Array.isArray(x) ? x.map(u) : !x || typeof x !== 'object' ? x : '$' in x ? u(table[x.$]) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, u(v)])); })(data))(${JSON.stringify(pack(expected))})`)}\n})()`;
+  const findSet = `await (async () => { const p = figma.root.children.find(p => p.name.trim() === ${JSON.stringify(opts.as)}); if (!p) throw new Error('no page ' + ${JSON.stringify(opts.as)}); await p.loadAsync(); return p.findAllWithCriteria({ types: ['COMPONENT_SET'] }).find(s => s.name === ${JSON.stringify(opts.as)}).id; })()`;
+  const entries = [...Object.entries(inSet(colors)).map(e => ['colors', e] as const), ...Object.entries(inSet(layout)).map(e => ['layout', e] as const)];
+  const expectedOf = (es: typeof entries, part: number) => ({ ...rest, ...(part > 1 ? { part } : {}),
+    ...(es.some(e => e[0] === 'colors') ? { colors: Object.fromEntries(es.filter(e => e[0] === 'colors').map(e => e[1])) } : {}),
+    ...(es.some(e => e[0] === 'layout') ? { layout: Object.fromEntries(es.filter(e => e[0] === 'layout').map(e => e[1])) } : {}) });
+  const audits = split(entries, (es, i) => minify(`return ${auditScript(findSet, expectedOf(es, i + 1))};`), max);
+  if (opts.auditOnly) return { build: [], audits, inOne: false };
+
+  // ── the build: every variant in one call when it fits, else in parts ──
+  const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, tree: slim(v.tree) }));
+  const { variants: _v, ...head } = p.build;
+  const part = (vs: typeof all, i: number, n: number, last: boolean, audit: boolean) => {
+    const used = new Set(JSON.stringify(vs).match(/"component":"\w+"/g)?.map(s => s.slice(13, -1)) ?? []);
+    const build = { ...head, name: opts.as, variants: vs, uses: head.uses.filter(u => used.has(u)), ...(last ? {} : { properties: [] }), ...(n > 1 ? { part: { i, n, total: all.length, first: all[0]?.name } } : {}) };
+    const code = [fill(builderCode, '__BUILD__', JSON.stringify(pack(build)))];
+    if (last) code.push(
+      `const table = await (async () => {\nconst CONFIG = { setId: built.setId, ...${JSON.stringify(p.propstar)} };\n${propstar}\n})();`,
+      `const card = await (async () => {\n${docCard}\n})();`,
+      ...(audit ? [`const audit = ${auditScript('built.setId', expectedOf(entries, 1))};`] : []),
+      `return { ...built, table, card${audit ? ', audit' : ''} };`);
+    return minify(code.join('\n'));
+  };
+  if (all.length <= MAX_VARIANTS) {
+    const whole = part(all, 1, 1, true, true);
+    if (whole.length <= max) return { build: [whole], audits: [], inOne: true };
+    const built = part(all, 1, 1, true, false);
+    if (built.length <= max) return { build: [built], audits, inOne: false };
+  }
+  // the last call only combines, adds the properties, the table and the card (and audits when that fits too)
+  const batches = split(all, vs => part(vs, 98, 99, false, false), max, MAX_VARIANTS, false);
+  const n = batches.length + 1;
+  let at = 0;
+  const parts = batches.map((b, i) => { const vs = all.slice(at, at += b.size); return part(vs, i + 1, n, false, false); });
+  const withAudit = part([], n, n, true, true);
+  return withAudit.length <= max ? { build: [...parts, withAudit], audits: [], inOne: true } : { build: [...parts, part([], n, n, true, false)], audits, inOne: false };
+}
+
+/** The fewest consecutive groups of `items` whose script fits in `max` characters. */
+function split<T>(items: T[], render: (group: T[], i: number) => string, max: number, most?: number, asText?: true): string[];
+function split<T>(items: T[], render: (group: T[], i: number) => string, max: number, most: number, asText: false): { size: number }[];
+function split<T>(items: T[], render: (group: T[], i: number) => string, max: number, most = Infinity, asText = true): string[] | { size: number }[] {
+  const out: { size: number; code: string }[] = [];
+  let from = 0;
+  do {
+    let lo = 1, hi = Math.min(items.length - from, most), best = 0, code = '';
+    if (!items.length) { out.push({ size: 0, code: render([], 0) }); break; }
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1, c = render(items.slice(from, from + mid), out.length);
+      if (c.length <= max) { best = mid; code = c; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (!best) throw new Error(`one variant alone takes more than ${max} characters: simplify its layers`);
+    out.push({ size: best, code }); from += best;
+  } while (from < items.length);
+  return asText ? out.map(o => o.code) : out;
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const name = args.find(a => !a.startsWith('--') && !['--out', '--as'].includes(args[args.indexOf(a) - 1]!));
-  if (!name) { console.error('Usage: pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--json]'); process.exit(1); }
+  if (!name) { console.error('Usage: pnpm figma:build <Name> [--out file.js] [--as "<Name> (test)"] [--audit] [--json]'); process.exit(1); }
   // --as: build under another page/set name (a trial run beside the real page, never touching it)
   const as = args.includes('--as') ? args[args.indexOf('--as') + 1]! : name;
   let p: ReturnType<typeof plan>;
   try { p = plan(name); } catch (e) { console.error(`❌ ${(e as Error).message}`); process.exit(1); }
   const description = p.docFile ? (await import(p.docFile)).doc?.purpose ?? '' : '';
-  const scripts = path.join(root, 'scripts/figma');
-  const builder = fs.readFileSync(path.join(scripts, 'build-component.js'), 'utf8').replace('__BUILD__', JSON.stringify(pack({ ...p.build, name: as })));
-  const propstar = fs.readFileSync(path.join(scripts, 'propstar.js'), 'utf8').split('// ── drawing ──')[1]!.replace(/^[^\n]*\n/, '');
-  const docCard = fs.readFileSync(path.join(scripts, 'doc-card.js'), 'utf8').replace(/^\/\*\*[\s\S]*?\*\/\n/, '')
-    .replace('const CONFIGS = __CONFIG__;', `const CONFIGS = ${JSON.stringify([{ page: as, name: as, description, main: as }])};`);
-  const script = [
-    builder,
-    `const table = await (async () => {\nconst CONFIG = { setId: built.setId, ...${JSON.stringify(p.propstar)} };\n${propstar}\n})();`,
-    `const card = await (async () => {\n${docCard}\n})();`,
-    `return { ...built, table, card };`,
-  ].join('\n');
-  // use_figma takes at most 50 000 characters of code: minify it (esbuild comes with tsx), wrapped so the top-level
-  // await and return survive, and refuse a script that still doesn't fit
-  const esbuild = createRequire(createRequire(import.meta.url).resolve('tsx/package.json'))('esbuild') as { transformSync: (code: string, o: object) => { code: string } };
-  const min = `return await ${esbuild.transformSync(`(async () => {\n${script}\n})()`, { minify: true, loader: 'js' }).code.trim().replace(/;$/, '')};`;
+  const s = scripts(p, { as, name, description, auditOnly: args.includes('--audit') });
+  const calls = [...s.build, ...s.audits];
 
   const v = p.build.variants.length, props = p.build.properties;
   const report = [
@@ -285,11 +418,24 @@ async function main() {
     ...(p.notes.length ? ['', `ℹ colors with more than one token of the same value (picked by the variant's words — check them):`, ...[...new Set(p.notes)].slice(0, 20).map(x => '  ' + x), ...(p.notes.length > 20 ? [`  … ${p.notes.length - 20} more`] : [])] : []),
   ].join('\n');
   console.error(report);
-  if (v > 200) console.error(`\n⚠ ${v} variants in one call may time out — build it in two batches of variants if it does.`);
+  if (args.includes('--json')) { console.log(JSON.stringify({ ...p, calls }, null, 2)); return; }
+  if (!args.includes('--audit')) {
+    // the same calls on a fake Figma first: what the audit would find, before touching the real file
+    const { findings, helixFile, rehearse } = await import('./rehearse.ts');
+    try {
+      const found = findings((await rehearse(calls, helixFile(p))).audits);
+      console.error(found.length ? `\n✗ rehearsal (fake Figma): the audit finds ${found.length} thing(s). Fix them in code or in the spec now, before the call:\n${found.map(x => '  ' + x).join('\n')}` : '\n✓ rehearsal (fake Figma): the audit passes.');
+    } catch (e) { console.error(`\n✗ rehearsal (fake Figma): the script fails: ${(e as Error).message}`); }
+  }
+  if (!has(`.ai/figma-expected/${name}.json`)) console.error(`\n⚠ no .ai/figma-expected/${name}.json: the audit can't compare colors or sizes with code. Run pnpm figma:expected ${name} first.`);
+  const what = (i: number) => i >= s.build.length ? 'audit' : [s.build.length > 1 && i < s.build.length - 1 ? 'variants' : s.build.length > 1 ? 'set, properties, table, card' : 'the whole set', s.inOne && i === s.build.length - 1 ? 'and the audit' : ''].filter(Boolean).join(' ');
   const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
-  if (args.includes('--json')) { console.log(JSON.stringify({ ...p, script: min }, null, 2)); return; }
-  if (min.length > USE_FIGMA_MAX) console.error(`\n✗ ${min.length} characters after minifying: use_figma takes at most ${USE_FIGMA_MAX}. Build it in batches of variants (not automated yet).`);
-  if (out) { fs.writeFileSync(out, min); console.error(`\n→ ${out} (${min.length} characters, limit ${USE_FIGMA_MAX}): pass it as use_figma's code, once.`); }
-  else process.stdout.write(min);
+  if (!out && calls.length > 1) { console.error(`\n✗ ${calls.length} calls: give --out <file.js> to write one file per call.`); process.exit(1); }
+  if (!out) { process.stdout.write(calls[0]!); return; }
+  console.error(`\n→ ${calls.length} use_figma call${calls.length > 1 ? 's, in this order, one at a time' : ''}:`);
+  calls.forEach((c, i) => {
+    const f = calls.length > 1 ? out.replace(/(\.\w+)?$/, (e: string) => `-${i + 1}${e || '.js'}`) : out;
+    fs.writeFileSync(f, c); console.error(`  ${f} (${c.length} characters): ${what(i)}`);
+  });
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();

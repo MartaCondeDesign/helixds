@@ -114,24 +114,41 @@ for what it does, and the way to change an existing set in place.
    each variant's layers, auto layout, bound tokens, text styles, icons, and every layer's light/dark colors).
 4. `pnpm figma:build <Name> --out /tmp/<Name>.js` prints the plan first: variants, properties and the layer each one
    toggles, the Propstar rows × columns, **gaps** it can't close and colors where two tokens share a value (it says which it
-   picked). Close the gaps in code or in the spec and re-run steps 3–4 — a gap fixed before the call costs nothing.
+   picked). Then it **rehearses**: the same script, audit included, on a fake Figma with Helix's real tokens, and prints what
+   the audit finds. Close the gaps and the findings in code or in the spec and re-run steps 3–4 until it says
+   `✓ rehearsal`: a gap fixed before the call costs nothing.
 5. Write `.ai/figma-batch.json` (Phase 0, "ask once") with the plan, then pass the file as `use_figma`'s code — **one call**.
+   When it doesn't fit in 50 000 characters it writes `<Name>-1.js`, `<Name>-2.js`… and says what each does: run them in
+   order, one at a time. A part that ran can run again (it skips the variants already there), and the last one refuses to
+   combine while a variant is missing.
    It makes the page at its alphabetical place, every variant, ONE `combineAsVariants`, the properties wired in every
    variant, the Propstar table and the doc card. It refuses a page that already has the set (a rebuild deletes the
    instances other components hold — that's a decision for the owner, not a side effect).
-6. Its result has a `todo` list (a missing variable, an icon not on the Icons page…): fix those, then the Phase 6 audit.
+6. **The Phase 6 audit is already in it**: the last call returns `audit` (or the audit is its own call, when it doesn't fit),
+   with every failure at once, the same one in many variants on one line. Fix them all in **one** script, together with the
+   `todo` list (a missing variable, an icon not on the Icons page…), then audit again with
+   `pnpm figma:build <Name> --audit --out /tmp/<Name>-audit.js`. Never fix one failure per call.
+
+**Other Helix components inside the set** (Calendar's IconButtons, Alert's action) are instances of their own set, with the
+variant, texts and icon code gives them, read from React. They must be in Figma first: the plan says which aren't. They're
+exposed when the contract's `figma.childProps` names the component. A component that only wraps content (Popover around a
+Calendar) can't be an instance holding it: its layers are drawn and the plan says so. A part not named after its prop
+(Alert's `dismissible` shows `alert-close`) goes in the spec's `layerFor`. A `<table>` is drawn as rows and cells.
 
 `--as "<Name> (prueba)"` builds the same set under another page and set name, beside the real one, which it never touches:
-the way to try a change to the builder on the real file. The script is minified and each shared layer tree is sent once,
-because `use_figma` takes at most 50 000 characters of code; past that the command says so (Input and Button don't fit
-yet: build their variants in two batches). First real run, Switch, 2026-12-16: 16 variants, 4 properties, table and
+the way to try a change to the builder on the real file. The script is minified and whatever repeats is sent once (the agent
+writes every character of it, so a smaller script is also a faster one): Input fits in one call, Button in two, plus
+their audit. First real run, Switch, 2026-12-16: 16 variants, 4 properties, table and
 card in one call with no errors. It found two blueprint bugs the fake couldn't: a thumb measured mid-transition (the
-blueprint now turns motion off) and a `border-radius: 50%` with no token (now reported as a gap).
+blueprint now turns motion off) and a `border-radius: 50%` with no token (now reported as a gap). Instances, parts and the
+audit inside the script have only run on the fake Figma so far (2026-12-17).
 
-What it doesn't do yet — build those parts by hand, with the phases below: instances of other Helix components inside the
-set (Select's Menu, a group's items, an overlay's trigger), list-count variants,
-`figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every blueprint against a fake
-Figma (`scripts/figma/fake-figma.ts`) that throws on the errors in "Common API errors" below.
+What it doesn't do yet — build those parts by hand, with the phases below: list-count variants, a spinner that isn't a Tabler
+icon (Button, Input), `figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every
+blueprint against the fake Figma (`scripts/figma/fake-figma.ts`), which throws on the errors in "Common API errors" below, and
+fails on any audit finding that isn't in its `KNOWN` list.
+
+If the browser is missing (`Executable doesn't exist`), `CHROMIUM_PATH=<an installed Chromium>` uses that one in steps 3 and 4.
 
 ## Files to read BEFORE starting (mandatory, in this order)
 
@@ -716,6 +733,7 @@ layer.fills = [newFill]; // MUST reassign — setBoundVariableForPaint returns a
    (6) the border-always rule, … (12) lists: the count lives on the component that draws the items — a set that
    hands its list to another (Select → Menu, `list-delegated`) holds an exposed instance of it instead of a count
    property, and items inside a list set rest at state=default (contracts/figma-conversion.json → listCount).
+   After a `pnpm figma:build`, it has already run: read its `audit`. `--audit` prints it filled in, for a set already in Figma.
 3. Fix and re-run until `pass: true`. Then record in `contracts/figma-sync.json`:
    `"syncedCommit": "<git rev-parse HEAD>", "audit": { "pass": true, "commit": "<same>", "date": "…", "counts": {…} }`.
    `scripts/figma-drift.ts` refuses ✓ without it.
@@ -900,8 +918,8 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | `findOne` crashes with "Node with id X not found" | it recurses into instances with dangling component refs | walk direct children; never into an INSTANCE | builder |
 | Icon appears too large | created at the icon's native 24×24 | resize the instance to the display size before nesting | builder |
 | `editComponentProperty` can't change a VARIANT default | API limitation | the first variant in the array is the default: put it first | builder |
-| The call times out | one script loops over a big set (Chart: 347 variants) searching the set per cell | cache lookups by key; over ~200 variants build in two batches | builder warns |
-| `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and says when it still doesn't fit; then split the variants in batches | builder |
+| The call times out | one script loops over a big set (Chart: 347 variants) searching the set per cell | cache lookups by key; over ~200 variants build in parts | builder (splits it) |
+| `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and splits what still doesn't fit into calls to run in order | builder |
 | A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | hook (`claude-figma-serial-hook.mjs` stops a second call while one runs) |
 | Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 

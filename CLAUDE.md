@@ -202,9 +202,12 @@ pnpm helix brief <Name>     everything to read before building or changing a com
                             reading the contract for the contract hook)
 pnpm figma:blueprint <Name> (Storybook running) each variant's layers, auto layout, bound tokens, text styles, icons and
                             light/dark colors, read from code → .ai/figma-blueprint/{Name}.json
-pnpm figma:build <Name>     ONE use_figma script that builds the whole new set from the blueprint + figma-map: page,
-                            variants, bindings, one combineAsVariants, properties, Propstar table, doc card. Prints the
-                            plan and its gaps first (--out file.js). `pnpm test:figma-build` runs it on a fake Figma
+pnpm figma:build <Name>     the use_figma script that builds the whole new set from the blueprint + figma-map: page,
+                            variants, bindings, other Helix components as instances, one combineAsVariants, properties,
+                            Propstar table, doc card, and the Phase 6 audit at the end. Prints the plan, its gaps and what
+                            the audit finds on a fake Figma first (--out file.js; a set over 50 000 characters comes as
+                            file-1.js, file-2.js…, run in order). --audit prints the audit alone, for after a fix.
+                            `pnpm test:figma-build` runs it on the fake Figma
 pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the official DTCG 2025.10 JSON Schema
                             (vendored in packages/tokens/schemas/) — values in their standard shape ({ value, unit },
                             color objects…), converted only by packages/tokens/src/dtcg.mjs — plus tokens.dark.json and

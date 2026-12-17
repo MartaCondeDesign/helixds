@@ -15,14 +15,20 @@
  *   set       ONE combineAsVariants call (never twice), the default variant first
  *   props     BOOLEAN / TEXT / INSTANCE_SWAP properties in Storybook's order, each wired to its layer in every variant,
  *             helper `name.` toggles before the property they show
+ *   instances another Helix component inside this one (Calendar's IconButtons) is an instance of its own set: the variant with
+ *             code's props, its texts and icon set; exposed when the contract's figma.childProps names that component
+ * A set too big for one call comes in parts (BUILD.part): each part adds its variants to the doc frame and returns, the last one
+ * combines them all. A part that ran is safe to run again (it skips the variants already there), and the last part refuses
+ * to combine while any is missing.
  * Returns what it built and every gap it couldn't close (`todo`) — fix those, then run the audit (Phase 6).
  */
-const BUILD = __BUILD__;
-// unpack (build.ts pack): each variant gets its own copy of its shared tree, with its paints put back by layer id
-if (BUILD.trees) for (const v of BUILD.variants) {
-  v.tree = JSON.parse(JSON.stringify(BUILD.trees[v.t]));
-  (function put(n) { if (v.paints[n.id]) n.paint = v.paints[n.id]; (n.children ?? []).forEach(put); })(v.tree);
-}
+// build.ts pack(): whatever repeats is sent once, in a table, and `{ $: i }` stands for entry i — here each gets its own copy
+const unpack = ({ table, data }) => (function u(x) {
+  if (Array.isArray(x)) return x.map(u);
+  if (!x || typeof x !== 'object') return x;
+  return '$' in x ? u(table[x.$]) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, u(v)]));
+})(data);
+const BUILD = unpack(__BUILD__);
 const built = await (async () => {
   const norm = s => String(s).toLowerCase().replace(/[\s/.\-]+/g, '.').replace(/^\.|\.$/g, '');
   const todo = [];
@@ -88,6 +94,45 @@ const built = await (async () => {
   const iconComps = iconsPage ? iconsPage.findAllWithCriteria({ types: ['COMPONENT'] }) : [];
   const iconByName = new Map(iconComps.map(c => [c.name.replace(/^Icon/, ''), c]));
 
+  // ── the sets of the Helix components used inside this one ──
+  const sources = {};
+  for (const name of BUILD.uses ?? []) {
+    const p = figma.root.children.find(p => p.name.trim() === name);
+    if (p) await p.loadAsync();
+    const src = p && (p.findAllWithCriteria({ types: ['COMPONENT_SET'] }).find(s => s.name === name) ?? p.findAllWithCriteria({ types: ['COMPONENT'] }).find(s => s.name === name));
+    if (!src) continue; // reported on each instance
+    sources[name] = src;
+    // writing an instance's text property needs the fonts its texts use
+    const fonts = new Map(src.findAllWithCriteria({ types: ['TEXT'] }).filter(t => typeof t.fontName !== 'symbol').map(t => [t.fontName.family + t.fontName.style, t.fontName]));
+    for (const f of fonts.values()) await figma.loadFontAsync(f);
+  }
+  const exposed = [];
+  const makeInstance = (n, where) => {
+    const { component, variant, props, expose } = n.of, src = sources[component];
+    if (!src) { todo.push(`${where}: ${component} has no component in this file yet — a placeholder frame stands in: build ${component} first`); const f = figma.createFrame(); f.name = n.layer; f.fills = []; return f; }
+    let main = src;
+    if (src.type === 'COMPONENT_SET') {
+      const want = { ...src.defaultVariant.variantProperties };
+      for (const [k, v] of Object.entries(variant)) { if (k in want) want[k] = v; else todo.push(`${where}: ${component} has no variant property ${k}`); }
+      const misses = c => Object.entries(want).filter(([k, v]) => c.variantProperties[k] !== v).map(([k, v]) => `${k}=${v}`);
+      main = [...src.children].sort((a, b) => misses(a).length - misses(b).length)[0];
+      if (misses(main).length) todo.push(`${where}: ${component} has no variant with ${misses(main).join(', ')} — ${main.name} stands in`);
+    }
+    const inst = main.createInstance();
+    inst.name = n.layer;
+    const keys = Object.keys(src.componentPropertyDefinitions), set = {};
+    for (const [name, value] of Object.entries(props)) {
+      const key = keys.find(k => k.replace(/#[^#]*$/, '') === name);
+      const icon = value?.icon && iconByName.get(value.icon.replace(/^Icon/, ''));
+      if (!key) todo.push(`${where}: ${component} has no property ${name}`);
+      else if (value?.icon && !icon) todo.push(`${where}: icon ${value.icon} is not on the Icons page`);
+      else set[key] = icon ? icon.id : value;
+    }
+    if (Object.keys(set).length) inst.setProperties(set);
+    if (expose) exposed.push(inst);
+    return inst;
+  };
+
   // ── one variant ──
   const ring = BUILD.ring;
   const makeNode = (n, vname, isRoot, comp) => {
@@ -103,6 +148,7 @@ const built = await (async () => {
       if (p.opacity != null) t.opacity = p.opacity;
       return t;
     }
+    if (n.kind === 'instance') return makeInstance(n, where);
     if (n.kind === 'icon') {
       const name = n.icon?.name?.replace(/^Icon/, '');
       const main = name && iconByName.get(name);
@@ -118,6 +164,7 @@ const built = await (async () => {
         if (color) vec.strokes = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgbOf(color, comp) }, 'color', color)];
         vec.strokeWeight = BUILD.iconStroke[size] ?? 1.5;
       }
+      for (const side of ['width', 'height']) if (n.bind?.[side]) bindNum(inst, side, n.bind[side], where);
       if (p.text && !color) todo.push(`${where}: no Theme variable for ${p.text}`);
       inst.name = n.layer;
       if (p.opacity != null) inst.opacity = p.opacity;
@@ -148,7 +195,9 @@ const built = await (async () => {
       if (c.absolute) { k.layoutPositioning = 'ABSOLUTE'; k.x = c.absolute.x; k.y = c.absolute.y; }
       else {
         if (c.kind === 'text') k.textAutoResize = c.sizing.h === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
-        // an icon is a fixed-size instance: no HUG (its master has no auto layout) and no FILL
+        // an icon is a fixed-size instance: no HUG (its master has no auto layout) and no FILL; another component's instance
+        // keeps its own size unless code stretches it
+        if (c.kind === 'instance') { if (c.sizing.h === 'FILL') k.layoutSizingHorizontal = 'FILL'; continue; }
         if (c.kind !== 'icon' && c.sizing.h !== 'FIXED') k.layoutSizingHorizontal = c.sizing.h;
         if (c.kind !== 'icon' && c.sizing.v !== 'FIXED') k.layoutSizingVertical = c.sizing.v;
       }
@@ -190,8 +239,12 @@ const built = await (async () => {
     for (let a = node.parent; a && a !== comp.parent; a = a.parent) if ('clipsContent' in a) a.clipsContent = false;
   };
 
-  const comps = [];
+  const part = BUILD.part;
+  const ours = () => doc.children.filter(n => n.type === 'COMPONENT' && n.getSharedPluginData('helix', 'build') === BUILD.name);
+  const comps = part ? ours() : [];
+  const there = new Set(comps.map(c => c.name));
   for (const v of BUILD.variants) {
+    if (there.has(v.name)) continue; // this part already ran
     const comp = figma.createComponent();
     comp.name = v.name;
     doc.appendChild(comp);
@@ -205,8 +258,13 @@ const built = await (async () => {
     else comp.layoutSizingVertical = 'HUG';
     if (v.ring) applyRing(comp, v.name);
     for (const r of stateLayers.splice(0)) { r.resize(Math.max(1, r.parent.width), Math.max(1, r.parent.height)); r.x = 0; r.y = 0; }
+    if (part) comp.setSharedPluginData('helix', 'build', BUILD.name);
     comps.push(comp);
   }
+  for (const inst of exposed) inst.isExposedInstance = true; // its properties show on this component's own panel
+  if (part && part.i < part.n) return { stop: true, part: `${part.i} of ${part.n}`, variants: `${comps.length} of ${part.total} drawn`, next: `run part ${part.i + 1}`, todo: [...new Set(todo)] };
+  if (part && comps.length !== part.total) return { error: `${comps.length} of ${part.total} variants are on the page: run the parts that are missing (1 to ${part.n - 1}) first, then this one again.` };
+  if (part) { comps.sort((a, b) => (b.name === part.first) - (a.name === part.first)); for (const c of comps) c.setSharedPluginData('helix', 'build', ''); }
   // ── ONE combineAsVariants (calling it twice corrupts the set, with no repair API) ──
   const set = figma.combineAsVariants(comps, doc);
   set.name = BUILD.name;
@@ -238,6 +296,6 @@ const built = await (async () => {
     props.push({ name: prop.name, type: prop.type, layer: prop.layer, wired });
   }
   for (const [layer, r] of refs) layer.componentPropertyReferences = r;
-  return { setId: set.id, pageId: page.id, docId: doc.id, variants: set.children.length, props, todo };
+  return { setId: set.id, pageId: page.id, docId: doc.id, variants: set.children.length, props, todo: [...new Set(todo)] };
 })();
-if (built.error) return built;
+if (built.error || built.stop) return built;
