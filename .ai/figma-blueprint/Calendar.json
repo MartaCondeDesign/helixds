@@ -10651,5 +10651,7 @@
       }
     }
   },
-  "warnings": []
+  "warnings": [
+    "calendar-day::after draws something in CSS: it isn't a layer, add it by hand"
+  ]
 }

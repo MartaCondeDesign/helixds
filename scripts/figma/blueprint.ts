@@ -111,6 +111,8 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const id = String(n++);
       el.setAttribute('data-figma-bp', id);
       const cs = getComputedStyle(el), r = el.getBoundingClientRect(), pr = parent?.getBoundingClientRect();
+      // checked on every layer, table cells included (Calendar's dot under today)
+      for (const pe of ['::before', '::after']) { const ps = getComputedStyle(el, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${layer}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
       const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 }, children: [],
         grow: parseFloat(cs.flexGrow) || 0, selfAlign: cs.alignSelf, css: { display: cs.display, width: cs.width, textAlign: cs.textAlign } };
       if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y) };
@@ -128,7 +130,6 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
         }
         if (!(c instanceof Element) || !shown(c)) continue;
         const part = c.getAttribute('data-helix-part');
-        for (const pe of ['::before', '::after']) { const ps = getComputedStyle(c, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${part ?? c.tagName.toLowerCase()}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
         const of = componentOf(c);
         if (of && !of.container) { into.children.push({ ...node(c, part ?? of.component, 'instance', owner), of: { component: of.component, props: of.props } }); continue; }
         if (of) warnings.push(`${of.component} inside ${into.layer} wraps other content: an instance can't hold it, so its layers are drawn here`);
