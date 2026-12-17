@@ -9,6 +9,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
+- 2026-12-17 — AI Speed: one row per component with older versions folded, every component in one chart, AI Speed by month; drop Every recorded session (latest commit)
 - 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
@@ -99,7 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([#75](https://github.com/MartaCondeDesign/helixds/pull/75))
+- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
   - Figma build: find the icons page by its real name (✨ Icons)
   - Figma tables follow Button's layout; skills find the ✨ Icons page
 - 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([`3e101c8`](https://github.com/MartaCondeDesign/helixds/commit/3e101c8))
