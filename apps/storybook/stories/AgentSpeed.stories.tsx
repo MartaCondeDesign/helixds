@@ -212,7 +212,7 @@ function ComponentRows({ c }: { c: (typeof perComponent)[number] }) {
           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
             {c.older.length
               ? <IconButton icon={open ? IconChevronDown : IconChevronRight} size="s" label={`${open ? 'Hide' : 'Show'} ${c.older.length} older version${c.older.length > 1 ? 's' : ''} of ${c.name}`} aria-expanded={open} onClick={() => setOpen(o => !o)} />
-              : <span aria-hidden style={{ width: 'var(--helix-button-height-s)' }} />}
+              : <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />}
             <strong>{c.name}</strong>
             {c.older.length ? <Badge size="xs" variant="neutral" label={`${c.older.length + 1} versions`} /> : null}
           </span>
@@ -221,7 +221,13 @@ function ComponentRows({ c }: { c: (typeof perComponent)[number] }) {
       </tr>
       {open && c.older.map(v => (
         <tr key={v.date} data-helix-part="table-row" style={{ background: 'var(--helix-color-fill-surface)' }}>
-          <TableCell><span style={{ ...small, paddingLeft: 'var(--helix-spacing-2xl)' }}>Older version</span></TableCell>
+          <TableCell>
+            {/* Same row as the name above: spacer as wide as the chevron, same gap, so "Older version" starts where the name starts. */}
+            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+              <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />
+              <span style={small}>Older version</span>
+            </span>
+          </TableCell>
           <VersionCells v={v} />
         </tr>
       ))}
