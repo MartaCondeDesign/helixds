@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Spinner: a circular three-quarter arc in place of the 8 rays (latest commit)
+- 2026-12-17 — Record the Figma sync of the arc Spinner (latest commit)
+- 2026-12-17 — Spinner: a circular three-quarter arc in place of the 8 rays ([`bfdd09c`](https://github.com/MartaCondeDesign/helixds/commit/bfdd09c))
 - 2026-12-17 — Spinner component, used by Button, IconButton and Input (code and Figma) (#77) ([`6c8617f`](https://github.com/MartaCondeDesign/helixds/commit/6c8617f))
   - Add Spinner component and use it in Button, IconButton and Input
   - Record the Figma sync of Spinner, Button, IconButton and Input
