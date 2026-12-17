@@ -109,6 +109,7 @@
     "figma:snapshot": "tsx scripts/figma/snapshot.ts",
     "figma:story-order": "tsx scripts/figma/story-order.ts",
     "eval:timeline": "node scripts/eval-timeline.mjs",
+    "test:timeline": "node --test scripts/eval-timeline.test.mjs",
     "eval:speed": "node scripts/eval-timeline.mjs --match helix --components --record"
   },
   "devDependencies": {

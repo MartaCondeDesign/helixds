@@ -14,6 +14,8 @@ import { CardTitle, SortHeader, TableCard, useSort, type SortValue } from './_sh
 type Build = {
   key: string; name: string; phase: 'code' | 'figma'; created: boolean; started: string;
   ttfwSec: number | null; activeSec: number; readsBeforeWrite: number | null; writes: number; checks: number | null; errors: number | null; figmaCalls: number;
+  // seconds of each process after the first write (buildSteps in scripts/eval-timeline.mjs); together they are activeSec - ttfwSec
+  steps?: Partial<Record<'contract' | 'component' | 'stories' | 'docs' | 'checks' | 'other' | 'design' | 'review', number>>;
   batch?: number; // created in one turn with others (this many): activeSec is only the time its own files took to write
 };
 const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
@@ -59,9 +61,76 @@ function Change({ now, then, date }: { now: number | null; then: number | null; 
   if (now === null || then === null || !date) return <span style={small}>No earlier time to compare</span>;
   if (now === then) return <span style={small}>Same as on {day(date)}</span>;
   const faster = now < then;
-  return <Badge size="xs" variant={faster ? 'success' : 'danger'} label={`${faster ? 'Faster' : 'Slower'} than ${minSec(then)} on ${day(date)}`} />;
+  // The badge holds one word and the time goes beside it, wrapping below when the card is narrow, so it never leaves the card.
+  return (
+    <span style={{ ...small, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+      <Badge size="xs" variant={faster ? 'success' : 'danger'} label={faster ? 'Faster' : 'Slower'} />
+      <span>than {minSec(then)} on {day(date)}</span>
+    </span>
+  );
 }
 
+
+// Every process of a build on its own (owner 2026-12-17: "separate times, to know where to improve"). Share = this
+// process's time out of all the time recorded in code, or in Figma.
+type Process = { name: string; detail: string; pick: (b: Build) => number | null | undefined };
+const PROCESSES: Array<{ where: 'Code' | 'Figma'; phase: Build['phase']; rows: Process[] }> = [
+  { where: 'Code', phase: 'code', rows: [
+    { name: 'Reading files', detail: 'Before the first write (AI Speed)', pick: b => b.ttfwSec },
+    { name: 'Contract and tokens', detail: 'The contract, its types, tokens and eval prompt', pick: b => b.steps?.contract },
+    { name: 'Component code', detail: 'The component and its CSS', pick: b => b.steps?.component },
+    { name: 'Stories', detail: 'The stories and their keyboard tests', pick: b => b.steps?.stories },
+    { name: 'Documentation', detail: 'The docs page text (.doc.ts)', pick: b => b.steps?.docs },
+    { name: 'Checks and fixes', detail: 'Types, lint, accessibility and stability checks, and correcting what they find', pick: b => b.steps?.checks },
+  ] },
+  { where: 'Figma', phase: 'figma', rows: [
+    { name: 'Planning', detail: 'Before the first change on the canvas', pick: b => b.ttfwSec },
+    { name: 'Design', detail: 'Building or updating the component set', pick: b => b.steps?.design },
+    { name: 'Documentation', detail: 'The doc card and the variants table', pick: b => b.steps?.docs },
+    { name: 'Review', detail: 'The audit, looking at the result and checks', pick: b => b.steps?.review },
+  ] },
+];
+const processes = PROCESSES.flatMap(({ where, phase, rows }) => {
+  const mine = builds.filter(b => b.phase === phase && b.steps);
+  const timed = rows.map(p => ({ ...p, times: mine.map(p.pick).filter((v): v is number => !!v) }));
+  const all = timed.reduce((a, p) => a + p.times.reduce((x, y) => x + y, 0), 0);
+  return timed.map(p => {
+    const total = p.times.reduce((x, y) => x + y, 0);
+    return { where, name: p.name, detail: p.detail, share: all ? Math.round(total / all * 100) : 0, typical: median(p.times), longest: p.times.length ? Math.max(...p.times) : null, sessions: p.times.length };
+  });
+});
+function ProcessTable() {
+  return (
+    <TableCard title="Time per process" scroll>
+      <Table>
+        <TableHead>
+          <tr data-helix-part="table-row">
+            <TableHeaderCell>Where</TableHeaderCell>
+            <TableHeaderCell>Process</TableHeaderCell>
+            <TableHeaderCell>Share of the time</TableHeaderCell>
+            <TableHeaderCell>Typical</TableHeaderCell>
+            <TableHeaderCell>Longest</TableHeaderCell>
+            <TableHeaderCell>Sessions</TableHeaderCell>
+            <TableHeaderCell>What it includes</TableHeaderCell>
+          </tr>
+        </TableHead>
+        <tbody data-helix-part="table-body">
+          {processes.map(p => (
+            <tr key={`${p.where} ${p.name}`} data-helix-part="table-row">
+              <TableCell><Badge size="s" variant={p.where === 'Figma' ? 'info' : 'neutral'} label={p.where} /></TableCell>
+              <TableCell><strong>{p.name}</strong></TableCell>
+              <TableCell>{p.share}%</TableCell>
+              <TableCell>{minSec(p.typical)}</TableCell>
+              <TableCell>{minSec(p.longest)}</TableCell>
+              <TableCell>{p.sessions}</TableCell>
+              <TableCell>{p.detail}</TableCell>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </TableCard>
+  );
+}
 
 // Per component, every session added up by step: reading before the first write, then the rest (writing).
 const sum = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) : null);
@@ -134,11 +203,15 @@ function OneComponent() {
       <Chart
         variant="stacked-bar"
         label={`${name}: minutes per build, by step`}
-        description="Each bar is one session of this component, oldest first: the minutes the agent read before its first write, then the minutes it spent writing (code, or the component set in Figma)."
+        description="Each bar is one session of this component, oldest first: the minutes of each process. Building is the component's code, or the component set in Figma. Other work done in the same session is left out."
         categories={mine.map(b => `${b.phase === 'figma' ? 'Figma' : 'Code'} · ${when(b.started)}`)}
         series={[
           { name: 'Reading (min)', data: mine.map(b => minutes(readOf(b))) },
-          { name: 'Writing (min)', data: mine.map(b => minutes(writeOf(b))) },
+          { name: 'Contract and tokens (min)', data: mine.map(b => minutes(b.steps?.contract ?? 0)) },
+          { name: 'Building (min)', data: mine.map(b => minutes(b.steps ? (b.steps.component ?? b.steps.design ?? 0) : writeOf(b))) },
+          { name: 'Stories (min)', data: mine.map(b => minutes(b.steps?.stories ?? 0)) },
+          { name: 'Documentation (min)', data: mine.map(b => minutes(b.steps?.docs ?? 0)) },
+          { name: 'Checks and review (min)', data: mine.map(b => minutes(b.steps?.checks ?? b.steps?.review ?? 0)) },
         ]}
       />
     </Card>
@@ -177,6 +250,8 @@ function AgentSpeedPage() {
           );
         })}
       </div>
+
+      <ProcessTable />
 
       {/* Build after build: every code build, oldest first, with the running median, so the trend reads at a glance. */}
       <Card header="AI Speed, build after build">

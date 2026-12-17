@@ -9,106 +9,107 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### ⚠️ Breaking changes
 
-- 2026-12-17 — AI Speed: remove the empty Figma review card (#73) ([#73](https://github.com/MartaCondeDesign/helixds/pull/73))
-  - AI Speed: remove the empty Figma review card
-- 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helixds/commit/eb1c3c4))
+- 2026-12-17 — AI Speed: remove the empty Figma review card ([`106a062`](https://github.com/MartaCondeDesign/helix-ds/commit/106a062))
+- 2026-10-29 — Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36) ([`eb1c3c4`](https://github.com/MartaCondeDesign/helix-ds/commit/eb1c3c4))
   - Storybook: drop Eval Gallery, hide AI Readiness, Status shows only Overview
   - Patterns: the batch action bar is white, no border — just its label and buttons
-- 2026-10-21 — Remove the illustrations, keep their motion tokens (#25) ([`2299945`](https://github.com/MartaCondeDesign/helixds/commit/2299945))
+- 2026-10-21 — Remove the illustrations, keep their motion tokens (#25) ([`2299945`](https://github.com/MartaCondeDesign/helix-ds/commit/2299945))
   - Remove the illustrations (Storybook's Assets → Illustrations and prototypes/explainers); their motion tokens stay in tokens.json for reuse
-- 2026-10-19 — Eval gallery: prose answers no longer break Storybook's build (#14) ([`d71487c`](https://github.com/MartaCondeDesign/helixds/commit/d71487c))
+- 2026-10-19 — Eval gallery: prose answers no longer break Storybook's build (#14) ([`d71487c`](https://github.com/MartaCondeDesign/helix-ds/commit/d71487c))
   - Eval gallery: prose answers and unexported Helix subpaths no longer break Storybook's build
-- 2026-10-15 — Remove a tsx cache file committed by mistake; ignore tsx-0/ (#11) ([`eaeaec6`](https://github.com/MartaCondeDesign/helixds/commit/eaeaec6))
+- 2026-10-15 — Remove a tsx cache file committed by mistake; ignore tsx-0/ (#11) ([`eaeaec6`](https://github.com/MartaCondeDesign/helix-ds/commit/eaeaec6))
   - Remove a tsx cache file committed by mistake in #6; ignore tsx-0/
-- 2026-10-12 — Remove blog images from the repo — they live on the Desktop; ignore docs/blog/ (#3) ([`de180c5`](https://github.com/MartaCondeDesign/helixds/commit/de180c5))
-- 2026-10-11 — a11y(Table reorder pattern): keyboard grip + row ⋯ move menu (WCAG 2.1.1 / 2.5.7) in Components/Table DragReorder and Pages/Team Dashboard, shared in _shared/row-reorder.tsx; proposals removed; pattern doc updated ([`daafd06`](https://github.com/MartaCondeDesign/helixds/commit/daafd06))
-- 2026-10-07 — feat!: publish under the @helixds npm scope ([`e5e900b`](https://github.com/MartaCondeDesign/helixds/commit/e5e900b))
-- 2026-10-07 — feat!: names agents expect — onClick, isLoading and the @helix/react package ([`ad1711f`](https://github.com/MartaCondeDesign/helixds/commit/ad1711f))
-- 2026-10-01 — Chip s is 24px (xs removed); 4px group-spacing rule ([`5d2af0a`](https://github.com/MartaCondeDesign/helixds/commit/5d2af0a))
-- 2026-09-29 — Remove the helix MCP server ([`7a3e805`](https://github.com/MartaCondeDesign/helixds/commit/7a3e805))
-- 2026-09-29 — Pages: rename CreateWorkspace to Form, make it exactly one screen tall ([`8846120`](https://github.com/MartaCondeDesign/helixds/commit/8846120))
-- 2026-09-24 — Button l label box 4px (not 2px); rename borderWidth default/focus to thin/thick ([`7426949`](https://github.com/MartaCondeDesign/helixds/commit/7426949))
-- 2026-08-25 — Remove ADR pages from Storybook — docs/ADR/*.md is the only home ([`b8645b4`](https://github.com/MartaCondeDesign/helixds/commit/b8645b4))
-- 2026-08-24 — Remove the standalone Figma Sync story; fold it into Status's column ([`6046354`](https://github.com/MartaCondeDesign/helixds/commit/6046354))
-- 2026-08-23 — Rename token-exception codes: SM -> NM, SC -> SS ([`951017c`](https://github.com/MartaCondeDesign/helixds/commit/951017c))
-- 2026-08-22 — Tokens panel: size/state filtering, full padding+gap audit, drop spacing outline ([`eaf3201`](https://github.com/MartaCondeDesign/helixds/commit/eaf3201))
-- 2026-08-22 — Remove invented Semantic.lineHeight.mobile Figma variable ([`a70fe2c`](https://github.com/MartaCondeDesign/helixds/commit/a70fe2c))
-- 2026-08-22 — Remove the Component collection from Figma — component tokens stay code-only ([`c04ffe8`](https://github.com/MartaCondeDesign/helixds/commit/c04ffe8))
+- 2026-10-12 — Remove blog images from the repo — they live on the Desktop; ignore docs/blog/ (#3) ([`de180c5`](https://github.com/MartaCondeDesign/helix-ds/commit/de180c5))
+- 2026-10-11 — a11y(Table reorder pattern): keyboard grip + row ⋯ move menu (WCAG 2.1.1 / 2.5.7) in Components/Table DragReorder and Pages/Team Dashboard, shared in _shared/row-reorder.tsx; proposals removed; pattern doc updated ([`daafd06`](https://github.com/MartaCondeDesign/helix-ds/commit/daafd06))
+- 2026-10-07 — feat!: publish under the @helixds npm scope ([`e5e900b`](https://github.com/MartaCondeDesign/helix-ds/commit/e5e900b))
+- 2026-10-07 — feat!: names agents expect — onClick, isLoading and the @helix/react package ([`ad1711f`](https://github.com/MartaCondeDesign/helix-ds/commit/ad1711f))
+- 2026-10-01 — Chip s is 24px (xs removed); 4px group-spacing rule ([`5d2af0a`](https://github.com/MartaCondeDesign/helix-ds/commit/5d2af0a))
+- 2026-09-29 — Remove the helix MCP server ([`7a3e805`](https://github.com/MartaCondeDesign/helix-ds/commit/7a3e805))
+- 2026-09-29 — Pages: rename CreateWorkspace to Form, make it exactly one screen tall ([`8846120`](https://github.com/MartaCondeDesign/helix-ds/commit/8846120))
+- 2026-09-24 — Button l label box 4px (not 2px); rename borderWidth default/focus to thin/thick ([`7426949`](https://github.com/MartaCondeDesign/helix-ds/commit/7426949))
+- 2026-08-25 — Remove ADR pages from Storybook — docs/ADR/*.md is the only home ([`b8645b4`](https://github.com/MartaCondeDesign/helix-ds/commit/b8645b4))
+- 2026-08-24 — Remove the standalone Figma Sync story; fold it into Status's column ([`6046354`](https://github.com/MartaCondeDesign/helix-ds/commit/6046354))
+- 2026-08-23 — Rename token-exception codes: SM -> NM, SC -> SS ([`951017c`](https://github.com/MartaCondeDesign/helix-ds/commit/951017c))
+- 2026-08-22 — Tokens panel: size/state filtering, full padding+gap audit, drop spacing outline ([`eaf3201`](https://github.com/MartaCondeDesign/helix-ds/commit/eaf3201))
+- 2026-08-22 — Remove invented Semantic.lineHeight.mobile Figma variable ([`a70fe2c`](https://github.com/MartaCondeDesign/helix-ds/commit/a70fe2c))
+- 2026-08-22 — Remove the Component collection from Figma — component tokens stay code-only ([`c04ffe8`](https://github.com/MartaCondeDesign/helix-ds/commit/c04ffe8))
 
 ### Added
 
-- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
+- 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helix-ds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
   - Contract, types, doc, stories with a keyboard play test, eval prompt, form-field pattern in figma-conversion.json
   - Data/Usage: the component picker is now the Combobox (no native datalist, which opened to the side in Safari)
   - Regenerate figma-map with Combobox's beta status
-- 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helixds/commit/e1618e4))
-- 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helixds/commit/b27d497))
-- 2026-10-11 — feat(a11y): visible focus, target size and reflow checks — and the bugs they found ([`8d9d236`](https://github.com/MartaCondeDesign/helixds/commit/8d9d236))
-- 2026-10-10 — feat(metrics): health score's agent signals use current answers only — 63.2 → 80.2 ([`721d72b`](https://github.com/MartaCondeDesign/helixds/commit/721d72b))
-- 2026-10-09 — feat: "npm install" eval level; publish-ready packages that point agents to their contracts ([`08eb706`](https://github.com/MartaCondeDesign/helixds/commit/08eb706))
-- 2026-10-09 — feat: AI Readiness 85/100 after a 3-rep screen round; page speaks in dates, not hashes ([`00ef583`](https://github.com/MartaCondeDesign/helixds/commit/00ef583))
-- 2026-10-09 — feat: MCP asks for every contract up front; lint catches HTML attributes Helix components don't take ([`8c12045`](https://github.com/MartaCondeDesign/helixds/commit/8c12045))
-- 2026-10-09 — feat(evals): record agents' tool calls; readiness uses the latest round — 69/100 ([`837f1fb`](https://github.com/MartaCondeDesign/helixds/commit/837f1fb))
-- 2026-10-09 — feat: every contract and the MCP say where to import from ([`c1c88ee`](https://github.com/MartaCondeDesign/helixds/commit/c1c88ee))
-- 2026-10-09 — feat: first AI Readiness rating — 54/100 (Invested), from a screen-task round ([`fc3ca8b`](https://github.com/MartaCondeDesign/helixds/commit/fc3ca8b))
-- 2026-10-09 — feat: AI Readiness page — can an agent read Helix, and do agents use it well? ([`bbbd3dc`](https://github.com/MartaCondeDesign/helixds/commit/bbbd3dc))
-- 2026-10-09 — feat(evals): real LLM judge for design quality, calibrated; calibration sabotages itself ([`cf9bb48`](https://github.com/MartaCondeDesign/helixds/commit/cf9bb48))
-- 2026-10-09 — feat(evals): eval:calibrate — test the graders with planted mistakes ([`5f8058a`](https://github.com/MartaCondeDesign/helixds/commit/5f8058a))
-- 2026-10-09 — feat(evals): screen-level tasks and compile + invented-prop checks on every answer ([`ed6450f`](https://github.com/MartaCondeDesign/helixds/commit/ed6450f))
-- 2026-10-09 — feat: contract hook asks only for the components a change touches ([`547943e`](https://github.com/MartaCondeDesign/helixds/commit/547943e))
-- 2026-10-09 — feat: contracts in the npm package, contract-read hook for Claude Code ([`ea6af56`](https://github.com/MartaCondeDesign/helixds/commit/ea6af56))
-- 2026-10-09 — feat: use-helix consumer skill, no-raw-spacing lint rule, bench results ([`fe24c6e`](https://github.com/MartaCondeDesign/helixds/commit/fe24c6e))
-- 2026-10-09 — feat: agent-readable CHANGELOG, var() token chains and skills for every agent tool ([`88d9ef3`](https://github.com/MartaCondeDesign/helixds/commit/88d9ef3))
-- 2026-10-07 — feat: concept tiles illustrations, Motion-only strokes (no GSAP) ([`c6907d2`](https://github.com/MartaCondeDesign/helixds/commit/c6907d2))
-- 2026-10-06 — feat: Proof eval gallery, context ladder, eval rounds and unknown-prop lint rule ([`5189f47`](https://github.com/MartaCondeDesign/helixds/commit/5189f47))
-- 2026-10-03 — feat: add @helix-ds/mcp — Helix as native MCP tools for agents ([`cd2e91a`](https://github.com/MartaCondeDesign/helixds/commit/cd2e91a))
-- 2026-10-03 — feat: Chart component, AI-readiness dashboard, custom scaffold and quality metrics ([`bf7d742`](https://github.com/MartaCondeDesign/helixds/commit/bf7d742))
-- 2026-10-03 — feat: add @helix-ds/eslint-plugin and a Claude Code lint hook ([`598b531`](https://github.com/MartaCondeDesign/helixds/commit/598b531))
-- 2026-10-03 — feat: add agent context query CLI ([`06ab851`](https://github.com/MartaCondeDesign/helixds/commit/06ab851))
-- 2026-10-03 — Switch: unchecked track passes 3:1 (new fill.secondary-interactive-dark-default/-hover tokens) and darkens on hover ([`8bd804b`](https://github.com/MartaCondeDesign/helixds/commit/8bd804b))
-- 2026-10-02 — Show/hide parts rule; Chip dismissible becomes a pure show/hide part ([`bf582e4`](https://github.com/MartaCondeDesign/helixds/commit/bf582e4))
-- 2026-10-01 — ChipGroup: new component — a row of toggle chips for filters ([`ef04286`](https://github.com/MartaCondeDesign/helixds/commit/ef04286))
-- 2026-10-01 — Chip: new xs size (24px); Search + Filter chips use it ([`17a6099`](https://github.com/MartaCondeDesign/helixds/commit/17a6099))
-- 2026-10-01 — Add MultiSelect: Select's field with the selected values as 28px Chips inside ([`fe15f5d`](https://github.com/MartaCondeDesign/helixds/commit/fe15f5d))
-- 2026-09-29 — Add the code→Figma prop map (from branch claude/helix-ds-contracts-poc) ([`e71294f`](https://github.com/MartaCondeDesign/helixds/commit/e71294f))
-- 2026-09-29 — Add the helix MCP server (packages/mcp) ([`3ec79fc`](https://github.com/MartaCondeDesign/helixds/commit/3ec79fc))
-- 2026-09-29 — Add eval prompts for the 19 components that had none ([`83bad5c`](https://github.com/MartaCondeDesign/helixds/commit/83bad5c))
-- 2026-09-24 — Add icon stroke rule (ADR-017): line weight defined in on-screen px per size ([`216734e`](https://github.com/MartaCondeDesign/helixds/commit/216734e))
-- 2026-09-23 — Add new components, tokens panel rules and updated component docs ([`1639851`](https://github.com/MartaCondeDesign/helixds/commit/1639851))
-- 2026-08-25 — Add LICENSE, SECURITY.md, and finish the README as a public entry point ([`ed452ad`](https://github.com/MartaCondeDesign/helixds/commit/ed452ad))
-- 2026-08-25 — Add scripts/generate-readme-stats.ts so README component counts can't drift ([`cd7ef8a`](https://github.com/MartaCondeDesign/helixds/commit/cd7ef8a))
-- 2026-08-25 — Add scripts/setup-ai.mjs — implement the setup script AGENTS.md promised ([`9d0c71a`](https://github.com/MartaCondeDesign/helixds/commit/9d0c71a))
-- 2026-08-25 — Add a real automatic check for the light/dark-vs-siblings token rule ([`a5c6901`](https://github.com/MartaCondeDesign/helixds/commit/a5c6901))
-- 2026-08-25 — Add a JSON Schema for the semantic token naming grammar ([`3c06d09`](https://github.com/MartaCondeDesign/helixds/commit/3c06d09))
-- 2026-08-25 — Wire up the Decisions/*.mdx ADR pages; add the missing ADR-005 one ([`e1faae3`](https://github.com/MartaCondeDesign/helixds/commit/e1faae3))
-- 2026-08-24 — Add Figma Sync page + component-to-figma process fixes ([`643749f`](https://github.com/MartaCondeDesign/helixds/commit/643749f))
-- 2026-08-24 — Add an automatic Changelog page, generated from git log ([`eb46ee9`](https://github.com/MartaCondeDesign/helixds/commit/eb46ee9))
-- 2026-08-24 — Add contracts/manifest.json and a Status doneness-matrix page ([`9b5fe92`](https://github.com/MartaCondeDesign/helixds/commit/9b5fe92))
-- 2026-08-24 — Add Vitest + a Dashboard fixture with real tests ([`3857215`](https://github.com/MartaCondeDesign/helixds/commit/3857215))
-- 2026-08-24 — Wire up index.ts for IconButton, StatCard removal, and PageHeader move ([`ca19a0e`](https://github.com/MartaCondeDesign/helixds/commit/ca19a0e))
-- 2026-08-24 — Add IconButton component ([`1d971d5`](https://github.com/MartaCondeDesign/helixds/commit/1d971d5))
-- 2026-08-23 — Add RADIUS category, short token names, exclude width from the audit ([`d3f2685`](https://github.com/MartaCondeDesign/helixds/commit/d3f2685))
-- 2026-08-23 — Translate token-exceptions table category names and headers to English ([`64b4b1d`](https://github.com/MartaCondeDesign/helixds/commit/64b4b1d))
-- 2026-08-23 — Add layout components + 6 content components, fix real bugs found building them ([`7faf86a`](https://github.com/MartaCondeDesign/helixds/commit/7faf86a))
-- 2026-08-22 — Add missing icon-slot spacing (Input icon<->text gap, Select chevron edge) ([`1497a85`](https://github.com/MartaCondeDesign/helixds/commit/1497a85))
-- 2026-08-22 — Add StoryHeader (title+description) to every Foundation story, as a standing rule ([`d289cdc`](https://github.com/MartaCondeDesign/helixds/commit/d289cdc))
-- 2026-08-22 — Show $description everywhere in Foundation/Theme and Foundation/Semantic ([`9dd07d0`](https://github.com/MartaCondeDesign/helixds/commit/9dd07d0))
-- 2026-08-22 — Add semantic.duration.* and semantic.easing.* (motion had no semantic layer) ([`932809b`](https://github.com/MartaCondeDesign/helixds/commit/932809b))
-- 2026-08-22 — Add semantic-layer coverage to Foundation stories ([`e296682`](https://github.com/MartaCondeDesign/helixds/commit/e296682))
-- 2026-08-21 — Add README explaining the project structure and recent changes ([`eaf0e82`](https://github.com/MartaCondeDesign/helixds/commit/eaf0e82))
+- 2026-10-14 — No empty "Other tokens" pages; a new token category raises a warning to review (#9) ([`e1618e4`](https://github.com/MartaCondeDesign/helix-ds/commit/e1618e4))
+- 2026-10-11 — feat(a11y): a new component can't land without its accessibility contract and keyboard tests ([`b27d497`](https://github.com/MartaCondeDesign/helix-ds/commit/b27d497))
+- 2026-10-11 — feat(a11y): visible focus, target size and reflow checks — and the bugs they found ([`8d9d236`](https://github.com/MartaCondeDesign/helix-ds/commit/8d9d236))
+- 2026-10-10 — feat(metrics): health score's agent signals use current answers only — 63.2 → 80.2 ([`721d72b`](https://github.com/MartaCondeDesign/helix-ds/commit/721d72b))
+- 2026-10-09 — feat: "npm install" eval level; publish-ready packages that point agents to their contracts ([`08eb706`](https://github.com/MartaCondeDesign/helix-ds/commit/08eb706))
+- 2026-10-09 — feat: AI Readiness 85/100 after a 3-rep screen round; page speaks in dates, not hashes ([`00ef583`](https://github.com/MartaCondeDesign/helix-ds/commit/00ef583))
+- 2026-10-09 — feat: MCP asks for every contract up front; lint catches HTML attributes Helix components don't take ([`8c12045`](https://github.com/MartaCondeDesign/helix-ds/commit/8c12045))
+- 2026-10-09 — feat(evals): record agents' tool calls; readiness uses the latest round — 69/100 ([`837f1fb`](https://github.com/MartaCondeDesign/helix-ds/commit/837f1fb))
+- 2026-10-09 — feat: every contract and the MCP say where to import from ([`c1c88ee`](https://github.com/MartaCondeDesign/helix-ds/commit/c1c88ee))
+- 2026-10-09 — feat: first AI Readiness rating — 54/100 (Invested), from a screen-task round ([`fc3ca8b`](https://github.com/MartaCondeDesign/helix-ds/commit/fc3ca8b))
+- 2026-10-09 — feat: AI Readiness page — can an agent read Helix, and do agents use it well? ([`bbbd3dc`](https://github.com/MartaCondeDesign/helix-ds/commit/bbbd3dc))
+- 2026-10-09 — feat(evals): real LLM judge for design quality, calibrated; calibration sabotages itself ([`cf9bb48`](https://github.com/MartaCondeDesign/helix-ds/commit/cf9bb48))
+- 2026-10-09 — feat(evals): eval:calibrate — test the graders with planted mistakes ([`5f8058a`](https://github.com/MartaCondeDesign/helix-ds/commit/5f8058a))
+- 2026-10-09 — feat(evals): screen-level tasks and compile + invented-prop checks on every answer ([`ed6450f`](https://github.com/MartaCondeDesign/helix-ds/commit/ed6450f))
+- 2026-10-09 — feat: contract hook asks only for the components a change touches ([`547943e`](https://github.com/MartaCondeDesign/helix-ds/commit/547943e))
+- 2026-10-09 — feat: contracts in the npm package, contract-read hook for Claude Code ([`ea6af56`](https://github.com/MartaCondeDesign/helix-ds/commit/ea6af56))
+- 2026-10-09 — feat: use-helix consumer skill, no-raw-spacing lint rule, bench results ([`fe24c6e`](https://github.com/MartaCondeDesign/helix-ds/commit/fe24c6e))
+- 2026-10-09 — feat: agent-readable CHANGELOG, var() token chains and skills for every agent tool ([`88d9ef3`](https://github.com/MartaCondeDesign/helix-ds/commit/88d9ef3))
+- 2026-10-07 — feat: concept tiles illustrations, Motion-only strokes (no GSAP) ([`c6907d2`](https://github.com/MartaCondeDesign/helix-ds/commit/c6907d2))
+- 2026-10-06 — feat: Proof eval gallery, context ladder, eval rounds and unknown-prop lint rule ([`5189f47`](https://github.com/MartaCondeDesign/helix-ds/commit/5189f47))
+- 2026-10-03 — feat: add @helix-ds/mcp — Helix as native MCP tools for agents ([`cd2e91a`](https://github.com/MartaCondeDesign/helix-ds/commit/cd2e91a))
+- 2026-10-03 — feat: Chart component, AI-readiness dashboard, custom scaffold and quality metrics ([`bf7d742`](https://github.com/MartaCondeDesign/helix-ds/commit/bf7d742))
+- 2026-10-03 — feat: add @helix-ds/eslint-plugin and a Claude Code lint hook ([`598b531`](https://github.com/MartaCondeDesign/helix-ds/commit/598b531))
+- 2026-10-03 — feat: add agent context query CLI ([`06ab851`](https://github.com/MartaCondeDesign/helix-ds/commit/06ab851))
+- 2026-10-03 — Switch: unchecked track passes 3:1 (new fill.secondary-interactive-dark-default/-hover tokens) and darkens on hover ([`8bd804b`](https://github.com/MartaCondeDesign/helix-ds/commit/8bd804b))
+- 2026-10-02 — Show/hide parts rule; Chip dismissible becomes a pure show/hide part ([`bf582e4`](https://github.com/MartaCondeDesign/helix-ds/commit/bf582e4))
+- 2026-10-01 — ChipGroup: new component — a row of toggle chips for filters ([`ef04286`](https://github.com/MartaCondeDesign/helix-ds/commit/ef04286))
+- 2026-10-01 — Chip: new xs size (24px); Search + Filter chips use it ([`17a6099`](https://github.com/MartaCondeDesign/helix-ds/commit/17a6099))
+- 2026-10-01 — Add MultiSelect: Select's field with the selected values as 28px Chips inside ([`fe15f5d`](https://github.com/MartaCondeDesign/helix-ds/commit/fe15f5d))
+- 2026-09-29 — Add the code→Figma prop map (from branch claude/helix-ds-contracts-poc) ([`e71294f`](https://github.com/MartaCondeDesign/helix-ds/commit/e71294f))
+- 2026-09-29 — Add the helix MCP server (packages/mcp) ([`3ec79fc`](https://github.com/MartaCondeDesign/helix-ds/commit/3ec79fc))
+- 2026-09-29 — Add eval prompts for the 19 components that had none ([`83bad5c`](https://github.com/MartaCondeDesign/helix-ds/commit/83bad5c))
+- 2026-09-24 — Add icon stroke rule (ADR-017): line weight defined in on-screen px per size ([`216734e`](https://github.com/MartaCondeDesign/helix-ds/commit/216734e))
+- 2026-09-23 — Add new components, tokens panel rules and updated component docs ([`1639851`](https://github.com/MartaCondeDesign/helix-ds/commit/1639851))
+- 2026-08-25 — Add LICENSE, SECURITY.md, and finish the README as a public entry point ([`ed452ad`](https://github.com/MartaCondeDesign/helix-ds/commit/ed452ad))
+- 2026-08-25 — Add scripts/generate-readme-stats.ts so README component counts can't drift ([`cd7ef8a`](https://github.com/MartaCondeDesign/helix-ds/commit/cd7ef8a))
+- 2026-08-25 — Add scripts/setup-ai.mjs — implement the setup script AGENTS.md promised ([`9d0c71a`](https://github.com/MartaCondeDesign/helix-ds/commit/9d0c71a))
+- 2026-08-25 — Add a real automatic check for the light/dark-vs-siblings token rule ([`a5c6901`](https://github.com/MartaCondeDesign/helix-ds/commit/a5c6901))
+- 2026-08-25 — Add a JSON Schema for the semantic token naming grammar ([`3c06d09`](https://github.com/MartaCondeDesign/helix-ds/commit/3c06d09))
+- 2026-08-25 — Wire up the Decisions/*.mdx ADR pages; add the missing ADR-005 one ([`e1faae3`](https://github.com/MartaCondeDesign/helix-ds/commit/e1faae3))
+- 2026-08-24 — Add Figma Sync page + component-to-figma process fixes ([`643749f`](https://github.com/MartaCondeDesign/helix-ds/commit/643749f))
+- 2026-08-24 — Add an automatic Changelog page, generated from git log ([`eb46ee9`](https://github.com/MartaCondeDesign/helix-ds/commit/eb46ee9))
+- 2026-08-24 — Add contracts/manifest.json and a Status doneness-matrix page ([`9b5fe92`](https://github.com/MartaCondeDesign/helix-ds/commit/9b5fe92))
+- 2026-08-24 — Add Vitest + a Dashboard fixture with real tests ([`3857215`](https://github.com/MartaCondeDesign/helix-ds/commit/3857215))
+- 2026-08-24 — Wire up index.ts for IconButton, StatCard removal, and PageHeader move ([`ca19a0e`](https://github.com/MartaCondeDesign/helix-ds/commit/ca19a0e))
+- 2026-08-24 — Add IconButton component ([`1d971d5`](https://github.com/MartaCondeDesign/helix-ds/commit/1d971d5))
+- 2026-08-23 — Add RADIUS category, short token names, exclude width from the audit ([`d3f2685`](https://github.com/MartaCondeDesign/helix-ds/commit/d3f2685))
+- 2026-08-23 — Translate token-exceptions table category names and headers to English ([`64b4b1d`](https://github.com/MartaCondeDesign/helix-ds/commit/64b4b1d))
+- 2026-08-23 — Add layout components + 6 content components, fix real bugs found building them ([`7faf86a`](https://github.com/MartaCondeDesign/helix-ds/commit/7faf86a))
+- 2026-08-22 — Add missing icon-slot spacing (Input icon<->text gap, Select chevron edge) ([`1497a85`](https://github.com/MartaCondeDesign/helix-ds/commit/1497a85))
+- 2026-08-22 — Add StoryHeader (title+description) to every Foundation story, as a standing rule ([`d289cdc`](https://github.com/MartaCondeDesign/helix-ds/commit/d289cdc))
+- 2026-08-22 — Show $description everywhere in Foundation/Theme and Foundation/Semantic ([`9dd07d0`](https://github.com/MartaCondeDesign/helix-ds/commit/9dd07d0))
+- 2026-08-22 — Add semantic.duration.* and semantic.easing.* (motion had no semantic layer) ([`932809b`](https://github.com/MartaCondeDesign/helix-ds/commit/932809b))
+- 2026-08-22 — Add semantic-layer coverage to Foundation stories ([`e296682`](https://github.com/MartaCondeDesign/helix-ds/commit/e296682))
+- 2026-08-21 — Add README explaining the project structure and recent changes ([`eaf0e82`](https://github.com/MartaCondeDesign/helix-ds/commit/eaf0e82))
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helixds/commit/88d13d5))
+- 2026-12-17 — AI Speed: time per process, change badges that stay inside their card (latest commit)
+- 2026-12-17 — Update CHANGELOG.md for #73 ([`1716f4a`](https://github.com/MartaCondeDesign/helix-ds/commit/1716f4a))
+- 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helix-ds/commit/88d13d5))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
   - AI Speed: big Estimated time per component card, green/red change badge on every step
-- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([`b71f3cf`](https://github.com/MartaCondeDesign/helixds/commit/b71f3cf))
+- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([`b71f3cf`](https://github.com/MartaCondeDesign/helix-ds/commit/b71f3cf))
   - Record every session's tool errors; a monthly report with proposals
-- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helixds/commit/40310a8))
+- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helix-ds/commit/40310a8))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
-- 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadf))
+- 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helix-ds/commit/e89dadf))
   - DatePicker, DateRangePicker and Calendar
   - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
   - DatePicker and DateRangePicker: Input's field with real text inputs (locale order via Intl) and a calendar IconButton opening Popover's panel, anchored to the field
@@ -116,55 +117,55 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Tokens component.calendar.* (owner's choices, option A), prop-map min/max/range, figma-conversion skips min like max
   - Contracts, playbooks (DatePicker gap closed), stories with keyboard tests, eval prompts; all three beta (8/8)
   - Changeset for the date pickers
-- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
+- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helix-ds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
   - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius
   - Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16)
   - Switch thumb shadow token; figma:build draws color-mix as a state-layer; one Figma call at a time
-- 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helixds/commit/c0d0dc6))
+- 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helix-ds/commit/c0d0dc6))
   - Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md
-- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
+- 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helix-ds/commit/bc5c790))
   - AI Speed: Helix timeline controls, 400 px/min, separators, build-by-build dashboard; AI folder under Accessibility
   - AI Speed: drop Time per component chart, open component picker on latest build, sortable session table
   - Storybook: no Docs page for one-story sections (Getting Started, Changelog, Pages/Form)
-- 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helixds/commit/f710f13))
+- 2026-12-16 — AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64) ([`f710f13`](https://github.com/MartaCondeDesign/helix-ds/commit/f710f13))
   - AI Speed timeline without em or en dashes, checked by verify:no-dashes
-- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([`e4094ef`](https://github.com/MartaCondeDesign/helixds/commit/e4094ef))
+- 2026-12-16 — AI Speed: recover August and October builds, fix eval:speed (#62) ([`e4094ef`](https://github.com/MartaCondeDesign/helix-ds/commit/e4094ef))
   - tokens: chart series descriptions point at Metrics/Components/Usage
   - Speed metrics count clean time only: waits for the person (between prompts, permission prompts, questions) are cut
   - AI Speed: recover August and October builds, fix eval:speed
-- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helixds/commit/2ad7cdf))
+- 2026-12-16 — Storybook text without em or en dashes, guarded by verify:no-dashes (#61) ([`2ad7cdf`](https://github.com/MartaCondeDesign/helix-ds/commit/2ad7cdf))
   - Storybook text without em or en dashes, and verify:no-dashes in pre-commit to keep it that way
   - Modal dev warning: colon instead of a comma splice
   - Health: Over time switches on their own row under the title
-- 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helixds/commit/d8d6ac2))
+- 2026-12-16 — Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60) ([`d8d6ac2`](https://github.com/MartaCondeDesign/helix-ds/commit/d8d6ac2))
   - Health: metric switch beside Over time, Day/Month/Year on the right
   - Metrics: Badge and SegmentedControl hug their content, fixed AI Readability columns, eval tables aligned with their titles
   - Metrics: one bold card title everywhere (StatCard), Readability chart by day in its own card, its note inside its table, Accessibility By day as a card
   - AI Speed: one card per build step (reading files, writing code, Figma planning, design, review)
-- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helixds/commit/e913056))
+- 2026-12-16 — Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58) ([`e913056`](https://github.com/MartaCondeDesign/helix-ds/commit/e913056))
   - Metrics: shared TableCard for every table, UI Kit card, clearer trends and AI Speed, titles without dashes
   - Health: period switch beside Over time, token types in divided columns with dotted leaders, plainer AI Speed text
-- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([`515c4c8`](https://github.com/MartaCondeDesign/helixds/commit/515c4c8))
+- 2026-12-16 — Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57) ([`515c4c8`](https://github.com/MartaCondeDesign/helix-ds/commit/515c4c8))
   - Metrics: Health Score dashboard, one name per metric, daily charts, colored AI Speed timeline
   - Health Score: AI Speed shown, not averaged in (owner's choice)
   - Metrics/Health: Overview and Health merged — Dashboard with Day/Month/Year, Table (catalogue + today's Health Score)
-- 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helixds/commit/7b267fc))
+- 2026-12-15 — Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55) ([`7b267fc`](https://github.com/MartaCondeDesign/helix-ds/commit/7b267fc))
   - Metrics section: reorganize Data into Overview, Health, Components and AI; black-and-white timeline
-- 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helixds/commit/b04645a))
+- 2026-12-15 — Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54) ([`b04645a`](https://github.com/MartaCondeDesign/helix-ds/commit/b04645a))
   - Metrics views: All metrics Dashboard (cards) + Catalogue, Agent speed Dashboard + Timeline (Nathan Curtis style); Figma TTFW = first canvas change
-- 2026-12-15 — Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53) ([`84731fe`](https://github.com/MartaCondeDesign/helixds/commit/84731fe))
+- 2026-12-15 — Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53) ([`84731fe`](https://github.com/MartaCondeDesign/helix-ds/commit/84731fe))
   - Storybook: Data/Agent speed (TTFW and build time per component) and Data/All metrics; pnpm eval:speed records builds
-- 2026-12-15 — Version Packages (#49) ([`2c04458`](https://github.com/MartaCondeDesign/helixds/commit/2c04458))
+- 2026-12-15 — Version Packages (#49) ([`2c04458`](https://github.com/MartaCondeDesign/helix-ds/commit/2c04458))
   - Version Packages
-- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([`b325ea5`](https://github.com/MartaCondeDesign/helixds/commit/b325ea5))
+- 2026-12-15 — Chart: keep the draw-in order on first load (#4) ([`b325ea5`](https://github.com/MartaCondeDesign/helix-ds/commit/b325ea5))
   - Chart: keep the draw-in order on first load — restart it if an update lands mid-animation
-- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helixds/commit/a3637e3))
+- 2026-12-15 — Fix main's build (Alert) + Chart responsive in Figma (#52) ([`a3637e3`](https://github.com/MartaCondeDesign/helix-ds/commit/a3637e3))
   - Chart in Figma stretches like the code: canvas FILL + per-node constraints (chart-responsive.js), documented in the skill
   - Chart in Figma stretches taller too: grid lines spread evenly, tooltip line full height
   - Alert: fix the build — onClick never receives undefined (exactOptionalPropertyTypes), which broke main's CI
   - Changeset: Alert build fix (patch)
-- 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([`b38ae79`](https://github.com/MartaCondeDesign/helixds/commit/b38ae79))
+- 2026-12-15 — Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51) ([`b38ae79`](https://github.com/MartaCondeDesign/helix-ds/commit/b38ae79))
   - Add eval:timeline — per-session agent time breakdown from Claude Code transcripts
   - eval:timeline: --match searches every project folder, --limit keeps the latest sessions
   - eval:timeline: per-session lanes in the style of Nathan Curtis's chart
@@ -190,7 +191,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Form fields: Figma audit recorded (label. BOOLEAN), all 6 stable
   - propstar-rebuild: merge columns left repeated when a dropped axis was the group (Switch)
   - Figma Propstar tables: grouped headers — axis name in bold with a bracket, columns horizontal, rows vertical
-- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([`12db99d`](https://github.com/MartaCondeDesign/helixds/commit/12db99d))
+- 2026-12-05 — Sync Figma for the beta components (36/36 stable) (#50) ([`12db99d`](https://github.com/MartaCondeDesign/helix-ds/commit/12db99d))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -213,7 +214,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - resolveTokenPx returns durations in ms whatever the CSS unit
   - Changeset: duration tokens read in ms in production builds
   - Sync Figma for the beta components: re-audit and record Input, Modal, MultiSelect, NavItem, Popover, Select, Textarea
-- 2026-12-05 — verify:stable: stable keyboard tests (static build) + Toast's duration in production (#48) ([`b87be36`](https://github.com/MartaCondeDesign/helixds/commit/b87be36))
+- 2026-12-05 — verify:stable: stable keyboard tests (static build) + Toast's duration in production (#48) ([`b87be36`](https://github.com/MartaCondeDesign/helix-ds/commit/b87be36))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -235,7 +236,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Controls check waits for Storybook to finish each render, so it never triggers a page reload
   - resolveTokenPx returns durations in ms whatever the CSS unit
   - Changeset: duration tokens read in ms in production builds
-- 2026-12-05 — Changelog: keep open PRs' CHANGELOG.md in step with main (#47) ([`2bc47ca`](https://github.com/MartaCondeDesign/helixds/commit/2bc47ca))
+- 2026-12-05 — Changelog: keep open PRs' CHANGELOG.md in step with main (#47) ([`2bc47ca`](https://github.com/MartaCondeDesign/helix-ds/commit/2bc47ca))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -251,7 +252,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Approve the four proposed archetype rules; add the Popover and Tabs changeset
   - CHANGELOG.md: take main's as is (the changelog job adds this PR's entry)
   - Changelog workflow: on every push to main, merge main into open PRs and rewrite their CHANGELOG.md
-- 2026-12-05 — Approve the four proposed archetype rules (#46) ([`36363ab`](https://github.com/MartaCondeDesign/helixds/commit/36363ab))
+- 2026-12-05 — Approve the four proposed archetype rules (#46) ([`36363ab`](https://github.com/MartaCondeDesign/helix-ds/commit/36363ab))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -265,9 +266,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Fix TS strings broken by possessive contract references (CI build)
   - Consolidate ADRs: one per system-wide topic
   - Approve the four proposed archetype rules; add the Popover and Tabs changeset
-- 2026-12-05 — Version Packages (#38) ([`5c16c00`](https://github.com/MartaCondeDesign/helixds/commit/5c16c00))
+- 2026-12-05 — Version Packages (#38) ([`5c16c00`](https://github.com/MartaCondeDesign/helix-ds/commit/5c16c00))
   - Version Packages
-- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([`3c1dadf`](https://github.com/MartaCondeDesign/helixds/commit/3c1dadf))
+- 2026-12-05 — Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43) ([`3c1dadf`](https://github.com/MartaCondeDesign/helix-ds/commit/3c1dadf))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -285,7 +286,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Rules: one Figma file (7w45), no more mirroring to a second file
   - Changeset: Popover and Tabs (panel as a children slot)
   - Fix CI: Tabs eval checks the content inside <Tabs>…</Tabs>; MCP tests as on main
-- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([`81e0fa7`](https://github.com/MartaCondeDesign/helixds/commit/81e0fa7))
+- 2026-12-05 — Consolidate ADRs: one per system-wide topic (#45) ([`81e0fa7`](https://github.com/MartaCondeDesign/helix-ds/commit/81e0fa7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -298,7 +299,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
   - Fix TS strings broken by possessive contract references (CI build)
   - Consolidate ADRs: one per system-wide topic
-- 2026-12-05 — Archetype playbooks, Popover and Tabs (code + Figma) (#44) ([`034e2c7`](https://github.com/MartaCondeDesign/helixds/commit/034e2c7))
+- 2026-12-05 — Archetype playbooks, Popover and Tabs (code + Figma) (#44) ([`034e2c7`](https://github.com/MartaCondeDesign/helix-ds/commit/034e2c7))
   - Add archetype playbooks: one decision guide per component family
   - Archetypes: fix gap references and add the four remaining playbooks
   - Add Popover and Tabs components and close their archetype gaps
@@ -310,7 +311,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Remove per-component ADRs; their decisions now live in each contract's rationale
   - Fix three stale contract passages: Select required is native, Accordion panel is JS-height, Select has no typeahead
   - Fix TS strings broken by possessive contract references (CI build)
-- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helixds/commit/f3e0b83))
+- 2026-12-05 — Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41) ([`f3e0b83`](https://github.com/MartaCondeDesign/helix-ds/commit/f3e0b83))
   - Usage graph legend: drop Reading it, more space between the two blocks
   - Usage graph card: squarer, two-line Used directly / indirectly; Combobox preview story for sign-off
   - Usage graph card: square boxes in a row, labels 12px regular gray on one line
@@ -318,7 +319,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Usage graph: document the card layout; keep the Combobox preview out of main
   - Usage graph: more space above the legend
   - Usage graph: the graph card fills the viewport, the legend is a scroll away
-- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([`7d30540`](https://github.com/MartaCondeDesign/helixds/commit/7d30540))
+- 2026-12-05 — Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40) ([`7d30540`](https://github.com/MartaCondeDesign/helix-ds/commit/7d30540))
   - Usage graph: drop the icon on Pattern chips and in the legend
   - Usage graph: card boxes in one row, label (Uses / Used by) with its group underneath
   - Usage graph: chip color says what it is, line pattern says how it's related; Patterns → Compositions
@@ -330,13 +331,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Usage graph card: boxes show the label only
   - Usage graph: no count on group titles
   - Usage graph: Uses on the left, Used by on the right
-- 2026-12-05 — Usage page: Uses / Used by, colored relationships, card mirrors Used by, searchable picker (#39) ([`0cdbdb3`](https://github.com/MartaCondeDesign/helixds/commit/0cdbdb3))
+- 2026-12-05 — Usage page: Uses / Used by, colored relationships, card mirrors Used by, searchable picker (#39) ([`0cdbdb3`](https://github.com/MartaCondeDesign/helix-ds/commit/0cdbdb3))
   - Dependency graph: legend as a term/description list with each line's dot, chips show only ×N
   - Usage page: Uses / Used by vocabulary, 4 stat boxes, open arrowheads, searchable component picker
   - Usage graph: drop the divider under each group title
   - Usage graph: one solid color per relationship, card mirrors Used by's groups
   - eslint-plugin: rebuild data for the new chart tokens
-- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([`fc34f98`](https://github.com/MartaCondeDesign/helixds/commit/fc34f98))
+- 2026-12-05 — Component dependency graph: manifest, MCP, Storybook page and impact check (#37) ([`fc34f98`](https://github.com/MartaCondeDesign/helix-ds/commit/fc34f98))
   - Add component dependency graph to the manifest
   - Show the dependency graph in the MCP and in Storybook
   - Warn which components a change reaches (check:impact)
@@ -344,22 +345,22 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Add a visual dependency graph to Data/Dependencies
   - Dependency graph: plain impact sentence, no accent border on the card
   - Dependency graph: drop the "View all as a table" link
-- 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helixds/commit/394823a))
+- 2026-10-22 — Figma component pages: one doc card with a real description (#35) ([`394823a`](https://github.com/MartaCondeDesign/helix-ds/commit/394823a))
   - Figma component pages are one doc card: name, the .doc.ts purpose as description, a divider, then the Propstar tables (doc-card.js, pnpm figma:doc-cards, audit check)
   - Doc cards: always white, a dark background only on the component's own table (hard-stop gradient when only some variants need it); every Figma change goes into both files (figmaCommunityFileKey)
   - Figma mirror hook: a use_figma script that changed the working file tells the agent to run it on the martacondedieguez file too
-- 2026-10-22 — docs/github-app.md: the app needs Pull requests read and write (#34) ([`879742b`](https://github.com/MartaCondeDesign/helixds/commit/879742b))
+- 2026-10-22 — docs/github-app.md: the app needs Pull requests read and write (#34) ([`879742b`](https://github.com/MartaCondeDesign/helix-ds/commit/879742b))
   - docs/github-app.md: the app needs Pull requests read and write
-- 2026-10-22 — Easier to find on npm and GitHub; releases go through the changelog app (#33) ([`8b5273c`](https://github.com/MartaCondeDesign/helixds/commit/8b5273c))
+- 2026-10-22 — Easier to find on npm and GitHub; releases go through the changelog app (#33) ([`8b5273c`](https://github.com/MartaCondeDesign/helix-ds/commit/8b5273c))
   - Easier to find on npm and GitHub; releases go through the changelog app
-- 2026-10-22 — The changelog GitHub App is set up (#32) ([`37e94a7`](https://github.com/MartaCondeDesign/helixds/commit/37e94a7))
+- 2026-10-22 — The changelog GitHub App is set up (#32) ([`37e94a7`](https://github.com/MartaCondeDesign/helix-ds/commit/37e94a7))
   - The changelog GitHub App is set up
-- 2026-10-21 — Changelog commits are pushed by a GitHub App, so CI runs on them (#31) ([`c9f74da`](https://github.com/MartaCondeDesign/helixds/commit/c9f74da))
+- 2026-10-21 — Changelog commits are pushed by a GitHub App, so CI runs on them (#31) ([`c9f74da`](https://github.com/MartaCondeDesign/helix-ds/commit/c9f74da))
   - Changelog commits are pushed by a GitHub App, so CI runs on them
-- 2026-10-21 — AppShell: SideNav divider + collapsed SideNav with a menu button (#26) ([`581b200`](https://github.com/MartaCondeDesign/helixds/commit/581b200))
+- 2026-10-21 — AppShell: SideNav divider + collapsed SideNav with a menu button (#26) ([`581b200`](https://github.com/MartaCondeDesign/helix-ds/commit/581b200))
   - AppShell: divider on the SideNav and a collapsed SideNav below 768px
   - AppShell, SideNav, TopBar back to stable: Layout is exempt from Figma since #24
-- 2026-10-21 — Figma in sync: form fields and NavItem audited — 33 of 33 stable (#28) ([`3c76de7`](https://github.com/MartaCondeDesign/helixds/commit/3c76de7))
+- 2026-10-21 — Figma in sync: form fields and NavItem audited — 33 of 33 stable (#28) ([`3c76de7`](https://github.com/MartaCondeDesign/helix-ds/commit/3c76de7))
   - Figma expected styles measure what code really renders; Avatar and Card back to passing
   - figma:expected: Input/Textarea `disabled` never reached the story (native attribute, docgen typed it
   - figma:expected: Input's spinner is measured as the 16px icon it is, not as text in its padded slot
@@ -371,18 +372,18 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Figma fixes: Select's 36 value.=selected variants and 2 Input filled ones had the description/error
   - NavItem: the indicator's square left corners were already drawn — re-audited at the current code
   - Status computed by verify:stable: Input, Textarea, Select, MultiSelect, NavItem beta → stable,
-- 2026-10-21 — Changelog bot re-runs CI on its own commit, so main can require CI (#29) ([`2001210`](https://github.com/MartaCondeDesign/helixds/commit/2001210))
+- 2026-10-21 — Changelog bot re-runs CI on its own commit, so main can require CI (#29) ([`2001210`](https://github.com/MartaCondeDesign/helix-ds/commit/2001210))
   - Changelog bot re-runs CI on its own commit, so main can require CI
-- 2026-10-21 — Storybook deploy builds @helixds/tokens before @helixds/react (#27) ([`7628d2e`](https://github.com/MartaCondeDesign/helixds/commit/7628d2e))
-- 2026-10-21 — Figma scope: Community copy after each sync; no Layout or Pages in Figma (#24) ([`2e8cb5b`](https://github.com/MartaCondeDesign/helixds/commit/2e8cb5b))
+- 2026-10-21 — Storybook deploy builds @helixds/tokens before @helixds/react (#27) ([`7628d2e`](https://github.com/MartaCondeDesign/helix-ds/commit/7628d2e))
+- 2026-10-21 — Figma scope: Community copy after each sync; no Layout or Pages in Figma (#24) ([`2e8cb5b`](https://github.com/MartaCondeDesign/helix-ds/commit/2e8cb5b))
   - Figma sync ends with updating the Community copy
   - Layout components and Pages aren't built in Figma for now
-- 2026-10-21 — View in Figma opens the public Figma Community file (#23) ([`3129b32`](https://github.com/MartaCondeDesign/helixds/commit/3129b32))
+- 2026-10-21 — View in Figma opens the public Figma Community file (#23) ([`3129b32`](https://github.com/MartaCondeDesign/helix-ds/commit/3129b32))
   - View in Figma links open the public Figma Community file; README links it next to Storybook
-- 2026-10-21 — Fix main's CI: regenerate the lint plugin's data (#22) ([`cfe254a`](https://github.com/MartaCondeDesign/helixds/commit/cfe254a))
+- 2026-10-21 — Fix main's CI: regenerate the lint plugin's data (#22) ([`cfe254a`](https://github.com/MartaCondeDesign/helix-ds/commit/cfe254a))
   - eslint-plugin: regenerate data.json after today's contract and prop-map changes (its tests failed on main while stale)
   - Figma audit workflow: skip with a notice when FIGMA_TOKEN isn't set (forks, or no token) instead of failing main
-- 2026-10-21 — Figma in sync with code: all 33 components stable (#19) ([`05c8ff9`](https://github.com/MartaCondeDesign/helixds/commit/05c8ff9))
+- 2026-10-21 — Figma in sync with code: all 33 components stable (#19) ([`05c8ff9`](https://github.com/MartaCondeDesign/helix-ds/commit/05c8ff9))
   - Body uses Inter (primitive.fontFamily.sans) and Storybook loads it; Figma audit accepts fill/page for a transparent fill; figma:expected uses isLoading
   - Figma: Button, IconButton, Input, Select, NavItem, PageHeader, SideNav, TopBar, AppShell re-audited (layout + binding) and recorded; audit reads icon/text color inside parts, mixed per-side strokes, no state axis for default-only components
   - Form labels/legends and AvatarGroup's +N use their text style's line-height (as in Figma); figma:expected specs for Accordion, AvatarGroup, CheckboxGroup, FAB, MultiSelect, RadioButton, SegmentedControlItem, Tooltip; audit handles single components, wrapper frames and MultiSelect's border outside the layout
@@ -480,13 +481,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - list-count by type, not by name (standard v1.16): every array prop except selected values (value, values, defaultValue) becomes a count variant — Chart's categories (2–12) and series (1–6) now covered; Chart story lists them with the variants
   - Chart in Figma: categories 2–12 × series 1–6 at rest for every type (donut: slices 2–12), drawn from deterministic sample data with chart/series tokens and a legend entry per series; the hover box is a child component, ChartTooltip (placement. × series 1–6, line.), exposed in Chart's state=hover — Chart loses placement.; contract and Propstar tables updated; figma-map all ✓
   - figma:expected: Input/Textarea measure value. (empty/filled) and the typed text's color when filled; Select measures value.=selected in every state
-- 2026-10-20 — Stories: Controls work, or say there are none (#21) ([`ef5b78a`](https://github.com/MartaCondeDesign/helixds/commit/ef5b78a))
+- 2026-10-20 — Stories: Controls work, or say there are none (#21) ([`ef5b78a`](https://github.com/MartaCondeDesign/helix-ds/commit/ef5b78a))
   - Stories: Controls work or say there are none — single-instance stories take the story args, showcase grids disable Controls
-- 2026-10-20 — Storybook-tokens gate test no longer breaks a running Storybook (#20) ([`93b6ef4`](https://github.com/MartaCondeDesign/helixds/commit/93b6ef4))
+- 2026-10-20 — Storybook-tokens gate test no longer breaks a running Storybook (#20) ([`93b6ef4`](https://github.com/MartaCondeDesign/helix-ds/commit/93b6ef4))
   - Storybook-tokens gate test copies stories outside the stories glob
-- 2026-10-20 — Docs in their launch wording: npm install, MCP via npx (#18) ([`b6245d9`](https://github.com/MartaCondeDesign/helixds/commit/b6245d9))
+- 2026-10-20 — Docs in their launch wording: npm install, MCP via npx (#18) ([`b6245d9`](https://github.com/MartaCondeDesign/helix-ds/commit/b6245d9))
   - Docs in their launch wording: npm install, MCP via npx
-- 2026-10-19 — Open-source readiness: releases, contributing, public Storybook (#17) ([`b0d236c`](https://github.com/MartaCondeDesign/helixds/commit/b0d236c))
+- 2026-10-19 — Open-source readiness: releases, contributing, public Storybook (#17) ([`b0d236c`](https://github.com/MartaCondeDesign/helix-ds/commit/b0d236c))
   - CI runs the pre-commit checks on every PR; bench results lose personal paths
   - Keep the standalone tokens addon out of the pnpm workspace
   - Versioning and npm releases with Changesets
@@ -495,25 +496,25 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Remove figma-tokens-prompt.md
   - release.yml: document the Trusted Publishing plan instead of an NPM_TOKEN
   - Launch kit: release off until launch, Trusted Publishing, one-command GitHub setup
-- 2026-10-19 — @helixds/mcp runs from npm (npx @helixds/mcp) (#16) ([`aa3432a`](https://github.com/MartaCondeDesign/helixds/commit/aa3432a))
+- 2026-10-19 — @helixds/mcp runs from npm (npx @helixds/mcp) (#16) ([`aa3432a`](https://github.com/MartaCondeDesign/helix-ds/commit/aa3432a))
   - Packages ready for npm: tokens, react, eslint-plugin, storybook-addon-tokens and proof publish; mcp and wc stay private
   - @helixds/mcp runs from npm: reads installed @helixds/react and @helixds/tokens, builds to a bin
-- 2026-10-19 — Packages ready for npm (mcp and wc stay private) (#15) ([`830af5e`](https://github.com/MartaCondeDesign/helixds/commit/830af5e))
+- 2026-10-19 — Packages ready for npm (mcp and wc stay private) (#15) ([`830af5e`](https://github.com/MartaCondeDesign/helix-ds/commit/830af5e))
   - Packages ready for npm: tokens, react, eslint-plugin, storybook-addon-tokens and proof publish; mcp and wc stay private
-- 2026-10-19 — CI runs the pre-commit checks on every PR; bench results lose personal paths (#13) ([`a980935`](https://github.com/MartaCondeDesign/helixds/commit/a980935))
+- 2026-10-19 — CI runs the pre-commit checks on every PR; bench results lose personal paths (#13) ([`a980935`](https://github.com/MartaCondeDesign/helix-ds/commit/a980935))
   - CI runs the pre-commit checks on every PR; bench results lose personal paths
-- 2026-10-15 — Changelog page: a PR's changes line up with its title (#12) ([`bd578ca`](https://github.com/MartaCondeDesign/helixds/commit/bd578ca))
+- 2026-10-15 — Changelog page: a PR's changes line up with its title (#12) ([`bd578ca`](https://github.com/MartaCondeDesign/helix-ds/commit/bd578ca))
   - Changelog page: a PR's changes line up with its title; the workflow's own commits aren't listed
-- 2026-10-15 — CHANGELOG.md gets each pull request's entry inside the PR (#10) ([`9f6ca33`](https://github.com/MartaCondeDesign/helixds/commit/9f6ca33))
+- 2026-10-15 — CHANGELOG.md gets each pull request's entry inside the PR (#10) ([`9f6ca33`](https://github.com/MartaCondeDesign/helix-ds/commit/9f6ca33))
   - CHANGELOG.md gets each pull request's entry inside the PR, so main never falls behind
   - Workflows: let pnpm/action-setup read the pnpm version from packageManager
-- 2026-10-14 — Storybook's token pages read tokens.json, enforced in pre-commit; changelog shows squashed changes (#8) ([`4f1675c`](https://github.com/MartaCondeDesign/helixds/commit/4f1675c))
+- 2026-10-14 — Storybook's token pages read tokens.json, enforced in pre-commit; changelog shows squashed changes (#8) ([`4f1675c`](https://github.com/MartaCondeDesign/helix-ds/commit/4f1675c))
   - Storybook's token pages read tokens.json, and a commit can't leave a token off them
   - Tests that Storybook's token pages show tokens.json right, and a fix they found
-- 2026-10-14 — Storybook shows every token, and a quality snapshot for 2026-10-14 (#7) ([`c86c5f3`](https://github.com/MartaCondeDesign/helixds/commit/c86c5f3))
+- 2026-10-14 — Storybook shows every token, and a quality snapshot for 2026-10-14 (#7) ([`c86c5f3`](https://github.com/MartaCondeDesign/helix-ds/commit/c86c5f3))
   - Quality snapshot 2026-10-14: health 73.3%
   - Storybook shows every token: primitive shadows page + a coverage check
-- 2026-10-14 — AI guardrails for every agent, and tokens on the DTCG 2025.10 standard (#6) ([`a01c7c4`](https://github.com/MartaCondeDesign/helixds/commit/a01c7c4))
+- 2026-10-14 — AI guardrails for every agent, and tokens on the DTCG 2025.10 standard (#6) ([`a01c7c4`](https://github.com/MartaCondeDesign/helix-ds/commit/a01c7c4))
   - helix_validate_snippet type-checks against Helix's real source
   - Owner gate: tokens, contracts and prop-map changes need the owner's approval
   - setup:ai installs Helix's guardrails in apps, not just AGENTS.md
@@ -525,155 +526,155 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Dark mode via the DTCG 2025.10 Resolver: helix.resolver.json + tokens.dark.json
   - Mobile font sizes via the resolver's viewport modifier
   - Dark mode on the palette: every dark value is now an alias
-- 2026-10-14 — Motion: transitions.dev effects on Toast, Menu, Button and the donut Chart (#5) ([`f5df45f`](https://github.com/MartaCondeDesign/helixds/commit/f5df45f))
-- 2026-10-12 — Evals: record answer duration and post the eval score on a PR (#1) ([`d9ed415`](https://github.com/MartaCondeDesign/helixds/commit/d9ed415))
-- 2026-10-12 — Charts: all-blue palette and draw-in motion; NavItem: tinted current item with a blue bar; one motion family (#2) ([`b266608`](https://github.com/MartaCondeDesign/helixds/commit/b266608))
-- 2026-10-12 — a11y.applied in every contract — the accessibility layer each component applies, read from the real code: focus rule and its tokens (or the inner components that draw it), ARIA per part, what a screen reader announces, measured contrast for text AND icons in light and dark, smallest target, reduced motion. Written by pnpm a11y; verify:a11y-contracts fails a contract without it ([`b921459`](https://github.com/MartaCondeDesign/helixds/commit/b921459))
-- 2026-10-12 — a11y: contract results written readable (one entry per line, after wcag); pnpm a11y refreshes the package copy of the contracts (dist/contracts) so it never lags behind ([`4e02b9d`](https://github.com/MartaCondeDesign/helixds/commit/4e02b9d))
-- 2026-10-11 — verify:stable — NavItem back to beta until its Figma component gets the new current-item colors ([`e08f85f`](https://github.com/MartaCondeDesign/helixds/commit/e08f85f))
-- 2026-10-11 — fix(NavItem): current item is a solid pill — fill.primary-interactive-default + text/icon.inverse (the primary Button pair, chosen 2026-10-11): 5.17:1 against the nav in light, 3.45:1 in dark (was 1.09 / 1.72), white text 5.17:1 — WCAG 1.4.1 / 1.4.11 ([`dcaa347`](https://github.com/MartaCondeDesign/helixds/commit/dcaa347))
-- 2026-10-11 — a11y: daily history (quality/accessibility-history.json, one entry per day from pnpm a11y) + 'By day' on Data/Accessibility — pick a day, see its score and what changed since the previous test; Proposals/Table reorder — options A, B, C and C+A to try (keyboard + no-drag reorder, WCAG 2.1.1 / 2.5.7) ([`ece62e5`](https://github.com/MartaCondeDesign/helixds/commit/ece62e5))
-- 2026-10-11 — fix(Chart): hidden data table no longer stretches the page (visually hidden on a wrapper div — a table ignores height/overflow); missing values read 'No data' instead of 0. a11y CLI: pnpm a11y <Name> and pnpm a11y all <Name> both work ([`9405748`](https://github.com/MartaCondeDesign/helixds/commit/9405748))
-- 2026-10-11 — storybook a11y page: pass/fail/n/a/pending counts in their own column ([`79fa87a`](https://github.com/MartaCondeDesign/helixds/commit/79fa87a))
-- 2026-10-11 — storybook a11y page: component list spans the whole search field (Menu names itself from a control inside its anchor); score column shows the badge only; 'failing' counts scored checks only ([`6ff6224`](https://github.com/MartaCondeDesign/helixds/commit/6ff6224))
-- 2026-10-11 — a11y: each contract carries its own results (a11y.results: score, meetsMinimum, every check, written by pnpm a11y only on change); CLAUDE.md rules 13–15 (fixes use existing tokens chosen by the owner; human review never scored; a11y gate + report on new components); skill updated ([`bcc6681`](https://github.com/MartaCondeDesign/helixds/commit/bcc6681))
-- 2026-10-11 — a11y: per-component accessibility score + average feeds Design System Health; Metrics page lists the 6 health signals; Accessibility page: single search-and-pick field, score column; AI visual review on all 33 (prompt corrected for 2.5.3 / ghost false positives) ([`2aa6d35`](https://github.com/MartaCondeDesign/helixds/commit/2aa6d35))
-- 2026-10-11 — a11y: pnpm a11y — every accessibility check per component, each runnable alone (pnpm a11y:<check> [Name,…]); Storybook Data/Accessibility page; shared contract rules; Accordion announces group ([`fa5341e`](https://github.com/MartaCondeDesign/helixds/commit/fa5341e))
-- 2026-10-11 — figma: audit sizes, typography and the CORRECT variable — figma:expected measures layout + token per property (CSS cascade via CDP, token-chain.ts); audit-component.js checks 8 layout + 9 binding; figma:audit runs over Figma REST (CI weekly, FIGMA_TOKEN secret) and feeds verify:stable ([`5e8f6a8`](https://github.com/MartaCondeDesign/helixds/commit/5e8f6a8))
-- 2026-10-11 — a11y: AI visual review (pnpm a11y:visual, advisory) and recorded human screen-reader review (pnpm a11y:review → contract a11y.humanReview); both reported by verify:stable; component skill updated ([`e66f1d6`](https://github.com/MartaCondeDesign/helixds/commit/e66f1d6))
-- 2026-10-11 — a11y: screen-reader check — ariaSnapshot per story vs contract role (verify:stable criterion 4, .ai/aria/*.yml); Opened stories so overlays are audited open; Menu listbox gets an accessible name; checks scan body (portals); target size skips covered targets, focus check skips already-open triggers ([`063744b`](https://github.com/MartaCondeDesign/helixds/commit/063744b))
-- 2026-10-11 — a11y: focus return after Escape — Tooltip (React + WC) no longer blurs its trigger; play tests assert focus for Modal, SidePanel, Select, MultiSelect, Tooltip; verify:a11y-contracts rule 5 ([`472f67f`](https://github.com/MartaCondeDesign/helixds/commit/472f67f))
-- 2026-10-11 — fix(a11y): TopBar and AppShell reflow at 320 px — no component fails a criterion now ([`6d24716`](https://github.com/MartaCondeDesign/helixds/commit/6d24716))
-- 2026-10-09 — chore(evals): the no-context level is labelled as the control group, expected to fail ([`ee21d60`](https://github.com/MartaCondeDesign/helixds/commit/ee21d60))
-- 2026-10-09 — chore: take the "npm install" level off the ladder; fix the onPress risk label ([`b0febfb`](https://github.com/MartaCondeDesign/helixds/commit/b0febfb))
-- 2026-10-09 — fix(storybook): Color page follows the toolbar theme — no switch of its own ([`59b6e42`](https://github.com/MartaCondeDesign/helixds/commit/59b6e42))
-- 2026-10-09 — chore: mark every Helix package private — not published ([`a8c8d5a`](https://github.com/MartaCondeDesign/helixds/commit/a8c8d5a))
-- 2026-10-09 — chore(evals): register the npm install level as an experiment ([`ba396f7`](https://github.com/MartaCondeDesign/helixds/commit/ba396f7))
-- 2026-10-09 — docs(mcp): example cwd uses the helixds folder name ([`d1e57ff`](https://github.com/MartaCondeDesign/helixds/commit/d1e57ff))
-- 2026-10-09 — chore: GitHub repo renamed helix-ds → helixds ([`334dc81`](https://github.com/MartaCondeDesign/helixds/commit/334dc81))
-- 2026-10-09 — docs: ADRs use the @helixds package names (ADR-023) ([`65737cc`](https://github.com/MartaCondeDesign/helixds/commit/65737cc))
-- 2026-10-09 — refactor: AI Readiness uses only Helix's own sources ([`b25fbfa`](https://github.com/MartaCondeDesign/helixds/commit/b25fbfa))
-- 2026-10-09 — fix: stories use spacing tokens; no-raw-spacing suggests the t-shirt scale first ([`efd89e2`](https://github.com/MartaCondeDesign/helixds/commit/efd89e2))
-- 2026-10-07 — chore: button-basic eval round under @helixds — llms.txt, agents-md, mcp and full repo 5/5, lint loop 4/5, bare 60 ([`8402970`](https://github.com/MartaCondeDesign/helixds/commit/8402970))
-- 2026-10-07 — chore: button-basic eval round with @helix/react; add blog drafts, prototypes and ADR-024 ([`0a079c5`](https://github.com/MartaCondeDesign/helixds/commit/0a079c5))
-- 2026-10-03 — chore: changelog no longer auto-commits; alphabetical component order; Figma cleanup ([`7318daf`](https://github.com/MartaCondeDesign/helixds/commit/7318daf))
-- 2026-10-03 — chore: record agent eval experiments ([`0ca3346`](https://github.com/MartaCondeDesign/helixds/commit/0ca3346))
-- 2026-10-03 — Figma: Badge/Input/Textarea border in layout, Avatar photo — re-synced ([`e3a41e8`](https://github.com/MartaCondeDesign/helixds/commit/e3a41e8))
-- 2026-10-03 — Avatar sample photos replaced with flat-background Pexels portraits; Figma audit checks the border counts in the auto layout ([`8f81df6`](https://github.com/MartaCondeDesign/helixds/commit/8f81df6))
-- 2026-10-03 — Lesson: Figma images via upload_assets ([`8675f66`](https://github.com/MartaCondeDesign/helixds/commit/8675f66))
-- 2026-10-03 — Figma: Avatar photo variant — stable ([`be41e0d`](https://github.com/MartaCondeDesign/helixds/commit/be41e0d))
-- 2026-10-03 — Avatar sample photos: 6 Pexels portraits served by Storybook (staticDirs) instead of pravatar.cc; Avatar src in Figma ([`a4c2646`](https://github.com/MartaCondeDesign/helixds/commit/a4c2646))
-- 2026-10-03 — Figma: Switch re-synced — stable ([`9866e82`](https://github.com/MartaCondeDesign/helixds/commit/9866e82))
-- 2026-10-03 — ADR-017 + components-to-figma: Figma icon strokes now follow the rule; Icon sync notes ([`594db75`](https://github.com/MartaCondeDesign/helixds/commit/594db75))
-- 2026-10-03 — Figma: Icon library audited — stable ([`968c019`](https://github.com/MartaCondeDesign/helixds/commit/968c019))
-- 2026-10-03 — Figma icons follow ADR-017: 24px masters at 1.8, per-size stroke on every icon instance; skill + ADR updated ([`6df4ed8`](https://github.com/MartaCondeDesign/helixds/commit/6df4ed8))
-- 2026-10-03 — Stability status refresh ([`fe19d5a`](https://github.com/MartaCondeDesign/helixds/commit/fe19d5a))
-- 2026-10-03 — Figma: AppShell updated and audited — stable ([`48fe37a`](https://github.com/MartaCondeDesign/helixds/commit/48fe37a))
-- 2026-10-03 — Figma structure note for AppShell ([`fed7988`](https://github.com/MartaCondeDesign/helixds/commit/fed7988))
-- 2026-10-03 — Figma: TopBar updated and audited — stable ([`a9a12e6`](https://github.com/MartaCondeDesign/helixds/commit/a9a12e6))
-- 2026-10-03 — TopBar/AppShell stories: search Input at size m like the icon buttons (same-row-sizing); Figma states for TopBar ([`689bcb6`](https://github.com/MartaCondeDesign/helixds/commit/689bcb6))
-- 2026-10-03 — Figma: SideNav rebuilt and audited — stable ([`049ac07`](https://github.com/MartaCondeDesign/helixds/commit/049ac07))
-- 2026-10-03 — Figma states for SideNav ([`d9aae51`](https://github.com/MartaCondeDesign/helixds/commit/d9aae51))
-- 2026-10-03 — Figma: Table rebuilt and audited — stable ([`7da265a`](https://github.com/MartaCondeDesign/helixds/commit/7da265a))
-- 2026-10-03 — Table header letter-spacing uses the letterSpacing-wide token; Figma states for Table ([`f29e71a`](https://github.com/MartaCondeDesign/helixds/commit/f29e71a))
-- 2026-10-03 — Figma: PageHeader rebuilt and audited — stable ([`1b19649`](https://github.com/MartaCondeDesign/helixds/commit/1b19649))
-- 2026-10-03 — PageHeader title/description use their text styles (line-height 1.35 / 1.5, no raw letter-spacing); Figma expected colors for PageHeader ([`17a55e4`](https://github.com/MartaCondeDesign/helixds/commit/17a55e4))
-- 2026-10-03 — Figma: NavItem icons at 16px; Icon library audit notes ([`82cd60e`](https://github.com/MartaCondeDesign/helixds/commit/82cd60e))
-- 2026-10-03 — Figma: Avatar audited — stable ([`ca36946`](https://github.com/MartaCondeDesign/helixds/commit/ca36946))
-- 2026-10-03 — Figma states + expected colors for Avatar ([`c2225ed`](https://github.com/MartaCondeDesign/helixds/commit/c2225ed))
-- 2026-10-03 — Figma: NavItem rebuilt with every state and audited — stable ([`e021701`](https://github.com/MartaCondeDesign/helixds/commit/e021701))
-- 2026-10-03 — Figma states + expected colors for NavItem; property table handles booleans that default to true ([`94221a9`](https://github.com/MartaCondeDesign/helixds/commit/94221a9))
-- 2026-10-03 — Card status: stable ([`bd4e6e8`](https://github.com/MartaCondeDesign/helixds/commit/bd4e6e8))
-- 2026-10-03 — Figma: Card rebuilt and audited — stable ([`c3a54c5`](https://github.com/MartaCondeDesign/helixds/commit/c3a54c5))
-- 2026-10-03 — Card: each part carries its own spacing (24px top on the root) so the header is a show/hide part; Figma expected colors for Card ([`f736b68`](https://github.com/MartaCondeDesign/helixds/commit/f736b68))
-- 2026-10-03 — Figma: Switch rebuilt with every state and audited — stable ([`abd321b`](https://github.com/MartaCondeDesign/helixds/commit/abd321b))
-- 2026-10-03 — Switch label/description use the Body / s / Regular text style; Figma states + expected colors for Switch; property table sizes cells with booleans on ([`a4e1cb6`](https://github.com/MartaCondeDesign/helixds/commit/a4e1cb6))
-- 2026-10-03 — Figma: Select, Checkbox and RadioGroup rebuilt with every state and audited — stable ([`50d531b`](https://github.com/MartaCondeDesign/helixds/commit/50d531b))
-- 2026-10-03 — Checkbox indeterminate hover border; Figma states + expected-color specs for Select, Checkbox, RadioGroup ([`c620576`](https://github.com/MartaCondeDesign/helixds/commit/c620576))
-- 2026-10-03 — Figma: Button and IconButton rebuilt with every state and audited — stable ([`b1103bd`](https://github.com/MartaCondeDesign/helixds/commit/b1103bd))
-- 2026-10-03 — Figma harness: Button/IconButton expected-color specs; hidden strokes count as borders in the audit ([`683b0d8`](https://github.com/MartaCondeDesign/helixds/commit/683b0d8))
-- 2026-10-02 — Figma: Chip rebuilt with BOOLEAN dismissible (100 → 50 variants), ChipGroup on it — audited ([`a579666`](https://github.com/MartaCondeDesign/helixds/commit/a579666))
-- 2026-10-02 — Figma: Chip, ChipGroup, Badge, Input, Textarea rebuilt and audited — stable ([`3b10be4`](https://github.com/MartaCondeDesign/helixds/commit/3b10be4))
-- 2026-10-02 — Figma harness: fallback-color check, per-state stories in the extractor, plugin traps documented ([`dd0dd6b`](https://github.com/MartaCondeDesign/helixds/commit/dd0dd6b))
-- 2026-10-02 — Border always: states change border color only, never width ([`413bcab`](https://github.com/MartaCondeDesign/helixds/commit/413bcab))
-- 2026-10-02 — Badge: 6px/10px side padding from scale tokens (4+2, 8+2) via badge-content ([`2506b5c`](https://github.com/MartaCondeDesign/helixds/commit/2506b5c))
-- 2026-10-02 — Figma harness: audit gate, figma-only props in contracts, border-always rule ([`337683d`](https://github.com/MartaCondeDesign/helixds/commit/337683d))
-- 2026-10-02 — Component colors follow the semantic layer in dark mode too ([`f7fa755`](https://github.com/MartaCondeDesign/helixds/commit/f7fa755))
-- 2026-10-02 — Chip: no checked state; ChipGroup: static row; one form label everywhere ([`f0c10bd`](https://github.com/MartaCondeDesign/helixds/commit/f0c10bd))
-- 2026-10-02 — Dark-mode inheritance for component tokens; chip gap on scale; Figma harness (WIP) ([`1372fa8`](https://github.com/MartaCondeDesign/helixds/commit/1372fa8))
-- 2026-10-02 — Figma: resync 15 out-of-date components — 20 stable, none drifting ([`f6336f3`](https://github.com/MartaCondeDesign/helixds/commit/f6336f3))
-- 2026-10-02 — Checkbox: indeterminate fills like checked; disabled text dims ([`3679950`](https://github.com/MartaCondeDesign/helixds/commit/3679950))
-- 2026-10-01 — Figma: Chip resynced, ChipGroup built — both stable ([`c26f944`](https://github.com/MartaCondeDesign/helixds/commit/c26f944))
-- 2026-10-01 — Status: three-state Figma column — aligned, out of date, missing ([`ef66786`](https://github.com/MartaCondeDesign/helixds/commit/ef66786))
-- 2026-10-01 — Menu: no gray highlight on pointer open; hide className control ([`b12f8a3`](https://github.com/MartaCondeDesign/helixds/commit/b12f8a3))
-- 2026-10-01 — Chip dismiss spacing; story controls; hide keyboard stories ([`01d52af`](https://github.com/MartaCondeDesign/helixds/commit/01d52af))
-- 2026-10-01 — Menu always opens below; trim MultiSelect stories ([`92ee443`](https://github.com/MartaCondeDesign/helixds/commit/92ee443))
-- 2026-10-01 — StatCard delta badge xs on the label row; 4px search-to-Clear gap ([`5bad413`](https://github.com/MartaCondeDesign/helixds/commit/5bad413))
-- 2026-10-01 — Patterns: real Chips for filters, aligned status badges, StatCard delta as a Badge ([`ac6f41f`](https://github.com/MartaCondeDesign/helixds/commit/ac6f41f))
-- 2026-09-29 — Toast harder to misuse; document the mistakes real eval runs surfaced ([`577acb1`](https://github.com/MartaCondeDesign/helixds/commit/577acb1))
-- 2026-09-29 — eval:run fails on a broken reference; fix toast-basic criterion ([`ed942fc`](https://github.com/MartaCondeDesign/helixds/commit/ed942fc))
-- 2026-09-29 — Evals: fix criteria that failed correct code; catch Sonner-style toast calls ([`fac6432`](https://github.com/MartaCondeDesign/helixds/commit/fac6432))
-- 2026-09-29 — 18px icons at 1.5px stroke; FAB actions reachable with Tab ([`bb86b06`](https://github.com/MartaCondeDesign/helixds/commit/bb86b06))
-- 2026-09-29 — AI docs: rewrite .ai/README and llms.txt, fix AGENTS.md, auto-generate component lists ([`503520b`](https://github.com/MartaCondeDesign/helixds/commit/503520b))
-- 2026-09-29 — Toast: keyboard focus stops auto-dismiss and spreads the stack (WCAG 2.2.1) ([`a28a11b`](https://github.com/MartaCondeDesign/helixds/commit/a28a11b))
-- 2026-09-29 — Pages/Form: brand panel colors from tokens, small text passes AA ([`4237b46`](https://github.com/MartaCondeDesign/helixds/commit/4237b46))
-- 2026-09-29 — Table drag-reorder: no text selection, no hover flash while dragging ([`756e967`](https://github.com/MartaCondeDesign/helixds/commit/756e967))
-- 2026-09-29 — helix MCP over HTTP for claude.ai custom connectors, with a Render blueprint ([`a9ca3ca`](https://github.com/MartaCondeDesign/helixds/commit/a9ca3ca))
-- 2026-09-29 — Menu: 150px minimum width for word options; SideNav: no divider ([`a11fea3`](https://github.com/MartaCondeDesign/helixds/commit/a11fea3))
-- 2026-09-29 — AppShell one screen tall, Button ghost hover, Select minimum width ([`3e58059`](https://github.com/MartaCondeDesign/helixds/commit/3e58059))
-- 2026-09-29 — Recompute component status: 19 stable, 11 beta, 0 draft ([`c011254`](https://github.com/MartaCondeDesign/helixds/commit/c011254))
-- 2026-09-29 — Keyboard play tests for every component, plus the bugs they surfaced ([`e8b40f1`](https://github.com/MartaCondeDesign/helixds/commit/e8b40f1))
-- 2026-09-29 — Dark-mode contrast, status icon colors, 2px spacing, dashboard polish ([`9381df2`](https://github.com/MartaCondeDesign/helixds/commit/9381df2))
-- 2026-09-29 — verify:stable: capture the test-runner's JSON report from stdout ([`db76318`](https://github.com/MartaCondeDesign/helixds/commit/db76318))
-- 2026-09-24 — Status page: one-word criterion headers, explanation in a native tooltip ([`db2f60e`](https://github.com/MartaCondeDesign/helixds/commit/db2f60e))
-- 2026-09-24 — Compute component status from 8 automatic criteria + Figma (ADR-018) ([`2ec4638`](https://github.com/MartaCondeDesign/helixds/commit/2ec4638))
-- 2026-09-24 — AvatarGroup hover: subtler lift (2px instead of 4px), scale stays 2% ([`c41ef14`](https://github.com/MartaCondeDesign/helixds/commit/c41ef14))
-- 2026-09-24 — AvatarGroup hover: respect reduced motion, mark lift/scale scale as in use ([`b1ebfe2`](https://github.com/MartaCondeDesign/helixds/commit/b1ebfe2))
-- 2026-09-24 — Resolve the 7 untokenized component values and wire Modal's overlay token ([`5319e75`](https://github.com/MartaCondeDesign/helixds/commit/5319e75))
-- 2026-09-24 — Select: enforce required natively — empty required Select no longer submits ([`9844489`](https://github.com/MartaCondeDesign/helixds/commit/9844489))
-- 2026-09-24 — Fill the 4 template evals, fix stale docs, remove stray text from prop-map ([`d3c320d`](https://github.com/MartaCondeDesign/helixds/commit/d3c320d))
-- 2026-09-24 — Fix packages/tokens typecheck: add missing tsconfig.json ([`26220d3`](https://github.com/MartaCondeDesign/helixds/commit/26220d3))
-- 2026-08-25 — Auto-commit the regenerated changelog after every commit ([`e2395a6`](https://github.com/MartaCondeDesign/helixds/commit/e2395a6))
-- 2026-08-25 — Rewrite README as a visual, AI-ready entry point ([`229d666`](https://github.com/MartaCondeDesign/helixds/commit/229d666))
-- 2026-08-25 — Document the ADRs-never-in-Storybook rule in CLAUDE.md ([`75f3aa1`](https://github.com/MartaCondeDesign/helixds/commit/75f3aa1))
-- 2026-08-25 — Fix Figma-link spacing on Docs pages; drop the dash and arrow ([`8a634ab`](https://github.com/MartaCondeDesign/helixds/commit/8a634ab))
-- 2026-08-24 — Fix Figma-link spacing on component Docs pages to 8px ([`4ff0cbe`](https://github.com/MartaCondeDesign/helixds/commit/4ff0cbe))
-- 2026-08-24 — Tighten StoryHeader's title-to-description gap to 8px ([`5318d9b`](https://github.com/MartaCondeDesign/helixds/commit/5318d9b))
-- 2026-08-24 — Finish Figma for all 19 components; link every story to its Figma node ([`54c8e95`](https://github.com/MartaCondeDesign/helixds/commit/54c8e95))
-- 2026-08-24 — Dark-mode coverage, elevation policy ADR, and a11y contract fill-ins ([`cfb9179`](https://github.com/MartaCondeDesign/helixds/commit/cfb9179))
-- 2026-08-24 — Fix broken fill-primary token refs; Dashboard/Card story polish ([`04c3b48`](https://github.com/MartaCondeDesign/helixds/commit/04c3b48))
-- 2026-08-24 — Icon per-size stroke scaling; Avatar shows a single initial ([`cd7c669`](https://github.com/MartaCondeDesign/helixds/commit/cd7c669))
-- 2026-08-24 — Move PageHeader from components/ to layout/ ([`5799dbe`](https://github.com/MartaCondeDesign/helixds/commit/5799dbe))
-- 2026-08-24 — Fold StatCard into a Card composition pattern, not a component ([`c8ba4f1`](https://github.com/MartaCondeDesign/helixds/commit/c8ba4f1))
-- 2026-08-23 — Replace text codes with an emoji flag on Current Value: ✅/🚩/🆕 ([`1d0f701`](https://github.com/MartaCondeDesign/helixds/commit/1d0f701))
-- 2026-08-23 — Split size variant into its own column, sort variants logically ([`b383fb3`](https://github.com/MartaCondeDesign/helixds/commit/b383fb3))
-- 2026-08-23 — Split Proposed Token into name + value columns, propose new names for gaps ([`4cfda1f`](https://github.com/MartaCondeDesign/helixds/commit/4cfda1f))
-- 2026-08-23 — Unify Badge/Chip height tokens to the nested size-variant pattern ([`3bc216a`](https://github.com/MartaCondeDesign/helixds/commit/3bc216a))
-- 2026-08-23 — Reorganize token-exceptions doc as one ASCII table grouped by token type ([`c2c0bc3`](https://github.com/MartaCondeDesign/helixds/commit/c2c0bc3))
-- 2026-08-22 — Make the Tokens addon reusable outside Helix via parameters.helixTokensConfig ([`6566be8`](https://github.com/MartaCondeDesign/helixds/commit/6566be8))
-- 2026-08-22 — Fix gap dimension-line positioning, width-typed sizing, and a row-key collision bug ([`c7d02f7`](https://github.com/MartaCondeDesign/helixds/commit/c7d02f7))
-- 2026-08-22 — Document axis, flush radius outline, and state badges in CONTRACT.md ([`504048e`](https://github.com/MartaCondeDesign/helixds/commit/504048e))
-- 2026-08-22 — Tokens panel: explicit spacing axis, flush radius outline, state badges, fix variant filtering ([`c253a6e`](https://github.com/MartaCondeDesign/helixds/commit/c253a6e))
-- 2026-08-22 — Tokens panel: per-category live highlight, correct part targeting, Checkbox/RadioGroup/Switch docs ([`642d3ee`](https://github.com/MartaCondeDesign/helixds/commit/642d3ee))
-- 2026-08-22 — Flatten semantic.size.control.* to semantic.size.* (matches Figma's existing flat naming) ([`1f05ea8`](https://github.com/MartaCondeDesign/helixds/commit/1f05ea8))
-- 2026-08-22 — Restructure Foundation stories around the 4-collection Figma grouping, add Getting Started + Decisions pages ([`5b050c2`](https://github.com/MartaCondeDesign/helixds/commit/5b050c2))
-- 2026-08-22 — Split Tokens addon into manager/preview entries, highlight live component on hover ([`166c3ae`](https://github.com/MartaCondeDesign/helixds/commit/166c3ae))
-- 2026-08-22 — Fix StoryHeader typography to match the actual rendered Badge docs page ([`18b39e8`](https://github.com/MartaCondeDesign/helixds/commit/18b39e8))
-- 2026-08-22 — Fold Motion into Foundation/Primitives + Foundation/Semantic ([`98ee8de`](https://github.com/MartaCondeDesign/helixds/commit/98ee8de))
-- 2026-08-22 — Restructure Foundation stories to mirror Figma's 4-collection grouping ([`3bedc6c`](https://github.com/MartaCondeDesign/helixds/commit/3bedc6c))
-- 2026-08-22 — Broaden the Storybook-sync rule to every token category, not just color ([`1f464ac`](https://github.com/MartaCondeDesign/helixds/commit/1f464ac))
-- 2026-08-22 — Require $description on semantic tokens, forbid it on primitive/component ([`2c53d80`](https://github.com/MartaCondeDesign/helixds/commit/2c53d80))
-- 2026-08-22 — Fix components-to-figma.md: bind lineHeight alongside fontSize ([`9b5bfbd`](https://github.com/MartaCondeDesign/helixds/commit/9b5bfbd))
-- 2026-08-22 — Document the Responsive swap-picker display limitation ([`549777a`](https://github.com/MartaCondeDesign/helixds/commit/549777a))
-- 2026-08-22 — Simplify lineHeight to a pure t-shirt-scale value, no mobile variant ([`54c5c86`](https://github.com/MartaCondeDesign/helixds/commit/54c5c86))
-- 2026-08-22 — Collapse Semantic back to one lineHeight listing ([`db7dd45`](https://github.com/MartaCondeDesign/helixds/commit/db7dd45))
-- 2026-08-22 — Give Responsive.lineHeight's mobile mode a proper alias chain ([`5198a73`](https://github.com/MartaCondeDesign/helixds/commit/5198a73))
-- 2026-08-22 — Restore alias discipline for Figma lineHeight variables ([`b83294d`](https://github.com/MartaCondeDesign/helixds/commit/b83294d))
-- 2026-08-22 — Fix Text Style fontSize/lineHeight binding in Figma, document the pattern ([`96bc244`](https://github.com/MartaCondeDesign/helixds/commit/96bc244))
-- 2026-08-22 — Bind Text Style fontFamily and fontWeight, fixing the last unlinked typography properties ([`46f48bb`](https://github.com/MartaCondeDesign/helixds/commit/46f48bb))
-- 2026-08-22 — Change fontSize.l to 18px, restore 18px Responsive threshold, bind Text Styles to real variables ([`393bda8`](https://github.com/MartaCondeDesign/helixds/commit/393bda8))
-- 2026-08-22 — Rework fontSize scale (add 6xl), align fontSize/lineHeight coverage, document Figma ordering rule ([`901cb5d`](https://github.com/MartaCondeDesign/helixds/commit/901cb5d))
-- 2026-08-22 — Fix stale primitive spacing/radius CSS vars, add lineHeight and Component collection to Figma ([`a294838`](https://github.com/MartaCondeDesign/helixds/commit/a294838))
-- 2026-08-22 — Restructure spacing/size to percentage scale, move radius to semantic, add responsive typography ([`7ba7814`](https://github.com/MartaCondeDesign/helixds/commit/7ba7814))
-- 2026-08-21 — Update token pipeline, storybook stories, and add token naming CLI tools ([`29ada02`](https://github.com/MartaCondeDesign/helixds/commit/29ada02))
-- 2026-08-21 — Initial commit: Helix DS monorepo ([`efc59f5`](https://github.com/MartaCondeDesign/helixds/commit/efc59f5))
+- 2026-10-14 — Motion: transitions.dev effects on Toast, Menu, Button and the donut Chart (#5) ([`f5df45f`](https://github.com/MartaCondeDesign/helix-ds/commit/f5df45f))
+- 2026-10-12 — Evals: record answer duration and post the eval score on a PR (#1) ([`d9ed415`](https://github.com/MartaCondeDesign/helix-ds/commit/d9ed415))
+- 2026-10-12 — Charts: all-blue palette and draw-in motion; NavItem: tinted current item with a blue bar; one motion family (#2) ([`b266608`](https://github.com/MartaCondeDesign/helix-ds/commit/b266608))
+- 2026-10-12 — a11y.applied in every contract — the accessibility layer each component applies, read from the real code: focus rule and its tokens (or the inner components that draw it), ARIA per part, what a screen reader announces, measured contrast for text AND icons in light and dark, smallest target, reduced motion. Written by pnpm a11y; verify:a11y-contracts fails a contract without it ([`b921459`](https://github.com/MartaCondeDesign/helix-ds/commit/b921459))
+- 2026-10-12 — a11y: contract results written readable (one entry per line, after wcag); pnpm a11y refreshes the package copy of the contracts (dist/contracts) so it never lags behind ([`4e02b9d`](https://github.com/MartaCondeDesign/helix-ds/commit/4e02b9d))
+- 2026-10-11 — verify:stable — NavItem back to beta until its Figma component gets the new current-item colors ([`e08f85f`](https://github.com/MartaCondeDesign/helix-ds/commit/e08f85f))
+- 2026-10-11 — fix(NavItem): current item is a solid pill — fill.primary-interactive-default + text/icon.inverse (the primary Button pair, chosen 2026-10-11): 5.17:1 against the nav in light, 3.45:1 in dark (was 1.09 / 1.72), white text 5.17:1 — WCAG 1.4.1 / 1.4.11 ([`dcaa347`](https://github.com/MartaCondeDesign/helix-ds/commit/dcaa347))
+- 2026-10-11 — a11y: daily history (quality/accessibility-history.json, one entry per day from pnpm a11y) + 'By day' on Data/Accessibility — pick a day, see its score and what changed since the previous test; Proposals/Table reorder — options A, B, C and C+A to try (keyboard + no-drag reorder, WCAG 2.1.1 / 2.5.7) ([`ece62e5`](https://github.com/MartaCondeDesign/helix-ds/commit/ece62e5))
+- 2026-10-11 — fix(Chart): hidden data table no longer stretches the page (visually hidden on a wrapper div — a table ignores height/overflow); missing values read 'No data' instead of 0. a11y CLI: pnpm a11y <Name> and pnpm a11y all <Name> both work ([`9405748`](https://github.com/MartaCondeDesign/helix-ds/commit/9405748))
+- 2026-10-11 — storybook a11y page: pass/fail/n/a/pending counts in their own column ([`79fa87a`](https://github.com/MartaCondeDesign/helix-ds/commit/79fa87a))
+- 2026-10-11 — storybook a11y page: component list spans the whole search field (Menu names itself from a control inside its anchor); score column shows the badge only; 'failing' counts scored checks only ([`6ff6224`](https://github.com/MartaCondeDesign/helix-ds/commit/6ff6224))
+- 2026-10-11 — a11y: each contract carries its own results (a11y.results: score, meetsMinimum, every check, written by pnpm a11y only on change); CLAUDE.md rules 13–15 (fixes use existing tokens chosen by the owner; human review never scored; a11y gate + report on new components); skill updated ([`bcc6681`](https://github.com/MartaCondeDesign/helix-ds/commit/bcc6681))
+- 2026-10-11 — a11y: per-component accessibility score + average feeds Design System Health; Metrics page lists the 6 health signals; Accessibility page: single search-and-pick field, score column; AI visual review on all 33 (prompt corrected for 2.5.3 / ghost false positives) ([`2aa6d35`](https://github.com/MartaCondeDesign/helix-ds/commit/2aa6d35))
+- 2026-10-11 — a11y: pnpm a11y — every accessibility check per component, each runnable alone (pnpm a11y:<check> [Name,…]); Storybook Data/Accessibility page; shared contract rules; Accordion announces group ([`fa5341e`](https://github.com/MartaCondeDesign/helix-ds/commit/fa5341e))
+- 2026-10-11 — figma: audit sizes, typography and the CORRECT variable — figma:expected measures layout + token per property (CSS cascade via CDP, token-chain.ts); audit-component.js checks 8 layout + 9 binding; figma:audit runs over Figma REST (CI weekly, FIGMA_TOKEN secret) and feeds verify:stable ([`5e8f6a8`](https://github.com/MartaCondeDesign/helix-ds/commit/5e8f6a8))
+- 2026-10-11 — a11y: AI visual review (pnpm a11y:visual, advisory) and recorded human screen-reader review (pnpm a11y:review → contract a11y.humanReview); both reported by verify:stable; component skill updated ([`e66f1d6`](https://github.com/MartaCondeDesign/helix-ds/commit/e66f1d6))
+- 2026-10-11 — a11y: screen-reader check — ariaSnapshot per story vs contract role (verify:stable criterion 4, .ai/aria/*.yml); Opened stories so overlays are audited open; Menu listbox gets an accessible name; checks scan body (portals); target size skips covered targets, focus check skips already-open triggers ([`063744b`](https://github.com/MartaCondeDesign/helix-ds/commit/063744b))
+- 2026-10-11 — a11y: focus return after Escape — Tooltip (React + WC) no longer blurs its trigger; play tests assert focus for Modal, SidePanel, Select, MultiSelect, Tooltip; verify:a11y-contracts rule 5 ([`472f67f`](https://github.com/MartaCondeDesign/helix-ds/commit/472f67f))
+- 2026-10-11 — fix(a11y): TopBar and AppShell reflow at 320 px — no component fails a criterion now ([`6d24716`](https://github.com/MartaCondeDesign/helix-ds/commit/6d24716))
+- 2026-10-09 — chore(evals): the no-context level is labelled as the control group, expected to fail ([`ee21d60`](https://github.com/MartaCondeDesign/helix-ds/commit/ee21d60))
+- 2026-10-09 — chore: take the "npm install" level off the ladder; fix the onPress risk label ([`b0febfb`](https://github.com/MartaCondeDesign/helix-ds/commit/b0febfb))
+- 2026-10-09 — fix(storybook): Color page follows the toolbar theme — no switch of its own ([`59b6e42`](https://github.com/MartaCondeDesign/helix-ds/commit/59b6e42))
+- 2026-10-09 — chore: mark every Helix package private — not published ([`a8c8d5a`](https://github.com/MartaCondeDesign/helix-ds/commit/a8c8d5a))
+- 2026-10-09 — chore(evals): register the npm install level as an experiment ([`ba396f7`](https://github.com/MartaCondeDesign/helix-ds/commit/ba396f7))
+- 2026-10-09 — docs(mcp): example cwd uses the helixds folder name ([`d1e57ff`](https://github.com/MartaCondeDesign/helix-ds/commit/d1e57ff))
+- 2026-10-09 — chore: GitHub repo renamed helix-ds → helixds ([`334dc81`](https://github.com/MartaCondeDesign/helix-ds/commit/334dc81))
+- 2026-10-09 — docs: ADRs use the @helixds package names (ADR-023) ([`65737cc`](https://github.com/MartaCondeDesign/helix-ds/commit/65737cc))
+- 2026-10-09 — refactor: AI Readiness uses only Helix's own sources ([`b25fbfa`](https://github.com/MartaCondeDesign/helix-ds/commit/b25fbfa))
+- 2026-10-09 — fix: stories use spacing tokens; no-raw-spacing suggests the t-shirt scale first ([`efd89e2`](https://github.com/MartaCondeDesign/helix-ds/commit/efd89e2))
+- 2026-10-07 — chore: button-basic eval round under @helixds — llms.txt, agents-md, mcp and full repo 5/5, lint loop 4/5, bare 60 ([`8402970`](https://github.com/MartaCondeDesign/helix-ds/commit/8402970))
+- 2026-10-07 — chore: button-basic eval round with @helix/react; add blog drafts, prototypes and ADR-024 ([`0a079c5`](https://github.com/MartaCondeDesign/helix-ds/commit/0a079c5))
+- 2026-10-03 — chore: changelog no longer auto-commits; alphabetical component order; Figma cleanup ([`7318daf`](https://github.com/MartaCondeDesign/helix-ds/commit/7318daf))
+- 2026-10-03 — chore: record agent eval experiments ([`0ca3346`](https://github.com/MartaCondeDesign/helix-ds/commit/0ca3346))
+- 2026-10-03 — Figma: Badge/Input/Textarea border in layout, Avatar photo — re-synced ([`e3a41e8`](https://github.com/MartaCondeDesign/helix-ds/commit/e3a41e8))
+- 2026-10-03 — Avatar sample photos replaced with flat-background Pexels portraits; Figma audit checks the border counts in the auto layout ([`8f81df6`](https://github.com/MartaCondeDesign/helix-ds/commit/8f81df6))
+- 2026-10-03 — Lesson: Figma images via upload_assets ([`8675f66`](https://github.com/MartaCondeDesign/helix-ds/commit/8675f66))
+- 2026-10-03 — Figma: Avatar photo variant — stable ([`be41e0d`](https://github.com/MartaCondeDesign/helix-ds/commit/be41e0d))
+- 2026-10-03 — Avatar sample photos: 6 Pexels portraits served by Storybook (staticDirs) instead of pravatar.cc; Avatar src in Figma ([`a4c2646`](https://github.com/MartaCondeDesign/helix-ds/commit/a4c2646))
+- 2026-10-03 — Figma: Switch re-synced — stable ([`9866e82`](https://github.com/MartaCondeDesign/helix-ds/commit/9866e82))
+- 2026-10-03 — ADR-017 + components-to-figma: Figma icon strokes now follow the rule; Icon sync notes ([`594db75`](https://github.com/MartaCondeDesign/helix-ds/commit/594db75))
+- 2026-10-03 — Figma: Icon library audited — stable ([`968c019`](https://github.com/MartaCondeDesign/helix-ds/commit/968c019))
+- 2026-10-03 — Figma icons follow ADR-017: 24px masters at 1.8, per-size stroke on every icon instance; skill + ADR updated ([`6df4ed8`](https://github.com/MartaCondeDesign/helix-ds/commit/6df4ed8))
+- 2026-10-03 — Stability status refresh ([`fe19d5a`](https://github.com/MartaCondeDesign/helix-ds/commit/fe19d5a))
+- 2026-10-03 — Figma: AppShell updated and audited — stable ([`48fe37a`](https://github.com/MartaCondeDesign/helix-ds/commit/48fe37a))
+- 2026-10-03 — Figma structure note for AppShell ([`fed7988`](https://github.com/MartaCondeDesign/helix-ds/commit/fed7988))
+- 2026-10-03 — Figma: TopBar updated and audited — stable ([`a9a12e6`](https://github.com/MartaCondeDesign/helix-ds/commit/a9a12e6))
+- 2026-10-03 — TopBar/AppShell stories: search Input at size m like the icon buttons (same-row-sizing); Figma states for TopBar ([`689bcb6`](https://github.com/MartaCondeDesign/helix-ds/commit/689bcb6))
+- 2026-10-03 — Figma: SideNav rebuilt and audited — stable ([`049ac07`](https://github.com/MartaCondeDesign/helix-ds/commit/049ac07))
+- 2026-10-03 — Figma states for SideNav ([`d9aae51`](https://github.com/MartaCondeDesign/helix-ds/commit/d9aae51))
+- 2026-10-03 — Figma: Table rebuilt and audited — stable ([`7da265a`](https://github.com/MartaCondeDesign/helix-ds/commit/7da265a))
+- 2026-10-03 — Table header letter-spacing uses the letterSpacing-wide token; Figma states for Table ([`f29e71a`](https://github.com/MartaCondeDesign/helix-ds/commit/f29e71a))
+- 2026-10-03 — Figma: PageHeader rebuilt and audited — stable ([`1b19649`](https://github.com/MartaCondeDesign/helix-ds/commit/1b19649))
+- 2026-10-03 — PageHeader title/description use their text styles (line-height 1.35 / 1.5, no raw letter-spacing); Figma expected colors for PageHeader ([`17a55e4`](https://github.com/MartaCondeDesign/helix-ds/commit/17a55e4))
+- 2026-10-03 — Figma: NavItem icons at 16px; Icon library audit notes ([`82cd60e`](https://github.com/MartaCondeDesign/helix-ds/commit/82cd60e))
+- 2026-10-03 — Figma: Avatar audited — stable ([`ca36946`](https://github.com/MartaCondeDesign/helix-ds/commit/ca36946))
+- 2026-10-03 — Figma states + expected colors for Avatar ([`c2225ed`](https://github.com/MartaCondeDesign/helix-ds/commit/c2225ed))
+- 2026-10-03 — Figma: NavItem rebuilt with every state and audited — stable ([`e021701`](https://github.com/MartaCondeDesign/helix-ds/commit/e021701))
+- 2026-10-03 — Figma states + expected colors for NavItem; property table handles booleans that default to true ([`94221a9`](https://github.com/MartaCondeDesign/helix-ds/commit/94221a9))
+- 2026-10-03 — Card status: stable ([`bd4e6e8`](https://github.com/MartaCondeDesign/helix-ds/commit/bd4e6e8))
+- 2026-10-03 — Figma: Card rebuilt and audited — stable ([`c3a54c5`](https://github.com/MartaCondeDesign/helix-ds/commit/c3a54c5))
+- 2026-10-03 — Card: each part carries its own spacing (24px top on the root) so the header is a show/hide part; Figma expected colors for Card ([`f736b68`](https://github.com/MartaCondeDesign/helix-ds/commit/f736b68))
+- 2026-10-03 — Figma: Switch rebuilt with every state and audited — stable ([`abd321b`](https://github.com/MartaCondeDesign/helix-ds/commit/abd321b))
+- 2026-10-03 — Switch label/description use the Body / s / Regular text style; Figma states + expected colors for Switch; property table sizes cells with booleans on ([`a4e1cb6`](https://github.com/MartaCondeDesign/helix-ds/commit/a4e1cb6))
+- 2026-10-03 — Figma: Select, Checkbox and RadioGroup rebuilt with every state and audited — stable ([`50d531b`](https://github.com/MartaCondeDesign/helix-ds/commit/50d531b))
+- 2026-10-03 — Checkbox indeterminate hover border; Figma states + expected-color specs for Select, Checkbox, RadioGroup ([`c620576`](https://github.com/MartaCondeDesign/helix-ds/commit/c620576))
+- 2026-10-03 — Figma: Button and IconButton rebuilt with every state and audited — stable ([`b1103bd`](https://github.com/MartaCondeDesign/helix-ds/commit/b1103bd))
+- 2026-10-03 — Figma harness: Button/IconButton expected-color specs; hidden strokes count as borders in the audit ([`683b0d8`](https://github.com/MartaCondeDesign/helix-ds/commit/683b0d8))
+- 2026-10-02 — Figma: Chip rebuilt with BOOLEAN dismissible (100 → 50 variants), ChipGroup on it — audited ([`a579666`](https://github.com/MartaCondeDesign/helix-ds/commit/a579666))
+- 2026-10-02 — Figma: Chip, ChipGroup, Badge, Input, Textarea rebuilt and audited — stable ([`3b10be4`](https://github.com/MartaCondeDesign/helix-ds/commit/3b10be4))
+- 2026-10-02 — Figma harness: fallback-color check, per-state stories in the extractor, plugin traps documented ([`dd0dd6b`](https://github.com/MartaCondeDesign/helix-ds/commit/dd0dd6b))
+- 2026-10-02 — Border always: states change border color only, never width ([`413bcab`](https://github.com/MartaCondeDesign/helix-ds/commit/413bcab))
+- 2026-10-02 — Badge: 6px/10px side padding from scale tokens (4+2, 8+2) via badge-content ([`2506b5c`](https://github.com/MartaCondeDesign/helix-ds/commit/2506b5c))
+- 2026-10-02 — Figma harness: audit gate, figma-only props in contracts, border-always rule ([`337683d`](https://github.com/MartaCondeDesign/helix-ds/commit/337683d))
+- 2026-10-02 — Component colors follow the semantic layer in dark mode too ([`f7fa755`](https://github.com/MartaCondeDesign/helix-ds/commit/f7fa755))
+- 2026-10-02 — Chip: no checked state; ChipGroup: static row; one form label everywhere ([`f0c10bd`](https://github.com/MartaCondeDesign/helix-ds/commit/f0c10bd))
+- 2026-10-02 — Dark-mode inheritance for component tokens; chip gap on scale; Figma harness (WIP) ([`1372fa8`](https://github.com/MartaCondeDesign/helix-ds/commit/1372fa8))
+- 2026-10-02 — Figma: resync 15 out-of-date components — 20 stable, none drifting ([`f6336f3`](https://github.com/MartaCondeDesign/helix-ds/commit/f6336f3))
+- 2026-10-02 — Checkbox: indeterminate fills like checked; disabled text dims ([`3679950`](https://github.com/MartaCondeDesign/helix-ds/commit/3679950))
+- 2026-10-01 — Figma: Chip resynced, ChipGroup built — both stable ([`c26f944`](https://github.com/MartaCondeDesign/helix-ds/commit/c26f944))
+- 2026-10-01 — Status: three-state Figma column — aligned, out of date, missing ([`ef66786`](https://github.com/MartaCondeDesign/helix-ds/commit/ef66786))
+- 2026-10-01 — Menu: no gray highlight on pointer open; hide className control ([`b12f8a3`](https://github.com/MartaCondeDesign/helix-ds/commit/b12f8a3))
+- 2026-10-01 — Chip dismiss spacing; story controls; hide keyboard stories ([`01d52af`](https://github.com/MartaCondeDesign/helix-ds/commit/01d52af))
+- 2026-10-01 — Menu always opens below; trim MultiSelect stories ([`92ee443`](https://github.com/MartaCondeDesign/helix-ds/commit/92ee443))
+- 2026-10-01 — StatCard delta badge xs on the label row; 4px search-to-Clear gap ([`5bad413`](https://github.com/MartaCondeDesign/helix-ds/commit/5bad413))
+- 2026-10-01 — Patterns: real Chips for filters, aligned status badges, StatCard delta as a Badge ([`ac6f41f`](https://github.com/MartaCondeDesign/helix-ds/commit/ac6f41f))
+- 2026-09-29 — Toast harder to misuse; document the mistakes real eval runs surfaced ([`577acb1`](https://github.com/MartaCondeDesign/helix-ds/commit/577acb1))
+- 2026-09-29 — eval:run fails on a broken reference; fix toast-basic criterion ([`ed942fc`](https://github.com/MartaCondeDesign/helix-ds/commit/ed942fc))
+- 2026-09-29 — Evals: fix criteria that failed correct code; catch Sonner-style toast calls ([`fac6432`](https://github.com/MartaCondeDesign/helix-ds/commit/fac6432))
+- 2026-09-29 — 18px icons at 1.5px stroke; FAB actions reachable with Tab ([`bb86b06`](https://github.com/MartaCondeDesign/helix-ds/commit/bb86b06))
+- 2026-09-29 — AI docs: rewrite .ai/README and llms.txt, fix AGENTS.md, auto-generate component lists ([`503520b`](https://github.com/MartaCondeDesign/helix-ds/commit/503520b))
+- 2026-09-29 — Toast: keyboard focus stops auto-dismiss and spreads the stack (WCAG 2.2.1) ([`a28a11b`](https://github.com/MartaCondeDesign/helix-ds/commit/a28a11b))
+- 2026-09-29 — Pages/Form: brand panel colors from tokens, small text passes AA ([`4237b46`](https://github.com/MartaCondeDesign/helix-ds/commit/4237b46))
+- 2026-09-29 — Table drag-reorder: no text selection, no hover flash while dragging ([`756e967`](https://github.com/MartaCondeDesign/helix-ds/commit/756e967))
+- 2026-09-29 — helix MCP over HTTP for claude.ai custom connectors, with a Render blueprint ([`a9ca3ca`](https://github.com/MartaCondeDesign/helix-ds/commit/a9ca3ca))
+- 2026-09-29 — Menu: 150px minimum width for word options; SideNav: no divider ([`a11fea3`](https://github.com/MartaCondeDesign/helix-ds/commit/a11fea3))
+- 2026-09-29 — AppShell one screen tall, Button ghost hover, Select minimum width ([`3e58059`](https://github.com/MartaCondeDesign/helix-ds/commit/3e58059))
+- 2026-09-29 — Recompute component status: 19 stable, 11 beta, 0 draft ([`c011254`](https://github.com/MartaCondeDesign/helix-ds/commit/c011254))
+- 2026-09-29 — Keyboard play tests for every component, plus the bugs they surfaced ([`e8b40f1`](https://github.com/MartaCondeDesign/helix-ds/commit/e8b40f1))
+- 2026-09-29 — Dark-mode contrast, status icon colors, 2px spacing, dashboard polish ([`9381df2`](https://github.com/MartaCondeDesign/helix-ds/commit/9381df2))
+- 2026-09-29 — verify:stable: capture the test-runner's JSON report from stdout ([`db76318`](https://github.com/MartaCondeDesign/helix-ds/commit/db76318))
+- 2026-09-24 — Status page: one-word criterion headers, explanation in a native tooltip ([`db2f60e`](https://github.com/MartaCondeDesign/helix-ds/commit/db2f60e))
+- 2026-09-24 — Compute component status from 8 automatic criteria + Figma (ADR-018) ([`2ec4638`](https://github.com/MartaCondeDesign/helix-ds/commit/2ec4638))
+- 2026-09-24 — AvatarGroup hover: subtler lift (2px instead of 4px), scale stays 2% ([`c41ef14`](https://github.com/MartaCondeDesign/helix-ds/commit/c41ef14))
+- 2026-09-24 — AvatarGroup hover: respect reduced motion, mark lift/scale scale as in use ([`b1ebfe2`](https://github.com/MartaCondeDesign/helix-ds/commit/b1ebfe2))
+- 2026-09-24 — Resolve the 7 untokenized component values and wire Modal's overlay token ([`5319e75`](https://github.com/MartaCondeDesign/helix-ds/commit/5319e75))
+- 2026-09-24 — Select: enforce required natively — empty required Select no longer submits ([`9844489`](https://github.com/MartaCondeDesign/helix-ds/commit/9844489))
+- 2026-09-24 — Fill the 4 template evals, fix stale docs, remove stray text from prop-map ([`d3c320d`](https://github.com/MartaCondeDesign/helix-ds/commit/d3c320d))
+- 2026-09-24 — Fix packages/tokens typecheck: add missing tsconfig.json ([`26220d3`](https://github.com/MartaCondeDesign/helix-ds/commit/26220d3))
+- 2026-08-25 — Auto-commit the regenerated changelog after every commit ([`e2395a6`](https://github.com/MartaCondeDesign/helix-ds/commit/e2395a6))
+- 2026-08-25 — Rewrite README as a visual, AI-ready entry point ([`229d666`](https://github.com/MartaCondeDesign/helix-ds/commit/229d666))
+- 2026-08-25 — Document the ADRs-never-in-Storybook rule in CLAUDE.md ([`75f3aa1`](https://github.com/MartaCondeDesign/helix-ds/commit/75f3aa1))
+- 2026-08-25 — Fix Figma-link spacing on Docs pages; drop the dash and arrow ([`8a634ab`](https://github.com/MartaCondeDesign/helix-ds/commit/8a634ab))
+- 2026-08-24 — Fix Figma-link spacing on component Docs pages to 8px ([`4ff0cbe`](https://github.com/MartaCondeDesign/helix-ds/commit/4ff0cbe))
+- 2026-08-24 — Tighten StoryHeader's title-to-description gap to 8px ([`5318d9b`](https://github.com/MartaCondeDesign/helix-ds/commit/5318d9b))
+- 2026-08-24 — Finish Figma for all 19 components; link every story to its Figma node ([`54c8e95`](https://github.com/MartaCondeDesign/helix-ds/commit/54c8e95))
+- 2026-08-24 — Dark-mode coverage, elevation policy ADR, and a11y contract fill-ins ([`cfb9179`](https://github.com/MartaCondeDesign/helix-ds/commit/cfb9179))
+- 2026-08-24 — Fix broken fill-primary token refs; Dashboard/Card story polish ([`04c3b48`](https://github.com/MartaCondeDesign/helix-ds/commit/04c3b48))
+- 2026-08-24 — Icon per-size stroke scaling; Avatar shows a single initial ([`cd7c669`](https://github.com/MartaCondeDesign/helix-ds/commit/cd7c669))
+- 2026-08-24 — Move PageHeader from components/ to layout/ ([`5799dbe`](https://github.com/MartaCondeDesign/helix-ds/commit/5799dbe))
+- 2026-08-24 — Fold StatCard into a Card composition pattern, not a component ([`c8ba4f1`](https://github.com/MartaCondeDesign/helix-ds/commit/c8ba4f1))
+- 2026-08-23 — Replace text codes with an emoji flag on Current Value: ✅/🚩/🆕 ([`1d0f701`](https://github.com/MartaCondeDesign/helix-ds/commit/1d0f701))
+- 2026-08-23 — Split size variant into its own column, sort variants logically ([`b383fb3`](https://github.com/MartaCondeDesign/helix-ds/commit/b383fb3))
+- 2026-08-23 — Split Proposed Token into name + value columns, propose new names for gaps ([`4cfda1f`](https://github.com/MartaCondeDesign/helix-ds/commit/4cfda1f))
+- 2026-08-23 — Unify Badge/Chip height tokens to the nested size-variant pattern ([`3bc216a`](https://github.com/MartaCondeDesign/helix-ds/commit/3bc216a))
+- 2026-08-23 — Reorganize token-exceptions doc as one ASCII table grouped by token type ([`c2c0bc3`](https://github.com/MartaCondeDesign/helix-ds/commit/c2c0bc3))
+- 2026-08-22 — Make the Tokens addon reusable outside Helix via parameters.helixTokensConfig ([`6566be8`](https://github.com/MartaCondeDesign/helix-ds/commit/6566be8))
+- 2026-08-22 — Fix gap dimension-line positioning, width-typed sizing, and a row-key collision bug ([`c7d02f7`](https://github.com/MartaCondeDesign/helix-ds/commit/c7d02f7))
+- 2026-08-22 — Document axis, flush radius outline, and state badges in CONTRACT.md ([`504048e`](https://github.com/MartaCondeDesign/helix-ds/commit/504048e))
+- 2026-08-22 — Tokens panel: explicit spacing axis, flush radius outline, state badges, fix variant filtering ([`c253a6e`](https://github.com/MartaCondeDesign/helix-ds/commit/c253a6e))
+- 2026-08-22 — Tokens panel: per-category live highlight, correct part targeting, Checkbox/RadioGroup/Switch docs ([`642d3ee`](https://github.com/MartaCondeDesign/helix-ds/commit/642d3ee))
+- 2026-08-22 — Flatten semantic.size.control.* to semantic.size.* (matches Figma's existing flat naming) ([`1f05ea8`](https://github.com/MartaCondeDesign/helix-ds/commit/1f05ea8))
+- 2026-08-22 — Restructure Foundation stories around the 4-collection Figma grouping, add Getting Started + Decisions pages ([`5b050c2`](https://github.com/MartaCondeDesign/helix-ds/commit/5b050c2))
+- 2026-08-22 — Split Tokens addon into manager/preview entries, highlight live component on hover ([`166c3ae`](https://github.com/MartaCondeDesign/helix-ds/commit/166c3ae))
+- 2026-08-22 — Fix StoryHeader typography to match the actual rendered Badge docs page ([`18b39e8`](https://github.com/MartaCondeDesign/helix-ds/commit/18b39e8))
+- 2026-08-22 — Fold Motion into Foundation/Primitives + Foundation/Semantic ([`98ee8de`](https://github.com/MartaCondeDesign/helix-ds/commit/98ee8de))
+- 2026-08-22 — Restructure Foundation stories to mirror Figma's 4-collection grouping ([`3bedc6c`](https://github.com/MartaCondeDesign/helix-ds/commit/3bedc6c))
+- 2026-08-22 — Broaden the Storybook-sync rule to every token category, not just color ([`1f464ac`](https://github.com/MartaCondeDesign/helix-ds/commit/1f464ac))
+- 2026-08-22 — Require $description on semantic tokens, forbid it on primitive/component ([`2c53d80`](https://github.com/MartaCondeDesign/helix-ds/commit/2c53d80))
+- 2026-08-22 — Fix components-to-figma.md: bind lineHeight alongside fontSize ([`9b5bfbd`](https://github.com/MartaCondeDesign/helix-ds/commit/9b5bfbd))
+- 2026-08-22 — Document the Responsive swap-picker display limitation ([`549777a`](https://github.com/MartaCondeDesign/helix-ds/commit/549777a))
+- 2026-08-22 — Simplify lineHeight to a pure t-shirt-scale value, no mobile variant ([`54c5c86`](https://github.com/MartaCondeDesign/helix-ds/commit/54c5c86))
+- 2026-08-22 — Collapse Semantic back to one lineHeight listing ([`db7dd45`](https://github.com/MartaCondeDesign/helix-ds/commit/db7dd45))
+- 2026-08-22 — Give Responsive.lineHeight's mobile mode a proper alias chain ([`5198a73`](https://github.com/MartaCondeDesign/helix-ds/commit/5198a73))
+- 2026-08-22 — Restore alias discipline for Figma lineHeight variables ([`b83294d`](https://github.com/MartaCondeDesign/helix-ds/commit/b83294d))
+- 2026-08-22 — Fix Text Style fontSize/lineHeight binding in Figma, document the pattern ([`96bc244`](https://github.com/MartaCondeDesign/helix-ds/commit/96bc244))
+- 2026-08-22 — Bind Text Style fontFamily and fontWeight, fixing the last unlinked typography properties ([`46f48bb`](https://github.com/MartaCondeDesign/helix-ds/commit/46f48bb))
+- 2026-08-22 — Change fontSize.l to 18px, restore 18px Responsive threshold, bind Text Styles to real variables ([`393bda8`](https://github.com/MartaCondeDesign/helix-ds/commit/393bda8))
+- 2026-08-22 — Rework fontSize scale (add 6xl), align fontSize/lineHeight coverage, document Figma ordering rule ([`901cb5d`](https://github.com/MartaCondeDesign/helix-ds/commit/901cb5d))
+- 2026-08-22 — Fix stale primitive spacing/radius CSS vars, add lineHeight and Component collection to Figma ([`a294838`](https://github.com/MartaCondeDesign/helix-ds/commit/a294838))
+- 2026-08-22 — Restructure spacing/size to percentage scale, move radius to semantic, add responsive typography ([`7ba7814`](https://github.com/MartaCondeDesign/helix-ds/commit/7ba7814))
+- 2026-08-21 — Update token pipeline, storybook stories, and add token naming CLI tools ([`29ada02`](https://github.com/MartaCondeDesign/helix-ds/commit/29ada02))
+- 2026-08-21 — Initial commit: Helix DS monorepo ([`efc59f5`](https://github.com/MartaCondeDesign/helix-ds/commit/efc59f5))

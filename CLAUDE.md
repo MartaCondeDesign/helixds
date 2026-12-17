@@ -304,6 +304,9 @@ pnpm eval:speed             record those builds (TTFW, agent time, reads, writes
                             It keeps every build in folders named after Helix, and the timeline keeps the blocks recorded
                             on other machines. Components created in one turn get only their own files' writing time
                             (`batch`, ≈ in the table) and no TTFW
+                            Each build also gets `steps`: the time after the first write split by process (contract and
+                            tokens, component, stories, documentation, checks and fixes; in Figma: design, documentation,
+                            review), shown in the Dashboard's Time per process table. `pnpm test:timeline` tests it
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
                             helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
