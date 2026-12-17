@@ -99,13 +99,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Keyboard-only safety nets for forms (a11y:flows) + Button keeps focus while loading (#72) ([#72](https://github.com/MartaCondeDesign/helixds/pull/72))
-  - Keyboard-only safety nets for forms: a11y:flows, planted-barrier tests, Button keeps focus while loading
-  - IconButton contract: record aria-disabled on loading (pnpm a11y)
-  - Field errors stop announcing all at once; RadioGroup links its error on each radio
-  - CheckboxGroup links its error on each option; a11y:flows fails on a group-only message
-  - Refresh Storybook prop order and figma-map for Checkbox's aria-describedby
-  - CheckboxGroup: pass aria-describedby only when there is an error (exactOptionalPropertyTypes)
+- 2026-12-17 — DateRangePicker arrow after the start date, dot under today (#74) ([#74](https://github.com/MartaCondeDesign/helixds/pull/74))
+  - DateRangePicker: arrow right after the start date; Calendar: dot under today
+  - Calendar: the focus ring of a selected day is no longer cut by the next days
+- 2026-12-17 — Keyboard-only safety nets for forms (a11y:flows) + Button keeps focus while loading (#72) ([`9d941c7`](https://github.com/MartaCondeDesign/helixds/commit/9d941c7))
 - 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helixds/commit/88d13d5))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
   - AI Speed: big Estimated time per component card, green/red change badge on every step
