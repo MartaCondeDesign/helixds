@@ -3,9 +3,8 @@ import { cn } from '../../lib/utils';
 import { iconStrokeForSize } from '../Icon/iconStroke';
 import type { SpinnerProps } from './Spinner.types';
 
-/** The 8 rays of Helix's loading spinner, on Icon's 24×24 grid. */
-const SPINNER_PATH =
-  'M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83';
+/** Helix's loading spinner: a three-quarter arc of a 9px-radius circle, on Icon's 24×24 grid (owner's choice 2026-12-17). */
+const SPINNER_PATH = 'M12 3a9 9 0 1 0 9 9';
 
 /**
  * One loading drawing for every component (Button, IconButton, Input…). Its line width follows the icon
