@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Spinner: a circular three-quarter arc (#80) ([#80](https://github.com/MartaCondeDesign/helixds/pull/80))
+- 2026-12-17 — AI Speed charts: series names without "(min)" (#82) ([#82](https://github.com/MartaCondeDesign/helixds/pull/82))
+  - AI Speed charts: series names without "(min)"
+- 2026-12-17 — Spinner: a circular three-quarter arc (#80) ([`527280c`](https://github.com/MartaCondeDesign/helixds/commit/527280c))
   - Spinner: a circular three-quarter arc in place of the 8 rays
   - Record the Figma sync of the arc Spinner
 - 2026-12-17 — Tokens panel reads each component's contract (#79) ([`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59))
