@@ -34,6 +34,8 @@
     "a11y:screen-reader": "tsx scripts/a11y.ts screen-reader",
     "a11y:ai-visual": "tsx scripts/a11y.ts ai-visual",
     "a11y:human": "tsx scripts/a11y.ts human",
+    "a11y:flows": "tsx scripts/a11y-flows.ts",
+    "test:a11y-flows": "tsx --test scripts/a11y-flows.test.ts",
     "a11y:visual": "tsx scripts/a11y-visual-review.ts",
     "a11y:review": "tsx scripts/a11y-human-review.ts",
     "verify:dtcg": "tsx scripts/verify-dtcg.ts",
