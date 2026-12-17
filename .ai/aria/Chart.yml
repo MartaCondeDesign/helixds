@@ -28,7 +28,7 @@
 
 # Bar
 - img "Revenue by month. May was the strongest month."
-- group "Revenue by month — show or hide series":
+- 'group "Revenue by month: show or hide series"':
   - button "2025" [pressed]
   - button "2026" [pressed]
 - table "Revenue by month":
@@ -86,7 +86,7 @@
 
 # Donut
 - img "Traffic by source. Search brings in about half of all visits."
-- group "Traffic by source — show or hide series":
+- 'group "Traffic by source: show or hide series"':
   - button "Search" [pressed]
   - button "Direct" [pressed]
   - button "Social" [pressed]
@@ -109,7 +109,7 @@
 
 # Legend Toggle
 - img "Revenue by month. May was the strongest month."
-- group "Revenue by month — show or hide series":
+- 'group "Revenue by month: show or hide series"':
   - button "2025" [pressed]
   - button "2026" [pressed]
 - table "Revenue by month":
@@ -192,7 +192,7 @@
 
 # Stacked Bar
 - img "Tickets by priority. Low-priority tickets make up most of the volume."
-- group "Tickets by priority — show or hide series":
+- 'group "Tickets by priority: show or hide series"':
   - button "High" [pressed]
   - button "Medium" [pressed]
   - button "Low" [pressed]

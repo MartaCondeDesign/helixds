@@ -197,7 +197,8 @@
             "false"
           ],
           "aria-controls": [
-            "(id)"
+            "(id)",
+            "helix-tabs-_r_a_-panel"
           ]
         },
         "tabs-indicator": {
@@ -210,7 +211,8 @@
             "tabpanel"
           ],
           "aria-labelledby": [
-            "(id)"
+            "(id)",
+            "helix-tabs-_r_a_-tab-settings"
           ]
         }
       },

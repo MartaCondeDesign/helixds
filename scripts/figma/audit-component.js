@@ -125,6 +125,7 @@ for (const variant of VARIANTS) {
 const strokeByLayer = {};
 for (const variant of VARIANTS) {
   const visit = n => {
+    if (n.type === 'VECTOR') return; // a drawn line (Spinner's rays), not a border: its weight follows the icon stroke rule per size
     const key = n === variant ? '(root)' : n.name;
     // a hidden stroke still counts as a border: code's transparent border keeps the size (border-always.md)
     const has = Array.isArray(n.strokes) && n.strokes.length > 0;

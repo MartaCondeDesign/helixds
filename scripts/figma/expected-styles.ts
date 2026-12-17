@@ -266,6 +266,15 @@ export const SPECS: Record<string, Spec> = {
     parts: { 'page-header-title': { part: 'page-header-title', text: true }, 'page-header-description': { part: 'page-header-description', text: true } },
     target: 'page-header-root',
   },
+  Spinner: {
+    story: 'components-spinner--sizes',
+    axes: { size: ['12', '14', '16', '18', '20', '24', '28', '32', '36', '40'] },
+    states: ['default'],
+    args: () => ({}),
+    parts: { '(root)': { part: 'spinner' }, 'spinner-vector': { part: 'spinner', text: true, svg: true } },
+    target: 'spinner',
+    scope: v => `div:has(> [data-helix-part="spinner"][data-size="${v.size}"])`,
+  },
   Badge: {
     story: 'components-badge--all-variants',
     axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['s'] },

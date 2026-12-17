@@ -13,7 +13,7 @@
 # Invalid
 - text: Skills
 - combobox "Skills" [invalid]: Choose skills…
-- alert: Choose at least one skill.
+- text: Choose at least one skill.
 
 # Keyboard Navigation
 - text: Skills

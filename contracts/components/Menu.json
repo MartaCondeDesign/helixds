@@ -135,7 +135,7 @@
         }
       },
       "targetSize": {
-        "menu-item": "smallest 136×31 px"
+        "menu-item": "smallest 137×31 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

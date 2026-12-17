@@ -35,6 +35,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
+- 2026-12-17 — Add Spinner component and use it in Button, IconButton and Input (latest commit)
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -99,7 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([#75](https://github.com/MartaCondeDesign/helixds/pull/75))
+- 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
   - Figma build: find the icons page by its real name (✨ Icons)
   - Figma tables follow Button's layout; skills find the ✨ Icons page
 - 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([`3e101c8`](https://github.com/MartaCondeDesign/helixds/commit/3e101c8))

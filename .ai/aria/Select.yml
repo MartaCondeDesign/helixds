@@ -16,7 +16,7 @@
 # Invalid
 - text: Role
 - combobox "Role" [invalid]: Choose a role…
-- alert: Please select a role to continue.
+- text: Please select a role to continue.
 
 # Keyboard Navigation
 - text: Role

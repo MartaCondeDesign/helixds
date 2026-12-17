@@ -154,6 +154,21 @@ const built = await (async () => {
     if (n.kind === 'icon') {
       const name = n.icon?.name?.replace(/^Icon/, '');
       const main = name && iconByName.get(name);
+      if (!main && n.icon?.svg) { // a drawing of its own, not a Tabler icon (Spinner's rays): its paths, stroked like an icon
+        const size = n.icon.size || 16;
+        const art = figma.createNodeFromSvg(n.icon.svg);
+        art.name = n.layer; art.fills = []; art.resize(size, size);
+        const color = p.text && varFor(p.text, THEME);
+        for (const vec of art.findAll(k => k.type === 'VECTOR')) {
+          vec.name = 'vector';
+          if (color) vec.strokes = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgbOf(color, comp) }, 'color', color)];
+          vec.strokeWeight = BUILD.iconStroke[size] ?? 1.5;
+          vec.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+        }
+        if (p.text && !color) todo.push(`${where}: no Theme variable for ${p.text}`);
+        if (p.opacity != null) art.opacity = p.opacity;
+        return art;
+      }
       if (!main) {
         todo.push(`${where}: icon ${n.icon?.name ?? '?'} is not on the Icons page — a placeholder frame stands in (icons-to-figma)`);
         const f = figma.createFrame(); f.name = n.layer; f.fills = []; f.resize(n.icon?.size || 16, n.icon?.size || 16); return f;

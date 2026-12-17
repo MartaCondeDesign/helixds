@@ -43,8 +43,7 @@
   - checkbox "Mentions" [invalid]
   - text: Mentions When someone @-mentions you
   - checkbox "Weekly digest" [invalid]
-  - text: Weekly digest A summary of activity every Monday
-  - alert: Choose at least one topic.
+  - text: Weekly digest A summary of activity every Monday Choose at least one topic.
 
 # Keyboard Toggle
 - group "Notify me about":

@@ -12,7 +12,7 @@
 - dialog "Project settings":
   - heading "Project settings" [level=2]
   - button "Close"
-  - text: Modal content goes here — centered on screen, with a backdrop and focus trapped inside until dismissed.
+  - text: "Modal content goes here: centered on screen, with a backdrop and focus trapped inside until dismissed."
   - button "Save"
 
 # With Footer Actions

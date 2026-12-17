@@ -157,6 +157,14 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     async setCurrentPageAsync(p: N) { current = p; p._loaded = true; },
     createPage() { const p = new N('PAGE'); root.appendChild(p); return p; },
     createFrame() { const f = new N('FRAME'); current.appendChild(f); f.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]; return f; },
+    // like Figma: a frame sized from the svg's width/height, one VECTOR per path
+    createNodeFromSvg(svg: string) {
+      const f = new N('FRAME'); current.appendChild(f);
+      const w = Number(/width="([\d.]+)"/.exec(svg)?.[1] ?? 24), h = Number(/height="([\d.]+)"/.exec(svg)?.[1] ?? 24);
+      f.resize(w, h);
+      for (const _ of svg.match(/<path /g) ?? []) { const v = new N('VECTOR'); v.name = 'Vector'; f.appendChild(v); }
+      return f;
+    },
     createAutoLayout(dir: string, o?: Any) { const f = autoLayout(dir, o); current.appendChild(f); return f; },
     createComponent() { const c = new Comp(); current.appendChild(c); return c; },
     createText() { const t = new Text(); current.appendChild(t); return t; },

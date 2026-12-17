@@ -46,6 +46,15 @@
       "icon",
       "iconEnd"
     ],
+    "Calendar": [
+      "range",
+      "label",
+      "value",
+      "defaultValue",
+      "onChange",
+      "min",
+      "max"
+    ],
     "Card": [
       "padding",
       "children",
@@ -117,6 +126,41 @@
       "placeholder",
       "defaultValue",
       "onChange",
+      "description",
+      "errorMessage",
+      "required",
+      "id",
+      "name"
+    ],
+    "DatePicker": [
+      "invalid",
+      "disabled",
+      "fullWidth",
+      "hideLabel",
+      "label",
+      "value",
+      "defaultValue",
+      "onChange",
+      "min",
+      "max",
+      "placeholder",
+      "description",
+      "errorMessage",
+      "required",
+      "id",
+      "name"
+    ],
+    "DateRangePicker": [
+      "invalid",
+      "disabled",
+      "fullWidth",
+      "hideLabel",
+      "label",
+      "value",
+      "defaultValue",
+      "onChange",
+      "min",
+      "max",
       "description",
       "errorMessage",
       "required",
@@ -286,6 +330,10 @@
       "onDismiss",
       "showCloseButton",
       "closeOnBackdropClick"
+    ],
+    "Spinner": [
+      "size",
+      "label"
     ],
     "Switch": [
       "size",

@@ -85,6 +85,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `Select` | core | Lets users choose a single value from a predefined list. |
 | `SideNav` | layout | The persistent vertical navigation rail of an app shell — brand mark, primary nav entries, and a footer slot for the current user. |
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
+| `Spinner` | core | Shows that something is loading or an action is in progress, as a small turning symbol inside a control or on its own. |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
 | `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
