@@ -234,8 +234,9 @@ function TimelineView() {
     const doc = frame.current?.contentDocument;
     if (!doc) return;
     const style = doc.createElement('style');
-    // Storybook's own font (read from this page, so it follows the theme) and no second set of controls.
-    style.textContent = `:root{--timeline-font:${getComputedStyle(document.body).fontFamily}}.controls{display:none}`;
+    // Storybook's own font (read from this page, so it follows the theme), no second set of controls, and no page
+    // padding of its own, so the report lines up with the title and the controls above it (owner 2026-12-16).
+    style.textContent = `:root{--timeline-font:${getComputedStyle(document.body).fontFamily}}.controls{display:none}body{padding:0 !important}`;
     doc.head.appendChild(style);
     apply();
   };
@@ -246,7 +247,8 @@ function TimelineView() {
         title="AI Speed Timeline"
         description="Where each build's time went, call by call, in the style of Nathan Curtis's spec-first authoring timings: what the agent read before its first write (AI Speed), every write, check and Figma call. One block per build: a component built in code and then in Figma shows once per build. Each kind of read has its own color and shape, a passed check is a green pill and a failed one red. Hover a marker for the file or command. Refresh with pnpm eval:speed."
       />
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 'var(--helix-spacing-m)' }}>
+      {/* The three controls on one line (owner 2026-12-16) */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', alignItems: 'end', gap: 'var(--helix-spacing-m)' }}>
         <Select label="Zoom" value={zoom} onChange={setZoom} options={ZOOMS.map(z => ({ value: z, label: `${z} px per minute` }))} />
         <Select label="Minutes per row" value={rowMin} onChange={setRowMin} options={ROWS.map(m => ({ value: m, label: `${m} min` }))} />
         <Select label="Component" value={component} onChange={setComponent} options={[{ value: '', label: 'All components' }, ...components.map(n => ({ value: n, label: n }))]} />
