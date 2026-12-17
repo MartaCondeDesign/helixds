@@ -185,7 +185,7 @@ export function plan(name: string) {
       if (l.text) paint.text = tokenFor(l.text, d.text, n.kind === 'icon' ? ['icon-', 'text-'] : ['text-'], words, where, n.vars?.text) ?? undefined;
       if (l.opacity != null) paint.opacity = l.opacity;
       n.paint = paint;
-      if (n.kind === 'icon' && !n.icon?.name) problems.push(`${n.layer}: its svg isn't a Tabler icon (a spinner): no icon to place — a placeholder frame stands in`);
+      if (n.kind === 'icon' && !n.icon?.name && !n.icon?.svg) problems.push(`${n.layer}: its svg isn't a Tabler icon (a spinner): no icon to place — a placeholder frame stands in`);
       // Figma has no FILL child in a HUG parent: it hugs too — or, when its own children need its width to spread
       // (Calendar's header: button, title, button), it's drawn at the width code gives it
       if (parent) {
@@ -201,6 +201,9 @@ export function plan(name: string) {
     })(tree, null);
     // the root has no parent to fill: fullWidth is drawn at 600px (form-field width rule); otherwise it hugs
     if (tree.sizing.h === 'FILL') { tree.sizing.h = 'FIXED'; tree.fixedWidth = 600; }
+    // a component that is a drawing (Spinner): a fixed square the size of its <svg>, like code's width/height
+    const art = tree.children.length === 1 && tree.children[0]!.kind === 'icon' && tree.children[0]!.icon?.svg ? tree.children[0]! : null;
+    if (art) { tree.sizing = { h: 'FIXED', v: 'FIXED' }; tree.bind = { ...(tree.bind ?? {}), width: { value: art.icon!.size, figma: null, token: null }, height: { value: art.icon!.size, figma: null, token: null } }; }
     if (tree.sizing.v === 'FILL') tree.sizing.v = 'HUG';
     variants.push({ name: vname, props, ring: props.state === 'focus', tree });
   }

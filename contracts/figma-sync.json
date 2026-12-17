@@ -181,14 +181,17 @@
       "figmaNodeId": "30:2",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-10-20",
-      "notes": "16 stale xs/xl size variants (across variant x disabled) removed 2026-08-23 — Figma now matches ButtonSize = 's'|'m'|'l' exactly. Fill/text/border/radius/height/padding-x verified via get_variable_defs against component.button.*. Label typography retrofitted 2026-08-24 to use real Figma text styles instead of loose fontSize/lineHeight bindings: \"Caption / Semibold\" for s/m, \"Body / m / Semibold\" for l (that style didn't exist in Figma until this session — created it, see the file-level typographyGap note). Not verifiable from Figma: component.button.icon.* (no icon instances in the symbols) and border.focus (no focus-state variant). Checked 2026-08-24: already a proper COMPONENT_SET with correct button-label anatomy naming from an earlier session — no restructuring needed, unlike the 10 components above. PHASE 4 2026-08-24: added TEXT property 'label' wired to button-label (24/24 variants). Still missing (needs new anatomy first, not just a property): BOOLEAN loading/icon/iconEnd, BOOLEAN fullWidth — no spinner or icon-slot layers exist yet to wire visibility to.REBUILT FROM SCRATCH 2026-08-24 (twice — first attempt tried to add button-icon/button-icon-end/button-spinner anatomy by extracting children from the existing COMPONENT_SET onto the page then calling combineAsVariants AGAIN, which corrupted it into the same 'Component set for node has existing errors' state as Chip's first failure, even though .name was never touched this time — see combineAsVariantsCorruptionRule below for the real root cause). Deleted and rebuilt clean in one pass: 24 variants (variant x size x disabled), with button-spinner/button-icon/button-icon-end as real hidden-by-default anatomy layers (Reload icon as the spinner stand-in, Plus for icon slots). Properties in Storybook order: label (TEXT), loading (BOOLEAN), icon (BOOLEAN), iconEnd (BOOLEAN), then variant/size/disabled (VARIANT). fullWidth still not represented — no meaningful single-component way to demo 100%-of-container width without a container context. RESYNCED 2026-10-02: secondary fill -> fill/page; l padding 16px (spacing/100, was 20); button-label is now a frame (the <span>) holding the text, with 4px padding on l (spacing/25), 0 otherwise; disabled = fill/disabled + border/neutral/light + text/disabled + icon/disabled, opacity 1 (was 0.5 opacity). Icons re-created pre-colored at 16px/1.5. REBUILT + AUDITED 2026-10-03: variant × size × state (default/hover/press/focus/disabled/loading) = 72 variants; every color auto-matched to the Theme variable whose light AND dark values equal code's computed colors (none unmatched). icon/iconEnd BOOLEAN show/hide; loading swaps the leading icon for the spinner and drops iconEnd, as in code. Ghost keeps a hidden 1px stroke (border-always). Focus = spread shadows (border/focus 4, fill/page 2). Known differences: code's focus also has a faint 20% blue box-shadow in the 2px gap (Figma shows the page color there); ghost focus gets a fill/page fill because Figma casts no shadow from an empty frame. Propstar table. RE-AUDITED 2026-10-20 with the layout + binding checks: paddings rebound to Semantic spacing/component/m (s) and spacing/component/l (m, l), gap to Primitives spacing/50, l label padding to spacing/component/xs — the variables code's tokens resolve to (the spacing/component/* and spacing/layout/* variables were added to Figma's Semantic collection this pass). Code's body now uses Inter (primitive.fontFamily.sans), the same family as the Text Styles. Code changes since the last sync were motion-only (icon/label swap). Ghost focus keeps fill/page (the audit accepts it for a transparent fill) so the focus ring renders. RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 68 variants, audit passed (colors incl. transparent ghost, size/padding/gap/radius bindings, text style, focus clip).",
+      "lastChecked": "2026-12-17",
+      "notes": "16 stale xs/xl size variants (across variant x disabled) removed 2026-08-23 — Figma now matches ButtonSize = 's'|'m'|'l' exactly. Fill/text/border/radius/height/padding-x verified via get_variable_defs against component.button.*. Label typography retrofitted 2026-08-24 to use real Figma text styles instead of loose fontSize/lineHeight bindings: \"Caption / Semibold\" for s/m, \"Body / m / Semibold\" for l (that style didn't exist in Figma until this session — created it, see the file-level typographyGap note). Not verifiable from Figma: component.button.icon.* (no icon instances in the symbols) and border.focus (no focus-state variant). Checked 2026-08-24: already a proper COMPONENT_SET with correct button-label anatomy naming from an earlier session — no restructuring needed, unlike the 10 components above. PHASE 4 2026-08-24: added TEXT property 'label' wired to button-label (24/24 variants). Still missing (needs new anatomy first, not just a property): BOOLEAN loading/icon/iconEnd, BOOLEAN fullWidth — no spinner or icon-slot layers exist yet to wire visibility to.REBUILT FROM SCRATCH 2026-08-24 (twice — first attempt tried to add button-icon/button-icon-end/button-spinner anatomy by extracting children from the existing COMPONENT_SET onto the page then calling combineAsVariants AGAIN, which corrupted it into the same 'Component set for node has existing errors' state as Chip's first failure, even though .name was never touched this time — see combineAsVariantsCorruptionRule below for the real root cause). Deleted and rebuilt clean in one pass: 24 variants (variant x size x disabled), with button-spinner/button-icon/button-icon-end as real hidden-by-default anatomy layers (Reload icon as the spinner stand-in, Plus for icon slots). Properties in Storybook order: label (TEXT), loading (BOOLEAN), icon (BOOLEAN), iconEnd (BOOLEAN), then variant/size/disabled (VARIANT). fullWidth still not represented — no meaningful single-component way to demo 100%-of-container width without a container context. RESYNCED 2026-10-02: secondary fill -> fill/page; l padding 16px (spacing/100, was 20); button-label is now a frame (the <span>) holding the text, with 4px padding on l (spacing/25), 0 otherwise; disabled = fill/disabled + border/neutral/light + text/disabled + icon/disabled, opacity 1 (was 0.5 opacity). Icons re-created pre-colored at 16px/1.5. REBUILT + AUDITED 2026-10-03: variant × size × state (default/hover/press/focus/disabled/loading) = 72 variants; every color auto-matched to the Theme variable whose light AND dark values equal code's computed colors (none unmatched). icon/iconEnd BOOLEAN show/hide; loading swaps the leading icon for the spinner and drops iconEnd, as in code. Ghost keeps a hidden 1px stroke (border-always). Focus = spread shadows (border/focus 4, fill/page 2). Known differences: code's focus also has a faint 20% blue box-shadow in the 2px gap (Figma shows the page color there); ghost focus gets a fill/page fill because Figma casts no shadow from an empty frame. Propstar table. RE-AUDITED 2026-10-20 with the layout + binding checks: paddings rebound to Semantic spacing/component/m (s) and spacing/component/l (m, l), gap to Primitives spacing/50, l label padding to spacing/component/xs — the variables code's tokens resolve to (the spacing/component/* and spacing/layout/* variables were added to Figma's Semantic collection this pass). Code's body now uses Inter (primitive.fontFamily.sans), the same family as the Text Styles. Code changes since the last sync were motion-only (icon/label swap). Ghost focus keeps fill/page (the audit accepts it for a transparent fill) so the focus ring renders. RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 68 variants, audit passed (colors incl. transparent ghost, size/padding/gap/radius bindings, text style, focus clip). SPINNER 2026-12-17: isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed.",
       "compSetId": "417:482",
-      "syncedCommit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
+      "syncedCommit": "8e24edae21db949e8103d9941434db17b83b0e1a",
       "audit": {
         "pass": true,
-        "commit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
-        "date": "2026-10-20",
+        "commit": "8e24edae21db949e8103d9941434db17b83b0e1a",
+        "date": "2026-12-17",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "setId": "417:482",
+        "variants": 144,
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -198,8 +201,15 @@
           "border": 0,
           "fallback": 0,
           "layout": 0,
-          "binding": 0
-        }
+          "binding": 0,
+          "clip": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        },
+        "note": "isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed."
       }
     },
     {
@@ -483,14 +493,17 @@
       "figmaNodeId": "293:3",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-10-20",
-      "notes": "Built 2026-08-24 on its own Figma page (\"IconButton\") — variant x size x disabled grid (4 variants x s/m/l x true/false), matching IconButtonVariant/IconButtonSize exactly. Fill, border, radius, width/height bound to real variables, same values as component.button.* (IconButton reuses Button's fill scale). Icon shown as a real instance of the \"Plus\" icon from the Icons page (35:2), resized to 16/18/20px per size (matching ICON_SIZE_BY_BUTTON_SIZE in IconButton.tsx) and recolored per variant via the instance's vector stroke, bound to icon/inverse or icon/neutral matching component.iconButton.icon.*. Disabled modeled as 50% opacity, matching the CSS rule exactly. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:29) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: added INSTANCE_SWAP property 'icon' wired to all 24 variants, with all 161 Icons-page components as swappable options (was hardcoded to 'Plus' before). Still missing: BOOLEAN 'loading' — no spinner layer built yet. PHASE 4b 2026-08-24: added icon-button-spinner anatomy (Reload icon, hidden by default) directly to the existing 24 children, wired a BOOLEAN 'loading' property. Property order: icon (INSTANCE_SWAP), loading (BOOLEAN), then variant/size/disabled (VARIANT). RESYNCED 2026-10-02: disabled = fill/disabled + border/neutral/light + icon/disabled at opacity 1 (was 0.5 opacity); icons re-created pre-colored, INSTANCE_SWAP refs kept. REBUILT + AUDITED 2026-10-03: variant × size × state = 72 variants, colors auto-matched like Button; icon INSTANCE_SWAP, 16/18/20px at 1.5/1.5/1.7; loading = spinner. TopBar's two instances swapped to the new set (variant=ghost, size=m, state=default) keeping their icons. Propstar table. RE-AUDITED 2026-10-20 with layout + binding checks: passed unchanged (code changes since the last sync were the loading→isLoading / onPress→onClick renames — no visual change; loading stays a state value). RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 64 variants, audit passed.",
+      "lastChecked": "2026-12-17",
+      "notes": "Built 2026-08-24 on its own Figma page (\"IconButton\") — variant x size x disabled grid (4 variants x s/m/l x true/false), matching IconButtonVariant/IconButtonSize exactly. Fill, border, radius, width/height bound to real variables, same values as component.button.* (IconButton reuses Button's fill scale). Icon shown as a real instance of the \"Plus\" icon from the Icons page (35:2), resized to 16/18/20px per size (matching ICON_SIZE_BY_BUTTON_SIZE in IconButton.tsx) and recolored per variant via the instance's vector stroke, bound to icon/inverse or icon/neutral matching component.iconButton.icon.*. Disabled modeled as 50% opacity, matching the CSS rule exactly. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:29) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: added INSTANCE_SWAP property 'icon' wired to all 24 variants, with all 161 Icons-page components as swappable options (was hardcoded to 'Plus' before). Still missing: BOOLEAN 'loading' — no spinner layer built yet. PHASE 4b 2026-08-24: added icon-button-spinner anatomy (Reload icon, hidden by default) directly to the existing 24 children, wired a BOOLEAN 'loading' property. Property order: icon (INSTANCE_SWAP), loading (BOOLEAN), then variant/size/disabled (VARIANT). RESYNCED 2026-10-02: disabled = fill/disabled + border/neutral/light + icon/disabled at opacity 1 (was 0.5 opacity); icons re-created pre-colored, INSTANCE_SWAP refs kept. REBUILT + AUDITED 2026-10-03: variant × size × state = 72 variants, colors auto-matched like Button; icon INSTANCE_SWAP, 16/18/20px at 1.5/1.5/1.7; loading = spinner. TopBar's two instances swapped to the new set (variant=ghost, size=m, state=default) keeping their icons. Propstar table. RE-AUDITED 2026-10-20 with layout + binding checks: passed unchanged (code changes since the last sync were the loading→isLoading / onPress→onClick renames — no visual change; loading stays a state value). RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 64 variants, audit passed. SPINNER 2026-12-17: isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed.",
       "compSetId": "419:242",
-      "syncedCommit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
+      "syncedCommit": "8e24edae21db949e8103d9941434db17b83b0e1a",
       "audit": {
         "pass": true,
-        "commit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
-        "date": "2026-10-20",
+        "commit": "8e24edae21db949e8103d9941434db17b83b0e1a",
+        "date": "2026-12-17",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "setId": "419:242",
+        "variants": 72,
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -500,8 +513,15 @@
           "border": 0,
           "fallback": 0,
           "layout": 0,
-          "binding": 0
-        }
+          "binding": 0,
+          "clip": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        },
+        "note": "isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed."
       }
     },
     {
@@ -510,23 +530,27 @@
       "figmaNodeId": "298:8",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-12-05",
-      "notes": "Built 2026-08-24 on its own Figma page (\"Input\") — size s/m/l x default/invalid/disabled (9 total), matching InputSize and invalid/disabled props. Fill, border, icon color, placeholder/disabled text color, height, radius bound to real variables against component.input.*; leading icon is a real \"Search\" instance from the Icons page; label uses \"Body / s / Regular\"/\"Body / m / Regular\" text styles. Not modeled: focus/hover states, description/error text rows. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:45) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: added TEXT property 'value' wired to input-field (9/9), and BOOLEAN property 'icon' wired to input-icon's visibility (9/9) — the icon was always-on before, now optional like the real `icon?` prop. PHASE 4b 2026-08-24: added input-icon-end anatomy (Eye icon, hidden by default) directly to the existing 9 children, wired a BOOLEAN 'iconEnd' property. Property order: value, icon, iconEnd (Boolean/Text group), size, state (Variant group). RESYNCED 2026-10-02: 1px border (was 1.5), padding 12/12/16 (s/m/l), value text 'Body / s|m|l / Regular' per size (loose bindings removed), icons 16/16/18 icon/neutral/light; disabled fill/disabled + border/neutral/light + text/disabled at opacity 1. Still the field box only (no label row), as before — TopBar uses it label-less. REBUILT STATES + AUDITED 2026-10-02: state axis default/hover/focus/invalid/disabled × s/m/l (hover/focus added by duplicating variants into the set, so TopBar's instance keeps working). hover border/neutral/dark, focus border/focus + 'shadow / focus' effect style (clipsContent on so the spread renders), invalid border/danger, disabled fill/disabled + border/neutral/light; placeholder text/neutral/lightest in every state (code keeps it when disabled). Gap bound spacing/2xs. Propstar property table. Audit passed incl. color parity light+dark. FIX 2026-10-03: border now counts in the auto layout (strokesIncludedInLayout) — content sits 1px border + 12px from the edge like code's border-box; variants 2px wider. RE-AUDITED 2026-10-20 with layout + binding checks. Theme's text/neutral/lightest dark was gray-500-ish (#8391a7) in Figma vs gray-400 in code — realigned (the whole Theme collection was re-synced to helix.css this pass: 11 aliases). Code changes since the last sync: loading→isLoading rename, shake animation, TopBar-only width rules — nothing visual in the field itself. RE-RECORDED at c210161: form labels/legends now use their text style's line-height (owner's decision 2026-10-20) — the label isn't part of this Figma set, so its audit (re-run with layout + binding) is unchanged and passes. REBUILT 2026-10-20 by the conversion standard v1.2 (pattern form-field): the old set was only the wrapper. Set 609:525 = input-root > input-label (+ input-required), input-wrapper (input-icon, input-field, input-icon-end, input-spinner), input-description, input-error; size × invalid × state + disabled per size + hideLabel/fullWidth/isLoading once = 24 variants. Properties: label, value (approved exception), required, description + text, errorMessage + text, icon + icon swap, iconEnd + iconEnd swap. TopBar's search instance swapped onto it (hideLabel=true, same 104×32). Audit passed light/dark. Propstar table 609:1461. RE-AUDITED + RECORDED 2026-10-21 against the one-size form field (no size axis, 320px, value. empty/filled): 64 variants. Fixed in Figma: the filled variants' description/error toggles were bound to the text inside instead of its frame (the frame stayed hidden — toggling showed nothing), and 7 of the 8 isLoading=true variants kept the field text at text/neutral(/lightest) — rebound to text/disabled like code (the field is disabled while it loads). figma:expected now measures input-spinner as its 16px icon, and the disabled variants for real (the story dropped the disabled arg before). Audit passed light/dark. FIXED + RE-AUDITED 2026-12-05 in 7w45…: the 8 isLoading=true variants had input-field text on the wrong color — rebound to Theme text/disabled (what code uses); description/errorMessage toggles moved from the inner text layers onto the input-description/input-error frames, iconEnd toggle onto input-icon-end. Passed with every count 0. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0.",
+      "lastChecked": "2026-12-17",
+      "notes": "Built 2026-08-24 on its own Figma page (\"Input\") — size s/m/l x default/invalid/disabled (9 total), matching InputSize and invalid/disabled props. Fill, border, icon color, placeholder/disabled text color, height, radius bound to real variables against component.input.*; leading icon is a real \"Search\" instance from the Icons page; label uses \"Body / s / Regular\"/\"Body / m / Regular\" text styles. Not modeled: focus/hover states, description/error text rows. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:45) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: added TEXT property 'value' wired to input-field (9/9), and BOOLEAN property 'icon' wired to input-icon's visibility (9/9) — the icon was always-on before, now optional like the real `icon?` prop. PHASE 4b 2026-08-24: added input-icon-end anatomy (Eye icon, hidden by default) directly to the existing 9 children, wired a BOOLEAN 'iconEnd' property. Property order: value, icon, iconEnd (Boolean/Text group), size, state (Variant group). RESYNCED 2026-10-02: 1px border (was 1.5), padding 12/12/16 (s/m/l), value text 'Body / s|m|l / Regular' per size (loose bindings removed), icons 16/16/18 icon/neutral/light; disabled fill/disabled + border/neutral/light + text/disabled at opacity 1. Still the field box only (no label row), as before — TopBar uses it label-less. REBUILT STATES + AUDITED 2026-10-02: state axis default/hover/focus/invalid/disabled × s/m/l (hover/focus added by duplicating variants into the set, so TopBar's instance keeps working). hover border/neutral/dark, focus border/focus + 'shadow / focus' effect style (clipsContent on so the spread renders), invalid border/danger, disabled fill/disabled + border/neutral/light; placeholder text/neutral/lightest in every state (code keeps it when disabled). Gap bound spacing/2xs. Propstar property table. Audit passed incl. color parity light+dark. FIX 2026-10-03: border now counts in the auto layout (strokesIncludedInLayout) — content sits 1px border + 12px from the edge like code's border-box; variants 2px wider. RE-AUDITED 2026-10-20 with layout + binding checks. Theme's text/neutral/lightest dark was gray-500-ish (#8391a7) in Figma vs gray-400 in code — realigned (the whole Theme collection was re-synced to helix.css this pass: 11 aliases). Code changes since the last sync: loading→isLoading rename, shake animation, TopBar-only width rules — nothing visual in the field itself. RE-RECORDED at c210161: form labels/legends now use their text style's line-height (owner's decision 2026-10-20) — the label isn't part of this Figma set, so its audit (re-run with layout + binding) is unchanged and passes. REBUILT 2026-10-20 by the conversion standard v1.2 (pattern form-field): the old set was only the wrapper. Set 609:525 = input-root > input-label (+ input-required), input-wrapper (input-icon, input-field, input-icon-end, input-spinner), input-description, input-error; size × invalid × state + disabled per size + hideLabel/fullWidth/isLoading once = 24 variants. Properties: label, value (approved exception), required, description + text, errorMessage + text, icon + icon swap, iconEnd + iconEnd swap. TopBar's search instance swapped onto it (hideLabel=true, same 104×32). Audit passed light/dark. Propstar table 609:1461. RE-AUDITED + RECORDED 2026-10-21 against the one-size form field (no size axis, 320px, value. empty/filled): 64 variants. Fixed in Figma: the filled variants' description/error toggles were bound to the text inside instead of its frame (the frame stayed hidden — toggling showed nothing), and 7 of the 8 isLoading=true variants kept the field text at text/neutral(/lightest) — rebound to text/disabled like code (the field is disabled while it loads). figma:expected now measures input-spinner as its 16px icon, and the disabled variants for real (the story dropped the disabled arg before). Audit passed light/dark. FIXED + RE-AUDITED 2026-12-05 in 7w45…: the 8 isLoading=true variants had input-field text on the wrong color — rebound to Theme text/disabled (what code uses); description/errorMessage toggles moved from the inner text layers onto the input-description/input-error frames, iconEnd toggle onto input-icon-end. Passed with every count 0. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. SPINNER 2026-12-17: isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed.",
       "compSetId": "609:525",
-      "syncedCommit": "bb62ba2aa51711e3d57c9fda5cbe0fc4b873b4db",
+      "syncedCommit": "8e24edae21db949e8103d9941434db17b83b0e1a",
       "audit": {
         "pass": true,
-        "commit": "bb62ba2aa51711e3d57c9fda5cbe0fc4b873b4db",
-        "date": "2026-12-15",
+        "commit": "8e24edae21db949e8103d9941434db17b83b0e1a",
+        "date": "2026-12-17",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "setId": "609:525",
+        "variants": 32,
         "counts": {
           "colors": 0,
           "spacing": 0,
           "spacers": 0,
           "states": 0,
+          "parity": 0,
           "border": 0,
           "fallback": 0,
+          "layout": 0,
+          "binding": 0,
           "clip": 0,
           "propstar": 0,
           "lists": 0,
@@ -534,7 +558,7 @@
           "toggles": 0,
           "names": 0
         },
-        "note": "hideLabel VARIANT → BOOLEAN label. (rule hide-boolean): hideLabel=true variants removed, no drawn variant changed. Structural checks re-run today; parity/layout/binding carried over from the 2026-12-05 audit (the expected files are too big for one use_figma call)."
+        "note": "isLoading uses an instance of the new Spinner component (layer 'spinner', vectors bound to the old spinner color) in place of the old stand-in. Full audit re-run 2026-12-17: passed."
       },
       "auditCommunity": {
         "pass": true,
@@ -1042,6 +1066,42 @@
           "fallback": 0,
           "layout": 0,
           "binding": 0
+        }
+      }
+    },
+    {
+      "name": "Spinner",
+      "inFigma": true,
+      "figmaNodeId": "902:2",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-17",
+      "notes": "Built 2026-12-17 in one call with pnpm figma:build: page Spinner, set 902:34 (size 12..40, 10 variants), the 8-ray drawing made from the code's own svg paths (figma.createNodeFromSvg), vectors bound to the icon color, stroke by the Icon rule. label is not drawn (accessible name). Propstar table 902:35, doc card. Audit passed.",
+      "compSetId": "902:34",
+      "syncedCommit": "8e24edae21db949e8103d9941434db17b83b0e1a",
+      "audit": {
+        "pass": true,
+        "commit": "8e24edae21db949e8103d9941434db17b83b0e1a",
+        "date": "2026-12-17",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "setId": "902:34",
+        "variants": 10,
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
         }
       }
     },

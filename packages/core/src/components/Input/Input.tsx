@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { Icon } from '../Icon';
+import { Spinner } from '../Spinner';
 import type { InputProps } from './Input.types';
 
 let idCounter = 0;
@@ -9,15 +10,8 @@ let idCounter = 0;
 // one size set): its icons are 16px, like Select's chevron in the same row.
 const FIELD_ICON_SIZE = 16;
 
-// isLoading: the same spinner Button and IconButton draw, at the field's icon size, where iconEnd sits
+// isLoading: the Spinner Button and IconButton draw too, at the field's icon size, where iconEnd sits
 // (owner's decision 2026-10-20 — before it the field only locked silently).
-const Spinner = ({ size }: { size: number }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-  </svg>
-);
-
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {

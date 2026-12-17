@@ -470,6 +470,11 @@
       "placement",
       "className"
     ],
+    "Spinner": [
+      "size",
+      "label",
+      "className"
+    ],
     "Switch": [
       "label",
       "hideLabel",
@@ -942,6 +947,10 @@
     "SidePanel",
     "SidePanelDoc",
     "SidePanelProps",
+    "Spinner",
+    "SpinnerDoc",
+    "SpinnerProps",
+    "SpinnerSize",
     "Switch",
     "SwitchDoc",
     "SwitchProps",

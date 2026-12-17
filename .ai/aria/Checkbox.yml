@@ -29,8 +29,7 @@
 
 # Invalid
 - checkbox "I agree to the Terms of Service" [invalid]
-- text: I agree to the Terms of Service
-- alert: You must accept the terms to continue.
+- text: I agree to the Terms of Service You must accept the terms to continue.
 
 # Keyboard Toggle
 - checkbox "Accept terms of service"

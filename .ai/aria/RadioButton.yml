@@ -23,8 +23,7 @@
 
 # Invalid
 - radio "Free Please select a plan to continue."
-- text: Free
-- alert: Please select a plan to continue.
+- text: Free Please select a plan to continue.
 
 # Keyboard Select
 - radio "Free" [checked]

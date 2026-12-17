@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "Badge",
   "version": "1.0.0",
-  "status": "stable",
+  "status": "beta",
   "purpose": "Communicates status, category labels, or counts in a compact, high-contrast capsule.",
   "import": "import { Badge } from '@helixds/react';",
   "archetype": "feedback-status",
@@ -127,39 +127,39 @@
         },
         "badge-label (info s)": {
           "light": "5.56:1 — #0369a1 on #f0f9ff",
-          "dark": "4.53:1 — #7dd3fc on #075985"
+          "dark": "5.67:1 — #7dd3fc on #0c4a6e"
         },
         "badge-label (success s)": {
           "light": "4.79:1 — #15803d on #f0fdf4",
-          "dark": "5.07:1 — #86efac on #166534"
+          "dark": "6.48:1 — #86efac on #14532d"
         },
         "badge-label (warning s)": {
           "light": "4.84:1 — #b45309 on #fffbeb",
-          "dark": "4.91:1 — #fcd34d on #92400e"
+          "dark": "6.29:1 — #fcd34d on #78350f"
         },
         "badge-label (danger s)": {
           "light": "5.88:1 — #b91c1c on #fff1f2",
-          "dark": "5.89:1 — #fecdd3 on #991b1b"
+          "dark": "7.1:1 — #fecdd3 on #7f1d1d"
         },
         "badge-label (success xs)": {
           "light": "4.79:1 — #15803d on #f0fdf4",
-          "dark": "5.07:1 — #86efac on #166534"
+          "dark": "6.48:1 — #86efac on #14532d"
         },
         "badge-icon (icon success s)": {
           "light": "4.79:1 — #15803d on #f0fdf4",
-          "dark": "2.16:1 — #16a34a on #166534"
+          "dark": "2.76:1 — #16a34a on #14532d"
         },
         "badge-icon (icon warning s)": {
           "light": "4.84:1 — #b45309 on #fffbeb",
-          "dark": "2.23:1 — #d97706 on #92400e"
+          "dark": "2.85:1 — #d97706 on #78350f"
         },
         "badge-icon (icon danger s)": {
           "light": "4.4:1 — #dc2626 on #fff1f2",
-          "dark": "2.21:1 — #ef4444 on #991b1b"
+          "dark": "2.66:1 — #ef4444 on #7f1d1d"
         },
         "badge-icon (icon info s)": {
           "light": "5.57:1 — #0369a1 on #f0f9ff",
-          "dark": "1.85:1 — #0284c7 on #075985"
+          "dark": "2.31:1 — #0284c7 on #0c4a6e"
         },
         "badge-icon (icon neutral s)": {
           "light": "6.92:1 — #475569 on #f1f5f9",

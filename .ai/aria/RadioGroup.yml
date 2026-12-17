@@ -30,10 +30,10 @@
   - text: Team size
   - radio "Just me"
   - text: Just me
-  - radio "2–10 people"
-  - text: 2–10 people
-  - radio "11–50 people"
-  - text: 11–50 people
+  - radio "2-10 people"
+  - text: 2-10 people
+  - radio "11-50 people"
+  - text: 11-50 people
   - radio "50+ people"
   - text: 50+ people
 
@@ -47,8 +47,7 @@
   - radio "Team $12/mo per editor, shared billing"
   - text: Team $12/mo per editor, shared billing
   - radio "Enterprise Custom pricing, SSO, SLAs"
-  - text: Enterprise Custom pricing, SSO, SLAs
-  - alert: Please select a plan to continue.
+  - text: Enterprise Custom pricing, SSO, SLAs Please select a plan to continue.
 
 # Keyboard Navigation
 - radiogroup "Plan":

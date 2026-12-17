@@ -32,7 +32,7 @@ export type BpNode = {
   kind: 'frame' | 'text' | 'icon' | 'instance';
   id: string;                         // data-figma-bp of the element measured for this layer
   text?: string;
-  icon?: { name: string | null; size: number };
+  icon?: { name: string | null; size: number; svg?: string }; // svg: a drawing that isn't a Tabler icon (Spinner), drawn from its paths
   of?: { component: string; props: Record<string, string | number | boolean> }; // kind instance: which component, with which code props (an icon prop: its name)
   layout?: { mode: 'HORIZONTAL' | 'VERTICAL'; primary: string; counter: string; wrap: boolean };
   sizing: { h: 'HUG' | 'FILL' | 'FIXED'; v: 'HUG' | 'FILL' | 'FIXED' };
@@ -81,6 +81,14 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const c = [...svg.classList].find(x => x.startsWith('tabler-icon-'));
       return c ? 'Icon' + c.slice(12).split('-').map(s => s[0]!.toUpperCase() + s.slice(1)).join('') : null;
     };
+    // a drawing that isn't a Tabler icon (Spinner's rays): its paths, on its own viewBox, for figma.createNodeFromSvg
+    const drawingOf = (svg: Element) => {
+      if (iconName(svg)) return undefined;
+      const paths = [...svg.querySelectorAll('path')].map(p => `<path d="${p.getAttribute('d')}"/>`).join('');
+      const r = svg.getBoundingClientRect();
+      return paths ? `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(r.width)}" height="${Math.round(r.height)}" viewBox="${svg.getAttribute('viewBox') ?? '0 0 24 24'}" fill="none" stroke="#000" stroke-linecap="${svg.getAttribute('stroke-linecap') ?? 'round'}" stroke-linejoin="${svg.getAttribute('stroke-linejoin') ?? 'round'}">${paths}</svg>` : undefined;
+    };
+    const iconOf = (svg: Element) => { const r = svg.getBoundingClientRect(); return { name: iconName(svg), size: Math.round(r.width), svg: drawingOf(svg) }; };
     const ALIGN: Record<string, string> = { center: 'CENTER', 'flex-end': 'MAX', end: 'MAX', right: 'MAX', 'space-between': 'SPACE_BETWEEN', baseline: 'BASELINE' };
     const modeOf = (el: Element, cs: CSSStyleDeclaration) => {
       if (/flex/.test(cs.display)) return cs.flexDirection.startsWith('column') ? 'VERTICAL' : 'HORIZONTAL';
@@ -135,12 +143,11 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
         if (of) warnings.push(`${of.component} inside ${into.layer} wraps other content: an instance can't hold it, so its layers are drawn here`);
         if (c.tagName === 'TR') { into.children.push(row(c, part ?? `${into.layer}-row`, owner)); continue; }
         if (c.tagName.toLowerCase() === 'svg') {
-          const r = c.getBoundingClientRect();
-          into.children.push({ ...node(c, part ?? `${into.layer}-icon`, 'icon', owner), icon: { name: iconName(c), size: Math.round(r.width) } });
+          into.children.push({ ...node(c, part ?? `${into.layer}-icon`, 'icon', owner), icon: iconOf(c) });
           continue;
         }
         if (part && part !== 'icon-root') into.children.push(build(c, part, owner));
-        else if (part === 'icon-root' && c.querySelector('svg')) { const svg = c.querySelector('svg')!; const r = svg.getBoundingClientRect(); into.children.push({ ...node(c, `${into.layer}-icon`, 'icon', owner), icon: { name: iconName(svg), size: Math.round(r.width) } }); }
+        else if (part === 'icon-root' && c.querySelector('svg')) { const svg = c.querySelector('svg')!; into.children.push({ ...node(c, `${into.layer}-icon`, 'icon', owner), icon: iconOf(svg) }); }
         else {
           if (boxy(getComputedStyle(c))) warnings.push(`<${c.tagName.toLowerCase()}> inside ${into.layer} draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into ${into.layer}`);
           walk(c, into, owner);
@@ -165,10 +172,17 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       return me;
     };
     const build = (el: Element, part: string, parent: Element | null): any => {
+      // the component IS a drawing (Spinner's root is its <svg>): the variant is a frame holding it as one vector layer
+      if (!parent && el.tagName.toLowerCase() === 'svg') {
+        const me = node(el, part, 'frame', parent);
+        me.layout = { mode: 'HORIZONTAL', primary: 'CENTER', counter: 'CENTER', wrap: false, stretch: false };
+        me.children.push({ ...me, layer: unique(`${part}-vector`), kind: 'icon', children: [], layout: undefined, icon: iconOf(el) });
+        return me;
+      }
       const kids = [...el.children].filter(shown);
       const svgOnly = kids.length === 1 && (kids[0]!.tagName.toLowerCase() === 'svg' || kids[0]!.getAttribute('data-helix-part') === 'icon-root') && !el.textContent?.trim();
       const cs = getComputedStyle(el);
-      if (svgOnly && !boxy(cs)) { const svg = kids[0]!.tagName.toLowerCase() === 'svg' ? kids[0]! : kids[0]!.querySelector('svg')!; const r = svg.getBoundingClientRect(); return { ...node(el, part, 'icon', parent), icon: { name: iconName(svg), size: Math.round(r.width) } }; }
+      if (svgOnly && !boxy(cs)) { const svg = kids[0]!.tagName.toLowerCase() === 'svg' ? kids[0]! : kids[0]!.querySelector('svg')!; return { ...node(el, part, 'icon', parent), icon: iconOf(svg) }; }
       if (!kids.length && el.textContent?.trim()) return { ...node(el, part, 'text', parent), text: drawn(el.textContent.trim(), el) };
       if (!kids.length && /^(input|textarea)$/i.test(el.tagName)) {
         const f = el as HTMLInputElement;

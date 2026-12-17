@@ -99,7 +99,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([#78](https://github.com/MartaCondeDesign/helixds/pull/78))
+- 2026-12-17 — Spinner component, used by Button, IconButton and Input (code and Figma) (#77) ([#77](https://github.com/MartaCondeDesign/helixds/pull/77))
+  - Add Spinner component and use it in Button, IconButton and Input
+  - Record the Figma sync of Spinner, Button, IconButton and Input
+  - Spinner: map its stories to Figma (owner's choice)
+  - eslint-plugin test: use a name Helix doesn't have (Spinner now exists)
+  - mcp tests: use a name Helix doesn't have (Spinner now exists)
+- 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([`8d2846b`](https://github.com/MartaCondeDesign/helixds/commit/8d2846b))
   - AI Speed: older versions start where the component name starts
   - Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns
 - 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([`101e533`](https://github.com/MartaCondeDesign/helixds/commit/101e533))

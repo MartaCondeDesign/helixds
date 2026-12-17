@@ -49,7 +49,7 @@
     { "part": "button-icon",  "element": "slot",    "description": "Leading icon slot. Accepts a Tabler icon component.", "optional": true },
     { "part": "button-label", "element": "span",    "description": "Text label. Hidden when icon-only." },
     { "part": "button-icon-end", "element": "slot", "description": "Trailing icon slot.", "optional": true },
-    { "part": "button-spinner", "element": "svg",   "description": "Loading spinner. Rendered only when loading=true.", "optional": true }
+    { "part": "spinner", "element": "Spinner", "description": "The Spinner component at 14px (an instance in Figma). Rendered only when isLoading=true.", "optional": true }
   ],
 
   "props": [
@@ -170,11 +170,14 @@
       ],
       "aria": {
         "button": {
+          "aria-disabled": [
+            "true"
+          ],
           "aria-busy": [
             "true"
           ]
         },
-        "button-spinner": {
+        "spinner": {
           "aria-hidden": [
             "true"
           ]

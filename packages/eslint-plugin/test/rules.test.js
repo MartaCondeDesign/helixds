@@ -104,9 +104,9 @@ tester.run('import-source', plugin.rules['import-source'], {
       errors: [{ messageId: 'source' }],
     },
     {
-      code: "import { Button, Spinner } from '@helixds/components';",
+      code: "import { Button, Loader } from '@helixds/components';",
       output: null,
-      errors: [{ messageId: 'unknown', data: { source: '@helixds/components', names: '`Spinner`' } }],
+      errors: [{ messageId: 'unknown', data: { source: '@helixds/components', names: '`Loader`' } }],
     },
   ],
 });

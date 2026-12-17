@@ -102,6 +102,17 @@
   }
 
   /* ════════════════════════════════════════════════════════════════════════
+     SPINNER: the one loading drawing (Button, IconButton and Input render it)
+     ════════════════════════════════════════════════════════════════════════ */
+  [data-helix-part="spinner"] {
+    flex-shrink: 0;
+    animation:   helix-spin var(--helix-spinner-duration) linear infinite; /* reduced motion: the global rule stops it after one turn */
+  }
+  @keyframes helix-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
       BUTTON
      Contract: contracts/components/Button.json
      Tokens:   --helix-button-*  (component layer)
@@ -246,14 +257,6 @@
     width: 100%;
   }
 
-  /* Spinner animation */
-  [data-helix-part="button-spinner"] {
-    animation: helix-spin 0.7s linear infinite;
-    flex-shrink: 0;
-  }
-  @keyframes helix-spin {
-    to { transform: rotate(360deg); }
-  }
 
   /* Swap in place (transitions.dev "icon swap" + "text morph") — Button.tsx keeps the outgoing content
      for the length of the swap (data-swapping) and stacks it under the incoming one in the same grid
@@ -272,11 +275,11 @@
   [data-helix-part="button-icon"][data-swapping] > :last-child {
     animation: helix-button-icon-in var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon);
   }
-  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="button-spinner"]:first-child {
-    animation: helix-button-icon-out var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon) forwards, helix-spin 0.7s linear infinite;
+  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="spinner"]:first-child {
+    animation: helix-button-icon-out var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon) forwards, helix-spin var(--helix-spinner-duration) linear infinite;
   }
-  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="button-spinner"]:last-child {
-    animation: helix-button-icon-in var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon), helix-spin 0.7s linear infinite;
+  [data-helix-part="button-icon"][data-swapping] > [data-helix-part="spinner"]:last-child {
+    animation: helix-button-icon-in var(--helix-button-swap-duration-icon) var(--helix-button-swap-easing-icon), helix-spin var(--helix-spinner-duration) linear infinite;
   }
   @keyframes helix-button-icon-out {
     to { opacity: 0; scale: var(--helix-button-swap-scale); filter: blur(var(--helix-button-swap-blur)); }
@@ -449,11 +452,6 @@
     box-shadow:     0 0 0 4px color-mix(in srgb, var(--helix-iconButton-border-focus) 20%, transparent);
   }
 
-  /* Spinner animation — shares the same @keyframes helix-spin defined in BUTTON above */
-  [data-helix-part="icon-button-spinner"] {
-    animation: helix-spin 0.7s linear infinite;
-    flex-shrink: 0;
-  }
 
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -716,9 +714,6 @@
   [data-helix-part="input-spinner"] {
     padding-right: var(--helix-primitive-spacing-75);
     padding-left:  var(--helix-primitive-spacing-25);
-  }
-  [data-helix-part="input-spinner"] > svg {
-    animation: helix-spin 0.7s linear infinite; /* reduced motion: the global rule stops it after one turn */
   }
 
   [data-helix-part="input-description"] {
