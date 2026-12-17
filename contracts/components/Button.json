@@ -49,7 +49,7 @@
     { "part": "button-icon",  "element": "slot",    "description": "Leading icon slot. Accepts a Tabler icon component.", "optional": true },
     { "part": "button-label", "element": "span",    "description": "Text label. Hidden when icon-only." },
     { "part": "button-icon-end", "element": "slot", "description": "Trailing icon slot.", "optional": true },
-    { "part": "button-spinner", "element": "svg",   "description": "Loading spinner. Rendered only when loading=true.", "optional": true }
+    { "part": "spinner", "element": "Spinner", "description": "The Spinner component at 14px (an instance in Figma). Rendered only when isLoading=true.", "optional": true }
   ],
 
   "props": [
@@ -220,8 +220,6 @@
     {"part": "button-icon-end", "label": "icon", "token": "--helix-button-icon-disabled", "kind": "color", "state": "disabled"},
     {"part": "button-icon", "label": "animation", "token": "--helix-button-swap-duration-icon", "kind": "animation", "meta": "When swapping, first child"},
     {"part": "button-icon", "label": "animation", "token": "--helix-button-swap-easing-icon", "kind": "animation", "meta": "When swapping, first child"},
-    {"part": "button-spinner", "label": "animation", "token": "--helix-button-swap-duration-icon", "kind": "animation", "meta": "When swapping, first child"},
-    {"part": "button-spinner", "label": "animation", "token": "--helix-button-swap-easing-icon", "kind": "animation", "meta": "When swapping, first child"},
     {"part": "button-label", "label": "transition", "token": "--helix-button-swap-duration-width", "kind": "animation"},
     {"part": "button-label", "label": "transition", "token": "--helix-button-swap-easing-label", "kind": "animation"},
     {"part": "button-label", "label": "animation", "token": "--helix-button-swap-duration-label", "kind": "animation", "meta": "When swapping, first child"},
@@ -234,7 +232,8 @@
     {"part": "button-icon", "label": "icon", "token": "--helix-button-icon-danger", "kind": "color", "variant": "danger"},
     {"part": "button-icon-end", "label": "icon", "token": "--helix-button-icon-danger", "kind": "color", "variant": "danger"},
     {"part": "button", "label": "outline", "value": "2px solid var(--helix-button-border-focus)", "kind": "space", "state": "focus"},
-    {"part": "button", "label": "box-shadow", "value": "0 0 0 4px color-mix(in srgb, var(--helix-button-border-focus) 20%, transparent)", "kind": "shadow", "state": "focus"}
+    {"part": "button", "label": "box-shadow", "value": "0 0 0 4px color-mix(in srgb, var(--helix-button-border-focus) 20%, transparent)", "kind": "shadow", "state": "focus"},
+    {"part": "spinner", "label": "animation", "token": "--helix-spinner-duration", "kind": "animation"}
   ],
 
   "a11y": {
@@ -254,11 +253,14 @@
       ],
       "aria": {
         "button": {
+          "aria-disabled": [
+            "true"
+          ],
           "aria-busy": [
             "true"
           ]
         },
-        "button-spinner": {
+        "spinner": {
           "aria-hidden": [
             "true"
           ]

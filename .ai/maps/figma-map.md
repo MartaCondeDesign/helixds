@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 240 of 275 code props match Figma exactly.**
-**Story coverage: 213 of 241 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 242 of 277 code props match Figma exactly.**
+**Story coverage: 216 of 244 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -78,7 +78,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `accordion-root`, `accordion-header`, `accordion-title`, `accordion-chevron`, `accordion-panel`, `accordion-panel-inner`
 
-### Alert (`v0.1.0`, stable)
+### Alert (`v0.1.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `avatar-group-root`, `avatar-group-item`, `avatar-group-overflow`
 
-### Badge (`v1.0.0`, stable)
+### Badge (`v1.0.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `SwapInPlace` → ✓ not drawn in Figma — label/icon swap animation on click — behaviour; each end state is an ordinary variant (children / iconSwap) (approved 2026-10-21)
 - `KeyboardActivation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
-**Anatomy layers** (Figma layer name = `data-helix-part` value): `button-spinner`, `button`, `button-icon`, `button-label`, `button-icon-end`
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `button`, `button-icon`, `button-label`, `button-icon-end`
 
 ### Calendar (`v0.1.0`, beta)
 
@@ -269,6 +269,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
 
 **Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
 
@@ -484,7 +488,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `chip-group`
 
-### Combobox (`v0.1.0`, stable)
+### Combobox (`v0.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -557,6 +561,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
 **Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
 
 - `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
@@ -594,6 +602,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
 
 **Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
 
@@ -706,7 +718,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `AllVariants` → ✓ layout of existing variants
 - `KeyboardActivation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
-**Anatomy layers** (Figma layer name = `data-helix-part` value): `icon-button-spinner`, `icon-button`
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `icon-button`
 
 ### Input (`v2.0.0`, stable)
 
@@ -829,7 +841,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `modal-root`, `modal-header`, `modal-title`, `icon-button`, `modal-close`, `modal-body`, `modal-footer`, `modal-footer-start`, `modal-footer-end`
 
-### MultiSelect (`v0.1.0`, stable)
+### MultiSelect (`v0.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -931,7 +943,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `page-header-root`, `page-header-title`, `page-header-description`, `page-header-actions`
 
-### Popover (`v0.1.0`, stable)
+### Popover (`v0.1.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -1039,7 +1051,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `radio-group`, `radio-legend`, `radio-required`, `radio-options`, `radio-item`, `radio-control`, `radio-dot`, `radio-item-content`, `radio-item-label`, `radio-item-description`, `radio-description`, `radio-error`
 
-### SegmentedControl (`v0.2.0`, stable)
+### SegmentedControl (`v0.2.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -1073,7 +1085,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `segmented-control-root`, `segmented-control-item`, `segmented-control-pill`, `segmented-control-item-icon`, `segmented-control-item-label`
 
-### Select (`v1.1.0`, stable)
+### Select (`v1.1.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -1175,7 +1187,29 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `side-panel-root`, `side-panel-header`, `side-panel-title`, `icon-button`, `side-panel-close`, `side-panel-body`
 
-### Switch (`v0.1.1`, stable)
+### Spinner (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `size` | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40` | `VARIANT` `size` = `12` / `14` / `16` / `18` / `20` / `24` / `28` / `32` / `36` / `40` | same values as code · `union` | ✓ |
+| `label` | `string \| undefined` | — no Figma property | exception, approved 2026-12-17 — not drawn: it is the spinner's accessible name, read by screen readers only | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
+**Stories → Figma:** ✓ all 3 stories
+
+- `Default` → ✓ `size=16`
+- `WithLabel` → ✓ not drawn in Figma — label is not drawn in Figma: it is the accessible name (size=24 shows the look) (approved 2026-12-17)
+- `Sizes` → ✓ layout of existing variants
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `spinner`
+
+### Switch (`v0.1.1`, beta)
 
 **Pattern:** `checkable` (.ai/maps/figma-conversion.md)
 
@@ -1261,7 +1295,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
 
-### Textarea (`v1.0.0`, stable)
+### Textarea (`v1.0.0`, beta)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 

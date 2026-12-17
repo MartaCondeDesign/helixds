@@ -29,7 +29,7 @@
 # Invalid
 - text: Country
 - combobox "Country" [invalid]
-- alert: Pick a country from the list.
+- text: Pick a country from the list.
 
 # Keyboard Navigation
 - text: Country

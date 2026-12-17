@@ -21,7 +21,7 @@
 - text: Description
 - textbox "Description" [invalid]:
   - /placeholder: Write something…
-- alert: This field is required.
+- text: This field is required.
 
 # Keyboard Focus
 - text: Description

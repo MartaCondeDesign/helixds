@@ -173,6 +173,7 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 | Modal        | duration-open            | --   | ✅ Modal contract exception     | 250ms                             |
 | SidePanel    | duration-close           | --   | ✅ Modal contract exception     | 350ms                             |
 | SidePanel    | duration-open            | --   | ✅ Modal contract exception     | 400ms                             |
+| Spinner      | duration                 | --   | 🚩 duration-draw                | 700ms                             |
 | Toast        | durationClose            | --   | ✅ Toast contract exception     | 250ms                             |
 | Toast        | durationOpen             | --   | ✅ Toast contract exception     | 350ms                             |
 | Tooltip      | duration-in              | --   | ✅ Tooltip contract exception   | 150ms                             |

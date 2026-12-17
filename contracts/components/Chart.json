@@ -122,9 +122,9 @@
             "group"
           ],
           "aria-label": [
-            "Revenue by month — show or hide series",
-            "Traffic by source — show or hide series",
-            "Tickets by priority — show or hide series"
+            "Revenue by month: show or hide series",
+            "Traffic by source: show or hide series",
+            "Tickets by priority: show or hide series"
           ]
         },
         "chart-legend-item": {

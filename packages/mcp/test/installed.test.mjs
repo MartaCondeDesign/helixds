@@ -56,9 +56,9 @@ describe('@helixds/mcp installed from its tarball', () => {
   it('returns contracts, one or several, and names unknown ones', async () => {
     const button = await call('helix_get_contract', { name: 'button' });
     assert.ok(button.data.props.some(p => p.name === 'onClick'));
-    const { data } = await call('helix_get_contracts', { names: ['PageHeader', 'card', 'Spinner'] });
+    const { data } = await call('helix_get_contracts', { names: ['PageHeader', 'card', 'Loader'] });
     assert.deepEqual(data.contracts.map(c => c.name), ['PageHeader', 'Card']);
-    assert.deepEqual(data.unknown, ['Spinner']);
+    assert.deepEqual(data.unknown, ['Loader']);
   });
 
   it('searches tokens with light and dark values', async () => {
@@ -77,10 +77,10 @@ describe('@helixds/mcp installed from its tarball', () => {
   it('type-checks snippets against the shipped .d.ts, React and Tabler types', async () => {
     const ok = await call('helix_validate_snippet', { code: "import { Button } from '@helixds/react';\nimport { IconPlus } from '@tabler/icons-react';\nexport const A = () => <Button icon={IconPlus} onClick={save}>Add</Button>;" });
     assert.equal(ok.data.valid, true, ok.text);
-    const bad = await call('helix_validate_snippet', { code: "import { Button, Spinner } from '@helixds/react';\nexport const A = () => <Button tone=\"loud\">Add</Button>;" });
+    const bad = await call('helix_validate_snippet', { code: "import { Button, Loader } from '@helixds/react';\nexport const A = () => <Button tone=\"loud\">Add</Button>;" });
     assert.equal(bad.data.compiles, false);
     const errors = bad.data.compileErrors.join('\n');
-    assert.match(errors, /no exported member 'Spinner'/);
+    assert.match(errors, /no exported member 'Loader'/);
     assert.match(errors, /'tone' does not exist/);
   });
 });

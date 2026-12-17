@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "Combobox",
   "version": "0.1.0",
-  "status": "stable",
+  "status": "beta",
   "purpose": "Lets users find and choose a single value from a long list by typing to filter it.",
   "import": "import { Combobox } from '@helixds/react';",
   "archetype": "form-selection",

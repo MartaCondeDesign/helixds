@@ -12,7 +12,7 @@
 # Keyboard Reach
 - button "Show toast"
 - region "Notifications":
-  - text: Update available A new version is ready — refresh to update.
+  - text: "Update available A new version is ready: refresh to update."
   - button "Dismiss"
   - text: Published Your changes are now live.
   - button "Dismiss"
@@ -24,7 +24,7 @@
   - button "Dismiss"
   - text: Published Your changes are now live.
   - button "Dismiss"
-  - text: Update available A new version is ready — refresh to update.
+  - text: "Update available A new version is ready: refresh to update."
   - button "Dismiss"
   - text: Published Your changes are now live.
   - button "Dismiss"

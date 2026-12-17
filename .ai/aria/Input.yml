@@ -14,7 +14,7 @@
 # Invalid
 - text: Email
 - textbox "Email" [invalid]: not-an-email
-- alert: Enter a valid email address
+- paragraph: Enter a valid email address
 
 # Keyboard Focus
 - text: Email
@@ -29,6 +29,7 @@
 
 # Login Form Pattern
 - heading "Sign in" [level=2]
+- alert
 - text: Email
 - textbox "Email"
 - text: Password

@@ -307,19 +307,19 @@
         },
         "chip-label (warning s)": {
           "light": "4.84:1 — #b45309 on #fffbeb",
-          "dark": "4.91:1 — #fcd34d on #92400e"
+          "dark": "6.29:1 — #fcd34d on #78350f"
         },
         "chip-label (info s)": {
           "light": "5.56:1 — #0369a1 on #f0f9ff",
-          "dark": "4.53:1 — #7dd3fc on #075985"
+          "dark": "5.67:1 — #7dd3fc on #0c4a6e"
         },
         "chip-label (success s)": {
           "light": "4.79:1 — #15803d on #f0fdf4",
-          "dark": "5.07:1 — #86efac on #166534"
+          "dark": "6.48:1 — #86efac on #14532d"
         },
         "chip-label (danger s)": {
           "light": "5.88:1 — #b91c1c on #fff1f2",
-          "dark": "5.89:1 — #fecdd3 on #991b1b"
+          "dark": "7.1:1 — #fecdd3 on #7f1d1d"
         },
         "chip-icon (icon neutral s)": {
           "light": "17.06:1 — #0f172a on #f8fafc",
@@ -327,19 +327,19 @@
         },
         "chip-icon (icon success s)": {
           "light": "4.79:1 — #15803d on #f0fdf4",
-          "dark": "5.08:1 — #86efac on #166534"
+          "dark": "6.49:1 — #86efac on #14532d"
         },
         "chip-icon (icon warning s)": {
           "light": "4.84:1 — #b45309 on #fffbeb",
-          "dark": "4.92:1 — #fcd34d on #92400e"
+          "dark": "6.29:1 — #fcd34d on #78350f"
         },
         "chip-icon (icon danger s)": {
           "light": "5.89:1 — #b91c1c on #fff1f2",
-          "dark": "5.89:1 — #fecdd3 on #991b1b"
+          "dark": "7.1:1 — #fecdd3 on #7f1d1d"
         },
         "chip-icon (icon info s)": {
           "light": "5.57:1 — #0369a1 on #f0f9ff",
-          "dark": "4.54:1 — #7dd3fc on #075985"
+          "dark": "5.67:1 — #7dd3fc on #0c4a6e"
         }
       },
       "targetSize": {

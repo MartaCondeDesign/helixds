@@ -17,7 +17,7 @@ import path from 'node:path';
 
 export interface TokenRow { part: string; label: string; token?: string; value?: string }
 export interface Contract { name: string; anatomy?: { part: string }[]; tokens?: TokenRow[] }
-export interface CssDecl { part: string; selector: string; property: string; value: string }
+export interface CssDecl { part: string; scope: string; selector: string; property: string; value: string }
 export interface ComponentReport {
   name: string;
   rows: number;
@@ -50,9 +50,10 @@ export function parseDeclarations(css: string): { selector: string; property: st
   return out;
 }
 
-/** The part a selector styles: the last data-helix-part in each comma branch. */
-export function subjectParts(selector: string): string[] {
-  return selector.split(',').map(branch => [...branch.matchAll(/data-helix-part="([^"]+)"/g)].pop()?.[1]).filter((p): p is string => Boolean(p));
+/** Each comma branch's styled part (its last data-helix-part) and its scope (its first one). */
+export function subjectParts(selector: string): { part: string; scope: string }[] {
+  return selector.split(',').map(branch => [...branch.matchAll(/data-helix-part="([^"]+)"/g)].map(m => m[1]))
+    .filter(parts => parts.length).map(parts => ({ part: parts[parts.length - 1], scope: parts[0] }));
 }
 
 // Properties whose value is part of how a component looks; layout mechanics (display, cursor,
@@ -77,7 +78,9 @@ export function checkComponent(contract: Contract, decls: CssDecl[], defined: Se
   const parts = new Set([...(contract.anatomy ?? []).map(a => a.part), ...rows.map(r => r.part)]);
   const listedTokens = new Set(rows.map(r => r.token).filter(Boolean));
   const unknownTokens = rows.filter(r => r.token && !defined.has(r.token)).map(r => ({ part: r.part, token: r.token! }));
-  const mine = decls.filter(d => parts.has(d.part));
+  // A rule is the component's when it styles one of its parts from inside the component: Button's
+  // `[button-icon] > [spinner]` is Button's (it owns both), not Spinner's (the rule starts in Button).
+  const mine = decls.filter(d => parts.has(d.part) && parts.has(d.scope));
   const missingTokens: ComponentReport['missingTokens'] = [];
   const missingValues: ComponentReport['missingValues'] = [];
   const seen = new Set<string>();
@@ -102,7 +105,7 @@ export function checkComponent(contract: Contract, decls: CssDecl[], defined: Se
 
 export function loadInputs() {
   const css = fs.readFileSync(path.join(root, 'packages/core/src/globals.css'), 'utf8');
-  const decls: CssDecl[] = parseDeclarations(css).flatMap(d => subjectParts(d.selector).map(part => ({ ...d, part })));
+  const decls: CssDecl[] = parseDeclarations(css).flatMap(d => subjectParts(d.selector).map(({ part, scope }) => ({ ...d, part, scope })));
   const helixCss = fs.readFileSync(path.join(root, 'packages/tokens/dist/helix.css'), 'utf8');
   const defined = new Set([...helixCss.matchAll(/(--helix-[\w-]+)\s*:/g)].map(m => m[1]));
   const dir = path.join(root, 'contracts/components');

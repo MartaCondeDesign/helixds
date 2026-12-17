@@ -89,10 +89,10 @@
       "aria": {
         "avatar-initials": {
           "aria-label": [
-            "Sara Navarro",
             "Ana García",
             "Pau Torres",
-            "Marta Conde"
+            "Marta Conde",
+            "Jordi Puig"
           ],
           "role": [
             "img"
@@ -100,7 +100,7 @@
         }
       },
       "announced": [
-        "img \"Sara Navarro\": S",
+        "img \"Sara Navarro\"",
         "img \"Ana García\": A",
         "img \"Pau Torres\": P",
         "img \"Marta Conde\": M",

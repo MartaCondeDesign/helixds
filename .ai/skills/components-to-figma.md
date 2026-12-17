@@ -143,8 +143,10 @@ card in one call with no errors. It found two blueprint bugs the fake couldn't: 
 blueprint now turns motion off) and a `border-radius: 50%` with no token (now reported as a gap). Instances, parts and the
 audit inside the script have only run on the fake Figma so far (2026-12-17).
 
-What it doesn't do yet — build those parts by hand, with the phases below: list-count variants, a spinner that isn't a Tabler
-icon (Button, Input), `figma.sameLook`, chart constraints. `pnpm test:figma-build` runs the generated script for every
+What it doesn't do yet — build those parts by hand, with the phases below: list-count variants,
+`figma.sameLook`, chart constraints. A drawing that isn't a Tabler icon (an inline `<svg>` such as Spinner's) is drawn from
+its own paths with `figma.createNodeFromSvg`, its vectors bound to the color variable and given the Icon stroke rule
+(2026-12-17). A loading state uses the Spinner component: in Figma, an instance of the Spinner set named `spinner`. `pnpm test:figma-build` runs the generated script for every
 blueprint against the fake Figma (`scripts/figma/fake-figma.ts`), which throws on the errors in "Common API errors" below, and
 fails on any audit finding that isn't in its `KNOWN` list.
 
@@ -230,7 +232,7 @@ Read `{Name}.tsx` and list all `data-helix-part="*"` values — these are your l
 
 Example for Button:
 ```
-button-spinner    ← visible only when loading=true
+spinner           ← a Spinner instance, visible only when isLoading=true
 button-icon       ← visible only when icon prop is set
 button-label      ← always visible (TEXT layer)
 button-icon-end   ← visible only when iconEnd prop is set
@@ -391,7 +393,7 @@ comp.appendChild(label);
 ```
 
 Layer order must match the visual order in code:
-`button-spinner` | `button-icon` | `button-label` | `button-icon-end`
+`spinner` (Spinner instance) | `button-icon` | `button-label` | `button-icon-end`
 
 ### Phase 2.5 — Auto-layout and sizing (MANDATORY before combineAsVariants)
 
@@ -677,7 +679,7 @@ compSet.addComponentProperty('loading', 'BOOLEAN', false);
 
 // Link property to layer visibility on every child component
 for (const comp of compSet.children) {
-  const spinnerLayer = comp.findOne(n => n.name === 'button-spinner');
+  const spinnerLayer = comp.findOne(n => n.name === 'spinner');
   if (spinnerLayer) {
     spinnerLayer.componentPropertyReferences = { visible: 'loading#0:1' };
     // The key after '#' is the property nodeId — read it from compSet.componentPropertyDefinitions

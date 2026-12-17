@@ -100,7 +100,7 @@
       "part": "input-spinner",
       "element": "span",
       "optional": true,
-      "description": "Loading spinner (isLoading): the same spinner Button draws, at the field's icon size and --helix-input-icon-default, in iconEnd's place. Spins via helix-spin; reduced motion stops it."
+      "description": "Loading spinner (isLoading): holds the Spinner component (an instance in Figma) at the field's icon size and --helix-input-icon-default, in iconEnd's place. Reduced motion stops it."
     },
     {
       "part": "input-description",
@@ -336,11 +336,6 @@
             "true"
           ]
         },
-        "input-spinner": {
-          "aria-hidden": [
-            "true"
-          ]
-        },
         "input-required": {
           "aria-hidden": [
             "true"
@@ -372,10 +367,6 @@
           "dark": "12.65:1 — #fecdd3 on #0f172a"
         },
         "input-icon (icon)": {
-          "light": "7.58:1 — #475569 on #ffffff",
-          "dark": "6.96:1 — #94a3b8 on #0f172a"
-        },
-        "input-spinner (icon)": {
           "light": "7.58:1 — #475569 on #ffffff",
           "dark": "6.96:1 — #94a3b8 on #0f172a"
         },

@@ -3896,6 +3896,46 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Spinner": {
+      "size": {
+        "description": "Rendered size in pixels: Icon's size scale. Button and IconButton use 14, Input 16.",
+        "figma": [
+          {
+            "name": "size",
+            "type": "VARIANT",
+            "values": [
+              "12",
+              "14",
+              "16",
+              "18",
+              "20",
+              "24",
+              "28",
+              "32",
+              "36",
+              "40"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "label": {
+        "description": "What is loading, read by screen readers (role=status). Leave it out inside a control that already says it's busy (aria-busy): the spinner is then decorative.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "exception",
+        "why": "not drawn: it is the spinner's accessible name, read by screen readers only (approved 2026-12-17)"
+      },
+      "className": {
+        "description": "Additional className for the root svg.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Switch": {
       "label": {
         "description": "Visible label text.",
@@ -5837,6 +5877,26 @@
         "layout": false,
         "ok": true,
         "why": "not drawn in Figma — play test that opens it — same look as Default (approved 2026-10-21)"
+      }
+    },
+    "Spinner": {
+      "Default": {
+        "figma": "size=16",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "WithLabel": {
+        "figma": null,
+        "layout": false,
+        "ok": true,
+        "why": "not drawn in Figma — label is not drawn in Figma: it is the accessible name (size=24 shows the look) (approved 2026-12-17)"
+      },
+      "Sizes": {
+        "figma": null,
+        "layout": true,
+        "ok": true,
+        "why": ""
       }
     },
     "Switch": {

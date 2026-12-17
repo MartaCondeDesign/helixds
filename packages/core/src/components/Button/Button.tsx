@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils';
 import { PRESS_SCALE_DEFAULT } from '../../lib/motionPresets';
 import { resolveTokenPx } from '../../lib/resolveTokenPx';
 import { Icon } from '../Icon';
+import { Spinner } from '../Spinner';
 import type { ButtonProps } from './Button.types';
 
 /**
@@ -27,22 +28,6 @@ function useSwap<T>(value: T, durationToken: string, ref: React.RefObject<HTMLEl
   return state;
 }
 
-const Spinner = () => (
-  <svg
-    data-helix-part="button-spinner"
-    xmlns="http://www.w3.org/2000/svg"
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-  </svg>
-);
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -78,7 +63,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // place. Without one, the spinner still just appears, as before — there's no slot to swap within.
     const iconRef = React.useRef<HTMLSpanElement>(null);
     const iconSwap = useSwap(icon ? (isLoading ? ('loading' as const) : icon) : null, '--helix-button-swap-duration-icon', iconRef);
-    const renderIcon = (value: NonNullable<typeof iconSwap.current>) => (value === 'loading' ? <Spinner /> : <Icon icon={value} size={16} />);
+    const renderIcon = (value: NonNullable<typeof iconSwap.current>) => (value === 'loading' ? <Spinner size={14} /> : <Icon icon={value} size={16} />);
 
     // Label: a plain-text label that changes ("Copy link" → "Copied") cross-blurs in place while the
     // label's width eases to the new text's.
@@ -139,7 +124,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             <React.Fragment key={`in-${iconSwap.turn}`}>{renderIcon(iconSwap.current)}</React.Fragment>
           </span>
         ) : isLoading ? (
-          <Spinner />
+          <Spinner size={14} />
         ) : null}
 
         {children && (

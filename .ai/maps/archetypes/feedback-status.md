@@ -2,8 +2,8 @@
 archetype: feedback-status
 title: Feedback and status
 question: "I need to tell the user something about the state of things. Which component?"
-components: [Alert, Toast, Badge, Chip, ChipGroup]
-boundary: [Modal, Input, Textarea, Button, Avatar, NavItem, MultiSelect, CheckboxGroup, RadioGroup, SegmentedControl, Tabs]
+components: [Alert, Toast, Badge, Chip, ChipGroup, Spinner]
+boundary: [Modal, Input, Textarea, Button, IconButton, Avatar, NavItem, MultiSelect, CheckboxGroup, RadioGroup, SegmentedControl, Tabs]
 gaps: []
 ---
 
@@ -30,6 +30,7 @@ Ask in order; the first yes wins.
 6. Is it a count? → `Badge`. [Badge.purpose]
 7. Is it a category, tag or applied filter the user can select or remove? → `Chip`; several related ones → `ChipGroup`. [Chip.purpose] [ChipGroup.purpose]
 8. Is it the page having nothing to show? → the empty-state pattern, not a lone `Badge`. [pattern: empty-state]
+9. Is something loading, for an unknown time? → inside a `Button`, `IconButton` or `Input`, their `isLoading`; anywhere else a `Spinner` with a `label`. [Spinner.purpose] [Spinner.neverUseFor]
 
 ## Side by side
 
@@ -57,3 +58,6 @@ Ask in order; the first yes wins.
 - A `ChipGroup` as on/off choices → `CheckboxGroup`, `RadioGroup` or `SegmentedControl`; values picked from a list → `MultiSelect`. [ChipGroup.neverUseFor]
 - Status shown with an `Avatar` → `Badge`; `Avatar` is identity, not state. [Avatar.neverUseFor]
 - A `Badge` used as a navigation tab → `NavItem` for pages, `Tabs` for sections of one page. [Badge.neverUseFor]
+- A `Spinner` placed inside a `Button`, `IconButton` or `Input` → their `isLoading` prop, which draws it. [Spinner.neverUseFor]
+- A `Spinner` for progress you can measure → show the amount instead. [Spinner.neverUseFor]
+- A hand-drawn loading SVG → `Spinner`. [Spinner.rationale]
