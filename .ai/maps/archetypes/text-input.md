@@ -2,9 +2,9 @@
 archetype: text-input
 title: Typing text
 question: "The user has to type something. Which field?"
-components: [Input, Textarea]
-boundary: [Select, RadioGroup, CheckboxGroup, MultiSelect, Button, Chip]
-gaps: [FileInput, DatePicker]
+components: [Input, Textarea, DatePicker, DateRangePicker]
+boundary: [Calendar, Select, RadioGroup, CheckboxGroup, MultiSelect, Button, Chip]
+gaps: [FileInput]
 ---
 
 # Archetype: Typing text
@@ -24,7 +24,7 @@ Ask in order; the first yes wins.
 
 1. Is the answer one of a set of known options? → not free text: `Select`, `RadioGroup` or `CheckboxGroup` (form-selection archetype). [Textarea.neverUseFor]
 2. Is it a file? → **no Helix component yet** (`FileInput` is a gap). [Input.neverUseFor] [Textarea.neverUseFor]
-3. Is it a date or a time? → **no Helix component yet** (`DatePicker` is a gap). [Input.neverUseFor]
+3. Is it a date? → one day: `DatePicker`; a span with a start and an end: `DateRangePicker`. A time of day has no Helix component yet. [Input.neverUseFor] [DatePicker.purpose] [DateRangePicker.purpose] [DatePicker.neverUseFor]
 4. One line of text (a name, an email, a search)? → `Input`. [Input.purpose]
 5. Several lines (a comment, a description)? → `Textarea`. [Textarea.purpose] [Input.neverUseFor]
 
@@ -43,6 +43,9 @@ Several fields together → the form-field-group pattern; a search box over a li
 
 - Multi-line text in an `Input` → `Textarea`. [Input.neverUseFor]
 - Single-line text in a `Textarea` → `Input`. [Textarea.neverUseFor]
+- A date typed in an `Input` → `DatePicker`. [Input.neverUseFor]
+- A from/to span as two `DatePicker`s → one `DateRangePicker`. [DatePicker.neverUseFor]
+- One date in a `DateRangePicker` → `DatePicker`. [DateRangePicker.neverUseFor]
 - Choosing from options in a `Textarea` → `Select`, `RadioGroup` or `CheckboxGroup`. [Textarea.neverUseFor]
 - Free-form tags typed in a `MultiSelect` → `Input`. [MultiSelect.neverUseFor]
 - One field taller or shorter than the others in a form → every field is size `m`. [Input.rationale] [Textarea.rationale]
@@ -53,6 +56,5 @@ Several fields together → the form-field-group pattern; a search box over a li
 | Name | Cited by | What to use today |
 |---|---|---|
 | `FileInput` | `Input`, `Textarea` (neverUseFor) | Nothing in Helix — a local [CUSTOM] component |
-| `DatePicker` | `Input` (neverUseFor), `Menu` (purpose) | Nothing in Helix — a local [CUSTOM] component |
 
 The owner decides for each one: build it, or correct the contracts that cite it.

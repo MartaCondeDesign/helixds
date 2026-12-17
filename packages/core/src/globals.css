@@ -3154,6 +3154,249 @@
   }
 
   /* ════════════════════════════════════════════════════════════════════════
+     CALENDAR
+     Contract: contracts/components/Calendar.json
+     Tokens:   --helix-calendar-*
+     One month per role="grid" table; a range shows two. Days of other months are empty cells (not drawn:
+     dimmed they'd fail AA). The span is one continuous band: range days have no gap and no radius,
+     its two ends keep the day radius on their outer side.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="calendar-root"] {
+    display:        inline-flex;
+    flex-direction: column;
+    gap:            var(--helix-calendar-gap);
+  }
+  [data-helix-part="calendar-header"] {
+    display:     flex;
+    align-items: center;
+    gap:         var(--helix-spacing-2xs);
+  }
+  [data-helix-part="calendar-titles"] {
+    flex:    1;
+    display: flex;
+    gap:     var(--helix-calendar-monthGap);
+  }
+  [data-helix-part="calendar-title"] {
+    flex:        1;
+    margin:      0;
+    text-align:  center;
+    color:       var(--helix-calendar-title-text);
+    font-size:   var(--helix-calendar-title-fontSize);
+    font-weight: var(--helix-calendar-title-fontWeight);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  [data-helix-part="calendar-title"]::first-letter { text-transform: uppercase; }
+  [data-helix-part="calendar-months"] {
+    display: flex;
+    gap:     var(--helix-calendar-monthGap);
+  }
+  [data-helix-part="calendar-grid"] {
+    border-collapse: collapse;
+    border-spacing:  0;
+  }
+  [data-helix-part="calendar-weekday"] {
+    width:          var(--helix-calendar-day-size);
+    height:         var(--helix-calendar-day-size);
+    padding:        0;
+    color:          var(--helix-calendar-weekday-text);
+    font-size:      var(--helix-calendar-weekday-fontSize);
+    font-weight:    var(--helix-calendar-weekday-fontWeight);
+    text-align:     center;
+    text-transform: uppercase;
+  }
+  [data-helix-part="calendar-empty"] {
+    width:   var(--helix-calendar-day-size);
+    height:  var(--helix-calendar-day-size);
+    padding: 0;
+  }
+  [data-helix-part="calendar-day"] {
+    width:         var(--helix-calendar-day-size);
+    height:        var(--helix-calendar-day-size);
+    padding:       0;
+    text-align:    center;
+    border-radius: var(--helix-calendar-day-radius);
+    color:         var(--helix-calendar-day-text);
+    font-size:     var(--helix-calendar-day-fontSize);
+    font-weight:   var(--helix-calendar-day-fontWeight);
+    font-variant-numeric: tabular-nums;
+    cursor:        pointer;
+    outline:       none;
+    transition:    background-color var(--helix-duration-fast) var(--helix-easing-base);
+  }
+  [data-helix-part="calendar-day"]:hover:not([data-disabled]):not([data-selected]):not([data-in-range]) {
+    background-color: var(--helix-calendar-day-fill-hover);
+  }
+  [data-helix-part="calendar-day"][aria-current="date"] {
+    color:       var(--helix-calendar-day-text-today);
+    font-weight: var(--helix-calendar-day-fontWeight-today);
+  }
+  [data-helix-part="calendar-day"][data-in-range] {
+    background-color: var(--helix-calendar-day-fill-range);
+    border-radius:    0;
+  }
+  [data-helix-part="calendar-day"][data-selected] {
+    background-color: var(--helix-calendar-day-fill-selected);
+    color:            var(--helix-calendar-day-text-selected);
+  }
+  [data-helix-part="calendar-day"][data-selected]:hover {
+    background-color: var(--helix-calendar-day-fill-selected-hover);
+  }
+  [data-helix-part="calendar-day"][data-range-start]:not([data-range-end]):not([data-row-end]) {
+    border-start-end-radius:   0;
+    border-end-end-radius:     0;
+  }
+  [data-helix-part="calendar-day"][data-range-end]:not([data-range-start]):not([data-row-start]) {
+    border-start-start-radius: 0;
+    border-end-start-radius:   0;
+  }
+  /* Each week row's piece of the span ends rounded, like a chosen day (owner 2026-12-16). */
+  [data-helix-part="calendar-day"][data-row-start] {
+    border-start-start-radius: var(--helix-calendar-day-radius);
+    border-end-start-radius:   var(--helix-calendar-day-radius);
+  }
+  [data-helix-part="calendar-day"][data-row-end] {
+    border-start-end-radius: var(--helix-calendar-day-radius);
+    border-end-end-radius:   var(--helix-calendar-day-radius);
+  }
+  [data-helix-part="calendar-day"][data-disabled] {
+    color:  var(--helix-calendar-day-text-disabled);
+    cursor: not-allowed;
+  }
+  [data-helix-part="calendar-day"]:focus-visible {
+    outline:        2px solid var(--helix-calendar-day-border-focus);
+    outline-offset: -2px;
+  }
+  [data-helix-part="calendar-day"][data-selected]:focus-visible {
+    outline-offset: 1px;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
+     DATE PICKER · DATE RANGE PICKER
+     Contracts: contracts/components/DatePicker.json, DateRangePicker.json
+     Tokens:   --helix-input-* (the field is Input's, on purpose: same look, one change reaches both)
+     The calendar is Helix's Popover anchored to the whole field; a range needs two months, wider than a
+     Popover's 320px, so its panel lifts that max-width (data-picker-popover, set by the picker).
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="date-picker-root"],
+  [data-helix-part="date-range-picker-root"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-input-gap);
+    /* Form-field width (owner's rule 2026-10-21): every field is 320px, fullWidth fills. */
+    width:          320px;
+    max-width:      100%;
+  }
+  [data-helix-part="date-picker-root"][data-full-width],
+  [data-helix-part="date-range-picker-root"][data-full-width] { width: 100%; }
+
+  [data-helix-part="date-picker-label"],
+  [data-helix-part="date-range-picker-label"] {
+    font-family: var(--helix-textStyle-body-m-medium-fontFamily);
+    font-size:   var(--helix-input-text-labelFontSize);
+    font-weight: var(--helix-input-text-labelFontWeight);
+    color:       var(--helix-input-text-label);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  [data-helix-part="date-picker-required"],
+  [data-helix-part="date-range-picker-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
+  [data-helix-part="date-picker-root"][data-disabled] :is([data-helix-part="date-picker-label"], [data-helix-part="date-picker-required"], [data-helix-part="date-picker-description"]),
+  [data-helix-part="date-range-picker-root"][data-disabled] :is([data-helix-part="date-range-picker-label"], [data-helix-part="date-range-picker-required"], [data-helix-part="date-range-picker-description"]) {
+    color: var(--helix-input-text-disabled);
+  }
+
+  [data-helix-part="date-picker-wrapper"],
+  [data-helix-part="date-range-picker-wrapper"] {
+    display:          flex;
+    align-items:      center;
+    gap:              var(--helix-spacing-2xs);
+    padding-inline:   var(--helix-spacing-s) var(--helix-spacing-2xs);
+    background-color: var(--helix-input-fill-default);
+    border:           var(--helix-borderWidth-thin) solid var(--helix-input-border-default);
+    border-radius:    var(--helix-input-radius);
+    height:           var(--helix-input-height-m);
+    transition:
+      border-color var(--helix-primitive-duration-base) var(--helix-primitive-easing-base),
+      box-shadow   var(--helix-primitive-duration-base) var(--helix-primitive-easing-base);
+  }
+  :is([data-helix-part="date-picker-wrapper"], [data-helix-part="date-range-picker-wrapper"]):hover:not([data-disabled]):not([data-invalid]):not(:focus-within) {
+    border-color: var(--helix-input-border-hover);
+  }
+  :is([data-helix-part="date-picker-wrapper"], [data-helix-part="date-range-picker-wrapper"]):is(:focus-within, [data-expanded]):not([data-invalid]) {
+    border-color: var(--helix-input-border-focus);
+    box-shadow:   var(--helix-input-shadow-focus);
+  }
+  :is([data-helix-part="date-picker-wrapper"], [data-helix-part="date-range-picker-wrapper"])[data-invalid] {
+    border-color: var(--helix-input-border-invalid);
+  }
+  :is([data-helix-part="date-picker-wrapper"], [data-helix-part="date-range-picker-wrapper"])[data-invalid]:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--helix-input-border-invalid) 20%, transparent);
+  }
+  :is([data-helix-part="date-picker-wrapper"], [data-helix-part="date-range-picker-wrapper"])[data-disabled] {
+    background-color: var(--helix-input-fill-disabled);
+    border-color:     var(--helix-input-border-disabled);
+    cursor:           not-allowed;
+  }
+
+  [data-helix-part="date-picker-input"],
+  [data-helix-part="date-range-picker-start"],
+  [data-helix-part="date-range-picker-end"] {
+    flex:        1;
+    min-width:   0;
+    height:      100%;
+    padding:     0;
+    background:  transparent;
+    border:      none;
+    outline:     none;
+    color:       var(--helix-input-text-value);
+    font-family: inherit;
+    font-size:   var(--helix-input-text-valueFontSize-m);
+    font-weight: var(--helix-textStyle-body-m-regular-fontWeight);
+    line-height: var(--helix-lineHeight-m);
+    font-variant-numeric: tabular-nums;
+  }
+  :is([data-helix-part="date-picker-input"], [data-helix-part="date-range-picker-start"], [data-helix-part="date-range-picker-end"])::placeholder {
+    color: var(--helix-input-text-placeholder);
+  }
+  :is([data-helix-part="date-picker-input"], [data-helix-part="date-range-picker-start"], [data-helix-part="date-range-picker-end"]):disabled,
+  :is([data-helix-part="date-picker-input"], [data-helix-part="date-range-picker-start"], [data-helix-part="date-range-picker-end"]):disabled::placeholder {
+    color:  var(--helix-input-text-disabled);
+    cursor: not-allowed;
+  }
+  [data-helix-part="date-range-picker-separator"] {
+    display:     flex;
+    flex-shrink: 0;
+    color:       var(--helix-input-icon-default);
+  }
+  [data-helix-part="date-range-picker-wrapper"][data-disabled] [data-helix-part="date-range-picker-separator"] {
+    color: var(--helix-color-icon-disabled);
+  }
+
+  [data-helix-part="date-picker-description"],
+  [data-helix-part="date-range-picker-description"] {
+    margin:      0;
+    font-size:   var(--helix-input-text-descriptionFontSize);
+    color:       var(--helix-input-text-description);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+  [data-helix-part="date-picker-error"],
+  [data-helix-part="date-range-picker-error"] {
+    margin:      0;
+    font-size:   var(--helix-input-text-errorFontSize);
+    color:       var(--helix-input-text-error);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+
+  /* The range calendar is two months wide: lift the Popover's 320px max-width, still inside the viewport. */
+  [data-picker-popover="range"] {
+    max-width: calc(100vw - 2 * var(--helix-spacing-xs));
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════
      TABS
      Contract: contracts/components/Tabs.json
      Rationale: contracts/components/Tabs.json — APG tablist, roving tabindex, automatic activation.

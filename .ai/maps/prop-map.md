@@ -62,6 +62,14 @@ The `verify:props` script rejects any prop name in the "Never" column found in `
 | `fullWidth`  | `block`, `fluid`, `stretch`     | 100% width behavior                               |
 | `align`      | `textAlign`, `justifyContent`   | Content alignment within component                |
 
+## Value bounds
+
+| ✅ Canonical | ❌ Anti-synonyms                   | Notes                                              |
+|-------------|----------------------------------|---------------------------------------------------|
+| `min`       | `minDate`, `minValue`, `from`, `earliest` | Earliest (or smallest) value the user can pick — same name as the native `<input>` attribute (owner 2026-12-16, DatePicker) |
+| `max`       | `maxDate`, `maxValue`, `until`, `latest`  | Latest (or largest) value the user can pick — same name as the native `<input>` attribute (owner 2026-12-16, DatePicker) |
+| `range`     | `isRange`, `selectionMode`, `isRangePicker` | Boolean: the value is a `{ start, end }` span instead of one value (Calendar) |
+
 ## Anatomy size values
 
 Always use the short single-letter scale:
