@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Calendar: the focus ring of a selected day is no longer cut by the next days (latest commit)
+- 2026-12-17 — Merge branch 'claude/date-picker-tweaks-1797508376' of https://github.com/MartaCondeDesign/helixds into claude/date-picker-tweaks-1797508376 (latest commit)
+- 2026-12-17 — Calendar: the focus ring of a selected day is no longer cut by the next days ([`a87eea3`](https://github.com/MartaCondeDesign/helixds/commit/a87eea3))
+- 2026-12-17 — Update CHANGELOG.md for #74 ([`1a1f9a0`](https://github.com/MartaCondeDesign/helixds/commit/1a1f9a0))
 - 2026-12-17 — DateRangePicker: arrow right after the start date; Calendar: dot under today ([`07b8f33`](https://github.com/MartaCondeDesign/helixds/commit/07b8f33))
   - Each date in the range field is as wide as its text, so the arrow follows the start and the calendar button sits at the end
   - Today draws a 4px dot under its number (component.calendar.day.today-dot*, white on a selected day)
