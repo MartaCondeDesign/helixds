@@ -3,6 +3,7 @@
 import { getArchetype, getComponent, getPattern, getToken, listArchetypes, listComponents, search, searchTokens } from './helix-query-lib.ts';
 import { scaffoldCustom } from './scaffold-custom.ts';
 import { dashboard } from './helix-dashboard.ts';
+import { brief, formatBrief } from './component-brief.ts';
 import fs from 'node:fs';
 import { validateSnippet } from '../packages/mcp/src/validate.ts';
 
@@ -11,6 +12,16 @@ const args = process.argv.slice(2);
 
 if (args[0] === 'scaffold:custom') {
   scaffoldCustom(args.slice(1));
+  process.exit(0);
+}
+
+// Everything to read before building or changing one component, in one read (contract, tokens, patterns, family, Figma)
+if (args[0] === 'brief') {
+  const target = args.slice(1).find(a => !a.startsWith('--'));
+  if (!target) { console.error('Usage: pnpm helix brief <Name> [--json]'); process.exit(1); }
+  const b = brief(target);
+  if ('error' in b) { console.error(`Error: ${b.error}`); process.exit(1); }
+  process.stdout.write(args.includes('--json') ? JSON.stringify(b, null, 2) + '\n' : formatBrief(b));
   process.exit(0);
 }
 
@@ -50,6 +61,8 @@ function main() {
   Commands:
     components [--status draft|beta|stable]  List components
     component <Name>                         Get an exact component contract
+    brief <Name>                             All you read before building/changing it: contract, its tokens,
+                                             patterns, family rules, code → Figma table, status, files
     token <dot.path>                         Get a semantic token
     tokens <concept>                         Find tokens by what they're for ("danger background")
     pattern <name>                           Get a documented composition pattern

@@ -33,6 +33,9 @@ export { SegmentedControl } from './components/SegmentedControl';
 export { Popover } from './components/Popover';
 export { Tabs } from './components/Tabs';
 export { Chart } from './components/Chart';
+export { Calendar } from './components/Calendar';
+export { DatePicker } from './components/DatePicker';
+export { DateRangePicker } from './components/DateRangePicker';
 
 // Layout
 export { TopBar }     from './layout/TopBar';
@@ -74,6 +77,9 @@ export { doc as SegmentedControlDoc } from './components/SegmentedControl/Segmen
 export { doc as PopoverDoc } from './components/Popover/Popover.doc';
 export { doc as TabsDoc } from './components/Tabs/Tabs.doc';
 export { doc as ChartDoc }      from './components/Chart/Chart.doc';
+export { doc as CalendarDoc }   from './components/Calendar/Calendar.doc';
+export { doc as DatePickerDoc } from './components/DatePicker/DatePicker.doc';
+export { doc as DateRangePickerDoc } from './components/DateRangePicker/DateRangePicker.doc';
 export { doc as TopBarDoc }     from './layout/TopBar/TopBar.doc';
 export { doc as SideNavDoc }    from './layout/SideNav/SideNav.doc';
 export { doc as AppShellDoc }   from './layout/AppShell/AppShell.doc';
@@ -119,6 +125,9 @@ export type { SegmentedControlProps, SegmentedControlOption }        from './com
 export type { PopoverProps, PopoverPlacement }                       from './components/Popover';
 export type { TabsProps, TabsOption }                                from './components/Tabs';
 export type { ChartProps, ChartSeries, ChartVariant }                from './components/Chart';
+export type { CalendarProps, CalendarValue, CalendarHandle, DateRange } from './components/Calendar';
+export type { DatePickerProps }                                      from './components/DatePicker';
+export type { DateRangePickerProps }                                 from './components/DateRangePicker';
 export type { TopBarProps }                                          from './layout/TopBar';
 export type { SideNavProps }                                         from './layout/SideNav';
 export type { AppShellProps }                                        from './layout/AppShell';

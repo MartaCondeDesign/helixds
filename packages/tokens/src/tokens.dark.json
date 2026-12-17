@@ -82,5 +82,12 @@
       "xl": { "$value": "{primitive.shadow.dark.xl}", "$type": "shadow" },
       "xl-up": { "$value": "{primitive.shadow.dark.xl-up}", "$type": "shadow" }
     }
+  },
+  "component": {
+    "switch": {
+      "thumb": {
+        "shadow": { "$value": "{primitive.shadow.dark.xs}", "$type": "shadow" }
+      }
+    }
   }
 }
