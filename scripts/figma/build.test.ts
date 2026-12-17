@@ -123,3 +123,12 @@ test('pack sends what repeats once, and loses nothing', () => {
   assert.deepEqual(unpack(packed), data);
   assert.equal(JSON.stringify({ table, packed }).match(/semantic\.spacing\.2xs/g)!.length, 1);
 });
+
+test("the property table follows Button's in the file: rows variant > size, columns fullWidth > state, disabled, isLoading", () => {
+  const { rows, cols } = plan('Button').propstar;
+  assert.deepEqual(Object.keys(rows[0]!.props), ['variant', 'size']);
+  assert.equal(rows.length, 4 * 3);
+  const col = (c: { props: Record<string, string> }) => c.props.disabled === 'true' ? 'disabled' : c.props.isLoading === 'true' ? 'isLoading' : c.props.state;
+  const half = ['default', 'hover', 'press', 'focus', 'disabled', 'isLoading'];
+  assert.deepEqual(cols.map(c => `${c.props.fullWidth}:${col(c)}`), [...half.map(h => `false:${h}`), ...half.map(h => `true:${h}`)]);
+});

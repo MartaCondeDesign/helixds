@@ -65,7 +65,7 @@ No `tabler/` prefix. No `Icon` prefix. Just the bare name.
 
 ```js
 // use_figma: read-only check
-const iconsPage = figma.root.children.find(p => p.name === 'Icons');
+const iconsPage = figma.root.children.find(p => p.name.replace(/^[^\p{L}\p{N}]+/u, '').trim() === 'Icons'); // the page is '✨ Icons': ignore what comes before the name
 const existing = iconsPage
   ? iconsPage.findAll(n => n.type === 'COMPONENT').map(n => ({ id: n.id, name: n.name }))
   : [];
@@ -249,7 +249,7 @@ After import, return a map of `{ 'Plus': 'componentId', 'ArrowRight': 'component
 
 ```js
 // use_figma: collect existing icon component IDs
-const iconsPage = figma.root.children.find(p => p.name === 'Icons');
+const iconsPage = figma.root.children.find(p => p.name.replace(/^[^\p{L}\p{N}]+/u, '').trim() === 'Icons'); // the page is '✨ Icons': ignore what comes before the name
 await figma.setCurrentPageAsync(iconsPage);
 const comps = iconsPage.findAll(n => n.type === 'COMPONENT');
 const map = {};
