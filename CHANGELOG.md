@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([#66](https://github.com/MartaCondeDesign/helixds/pull/66))
+- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([#68](https://github.com/MartaCondeDesign/helixds/pull/68))
+  - Record every session's tool errors; a monthly report with proposals
+- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helixds/commit/40310a8))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
 - 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadf))
   - DatePicker, DateRangePicker and Calendar
