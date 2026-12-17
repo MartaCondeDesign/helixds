@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from '@storybook/test';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   IconMail,
   IconLock,
@@ -167,6 +167,7 @@ export const LoginFormPattern: Story = {
     const [emailAttempt, setEmailAttempt] = useState(0);
     const [isLoading, setIsLoading]       = useState(false);
     const [formError, setFormError]       = useState<string | null>(null);
+    const emailRef = useRef<HTMLInputElement>(null);
 
     async function handleSubmit(e: React.FormEvent) {
       e.preventDefault();
@@ -177,6 +178,8 @@ export const LoginFormPattern: Story = {
         // both attempts with nothing in between to edge-detect.
         setEmailInvalid(true);
         setEmailAttempt(n => n + 1);
+        // Failed submit: focus to the invalid field, never left on the button (patterns/form-validation.md).
+        requestAnimationFrame(() => emailRef.current?.focus());
         return;
       }
       setEmailInvalid(false);
@@ -202,10 +205,12 @@ export const LoginFormPattern: Story = {
           Sign in
         </h2>
 
-        {formError && <Badge variant="danger" label={formError} />}
+        {/* Always rendered, so the server's answer is announced when it appears (a live region must exist first). */}
+        <span role="alert">{formError && <Badge variant="danger" label={formError} />}</span>
 
         <Input
           disabled={disabled} hideLabel={hideLabel}
+          ref={emailRef}
           label="Email" type="email" required autoComplete="email"
           icon={IconMail}
           value={email} onChange={e => setEmail(e.target.value)}

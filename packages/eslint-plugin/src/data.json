@@ -195,7 +195,8 @@
       "indeterminate",
       "id",
       "name",
-      "value"
+      "value",
+      "aria-describedby"
     ],
     "CheckboxGroup": [
       "label",

@@ -29,6 +29,7 @@ Ask in order; the first yes wins.
 5. Several lines (a comment, a description)? → `Textarea`. [Textarea.purpose] [Input.neverUseFor]
 
 Several fields together → the form-field-group pattern; a search box over a list → the search-filter pattern. [pattern: form-field-group] [pattern: search-filter]
+A form that validates on submit → the form-validation pattern: a failed submit focuses the first invalid field, `isLoading` keeps focus, success is announced (`pnpm a11y:flows` checks it). [pattern: form-validation]
 
 ## Side by side
 

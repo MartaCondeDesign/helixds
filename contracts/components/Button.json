@@ -34,7 +34,7 @@
       {
         "name": "loading",
         "description": "The action triggered by the button is in progress. The button is non-interactive and shows a spinner.",
-        "aria": "aria-busy='true'"
+        "aria": "aria-busy='true' + aria-disabled='true'; never native disabled, so the button keeps focus while the action runs (WCAG 2.4.3, .ai/maps/patterns/form-validation.md)"
       },
       {
         "name": "disabled",

@@ -68,6 +68,18 @@ jobs:
           pnpm eval:run
           pnpm eval:calibrate
 
+      # A form can pass every scanner and still be impossible to finish with the keyboard (arXiv 2612.02028).
+      # So the built Storybook is driven with the keyboard only: the safety net is tested on planted barriers
+      # first, then every form is sent (a11y:flows), then the keyboard-only journeys of Pages/Form run.
+      - name: Keyboard-only flows
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm -s test:a11y-flows
+          python3 -m http.server 6006 --directory apps/storybook/dist >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:6006/index.json && break; sleep 1; done
+          pnpm -s a11y:flows
+          (cd apps/storybook && npx test-storybook --url http://localhost:6006 stories/Form.stories.tsx)
+
       - name: Package tests
         run: pnpm -r test
       - name: Agent hook tests

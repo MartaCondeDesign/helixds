@@ -297,11 +297,6 @@
             "true"
           ]
         },
-        "combobox-error": {
-          "role": [
-            "alert"
-          ]
-        },
         "combobox-required": {
           "aria-hidden": [
             "true"

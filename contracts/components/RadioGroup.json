@@ -119,11 +119,9 @@
         "radio-input": {
           "aria-invalid": [
             "true"
-          ]
-        },
-        "radio-error": {
-          "role": [
-            "alert"
+          ],
+          "aria-describedby": [
+            "(id)"
           ]
         },
         "radio-required": {

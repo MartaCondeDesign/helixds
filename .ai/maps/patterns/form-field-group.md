@@ -44,7 +44,7 @@ when: "A form with 2-6 fields, a submit action, and optional inline validation."
 ## Code
 
 ```tsx
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Input, Button, Badge } from '@helixds/react';
 import { IconMail, IconLock } from '@tabler/icons-react';
 
@@ -54,6 +54,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
   const [emailInvalid, setEmailInvalid] = useState(false);
   const [isLoading, setIsLoading]   = useState(false);
   const [formError, setFormError]   = useState<string | null>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -62,6 +63,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
 
     if (!email.includes('@')) {
       setEmailInvalid(true);
+      requestAnimationFrame(() => emailRef.current?.focus()); // never leave focus on the button (form-validation.md)
       return;
     }
 
@@ -78,11 +80,11 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
   return (
     <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-125)', maxWidth: '360px' }}>
 
-      {formError && (
-        <Badge variant="danger" label={formError} />
-      )}
+      {/* Always rendered, so the server's answer is announced when it appears */}
+      <span role="alert">{formError && <Badge variant="danger" label={formError} />}</span>
 
       <Input
+        ref={emailRef}
         label="Email"
         type="email"
         required
@@ -124,6 +126,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
 4. Field-level errors → `errorMessage` prop on Input with `invalid` state
 5. Always use `required` + `aria-required` via the Input's `required` prop
 6. Never disable the submit button to prevent submission — use `isLoading` + server validation
+7. Failed submit, loading and success follow `form-validation.md`: focus to the first invalid field, `isLoading` keeps focus, success is announced
 
 ## Anti-patterns
 

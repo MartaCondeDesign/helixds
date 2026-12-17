@@ -216,8 +216,9 @@
   /* States */
   /* Loading keeps the variant's own colors — no graying, no opacity. The spinner in front of the
      label is the only visible change; the button still reads as "this is a primary/danger/etc
-     action", just busy right now. `disabled` is native on the element while loading (see
-     Button.tsx), so every rule below has to say `:not([data-loading])` to stay loading-only. */
+     action", just busy right now. a loading button stays focusable (aria-disabled, not native
+     `disabled`, see Button.tsx), so it is styled by [data-loading]; the :disabled rules below keep
+     `:not([data-loading])` for a button that is both. */
   [data-helix-part="button"][data-loading] {
     cursor:  not-allowed;
     pointer-events: none;

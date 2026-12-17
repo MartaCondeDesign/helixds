@@ -58,7 +58,7 @@ const RadioButton = ({
           <span id={descId} data-helix-part="radio-item-description">{description}</span>
         )}
         {errorMessage && (
-          <span id={errId} data-helix-part="radio-item-error" role="alert">{errorMessage}</span>
+          <span id={errId} data-helix-part="radio-item-error">{errorMessage}</span>
         )}
       </span>
     </label>

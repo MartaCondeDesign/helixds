@@ -75,7 +75,7 @@ nobody adds them again):
   not two booleans, because code shows one or the other, never both.
 - **`aria-*` (`aria-describedby`, `aria-label`…):** read by screen readers only and set by code — Tooltip sets
   `aria-describedby` on its trigger. Nothing to draw. Components built on a native element accept them without
-  declaring them; only Avatar (a `<span>`) and Tooltip declare `aria-describedby`, so Avatar can be a Tooltip trigger.
+  declaring them; only Avatar (a `<span>`) and Tooltip declare `aria-describedby`, so Avatar can be a Tooltip trigger, and Checkbox, so CheckboxGroup can link its error on each option.
 
 **A Figma property with no code prop is a failure, not a note:** figma-map lists it as `**Only in Figma:** ✗` and
 the component isn't ✓ synced until it's renamed to the code prop, removed, or approved in the contract's
