@@ -5881,22 +5881,22 @@
     },
     "Spinner": {
       "Default": {
-        "figma": null,
+        "figma": "size=16",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "WithLabel": {
         "figma": null,
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "not drawn in Figma — label is not drawn in Figma: it is the accessible name (size=24 shows the look) (approved 2026-12-17)"
       },
       "Sizes": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": ""
       }
     },
     "Switch": {

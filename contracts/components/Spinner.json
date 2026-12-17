@@ -2,20 +2,16 @@
   "$schema": "../component.schema.json",
   "name": "Spinner",
   "version": "0.1.0",
-  "status": "beta",
-
+  "status": "stable",
   "purpose": "Shows that something is loading or an action is in progress, as a small turning symbol inside a control or on its own.",
   "import": "import { Spinner } from '@helixds/react';",
   "archetype": "feedback-status",
-
   "neverUseFor": [
     "Progress you can measure (a percentage, a step count) — show the amount instead of an endless spinner",
     "Loading a whole page or a large area whose layout is known — use a skeleton of the content instead",
     "The loading state of a Button, IconButton or Input — pass their isLoading prop; they draw the Spinner themselves"
   ],
-
   "rationale": "Button, IconButton and Input each drew the same hand-written 8-ray SVG, so Figma had nothing to instance and the three copies could drift. Spinner is that one drawing, rendered once: an inline <svg> (no native HTML equivalent — <progress> without a value is an indeterminate bar, a different shape, and can't take currentColor; an Icon from Tabler, IconLoader, was rejected because its rays differ from the shipped spinner). Size and line weight follow Icon's size scale and the ADR-014 stroke rule; color is currentColor so it takes its control's icon color. With a label it announces itself (role=status); without one it is decorative and its control says it's busy (aria-busy). The turn speed is component.spinner.duration (owner's decision 2026-12-17); under prefers-reduced-motion the global rule stops it after one turn.",
-
   "governance": {
     "mayExtendLocally": [
       "Pick a size from Icon's scale",
@@ -26,12 +22,10 @@
       "Changing the turn speed (component.spinner.duration)"
     ]
   },
-
   "states": {
     "intrinsic": [],
     "authored": []
   },
-
   "anatomy": [
     {
       "part": "spinner",
@@ -39,7 +33,6 @@
       "description": "Root <svg>, 24×24 viewBox, stroke currentColor, line width from the ADR-014 stroke rule for its size. Turns with helix-spin over component.spinner.duration. With label: role=status and aria-label; without: aria-hidden."
     }
   ],
-
   "props": [
     {
       "name": "size",
@@ -58,11 +51,21 @@
       "description": "Additional className for the root svg."
     }
   ],
-
   "sizing": {
     "height": {
       "mode": "fixed",
-      "values": { "12": 12, "14": 14, "16": 16, "18": 18, "20": 20, "24": 24, "28": 28, "32": 32, "36": 36, "40": 40 },
+      "values": {
+        "12": 12,
+        "14": 14,
+        "16": 16,
+        "18": 18,
+        "20": 20,
+        "24": 24,
+        "28": 28,
+        "32": 32,
+        "36": 36,
+        "40": 40
+      },
       "unit": "px",
       "note": "Icon's size scale, not the ADR-004 control ladder: a spinner sits where an icon would."
     },
@@ -71,12 +74,16 @@
       "note": "Square: width equals height."
     }
   },
-
   "tokenPolicy": {
-    "allowed": ["color.icon", "duration"],
-    "forbidden": ["primitive.color", "color.text"]
+    "allowed": [
+      "color.icon",
+      "duration"
+    ],
+    "forbidden": [
+      "primitive.color",
+      "color.text"
+    ]
   },
-
   "a11y": {
     "role": "status when labelled, presentation (aria-hidden) when decorative",
     "announces": [],
@@ -174,11 +181,26 @@
       "changed": "2026-12-17"
     }
   },
-
   "figma": {
     "states": [],
     "properties": [
-      { "name": "size", "type": "VARIANT", "values": ["12", "14", "16", "18", "20", "24", "28", "32", "36", "40"], "codeProp": "size" }
+      {
+        "name": "size",
+        "type": "VARIANT",
+        "values": [
+          "12",
+          "14",
+          "16",
+          "18",
+          "20",
+          "24",
+          "28",
+          "32",
+          "36",
+          "40"
+        ],
+        "codeProp": "size"
+      }
     ],
     "propertyMap": {
       "label": {
@@ -187,6 +209,15 @@
         "approved": "2026-12-17",
         "reason": "not drawn: it is the spinner's accessible name, read by screen readers only"
       }
+    },
+    "stories": {
+      "Default": "size=16",
+      "WithLabel": {
+        "figma": null,
+        "reason": "label is not drawn in Figma: it is the accessible name (size=24 shows the look)",
+        "approved": "2026-12-17"
+      },
+      "Sizes": "layout"
     }
   }
 }

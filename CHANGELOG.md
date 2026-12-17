@@ -100,7 +100,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Record the Figma sync of Spinner, Button, IconButton and Input (latest commit)
+- 2026-12-17 — Spinner: map its stories to Figma (owner's choice) (latest commit)
+- 2026-12-17 — Record the Figma sync of Spinner, Button, IconButton and Input ([`32042c9`](https://github.com/MartaCondeDesign/helixds/commit/32042c9))
 - 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
   - Figma build: find the icons page by its real name (✨ Icons)
   - Figma tables follow Button's layout; skills find the ✨ Icons page

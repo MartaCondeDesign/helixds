@@ -6,7 +6,7 @@ Every Helix component prop, the Figma property it must be (same name, same kind)
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
 **Parity today: 242 of 277 code props match Figma exactly.**
-**Story coverage: 213 of 244 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Story coverage: 216 of 244 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -1187,7 +1187,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `side-panel-root`, `side-panel-header`, `side-panel-title`, `icon-button`, `side-panel-close`, `side-panel-body`
 
-### Spinner (`v0.1.0`, beta)
+### Spinner (`v0.1.0`, stable)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -1201,11 +1201,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✗ 3 of 3 without an approved Figma representation
+**Stories → Figma:** ✓ all 3 stories
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithLabel` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Sizes` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Default` → ✓ `size=16`
+- `WithLabel` → ✓ not drawn in Figma — label is not drawn in Figma: it is the accessible name (size=24 shows the look) (approved 2026-12-17)
+- `Sizes` → ✓ layout of existing variants
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `spinner`
 
