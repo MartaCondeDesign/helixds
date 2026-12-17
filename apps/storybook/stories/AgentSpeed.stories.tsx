@@ -19,29 +19,49 @@ type Build = {
 const speed = rawSpeed as unknown as { updated: string; builds: Build[] };
 const builds = speed.builds;
 const code = builds.filter(b => b.phase === 'code' && b.ttfwSec !== null) as Array<Build & { ttfwSec: number }>;
-const figma = builds.filter(b => b.phase === 'figma');
-const figmaRead = figma.flatMap(b => b.ttfwSec === null ? [] : [b.ttfwSec]);
 
 const minutes = (sec: number) => Math.round(sec / 6) / 10;
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const when = (iso: string) => `${day(iso)} ${iso.slice(11, 16)}`;
 
-const first = code[0]; const last = code.at(-1);
-const trend = first && last && first !== last ? last.ttfwSec - first.ttfwSec : null;
 
 const names = [...new Set(builds.map(b => b.name))];
 
 const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
 
-function Metric({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return (
-    <StatCard label={label}>
-      <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{value}</strong>
-      <span style={small}>{detail}</span>
-    </StatCard>
-  );
+
+// One step of a build: which sessions it counts and how long the step took in each (oldest first).
+type Step = { label: string; detail: string; pick: (b: Build) => number | null };
+const STEPS: Step[] = [
+  { label: 'Reading files', detail: 'AI Speed: what the agent reads before its first line of code', pick: b => b.phase === 'code' ? b.ttfwSec : null },
+  { label: 'Writing code', detail: 'From the first file written to the last, checks and fixes included', pick: b => b.phase === 'code' && b.ttfwSec !== null ? Math.max(0, b.activeSec - b.ttfwSec) : null },
+  { label: 'Figma planning', detail: 'Reading the contract and the file before the first change on the canvas', pick: b => b.phase === 'figma' ? b.ttfwSec : null },
+  { label: 'Figma design', detail: 'Building or updating the component set', pick: b => b.phase === 'figma' && b.ttfwSec !== null ? Math.max(0, b.activeSec - b.ttfwSec) : null },
+];
+const byStart = [...builds].sort((a, b) => a.started.localeCompare(b.started));
+// The step's typical time now (median of every session) and before its latest session.
+function stepTrend(pick: Step['pick']) {
+  const rows = byStart.flatMap(b => { const v = pick(b); return v === null ? [] : [{ v, at: b.started }]; });
+  const prev = rows.slice(0, -1);
+  return { now: median(rows.map(r => r.v)), then: prev.length ? median(prev.map(r => r.v)) : null, date: prev.at(-1)?.at ?? null };
 }
+const trends = STEPS.map(s => stepTrend(s.pick));
+const add = (xs: Array<number | null>) => xs.some(x => x === null) ? null : xs.reduce<number>((a, x) => a + x!, 0);
+const estimate = {
+  now: add(trends.map(t => t.now)),
+  then: add(trends.map(t => t.then ?? t.now)),
+  date: trends.map(t => t.date).filter((d): d is string => !!d).sort().at(-1) ?? null,
+};
+
+// Green when the time went down since the last time, red when it went up (owner 2026-12-17, as on Health).
+function Change({ now, then, date }: { now: number | null; then: number | null; date: string | null }) {
+  if (now === null || then === null || !date) return <span style={small}>No earlier time to compare</span>;
+  if (now === then) return <span style={small}>Same as on {day(date)}</span>;
+  const faster = now < then;
+  return <Badge size="xs" variant={faster ? 'success' : 'danger'} label={`${faster ? 'Faster' : 'Slower'} than ${minSec(then)} on ${day(date)}`} />;
+}
+
 
 // Per component, every session added up by step: reading before the first write, then the rest (writing).
 const sum = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) : null);
@@ -133,14 +153,33 @@ function AgentSpeedPage() {
         description="How fast an AI agent builds a Helix component, measured from its own session. AI Speed is the time to first write: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Every time here is clean time: waits for the person (between prompts, permission prompts, questions) never count. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
+      {/* The estimate first and big (like Health Score), then one card per step of a build (owner 2026-12-17).
+          Each card's badge compares it with the time before the latest session of that step: green when it went
+          down, red when it went up. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        {/* One card per step of a build, so it reads at a glance where the time goes (owner 2026-12-16).
-            Reading = the time before the first write (AI Speed); the rest of the session is the writing. */}
-        <Metric label="Reading files" value={minSec(median(code.map(b => b.ttfwSec)))} detail={`AI Speed: files the agent reads before its first line of code · over ${code.length} builds${trend === null ? '' : `, ${trend <= 0 ? 'faster' : 'slower'} by ${minSec(Math.abs(trend))} than the first`}`} />
-        <Metric label="Writing code" value={minSec(median(code.map(b => Math.max(0, b.activeSec - b.ttfwSec))))} detail="From the first file written to the last, checks and fixes included" />
-        <Metric label="Figma planning" value={minSec(median(figmaRead))} detail="Reading the contract and the file before the first change on the canvas" />
-        <Metric label="Figma design" value={minSec(median(figma.flatMap(b => b.ttfwSec === null ? [] : [Math.max(0, b.activeSec - b.ttfwSec)])))} detail={`Building or updating the component set · over ${figma.length} sessions`} />
-        <Metric label="Figma review" value="—" detail="Not measured yet: the audit runs inside the Figma session, so its time is part of Figma design" />
+        <div style={{ gridColumn: 'span 2', gridRow: 'span 2', display: 'grid' }}>
+          <Card header="Estimated time per component">
+            <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)', justifyItems: 'start' }}>
+              <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-display-6xl-bold-fontSize)', lineHeight: 'var(--helix-textStyle-display-6xl-bold-lineHeight)' }}>{minSec(estimate.now)}</strong>
+              <span style={small}>A new component from contract to Figma: the typical time of each step below, added up</span>
+              <Change now={estimate.now} then={estimate.then} date={estimate.date} />
+            </div>
+          </Card>
+        </div>
+        {STEPS.map(step => {
+          const t = stepTrend(step.pick);
+          return (
+            <StatCard key={step.label} label={step.label}>
+              <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{minSec(t.now)}</strong>
+              <span style={small}>{step.detail}</span>
+              <Change now={t.now} then={t.then} date={t.date} />
+            </StatCard>
+          );
+        })}
+        <StatCard label="Figma review">
+          <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>—</strong>
+          <span style={small}>Not measured yet: the audit runs inside the Figma session, so its time is part of Figma design</span>
+        </StatCard>
       </div>
 
       {/* Build after build: every code build, oldest first, with the running median, so the trend reads at a glance. */}

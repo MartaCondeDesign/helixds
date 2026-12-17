@@ -99,7 +99,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([#68](https://github.com/MartaCondeDesign/helixds/pull/68))
+- 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([#70](https://github.com/MartaCondeDesign/helixds/pull/70))
+  - AI Speed Timeline: report aligned with the title, the three controls on one line
+  - AI Speed: big Estimated time per component card, green/red change badge on every step
+- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([`b71f3cf`](https://github.com/MartaCondeDesign/helixds/commit/b71f3cf))
   - Record every session's tool errors; a monthly report with proposals
 - 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helixds/commit/40310a8))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
