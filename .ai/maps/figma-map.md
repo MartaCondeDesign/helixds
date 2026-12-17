@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 240 of 276 code props match Figma exactly.**
+**Parity today: 242 of 277 code props match Figma exactly.**
 **Story coverage: 213 of 244 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -217,7 +217,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `badge`, `badge-content`, `badge-icon`, `badge-label`
 
-### Button (`v2.1.0`, beta)
+### Button (`v2.1.0`, stable)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -720,7 +720,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `icon-button`
 
-### Input (`v2.0.0`, beta)
+### Input (`v2.0.0`, stable)
 
 **Pattern:** `form-field` (.ai/maps/figma-conversion.md)
 
@@ -1191,9 +1191,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `size` | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40` | `VARIANT` `size` = `12` / `14` / `16` / `18` / `20` / `24` / `28` / `32` / `36` / `40` | same values as code · `union` | ✗ not in Figma |
+| `size` | `12 \| 14 \| 16 \| 18 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40` | `VARIANT` `size` = `12` / `14` / `16` / `18` / `20` / `24` / `28` / `32` / `36` / `40` | same values as code · `union` | ✓ |
 | `label` | `string \| undefined` | — no Figma property | exception, approved 2026-12-17 — not drawn: it is the spinner's accessible name, read by screen readers only | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 

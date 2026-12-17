@@ -1525,6 +1525,29 @@
         }
       ]
     },
+    "Spinner": {
+      "nodeId": "902:34",
+      "type": "COMPONENT_SET",
+      "page": "Spinner",
+      "properties": [
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24",
+            "28",
+            "32",
+            "36",
+            "40"
+          ]
+        }
+      ]
+    },
     "Switch": {
       "nodeId": "602:362",
       "type": "COMPONENT_SET",
