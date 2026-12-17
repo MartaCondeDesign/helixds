@@ -70,7 +70,7 @@ export function CheckboxGroup({
             // through `invalid` + `errorMessage`.
             invalid={invalid}
             // The group's error on each option too: many screen readers never read a fieldset's description.
-            aria-describedby={errId}
+            {...(errId ? { 'aria-describedby': errId } : {})}
           />
         ))}
       </div>
