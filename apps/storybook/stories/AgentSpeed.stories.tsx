@@ -176,11 +176,11 @@ function EveryComponentChart() {
             description="One bar per component, A to Z: the minutes of its latest version (the sessions of its last day), step by step. Older versions are in the table below."
             categories={rows.map(r => r.name)}
             series={[
-              { name: 'Reading files (min)', data: rows.map(r => m(r.v.codeRead)) },
-              { name: 'Writing code (min)', data: rows.map(r => m(r.v.codeWrite)) },
-              { name: 'Figma planning (min)', data: rows.map(r => m(r.v.figmaRead)) },
-              { name: 'Figma design (min)', data: rows.map(r => m(r.v.figmaWrite)) },
-              { name: 'Documentation (min)', data: rows.map(r => m(r.v.docs)) },
+              { name: 'Reading files', data: rows.map(r => m(r.v.codeRead)) },
+              { name: 'Writing code', data: rows.map(r => m(r.v.codeWrite)) },
+              { name: 'Figma planning', data: rows.map(r => m(r.v.figmaRead)) },
+              { name: 'Figma design', data: rows.map(r => m(r.v.figmaWrite)) },
+              { name: 'Documentation', data: rows.map(r => m(r.v.docs)) },
             ]}
           />
         </div>
@@ -291,8 +291,8 @@ function AgentSpeedPage() {
           description="Every month from the first build to today: the median minutes the agent read before its first line of code that month, and the median of every build so far. A month with no build keeps the month before's value."
           categories={MONTHS.map(m => m.label)}
           series={[
-            { name: 'This month (min)', data: MONTHS.map(m => minutes(m.month!)) },
-            { name: 'Median so far (min)', data: MONTHS.map(m => minutes(m.sofar!)) },
+            { name: 'This month', data: MONTHS.map(m => minutes(m.month!)) },
+            { name: 'Median so far', data: MONTHS.map(m => minutes(m.sofar!)) },
           ]}
         />
       </Card>
