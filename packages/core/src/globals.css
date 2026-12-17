@@ -3280,9 +3280,12 @@
     color:  var(--helix-calendar-day-text-disabled);
     cursor: not-allowed;
   }
+  /* z-index lifts the focused day above its neighbours: a selected day's ring sits outside the cell,
+     and the next cells (painted later) used to cover its right and bottom edges. */
   [data-helix-part="calendar-day"]:focus-visible {
     outline:        2px solid var(--helix-calendar-day-border-focus);
     outline-offset: -2px;
+    z-index:        1;
   }
   [data-helix-part="calendar-day"][data-selected]:focus-visible {
     outline-offset: 1px;
