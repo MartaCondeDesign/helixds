@@ -87,6 +87,30 @@
             "statusMessage": "Helix: one Figma call at a time"
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-error-trace-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix: session errors"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-error-trace-hook.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Helix: session errors"
+          }
+        ]
       }
     ]
   }

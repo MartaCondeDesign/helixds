@@ -99,9 +99,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([#70](https://github.com/MartaCondeDesign/helixds/pull/70))
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/speed-cards-1797505580 (latest commit)
+- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([`b71f3cf`](https://github.com/MartaCondeDesign/helixds/commit/b71f3cf))
+  - Record every session's tool errors; a monthly report with proposals
+- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helixds/commit/40310a8))
   - AI Speed Timeline: report aligned with the title, the three controls on one line
-  - AI Speed: big Estimated time per component card, green/red change badge on every step
+- 2026-12-17 — Update CHANGELOG.md for #70 ([`40af207`](https://github.com/MartaCondeDesign/helixds/commit/40af207))
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/speed-cards-1797505580 ([`7010fbf`](https://github.com/MartaCondeDesign/helixds/commit/7010fbf))
 - 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadf))
   - DatePicker, DateRangePicker and Calendar
   - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
@@ -110,11 +114,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Tokens component.calendar.* (owner's choices, option A), prop-map min/max/range, figma-conversion skips min like max
   - Contracts, playbooks (DatePicker gap closed), stories with keyboard tests, eval prompts; all three beta (8/8)
   - Changeset for the date pickers
+- 2026-12-17 — AI Speed: big Estimated time per component card, green/red change badge on every step ([`53126fb`](https://github.com/MartaCondeDesign/helixds/commit/53126fb))
 - 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
   - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius
   - Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16)
   - Switch thumb shadow token; figma:build draws color-mix as a state-layer; one Figma call at a time
+- 2026-12-16 — Update CHANGELOG.md for #66 ([`94fa4a9`](https://github.com/MartaCondeDesign/helixds/commit/94fa4a9))
+- 2026-12-16 — AI Speed Timeline: report aligned with the title, the three controls on one line ([`ca02703`](https://github.com/MartaCondeDesign/helixds/commit/ca02703))
 - 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helixds/commit/c0d0dc6))
   - Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md
 - 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
