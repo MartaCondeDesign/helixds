@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — CheckboxGroup links its error on each option; a11y:flows fails on a group-only message (latest commit)
+- 2026-12-17 — Refresh Storybook prop order and figma-map for Checkbox's aria-describedby (latest commit)
+- 2026-12-17 — CheckboxGroup links its error on each option; a11y:flows fails on a group-only message ([`55f29ca`](https://github.com/MartaCondeDesign/helixds/commit/55f29ca))
 - 2026-12-17 — Field errors stop announcing all at once; RadioGroup links its error on each radio ([`2609432`](https://github.com/MartaCondeDesign/helixds/commit/2609432))
 - 2026-12-17 — IconButton contract: record aria-disabled on loading (pnpm a11y) ([`9d2ba79`](https://github.com/MartaCondeDesign/helixds/commit/9d2ba79))
 - 2026-12-17 — Keyboard-only safety nets for forms: a11y:flows, planted-barrier tests, Button keeps focus while loading ([`7aaba7a`](https://github.com/MartaCondeDesign/helixds/commit/7aaba7a))

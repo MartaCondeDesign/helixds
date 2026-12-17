@@ -343,7 +343,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ · in the contract, not in Storybook's props table: `aria-describedby`
+**Storybook props:** ✓ the same props as the contract
 
 **Figma-only `state`:** `default` / `hover` / `focus`
 
