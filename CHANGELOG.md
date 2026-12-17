@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-16 — AI Speed Timeline: aligned report, controls on one line (#66) ([#66](https://github.com/MartaCondeDesign/helixds/pull/66))
-  - AI Speed Timeline: report aligned with the title, the three controls on one line
+- 2026-12-17 — AI Speed: big Estimated time per component card, green/red change badge on every step (latest commit)
+- 2026-12-16 — Update CHANGELOG.md for #66 ([`94fa4a9`](https://github.com/MartaCondeDesign/helixds/commit/94fa4a9))
+- 2026-12-16 — AI Speed Timeline: report aligned with the title, the three controls on one line ([`ca02703`](https://github.com/MartaCondeDesign/helixds/commit/ca02703))
 - 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helixds/commit/c0d0dc6))
   - Foundation: every token table and color family in a bordered frame, icons as bordered tiles; rule in Storybook's CLAUDE.md
 - 2026-12-16 — AI Speed: Helix timeline controls and build-by-build dashboard (#63) ([`bc5c790`](https://github.com/MartaCondeDesign/helixds/commit/bc5c790))
