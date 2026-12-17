@@ -1,7 +1,7 @@
 // The time per process on Metrics/AI/Speed: every moment after the first write belongs to one step.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSteps, withSteps } from './eval-timeline.mjs';
+import { buildSteps, classify, withSteps } from './eval-timeline.mjs';
 
 const ev = (x, kind, label, more = {}) => ({ x: x * 1000, kind, label, sub: '', ok: true, ...more });
 const code = {
@@ -53,4 +53,10 @@ test('a build with no clock of its own gets no steps; one whose block is missing
   const b = { name: 'Alert', phase: 'code', ttfwSec: 10, activeSec: 110 };
   assert.equal(withSteps([b], html)[0].steps.docs, 19);
   assert.deepEqual(withSteps([{ ...b, activeSec: 5, steps: { docs: 1 } }], html)[0].steps, { docs: 1 });
+});
+
+test('an MCP tool named edit or write with no file is not a write, and never stops the recording', () => {
+  assert.notEqual(classify('mcp__chat__edit_message', { message_id: 'x', text: 'y' }).kind, 'write');
+  assert.deepEqual(classify('apply_patch', {}), { kind: 'write', sub: 'o', target: '' });
+  assert.equal(classify('Edit', { file_path: 'packages/core/src/components/Button/Button.tsx' }).kind, 'write');
 });

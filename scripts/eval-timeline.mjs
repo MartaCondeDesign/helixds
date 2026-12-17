@@ -96,7 +96,7 @@ const FILE_LETTER = [
   [/contracts\/components\/.*\.json$/, 'c'], [/\.types\.ts$/, 't'], [/\.stories\.tsx$/, 'y'], [/\.doc\.ts$/, 'd'],
   [/\.css$/, 's'], [/\.test\.|\.spec\./, 'e'], [/\.tsx$/, 'x'], [/tokens.*\.json$/, 'k'], [/\.md$/, 'm'], [/./, 'o'],
 ];
-const fileLetter = p => FILE_LETTER.find(([re]) => re.test(p))[1];
+const fileLetter = p => FILE_LETTER.find(([re]) => re.test(p))?.[1] ?? 'o';
 const pathsIn = cmd => cmd.match(/[\w@~.\/-]+\.(?:md|json|tsx?|css|mjs|jsx?|txt|ya?ml)\b/g) ?? [];
 
 /** One tool call → { kind: read|write|check|figma|other, sub, target } */
@@ -108,7 +108,8 @@ export function classify(name, input = {}) {
   if (/helix_get_pattern|helix_get_archetype/.test(name)) return { kind: 'read', sub: 'refs', target: name };
   if (/helix_validate_snippet/.test(name)) return { kind: 'check', sub: 'hv', target: name };
   if (name === 'Skill') return { kind: 'read', sub: 'skills', target: `Skill ${input.skill ?? ''}` };
-  if (WRITE_TOOLS.test(name)) return { kind: 'write', sub: fileLetter(path), target: path };
+  // an MCP tool named edit/write with no file (a chat's edit_message) writes no code
+  if (WRITE_TOOLS.test(name) && (path || !name.startsWith('mcp__'))) return { kind: 'write', sub: fileLetter(path), target: path };
   if (READ_TOOLS.test(name)) {
     const target = `${path} ${input.pattern ?? ''} ${input.glob ?? ''}`.trim();
     return { kind: 'read', sub: readKind(target), target: target || name };
