@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Tokens panel reads each component's contract (#79) ([#79](https://github.com/MartaCondeDesign/helixds/pull/79))
+- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (latest commit)
+- 2026-12-17 — Tokens panel reads each component's contract (#79) ([`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59))
   - Tokens panel reads each component's contract, not its .doc.ts
   - Changeset: Tokens panel reads the contract
 - 2026-12-17 — Spinner component, used by Button, IconButton and Input (code and Figma) (#77) ([`6c8617f`](https://github.com/MartaCondeDesign/helixds/commit/6c8617f))

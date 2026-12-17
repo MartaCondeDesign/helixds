@@ -29,4 +29,6 @@ export interface ComponentTokenRow {
   state?: 'hover' | 'press' | 'disabled' | 'focus';
   axis?: 'horizontal' | 'vertical';
   meta?: string;
+  /** Where the value is applied: css (default) or js (set by the component's code). */
+  source?: 'css' | 'js';
 }

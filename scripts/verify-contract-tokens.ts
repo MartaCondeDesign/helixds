@@ -8,10 +8,12 @@
  *   ✗ the CSS applies a var(--helix-*) no row lists
  *   ✗ the CSS applies a raw value (hex, rgb(), px…) no `value` row records: it has no token, so the
  *     contract must at least say so (the panel shows it marked "no token")
+ *   ✗ a `value` row records a raw value the CSS no longer applies on that part (stale, e.g. copied from an
+ *     old .doc.ts); a row set by the component's code instead of its CSS says `"source": "js"`
  *
  * --fix appends a row for every gap it can describe from the CSS alone (part, property, token or value,
  * variant/size/state from the selector). It never removes a row and never picks a token: an unknown
- * token stays an error for a person to resolve. Needs packages/tokens/dist/helix.css
+ * token stays an error for a person to resolve. --prune-stale removes the stale `value` rows. Needs packages/tokens/dist/helix.css
  * (`pnpm --filter @helixds/tokens build`). Runs in pre-commit.
  */
 import fs from 'node:fs';
@@ -21,6 +23,7 @@ import { loadInputs, checkComponent, type CssDecl } from './contract-tokens-lib'
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const fix = args.includes('--fix');
+const pruneStale = args.includes('--prune-stale');
 const onlyArg = args.find(a => a.startsWith('--only'));
 const only = onlyArg ? new Set((onlyArg.includes('=') ? onlyArg.split('=')[1] : args[args.indexOf(onlyArg) + 1] ?? '').split(',').filter(Boolean)) : null;
 
@@ -112,6 +115,13 @@ const lines: string[] = [];
 for (const contract of contracts) {
   if (only && !only.has(contract.name)) continue;
   const report = checkComponent(contract, decls, defined);
+  if (pruneStale && report.staleValues.length) {
+    const stale = new Set(report.staleValues.map(v => `${v.part}|${v.label}|${v.value}`));
+    contract.tokens = (contract.tokens ?? []).filter(r => r.token || !stale.has(`${r.part}|${r.label}|${r.value}`));
+    writeRows(path.join(root, 'contracts/components', `${contract.name}.json`), contract.tokens);
+    lines.push(`🧹 ${contract.name}: ${report.staleValues.length} stale value row(s) removed: ${report.staleValues.map(v => `${v.part} ${v.label} ${v.value}`).join(', ')}`);
+    report.staleValues = [];
+  }
   if (fix && (report.missingTokens.length || report.missingValues.length)) {
     const extra = [
       ...report.missingTokens.map(m => describe(decls.find(d => d.selector === m.selector && d.property === m.property && d.part === m.part)!, { token: m.token })),
@@ -127,6 +137,7 @@ for (const contract of contracts) {
     ...report.unknownTokens.map(u => `  ✗ ${u.part}: ${u.token} is not defined in helix.css (renamed or deleted? fix or remove the row)`),
     ...report.missingTokens.map(m => `  ✗ ${m.part} ${m.property}: ${m.token} is applied by the CSS but not in the contract`),
     ...report.missingValues.map(m => `  ✗ ${m.part} ${m.property}: raw value "${m.value}" has no token and no \`value\` row`),
+    ...report.staleValues.map(v => `  ✗ ${v.part} ${v.label}: the contract records raw value "${v.value}" but the CSS doesn't apply it (stale? fix or remove the row; --prune-stale removes it)`),
   ];
   if (problems.length) {
     errors += problems.length;

@@ -218,7 +218,8 @@
           "size":         { "type": "string" },
           "state":        { "enum": ["hover", "press", "disabled", "focus"] },
           "axis":         { "enum": ["horizontal", "vertical"] },
-          "meta":         { "type": "string" }
+          "meta":         { "type": "string" },
+          "source":       { "enum": ["css", "js"], "description": "Where the value is applied: css (default, globals.css) or js (set by the component's code, e.g. Icon's stroke). verify:contract-tokens only checks css rows against the CSS." }
         }
       }
     },

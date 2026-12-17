@@ -55,12 +55,15 @@ const preview: Preview = {
         const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
         // Metrics (owner 2026-12-16): Health first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
         const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Status', 'Metrics/Accessibility', 'Metrics/AI/Readability', 'Metrics/AI/Speed', 'Metrics/AI/Evals'];
+        // Foundation: the token collections, then Missing Tokens (owner 2026-12-17) last.
+        const foundation = ['Foundation/Primitives', 'Foundation/Semantic', 'Foundation/Text Styles', 'Foundation/Theme', 'Foundation/Missing Tokens'];
         const section = a.title.split('/')[0];
         const ia = sections.indexOf(section);
         const ib = sections.indexOf(b.title.split('/')[0]);
         const ra = ia === -1 ? sections.length : ia;
         const rb = ib === -1 ? sections.length : ib;
         if (ra !== rb) return ra - rb;
+        if (section === 'Foundation') { const fa = foundation.indexOf(a.title), fb = foundation.indexOf(b.title); if (fa !== fb) return (fa === -1 ? 99 : fa) - (fb === -1 ? 99 : fb); return 0; }
         if (section === 'Metrics') { const ma = metrics.indexOf(a.title), mb = metrics.indexOf(b.title); if (ma !== mb) return (ma === -1 ? 99 : ma) - (mb === -1 ? 99 : mb); return 0; }
         if (a.title === b.title || (section !== 'Components' && section !== 'Layout')) return 0;
         return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
