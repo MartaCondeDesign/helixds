@@ -3232,6 +3232,23 @@
     color:       var(--helix-calendar-day-text-today);
     font-weight: var(--helix-calendar-day-fontWeight-today);
   }
+  /* Today also gets a dot under its number: the blue text alone is easy to miss (owner 2026-12-17).
+     On a selected day the dot turns white so it stays visible on the blue fill. */
+  [data-helix-part="calendar-day"] { position: relative; }
+  [data-helix-part="calendar-day"][aria-current="date"]::after {
+    content:       "";
+    position:      absolute;
+    left:          50%;
+    bottom:        var(--helix-calendar-day-today-dot-offset);
+    width:         var(--helix-calendar-day-today-dot-size);
+    height:        var(--helix-calendar-day-today-dot-size);
+    transform:     translateX(-50%);
+    border-radius: var(--helix-radius-full);
+    background:    var(--helix-calendar-day-today-dot);
+  }
+  [data-helix-part="calendar-day"][aria-current="date"][data-selected]::after {
+    background: var(--helix-calendar-day-today-dot-selected);
+  }
   [data-helix-part="calendar-day"][data-in-range] {
     background-color: var(--helix-calendar-day-fill-range);
     border-radius:    0;
@@ -3264,9 +3281,12 @@
     color:  var(--helix-calendar-day-text-disabled);
     cursor: not-allowed;
   }
+  /* z-index lifts the focused day above its neighbours: a selected day's ring sits outside the cell,
+     and the next cells (painted later) used to cover its right and bottom edges. */
   [data-helix-part="calendar-day"]:focus-visible {
     outline:        2px solid var(--helix-calendar-day-border-focus);
     outline-offset: -2px;
+    z-index:        1;
   }
   [data-helix-part="calendar-day"][data-selected]:focus-visible {
     outline-offset: 1px;
@@ -3367,6 +3387,19 @@
   :is([data-helix-part="date-picker-input"], [data-helix-part="date-range-picker-start"], [data-helix-part="date-range-picker-end"]):disabled::placeholder {
     color:  var(--helix-input-text-disabled);
     cursor: not-allowed;
+  }
+  /* Range: each date is as wide as its text, so the arrow follows the start date and everything reads
+     left-aligned; the calendar button is pushed to the end (owner 2026-12-17). field-sizing hugs the value
+     (or the placeholder); where it isn't supported, 10ch is a dd/mm/yyyy date in tabular digits. A width,
+     not a token (CLAUDE.md token policy). */
+  [data-helix-part="date-range-picker-start"],
+  [data-helix-part="date-range-picker-end"] {
+    flex:          none;
+    width:         10ch;
+    field-sizing:  content;
+  }
+  [data-helix-part="date-range-picker-wrapper"] > [data-helix-part="popover-root"] {
+    margin-inline-start: auto;
   }
   [data-helix-part="date-range-picker-separator"] {
     display:     flex;

@@ -21,6 +21,7 @@ export const doc: ComponentDoc = {
     { part: 'calendar-day', label: 'Span fill', token: '--helix-calendar-day-fill-range', kind: 'color', colorRole: 'background' },
     { part: 'calendar-day', label: 'Hover fill', token: '--helix-calendar-day-fill-hover', kind: 'color', colorRole: 'background', state: 'hover' },
     { part: 'calendar-day', label: 'Today text', token: '--helix-calendar-day-text-today', kind: 'color', colorRole: 'text' },
+    { part: 'calendar-day', label: 'Today dot', token: '--helix-calendar-day-today-dot', kind: 'color', colorRole: 'background', meta: '4px dot under today\'s number; white on a selected day' },
     { part: 'calendar-day', label: 'Out of min/max text', token: '--helix-calendar-day-text-disabled', kind: 'color', colorRole: 'text', state: 'disabled' },
     { part: 'calendar-day', label: 'Day text', token: '--helix-calendar-day-text', kind: 'color', colorRole: 'text' },
     { part: 'calendar-weekday', label: 'Weekday text', token: '--helix-calendar-weekday-text', kind: 'color', colorRole: 'text' },
