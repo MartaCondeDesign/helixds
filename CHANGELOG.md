@@ -99,7 +99,21 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: big Estimated time per component card, green/red change badge on every step (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/speed-cards-1797505580 (latest commit)
+- 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadf))
+  - DatePicker, DateRangePicker and Calendar
+  - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
+  - DatePicker and DateRangePicker: Input's field with real text inputs (locale order via Intl) and a calendar IconButton opening Popover's panel, anchored to the field
+  - Popover: internal PopoverBase (anchorRef, initialFocus, hideLabel, contentProps) for the pickers; Popover's own behaviour unchanged
+  - Tokens component.calendar.* (owner's choices, option A), prop-map min/max/range, figma-conversion skips min like max
+  - Contracts, playbooks (DatePicker gap closed), stories with keyboard tests, eval prompts; all three beta (8/8)
+  - Changeset for the date pickers
+- 2026-12-17 — AI Speed: big Estimated time per component card, green/red change badge on every step ([`53126fb`](https://github.com/MartaCondeDesign/helixds/commit/53126fb))
+- 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
+  - Figma in one call: blueprint + build, helix brief, contract templates
+  - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius
+  - Switch: thumb radius from semantic.radius.full instead of 50% (owner's choice 2026-12-16)
+  - Switch thumb shadow token; figma:build draws color-mix as a state-layer; one Figma call at a time
 - 2026-12-16 — Update CHANGELOG.md for #66 ([`94fa4a9`](https://github.com/MartaCondeDesign/helixds/commit/94fa4a9))
 - 2026-12-16 — AI Speed Timeline: report aligned with the title, the three controls on one line ([`ca02703`](https://github.com/MartaCondeDesign/helixds/commit/ca02703))
 - 2026-12-16 — Foundation: bordered token tables, one block per color family, icon tiles (#65) ([`c0d0dc6`](https://github.com/MartaCondeDesign/helixds/commit/c0d0dc6))

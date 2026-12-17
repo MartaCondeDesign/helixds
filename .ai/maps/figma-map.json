@@ -624,6 +624,78 @@
         "why": "its text"
       }
     },
+    "Calendar": {
+      "label": {
+        "description": "Accessible name of the calendar (the field it fills in, e.g. \"Delivery date\"). Required for a11y.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "range": {
+        "description": "Picks a span ({ start, end }, two months shown) instead of one day.",
+        "figma": [
+          {
+            "name": "range",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "value": {
+        "description": "Controlled value: a Date, or a DateRange when range is true. null = nothing chosen.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the value code works with — not a design property"
+      },
+      "defaultValue": {
+        "description": "Uncontrolled initial value.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of value — only the starting value, Figma shows that prop"
+      },
+      "onChange": {
+        "description": "Called when the user picks a day: a Date, or the DateRange so far when range is true.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "min": {
+        "description": "Earliest day that can be picked. Days before it are dimmed and can't be chosen.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "max": {
+        "description": "Latest day that can be picked. Days after it are dimmed and can't be chosen.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Card": {
       "header": {
         "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 8px of space between them, no divider.",
@@ -1518,6 +1590,366 @@
       },
       "name": {
         "description": "Native form field name.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
+    "DatePicker": {
+      "label": {
+        "description": "Visible or screen-reader-only label. Required for a11y.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "value": {
+        "description": "Controlled value. null = no date.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the value code works with — not a design property"
+      },
+      "defaultValue": {
+        "description": "Uncontrolled initial value.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of value — only the starting value, Figma shows that prop"
+      },
+      "onChange": {
+        "description": "Called with the new date when the user picks a day or types a full date (null when the field is cleared).",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "min": {
+        "description": "Earliest day that can be picked or typed. Days before it are dimmed in the calendar and a typed one is not accepted.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "max": {
+        "description": "Latest day that can be picked or typed. Days after it are dimmed in the calendar and a typed one is not accepted.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "placeholder": {
+        "description": "Hint while empty. Default: the locale's format, e.g. dd/mm/yyyy.",
+        "figma": [
+          {
+            "name": "placeholder",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "description": {
+        "description": "Helper text shown below the field.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "errorMessage": {
+        "description": "Error text shown when invalid=true.",
+        "figma": [
+          {
+            "name": "errorMessage.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "errorMessage",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "invalid": {
+        "description": "Shows error styling and message.",
+        "figma": [
+          {
+            "name": "invalid",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "disabled": {
+        "description": "Non-interactive state: the field and its calendar button.",
+        "figma": [
+          {
+            "name": "disabled",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "required": {
+        "description": "Marks field as required: native required on the text input, so an empty DatePicker blocks form submit.",
+        "figma": [
+          {
+            "name": "required",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "fullWidth": {
+        "description": "Expands to container width.",
+        "figma": [
+          {
+            "name": "fullWidth",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "hideLabel": {
+        "description": "Hides the label visually but keeps it accessible.",
+        "figma": [
+          {
+            "name": "label.",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
+      },
+      "id": {
+        "description": "Optional field id override.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "name": {
+        "description": "Native form field name: a hidden input submits the date as yyyy-mm-dd.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
+    "DateRangePicker": {
+      "label": {
+        "description": "Visible or screen-reader-only label. Required for a11y.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "value": {
+        "description": "Controlled value: { start, end }, either one null while not chosen.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the value code works with — not a design property"
+      },
+      "defaultValue": {
+        "description": "Uncontrolled initial value.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "the uncontrolled twin of value — only the starting value, Figma shows that prop"
+      },
+      "onChange": {
+        "description": "Called with the span so far each time the user picks a day or types a full date.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      },
+      "min": {
+        "description": "Earliest day that can be picked or typed. Days before it are dimmed in the calendar and a typed one is not accepted.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "max": {
+        "description": "Latest day that can be picked or typed. Days after it are dimmed in the calendar and a typed one is not accepted.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "description": {
+        "description": "Helper text shown below the field.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "errorMessage": {
+        "description": "Error text shown when invalid=true.",
+        "figma": [
+          {
+            "name": "errorMessage.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "errorMessage",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "invalid": {
+        "description": "Shows error styling and message.",
+        "figma": [
+          {
+            "name": "invalid",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "disabled": {
+        "description": "Non-interactive state: the field and its calendar button.",
+        "figma": [
+          {
+            "name": "disabled",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "required": {
+        "description": "Marks field as required: both days must be filled in (native required on each input).",
+        "figma": [
+          {
+            "name": "required",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "fullWidth": {
+        "description": "Expands to container width.",
+        "figma": [
+          {
+            "name": "fullWidth",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "hideLabel": {
+        "description": "Hides the label visually but keeps it accessible.",
+        "figma": [
+          {
+            "name": "label.",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
+      },
+      "id": {
+        "description": "Optional field id override.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "name": {
+        "description": "Native form field name: the days submit as {name}-start and {name}-end, yyyy-mm-dd.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",
@@ -4340,6 +4772,38 @@
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
       }
     },
+    "Calendar": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Range": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithLimits": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Controlled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      }
+    },
     "Card": {
       "Default": {
         "figma": "default",
@@ -4622,6 +5086,130 @@
         "layout": false,
         "ok": true,
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    },
+    "DatePicker": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithValue": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Controlled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithDescription": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithLimits": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Invalid": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Disabled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Required": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Open": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      }
+    },
+    "DateRangePicker": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithValue": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Controlled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithDescription": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithLimits": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Invalid": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Disabled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Required": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Open": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardNavigation": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "FAB": {

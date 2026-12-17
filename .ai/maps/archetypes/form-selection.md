@@ -2,8 +2,8 @@
 archetype: form-selection
 title: Choosing in a form
 question: "The user has to pick something. Which control?"
-components: [Select, Combobox, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl]
-boundary: [Input, Textarea, Button, Menu, Chip, ChipGroup, NavItem, IconButton, Tabs]
+components: [Select, Combobox, MultiSelect, RadioGroup, RadioButton, CheckboxGroup, Checkbox, Switch, SegmentedControl, Calendar]
+boundary: [Input, Textarea, DatePicker, DateRangePicker, Button, Menu, Chip, ChipGroup, NavItem, IconButton, Tabs]
 gaps: []
 ---
 
@@ -34,6 +34,8 @@ Ask in order; the first yes wins.
 
 `RadioButton` is the unit `RadioGroup` renders; it's only used alone when building a custom layout. [RadioButton.purpose] [RadioButton.neverUseFor]
 
+`Calendar` is the month grid `DatePicker` and `DateRangePicker` open; alone, it's a day picked inline on a panel, never a form field for a date. [Calendar.purpose] [Calendar.neverUseFor]
+
 ## Side by side
 
 | | `Switch` | `Checkbox` | `RadioGroup` | `CheckboxGroup` | `SegmentedControl` | `Select` | `Combobox` | `MultiSelect` | Source |
@@ -59,3 +61,4 @@ Ask in order; the first yes wins.
 - Toggling a view with icons only (table vs. cards) → the view-toggle pattern. [pattern: view-toggle]
 - Choices drawn as a `ChipGroup` → one of the controls above. [ChipGroup.neverUseFor]
 - A `SegmentedControl` whose options switch a content panel → `Tabs`. [SegmentedControl.neverUseFor] [Tabs.neverUseFor]
+- A date in a form as a bare `Calendar` → `DatePicker` (one day) or `DateRangePicker` (a span). [Calendar.neverUseFor]

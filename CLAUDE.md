@@ -194,7 +194,17 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
 ## Workflow commands
 
 ```
-pnpm contract <Name>        scaffold a new component contract
+pnpm contract <Name>        scaffold a new component contract — --like <Sibling> / --archetype <family> start it from
+                            its family's template (shared props, parts, sizing, states, a11y, figma.states; TODO:s for
+                            the rest), --dry-run prints it
+pnpm helix brief <Name>     everything to read before building or changing a component, in one read: contract, its
+                            tokens resolved, patterns, family rules, code → Figma table, status, files (counts as
+                            reading the contract for the contract hook)
+pnpm figma:blueprint <Name> (Storybook running) each variant's layers, auto layout, bound tokens, text styles, icons and
+                            light/dark colors, read from code → .ai/figma-blueprint/{Name}.json
+pnpm figma:build <Name>     ONE use_figma script that builds the whole new set from the blueprint + figma-map: page,
+                            variants, bindings, one combineAsVariants, properties, Propstar table, doc card. Prints the
+                            plan and its gaps first (--out file.js). `pnpm test:figma-build` runs it on a fake Figma
 pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the official DTCG 2025.10 JSON Schema
                             (vendored in packages/tokens/schemas/) — values in their standard shape ({ value, unit },
                             color objects…), converted only by packages/tokens/src/dtcg.mjs — plus tokens.dark.json and
@@ -259,6 +269,9 @@ pnpm test:figma-props-hook  test that Figma properties hook
                             figmaCommunityFileKey differ, tells the agent to repeat a write on the Community file. Since
                             2026-12-05 they're the same file (7w45…), so it stays quiet
 pnpm test:figma-mirror-hook test that Figma mirror hook
+                            scripts/claude-figma-serial-hook.mjs (PreToolUse + PostToolUse on use_figma): one Figma script at a
+                            time — a second use_figma call while one is still running is stopped (the MCP loses parallel calls)
+pnpm test:figma-serial-hook test that one-call-at-a-time hook
 pnpm setup:ai <app>         install Helix's agent context in an app: AGENTS.md, plus the MCP server (.mcp.json) and
                             the three hooks above (.claude/settings.json), run from this clone (${HELIX_DS_DIR:-path}).
                             In an app, the owner gate guards node_modules/@helixds and patches/ instead of tokens.json
