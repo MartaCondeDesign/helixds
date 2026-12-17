@@ -161,15 +161,15 @@ const perComponent = [...names].sort((a, b) => a.localeCompare(b)).map(name => {
   return { name, latest: versions[0]!, older: versions.slice(1) };
 });
 
-// Every component at once, its latest version, step by step (owner 2026-12-17). Too many names for the width: the
-// chart keeps a minimum width per component and scrolls sideways inside its card.
+// Every component at once, its latest version, step by step (owner 2026-12-17). Thin columns, names at 45°
+// (Chart turns them when they don't fit); under 32px per component it scrolls sideways inside its card.
 function EveryComponentChart() {
   const rows = perComponent.map(c => ({ name: c.name, v: c.latest }));
   const m = (x: number | null) => minutes(x ?? 0);
   return (
     <Card header="Every component, latest version">
       <div style={{ overflowX: 'auto' }}>
-        <div style={{ minWidth: `${rows.length * 130}px` }}>
+        <div style={{ minWidth: `${rows.length * 32}px` }}>
           <Chart
             variant="stacked-bar"
             label="Minutes per component, latest version, by step"
@@ -212,7 +212,7 @@ function ComponentRows({ c }: { c: (typeof perComponent)[number] }) {
           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
             {c.older.length
               ? <IconButton icon={open ? IconChevronDown : IconChevronRight} size="s" label={`${open ? 'Hide' : 'Show'} ${c.older.length} older version${c.older.length > 1 ? 's' : ''} of ${c.name}`} aria-expanded={open} onClick={() => setOpen(o => !o)} />
-              : <span aria-hidden style={{ width: 'var(--helix-button-height-s)' }} />}
+              : <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />}
             <strong>{c.name}</strong>
             {c.older.length ? <Badge size="xs" variant="neutral" label={`${c.older.length + 1} versions`} /> : null}
           </span>
@@ -221,7 +221,13 @@ function ComponentRows({ c }: { c: (typeof perComponent)[number] }) {
       </tr>
       {open && c.older.map(v => (
         <tr key={v.date} data-helix-part="table-row" style={{ background: 'var(--helix-color-fill-surface)' }}>
-          <TableCell><span style={{ ...small, paddingLeft: 'var(--helix-spacing-2xl)' }}>Older version</span></TableCell>
+          <TableCell>
+            {/* Same row as the name above: spacer as wide as the chevron, same gap, so "Older version" starts where the name starts. */}
+            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+              <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />
+              <span style={small}>Older version</span>
+            </span>
+          </TableCell>
           <VersionCells v={v} />
         </tr>
       ))}

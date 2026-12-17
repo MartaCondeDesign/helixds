@@ -92,6 +92,15 @@ const Chart = ({ variant, categories, series, label, description, height = 280, 
     // and reveals the line with animationDelay(null), so each point waits until the eased reveal reaches it
     // (category points sit at (i + 0.5) / n of the width).
     const n = Math.max(categories.length, 1);
+    // Names that don't fit side by side turn 45° and all show (owner 2026-12-17), so many categories fit in a narrow
+    // chart with thinner columns instead of ECharts silently hiding every other name.
+    const labelFont = `${token(style,'--helix-textStyle-body-s-regular-fontSize')} ${fontFamily}`;
+    const tilt = () => {
+      const ctx = document.createElement('canvas').getContext('2d'); if (!ctx || !root.current) return { rotate: 0 };
+      ctx.font = labelFont;
+      const widest = Math.max(0, ...categories.map(c => ctx.measureText(c).width));
+      return widest > root.current.clientWidth / n ? { rotate: 45, interval: 0 } : { rotate: 0, interval: 'auto' as const };
+    };
     const lineMotion = (start: number) => typeof easeOut === 'function'
       ? { symbol: 'circle', animationEasing: easeOut, animationDelay: (point: number | null) => point == null ? start : start + timeAt(easeOut, (point + 0.5) / n) * draw }
       : { symbol: 'circle', animationDelay: start };
@@ -119,7 +128,7 @@ const Chart = ({ variant, categories, series, label, description, height = 280, 
     const update = { animationDurationUpdate: ms(token(style,'--helix-chart-duration-update')), animationEasingUpdate: bezier(token(style,'--helix-chart-easing-update')) };
     const option = variant === 'donut'
       ? { ...base, ...update, series: [{ type: 'pie', radius: ['56%','78%'], animationType: 'expansion', animationEasing: easeOut, ...update, itemStyle: { ...gap, borderWidth: 2 }, data: categories.map((name,index) => ({ name, value: series[0]?.data[index] ?? 0 })) }] }
-      : { ...base, grid: { left: 8,right: 16,top: 24,bottom: 8,containLabel: true }, xAxis: { type: 'category',data: categories,axisLine:{lineStyle:{color:border}},axisLabel:{color:text,fontFamily} }, yAxis: { type:'value',splitLine:{lineStyle:{color:border}},axisLabel:{color:text,fontFamily} },
+      : { ...base, grid: { left: 8,right: 16,top: 24,bottom: 8,containLabel: true }, xAxis: { type: 'category',data: categories,axisLine:{lineStyle:{color:border}},axisLabel:{color:text,fontFamily,...tilt()} }, yAxis: { type:'value',splitLine:{lineStyle:{color:border}},axisLabel:{color:text,fontFamily} },
         series: series.map((item, index) => {
           const value = (point: number) => Math.abs(item.data[point] ?? 0);
           const line = variant === 'line' || variant === 'timeline' || variant === 'area';
@@ -130,6 +139,8 @@ const Chart = ({ variant, categories, series, label, description, height = 280, 
           return { name:item.name, type: line ? 'line' : 'bar', stack: variant === 'stacked-bar' ? 'total' : undefined, smooth: variant === 'line' || variant === 'area', data:item.data,
             ...(line ? lineMotion(start) : variant === 'stacked-bar' ? stackMotion(index, value) : barMotion(index)),
             itemStyle: variant === 'stacked-bar' ? { ...gap, borderWidth: 1 } : undefined,
+            // Bars are never wider than spacing.m (owner 2026-12-17): thin columns, many categories fit.
+            barMaxWidth: line ? undefined : parseFloat(token(style,'--helix-spacing-m')),
             areaStyle: variant === 'area' ? { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: withAlpha(palette[index % 6] ?? '', areaOpacity) }, { offset: 1, color: withAlpha(palette[index % 6] ?? '', 0) }]) } : undefined };
         }) };
     const signature = JSON.stringify([variant, categories, series]);
@@ -150,7 +161,7 @@ const Chart = ({ variant, categories, series, label, description, height = 280, 
     // ResizeObserver always fires once when it starts observing; resizing then would redraw the line in full
     // mid draw-in, so only resize when the size really changed.
     const el = root.current;
-    const observer = new ResizeObserver(() => { if (el.clientWidth !== chart.getWidth() || el.clientHeight !== chart.getHeight()) chart.resize(); });
+    const observer = new ResizeObserver(() => { if (el.clientWidth !== chart.getWidth() || el.clientHeight !== chart.getHeight()) { if (variant !== 'donut') chart.setOption({ xAxis: { axisLabel: tilt() } }); chart.resize(); } });
     observer.observe(el); return () => observer.disconnect();
   }, [variant,categories,series,label,description,height,themeVersion,hidden]);
   React.useEffect(() => () => { instance.current?.dispose(); instance.current = null; drawn.current = ''; drawnShape.current = ''; applied.current = ''; drawingUntil.current = 0; }, []);
