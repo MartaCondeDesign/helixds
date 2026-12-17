@@ -11,12 +11,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'accordion-root', label: 'fill', token: '--helix-accordion-fill', kind: 'color' },
-    { part: 'accordion-root', label: 'border', token: '--helix-accordion-border', kind: 'color' },
-    { part: 'accordion-header', label: 'text', token: '--helix-accordion-text', kind: 'color' },
-    { part: 'accordion-chevron', label: 'chevron', token: '--helix-accordion-chevron', kind: 'color' },
-  ],
   features: [
     'label: the header text',
     'expanded / defaultExpanded / onExpandedChange: controlled or uncontrolled, same pattern as Switch',

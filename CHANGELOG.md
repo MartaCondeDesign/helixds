@@ -99,8 +99,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Record the Figma sync of the arc Spinner (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/project-thread-g69moa (latest commit)
+- 2026-12-17 — Record the Figma sync of the arc Spinner ([`aedcbcb`](https://github.com/MartaCondeDesign/helixds/commit/aedcbcb))
 - 2026-12-17 — Spinner: a circular three-quarter arc in place of the 8 rays ([`bfdd09c`](https://github.com/MartaCondeDesign/helixds/commit/bfdd09c))
+- 2026-12-17 — Tokens panel reads each component's contract (#79) ([`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59))
+  - Tokens panel reads each component's contract, not its .doc.ts
+  - Changeset: Tokens panel reads the contract
 - 2026-12-17 — Spinner component, used by Button, IconButton and Input (code and Figma) (#77) ([`6c8617f`](https://github.com/MartaCondeDesign/helixds/commit/6c8617f))
   - Add Spinner component and use it in Button, IconButton and Input
   - Record the Figma sync of Spinner, Button, IconButton and Input

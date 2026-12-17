@@ -71,6 +71,37 @@
     "forbidden": ["primitive.color"]
   },
 
+  "tokens": [
+    {"part": "segmented-control-root", "label": "Track background", "token": "--helix-segmentedControl-fill-track", "kind": "color"},
+    {"part": "segmented-control-pill", "label": "Pill background", "token": "--helix-segmentedControl-fill-pill", "kind": "color"},
+    {"part": "segmented-control-item-label", "label": "Default text", "token": "--helix-segmentedControl-text-default", "kind": "color"},
+    {"part": "segmented-control-item-label", "label": "Checked text", "token": "--helix-segmentedControl-text-checked", "kind": "color", "meta": "aria-checked=\"true\""},
+    {"part": "segmented-control-root", "label": "root.radius", "token": "--helix-segmentedControl-radius", "kind": "radius"},
+    {"part": "segmented-control-item", "label": "item.height", "token": "--helix-segmentedControl-height", "kind": "space", "meta": "semantic.size.s"},
+    {"part": "segmented-control-root", "label": "root.padding", "token": "--helix-segmentedControl-padding", "kind": "space"},
+    {"part": "segmented-control-item", "label": "item.paddingX", "token": "--helix-segmentedControl-paddingX", "kind": "space", "axis": "horizontal"},
+    {"part": "segmented-control-item", "label": "item.fontSize", "token": "--helix-segmentedControl-fontSize", "kind": "typography"},
+    {"part": "segmented-control-item", "label": "item.fontWeight", "token": "--helix-segmentedControl-fontWeight", "kind": "typography"},
+    {"part": "segmented-control-root", "label": "display", "value": "inline-flex"},
+    {"part": "segmented-control-item", "label": "position", "value": "relative"},
+    {"part": "segmented-control-pill", "label": "position", "value": "absolute (inset: 0, behind label, same layering NavItem's indicator uses)"},
+    {"part": "segmented-control-root", "label": "fill", "token": "--helix-segmentedControl-fill-disabled", "kind": "color", "state": "disabled"},
+    {"part": "segmented-control-item-label", "label": "text", "token": "--helix-segmentedControl-text-disabled", "kind": "color", "state": "disabled"},
+    {"part": "segmented-control-item", "label": "transition", "token": "--helix-primitive-duration-fast", "kind": "animation"},
+    {"part": "segmented-control-item", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "segmented-control-item", "label": "outline", "token": "--helix-color-border-focus", "kind": "color", "state": "focus"},
+    {"part": "segmented-control-item-label", "label": "transition", "token": "--helix-primitive-duration-fast", "kind": "animation"},
+    {"part": "segmented-control-item-label", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "segmented-control-item", "label": "padding", "token": "--helix-spacing-xs", "kind": "space", "meta": "When icon only"},
+    {"part": "segmented-control-item-icon", "label": "transition", "token": "--helix-primitive-duration-fast", "kind": "animation"},
+    {"part": "segmented-control-item-icon", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "segmented-control-item-icon", "label": "icon", "token": "--helix-segmentedControl-text-disabled", "kind": "color", "state": "disabled"},
+    {"part": "segmented-control-item", "label": "outline", "value": "2px solid var(--helix-color-border-focus)", "kind": "space", "state": "focus"},
+    {"part": "segmented-control-item-label", "label": "width", "value": "1px", "kind": "space", "axis": "horizontal", "meta": "When icon only"},
+    {"part": "segmented-control-item-label", "label": "height", "value": "1px", "kind": "space", "axis": "vertical", "meta": "When icon only"},
+    {"part": "segmented-control-item-label", "label": "margin", "value": "-1px", "kind": "space", "meta": "When icon only"}
+  ],
+
   "a11y": {
     "role": "radiogroup (hand-rolled — root is a plain div, options are buttons, not native inputs; see rationale)",
     "keyboardNav": ["Arrow keys — move selection between options (roving tabindex, hand-rolled)", "Space/Enter — selects the focused option", "Tab — moves focus into and out of the group (only the checked option is in the tab order)"],

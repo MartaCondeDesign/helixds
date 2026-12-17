@@ -874,6 +874,7 @@
     "ComboboxOption",
     "ComboboxProps",
     "ComponentDoc",
+    "ComponentTokenRow",
     "DatePicker",
     "DatePickerDoc",
     "DatePickerProps",

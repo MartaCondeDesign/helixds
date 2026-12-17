@@ -197,6 +197,31 @@
         }
       }
     },
+    "tokens": {
+      "type": "array",
+      "description": "Every token (and every hardcoded value) the component's CSS applies, one row per part/property. The single source of Storybook's Tokens panel (parameters.helixTokens). `pnpm verify:contract-tokens` checks each token exists in helix.css and that every --helix-{component}-* var its CSS uses is listed here. Row shape: packages/storybook-addon-tokens/CONTRACT.md.",
+      "items": {
+        "type": "object",
+        "required": ["part", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "part":         { "type": "string", "description": "data-helix-part the row is about" },
+          "label":        { "type": "string", "description": "UI element or semantic role, not just the token name" },
+          "token":        { "type": "string", "pattern": "^--helix-", "description": "CSS custom property applied" },
+          "value":        { "type": "string", "description": "Literal value, when the part has no token for it (shown as hardcoded)" },
+          "kind":         { "enum": ["color", "typography", "space", "radius", "shadow", "animation", "style", "other"] },
+          "colorRole":    { "enum": ["background", "text", "border", "icon", "asset"] },
+          "padding":      { "type": "string" },
+          "paddingSides": { "type": "array", "items": { "enum": ["top", "end", "bottom", "start"] } },
+          "relationship": { "type": "string" },
+          "variant":      { "type": "string" },
+          "size":         { "type": "string" },
+          "state":        { "enum": ["hover", "press", "disabled", "focus"] },
+          "axis":         { "enum": ["horizontal", "vertical"] },
+          "meta":         { "type": "string" }
+        }
+      }
+    },
     "a11y": {
       "type": "object",
       "properties": {

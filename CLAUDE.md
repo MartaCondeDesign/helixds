@@ -220,6 +220,10 @@ pnpm verify:archetypes      the family playbooks (.ai/maps/archetypes/*.md) agre
                             doesn't exist (unless declared in `gaps`), and every rule carries an evidence tag that
                             resolves — [Name.neverUseFor|purpose|rationale], [pattern: x] or [proposed] (a rule waiting
                             on the owner; --proposed lists them). No AI. Runs in pre-commit
+pnpm verify:contract-tokens a component's contract (`tokens`, the one source of Storybook's Tokens panel) matches its CSS
+                            in globals.css: every token listed exists in helix.css, every var(--helix-*) the CSS applies
+                            is listed, every raw value (hex, rgb(), px…) has a `value` row. --fix appends the missing
+                            rows from the CSS (never removes one, never picks a token); --only <Name,Name>. Runs in pre-commit
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
 pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,

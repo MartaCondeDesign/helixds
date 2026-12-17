@@ -60,6 +60,13 @@ const BADGE_STYLE = {
   padding: '1px 5px',
 };
 
+// A row the CSS applies but the contract doesn't list: the same pair Badge's warning tone uses.
+const MISSING_BADGE_STYLE = {
+  color: 'var(--helix-color-text-warning, #c2410c)',
+  background: 'var(--helix-color-fill-warning-light, #fff7ed)',
+  border: '1px solid var(--helix-color-border-warning-light, #fed7aa)',
+};
+
 const TD_STYLE = {
   padding: '10px 12px',
   verticalAlign: 'top',
@@ -168,6 +175,9 @@ function resolveSpacePx(win, element, style, item, label) {
               : /row-gap/.test(label) ? 'rowGap'
                 : /column-gap/.test(label) ? 'columnGap'
                   : /gap/.test(label) ? 'gap'
+                    // A border/outline row is its stroke width, never the element's own width.
+                    : /^border|borderwidth/i.test(label) ? 'borderTopWidth'
+                      : /^outline/.test(label) ? 'outlineWidth'
                     : /width/.test(label) || item.axis === 'horizontal' ? 'width'
                       : /(height|size)/.test(label) ? 'height'
                         : null;
@@ -415,12 +425,14 @@ function groupTypographyRows(items, config, textStyles) {
     const existing = groups.get(key);
     if (existing) {
       existing.meta = existing.meta ?? declaredMeta;
+      // A group is "not in the contract" only when every row behind it was read from the CSS.
+      if (item.source !== 'computed') existing.notInContract = false;
       if (declaredToken) existing.tokens[typographyProperty(item)] ??= declaredToken;
       return;
     }
     const tokens = {};
     if (declaredToken) tokens[typographyProperty(item)] = declaredToken;
-    groups.set(key, { part: item.part, variant: item.variant, state: item.state, size: item.size, kind: 'typography', label: item.part, meta: declaredMeta, tokens, typographyRow: true });
+    groups.set(key, { part: item.part, variant: item.variant, state: item.state, size: item.size, kind: 'typography', label: item.part, meta: declaredMeta, tokens, typographyRow: true, notInContract: item.source === 'computed' });
   });
   const seenTargets = new Set();
   const rows = [];
@@ -515,7 +527,7 @@ function discoverComputedTokens(config) {
     if (!part || !text || element.getBoundingClientRect().width <= 0 || element.getBoundingClientRect().height <= 0) return;
     const style = iframe.contentWindow.getComputedStyle(element);
     for (const [label, property] of [['fontFamily', 'fontFamily'], ['fontSize', 'fontSize'], ['fontWeight', 'fontWeight'], ['lineHeight', 'lineHeight']]) {
-      discovered.push({ part, label, value: style[property], kind: 'typography', meta: 'Computed from rendered CSS', source: 'computed' });
+      discovered.push({ part, label, value: style[property], kind: 'typography', meta: 'Computed from rendered CSS', source: 'computed', notInContract: true });
     }
     // Which token actually colors this text? Same CSS-rule lookup as typography, walking up to
     // the ancestor that declares `color` (Modal colors its root; the title inherits). A token
@@ -523,8 +535,8 @@ function discoverComputedTokens(config) {
     // with no token behind its color at all gets the raw rendered value.
     const colorToken = readDeclaredToken(element, 'color', rules);
     discovered.push(colorToken
-      ? { part, label: 'text', token: colorToken, kind: 'color', colorRole: 'text', source: 'computed' }
-      : { part, label: 'text', value: style.color, kind: 'color', colorRole: 'text', meta: 'Not documented — no token applied', source: 'computed' });
+      ? { part, label: 'text', token: colorToken, kind: 'color', colorRole: 'text', meta: 'Applied by the CSS, missing from the contract', source: 'computed', notInContract: true }
+      : { part, label: 'text', value: style.color, kind: 'color', colorRole: 'text', meta: 'Missing from the contract, no token applied', source: 'computed', notInContract: true });
   });
   return discovered;
 }
@@ -982,6 +994,12 @@ function TokensPanel({ active }) {
                     item.state
                       ? React.createElement('span', { style: BADGE_STYLE }, item.state)
                       : null,
+                    // The panel lists the contract's rows (contracts/components/{Name}.json → tokens).
+                    // Anything the rendered CSS applies that the contract doesn't list still shows, so
+                    // nothing is hidden, but marked: it's a gap to add to the contract.
+                    item.notInContract
+                      ? React.createElement('span', { style: { ...BADGE_STYLE, ...MISSING_BADGE_STYLE }, title: 'Applied by the CSS but not listed in the contract: add it to contracts/components/{Name}.json → tokens' }, 'not in contract')
+                      : null,
                   ),
                   React.createElement(
                     'td',
@@ -997,7 +1015,7 @@ function TokensPanel({ active }) {
                     item.typographyRow
                       ? renderTypographyValues(item)
                       : React.createElement('code', { style: { fontSize: 12 } }, snapshot(`value|${key}`, () => resolvePreviewValue(item.token, item.value, item, config))),
-                    !item.token && !item.typographyRow ? React.createElement('span', { style: { display: 'block', marginTop: 2, fontSize: 10, color: 'var(--helix-color-text-neutral-lightest, #64748b)' } }, 'hardcoded') : null,
+                    !item.token && !item.typographyRow ? React.createElement('span', { style: { display: 'block', marginTop: 2, fontSize: 10, color: 'var(--helix-color-text-neutral-lightest, #64748b)' } }, 'no token') : null,
                   ),
                   showPreviewColumn
                     ? React.createElement(

@@ -104,6 +104,15 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "app-shell-root", "label": "fill", "token": "--helix-color-fill-page", "kind": "color"},
+    {"part": "app-shell-nav", "label": "top (collapsed, open)", "token": "--helix-topBar-height", "kind": "space"},
+    {"part": "app-shell-nav", "label": "slide duration", "token": "--helix-duration-slow", "kind": "other"},
+    {"part": "app-shell-main", "label": "padding", "token": "--helix-spacing-l", "kind": "space"},
+    {"part": "app-shell-nav", "label": "z-index", "token": "--helix-primitive-zIndex-overlay", "kind": "space", "meta": "When collapsible true"},
+    {"part": "app-shell-nav", "label": "transition", "token": "--helix-easing-base", "kind": "animation", "meta": "When collapsible true"}
+  ],
   "a11y": {
     "role": "main (implicit from <main> on app-shell-main — exactly one per page)",
     "keyboardNav": [

@@ -105,6 +105,10 @@ export const doc: ComponentDoc = {
 };
 ```
 
+The Tokens panel's rows are not in the `.doc.ts`: they're the contract's `tokens` array. After writing the
+component's CSS, run `pnpm verify:contract-tokens --fix --only {Name}` (it adds a row for every token and raw
+value the CSS applies), then give each added row a readable `label`.
+
 ### Step 6 — Export
 
 Add to `packages/core/src/index.ts`:

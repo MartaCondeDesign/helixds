@@ -233,7 +233,8 @@ second hardcoded explanation in the story file.
 
 ## Component token tabs stay in Components only
 
-The `helixTokens` docs panel is for `Components/*` stories only. Do not add `helixTokens` to Foundation,
+The `helixTokens` docs panel is for `Components/*` stories only. Its rows come from the component's contract
+(`contracts/components/{Name}.json` → `tokens`, via `createComponentDocsParameters`), never from the `.doc.ts` or the story. Do not add `helixTokens` to Foundation,
 Patterns, Pages, or other non-component stories, or the token tab will appear where it does not belong.
 
 A token category that exists in both `primitive.*` and `semantic.*` (color, spacing, shadow, motion) gets

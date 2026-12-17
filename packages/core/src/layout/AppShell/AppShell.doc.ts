@@ -12,11 +12,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'app-shell-root', label: 'fill', token: '--helix-color-fill-page', kind: 'color' },
-    { part: 'app-shell-nav', label: 'top (collapsed, open)', token: '--helix-topBar-height', kind: 'space' },
-    { part: 'app-shell-nav', label: 'slide duration', token: '--helix-duration-slow', kind: 'other' },
-  ],
   features: [
     'sidenav/topbar: pass a SideNav/TopBar instance, or omit either for a shell with no nav or no chrome bar',
     'sidenavExpanded / defaultSidenavExpanded / onSidenavExpandedChange: below 768px of the shell\'s width the SideNav collapses behind a menu button in the TopBar; controlled or uncontrolled, like Accordion\'s expanded',
