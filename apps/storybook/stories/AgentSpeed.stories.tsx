@@ -33,28 +33,32 @@ const names = [...new Set(builds.map(b => b.name))];
 const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
 
 
-// One step of a build: which sessions it counts and how long the step took in each (oldest first).
-type Step = { label: string; detail: string; pick: (b: Build) => number | null };
+// The three parts of making a component, one card each under the overall time (owner 2026-12-17). Documentation is taken
+// out of code and Figma, so nothing counts twice; work in a code session that isn't the component's is left out.
+// A part with two picks adds their typical times: the docs page is written in the code session, the doc card in Figma's.
+type Step = { label: string; detail: string; picks: Array<(b: Build) => number | null> };
+const docsOf = (b: Build) => b.steps?.docs ?? 0;
 const STEPS: Step[] = [
-  { label: 'Reading files', detail: 'AI Speed: what the agent reads before its first line of code', pick: b => b.phase === 'code' ? b.ttfwSec : null },
-  { label: 'Writing code', detail: 'From the first file written to the last, checks and fixes included', pick: b => b.phase === 'code' && b.ttfwSec !== null ? Math.max(0, b.activeSec - b.ttfwSec) : null },
-  { label: 'Figma planning', detail: 'Reading the contract and the file before the first change on the canvas', pick: b => b.phase === 'figma' ? b.ttfwSec : null },
-  { label: 'Figma design', detail: 'Building or updating the component set', pick: b => b.phase === 'figma' && b.ttfwSec !== null ? Math.max(0, b.activeSec - b.ttfwSec) : null },
+  { label: 'Code', detail: 'Reading, contract, component, stories and checks', picks: [b => b.phase === 'code' && b.ttfwSec !== null ? b.activeSec - docsOf(b) - (b.steps?.other ?? 0) : null] },
+  { label: 'Figma', detail: 'Planning, design and review', picks: [b => b.phase === 'figma' ? b.activeSec - docsOf(b) : null] },
+  { label: 'Documentation', detail: 'The docs page in Storybook and the doc card in Figma', picks: [b => b.phase === 'code' ? docsOf(b) || null : null, b => b.phase === 'figma' ? docsOf(b) || null : null] },
 ];
 const byStart = [...builds].sort((a, b) => a.started.localeCompare(b.started));
 // The step's typical time now (median of every session) and before its latest session.
-function stepTrend(pick: Step['pick']) {
+function pickTrend(pick: Step['picks'][number]) {
   const rows = byStart.flatMap(b => { const v = pick(b); return v === null ? [] : [{ v, at: b.started }]; });
   const prev = rows.slice(0, -1);
   return { now: median(rows.map(r => r.v)), then: prev.length ? median(prev.map(r => r.v)) : null, date: prev.at(-1)?.at ?? null };
 }
-const trends = STEPS.map(s => stepTrend(s.pick));
 const add = (xs: Array<number | null>) => xs.some(x => x === null) ? null : xs.reduce<number>((a, x) => a + x!, 0);
-const estimate = {
-  now: add(trends.map(t => t.now)),
-  then: add(trends.map(t => t.then ?? t.now)),
-  date: trends.map(t => t.date).filter((d): d is string => !!d).sort().at(-1) ?? null,
-};
+type Trend = ReturnType<typeof pickTrend>;
+const addTrends = (ts: Trend[]): Trend => ({
+  now: add(ts.map(t => t.now)),
+  then: add(ts.map(t => t.then ?? t.now)),
+  date: ts.map(t => t.date).filter((d): d is string => !!d).sort().at(-1) ?? null,
+});
+const steps = STEPS.map(s => ({ ...s, ...addTrends(s.picks.map(pickTrend)) }));
+const estimate = addTrends(steps);
 
 // Green when the time went down since the last time, red when it went up (owner 2026-12-17, as on Health).
 function Change({ now, then, date }: { now: number | null; then: number | null; date: string | null }) {
@@ -71,43 +75,44 @@ function Change({ now, then, date }: { now: number | null; then: number | null; 
 }
 
 
-// Every process of a build on its own (owner 2026-12-17: "separate times, to know where to improve"). Share = this
-// process's time out of all the time recorded in code, or in Figma.
-type Process = { name: string; detail: string; pick: (b: Build) => number | null | undefined };
+// Every process of a build on its own (owner 2026-12-17: "separate times, to know where to improve"), in the same three
+// parts as the cards. Share = this process's time out of all the time recorded in code, or in Figma.
+type Process = { docs?: true; name: string; detail: string; pick: (b: Build) => number | null | undefined };
 const PROCESSES: Array<{ where: 'Code' | 'Figma'; phase: Build['phase']; rows: Process[] }> = [
   { where: 'Code', phase: 'code', rows: [
     { name: 'Reading files', detail: 'Before the first write (AI Speed)', pick: b => b.ttfwSec },
     { name: 'Contract and tokens', detail: 'The contract, its types, tokens and eval prompt', pick: b => b.steps?.contract },
     { name: 'Component code', detail: 'The component and its CSS', pick: b => b.steps?.component },
     { name: 'Stories', detail: 'The stories and their keyboard tests', pick: b => b.steps?.stories },
-    { name: 'Documentation', detail: 'The docs page text (.doc.ts)', pick: b => b.steps?.docs },
+    { docs: true, name: 'Docs page', detail: 'The text of the docs page in Storybook (.doc.ts)', pick: b => b.steps?.docs },
     { name: 'Checks and fixes', detail: 'Types, lint, accessibility and stability checks, and correcting what they find', pick: b => b.steps?.checks },
   ] },
   { where: 'Figma', phase: 'figma', rows: [
     { name: 'Planning', detail: 'Before the first change on the canvas', pick: b => b.ttfwSec },
     { name: 'Design', detail: 'Building or updating the component set', pick: b => b.steps?.design },
-    { name: 'Documentation', detail: 'The doc card and the variants table', pick: b => b.steps?.docs },
+    { docs: true, name: 'Figma doc card', detail: 'The doc card and the variants table in Figma', pick: b => b.steps?.docs },
     { name: 'Review', detail: 'The audit, looking at the result and checks', pick: b => b.steps?.review },
   ] },
 ];
+const PARTS = ['Code', 'Figma', 'Documentation'];
 const processes = PROCESSES.flatMap(({ where, phase, rows }) => {
   const mine = builds.filter(b => b.phase === phase && b.steps);
   const timed = rows.map(p => ({ ...p, times: mine.map(p.pick).filter((v): v is number => !!v) }));
   const all = timed.reduce((a, p) => a + p.times.reduce((x, y) => x + y, 0), 0);
   return timed.map(p => {
     const total = p.times.reduce((x, y) => x + y, 0);
-    return { where, name: p.name, detail: p.detail, share: all ? Math.round(total / all * 100) : 0, typical: median(p.times), longest: p.times.length ? Math.max(...p.times) : null, sessions: p.times.length };
+    return { where: p.docs ? 'Documentation' : where, name: p.name, detail: p.detail, share: all ? Math.round(total / all * 100) : 0, typical: median(p.times), longest: p.times.length ? Math.max(...p.times) : null, sessions: p.times.length };
   });
-});
+}).sort((a, b) => PARTS.indexOf(a.where) - PARTS.indexOf(b.where));
 function ProcessTable() {
   return (
     <TableCard title="Time per process" scroll>
       <Table>
         <TableHead>
           <tr data-helix-part="table-row">
-            <TableHeaderCell>Where</TableHeaderCell>
+            <TableHeaderCell>Part</TableHeaderCell>
             <TableHeaderCell>Process</TableHeaderCell>
-            <TableHeaderCell>Share of the time</TableHeaderCell>
+            <TableHeaderCell>Share</TableHeaderCell>
             <TableHeaderCell>Typical</TableHeaderCell>
             <TableHeaderCell>Longest</TableHeaderCell>
             <TableHeaderCell>Sessions</TableHeaderCell>
@@ -117,11 +122,11 @@ function ProcessTable() {
         <tbody data-helix-part="table-body">
           {processes.map(p => (
             <tr key={`${p.where} ${p.name}`} data-helix-part="table-row">
-              <TableCell><Badge size="s" variant={p.where === 'Figma' ? 'info' : 'neutral'} label={p.where} /></TableCell>
+              <TableCell><Badge size="s" variant={p.where === 'Figma' ? 'info' : p.where === 'Documentation' ? 'success' : 'neutral'} label={p.where} /></TableCell>
               <TableCell><strong>{p.name}</strong></TableCell>
               <TableCell>{p.share}%</TableCell>
-              <TableCell>{minSec(p.typical)}</TableCell>
-              <TableCell>{minSec(p.longest)}</TableCell>
+              <TableCell><span style={{ whiteSpace: 'nowrap' }}>{minSec(p.typical)}</span></TableCell>
+              <TableCell><span style={{ whiteSpace: 'nowrap' }}>{minSec(p.longest)}</span></TableCell>
               <TableCell>{p.sessions}</TableCell>
               <TableCell>{p.detail}</TableCell>
             </tr>
@@ -141,7 +146,8 @@ const perComponent = names.map(name => {
   const c = mine.filter(b => b.phase === 'code'); const f = mine.filter(b => b.phase === 'figma');
   return {
     name, first: mine.map(b => b.started).sort()[0]!,
-    codeRead: sum(c.map(readOf)), codeWrite: sum(c.map(writeOf)), figmaRead: sum(f.map(readOf)), figmaWrite: sum(f.map(writeOf)),
+    codeRead: sum(c.map(readOf)), codeWrite: sum(c.map(b => writeOf(b) - docsOf(b))), figmaRead: sum(f.map(readOf)), figmaWrite: sum(f.map(b => writeOf(b) - docsOf(b))),
+    docs: sum(mine.map(docsOf).filter(v => v > 0)),
     total: sum(mine.map(b => b.activeSec)),
   };
 }).sort((a, b) => a.first.localeCompare(b.first));
@@ -226,29 +232,26 @@ function AgentSpeedPage() {
         description="How fast an AI agent builds a Helix component, measured from its own session. AI Speed is the time to first write: how long the agent reads before it can start writing. A clearer system (contracts, skills, tokens) should bring it down. Every time here is clean time: waits for the person (between prompts, permission prompts, questions) never count. Idea from Nathan Curtis's per-session timing of spec-first component authoring. Refresh with pnpm eval:speed."
       />
 
-      {/* The estimate first and big (like Health Score), then one card per step of a build (owner 2026-12-17).
+      {/* The overall time first and big (like Health Score), then code, Figma and documentation; the details are below (owner 2026-12-17).
           Each card's badge compares it with the time before the latest session of that step: green when it went
           down, red when it went up. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
-        <div style={{ gridColumn: 'span 2', gridRow: 'span 2', display: 'grid' }}>
+        <div style={{ gridColumn: 'span 2', display: 'grid' }}>
           <Card header="Estimated time per component">
             <div style={{ display: 'grid', gap: 'var(--helix-spacing-xs)', justifyItems: 'start' }}>
               <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-display-6xl-bold-fontSize)', lineHeight: 'var(--helix-textStyle-display-6xl-bold-lineHeight)' }}>{minSec(estimate.now)}</strong>
-              <span style={small}>A new component from contract to Figma: the typical time of each step below, added up</span>
+              <span style={small}>A new component from contract to Figma: code, Figma and documentation added up, each at its typical time</span>
               <Change now={estimate.now} then={estimate.then} date={estimate.date} />
             </div>
           </Card>
         </div>
-        {STEPS.map(step => {
-          const t = stepTrend(step.pick);
-          return (
-            <StatCard key={step.label} label={step.label}>
-              <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{minSec(t.now)}</strong>
-              <span style={small}>{step.detail}</span>
-              <Change now={t.now} then={t.then} date={t.date} />
-            </StatCard>
-          );
-        })}
+        {steps.map(step => (
+          <StatCard key={step.label} label={step.label}>
+            <strong style={{ color: 'var(--helix-color-text-neutral)', fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)' }}>{minSec(step.now)}</strong>
+            <span style={small}>{step.detail}</span>
+            <Change now={step.now} then={step.then} date={step.date} />
+          </StatCard>
+        ))}
       </div>
 
       <ProcessTable />
@@ -280,6 +283,7 @@ function AgentSpeedPage() {
               <TableHeaderCell>Writing code</TableHeaderCell>
               <TableHeaderCell>Figma planning</TableHeaderCell>
               <TableHeaderCell>Figma design</TableHeaderCell>
+              <TableHeaderCell>Documentation</TableHeaderCell>
               <TableHeaderCell>Total</TableHeaderCell>
             </tr>
           </TableHead>
@@ -292,6 +296,7 @@ function AgentSpeedPage() {
                 <TableCell>{minSec(c.codeWrite)}</TableCell>
                 <TableCell>{minSec(c.figmaRead)}</TableCell>
                 <TableCell>{minSec(c.figmaWrite)}</TableCell>
+                <TableCell>{minSec(c.docs)}</TableCell>
                 <TableCell><strong>{minSec(c.total)}</strong></TableCell>
               </tr>
             ))}
@@ -302,6 +307,7 @@ function AgentSpeedPage() {
       <SessionsTable />
 
       <span style={small}>
+        Share: how much of the time recorded in code, or in Figma, each process takes.{' '}
         ≈ the component was created together with others, so this is only the time its own files took to write, without reading or checks: don’t compare it with the rest.{' '}
         {builds.length} sessions recorded · last updated {when(speed.updated)}. Transcripts stay on the machine where the agent ran,
         so run <code>pnpm eval:speed</code> there after building a component; earlier builds stay in <code>quality/agent-speed.json</code>.
