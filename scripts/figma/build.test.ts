@@ -38,7 +38,8 @@ for (const name of blueprints) {
     assert.equal(set.children.length, p.build.variants.length);
     // the page sits at its alphabetical place, after Icons
     const names = figma.root.children.map((n: { name: string }) => n.name);
-    assert.ok(names.indexOf(name) > names.indexOf('Icons'), `page order: ${names.join(', ')}`);
+    const icons = names.indexOf('✨ Icons'); // its name in the real file
+    assert.ok(icons >= 0 && names.indexOf(name) > icons, `page order: ${names.join(', ')}`);
     // default variant first
     assert.equal(set.children[0].name, p.build.variants[0]!.name);
     // every visible fill / stroke bound, every non-zero padding / gap bound or reported

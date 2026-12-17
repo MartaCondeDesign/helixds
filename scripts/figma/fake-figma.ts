@@ -129,8 +129,8 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
   }
   const root = new N('DOCUMENT');
   let current: N = new N('PAGE');
-  for (const name of opts.pages ?? ['Cover', '-', 'Icons', '-', 'Button', 'Tooltip']) { const p = new N('PAGE'); p.name = name; root.appendChild(p); }
-  const icons = root.children.find(p => p.name === 'Icons')!;
+  for (const name of opts.pages ?? ['Cover', '-', '✨ Icons', '-', 'Button', 'Tooltip']) { const p = new N('PAGE'); p.name = name; root.appendChild(p); }
+  const icons = root.children.find(p => /\bIcons$/.test(p.name))!;
   for (const name of opts.icons) { const c = new Comp(); c.name = name; const vec = new N('VECTOR'); vec.name = 'Vector'; c.appendChild(vec); icons.appendChild(c); }
   current = root.children[0]!;
   // other sets already in the file: one variant per combination, a text / icon layer wired to each property
