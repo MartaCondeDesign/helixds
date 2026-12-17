@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — AI Speed: older versions start where the component name starts (latest commit)
+- 2026-12-17 — Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns (latest commit)
+- 2026-12-17 — AI Speed: older versions start where the component name starts ([`60952e6`](https://github.com/MartaCondeDesign/helixds/commit/60952e6))
 - 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([`101e533`](https://github.com/MartaCondeDesign/helixds/commit/101e533))
   - AI Speed: one row per component with older versions folded, every component in one chart, AI Speed by month; drop Every recorded session
 - 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))

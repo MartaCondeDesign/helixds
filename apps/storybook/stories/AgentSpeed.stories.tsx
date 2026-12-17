@@ -161,15 +161,15 @@ const perComponent = [...names].sort((a, b) => a.localeCompare(b)).map(name => {
   return { name, latest: versions[0]!, older: versions.slice(1) };
 });
 
-// Every component at once, its latest version, step by step (owner 2026-12-17). Too many names for the width: the
-// chart keeps a minimum width per component and scrolls sideways inside its card.
+// Every component at once, its latest version, step by step (owner 2026-12-17). Thin columns, names at 45°
+// (Chart turns them when they don't fit); under 32px per component it scrolls sideways inside its card.
 function EveryComponentChart() {
   const rows = perComponent.map(c => ({ name: c.name, v: c.latest }));
   const m = (x: number | null) => minutes(x ?? 0);
   return (
     <Card header="Every component, latest version">
       <div style={{ overflowX: 'auto' }}>
-        <div style={{ minWidth: `${rows.length * 130}px` }}>
+        <div style={{ minWidth: `${rows.length * 32}px` }}>
           <Chart
             variant="stacked-bar"
             label="Minutes per component, latest version, by step"
