@@ -12,15 +12,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'date-range-picker-wrapper', label: 'Default fill', token: '--helix-input-fill-default', kind: 'color', colorRole: 'background' },
-    { part: 'date-range-picker-wrapper', label: 'Default border', token: '--helix-input-border-default', kind: 'color', colorRole: 'border' },
-    { part: 'date-range-picker-wrapper', label: 'Focus border', token: '--helix-input-border-focus', kind: 'color', colorRole: 'border', state: 'focus' },
-    { part: 'date-range-picker-wrapper', label: 'Invalid border', token: '--helix-input-border-invalid', kind: 'color', colorRole: 'border' },
-    { part: 'date-range-picker-separator', label: 'Arrow icon', token: '--helix-input-icon-default', kind: 'color', colorRole: 'icon' },
-    { part: 'date-range-picker-wrapper', label: 'field.height', token: '--helix-input-height-m', kind: 'space', meta: 'One fixed size (32px), Input\'s: no size prop' },
-    { part: 'date-range-picker-wrapper', label: 'radius', token: '--helix-input-radius', kind: 'radius' },
-  ],
   features: [
     'One field, two dates: start, an arrow, end, and the calendar button',
     'The calendar shows two months and previews the span under the pointer',

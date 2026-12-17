@@ -55,6 +55,38 @@
   },
 
   "tokenPolicy": { "allowed": ["color.fill", "color.text", "color.border", "spacing", "radius", "shadow", "textStyle"], "forbidden": ["primitive.color"] },
+
+  "tokens": [
+    {"part": "chart-canvas", "label": "series 1", "token": "--helix-color-chart-series-1", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "series 2", "token": "--helix-color-chart-series-2", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "series 3", "token": "--helix-color-chart-series-3", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "series 4", "token": "--helix-color-chart-series-4", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "series 5", "token": "--helix-color-chart-series-5", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "series 6", "token": "--helix-color-chart-series-6", "kind": "color", "colorRole": "asset"},
+    {"part": "chart-canvas", "label": "axis + legend text", "token": "--helix-color-text-neutral-light", "kind": "color", "colorRole": "text"},
+    {"part": "chart-canvas", "label": "axis + grid lines", "token": "--helix-color-border-neutral", "kind": "color", "colorRole": "border"},
+    {"part": "chart-canvas", "label": "tooltip background", "token": "--helix-color-fill-page", "kind": "color", "colorRole": "background"},
+    {"part": "chart-canvas", "label": "tooltip text", "token": "--helix-color-text-neutral", "kind": "color", "colorRole": "text"},
+    {"part": "chart-legend-item", "label": "legend text", "token": "--helix-color-text-neutral-light", "kind": "color", "colorRole": "text"},
+    {"part": "chart-legend-item", "label": "legend text (hover / press)", "token": "--helix-color-text-neutral", "kind": "color", "colorRole": "text"},
+    {"part": "chart-legend-item", "label": "legend hover", "token": "--helix-color-fill-secondary-interactive-default", "kind": "color", "colorRole": "background"},
+    {"part": "chart-legend-item", "label": "legend text (series hidden)", "token": "--helix-color-text-disabled", "kind": "color", "colorRole": "text"},
+    {"part": "chart-legend-item", "label": "legend press", "token": "--helix-color-fill-secondary-interactive-hover", "kind": "color", "colorRole": "background"},
+    {"part": "chart-canvas", "label": "fontFamily", "token": "--helix-textStyle-body-s-regular-fontFamily", "kind": "typography", "meta": "Body / s / Regular"},
+    {"part": "chart-legend", "label": "gap", "token": "--helix-spacing-2xs", "kind": "space"},
+    {"part": "chart-legend", "label": "margin-top", "token": "--helix-spacing-xs", "kind": "space", "axis": "vertical"},
+    {"part": "chart-legend-item", "label": "gap", "token": "--helix-spacing-xs", "kind": "space"},
+    {"part": "chart-legend-item", "label": "padding", "token": "--helix-spacing-2xs", "kind": "space"},
+    {"part": "chart-legend-item", "label": "border-radius", "token": "--helix-radius-m", "kind": "radius"},
+    {"part": "chart-legend-item", "label": "font-size", "token": "--helix-textStyle-body-s-regular-fontSize", "kind": "typography"},
+    {"part": "chart-legend-item", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
+    {"part": "chart-legend-swatch", "label": "width", "token": "--helix-spacing-s", "kind": "space", "axis": "horizontal"},
+    {"part": "chart-legend-swatch", "label": "border-radius", "token": "--helix-radius-xs", "kind": "radius"},
+    {"part": "chart-legend-item", "label": "border", "value": "1px solid transparent", "kind": "space"},
+    {"part": "chart-data", "label": "width", "value": "1px", "kind": "space", "axis": "horizontal"},
+    {"part": "chart-data", "label": "height", "value": "1px", "kind": "space", "axis": "vertical"},
+    {"part": "chart-data", "label": "margin", "value": "-1px", "kind": "space"}
+  ],
   "a11y": {
     "role": "img with labelled data table; legend entries are toggle buttons (aria-pressed) when there are several", "keyboardNav": ["Tab — moves focus through the legend's toggle buttons", "Space/Enter — shows or hides the focused series"], "wcag": ["1.1.1 Non-text Content", "1.4.1 Use of Color", "1.4.3 Contrast (AA)", "2.1.1 Keyboard", "4.1.2 Name Role Value"],
     "applied": {

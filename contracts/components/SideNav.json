@@ -59,6 +59,21 @@
     "forbidden": ["primitive.color"]
   },
 
+  "tokens": [
+    {"part": "side-nav-root", "label": "width", "token": "--helix-sideNav-width", "kind": "space"},
+    {"part": "side-nav-root", "label": "fill", "token": "--helix-sideNav-fill", "kind": "color"},
+    {"part": "side-nav-root", "label": "border-right", "token": "--helix-sideNav-border", "kind": "color"},
+    {"part": "side-nav-footer", "label": "border-top", "token": "--helix-sideNav-border", "kind": "color"},
+    {"part": "side-nav-root", "label": "padding", "token": "--helix-primitive-spacing-75", "kind": "space"},
+    {"part": "side-nav-brand", "label": "padding", "token": "--helix-primitive-spacing-50", "kind": "space"},
+    {"part": "side-nav-brand", "label": "padding", "token": "--helix-primitive-spacing-75", "kind": "space"},
+    {"part": "side-nav-items", "label": "gap", "token": "--helix-primitive-spacing-25", "kind": "space"},
+    {"part": "side-nav-items", "label": "padding", "token": "--helix-primitive-spacing-50", "kind": "space"},
+    {"part": "side-nav-footer", "label": "padding", "token": "--helix-primitive-spacing-50", "kind": "space"},
+    {"part": "side-nav-root", "label": "border-right", "value": "1px solid var(--helix-sideNav-border)", "kind": "space", "axis": "horizontal"},
+    {"part": "side-nav-footer", "label": "border-top", "value": "1px solid var(--helix-sideNav-border)", "kind": "space", "axis": "vertical"}
+  ],
+
   "a11y": {
     "role": "navigation (implicit from <nav>)",
     "wcag": ["1.3.1 Info and Relationships", "2.4.1 Bypass Blocks"],

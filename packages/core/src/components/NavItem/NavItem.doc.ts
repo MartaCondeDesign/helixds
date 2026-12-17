@@ -11,17 +11,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'nav-item', label: 'fill.hover', token: '--helix-navItem-fill-hover', kind: 'color', state: 'hover' },
-    { part: 'nav-item', label: 'fill.current', token: '--helix-navItem-fill-current', kind: 'color' },
-    { part: 'nav-item-label', label: 'text.default', token: '--helix-navItem-text-default', kind: 'color' },
-    { part: 'nav-item-label', label: 'text.current', token: '--helix-navItem-text-current', kind: 'color' },
-    { part: 'nav-item-icon', label: 'icon.default', token: '--helix-navItem-icon-default', kind: 'color' },
-    { part: 'nav-item-icon', label: 'icon.current', token: '--helix-navItem-icon-current', kind: 'color' },
-    { part: 'nav-item', label: 'radius', token: '--helix-navItem-radius', kind: 'radius' },
-    { part: 'nav-item-label', label: 'fontSize', token: '--helix-navItem-fontSize', kind: 'typography', meta: 'Body / s / Medium' },
-    { part: 'nav-item-label', label: 'fontWeight', token: '--helix-navItem-fontWeight', kind: 'typography', meta: 'Body / s / Medium' },
-  ],
   features: [
     'current: the current-view state, aria-current="page" plus a tinted background and brand-colored text/icon',
     'icon: optional leading icon at a fixed 16px',

@@ -51,6 +51,27 @@
     "forbidden": ["primitive.color"]
   },
 
+  "tokens": [
+    {"part": "table-header-cell", "label": "fontSize", "token": "--helix-table-header-fontSize", "kind": "typography", "meta": "Caption / Semibold"},
+    {"part": "table-header-cell", "label": "fontWeight", "token": "--helix-table-header-fontWeight", "kind": "typography", "meta": "Caption / Semibold"},
+    {"part": "table-header-cell", "label": "text", "token": "--helix-table-header-color", "kind": "color"},
+    {"part": "table-header-cell", "label": "border-bottom", "token": "--helix-table-header-border", "kind": "color"},
+    {"part": "table-row", "label": "border-bottom", "token": "--helix-table-row-border", "kind": "color"},
+    {"part": "table-row", "label": "hover fill", "token": "--helix-table-row-hoverFill", "kind": "color", "state": "hover"},
+    {"part": "table-cell", "label": "fontSize", "token": "--helix-table-cell-fontSize", "kind": "typography", "meta": "Body / s / Regular"},
+    {"part": "table-cell", "label": "fontWeight", "token": "--helix-table-cell-fontWeight", "kind": "typography", "meta": "Body / s / Regular"},
+    {"part": "table-cell", "label": "text", "token": "--helix-table-cell-color", "kind": "color"},
+    {"part": "table-header-cell", "label": "padding", "token": "--helix-primitive-spacing-50", "kind": "space"},
+    {"part": "table-header-cell", "label": "padding", "token": "--helix-primitive-spacing-100", "kind": "space"},
+    {"part": "table-header-cell", "label": "letter-spacing", "token": "--helix-primitive-letterSpacing-wide", "kind": "typography"},
+    {"part": "table-row", "label": "transition", "token": "--helix-primitive-duration-base", "kind": "animation"},
+    {"part": "table-row", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "table-cell", "label": "padding", "token": "--helix-primitive-spacing-75", "kind": "space"},
+    {"part": "table-cell", "label": "padding", "token": "--helix-primitive-spacing-100", "kind": "space"},
+    {"part": "table-header-cell", "label": "border-bottom", "value": "1px solid var(--helix-table-header-border)", "kind": "space", "axis": "vertical"},
+    {"part": "table-row", "label": "border-bottom", "value": "1px solid var(--helix-table-row-border)", "kind": "space", "axis": "vertical"}
+  ],
+
   "a11y": {
     "role": "table (implicit — native <table>/<thead>/<tbody>/<tr>/<th>/<td> already carries full table semantics, nothing hand-rolled)",
     "wcag": ["1.3.1 Info and Relationships"],

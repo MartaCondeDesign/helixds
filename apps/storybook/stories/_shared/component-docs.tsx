@@ -1,5 +1,18 @@
-import type { ComponentDoc } from '@helixds/react';
+import type { ComponentDoc, ComponentTokenRow } from '@helixds/react';
 import figmaSync from '../../../../contracts/figma-sync.json';
+
+// The Tokens panel reads each component's own contract (contracts/components/{Name}.json → `tokens`):
+// the contract is the one place that says which tokens, and which hardcoded values, a component applies.
+// `pnpm verify:contract-tokens` keeps that list true to the component's CSS.
+const contracts = import.meta.glob<{ name: string; tokens?: ComponentTokenRow[] }>(
+  '../../../../contracts/components/*.json',
+  { eager: true, import: 'default' },
+);
+const tokensByName = new Map(Object.values(contracts).map(contract => [contract.name, contract.tokens ?? []]));
+
+export function contractTokens(name: string): ComponentTokenRow[] {
+  return tokensByName.get(name) ?? [];
+}
 
 // Every Components/* and Layout/* story must show a link to its Figma component — see
 // apps/storybook/CLAUDE.md's "Every component story links to Figma" rule. Looked up from
@@ -13,7 +26,7 @@ function findFigmaUrl(name: string): string | undefined {
   return figmaSync.figmaCommunityUrl;
 }
 
-export function createComponentDocsParameters(doc: Pick<ComponentDoc, 'name' | 'purpose' | 'tokens'>) {
+export function createComponentDocsParameters(doc: Pick<ComponentDoc, 'name' | 'purpose'>) {
   const figmaUrl = findFigmaUrl(doc.name);
   // Verified 2026-08-25 against real screenshots: three attempts at putting the link on its own
   // line/block below the purpose text — markdown "\n\n" (two <p>s, browser default ~16-24px gap),
@@ -35,8 +48,8 @@ export function createComponentDocsParameters(doc: Pick<ComponentDoc, 'name' | '
         component: description,
       },
     },
-    // `helixTokens` is intentionally reserved for Components/* stories.
-    helixTokens: doc.tokens,
+    // `helixTokens` is intentionally reserved for Components/* stories. Read from the contract.
+    helixTokens: contractTokens(doc.name),
     figmaUrl,
   };
 }

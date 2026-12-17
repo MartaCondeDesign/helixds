@@ -18,13 +18,6 @@ export const doc: ComponentDoc = {
     { name: 'danger', description: 'An error or failure.' },
   ],
   sizes: [],
-  tokens: [
-    { part: 'toast', label: 'fill', token: '--helix-toast-fill', kind: 'color' },
-    { part: 'toast-title', label: 'text', token: '--helix-toast-text', kind: 'color' },
-    { part: 'toast-description', label: 'text', token: '--helix-toast-textDescription', kind: 'color' },
-    { part: 'toast-icon', label: 'color (per variant)', token: '--helix-badge-icon-{variant}', kind: 'color', meta: 'Reused from Badge: the only place variant color shows, per the Toast contract.' },
-    { part: 'toast', label: 'shadow', token: '--helix-toast-shadow', kind: 'shadow' },
-  ],
   features: [
     'Mount <Toast /> once, anywhere in your app (portals to document.body).',
     'toast.neutral / .info / .success / .warning / .danger (label, description?): fire from anywhere, returns an id.',

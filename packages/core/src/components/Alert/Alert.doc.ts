@@ -18,18 +18,6 @@ export const doc: ComponentDoc = {
     { name: 'danger', description: 'An error the page can\'t fix on its own.' },
   ],
   sizes: [],
-  tokens: [
-    { part: 'alert', label: 'fill (per variant)', token: '--helix-alert-fill-{variant}', kind: 'color' },
-    { part: 'alert', label: 'border (per variant)', token: '--helix-alert-border-{variant}', kind: 'color' },
-    { part: 'alert-icon', label: 'color (per variant)', token: '--helix-alert-icon-{variant}', kind: 'color' },
-    { part: 'alert-label', label: 'text', token: '--helix-alert-text', kind: 'color' },
-    { part: 'alert-description', label: 'text', token: '--helix-alert-textDescription', kind: 'color' },
-    { part: 'alert', label: 'radius', token: '--helix-alert-radius', kind: 'radius' },
-    { part: 'alert', label: 'padding', token: '--helix-alert-padding', kind: 'space' },
-    { part: 'alert', label: 'gap', token: '--helix-alert-gap', kind: 'space', axis: 'horizontal' },
-    { part: 'alert-content', label: 'gap', token: '--helix-alert-contentGap', kind: 'space', axis: 'vertical' },
-    { part: 'alert-action', label: 'padding.top', token: '--helix-alert-actionGap', kind: 'space', axis: 'vertical' },
-  ],
   features: [
     'Stays in the page flow until the condition changes or the user closes it: it never hides itself.',
     'description: optional supporting text under the label.',

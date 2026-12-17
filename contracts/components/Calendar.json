@@ -132,6 +132,41 @@
       "primitive.color"
     ]
   },
+
+  "tokens": [
+    {"part": "calendar-day", "label": "Selected fill", "token": "--helix-calendar-day-fill-selected", "kind": "color", "colorRole": "background"},
+    {"part": "calendar-day", "label": "Selected text", "token": "--helix-calendar-day-text-selected", "kind": "color", "colorRole": "text"},
+    {"part": "calendar-day", "label": "Span fill", "token": "--helix-calendar-day-fill-range", "kind": "color", "colorRole": "background"},
+    {"part": "calendar-day", "label": "Hover fill", "token": "--helix-calendar-day-fill-hover", "kind": "color", "colorRole": "background", "state": "hover"},
+    {"part": "calendar-day", "label": "Today text", "token": "--helix-calendar-day-text-today", "kind": "color", "colorRole": "text"},
+    {"part": "calendar-day", "label": "Today dot", "token": "--helix-calendar-day-today-dot", "kind": "color", "colorRole": "background", "meta": "4px dot under today's number; white on a selected day"},
+    {"part": "calendar-day", "label": "Out of min/max text", "token": "--helix-calendar-day-text-disabled", "kind": "color", "colorRole": "text", "state": "disabled"},
+    {"part": "calendar-day", "label": "Day text", "token": "--helix-calendar-day-text", "kind": "color", "colorRole": "text"},
+    {"part": "calendar-weekday", "label": "Weekday text", "token": "--helix-calendar-weekday-text", "kind": "color", "colorRole": "text"},
+    {"part": "calendar-day", "label": "size", "token": "--helix-calendar-day-size", "kind": "space", "meta": "32px cell (semantic.size.m), the controls' height"},
+    {"part": "calendar-day", "label": "radius", "token": "--helix-calendar-day-radius", "kind": "radius"},
+    {"part": "calendar-root", "label": "gap", "token": "--helix-calendar-gap", "kind": "space", "axis": "vertical"},
+    {"part": "calendar-months", "label": "monthGap", "token": "--helix-calendar-monthGap", "kind": "space", "axis": "horizontal", "meta": "Between the two months of a range"},
+    {"part": "calendar-header", "label": "gap", "token": "--helix-spacing-2xs", "kind": "space"},
+    {"part": "calendar-title", "label": "text", "token": "--helix-calendar-title-text", "kind": "color"},
+    {"part": "calendar-title", "label": "font-size", "token": "--helix-calendar-title-fontSize", "kind": "typography"},
+    {"part": "calendar-title", "label": "font-weight", "token": "--helix-calendar-title-fontWeight", "kind": "typography"},
+    {"part": "calendar-title", "label": "line-height", "token": "--helix-textStyle-body-m-medium-lineHeight", "kind": "typography"},
+    {"part": "calendar-weekday", "label": "font-size", "token": "--helix-calendar-weekday-fontSize", "kind": "typography"},
+    {"part": "calendar-weekday", "label": "font-weight", "token": "--helix-calendar-weekday-fontWeight", "kind": "typography"},
+    {"part": "calendar-day", "label": "font-size", "token": "--helix-calendar-day-fontSize", "kind": "typography"},
+    {"part": "calendar-day", "label": "font-weight", "token": "--helix-calendar-day-fontWeight", "kind": "typography"},
+    {"part": "calendar-day", "label": "transition", "token": "--helix-duration-fast", "kind": "animation"},
+    {"part": "calendar-day", "label": "transition", "token": "--helix-easing-base", "kind": "animation"},
+    {"part": "calendar-day", "label": "font-weight", "token": "--helix-calendar-day-fontWeight-today", "kind": "typography"},
+    {"part": "calendar-day", "label": "bottom", "token": "--helix-calendar-day-today-dot-offset", "kind": "space", "axis": "vertical"},
+    {"part": "calendar-day", "label": "width", "token": "--helix-calendar-day-today-dot-size", "kind": "space", "axis": "horizontal"},
+    {"part": "calendar-day", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"},
+    {"part": "calendar-day", "label": "fill", "token": "--helix-calendar-day-today-dot-selected", "kind": "color", "meta": "When selected"},
+    {"part": "calendar-day", "label": "fill", "token": "--helix-calendar-day-fill-selected-hover", "kind": "color", "state": "hover", "meta": "When selected"},
+    {"part": "calendar-day", "label": "outline", "token": "--helix-calendar-day-border-focus", "kind": "space", "state": "focus"},
+    {"part": "calendar-day", "label": "outline", "value": "2px solid var(--helix-calendar-day-border-focus)", "kind": "space", "state": "focus"}
+  ],
   "a11y": {
     "role": "group (named by label) holding one role=grid per month (WAI-ARIA Date Picker Dialog grid) - see rationale.",
     "keyboardNav": [

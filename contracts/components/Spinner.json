@@ -84,6 +84,11 @@
       "color.text"
     ]
   },
+
+  "tokens": [
+    {"part": "spinner", "label": "duration", "token": "--helix-spinner-duration", "kind": "other"},
+    {"part": "spinner", "label": "color", "value": "currentColor", "kind": "color", "meta": "Takes the icon color of the control it sits in"}
+  ],
   "a11y": {
     "role": "status when labelled, presentation (aria-hidden) when decorative",
     "announces": [],

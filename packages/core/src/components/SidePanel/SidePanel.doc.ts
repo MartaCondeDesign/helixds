@@ -12,12 +12,6 @@ export const doc: ComponentDoc = {
   ],
   variants: [],
   sizes: [],
-  tokens: [
-    { part: 'side-panel-root', label: 'fill', token: '--helix-sidePanel-fill', kind: 'color' },
-    { part: 'side-panel-root', label: 'shadow (placement=right)', token: '--helix-sidePanel-shadow', kind: 'shadow' },
-    { part: 'side-panel-root', label: 'shadow (placement=bottom)', token: '--helix-sidePanel-shadowBottom', kind: 'shadow' },
-    { part: 'side-panel-root', label: 'width', token: '--helix-sidePanel-width', kind: 'space' },
-  ],
   features: [
     'label: the panel\'s title / accessible name',
     'expanded / onDismiss: always controlled, no uncontrolled form',

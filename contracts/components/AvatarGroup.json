@@ -64,6 +64,33 @@
     "forbidden": ["primitive.color", "shadow"]
   },
 
+  "tokens": [
+    {"part": "avatar-group-item", "label": "ring", "token": "--helix-avatarGroup-ring", "kind": "color"},
+    {"part": "avatar-group-item", "label": "border-width", "token": "--helix-avatarGroup-border-width", "kind": "space"},
+    {"part": "avatar-group-item", "label": "overlap", "token": "--helix-avatarGroup-overlap", "kind": "space"},
+    {"part": "avatar-group-overflow", "label": "fill", "token": "--helix-avatarGroup-overflow-fill", "kind": "color"},
+    {"part": "avatar-group-overflow", "label": "text", "token": "--helix-avatarGroup-overflow-text", "kind": "color"},
+    {"part": "avatar-group-item", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"},
+    {"part": "avatar-group-item", "label": "transition", "token": "--helix-duration-base", "kind": "animation"},
+    {"part": "avatar-group-item", "label": "transition", "token": "--helix-easing-base", "kind": "animation"},
+    {"part": "avatar-group-item", "label": "transform", "token": "--helix-avatarGroup-hover-lift", "kind": "space", "state": "hover"},
+    {"part": "avatar-group-item", "label": "transform", "token": "--helix-avatarGroup-hover-scale", "kind": "space", "state": "hover"},
+    {"part": "avatar-group-item", "label": "transition-duration", "token": "--helix-duration-fast", "kind": "animation", "state": "hover"},
+    {"part": "avatar-group-item", "label": "transition-timing-function", "token": "--helix-easing-out", "kind": "animation", "state": "hover"},
+    {"part": "avatar-group-overflow", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"},
+    {"part": "avatar-group-overflow", "label": "width", "token": "--helix-avatar-height-s", "kind": "space", "size": "s", "axis": "horizontal"},
+    {"part": "avatar-group-overflow", "label": "font-size", "token": "--helix-avatar-fontSize-s", "kind": "typography", "size": "s"},
+    {"part": "avatar-group-overflow", "label": "font-weight", "token": "--helix-avatar-fontWeight-s", "kind": "typography", "size": "s"},
+    {"part": "avatar-group-overflow", "label": "line-height", "token": "--helix-textStyle-caption-semibold-lineHeight", "kind": "typography", "size": "s"},
+    {"part": "avatar-group-overflow", "label": "width", "token": "--helix-avatar-height-m", "kind": "space", "size": "m", "axis": "horizontal"},
+    {"part": "avatar-group-overflow", "label": "font-size", "token": "--helix-avatar-fontSize-m", "kind": "typography", "size": "m"},
+    {"part": "avatar-group-overflow", "label": "font-weight", "token": "--helix-avatar-fontWeight-m", "kind": "typography", "size": "m"},
+    {"part": "avatar-group-overflow", "label": "width", "token": "--helix-avatar-height-l", "kind": "space", "size": "l", "axis": "horizontal"},
+    {"part": "avatar-group-overflow", "label": "font-size", "token": "--helix-avatar-fontSize-l", "kind": "typography", "size": "l"},
+    {"part": "avatar-group-overflow", "label": "font-weight", "token": "--helix-avatar-fontWeight-l", "kind": "typography", "size": "l"},
+    {"part": "avatar-group-overflow", "label": "line-height", "token": "--helix-textStyle-body-m-semibold-lineHeight", "kind": "typography", "size": "l"}
+  ],
+
   "a11y": {
     "role": "group",
     "keyboardNav": [],

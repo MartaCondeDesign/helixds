@@ -57,6 +57,35 @@
     "forbidden": ["primitive.color"]
   },
 
+  "tokens": [
+    {"part": "toast", "label": "fill", "token": "--helix-toast-fill", "kind": "color"},
+    {"part": "toast-title", "label": "text", "token": "--helix-toast-text", "kind": "color"},
+    {"part": "toast-description", "label": "text", "token": "--helix-toast-textDescription", "kind": "color"},
+    {"part": "toast", "label": "shadow", "token": "--helix-toast-shadow", "kind": "shadow"},
+    {"part": "toast-viewport", "label": "top", "token": "--helix-spacing-l", "kind": "space", "axis": "vertical"},
+    {"part": "toast-viewport", "label": "width", "token": "--helix-toast-width", "kind": "space", "axis": "horizontal"},
+    {"part": "toast-viewport", "label": "z-index", "token": "--helix-primitive-zIndex-toast", "kind": "space"},
+    {"part": "toast", "label": "width", "token": "--helix-toast-width", "kind": "space", "axis": "horizontal"},
+    {"part": "toast", "label": "gap", "token": "--helix-toast-gap", "kind": "space"},
+    {"part": "toast", "label": "padding", "token": "--helix-toast-padding", "kind": "space"},
+    {"part": "toast", "label": "border-radius", "token": "--helix-toast-radius", "kind": "radius"},
+    {"part": "toast", "label": "transition", "token": "--helix-toast-durationClose", "kind": "animation"},
+    {"part": "toast", "label": "transition", "token": "--helix-toast-easing", "kind": "animation"},
+    {"part": "toast-icon", "label": "width", "token": "--helix-toast-iconSize", "kind": "space", "axis": "horizontal"},
+    {"part": "toast-title", "label": "font-size", "token": "--helix-primitive-fontSize-s", "kind": "typography"},
+    {"part": "toast-title", "label": "font-weight", "token": "--helix-primitive-fontWeight-bold", "kind": "typography"},
+    {"part": "toast-description", "label": "font-size", "token": "--helix-primitive-fontSize-s", "kind": "typography"},
+    {"part": "toast-description", "label": "margin-top", "token": "--helix-spacing-3xs", "kind": "space", "axis": "vertical"},
+    {"part": "toast", "label": "transform", "token": "--helix-toast-depthScale", "kind": "space", "meta": "When depth 1"},
+    {"part": "toast", "label": "opacity", "token": "--helix-toast-depthFade", "kind": "space", "meta": "When depth 1"},
+    {"part": "toast", "label": "filter", "token": "--helix-toast-depthBlur", "kind": "space", "meta": "When depth 1"},
+    {"part": "toast", "label": "transform", "token": "--helix-toast-rise", "kind": "space", "meta": "When state closed"},
+    {"part": "toast", "label": "transform", "token": "--helix-toast-scaleEnter", "kind": "space", "meta": "When state closed"},
+    {"part": "toast", "label": "filter", "token": "--helix-toast-blurEnter", "kind": "space", "meta": "When state closed"},
+    {"part": "toast", "label": "transition-duration", "token": "--helix-toast-durationOpen", "kind": "animation", "meta": "When state open"},
+    {"part": "toast", "label": "transform", "token": "--helix-toast-peek", "kind": "space", "meta": "When state closing"}
+  ],
+
   "a11y": {
     "role": "each toast-viewport region uses aria-live=\"polite\" so screen readers announce new toasts without interrupting; toast-close is a real button with an accessible label",
     "keyboardNav": ["Tab reaches each visible toast's close button", "Focus inside a toast (e.g. Tab onto its close button) stops its auto-dismiss and spreads the stack — the keyboard equivalent of hovering it (WCAG 2.2.1 Timing Adjustable)"],

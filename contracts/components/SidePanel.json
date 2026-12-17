@@ -64,6 +64,28 @@
     "forbidden": ["primitive.color", "radius"]
   },
 
+  "tokens": [
+    {"part": "side-panel-root", "label": "fill", "token": "--helix-sidePanel-fill", "kind": "color"},
+    {"part": "side-panel-root", "label": "shadow (placement=right)", "token": "--helix-sidePanel-shadow", "kind": "shadow"},
+    {"part": "side-panel-root", "label": "shadow (placement=bottom)", "token": "--helix-sidePanel-shadowBottom", "kind": "shadow"},
+    {"part": "side-panel-root", "label": "width", "token": "--helix-sidePanel-width", "kind": "space"},
+    {"part": "side-panel-root", "label": "text", "token": "--helix-sidePanel-text", "kind": "color"},
+    {"part": "side-panel-root", "label": "filter", "token": "--helix-sidePanel-blur-enter", "kind": "space"},
+    {"part": "side-panel-root", "label": "transition", "token": "--helix-sidePanel-duration-close", "kind": "animation"},
+    {"part": "side-panel-root", "label": "transition", "token": "--helix-sidePanel-easing", "kind": "animation"},
+    {"part": "side-panel-root", "label": "transition-duration", "token": "--helix-sidePanel-duration-open", "kind": "animation", "meta": "When state open"},
+    {"part": "side-panel-root", "label": "max-width", "token": "--helix-spacing-xl", "kind": "space", "meta": "When placement right"},
+    {"part": "side-panel-header", "label": "padding", "token": "--helix-sidePanel-padding", "kind": "space"},
+    {"part": "side-panel-header", "label": "padding", "token": "--helix-sidePanel-closeInset", "kind": "space"},
+    {"part": "side-panel-title", "label": "font-family", "token": "--helix-textStyle-heading-xl-bold-fontFamily", "kind": "typography"},
+    {"part": "side-panel-title", "label": "font-size", "token": "--helix-sidePanel-titleFontSize", "kind": "typography"},
+    {"part": "side-panel-title", "label": "font-weight", "token": "--helix-sidePanel-titleFontWeight", "kind": "typography"},
+    {"part": "side-panel-title", "label": "line-height", "token": "--helix-textStyle-heading-xl-bold-lineHeight", "kind": "typography"},
+    {"part": "side-panel-close", "label": "top", "token": "--helix-sidePanel-closeInset", "kind": "space", "axis": "vertical"},
+    {"part": "side-panel-body", "label": "padding", "token": "--helix-sidePanel-padding", "kind": "space"},
+    {"part": "side-panel-header", "label": "padding", "value": "var(--helix-sidePanel-padding) calc(var(--helix-sidePanel-closeInset) * 2 + 40px) 0 var(--helix-sidePanel-padding)", "kind": "space"}
+  ],
+
   "a11y": {
     "role": "dialog (implicit via native <dialog>)",
     "keyboardNav": ["Escape — dismisses (native <dialog> cancel event, redirected through onDismiss per Modal's contract rationale)", "Tab — cycles focus, trapped inside the panel (native)"],
