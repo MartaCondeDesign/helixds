@@ -100,8 +100,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Spinner: map its stories to Figma (owner's choice) (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/project-thread-g69moa (latest commit)
+- 2026-12-17 — AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78) ([`8d2846b`](https://github.com/MartaCondeDesign/helixds/commit/8d2846b))
+  - AI Speed: older versions start where the component name starts
+  - Chart: bars at most spacing.m wide, category names at 45° when they don't fit; AI Speed chart with thin columns
+- 2026-12-17 — Spinner: map its stories to Figma (owner's choice) ([`82b2f78`](https://github.com/MartaCondeDesign/helixds/commit/82b2f78))
 - 2026-12-17 — Record the Figma sync of Spinner, Button, IconButton and Input ([`32042c9`](https://github.com/MartaCondeDesign/helixds/commit/32042c9))
+- 2026-12-17 — AI Speed: one row per component, every component in one chart, month by month (#76) ([`101e533`](https://github.com/MartaCondeDesign/helixds/commit/101e533))
+  - AI Speed: one row per component with older versions folded, every component in one chart, AI Speed by month; drop Every recorded session
 - 2026-12-17 — Figma tables follow Button's layout; skills find the ✨ Icons page (#75) ([`22f1e32`](https://github.com/MartaCondeDesign/helixds/commit/22f1e32))
   - Figma build: find the icons page by its real name (✨ Icons)
   - Figma tables follow Button's layout; skills find the ✨ Icons page

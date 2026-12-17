@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Card, Chart, Select, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import { Badge, Card, Chart, IconButton, Select, Table, TableCell, TableHead, TableHeaderCell } from '@helixds/react';
+import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 import timelineHtml from '../../../quality/agent-timeline.html?raw';
 import rawSpeed from '../../../quality/agent-speed.json';
 import { StoryHeader } from './_shared/StoryHeader';
 import { StatCard } from './_shared/StatCard';
 import { minSec } from './_shared/metrics-data';
-import { CardTitle, SortHeader, TableCard, useSort, type SortValue } from './_shared/TableCard';
+import { TableCard } from './_shared/TableCard';
 
 // One build of one component by an agent, measured from the Claude Code transcript (scripts/eval-timeline.mjs
 // --record). Times are clean agent time: every wait for the person is cut
@@ -141,88 +142,114 @@ function ProcessTable() {
 const sum = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) : null);
 const readOf = (b: Build) => b.ttfwSec ?? 0;
 const writeOf = (b: Build) => Math.max(0, b.activeSec - (b.ttfwSec ?? 0));
-const perComponent = names.map(name => {
-  const mine = builds.filter(b => b.name === name);
+// A component's versions (owner 2026-12-17): its sessions grouped by day, so code and Figma built the same day are one
+// version. Each version adds its sessions up by step; the table shows the latest and folds the older ones under it.
+type Version = { date: string; codeRead: number | null; codeWrite: number | null; figmaRead: number | null; figmaWrite: number | null; docs: number | null; total: number | null };
+const versionOf = (date: string, mine: Build[]): Version => {
   const c = mine.filter(b => b.phase === 'code'); const f = mine.filter(b => b.phase === 'figma');
   return {
-    name, first: mine.map(b => b.started).sort()[0]!,
+    date,
     codeRead: sum(c.map(readOf)), codeWrite: sum(c.map(b => writeOf(b) - docsOf(b))), figmaRead: sum(f.map(readOf)), figmaWrite: sum(f.map(b => writeOf(b) - docsOf(b))),
     docs: sum(mine.map(docsOf).filter(v => v > 0)),
     total: sum(mine.map(b => b.activeSec)),
   };
-}).sort((a, b) => a.first.localeCompare(b.first));
-
-// Pick one component and see each of its builds, step by step.
-// Every recorded session: alphabetical by component first, each column sortable (owner 2026-12-16).
-const SESSION_SORT: Record<string, (b: Build) => SortValue> = {
-  name: b => b.name, where: b => b.phase, when: b => b.started, speed: b => b.ttfwSec, time: b => b.activeSec,
-  reads: b => b.readsBeforeWrite, writes: b => b.writes, checks: b => b.checks, errors: b => b.errors, figma: b => b.figmaCalls,
 };
-function SessionsTable() {
-  const { rows, sort, toggle } = useSort(builds, SESSION_SORT, { key: 'name', dir: 'asc' });
-  return (
-      <TableCard title="Every recorded session" scroll>
-        <Table>
-          <TableHead>
-            <tr data-helix-part="table-row">
-              <SortHeader label="Component" sortKey="name" sort={sort} onSort={toggle} />
-              <SortHeader label="Where" sortKey="where" sort={sort} onSort={toggle} />
-              <SortHeader label="When" sortKey="when" sort={sort} onSort={toggle} />
-              <SortHeader label="AI Speed" sortKey="speed" sort={sort} onSort={toggle} />
-              <SortHeader label="Agent time" sortKey="time" sort={sort} onSort={toggle} />
-              <SortHeader label="Reads before writing" sortKey="reads" sort={sort} onSort={toggle} />
-              <SortHeader label="Writes" sortKey="writes" sort={sort} onSort={toggle} />
-              <SortHeader label="Checks" sortKey="checks" sort={sort} onSort={toggle} />
-              <SortHeader label="Errors" sortKey="errors" sort={sort} onSort={toggle} />
-              <SortHeader label="Figma calls" sortKey="figma" sort={sort} onSort={toggle} />
-            </tr>
-          </TableHead>
-          <tbody data-helix-part="table-body">
-            {rows.map(b => (
-              <tr key={b.key} data-helix-part="table-row">
-                <TableCell><strong>{b.name}</strong></TableCell>
-                <TableCell><Badge size="s" variant={b.phase === 'figma' ? 'info' : 'neutral'} label={b.phase === 'figma' ? 'Figma' : b.created ? 'Code · new' : 'Code'} /></TableCell>
-                <TableCell>{when(b.started)}</TableCell>
-                <TableCell>{minSec(b.ttfwSec)}</TableCell>
-                <TableCell>{b.batch ? `≈ ${minSec(b.activeSec)}` : minSec(b.activeSec)}</TableCell>
-                <TableCell>{b.readsBeforeWrite ?? '—'}</TableCell>
-                <TableCell>{b.writes}</TableCell>
-                <TableCell>{b.checks ?? '—'}</TableCell>
-                <TableCell>{b.errors ?? '—'}</TableCell>
-                <TableCell>{b.figmaCalls}</TableCell>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </TableCard>
-  );
-}
-
-function OneComponent() {
-  // Opens on the latest component built, not the first one (Button's long first Figma session squashed the chart).
-  const latest = [...builds].sort((a, b) => b.started.localeCompare(a.started))[0]?.name;
-  const [name, setName] = useState(latest ?? names[0] ?? '');
+const perComponent = [...names].sort((a, b) => a.localeCompare(b)).map(name => {
   const mine = builds.filter(b => b.name === name);
+  const days = [...new Set(mine.map(b => b.started.slice(0, 10)))].sort().reverse();
+  const versions = days.map(d => versionOf(mine.find(b => b.started.startsWith(d))!.started, mine.filter(b => b.started.startsWith(d))));
+  return { name, latest: versions[0]!, older: versions.slice(1) };
+});
+
+// Every component at once, its latest version, step by step (owner 2026-12-17). Thin columns, names at 45°
+// (Chart turns them when they don't fit); under 32px per component it scrolls sideways inside its card.
+function EveryComponentChart() {
+  const rows = perComponent.map(c => ({ name: c.name, v: c.latest }));
+  const m = (x: number | null) => minutes(x ?? 0);
   return (
-    <Card header={<CardTitle title="One component, build by build" actions={
-      <Select label="Component" hideLabel value={name} onChange={setName} options={[...names].sort().map(n => ({ value: n, label: n }))} />} />}>
-      <Chart
-        variant="stacked-bar"
-        label={`${name}: minutes per build, by step`}
-        description="Each bar is one session of this component, oldest first: the minutes of each process. Building is the component's code, or the component set in Figma. Other work done in the same session is left out."
-        categories={mine.map(b => `${b.phase === 'figma' ? 'Figma' : 'Code'} · ${when(b.started)}`)}
-        series={[
-          { name: 'Reading (min)', data: mine.map(b => minutes(readOf(b))) },
-          { name: 'Contract and tokens (min)', data: mine.map(b => minutes(b.steps?.contract ?? 0)) },
-          { name: 'Building (min)', data: mine.map(b => minutes(b.steps ? (b.steps.component ?? b.steps.design ?? 0) : writeOf(b))) },
-          { name: 'Stories (min)', data: mine.map(b => minutes(b.steps?.stories ?? 0)) },
-          { name: 'Documentation (min)', data: mine.map(b => minutes(b.steps?.docs ?? 0)) },
-          { name: 'Checks and review (min)', data: mine.map(b => minutes(b.steps?.checks ?? b.steps?.review ?? 0)) },
-        ]}
-      />
+    <Card header="Every component, latest version">
+      <div style={{ overflowX: 'auto' }}>
+        <div style={{ minWidth: `${rows.length * 32}px` }}>
+          <Chart
+            variant="stacked-bar"
+            label="Minutes per component, latest version, by step"
+            description="One bar per component, A to Z: the minutes of its latest version (the sessions of its last day), step by step. Older versions are in the table below."
+            categories={rows.map(r => r.name)}
+            series={[
+              { name: 'Reading files (min)', data: rows.map(r => m(r.v.codeRead)) },
+              { name: 'Writing code (min)', data: rows.map(r => m(r.v.codeWrite)) },
+              { name: 'Figma planning (min)', data: rows.map(r => m(r.v.figmaRead)) },
+              { name: 'Figma design (min)', data: rows.map(r => m(r.v.figmaWrite)) },
+              { name: 'Documentation (min)', data: rows.map(r => m(r.v.docs)) },
+            ]}
+          />
+        </div>
+      </div>
     </Card>
   );
 }
+
+// One row per component with its latest version; the chevron opens its older versions under it (owner 2026-12-17).
+function VersionCells({ v }: { v: Version }) {
+  return (
+    <>
+      <TableCell>{day(v.date)}</TableCell>
+      <TableCell>{minSec(v.codeRead)}</TableCell>
+      <TableCell>{minSec(v.codeWrite)}</TableCell>
+      <TableCell>{minSec(v.figmaRead)}</TableCell>
+      <TableCell>{minSec(v.figmaWrite)}</TableCell>
+      <TableCell>{minSec(v.docs)}</TableCell>
+      <TableCell><strong>{minSec(v.total)}</strong></TableCell>
+    </>
+  );
+}
+function ComponentRows({ c }: { c: (typeof perComponent)[number] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <tr data-helix-part="table-row">
+        <TableCell>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+            {c.older.length
+              ? <IconButton icon={open ? IconChevronDown : IconChevronRight} size="s" label={`${open ? 'Hide' : 'Show'} ${c.older.length} older version${c.older.length > 1 ? 's' : ''} of ${c.name}`} aria-expanded={open} onClick={() => setOpen(o => !o)} />
+              : <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />}
+            <strong>{c.name}</strong>
+            {c.older.length ? <Badge size="xs" variant="neutral" label={`${c.older.length + 1} versions`} /> : null}
+          </span>
+        </TableCell>
+        <VersionCells v={c.latest} />
+      </tr>
+      {open && c.older.map(v => (
+        <tr key={v.date} data-helix-part="table-row" style={{ background: 'var(--helix-color-fill-surface)' }}>
+          <TableCell>
+            {/* Same row as the name above: spacer as wide as the chevron, same gap, so "Older version" starts where the name starts. */}
+            <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)' }}>
+              <span aria-hidden style={{ width: 'var(--helix-button-height-s)', flexShrink: 0 }} />
+              <span style={small}>Older version</span>
+            </span>
+          </TableCell>
+          <VersionCells v={v} />
+        </tr>
+      ))}
+    </>
+  );
+}
+
+// Every month from the first code build to the latest, empty months included (owner 2026-12-17: "all the months below").
+const MONTHS = (() => {
+  if (!code.length) return [];
+  const sorted = [...code].sort((a, b) => a.started.localeCompare(b.started));
+  const start = new Date(`${sorted[0]!.started.slice(0, 7)}-01T00:00:00Z`); const end = new Date(`${sorted.at(-1)!.started.slice(0, 7)}-01T00:00:00Z`);
+  const out: Array<{ label: string; month: number | null; sofar: number | null }> = [];
+  let carry: number | null = null;
+  for (const d = start; d <= end; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    const key = d.toISOString().slice(0, 7);
+    const inMonth = sorted.filter(b => b.started.startsWith(key)).map(b => b.ttfwSec);
+    const month: number | null = median(inMonth) ?? carry; carry = month;
+    out.push({ label: d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), month, sofar: median(sorted.filter(b => b.started.slice(0, 7) <= key).map(b => b.ttfwSec)) });
+  }
+  return out;
+})();
 
 function AgentSpeedPage() {
   return (
@@ -257,28 +284,28 @@ function AgentSpeedPage() {
       <ProcessTable />
 
       {/* Build after build: every code build, oldest first, with the running median, so the trend reads at a glance. */}
-      <Card header="AI Speed, build after build">
+      <Card header="AI Speed, month by month">
         <Chart
           variant="line"
-          label="AI Speed per build (minutes)"
-          description="Each point is one code build of a component, oldest first: the minutes the agent read before its first line of code. The second line is the median of every build so far."
-          categories={code.map(b => `${b.name} · ${day(b.started)}`)}
+          label="AI Speed per month (minutes)"
+          description="Every month from the first build to today: the median minutes the agent read before its first line of code that month, and the median of every build so far. A month with no build keeps the month before's value."
+          categories={MONTHS.map(m => m.label)}
           series={[
-            { name: 'This build (min)', data: code.map(b => minutes(b.ttfwSec)) },
-            { name: 'Median so far (min)', data: code.map((_, i) => minutes(median(code.slice(0, i + 1).map(b => b.ttfwSec))!)) },
+            { name: 'This month (min)', data: MONTHS.map(m => minutes(m.month!)) },
+            { name: 'Median so far (min)', data: MONTHS.map(m => minutes(m.sofar!)) },
           ]}
         />
       </Card>
 
-      <OneComponent />
+      <EveryComponentChart />
 
-      {/* Overview: how long each component took to make, step by step (owner 2026-12-16). */}
+      {/* Overview: one row per component, its latest version; older versions fold under it (owner 2026-12-17). */}
       <TableCard title="Every component" scroll>
         <Table>
           <TableHead>
             <tr data-helix-part="table-row">
               <TableHeaderCell>Component</TableHeaderCell>
-              <TableHeaderCell>Built</TableHeaderCell>
+              <TableHeaderCell>Latest version</TableHeaderCell>
               <TableHeaderCell>Reading files</TableHeaderCell>
               <TableHeaderCell>Writing code</TableHeaderCell>
               <TableHeaderCell>Figma planning</TableHeaderCell>
@@ -288,23 +315,11 @@ function AgentSpeedPage() {
             </tr>
           </TableHead>
           <tbody data-helix-part="table-body">
-            {perComponent.map(c => (
-              <tr key={c.name} data-helix-part="table-row">
-                <TableCell><strong>{c.name}</strong></TableCell>
-                <TableCell>{day(c.first)}</TableCell>
-                <TableCell>{minSec(c.codeRead)}</TableCell>
-                <TableCell>{minSec(c.codeWrite)}</TableCell>
-                <TableCell>{minSec(c.figmaRead)}</TableCell>
-                <TableCell>{minSec(c.figmaWrite)}</TableCell>
-                <TableCell>{minSec(c.docs)}</TableCell>
-                <TableCell><strong>{minSec(c.total)}</strong></TableCell>
-              </tr>
-            ))}
+            {perComponent.map(c => <ComponentRows key={c.name} c={c} />)}
           </tbody>
         </Table>
       </TableCard>
 
-      <SessionsTable />
 
       <span style={small}>
         Share: how much of the time recorded in code, or in Figma, each process takes.{' '}
