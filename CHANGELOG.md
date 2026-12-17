@@ -99,11 +99,27 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Refresh Storybook prop order and figma-map for Checkbox's aria-describedby (latest commit)
+- 2026-12-17 — Merge remote-tracking branch 'origin/main' into claude/project-thread-alkr5b (latest commit)
+- 2026-12-17 — Refresh Storybook prop order and figma-map for Checkbox's aria-describedby ([`3c309e8`](https://github.com/MartaCondeDesign/helixds/commit/3c309e8))
 - 2026-12-17 — CheckboxGroup links its error on each option; a11y:flows fails on a group-only message ([`55f29ca`](https://github.com/MartaCondeDesign/helixds/commit/55f29ca))
 - 2026-12-17 — Field errors stop announcing all at once; RadioGroup links its error on each radio ([`2609432`](https://github.com/MartaCondeDesign/helixds/commit/2609432))
 - 2026-12-17 — IconButton contract: record aria-disabled on loading (pnpm a11y) ([`9d2ba79`](https://github.com/MartaCondeDesign/helixds/commit/9d2ba79))
+- 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helixds/commit/88d13d5))
+  - AI Speed Timeline: report aligned with the title, the three controls on one line
+  - AI Speed: big Estimated time per component card, green/red change badge on every step
 - 2026-12-17 — Keyboard-only safety nets for forms: a11y:flows, planted-barrier tests, Button keeps focus while loading ([`7aaba7a`](https://github.com/MartaCondeDesign/helixds/commit/7aaba7a))
+- 2026-12-17 — Record every session's tool errors; a monthly report with proposals (#68) ([`b71f3cf`](https://github.com/MartaCondeDesign/helixds/commit/b71f3cf))
+  - Record every session's tool errors; a monthly report with proposals
+- 2026-12-17 — AI Speed Timeline: aligned report, controls on one line (#66) ([`40310a8`](https://github.com/MartaCondeDesign/helixds/commit/40310a8))
+  - AI Speed Timeline: report aligned with the title, the three controls on one line
+- 2026-12-17 — DatePicker, DateRangePicker and Calendar (#69) ([`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadf))
+  - DatePicker, DateRangePicker and Calendar
+  - Calendar: one month per role="grid" (two in a range), roving tabindex, arrows/Home/End/PageUp/PageDown (Shift: year), Enter/Space; days of other months not drawn; each week row of a span ends rounded
+  - DatePicker and DateRangePicker: Input's field with real text inputs (locale order via Intl) and a calendar IconButton opening Popover's panel, anchored to the field
+  - Popover: internal PopoverBase (anchorRef, initialFocus, hideLabel, contentProps) for the pickers; Popover's own behaviour unchanged
+  - Tokens component.calendar.* (owner's choices, option A), prop-map min/max/range, figma-conversion skips min like max
+  - Contracts, playbooks (DatePicker gap closed), stories with keyboard tests, eval prompts; all three beta (8/8)
+  - Changeset for the date pickers
 - 2026-12-16 — Figma in one call: blueprint + build, helix brief, contract templates (#67) ([`ab8e9a9`](https://github.com/MartaCondeDesign/helixds/commit/ab8e9a9))
   - Figma in one call: blueprint + build, helix brief, contract templates
   - figma:build first real run (Switch): --as trial name, fit the 50k use_figma limit, motion off in the blueprint, report % radius

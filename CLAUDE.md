@@ -272,6 +272,15 @@ pnpm test:figma-mirror-hook test that Figma mirror hook
                             scripts/claude-figma-serial-hook.mjs (PreToolUse + PostToolUse on use_figma): one Figma script at a
                             time — a second use_figma call while one is still running is stopped (the MCP loses parallel calls)
 pnpm test:figma-serial-hook test that one-call-at-a-time hook
+                            scripts/claude-error-trace-hook.mjs (PostToolUseFailure, and PostToolUse on MCP tools and Bash): every
+                            tool error a session hits — a Figma script that throws, a failed command, an edit that doesn't apply
+                            — one line in quality/session-errors/<YYYY-MM>/<session>.jsonl (tracked: one file per session, so
+                            nothing conflicts and a cloud session's errors survive its container), plus the minutes until the same
+                            tool worked again. The tool, the error's first line, a command's first words: never code or output
+pnpm test:error-trace-hook  test it and its report
+pnpm eval:errors [YYYY-MM]  a month of session errors (no month: last month) → quality/session-errors/<YYYY-MM>.md: errors
+                            grouped by kind, most expensive first, new vs already in components-to-figma's error table, by
+                            tool. A monthly scheduled task (1st, 8:43 Madrid) runs it, writes its "Proposals" and opens a PR
 pnpm setup:ai <app>         install Helix's agent context in an app: AGENTS.md, plus the MCP server (.mcp.json) and
                             the three hooks above (.claude/settings.json), run from this clone (${HELIX_DS_DIR:-path}).
                             In an app, the owner gate guards node_modules/@helixds and patches/ instead of tokens.json

@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 240 of 252 code props match Figma exactly.**
-**Story coverage: 213 of 216 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 240 of 275 code props match Figma exactly.**
+**Story coverage: 213 of 241 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -256,6 +256,29 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardActivation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `button-spinner`, `button`, `button-icon`, `button-label`, `button-icon-end`
+
+### Calendar (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `range` | `boolean` | `VARIANT` `range` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `value` | `Date \| DateRange \| null \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `Date \| DateRange \| null \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `(value: Date \| DateRange) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Range` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithLimits` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `calendar-root`, `calendar-header`, `calendar-titles`, `calendar-title`, `calendar-months`, `calendar-grid`, `calendar-weekday`, `calendar-empty`, `calendar-day`
 
 ### Card (`v1.0.0`, stable)
 
@@ -509,6 +532,83 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardNavigation` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `combobox-root`, `combobox-label`, `combobox-required`, `combobox-wrapper`, `combobox-icon`, `combobox-input`, `combobox-chevron`, `combobox-native`, `combobox-description`, `combobox-error`
+
+### DatePicker (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `value` | `Date \| null \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `Date \| null \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `(value: Date \| null) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
+| `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithValue` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithLimits` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Open` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `date-picker-root`, `date-picker-label`, `date-picker-required`, `date-picker-wrapper`, `date-picker-input`, `date-picker-description`, `date-picker-error`
+
+### DateRangePicker (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `value` | `DateRange \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
+| `defaultValue` | `DateRange \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
+| `onChange` | `(value: DateRange) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
+| `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithValue` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Controlled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithLimits` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Open` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardNavigation` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `date-range-picker-root`, `date-range-picker-label`, `date-range-picker-required`, `date-range-picker-wrapper`, `date-range-picker-separator`, `date-range-picker-description`, `date-range-picker-error`
 
 ### FAB (`v2.0.0`, stable)
 

@@ -59,6 +59,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `AvatarGroup` | core | Shows several people or entities associated with the same record as a compact overlapping stack of Avatars, collapsing whatever doesn't fit into a '+N' count. |
 | `Badge` | core | Communicates status, category labels, or counts in a compact, high-contrast capsule. |
 | `Button` | core | Triggers an action or navigates to a destination when pressed by the user. |
+| `Calendar` | core | Shows a month of days so users can pick one day, or a start and an end day for a span. |
 | `Card` | core | Groups related content in a visually distinct, flat surface — a dashboard widget, a settings group, a gallery tile. |
 | `Chart` | core | Visualizes a metric with a token-branded, accessible chart so people can understand trends, comparisons, composition, or events. |
 | `Checkbox` | core | Lets users select one or more independent options from a set, or confirm a single binary choice. |
@@ -66,6 +67,8 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `Chip` | core | Represents a compact selectable label for filters, categories, or short choices. |
 | `ChipGroup` | core | Shows a small set of related chips side by side — categories, tags or applied filters — as one labelled group. |
 | `Combobox` | core | Lets users find and choose a single value from a long list by typing to filter it. |
+| `DatePicker` | core | Lets users enter one date, by typing it or by picking it on a calendar. |
+| `DateRangePicker` | core | Lets users enter a span of dates, a start and an end, by typing them or by picking them on a two-month calendar. |
 | `FAB` | core | A single, prominent floating action reachable from anywhere in the current view — optionally expanding into 1-3 closely related actions via a speed-dial. |
 | `Icon` | core | Communicates meaning, action, or status through a recognizable visual symbol. |
 | `IconButton` | core | Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control. |
