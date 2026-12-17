@@ -293,7 +293,9 @@ const built = await (async () => {
   const props = [];
   for (const prop of BUILD.properties) {
     let def = prop.default;
-    if (prop.type === 'TEXT') def = prop.default ?? (findLayer(set.children[0], prop.layer)?.characters ?? prop.name);
+    // prop.when: wired only in the variants that match (Combobox's field text: placeholder when empty, value when selected)
+    const inScope = c => !prop.when || Object.entries(prop.when).every(([k, v]) => c.variantProperties?.[k] === v);
+    if (prop.type === 'TEXT') def = prop.default ?? (findLayer(set.children.find(inScope) ?? set.children[0], prop.layer)?.characters ?? prop.name);
     if (prop.type === 'INSTANCE_SWAP') {
       const first = set.children.map(c => findLayer(c, prop.layer)).find(n => n?.type === 'INSTANCE');
       const main = first && await first.getMainComponentAsync();
@@ -305,6 +307,7 @@ const built = await (async () => {
     const field = prop.type === 'TEXT' ? 'characters' : prop.type === 'BOOLEAN' ? 'visible' : 'mainComponent';
     let wired = 0;
     for (const c of set.children) {
+      if (!inScope(c)) continue;
       const layer = findLayer(c, prop.layer);
       if (!layer || (prop.type === 'TEXT' && layer.type !== 'TEXT') || (prop.type === 'INSTANCE_SWAP' && layer.type !== 'INSTANCE')) continue;
       refs.set(layer, { ...(refs.get(layer) ?? {}), [field]: key }); wired++;

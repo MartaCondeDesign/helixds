@@ -55,6 +55,13 @@ export type Spec = {
   /** pnpm figma:build only: the layer a Figma property shows or fills, when code's part isn't named after the prop
    *  (Alert's `dismissible` shows alert-close). */
   layerFor?: Record<string, string>;
+  /** pnpm figma:build only: a TEXT property wired in some variants only (Combobox's one field text is `placeholder` in
+   *  value.=empty and `value` in value.=selected), by variant property → value. */
+  propertyWhen?: Record<string, Record<string, string>>;
+  /** pnpm figma:blueprint only: an icon code lays absolutely over a field's start padding (Combobox's search icon, and
+   *  padding-left = calc(12 + 16 + 8)) is drawn in the field's flow in Figma, which can't bind a calc: the field's
+   *  paddingLeft and itemSpacing take these tokens instead (edge → icon, icon → text). */
+  inlineStart?: { into: string; icon: string; paddingLeft: string; itemSpacing: string };
 };
 
 /** "Today" for every measurement: a component that marks the current day (Calendar) looks the same on every run. */
@@ -175,6 +182,11 @@ export const SPECS: Record<string, Spec> = {
       'combobox-error': { part: 'combobox-error', text: true },
     },
     target: 'combobox-input',
+    // one text layer in the field (contract figma.propertyMap.value): the placeholder when empty, the chosen label when selected
+    layerFor: { value: 'combobox-input-text', placeholder: 'combobox-input-text' },
+    propertyWhen: { value: { 'value.': 'selected' }, placeholder: { 'value.': 'empty' } },
+    // the CSS comment's own split: edge → icon 12px (primitive spacing-75), icon → text 8px (spacing-xs)
+    inlineStart: { into: 'combobox-input', icon: 'combobox-icon', paddingLeft: '--helix-primitive-spacing-75', itemSpacing: '--helix-spacing-xs' },
   },
   Checkbox: {
     story: 'components-checkbox--with-description',
@@ -597,7 +609,8 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
       const probe = document.createElement('div');
       probe.style.cssText = 'position:absolute;visibility:hidden;display:block';
       probe.style.setProperty(prop, c.replace(/ !important$/, ''));
-      el.appendChild(probe);
+      // an <input> renders no children: probe beside it (the --helix-* vars are the same there)
+      (/^(input|textarea|select|img)$/i.test(el.tagName) ? el.parentElement! : el).appendChild(probe);
       const got = getComputedStyle(probe).getPropertyValue(prop);
       probe.remove();
       return got === getComputedStyle(el).getPropertyValue(prop);

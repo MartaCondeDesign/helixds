@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (#81) ([#81](https://github.com/MartaCondeDesign/helixds/pull/81))
+- 2026-12-17 — figma:build draws Combobox: a bordered <input> field and the open Menu (latest commit)
+- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (#81) ([`cbaf7d6`](https://github.com/MartaCondeDesign/helixds/commit/cbaf7d6))
   - Foundation › Missing Tokens: every value with no token, by category
 - 2026-12-17 — AI Speed charts: series names without "(min)" (#82) ([`3555d59`](https://github.com/MartaCondeDesign/helixds/commit/3555d59))
   - AI Speed charts: series names without "(min)"
