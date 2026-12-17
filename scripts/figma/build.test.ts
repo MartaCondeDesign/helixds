@@ -4,6 +4,7 @@
  * errors that cost agents the most time (unloaded fonts, FILL outside auto layout, a second combineAsVariants…) before
  * a real call does. It checks what the audit would check on the result: every color bound to Theme, every padding/gap
  * bound, the border in every variant, the focus ring, properties wired, the default variant first, one table, one card.
+ * The audit itself runs too, at the end of the same script, on variables that hold their real light and dark values.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,32 +12,27 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fakeFigma, runScript } from './fake-figma.ts';
-import { plan } from './build.ts';
+import { pack, plan, scripts } from './build.ts';
+import { findings, helixFile, rehearse } from './rehearse.ts';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const tokens = JSON.parse(fs.readFileSync(path.join(root, 'packages/tokens/src/tokens.json'), 'utf8'));
-const css = fs.readFileSync(path.join(root, 'packages/tokens/dist/helix.css'), 'utf8');
-
-// the file's variables as tokens-to-figma creates them: Theme colors, Semantic and Primitives numbers
-function fileVariables() {
-  const out: { name: string; collection: string; value: unknown }[] = [];
-  for (const m of css.slice(0, css.indexOf(':root[data-theme="dark"]')).matchAll(/--helix-color-([\w-]+):/g)) out.push({ name: m[1]!.replace(/-/g, '/'), collection: 'Theme', value: { r: 0.5, g: 0.5, b: 0.5 } });
-  for (const group of ['spacing', 'size', 'radius', 'borderWidth']) for (const k of Object.keys(tokens.semantic[group] ?? {})) out.push({ name: `${group}/${k.replace(/-/g, '/')}`, collection: 'Semantic', value: 4 });
-  for (const group of ['spacing', 'size', 'radius']) for (const k of Object.keys(tokens.primitive[group] ?? {})) out.push({ name: `${group}/${k}`, collection: 'Primitives', value: 4 });
-  return out;
-}
-const textStyles = Object.keys(tokens.semantic.textStyle).map(k => { const p = k.split('-'); const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1); return [cap(p[0]!), ...p.slice(1, -1), cap(p.at(-1)!)].join(' / '); });
 const blueprints = fs.existsSync(path.join(root, '.ai/figma-blueprint')) ? fs.readdirSync(path.join(root, '.ai/figma-blueprint')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')) : [];
 
-const script = (name: string) => execFileSync('pnpm', ['-s', 'figma:build', name], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-
+const calls = (name: string): string[] => JSON.parse(execFileSync('pnpm', ['-s', 'figma:build', name, '--json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 })).calls;
+/** What the audit finds that isn't fixed yet, per component: a new finding fails the test, and so does a fixed one left here. */
+const KNOWN: Record<string, RegExp[]> = {
+  Alert: [/^layout: alert-(label|description) (fontSize|lineHeight|fontWeight)/], // its typography comes from no Text Style in code
+  Button: [/^spacers: button-icon/], // the spinner isn't a Tabler icon
+  Checkbox: [/checkbox-description: layer missing/], // code shows the error instead of the description
+  Chip: [/^toggles: (dismissible|icon\.|iconEnd\.)/], // the spec's story doesn't render them
+  Input: [/^spacers: input-spinner/, /input-spinner (fill|width|height)/, /^layout: input-field/, /^toggles: (icon\.|iconEnd\.)/],
+};
 for (const name of blueprints) {
-  test(`figma:build ${name} runs in one call and builds what the audit checks`, async () => {
+  test(`figma:build ${name} builds what the audit checks`, async () => {
     const p = plan(name);
-    const icons = [...new Set(JSON.stringify(p.build.variants).match(/"name":"Icon[A-Za-z0-9]+"/g)?.map(s => s.slice(12, -1)) ?? [])];
-    const figma = fakeFigma({ variables: fileVariables(), textStyles, icons });
-    const result = await runScript(script(name), figma);
-    assert.ok(!result.error, result.error);
+    const figma = helixFile(p), all = calls(name);
+    for (const c of all) assert.ok(c.length <= 50_000, `a call of ${c.length} characters`);
+    const { result, audits } = await rehearse(all, figma);
     const set = await figma.getNodeByIdAsync(result.setId);
     assert.equal(set.type, 'COMPONENT_SET');
     assert.equal(set.children.length, p.build.variants.length);
@@ -46,9 +42,11 @@ for (const name of blueprints) {
     // default variant first
     assert.equal(set.children[0].name, p.build.variants[0]!.name);
     // every visible fill / stroke bound, every non-zero padding / gap bound or reported
-    const nodes = set.findAll(() => true);
-    for (const n of [...set.children, ...nodes]) {
+    const inner = (n: any): any[] => n.type === 'INSTANCE' ? [n] : [n, ...n.children.flatMap(inner)]; // an instance's layers are its own set's
+    const nodes = set.children.flatMap(inner);
+    for (const n of nodes) {
       for (const paint of [...(n.fills ?? []), ...(n.strokes ?? [])]) assert.ok(paint.boundVariables?.color, `${n.name}: unbound paint`);
+      if (n.type === 'INSTANCE') continue;
       for (const k of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'itemSpacing']) if (n[k]) assert.ok(n.boundVariables[k] || result.todo.some((t: string) => t.includes(k)), `${n.name} ${k} = ${n[k]} unbound`);
     }
     // the focus ring on every focus variant
@@ -72,8 +70,23 @@ for (const name of blueprints) {
     assert.ok(result.table?.table, 'Propstar table');
     assert.deepEqual(result.table.unplaced, [], 'every variant sits in the table');
     assert.ok(result.card?.[0]?.card, 'doc card');
+    // every nested Helix component is an instance of its own set, with nothing left to do by hand
+    const nested = (n: any): any[] => [...(n.kind === 'instance' ? [n] : []), ...n.children.flatMap(nested)];
+    for (const v of p.build.variants) for (const n of nested(v.tree)) {
+      const inst = inner(set.children.find((c: any) => c.name === v.name)).find(x => x.name === n.layer);
+      assert.equal(inst?.type, 'INSTANCE', `${v.name} › ${n.layer}`);
+      assert.equal(inst.main.parent.name, n.of.component);
+      for (const [k, x] of Object.entries(n.of.variant)) assert.equal(inst.main.variantProperties[k], x, `${n.layer} ${k}`);
+    }
+    assert.deepEqual(result.todo.filter((t: string) => /^.*› (?!.*icon \?).*(stands in|has no (variant|property))/.test(t)), []);
+    // the audit ran, and finds nothing but the gaps already known
+    assert.ok(audits.length, 'no audit');
+    const found = findings(audits), known = KNOWN[name] ?? [];
+    assert.deepEqual(found.filter(f => !known.some(k => k.test(f))), []);
+    for (const k of known) assert.ok(found.some(f => k.test(f)), `${k} is fixed: take it off KNOWN`);
+    assert.equal(audits.every(a => a.pass), known.length === 0);
     // a second run refuses: a rebuild would delete the instances other components hold
-    const again = await runScript(script(name), figma);
+    const again = await runScript(all[0]!, figma);
     assert.match(again.error ?? '', /already has a component set/);
   });
 }
@@ -84,4 +97,28 @@ test('the fake is strict where Figma is', async () => {
   await assert.rejects(runScript(`const p = figma.createFrame(); const c = figma.createFrame(); p.appendChild(c); c.layoutSizingHorizontal = 'FILL';`, figma), /FILL can only be set/);
   await assert.rejects(runScript(`const c = figma.createComponent(); figma.combineAsVariants([c], figma.currentPage); figma.combineAsVariants([c], figma.currentPage);`, figma), /already combined/);
   await assert.rejects(runScript(`figma.currentPage = figma.root.children[1];`, figma), /setCurrentPageAsync/);
+});
+
+test('a set that does not fit in one call is built in parts, each safe to repeat', async () => {
+  const p = plan('Badge');
+  const { build, audits } = scripts(p, { as: 'Badge', name: 'Badge', description: 'x', max: 22_000 });
+  assert.ok(build.length > 1 && [...build, ...audits].every(c => c.length <= 22_000), `${build.map(c => c.length)}`);
+  const figma = helixFile(p);
+  const early = await runScript(build.at(-1)!, figma);
+  assert.match(early.error, /0 of 5 variants/); // nothing to combine yet
+  for (const c of build.slice(0, -1)) { assert.ok((await runScript(c, figma)).stop); assert.ok((await runScript(c, figma)).stop); }
+  const { result, audits: found } = await rehearse([build.at(-1)!, ...audits], figma);
+  const set = await figma.getNodeByIdAsync(result.setId);
+  assert.deepEqual(set.children.map((c: { name: string }) => c.name).sort(), p.build.variants.map(v => v.name).sort());
+  assert.equal(set.children[0].name, p.build.variants[0]!.name);
+  assert.deepEqual(findings(found), []);
+});
+
+test('pack sends what repeats once, and loses nothing', () => {
+  const layer = { kind: 'text', bind: { paddingTop: { value: 4, figma: 'semantic.spacing.2xs' } }, none: null };
+  const data = { a: [layer, { ...layer, kind: 'icon' }], b: layer, n: 0, t: '' };
+  const { table, data: packed } = pack(data);
+  const unpack = (x: any): any => Array.isArray(x) ? x.map(unpack) : !x || typeof x !== 'object' ? x : '$' in x ? unpack(table[x.$]) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unpack(v)]));
+  assert.deepEqual(unpack(packed), data);
+  assert.equal(JSON.stringify({ table, packed }).match(/semantic\.spacing\.2xs/g)!.length, 1);
 });

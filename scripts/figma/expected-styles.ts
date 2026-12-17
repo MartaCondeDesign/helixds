@@ -52,6 +52,21 @@ export type Spec = {
   /** pnpm figma:blueprint only: extra story args that render every optional part (an icon, an error message), so the
    *  blueprint has a layer for each BOOLEAN / INSTANCE_SWAP property to toggle. Colors measured here are unaffected. */
   blueprintArgs?: Record<string, string | boolean> | ((v: Record<string, string>) => Record<string, string | boolean>);
+  /** pnpm figma:build only: the layer a Figma property shows or fills, when code's part isn't named after the prop
+   *  (Alert's `dismissible` shows alert-close). */
+  layerFor?: Record<string, string>;
+};
+
+/** "Today" for every measurement: a component that marks the current day (Calendar) looks the same on every run. */
+export const FIXED_TODAY = '2026-12-10T12:00:00';
+/** Runs in the page before its scripts. Only Date stands still: Playwright's clock also stops performance.now(), and then
+ *  an animated part (Switch's thumb) never reaches where it ends. */
+export const fixToday = (today: string) => {
+  const Real = Date;
+  globalThis.Date = new Proxy(Real, {
+    construct: (D, args) => (args.length ? Reflect.construct(D, args) : new Real(today)),
+    get: (D, k) => (k === 'now' ? () => new Real(today).getTime() : Reflect.get(D, k)),
+  });
 };
 
 // Stories with NO `play` function only: a play that fails puts Storybook's error overlay on top of the
@@ -427,13 +442,28 @@ export const SPECS: Record<string, Spec> = {
     scope: () => '[data-helix-part="side-panel-root"][open]',
   },
   Alert: {
-    story: 'components-alert--all-variants',
+    story: 'components-alert--with-action-and-close',
     axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ variant: v.variant! }),
     parts: { '(root)': { part: 'alert', fill: true, stroke: true }, 'alert-icon': { part: 'alert-icon', text: true }, 'alert-label': { part: 'alert-label', text: true }, 'alert-description': { part: 'alert-description', text: true } },
     target: 'alert',
-    scope: v => `[data-helix-part="alert"][data-variant="${v.variant}"]`,
+    layerFor: { dismissible: 'alert-close', primaryActionLabel: 'alert-action' },
+  },
+  Calendar: {
+    story: 'components-calendar--default',
+    axes: { range: ['false', 'true'] },
+    states: ['default', 'hover', 'focus'],
+    args: v => ({ range: v.range === 'true' }),
+    storyOf: v => (v.range === 'true' ? 'components-calendar--range' : undefined), // a range needs a { start, end } value, which the URL can't carry
+    parts: {
+      '(root)': { part: 'calendar-root' },
+      'calendar-title': { part: 'calendar-title', text: true },
+      'calendar-weekday': { part: 'calendar-weekday', text: true },
+      'calendar-day': { part: 'calendar-day', fill: true },
+      'calendar-day-text': { part: 'calendar-day', text: true },
+    },
+    target: 'calendar-day',
   },
   Toast: {
     story: 'components-toast--opened',
@@ -526,12 +556,15 @@ function fromShorthand(shorthand: string, value: string, prop: string): string |
     return { 'padding-top': t, 'padding-right': r, 'padding-bottom': b, 'padding-left': l }[prop];
   }
   if (shorthand === 'gap' && (prop === 'row-gap' || prop === 'column-gap')) return prop === 'row-gap' ? at(0) : at(1);
-  if (shorthand === 'border-radius' && prop === 'border-top-left-radius') return at(0);
+  if (shorthand === 'border-radius') {
+    const [tl, tr = tl, br = tl, bl = tr] = parts;
+    return { 'border-top-left-radius': tl, 'border-top-right-radius': tr, 'border-bottom-right-radius': br, 'border-bottom-left-radius': bl }[prop];
+  }
   // colors (pnpm figma:blueprint): the one var() of a background / border shorthand
   if ((shorthand === 'background' && prop === 'background-color') || (/^border(-top|-color)?$/.test(shorthand) && prop === 'border-top-color')) return value.match(/var\([^()]*(?:\([^()]*\))?[^()]*\)/)?.[0];
   return undefined;
 }
-const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding'], 'padding-right': ['padding'], 'padding-bottom': ['padding'], 'padding-left': ['padding'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
+const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding'], 'padding-right': ['padding'], 'padding-bottom': ['padding'], 'padding-left': ['padding'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'border-top-right-radius': ['border-radius'], 'border-bottom-left-radius': ['border-radius'], 'border-bottom-right-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
 
 /** Which --helix-* variable sets `prop` on the element marked [data-figma-measure]: every declaration the
  *  cascade matched for it (inline first, then the most specific rule), and the first whose value — resolved
@@ -633,6 +666,19 @@ async function measureLayout(page: Page, cdp: CDPSession, spec: Spec, scope: str
 }
 
 
+/** Opens a story with these args. Not through the URL: Storybook drops a URL arg whose type it doesn't know (a native
+ *  attribute like Button's `disabled`, a ReactNode), silently — the disabled variants were measured as enabled ones. */
+export async function openStory(page: Page, url: string, storyId: string, args: Record<string, string | boolean>) {
+  await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}`);
+  await page.waitForFunction(() => (window as any).__STORYBOOK_PREVIEW__?.currentRender?.phase === 'completed' || (window as any).__STORYBOOK_PREVIEW__?.currentRender?.phase === 'played' || (window as any).__STORYBOOK_PREVIEW__?.currentRender?.phase === 'finished');
+  if (!Object.keys(args).length) return;
+  await page.evaluate(({ storyId, args }) => new Promise<void>(done => {
+    const channel = (window as any).__STORYBOOK_PREVIEW__.channel;
+    channel.once('storyRendered', () => { channel.once('storyRendered', () => done()); channel.emit('forceRemount', { storyId }); });
+    channel.emit('updateStoryArgs', { storyId, updatedArgs: args });
+  }), { storyId, args });
+}
+
 /** Every variant × state the spec measures, in order, after the standard's variant rules
  *  (contracts/figma-conversion.json → variants) — shared with pnpm figma:blueprint, so both visit the same combos. */
 export function visits(name: string, spec: Spec) {
@@ -641,7 +687,7 @@ export function visits(name: string, spec: Spec) {
   const loadingDisables = ((STD.variants?.loadingDisables ?? []) as string[]).includes(name);
   const combos = Object.entries(spec.axes).reduce<Record<string, string>[]>((acc, [k, vals]) => acc.flatMap(a => vals.map(v => ({ ...a, [k]: v }))), [{}])
     .filter(v => !(loadingDisables && v.isLoading === 'true' && (v.disabled === 'true' || v.invalid === 'true')));
-  const out: { v: Record<string, string>; state: State; storyId: string; args: string; scopeSel: string | null; vScoped: Spec; variantName: string; layoutKey: string; first: boolean }[] = [];
+  const out: { v: Record<string, string>; state: State; storyId: string; args: Record<string, string | boolean>; scopeSel: string | null; vScoped: Spec; variantName: string; layoutKey: string; first: boolean }[] = [];
   for (const v of combos) for (const state of spec.states) {
     if (spec.skip?.(v, state)) continue;
     // the standard's variant rules: disabled only at state=default and valid; a secondary toggle only at state=default
@@ -649,7 +695,7 @@ export function visits(name: string, spec: Spec) {
     if (loadingDisables && v.isLoading === 'true' && state !== 'default') continue;
     const loc = spec.locate ? spec.locate(v, state) : undefined;
     if (loc === null) continue; // combo not shown in any story
-    const args = loc ? '' : Object.entries(spec.args(v, state)).map(([k, x]) => `${k}:${typeof x === 'boolean' ? '!' + x : x}`).join(';');
+    const args = loc ? {} : spec.args(v, state);
     const storyId = loc?.story ?? spec.storyFor?.[state] ?? spec.storyOf?.(v) ?? spec.story;
     const scopeSel = loc?.scope ?? (spec.scope ? spec.scope(v) : null);
     const vScoped = loc ? { ...spec, scope: () => loc.scope } : spec;
@@ -665,8 +711,9 @@ async function main() {
   const spec = name ? SPECS[name] : undefined;
   if (!spec) { console.error(`Usage: pnpm figma:expected <${Object.keys(SPECS).join('|')}>`); process.exit(1); }
   const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); // another installed browser than Playwright's own
   const page = await browser.newPage();
+  await page.addInitScript(fixToday, FIXED_TODAY);
   const colors: Record<string, { light: unknown; dark: unknown }> = {};
   const layout: Record<string, unknown> = {};
   const cdp = await page.context().newCDPSession(page);
@@ -675,7 +722,7 @@ async function main() {
   const STD = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/figma-conversion.json'), 'utf8'));
   const contractFile = path.resolve(import.meta.dirname, `../../contracts/components/${name}.json`);
   for (const { v, state, storyId, args, scopeSel, vScoped, variantName, layoutKey } of visits(name, spec)) {
-    await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}&args=${encodeURIComponent(args)}`);
+    await openStory(page, url, storyId, args);
     await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
     colors[variantName] = { light: await measure(page, vScoped, v, state, 'light'), dark: await measure(page, vScoped, v, state, 'dark') };
     // Layout doesn't change by state or theme: measured once per variant, at its first state, light.

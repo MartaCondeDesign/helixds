@@ -99,8 +99,16 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — DateRangePicker arrow after the start date, dot under today (#74) ([#74](https://github.com/MartaCondeDesign/helixds/pull/74))
+- 2026-12-17 — AI Speed by process, and faster Figma builds (#73) ([#73](https://github.com/MartaCondeDesign/helixds/pull/73))
+  - AI Speed: remove the empty Figma review card
+  - AI Speed: time per process, change badges that stay inside their card
+  - AI Speed: overall, code, Figma and documentation cards, details below
+  - Figma build: nested components, big sets in parts, audit and rehearsal included
+  - Figma blueprint: warn about CSS-drawn marks on table cells (Calendar's today dot)
+- 2026-12-17 — DateRangePicker arrow after the start date, dot under today (#74) ([`0e7af09`](https://github.com/MartaCondeDesign/helixds/commit/0e7af09))
   - DateRangePicker: arrow right after the start date; Calendar: dot under today
+  - Each date in the range field is as wide as its text, so the arrow follows the start and the calendar button sits at the end
+  - Today draws a 4px dot under its number (component.calendar.day.today-dot*, white on a selected day)
   - Calendar: the focus ring of a selected day is no longer cut by the next days
 - 2026-12-17 — Keyboard-only safety nets for forms (a11y:flows) + Button keeps focus while loading (#72) ([`9d941c7`](https://github.com/MartaCondeDesign/helixds/commit/9d941c7))
 - 2026-12-17 — AI Speed: estimated time per component, green/red change badges (#70) ([`88d13d5`](https://github.com/MartaCondeDesign/helixds/commit/88d13d5))

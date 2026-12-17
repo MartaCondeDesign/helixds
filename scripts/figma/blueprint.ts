@@ -9,6 +9,11 @@
  *     direction, alignment, wrap, absolute children), a TEXT when it only holds text, an icon when it only holds an svg
  *   - an element with no part is not a layer: its children are hoisted (and a warning lists it when it draws a box)
  *   - text inside a part that also holds other parts becomes a TEXT named `{part}-text`
+ *   - another Helix component (Calendar's IconButtons, Alert's action) is an `instance` of its own Figma set, with the props
+ *     code gives it — read from React itself (the fiber behind the element), so they're the real ones. A component that only
+ *     wraps content (its children are elements: Popover) can't be an instance with that content: it's walked and reported
+ *   - a table row is a HORIZONTAL layer named `{grid}-row` and a cell a frame holding its text; the empty cells before the first
+ *     and after the last filled one aren't layers (no spacer nodes): the row keeps its width and aligns to the filled side
  * Per variant (light, first state): every padding, gap, radius, border width, fixed width/height with the Figma variable its
  * token resolves to (scripts/figma/token-chain.ts — the same rule the audit checks), each text's Text Style, each icon's size.
  * Per variant × state, light AND dark: every layer's computed fill, stroke, text color and opacity — build.ts matches each
@@ -18,16 +23,17 @@
 import fs from 'fs';
 import path from 'path';
 import { chromium, type CDPSession, type Page } from 'playwright';
-import { SPECS, declaredVar, toHex, visits, type Spec } from './expected-styles.ts';
+import { FIXED_TODAY, SPECS, declaredVar, fixToday, openStory, toHex, visits, type Spec } from './expected-styles.ts';
 import { figmaTarget, tokenChain } from './token-chain.ts';
 
 export type Bound = { value: number; figma: string | null; token: string | null };
 export type BpNode = {
   layer: string;
-  kind: 'frame' | 'text' | 'icon';
+  kind: 'frame' | 'text' | 'icon' | 'instance';
   id: string;                         // data-figma-bp of the element measured for this layer
   text?: string;
   icon?: { name: string | null; size: number };
+  of?: { component: string; props: Record<string, string | number | boolean> }; // kind instance: which component, with which code props (an icon prop: its name)
   layout?: { mode: 'HORIZONTAL' | 'VERTICAL'; primary: string; counter: string; wrap: boolean };
   sizing: { h: 'HUG' | 'FILL' | 'FIXED'; v: 'HUG' | 'FILL' | 'FIXED' };
   size: { w: number; h: number };
@@ -45,17 +51,18 @@ export type Blueprint = {
   $comment: string;
   name: string;
   states: string[];
+  layerFor?: Record<string, string>;   // spec.layerFor: the layer a Figma property toggles when it isn't named after the prop
   ring: string;                        // the layer that draws the focus ring (spec.focusTarget ?? spec.target)
   trees: Record<string, BpNode>;      // by variant key without state (`variant=primary, size=m`)
   colors: Record<string, { light: Record<string, Paint>; dark: Record<string, Paint> }>; // by variant name with state
   warnings: string[];
 };
 
-type Skel = Omit<BpNode, 'bind' | 'textStyle' | 'children' | 'sizing'> & { children: Skel[]; css: Record<string, string>; parentMode?: string; grow: number; selfAlign: string };
+type Skel = Omit<BpNode, 'bind' | 'textStyle' | 'children' | 'sizing'> & { children: Skel[]; rowWidth?: number; css: Record<string, string>; parentMode?: string; grow: number; selfAlign: string };
 
 /** Marks every element that becomes a layer with data-figma-bp and returns the tree (runs in the page). */
-async function skeleton(page: Page, rootSel: string) {
-  return page.evaluate((rootSel) => {
+async function skeleton(page: Page, rootSel: string, components: string[]) {
+  return page.evaluate(({ rootSel, components }) => {
     document.querySelectorAll('[data-figma-bp]').forEach(e => e.removeAttribute('data-figma-bp'));
     const root = document.querySelector(rootSel);
     if (!root) return null;
@@ -81,10 +88,31 @@ async function skeleton(page: Page, rootSel: string) {
       const kids = [...el.children].filter(shown);
       return kids.length && kids.every(k => /^inline/.test(getComputedStyle(k).display)) ? 'HORIZONTAL' : 'VERTICAL';
     };
-    const node = (el: Element, layer: string, kind: 'frame' | 'text' | 'icon', parent: Element | null): any => {
+    // the Helix component that rendered `el` as its root: the outermost one between el and the element around it
+    const componentOf = (el: Element) => {
+      const key = Object.keys(el).find(k => k.startsWith('__reactFiber$'));
+      let found: { component: string; raw: Record<string, any> } | null = null;
+      for (let f = key ? (el as any)[key].return : null; f && typeof f.type !== 'string'; f = f.return) {
+        const name = f.type?.displayName ?? f.type?.render?.displayName ?? f.type?.name;
+        if (components.includes(name)) found = { component: name, raw: f.memoizedProps ?? {} };
+      }
+      if (!found) return null;
+      const kids = [found.raw.children].flat().filter(k => k != null && typeof k !== 'boolean');
+      const props: Record<string, string | number | boolean> = {};
+      for (const [k, v] of Object.entries(found.raw)) {
+        if (k === 'children') { if (kids.length && kids.every(x => typeof x !== 'object')) props.children = kids.join(''); }
+        else if (/^(string|number|boolean)$/.test(typeof v)) props[k] = v;
+        else if (v && /^icon/i.test(k) && typeof (v.displayName ?? v.render?.displayName) === 'string') props[k] = 'Icon' + (v.displayName ?? v.render.displayName).replace(/^Icon/, '');
+      }
+      return { component: found.component, props, container: kids.some(x => typeof x === 'object') };
+    };
+    const drawn = (t: string, el: Element) => { const c = getComputedStyle(el).textTransform; return c === 'uppercase' ? t.toUpperCase() : c === 'lowercase' ? t.toLowerCase() : t; };
+    const node = (el: Element, layer: string, kind: BpNode['kind'], parent: Element | null): any => {
       const id = String(n++);
       el.setAttribute('data-figma-bp', id);
       const cs = getComputedStyle(el), r = el.getBoundingClientRect(), pr = parent?.getBoundingClientRect();
+      // checked on every layer, table cells included (Calendar's dot under today)
+      for (const pe of ['::before', '::after']) { const ps = getComputedStyle(el, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${layer}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
       const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 }, children: [],
         grow: parseFloat(cs.flexGrow) || 0, selfAlign: cs.alignSelf, css: { display: cs.display, width: cs.width, textAlign: cs.textAlign } };
       if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y) };
@@ -97,11 +125,15 @@ async function skeleton(page: Page, rootSel: string) {
       for (const c of el.childNodes) {
         if (c.nodeType === Node.TEXT_NODE) {
           const t = c.textContent?.trim();
-          if (t) into.children.push({ layer: unique(`${into.layer}-text`), kind: 'text', id: into.id, text: t, size: { w: 0, h: 0 }, children: [], grow: 0, selfAlign: 'auto', css: {}, textAlign: 'LEFT' });
+          if (t) into.children.push({ layer: unique(`${into.layer}-text`), kind: 'text', id: into.id, text: drawn(t, el), size: { w: 0, h: 0 }, children: [], grow: 0, selfAlign: 'auto', css: {}, textAlign: 'LEFT' });
           continue;
         }
         if (!(c instanceof Element) || !shown(c)) continue;
         const part = c.getAttribute('data-helix-part');
+        const of = componentOf(c);
+        if (of && !of.container) { into.children.push({ ...node(c, part ?? of.component, 'instance', owner), of: { component: of.component, props: of.props } }); continue; }
+        if (of) warnings.push(`${of.component} inside ${into.layer} wraps other content: an instance can't hold it, so its layers are drawn here`);
+        if (c.tagName === 'TR') { into.children.push(row(c, part ?? `${into.layer}-row`, owner)); continue; }
         if (c.tagName.toLowerCase() === 'svg') {
           const r = c.getBoundingClientRect();
           into.children.push({ ...node(c, part ?? `${into.layer}-icon`, 'icon', owner), icon: { name: iconName(c), size: Math.round(r.width) } });
@@ -115,12 +147,29 @@ async function skeleton(page: Page, rootSel: string) {
         }
       }
     };
+    const row = (tr: Element, layer: string, parent: Element): any => {
+      const me = node(tr, layer, 'frame', parent);
+      const cells = [...tr.children].filter(shown);
+      const filled = cells.map(c => !!c.textContent?.trim() || !!c.children.length || !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(c).backgroundColor));
+      const from = filled.indexOf(true), to = filled.lastIndexOf(true);
+      me.layout = { mode: 'HORIZONTAL', primary: from > 0 ? 'MAX' : 'MIN', counter: 'CENTER', wrap: false, stretch: false };
+      if (from > 0 || to < cells.length - 1) me.rowWidth = me.size.w;
+      if (from > 0 && to < cells.length - 1) warnings.push(`${me.layer}: empty cells on both sides, only one side can be aligned`);
+      for (const c of from < 0 ? [] : cells.slice(from, to + 1)) {
+        const cs = getComputedStyle(c);
+        const cell = node(c, c.getAttribute('data-helix-part') ?? `${layer}-cell`, 'frame', tr);
+        cell.layout = { mode: 'HORIZONTAL', primary: cs.textAlign === 'center' ? 'CENTER' : /right|end/.test(cs.textAlign) ? 'MAX' : 'MIN', counter: cs.verticalAlign === 'top' ? 'MIN' : cs.verticalAlign === 'bottom' ? 'MAX' : 'CENTER', wrap: false, stretch: false };
+        walk(c, cell, c);
+        me.children.push(cell);
+      }
+      return me;
+    };
     const build = (el: Element, part: string, parent: Element | null): any => {
       const kids = [...el.children].filter(shown);
       const svgOnly = kids.length === 1 && (kids[0]!.tagName.toLowerCase() === 'svg' || kids[0]!.getAttribute('data-helix-part') === 'icon-root') && !el.textContent?.trim();
       const cs = getComputedStyle(el);
       if (svgOnly && !boxy(cs)) { const svg = kids[0]!.tagName.toLowerCase() === 'svg' ? kids[0]! : kids[0]!.querySelector('svg')!; const r = svg.getBoundingClientRect(); return { ...node(el, part, 'icon', parent), icon: { name: iconName(svg), size: Math.round(r.width) } }; }
-      if (!kids.length && el.textContent?.trim()) return { ...node(el, part, 'text', parent), text: el.textContent.trim() };
+      if (!kids.length && el.textContent?.trim()) return { ...node(el, part, 'text', parent), text: drawn(el.textContent.trim(), el) };
       if (!kids.length && /^(input|textarea)$/i.test(el.tagName)) {
         const f = el as HTMLInputElement;
         return { ...node(el, part, 'text', parent), text: f.value || f.placeholder || ' ' };
@@ -131,7 +180,7 @@ async function skeleton(page: Page, rootSel: string) {
     };
     const rootPart = root.getAttribute('data-helix-part') ?? 'root';
     return { tree: build(root, rootPart, null), warnings };
-  }, rootSel);
+  }, { rootSel, components });
 }
 
 const BOX = { paddingTop: 'padding-top', paddingRight: 'padding-right', paddingBottom: 'padding-bottom', paddingLeft: 'padding-left', itemSpacing: 'gap', cornerRadius: 'border-top-left-radius', strokeWeight: 'border-top-width', width: 'width', height: 'height' } as const;
@@ -188,6 +237,32 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (!v && !['width', 'height', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token${Number.isFinite(pct) ? ` (code: ${raw})` : ''}`);
     }
   }
+  if (s.kind === 'frame') {
+    // corners that differ (a range's band: round on its outer side only) are bound one by one
+    const corners = { topLeftRadius: 'border-top-left-radius', topRightRadius: 'border-top-right-radius', bottomLeftRadius: 'border-bottom-left-radius', bottomRightRadius: 'border-bottom-right-radius' };
+    const px = Object.fromEntries(await Promise.all(Object.entries(corners).map(async ([k, p]) => [k, parseFloat(await cs(p)) || 0])));
+    if (new Set(Object.values(px)).size > 1) {
+      delete bind.cornerRadius;
+      for (const [k, p] of Object.entries(corners)) {
+        if (!px[k]) continue;
+        // logical properties (border-start-end-radius) declare them in code: the same corner, left to right
+        const logical = { topLeftRadius: 'border-start-start-radius', topRightRadius: 'border-start-end-radius', bottomLeftRadius: 'border-end-start-radius', bottomRightRadius: 'border-end-end-radius' }[k]!;
+        const v = (await declaredVar(page, cdp, p)) ?? (await declaredVar(page, cdp, logical));
+        const chain = v ? tokenChain(v) : [];
+        bind[k] = { value: px[k]!, token: chain[0] ?? null, figma: figmaTarget(chain, 'variable') };
+        if (!v) warnings.push(`${key} › ${s.layer} ${k} = ${px[k]}px comes from no --helix-* token`);
+      }
+    }
+    if (s.rowWidth) { sizing.h = 'FIXED'; bind.width = { value: s.rowWidth, token: null, figma: null }; }
+  }
+  if (s.kind === 'icon') for (const p of ['width', 'height'] as const) { // the token that sizes the icon's slot
+    const v = await declaredVar(page, cdp, p), chain = v ? tokenChain(v) : [];
+    const figma = figmaTarget(chain, 'variable');
+    if (figma && Math.abs(parseFloat(await cs(p)) - (s.icon?.size ?? 0)) < 0.5) bind[p] = { value: s.icon!.size, token: chain[0] ?? null, figma };
+  }
+  if (s.kind === 'instance') {
+    if ((await declaredAny(cdp, 'width')) === '100%') sizing.h = 'FILL';
+  }
   if (s.kind === 'text') {
     // the Text Style its typography comes from, climbing to the element that sets the font (often the control, not the label)
     for (let up = 0; up <= 8 && !textStyle; up++) {
@@ -195,7 +270,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (!moved) break;
       for (const p of TYPE) { const v = await declaredVar(page, cdp, p); const t = v ? figmaTarget(tokenChain(v), 'textStyle') : null; if (t) { textStyle = t; break; } }
     }
-    if (!textStyle) warnings.push(`${key} › ${s.layer}: its typography comes from no semantic.textStyle — no Text Style to apply`);
+    if (!textStyle) warnings.push(`${key} › ${s.layer.replace(/ \d+/, '')}: its typography comes from no semantic.textStyle — no Text Style to apply`);
   }
   // which token each color comes from, in this first state: build.ts uses it when the color matches (a thumb on
   // text/inverse isn't found by searching fill-* tokens); other states are matched by their light/dark pair
@@ -229,7 +304,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
   }
   const children: BpNode[] = [];
   for (const c of s.children) children.push(await measureTree(page, cdp, c, s.kind === 'frame' ? s.layout!.mode : null, !!(s.layout as any)?.stretch, warnings, key));
-  const { css: _c, grow: _g, selfAlign: _a, parentMode: _p, ...rest } = s;
+  const { css: _c, grow: _g, selfAlign: _a, parentMode: _p, rowWidth: _r, ...rest } = s;
   const layout = s.layout ? { mode: s.layout.mode, primary: s.layout.primary, counter: s.layout.counter, wrap: s.layout.wrap } : undefined;
   return { ...rest, ...(layout ? { layout } : {}), sizing, ...(Object.keys(bind).length ? { bind } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(Object.keys(vars).length ? { vars } : {}), children };
 }
@@ -239,7 +314,7 @@ const frames = (t: Skel): Skel[] => [...(t.kind === 'frame' ? [t] : []), ...t.ch
 
 async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
   const flat: { layer: string; id: string; kind: string; textChild: boolean }[] = [];
-  (function f(n: Skel) { flat.push({ layer: n.layer, id: n.id, kind: n.kind, textChild: n.layer.endsWith('-text') && n.kind === 'text' }); n.children.forEach(f); })(tree);
+  (function f(n: Skel) { if (n.kind === 'instance') return; flat.push({ layer: n.layer, id: n.id, kind: n.kind, textChild: n.layer.endsWith('-text') && n.kind === 'text' }); n.children.forEach(f); })(tree);
   const raw = await page.evaluate(flat => {
     const out: Record<string, Record<string, string | number>> = {};
     for (const n of flat) {
@@ -249,7 +324,8 @@ async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
       if (n.kind === 'frame' || (n.kind === 'icon' && !(el instanceof SVGElement) && !n.textChild)) {
         if (!n.textChild) { p.fill = cs.backgroundColor; if (parseFloat(cs.borderTopWidth) > 0) p.stroke = cs.borderTopColor; }
       }
-      if (n.kind === 'text') p.text = cs.color;
+      // an empty field shows its placeholder
+      if (n.kind === 'text') p.text = /^(input|textarea)$/i.test(el.tagName) && !(el as HTMLInputElement).value ? getComputedStyle(el, '::placeholder').color : cs.color;
       if (n.kind === 'icon') {
         const svg = el instanceof SVGElement ? el : el.querySelector('svg');
         if (svg) { const s = getComputedStyle(svg); p.text = [s.stroke, s.fill].find(x => /^rgb|^color/.test(x)) ?? s.color; }
@@ -295,23 +371,24 @@ async function main() {
   const spec = name ? SPECS[name] : undefined;
   if (!spec) { console.error(`Usage: pnpm figma:blueprint <${Object.keys(SPECS).join('|')}>\n(a component needs a spec in scripts/figma/expected-styles.ts first)`); process.exit(1); }
   const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); // another installed browser than Playwright's own
   // reduced motion + no CSS transitions: a thumb or indicator is measured where it ends, never mid-slide
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   // tsx keeps function names with a __name() helper the page doesn't have: the in-page walkers define named arrows
   await page.addInitScript('globalThis.__name = (f) => f');
+  await page.addInitScript(fixToday, FIXED_TODAY); // a calendar marks today: the same day on every run
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
-  const bp: Blueprint = { $comment: `Generated by pnpm figma:blueprint ${name} from Storybook — do not hand-edit.`, name, states: spec.states, ring: spec.focusTarget ?? spec.target, trees: {}, colors: {}, warnings: [] };
+  const bp: Blueprint = { $comment: `Generated by pnpm figma:blueprint ${name} from Storybook — do not hand-edit.`, name, states: spec.states, ring: spec.focusTarget ?? spec.target, ...(spec.layerFor ? { layerFor: spec.layerFor } : {}), trees: {}, colors: {}, warnings: [] };
+  const components = (JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/manifest.json'), 'utf8')).components as { name: string; category: string }[]).filter(c => c.name !== name && c.name !== 'Icon' && c.category !== 'layout').map(c => c.name);
   for (const { v, state, storyId, args: args0, scopeSel, vScoped, variantName, layoutKey } of visits(name, spec)) {
     const ba = typeof spec.blueprintArgs === 'function' ? spec.blueprintArgs(v) : spec.blueprintArgs ?? {};
-    const args = [args0, Object.entries(ba).map(([k, x]) => `${k}:${typeof x === 'boolean' ? '!' + x : x}`).join(';')].filter(Boolean).join(';');
-    await page.goto(`${url}/iframe.html?viewMode=story&id=${storyId}&args=${encodeURIComponent(args)}`);
+    await openStory(page, url, storyId, { ...args0, ...ba });
     await page.waitForSelector(scopeSel ?? `[data-helix-part="${spec.target}"]`, { state: 'attached' });
     await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
     const sel = await rootSelector(page, vScoped, scopeSel);
-    const sk = await skeleton(page, sel);
+    const sk = await skeleton(page, sel, components);
     if (!sk) { bp.warnings.push(`${variantName}: no root at ${sel}`); continue; }
     if (!(layoutKey in bp.trees)) {
       for (const w of sk.warnings) if (!bp.warnings.includes(w)) bp.warnings.push(w);

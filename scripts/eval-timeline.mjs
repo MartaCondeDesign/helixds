@@ -671,6 +671,85 @@ export function keepBlocks(before, after) {
     .replace(/(<p class="sub">)\d+/, (_, p) => p + all.length);
 }
 
+// ── Where the time after the first write went (owner 2026-12-17: one time per process, to see what to improve) ─────
+// Works on a timeline block (layout), so a build recorded on another machine, whose transcript isn't here, gets its
+// steps too. Every moment after the first write belongs to exactly one step, so the steps add up to the writing time:
+//   · a write, with the reads and the drafting that led to it, goes to the step of the file it wrote
+//   · a check goes to `checks`, and so does correcting a file once a check has run, a throwaway script and what's left
+//     after the last write or check (commit, status)
+//   · in a code build, Figma calls and edits to another component's files go to `other`: work of the same session that
+//     isn't this component's
+//   · in Figma: documentation = the doc card and the Propstar table, review = the audit, every read-only look at the
+//     canvas and the checks, design = everything else
+export const CODE_STEPS = ['contract', 'component', 'stories', 'docs', 'checks', 'other'];
+export const FIGMA_STEPS = ['design', 'docs', 'review'];
+const FIGMA_DOCS = /doc[- ]?cards?\b|propstar|documentation/i;
+const FIGMA_LOOK = /read[- ]only|\b(audit|inspect|count|verify|check|list|screenshot|look|read|compare|measure|find|get)\b/i;
+function fileStep(path) {
+  if (/\.doc\.ts\b|\.mdx\b/.test(path)) return 'docs';
+  if (/\.stories\.tsx\b/.test(path)) return 'stories';
+  if (/contracts\/|\.types\.ts\b|tokens[\w.]*\.json|packages\/tokens\/|evals\/prompts\/|\.ai\/maps\//.test(path)) return 'contract';
+  if (/packages\/|apps\/|\.tsx\b|\.css\b/.test(path)) return 'component';
+  return 'checks';
+}
+export function buildSteps(block, phase) {
+  if (block.ttfw === null || block.ttfw === undefined) return null;
+  const figma = phase === 'figma';
+  const ms = Object.fromEntries((figma ? FIGMA_STEPS : CODE_STEPS).map(k => [k, 0]));
+  const events = block.events.filter(e => e.x >= block.ttfw);
+  let checked = false;
+  // The step of an event: [while it's being prepared, while it runs], or null for a read (it belongs to what comes next).
+  const stepOf = e => {
+    if (figma) {
+      if (e.kind === 'check') return ['review', 'review'];
+      if (e.kind === 'write') return ['design', 'design'];
+      if (e.kind !== 'figma') return null;
+      const said = e.label.replace(/\bmcp__\S+/g, '');
+      const step = FIGMA_DOCS.test(said) ? 'docs' : e.sub !== 'fg' || FIGMA_LOOK.test(said) ? 'review' : 'design';
+      return [step, step];
+    }
+    if (e.kind === 'figma') return ['other', 'other'];
+    if (e.kind === 'check') {
+      // a script that edits a file and then checks it, in one command: writing it is that file's time
+      const edits = e.label.match(/python3 - <<[\s\S]*?\bp\s*=\s*['"]([^'"]+)['"]/);
+      const step = edits && !checked ? fileStep(edits[1]) : 'checks';
+      checked = true;
+      return [step, 'checks'];
+    }
+    if (e.kind !== 'write') return null;
+    const owner = e.label.match(/(?:components|Components)\/([A-Z]\w+)|\/([A-Z]\w+)\.(?:tsx|doc\.ts|types\.ts)\b/);
+    const file = owner && (owner[1] ?? owner[2]);
+    // another component's file: a shell command that only names it was reading it as an example
+    if (file && file !== block.name) return /^Bash/.test(e.label) ? null : ['other', 'other'];
+    const step = e.fix && checked ? 'checks' : fileStep(e.label);
+    return [step, step];
+  };
+  let from = block.ttfw; // start of the stretch no step owns yet
+  events.forEach((e, i) => {
+    const step = stepOf(e);
+    if (!step) return;
+    const next = events[i + 1]?.x ?? block.total;
+    // It runs until the model starts composing the next call (a gap), else until that call starts.
+    const gap = block.gaps.find(([a, b]) => a >= e.x && b <= next + 1);
+    const end = Math.max(e.x, Math.min(next, gap ? gap[0] : next));
+    ms[step[0]] += Math.max(0, e.x - from);
+    ms[step[1]] += end - Math.max(from, e.x);
+    from = Math.max(from, end);
+  });
+  ms[figma ? 'review' : 'checks'] += Math.max(0, block.total - from);
+  return Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, Math.round(v / 1000)]));
+}
+/** Each recorded build with its steps, read from the timeline page's blocks (same component, day and times). */
+export function withSteps(builds, html) {
+  const data = html.match(/^const DATA = (.*);$/m);
+  const blocks = data ? JSON.parse(data[1]) : [];
+  return builds.map(b => {
+    const block = b.ttfwSec === null ? null : blocks.find(d => d.name === b.name && Math.round(d.total / 1000) === b.activeSec && Math.round(d.ttfw / 1000) === b.ttfwSec);
+    const steps = block ? buildSteps(block, b.phase) : b.steps;
+    return steps ? { ...b, steps } : b;
+  });
+}
+
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const rows = collect();
@@ -723,13 +802,12 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
           ttfwSec: null, activeSec: Math.round((r.own?.ms ?? 0) / 1000), readsBeforeWrite: null, writes: r.own?.writes ?? 0, checks: null, errors: null, figmaCalls: 0 });
         continue;
       }
-      byKey.set(key, { key, name: r.name, phase, created: !!r.created, started,
+      byKey.set(key, { ...byKey.get(key), key, name: r.name, phase, created: !!r.created, started,
         ttfwSec: s.ttfw === null ? null : Math.round(s.ttfw / 1000), activeSec: Math.round(s.response / 1000), readsBeforeWrite: s.readsBeforeWrite,
         writes: s.writes, checks: s.checks, errors: s.errors, figmaCalls: s.figma });
     }
     const builds = [...byKey.values()].sort((a, b) => a.started.localeCompare(b.started));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record`: clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds }, null, 2) + '\n');
     // The same timeline as the HTML report, on white and in color, for Storybook's Metrics/AI/Speed › Timeline story. Storybook is public, so
     // the person's prompts keep their dashed line but lose their text, and labels lose the folders of their computer.
     const quiet = rows.filter(r => r.kind === 'build').map(r => ({ ...r, prompts: r.prompts.map(p => ({ ...p, text: '' })), events: r.events.map(e => ({ ...e, label: publicLabel(e.label) })) }));
@@ -737,7 +815,9 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
     // components created in the same turn are one block, not the same block once each
     const blocks = quiet.filter((r, i) => !r.batch || quiet.findIndex(q => q.batch && q.id === r.id && q.start === r.start) === i)
       .map(r => r.batch ? { ...r, name: r.batch.join(' + ') } : r);
-    writeFileSync(page, keepBlocks(existsSync(page) ? readFileSync(page, 'utf8') : '', onWhite(render(blocks))));
+    const html = keepBlocks(existsSync(page) ? readFileSync(page, 'utf8') : '', onWhite(render(blocks)));
+    writeFileSync(page, html);
+    writeFileSync(file, JSON.stringify({ $comment: 'Generated by `pnpm eval:timeline --match helix --record`: clean agent time per component build, waits for the person cut (ADR-020). TTFW = active time to first write.', updated: new Date().toISOString(), builds: withSteps(builds, html) }, null, 2) + '\n');
     console.log(`✅ quality/agent-speed.json — ${builds.length} builds (${added} new) · quality/agent-timeline.html`);
   } else if (args.includes('--json')) {
     console.log(JSON.stringify(rows.map(r => ({ id: r.id, kind: r.kind, name: r.name, ...(r.phase ? { phase: r.phase } : {}), started: new Date(r.start).toISOString(), ...summarize(r) })), null, 2));
