@@ -29,7 +29,7 @@ import { useState } from 'react';
 import { Input, Button, Chip } from '@helixds/react';
 import { IconSearch } from '@tabler/icons-react';
 // icon/iconEnd take the Tabler icon component by reference — never a pre-instantiated
-// element like `icon={<IconSearch size={16} />}` — see root CLAUDE.md rule 2.
+// element like `icon={<IconSearch size={16} />}` — see ADR-002 › Icons.
 
 type ActiveFilter = { key: string; label: string };
 

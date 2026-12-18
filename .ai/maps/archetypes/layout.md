@@ -11,7 +11,7 @@ gaps: []
 
 The pieces every screen is built from: the shell, the navigation rail, the top bar and the header of each
 view. Each component's contract says what it is on its own; this playbook puts them side by side. They live
-in code and Storybook only — not in Figma, for now (CLAUDE.md rule 11b).
+in code and Storybook only — not in Figma, for now (ADR-004 › Layout and Pages are not built in Figma).
 
 **Evidence tags.** Every rule ends with where it comes from:
 `[Name.neverUseFor]`, `[Name.purpose]`, `[Name.rationale]` = written in that component's approved contract ·

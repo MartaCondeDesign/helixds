@@ -18,7 +18,7 @@ export const doc: ComponentDoc = {
 
   features: [
     'forwardRef: accepts a ref to the trigger <button>',
-    'Speed-dial expand/collapse: actions fade/scale/slide in and out via Motion springs (ADR-007); see .ai/maps/patterns/motion-effects.md',
+    'Speed-dial expand/collapse: actions fade/scale/slide in and out via Motion springs (ADR-002 › Motion); see .ai/maps/patterns/motion-effects.md',
     'expanded/defaultExpanded/onExpandedChange: controlled or uncontrolled speed-dial state',
     'Escape and outside-press both collapse an expanded speed-dial',
     'The trigger icon rotates 45° while expanded: a plain "+" reads as a close affordance',

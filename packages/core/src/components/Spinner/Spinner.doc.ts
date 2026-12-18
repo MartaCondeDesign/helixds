@@ -13,7 +13,7 @@ export const doc: ComponentDoc = {
   variants: [],
   sizes: ['12', '14', '16', '18', '20', '24', '28', '32', '36', '40'],
   features: [
-    'size: Icon\'s size scale; the line width follows the icon stroke rule (ADR-014)',
+    'size: Icon\'s size scale; the line width follows the icon stroke rule (ADR-002 › Icons)',
     'label: makes it a status message; leave it out inside a busy control',
     'Used by Button, IconButton and Input for isLoading',
   ],

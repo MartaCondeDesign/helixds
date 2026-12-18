@@ -48,7 +48,7 @@ export function Tabs({ label, options, value, defaultValue, onChange, children, 
     tabRefs.current.get(next.value)?.focus();
   };
 
-  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-007).
+  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-002 › Motion).
   return (
     <MotionConfig reducedMotion="user">
       <div data-helix-part="tabs-root" className={cn(className)}>

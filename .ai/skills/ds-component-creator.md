@@ -69,7 +69,7 @@ the contract.
 
 1. Wrap the native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and add WAI-ARIA by
    hand where the native element doesn't already cover it — no shadcn/Radix primitive layer (see
-   [ADR-001](../../docs/ADR/ADR-001-primitive-foundation.md)). A component with **no native
+   [ADR-001 › Native HTML](../../docs/ADR/ADR-001-component-foundation.md)). A component with **no native
    equivalent** (Dialog, Popover, Menu, Combobox, Tooltip, ...) needs its primitive choice — what was chosen, the alternatives rejected and why — written in its contract's `rationale` before implementation (no per-component ADR) — don't reach for shadcn/Radix as a default.
 2. Use `React.forwardRef` — all Helix components are forwardRef
 3. Add `data-helix-part="{component-name}"` to the root element
@@ -124,7 +124,7 @@ pnpm verify:contract   # contract's own structure/naming against the schema (not
 pnpm verify:types      # contract props actually present in {Name}.types.ts — the real cross-check
 pnpm verify:props      # no anti-synonym prop names
 pnpm typecheck         # TypeScript strict mode
-pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-018), browser tests for this component only (~1 min); the full run is for the PR
+pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-005 › Status), browser tests for this component only (~1 min); the full run is for the PR
 ```
 
 #### Accessibility (mandatory — the component isn't done until all of this passes)
@@ -151,9 +151,9 @@ pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-0
    contrast (text and icons, light and dark), smallest target, reduced motion — lands in `a11y.applied`.
    Never write either by hand; a contract without `a11y.applied` fails `verify:a11y-contracts`. Then
    `pnpm verify:stable --skip-browser --details`.
-   **If anything fails, tell the owner before calling it done** (root CLAUDE.md rule 15): which check, story
+   **If anything fails, tell the owner before calling it done** (ADR-006): which check, story
    and element, the WCAG reason, and the options to make it pass. A fix uses only existing tokens, and the
-   owner picks which — list 2–3 candidates with why one is better (rule 13). Never a hand-typed value.
+   owner picks which — list 2–3 candidates with why one is better (CLAUDE.md › Governance). Never a hand-typed value.
    Criteria 4, 5 and 6 must be ✓: axe (WCAG 2.2 AA) clean in light AND dark, visible focus on every tab stop
    in both themes (2.4.7), every target ≥ 24×24 px or well spaced (2.5.8), and — for Layout/ and Pages/
    stories — no horizontal scroll at 320 px (1.4.10), and a screen reader hears the role the contract promises
@@ -165,7 +165,7 @@ pnpm verify:stable --only {Name} --details   # status from the 8 criteria (ADR-0
    and record it — `pnpm a11y:review {Name} --by "<who>" --with "VoiceOver + Safari" --result pass|issues`.
    Never record a review on someone's behalf.
 
-Before calling the component done, create what `verify:stable` checks (ADR-018): a story per variant,
+Before calling the component done, create what `verify:stable` checks (ADR-005 › Status): a story per variant,
 size and authored state; a keyboard `play` test per key in `a11y.keyboardNav` (`userEvent.keyboard('{Enter}')`,
 `userEvent.tab()`… from `@storybook/test`); `<MotionConfig reducedMotion="user">` around any Motion
 animation; a filled eval prompt. Never set `status` by hand — the script does.
@@ -195,7 +195,7 @@ A complete, contract-backed component with:
 - `contracts/component.schema.json` — JSON Schema for contracts
 - `.ai/maps/prop-map.md` — canonical prop names
 - `packages/core/src/components/Button/` — canonical reference implementation
-- `docs/ADR/ADR-001-primitive-foundation.md` — why components wrap native HTML elements, not shadcn/Radix
+- `docs/ADR/ADR-001-component-foundation.md` — why components wrap native HTML elements, not shadcn/Radix
 
 ## Regression checklist
 
@@ -210,6 +210,5 @@ A complete, contract-backed component with:
 - [ ] Dark mode renders correctly (check in Storybook with theme toggle)
 - [ ] `pnpm figma:rehearse --blueprint --only {Name}` says ✓ ready (its Default story draws every Figma variant)
 - [ ] No hardcoded hex/px/rem in component CSS
-- [ ] An off-scale distance (6px, 10px…) is split across nested boxes, one spacing token each (Badge: 4px root +
-      2px `badge-content`; Chip's dismiss: 4px button + 2px `chip-dismiss-icon`), never `calc(2xs + 3xs)` in one box;
-      the same nested auto layouts in Figma. `pnpm verify:spacing-split` passes
+- [ ] An off-scale distance (6px, 10px…) is split across nested boxes, one token each, in code and Figma
+      (ADR-002 › Token architecture "Off-scale distances"); `pnpm verify:spacing-split` passes

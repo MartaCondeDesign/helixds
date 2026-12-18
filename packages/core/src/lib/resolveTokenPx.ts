@@ -2,7 +2,7 @@
  * Resolves a `--helix-*` CSS custom property to a plain number, for the handful of places a Helix
  * token has to cross into a JS-driven API that only accepts numbers — never a `var(...)` reference.
  * Two call sites today: FAB's speed-dial offsets (Motion's `animate.y` is a numeric px) and Switch's
- * thumb position (same reason). See ADR-007 and `.ai/maps/patterns/motion-effects.md`.
+ * thumb position (same reason). See ADR-002 › Motion and `.ai/maps/patterns/motion-effects.md`.
  *
  * Reads from `el` (defaults to the document root) so a component-scoped override (e.g. a themed subtree)
  * resolves correctly, not just the global `:root` value.

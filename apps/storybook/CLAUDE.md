@@ -16,7 +16,7 @@ always current. A PR merged with squash lists the commits it folded in under its
 of its message).
 
 **`Status.stories.tsx`** (Metrics/Status) — **Table** renders `contracts/stability.json` — every
-component's computed status (draft/beta/stable, ADR-018) with one ✓/✗ column per automatic criterion
+component's computed status (draft/beta/stable, ADR-005 › Status) with one ✓/✗ column per automatic criterion
 (contract, types, tokens, stories + a11y, keyboard, contrast light + dark, reduced motion, eval) plus
 Figma, and a legend. Each component name links to its own docs page; hovering a ✗ shows what's missing.
 Regenerate the source with `pnpm verify:stable` (Storybook running). **Overview** charts the status and Figma alignment by day
@@ -113,7 +113,7 @@ the separate "Docs" tab, never in "Canvas" view, which is what most people actua
 **Never write an em dash (—) or an en dash (–) as a separator** in text Storybook shows (owner 2026-12-16): a story
 title or description, a StoryHeader, a card or table title, a chart label, a `.doc.ts` purpose/a11y/variant line, a
 `.types.ts` JSDoc (the props table). Write a colon, a comma or parentheses instead: "from 8 automatic criteria (real
-checks in a browser) plus Figma", "Eval results by context level: 9 Oct". Hyphens inside names stay (ADR-018,
+checks in a browser) plus Figma", "Eval results by context level: 9 Oct". Hyphens inside names stay (ADR-005 › Status,
 pre-commit, 0-100); a lone "—" as an empty cell ("no value") is fine. `pnpm verify:no-dashes` (pre-commit) refuses a
 commit that adds one. Code comments aren't shown, so they're not checked.
 
@@ -272,5 +272,5 @@ story that builds its own custom header instead of going through `createComponen
 
 There are none. The animated explainers (Assets → Illustrations) were removed on 2026-10-21 at the
 owner's request. Their motion tokens stay in `tokens.json` (`component.illustration.motion.*`,
-[ADR-007](../../docs/ADR/ADR-007-motion-engine.md)) to be reused by the next illustrations.
+[ADR-002 › Motion](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md)) to be reused by the next illustrations.
 

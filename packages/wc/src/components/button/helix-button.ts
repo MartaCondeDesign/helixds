@@ -5,10 +5,10 @@ export type HelixButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type HelixButtonSize = 's' | 'm' | 'l';
 
 /**
- * `<helix-button>` — pilot Web Components equivalent of `@helixds/react`'s `Button` (ADR-015).
+ * `<helix-button>` — pilot Web Components equivalent of `@helixds/react`'s `Button` (ADR-001 › Web Components).
  * CSS ported from `globals.css`'s `[data-helix-part="button"]` block into `static styles`.
  *
- * The React version's press-scale feedback comes from the `motion` library (ADR-007), a React-only
+ * The React version's press-scale feedback comes from the `motion` library (ADR-002 › Motion), a React-only
  * dependency — here it's a plain CSS `:active` transition instead. Visually close, not physics-
  * identical to Motion's spring; that's a deliberate, documented substitution, not a bug.
  *

@@ -5,7 +5,7 @@
  * Every `component.*` leaf token that doesn't fully alias `semantic.*` gets one row,
  * grouped by token type (Typography, Size, Spacing, Motion, Border, Color, Shadow):
  *  - matches a KNOWN_EXCEPTIONS entry -> the human-judged tag/value for it
- *    (this is the one place a judgment call — "this is an intentional ADR-004 density
+ *    (this is the one place a judgment call — "this is an intentional ADR-002 › Sizes density
  *    exception", "this is a one-off color" — gets recorded; everything else below is
  *    inferred purely from the data)
  *  - aliases `primitive.*` directly, category has no flat semantic layer -> `-- SS`
@@ -32,42 +32,42 @@ const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
 // to live here as 'FE'/'NM' judgment calls with no ADR to back them; per 2026-08-23
 // review neither is documented anywhere, so they were removed and now fall through to
 // the mechanical 🆕 classification below like any other unreviewed gap.
-type KnownTag = 'ADR-004' | 'ADR-005' | 'ADR-007' | 'Tooltip contract' | 'Modal contract' | 'Toast contract' | 'Menu contract' | 'Accordion contract' | 'ADR-021';
+type KnownTag = 'ADR-002 › Sizes' | 'ADR-002 › Elevation' | 'ADR-002 › Motion' | 'Tooltip contract' | 'Modal contract' | 'Toast contract' | 'Menu contract' | 'Accordion contract' | 'ADR-001 › Charts';
 
 const REASON_TEXT: Record<KnownTag, string> = {
-  'ADR-004': 'ADR-004 exception',
-  'ADR-005': 'ADR-005 exception',
-  'ADR-007': 'ADR-007 exception',
+  'ADR-002 › Sizes': 'ADR-002 › Sizes exception',
+  'ADR-002 › Elevation': 'ADR-002 › Elevation exception',
+  'ADR-002 › Motion': 'ADR-002 › Motion exception',
   'Tooltip contract': 'Tooltip contract exception',
   'Modal contract': 'Modal contract exception',
   'Toast contract': 'Toast contract exception',
   'Menu contract': 'Menu contract exception',
   'Accordion contract': 'Accordion contract exception',
-  'ADR-021': 'ADR-021 exception',
+  'ADR-001 › Charts': 'ADR-001 › Charts exception',
 };
 
 // Human judgment calls — the only hand-maintained data in this script. Add an entry
-// here only when a real ADR documents the exception (e.g. ADR-004's Badge/Chip density
+// here only when a real ADR documents the exception (e.g. ADR-002 › Sizes's Badge/Chip density
 // model) — not for a one-off decision that only lives as a code comment.
 const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   // Only the rungs with NO semantic.size match go here. `badge.height.s` (24px) and `chip.height.m`
   // (32px) coincidentally equal semantic.size.s/.m — that's not a documented exception to hide behind
   // ✅, it's a real 🚩 reuse opportunity the mechanical match below already finds correctly. Force-listing
   // them here would suppress that and misrepresent "reviewed, nothing to do" for a row that mechanically
-  // has something to do. See ADR-004's density-model note for why the coincidence isn't acted on by
+  // has something to do. See ADR-002 › Sizes's density-model note for why the coincidence isn't acted on by
   // default even though it's flagged.
-  'badge.height.xs': { tag: 'ADR-004' },
-  'chip.height.s': { tag: 'ADR-004' },
+  'badge.height.xs': { tag: 'ADR-002 › Sizes' },
+  'chip.height.s': { tag: 'ADR-002 › Sizes' },
   // 6px lands between primitive.spacing.25 (4px) and .50 (8px) with no grid rung of its own — see
-  // ADR-004's "One exception to that exception" for why a new rung isn't worth adding for this.
-  'chip.gap.s': { tag: 'ADR-004' },
-  'chip.gap.m': { tag: 'ADR-004' },
+  // ADR-002 › Sizes's "One exception to that exception" for why a new rung isn't worth adding for this.
+  'chip.gap.s': { tag: 'ADR-002 › Sizes' },
+  'chip.gap.m': { tag: 'ADR-002 › Sizes' },
   // FAB's speed-dial actions render smaller than the trigger — 36px, between Control's m (32px) and
-  // l (40px) — a documented local exception, see ADR-004's "FAB, added 2026-09-09" note.
-  'fab.action.height': { tag: 'ADR-004' },
+  // l (40px) — a documented local exception, see ADR-002 › Sizes's "FAB, added 2026-09-09" note.
+  'fab.action.height': { tag: 'ADR-002 › Sizes' },
   // Switch m is 20px — its own track proportions, not the control ladder (no 20px semantic.size
-  // rung). Same category as Badge/Chip; see ADR-004's "Switch and Button l, added 2026-09-24".
-  'switch.height.m': { tag: 'ADR-004' },
+  // rung). Same category as Badge/Chip; see ADR-002 › Sizes's "Switch and Button l, added 2026-09-24".
+  'switch.height.m': { tag: 'ADR-002 › Sizes' },
   // Note: `*.width` tokens (SideNav.width, etc.) never reach this map — they're skipped
   // entirely below, per CLAUDE.md's token policy that width is deliberately not tokenized.
 
@@ -77,19 +77,19 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   'toast.durationOpen': { tag: 'Toast contract' },
   'toast.durationClose': { tag: 'Toast contract' },
   'toast.autoDismissMs': { tag: 'Toast contract' },
-  // Chart's area fill opacity — chart-only, no semantic opacity rung (ADR-021 amendment, 2026-10-12).
-  'chart.area-opacity': { tag: 'ADR-021' },
-  // The donut's update morph (ADR-021 amendment, 2026-10-13) — 400ms, no semantic.duration rung matches.
-  'chart.duration-update': { tag: 'ADR-021' },
+  // Chart's area fill opacity — chart-only, no semantic opacity rung (ADR-001 › Charts amendment, 2026-10-12).
+  'chart.area-opacity': { tag: 'ADR-001 › Charts' },
+  // The donut's update morph (ADR-001 › Charts amendment, 2026-10-13) — 400ms, no semantic.duration rung matches.
+  'chart.duration-update': { tag: 'ADR-001 › Charts' },
   // Illustration-only motion values — the ones shared with components alias semantic.duration/easing;
-  // these have no component counterpart (ADR-007, illustration motion).
-  'illustration.motion.duration-enter': { tag: 'ADR-007' },
-  'illustration.motion.duration-emphasis': { tag: 'ADR-007' },
-  'illustration.motion.duration-recolor': { tag: 'ADR-007' },
-  'illustration.motion.hold': { tag: 'ADR-007' },
-  'illustration.motion.easing-exit': { tag: 'ADR-007' },
-  'illustration.motion.easing-emphasis': { tag: 'ADR-007' },
-  'illustration.motion.easing-draw': { tag: 'ADR-007' },
+  // these have no component counterpart (ADR-002 › Motion, illustration motion).
+  'illustration.motion.duration-enter': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.duration-emphasis': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.duration-recolor': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.hold': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.easing-exit': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.easing-emphasis': { tag: 'ADR-002 › Motion' },
+  'illustration.motion.easing-draw': { tag: 'ADR-002 › Motion' },
   // blurEnter is no longer an exception — promoted to semantic.blur.enter once Accordion, SidePanel,
   // and Toast turned out to share the identical 2px value (see packages/tokens/CLAUDE.md's "Motion
   // naming vocabulary" — a value shared by 3+ components is exactly the bar for a real shared token).
@@ -106,8 +106,8 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   // Menu's open/close scales — tuned to Menu like Modal's/Tooltip's own scale-enter (the Menu contract, 2026-10-13).
   'menu.scale-enter': { tag: 'Menu contract' },
   'menu.scale-exit': { tag: 'Menu contract' },
-  // How small an icon gets as it swaps out/in — unrelated to the hover/press scale rungs (ADR-007 amendment, 2026-10-13).
-  'button.swap-scale': { tag: 'ADR-007' },
+  // How small an icon gets as it swaps out/in — unrelated to the hover/press scale rungs (ADR-002 › Motion amendment, 2026-10-13).
+  'button.swap-scale': { tag: 'ADR-002 › Motion' },
 
   // Tooltip's tuned show/hide timing — the Tooltip contract explicitly discusses the show-delay's purpose
   // ("a short show delay avoids flashing one on every incidental mouse pass, matching the APG
@@ -141,9 +141,9 @@ const KNOWN_EXCEPTIONS: Record<string, { tag: KnownTag }> = {
   'accordion.duration-chevron': { tag: 'Accordion contract' },
 
   // Input's one-off error shake (CSS keyframes) — tuned travel distance and second-phase timing
-  // with no shared cross-component concept; see ADR-007's "Tuned one-off CSS motion" amendment.
-  'input.shake.distance': { tag: 'ADR-007' },
-  'input.shake.dur-b': { tag: 'ADR-007' },
+  // with no shared cross-component concept; see ADR-002 › Motion's "Tuned one-off CSS motion" amendment.
+  'input.shake.distance': { tag: 'ADR-002 › Motion' },
+  'input.shake.dur-b': { tag: 'ADR-002 › Motion' },
 };
 
 // The 3 possible outcomes, flagged with an emoji prefixed onto the "Current Value" cell:

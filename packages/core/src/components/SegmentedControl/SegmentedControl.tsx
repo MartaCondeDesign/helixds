@@ -60,7 +60,7 @@ export function SegmentedControl({
     itemRefs.current.get(next.value)?.focus();
   };
 
-  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-007).
+  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-002 › Motion).
   return (
     <MotionConfig reducedMotion="user">
     <div

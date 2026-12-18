@@ -68,7 +68,7 @@ export const Spacing: Story = {
 export const Size: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Size" description="The raw size scale for a control's own dimensions (same 100 = 16px key as spacing, kept separate on purpose: ADR-004). semantic.size is built on it." />
+      <StoryHeader title="Size" description="The raw size scale for a control's own dimensions (same 100 = 16px key as spacing, kept separate on purpose: ADR-002 › Sizes). semantic.size is built on it." />
       <TokenTable path="primitive.size" preview="square" />
     </div>
   ),

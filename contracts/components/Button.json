@@ -14,7 +14,7 @@
     "Submitting a form implicitly — always set type='submit' explicitly"
   ],
 
-  "rationale": "Button sizes were consolidated to 's', 'm', 'l' (ADR-004) to avoid fragmented UI scales. The loading state retains button dimensions to prevent layout shift. Icons are fixed size to maintain touch target alignment and visual weight. Content that changes in place swaps instead of cutting (transitions.dev iconSwap + text morph): with an icon, icon ↔ spinner and icon ↔ icon cross-fade with blur and scale over semantic.duration.enter; a plain-text label cross-blurs over semantic.duration.exit while its width eases to the new text's. The outgoing label is aria-hidden, so only the new one is read; under prefers-reduced-motion the swap is instant.",
+  "rationale": "Button sizes were consolidated to 's', 'm', 'l' (ADR-002 › Sizes) to avoid fragmented UI scales. The loading state retains button dimensions to prevent layout shift. Icons are fixed size to maintain touch target alignment and visual weight. Content that changes in place swaps instead of cutting (transitions.dev iconSwap + text morph): with an icon, icon ↔ spinner and icon ↔ icon cross-fade with blur and scale over semantic.duration.enter; a plain-text label cross-blurs over semantic.duration.exit while its width eases to the new text's. The outgoing label is aria-hidden, so only the new one is read; under prefers-reduced-motion the swap is instant.",
 
   "governance": {
     "mayExtendLocally": [
@@ -178,7 +178,7 @@
     {"part": "button", "label": "padding.end", "token": "--helix-button-padding-x-m", "kind": "space", "axis": "horizontal", "size": "m"},
     {"part": "button", "label": "padding.start", "token": "--helix-button-padding-x-l", "kind": "space", "axis": "horizontal", "size": "l"},
     {"part": "button", "label": "padding.end", "token": "--helix-button-padding-x-l", "kind": "space", "axis": "horizontal", "size": "l"},
-    {"part": "button-label", "label": "padding.x", "token": "--helix-button-label-padding-x-l", "kind": "space", "axis": "horizontal", "size": "l", "meta": "16px button padding + 4px label box = 20px per side at size l (ADR-004)"},
+    {"part": "button-label", "label": "padding.x", "token": "--helix-button-label-padding-x-l", "kind": "space", "axis": "horizontal", "size": "l", "meta": "16px button padding + 4px label box = 20px per side at size l (ADR-002 › Sizes)"},
     {"part": "button", "label": "fontSize", "token": "--helix-button-fontSize-s", "kind": "typography", "meta": "Caption / Semibold", "size": "s"},
     {"part": "button", "label": "fontWeight", "token": "--helix-button-fontWeight-s", "kind": "typography", "meta": "Caption / Semibold", "size": "s"},
     {"part": "button", "label": "fontSize", "token": "--helix-button-fontSize-m", "kind": "typography", "meta": "Caption / Semibold", "size": "m"},

@@ -1,7 +1,7 @@
 # Code → Figma conversion standard
 
 **How a Helix code prop becomes a Figma property, and how a component's variants are drawn.** One standard for
-every component (owner's decision, 2026-10-20 — root CLAUDE.md rule 16). The machine-readable source is
+every component (owner's decision, 2026-10-20 — ADR-004 › Figma properties = code props). The machine-readable source is
 [`contracts/figma-conversion.json`](../../contracts/figma-conversion.json): `scripts/figma/prop-rule.ts` applies it
 (`pnpm docs:figma-map`, `pnpm figma:props`) and `scripts/figma/expected-styles.ts` follows its variant rules. If
 this page and the JSON ever disagree, the JSON wins and this page needs fixing.
@@ -181,7 +181,7 @@ and proposes a value for each, never fills it alone.
 ## Code-only components
 
 **Icon** has no Figma component (owner's decision 2026-10-21). In code it exists to keep every icon right: it sets the
-size, derives the stroke weight from that size (ADR-014 — a 12px and a 32px icon read the same weight) and handles
+size, derives the stroke weight from that size (ADR-002 › Icons — a 12px and a 32px icon read the same weight) and handles
 the color and the accessible label. In Figma that work is already done where icons are used: every component variant
 places its icon instance at the right size with its stroke set for that size (a Button `s` and `l` each carry their
 own). Designers take icons from the **Icons** page; the consuming component's `icon` property changes which one.

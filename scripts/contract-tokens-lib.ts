@@ -59,7 +59,7 @@ export function subjectParts(selector: string): { part: string; scope: string }[
 }
 
 // Properties whose value is part of how a component looks; layout mechanics (display, cursor,
-// position…) and min/max sizes (a per-component characteristic, CLAUDE.md rule 3) aren't asked for.
+// position…) and min/max sizes (a per-component characteristic, ADR-002 › Token policy) aren't asked for.
 const VISUAL = /^(color|background(-color)?|border(-(top|right|bottom|left))?(-(color|width))?|border-radius|outline(-color)?|padding(-[a-z]+)?|margin(-[a-z]+)?|gap|row-gap|column-gap|font-size|font-weight|line-height|letter-spacing|box-shadow|height|width|fill|stroke)$/;
 
 /** A literal that isn't a token: a hex/rgb/hsl color, a length other than 0, a numeric weight. */

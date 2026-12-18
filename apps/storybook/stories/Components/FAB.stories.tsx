@@ -73,7 +73,7 @@ export const SpeedDial: Story = {
     docs: {
       description: {
         story:
-          'Two revealed actions. Press the trigger to expand/collapse: a Motion spring (ADR-007) fades/scales the actions out of and back into the trigger.',
+          'Two revealed actions. Press the trigger to expand/collapse: a Motion spring (ADR-002 › Motion) fades/scales the actions out of and back into the trigger.',
       },
     },
   },

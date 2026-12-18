@@ -15,7 +15,7 @@ Using Helix DS, put the "Recent invoices" table inside a card on a dashboard. Th
 - [ ] Imports `Card` from `@helixds/react`
 - [ ] Puts the title in the `header=` slot (not `title=`)
 - [ ] Removes the body padding for the edge-to-edge table with `padding="none"`
-- [ ] Does NOT add elevation with `boxShadow` or `shadow` — Card is flat (ADR-005), `Card` alone is enough
+- [ ] Does NOT add elevation with `boxShadow` or `shadow` — Card is flat (ADR-002 › Elevation), `Card` alone is enough
 
 # Escape hatches (partial credit)
 

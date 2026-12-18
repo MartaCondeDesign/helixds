@@ -286,7 +286,7 @@
         },
         "results": {
           "type": "object",
-          "description": "Written by `pnpm a11y` — do not hand-edit. The latest result of every accessibility check for this component, its score (% of the automatic checks that apply and pass) and whether it meets every one. Reviews (ai-visual, human) are listed but never scored (root CLAUDE.md rule 14). `changed` is the date the results last changed.",
+          "description": "Written by `pnpm a11y` — do not hand-edit. The latest result of every accessibility check for this component, its score (% of the automatic checks that apply and pass) and whether it meets every one. Reviews (ai-visual, human) are listed but never scored (ADR-005 › Metrics). `changed` is the date the results last changed.",
           "properties": {
             "score": {
               "type": [
@@ -360,7 +360,7 @@
     },
     "sizing": {
       "type": "object",
-      "description": "Physical size mapping. See ADR-004 for the shared control/field scale and documented exceptions.",
+      "description": "Physical size mapping. See ADR-002 › Sizes for the shared control/field scale and documented exceptions.",
       "properties": {
         "height": {
           "type": "object",
@@ -437,7 +437,7 @@
         },
         "propertyMap": {
           "type": "object",
-          "description": "EXCEPTIONS to the code → Figma conversion standard (contracts/figma-conversion.json, root CLAUDE.md rule 16), each approved by the design-system owner. Keyed by code prop name — or by a native attribute the component passes through that isn't one of its props (Input's `value`). Everything not listed here converts by the standard. `pnpm figma:props` flags an exception whose prop type changed since it was approved; `--prune` removes entries that only repeat the standard. An empty `figma` list = no Figma property.",
+          "description": "EXCEPTIONS to the code → Figma conversion standard (contracts/figma-conversion.json, ADR-004 › Figma properties = code props), each approved by the design-system owner. Keyed by code prop name — or by a native attribute the component passes through that isn't one of its props (Input's `value`). Everything not listed here converts by the standard. `pnpm figma:props` flags an exception whose prop type changed since it was approved; `--prune` removes entries that only repeat the standard. An empty `figma` list = no Figma property.",
           "additionalProperties": {
             "type": "object",
             "required": ["codeType", "figma", "approved"],

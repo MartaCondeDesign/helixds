@@ -7,191 +7,52 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
 
 | Layer     | Choice                              |
 |-----------|-------------------------------------|
-| Base      | Native HTML elements + hand-written WAI-ARIA (see [ADR-001](docs/ADR/ADR-001-primitive-foundation.md)) |
+| Base      | Native HTML elements + hand-written WAI-ARIA (see [ADR-001 › Native HTML](docs/ADR/ADR-001-component-foundation.md)) |
 | Styling   | Tailwind CSS v4 — config in CSS     |
 | Icons     | @tabler/icons-react                 |
 | Tokens    | DTCG 2025.10 JSON (`pnpm verify:dtcg`, official schema) → CSS vars + Tailwind @theme |
 | Runtime   | React 19, TypeScript strict         |
 | Monorepo  | pnpm workspaces                     |
 
-## Critical rules
+## Governance: what the owner decides and what Claude does
 
-1. **Never add `<div>` for layout** — use the layout components in `packages/core/src/layout/`.
-2. **Never render a Tabler icon directly — always go through the `Icon` component**
-   (`packages/core/src/components/Icon/`, contract: `contracts/components/Icon.json`).
-   `<IconPlus size={16} stroke={1.5} />` re-implements sizing/stroke/color/aria at every call site and
-   drifts (that's exactly what happened before this rule existed — several components silently
-   diverged from the contract's own "always 16px" wording). Every component that renders an icon —
-   new or existing — must go through it instead: `<Icon icon={IconPlus} size={16} />`.
-   - Component `icon`/`iconEnd` props take the Tabler icon **component reference**, not a
-     pre-instantiated element: `icon?: TablerIcon`, not `icon?: React.ReactElement`. Consumers pass
-     `icon={IconPlus}`, never `icon={<IconPlus size={16} />}`.
-   - **Never pass `stroke` to change how heavy an icon looks** — `Icon` derives it from `size` via
-     the stroke rule ([ADR-014](docs/ADR/ADR-014-icon-agnostic.md), `Icon/iconStroke.ts`). To
-     re-weight icons, edit `ICON_STROKE_PX_BY_SIZE` (real on-screen px per size), not call sites.
-   - `pnpm verify:icons` scans `packages/**/*.tsx` for a raw `<IconXxx>` JSX tag outside
-     `packages/core/src/components/Icon/` (the one legitimate place it renders one) and reports any
-     violation — run it after adding or touching a component with an icon.
-3. **Token policy — not a blanket rule, has real exceptions:**
-   - **Color:** always a `--helix-*` token. No exceptions. Also must pass WCAG AA contrast against its
-     paired fill — see rule 9 below.
-   - **Border-radius:** always a `--helix-*` token. No exceptions.
-   - **Spacing/padding:** always a token, **except** values above `128px` (`primitive.spacing.32`,
-     the top of the scale) — those have no token and are legitimately hardcoded px.
-     **An off-scale distance (6px, 10px…) is never hardcoded:** split it into scale tokens across nested
-     boxes — e.g. Badge's 6px side padding = 4px on the root (`spacing-2xs`) + 2px on an inner
-     `badge-content` wrapper (`spacing-3xs`); Chip's 6px icon gap = 4px gap + 2px padding on `chip-icon`.
-     Same structure in Figma: a nested auto-layout with each part bound to its spacing variable.
-     A `calc()` that adds spacing tokens in one box (`calc(var(--helix-spacing-2xs) + var(--helix-spacing-3xs))`) is the
-     same off-scale value hidden: Figma can't bind a sum. `pnpm verify:spacing-split` (pre-commit) refuses it.
-   - **Groups:** elements of the same kind one after another (buttons, icon buttons, chips, badges) are
-     `var(--helix-spacing-2xs)` (4px) apart — wider only between different groups. See
-     `.ai/maps/patterns/group-spacing.md`.
-   - **Component height:** driven by the shared size scale (see ADR-004) — but documented
-     per-component exceptions exist (`Badge`, `Chip` use a local density model, not the control ladder).
-   - **Form fields share one size set** (owner's decision 2026-10-21): Input, Textarea, Select and MultiSelect have
-     one size, `m`, and no `size` prop. If one gets more sizes, all of them get the same ones — code and Figma.
-     `pnpm verify:field-sizes` (pre-commit) enforces it.
-   - **min-width / max-width / min-height / max-height:** variable, not tokenized — a per-component
-     characteristic decided by the consumer, the component, or the pattern in use (e.g. Modal's
-     `min-height: 400px`). There is no system token for this — a hardcoded px value here is correct,
-     not a violation (see `Button.json`'s `sizing.width` note).
-   - **Shadow:** reserved for surfaces that visually float above other content — Modal, Tooltip,
-     Popover, Menu (see [ADR-005](docs/ADR/ADR-005-elevation-policy.md)). Never use shadow on inline
-     content groupings like `Card` (and anything composed from it, e.g. the StatCard metric-card
-     pattern) — Helix is a flat design; a `box-shadow` there reads as
-     "this floats" when it doesn't. `component.input.shadow.focus` is a different concept (a focus-ring
-     glow) and isn't covered by this rule.
+Marta (the design-system owner) decides what Helix is; Claude proposes, builds and checks. Every design rule lives in
+an ADR (index below); this file only says who decides what and how Claude works.
 
-   - **Show/hide parts:** an optional part that only appears/disappears (icon, iconEnd, dismiss ×…) is a
-     boolean prop that carries its own spacing — toggling it never changes the container's paddings — and a
-     BOOLEAN property in Figma, not a VARIANT (`.ai/maps/patterns/show-hide-parts.md`).
-   - **Border always:** a component with a border has it in every variant and state, same width — states
-     change only its color (`.ai/maps/patterns/border-always.md`), in code and in Figma.
-   - **Disabled dims everything:** a disabled component turns all its text — label, description, required `*`,
-     a group's legend — to its `text.disabled` token (the error message keeps its danger color), with real colors,
-     never opacity; in Figma disabled has no hover/focus/invalid variants (`.ai/maps/patterns/disabled-state.md`).
+1. **Tokens are the owner's choice.** A fix only ever swaps in tokens that already exist in `tokens.json`. Before
+   changing anything, present the candidate tokens (2–3 when there are), what each one does, and why one is the better
+   option, then wait for the owner to pick. Never pick a token yourself, never write a raw px/hex/weight, never create a
+   new token without asking first.
+2. **What Helix IS changes only with the owner's ok.** `tokens.json` (and `tokens.dark.json`, the resolver), a contract,
+   `prop-map.md` and the Figma conversion standard (`contracts/figma-conversion.json`): `scripts/claude-owner-gate-hook.mjs`
+   asks the owner before any edit. When it asks, the options and your recommendation must already be in the conversation,
+   so the owner approves a choice, not a surprise.
+3. **Figma properties are the owner's call, asked once.** `scripts/claude-figma-props-hook.mjs` stops any Figma script that
+   adds, renames or deletes a property, combines variants or renames a variant. Before Figma work that changes properties,
+   write the whole plan to `.ai/figma-batch.json` (`{ components, changes, expiresAt }`, git-ignored): the owner is asked
+   once with it; until `expiresAt` those components run without asking. A component outside the plan still asks.
+4. **Figma is touched only when the owner asks.** It is the one manual step of a component's status (ADR-005 › Status).
+5. **Read the contract before touching a component**: it defines what the component IS (`pnpm helix brief <Name>`).
+6. **The contract wins.** Figma is reference only; when Figma and a contract differ, the contract is right.
+7. **Never hide a failure.** A new or changed component runs `pnpm a11y all {Name}` (ADR-006). If anything fails, say so
+   plainly: which check, which story and element, why (WCAG criterion), and the options to make it pass, with the tokens to
+   choose from (rule 1). Don't publish it as if it passed.
+8. **Status and scores are computed, never hand-edited.** `pnpm verify:stable` sets a component's status; a person's
+   review is shown but never scored (ADR-005).
+9. **Commits:** don't list yourself as co-author (no Co-Authored-By trailers).
 
-   Token names live in `.ai/maps/prop-map.md`.
-4. **Component hierarchy** — Helix core wraps a native HTML element directly (`<button>`, `<select>`, `<input>`, ...) and adds ARIA by hand where the native element doesn't already cover it. Components with **no native equivalent** (Modal, Popover, Menu, Tabs, Tooltip, ...) need an explicit primitive choice before implementation, recorded in their contract's `rationale` (what was chosen, the alternatives rejected and why) — never a per-component ADR; `docs/ADR/` is for system-wide decisions only (owner's decision 2026-12-05). See [ADR-001](docs/ADR/ADR-001-primitive-foundation.md).
-5. **Prop vocabulary** — canonical names in `.ai/maps/prop-map.md`. Anti-synonyms are invalid.
-6. **New component requires a contract** — create `contracts/components/{Name}.json` first (with its `archetype`;
-   if that family has a playbook in `.ai/maps/archetypes/`, add the component to it), then the
-   implementation, then run `pnpm docs:manifest` (see below) so `contracts/manifest.json` picks it up.
-   Building it also means creating everything the stability criteria check ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)):
-   a story per variant, size and authored state; a keyboard `play` test per key in `a11y.keyboardNav`;
-   `<MotionConfig reducedMotion="user">` around any Motion animation; an eval prompt. Then run
-   `pnpm verify:stable --only {Name}` — the browser tests of that component only, ~1 min (owner's decision
-   2026-12-15: the full run, ~20 min over every component, is for a pull request, not for each component).
-6a. **One prop order, in Storybook and in Figma — every time a component is created or its props change**
-   (owner's rule 2026-10-21): first the props that are Figma VARIANTs, then all the rest, each group in the same
-   order on both sides. In Storybook it's the key order of the story file's `meta.args`; in Figma it's the variant-name
-   order and the order the other properties are created in (`scripts/figma/reorder-props.js`). Adding, renaming or
-   removing a prop means updating both, then `pnpm figma:story-order` (Storybook running) and `pnpm docs:figma-map`:
-   the component's **Property order**, **Storybook order** and **Storybook props** lines must all be ✓ before it's done.
-   Storybook's props table, the contract and the docs page's Code → Figma table list **the same props, no more, no less**
-   (className is hidden from Storybook on purpose): a prop the table shows is in the contract (a native attribute goes in
-   `figma.propertyMap`), a contract prop shows in the table (`control: false` when it can't be edited), and a story never
-   invents args that aren't props. The Code → Figma table is built from the props table at render time, so it follows
-   every add, remove, rename or move on its own.
-   **A prop that lives on a child component in Figma is shown as such** (owner's rule 2026-10-21): each option's label
-   on Checkbox, the action texts on Modal's Buttons, a series' name on ChartLegendItem… The contract records it in
-   `figma.childProps` (`{ "<prop>": [{ "component", "property", "note" }] }`; a list handed to another Helix component is
-   found in the code), and the Code → Figma table shows `🎨 On the child X · property` under the component's own one.
-   A new component with children, or a prop that moves into one, isn't done until its childProps are written.
-6b. **Status is computed, never hand-edited** ([ADR-018](docs/ADR/ADR-018-stability-criteria.md)) —
-   `pnpm verify:stable` sets it: **draft** = the component exists and works, but one of the 8 automatic
-   criteria fails · **beta** = all 8 pass (contract, types, tokens, stories + axe, keyboard tests, AA
-   contrast in light and dark, reduced motion, eval), not in Figma yet or out of date there · **stable** =
-   beta + in Figma **and aligned with code**. Figma is the one manual step, done only when asked;
-   `contracts/figma-sync.json` records it — set the entry's `syncedCommit` to the commit you synced against.
-   The Figma column: ✓ aligned · ⚠ in Figma but tokens/CSS/props/anatomy changed since
-   (`scripts/figma-drift.ts`) · ✗ not in Figma · – not required (Layout components, rule 11b). Changing a stable component drops it to beta until Figma is updated.
-   ✓ also requires a passing **Figma audit** recorded in `figma-sync.json` (`scripts/figma/audit-component.js`:
-   every state, colors bound and matching code in light/dark, spacing bound, no spacer nodes, border always) —
-   see `.ai/skills/components-to-figma.md` → "Non-negotiable rules" and Phase 6.
-7. **Read the contract before touching a component** — the contract defines what the component IS.
-8. **Figma is reference only** — Helix contracts always win over Figma output.
-9. **Every new or edited text/icon color token must pass WCAG 2.2 AA color contrast** — 4.5:1 for normal
-   text, 3:1 for large text (≥18px, or ≥14px bold) and non-text UI components (icons, focus rings, borders
-   that convey meaning). This is not optional and not covered by "trust the semantic scale" — two roles at
-   the same named step (e.g. `danger` vs `success`/`warning`/`info` all at primitive `.700`, `danger` at
-   `.600`) can diverge in actual luminance. Check the specific text/fill (or icon/fill) pair you're adding,
-   not just that both sides are tokens. Storybook's a11y addon has `color-contrast` enabled
-   (`apps/storybook/.storybook/preview.ts`) and will catch this in the Accessibility panel — but don't rely
-   on noticing it there after the fact; compute or verify contrast before considering a color-token change
-   done, the same way `pnpm verify:tokens`/`pnpm docs:token-exceptions` are run before considering a token
-   change done. This applies to **both** light and dark mode independently — a pair fixed in one theme is
-   not guaranteed to pass in the other (dark mode's values come from `packages/tokens/src/tokens.dark.json`,
-   the DTCG resolver's dark context, which picks its own value per token; check each theme's actual resolved
-   pair, don't assume symmetry).
-   **Disabled is exempt** (owner's decision 2026-10-20, WCAG 1.4.3 "incidental": text or icons that are part of an
-   inactive component). Everything inside a disabled component — label, description, required *, icon — uses
-   `text/disabled` / `icon/disabled` and is never held to 4.5:1 or 3:1; it never drops a component's status. The
-   contrast criterion skips any node inside `[disabled]`, `[data-disabled]` or `[aria-disabled="true"]`
-   (`apps/storybook/.storybook/test-runner.ts`) — axe alone only exempts a disabled control's own `<label>`.
-10. **Status icons use `--helix-color-icon-*`, never `--helix-color-text-*`** — the two diverge in dark
-   mode on purpose: `text-{info,success,warning,danger}` is a pale tone tuned for text on a colored tint
-   (Badge, Chip), `icon-*` is the saturated tone for an icon on the plain page/surface (Toast, Status,
-   trend arrows, validation icons). Coloring an icon with `text-danger` makes it read washed-out pink next
-   to every other dark-mode error icon. Exception: an icon sitting *on a colored tint* matches its label's
-   `text-*` tone (Badge's `badge-icon-*`, Chip's CSS).
-11. **Alphabetical component order — Storybook and Figma match.** Components are listed alphabetically
-   (English, case-insensitive) in Storybook's Components and Layout sections (`storySort` in
-   `apps/storybook/.storybook/preview.tsx`) **and** as Figma pages: `🌁 Cover · 📖 About Helix · - · ✨ Icons · - · --- COMPONENTS ·` every core
-   component A→Z. Pages are found by their name without the emoji before it (`✨ Icons` is the Icons page). A new component's Figma page is inserted at its alphabetical position, never appended at the
-   end. Stories inside one component keep their file order.
-11b. **Nothing from Storybook's Layout or Pages sections is built in Figma — for now** (owner decision
-   2026-10-21). AppShell, PageHeader, SideNav, TopBar and the page stories (Dashboard, Form, Data analytics…)
-   stay in code and Storybook only. `pnpm verify:stable` marks Layout components' Figma column `–` (not
-   required), so they reach stable on the 8 automatic criteria alone.
-12. **A Figma component page shows the component once, in one doc card** (owner's layout 2026-10-22): a white
-   rounded frame (fill/page, radius/2xl, padding spacing/layout/l) with the component's name, its description — the
-   `purpose` from its `{Name}.doc.ts`, the sentence Storybook's docs page opens with, never conversion notes — a divider
-   edge to edge (border/neutral), then the Propstar table(s); a child set (ChartTooltip…) gets its name above its table.
-   The card is always white so its texts read: a component that can't be seen on white gets a dark background
-   (fill/inverse) on its own table only, never on the card — and when only some of a set's variants need it, a hard-stop
-   gradient (white, then dark only behind those rows or columns; never on a single-variant component).
-   `scripts/figma/doc-card.js` draws it (`pnpm figma:doc-cards [Name]` fills it in): run it on every new component and
-   after every change to a component's page or purpose. **There is one Figma file** (owner 2026-12-05): `figma-sync.json` →
-   `figmaFileKey` (7w45…, also the Figma Community source) — every build, fix and audit happens there (Phase 8); the old
-   working file (`retiredFigmaFileKey`, 8iTi…) is retired. The Propstar table holds only the real
-   COMPONENT_SET — boolean properties are toggled in the properties panel, never expanded into columns of
-   instance copies (they read as extra variants). Its headers are grouped (owner 2026-12-15): each axis is its name in bold
-   with a bracket over its values — column axes horizontal, row axes vertical (name rotated 90°), nested from the
-   outermost axis in; `disabled`/`isLoading` get their own group beside `state` (`scripts/figma/propstar.js`, Phase 7).
-   Details: `.ai/skills/components-to-figma.md`, rules 6 and 9.
-13. **Fixing a component never uses a hand-typed value — and the token is the owner's choice.** A fix only
-   ever swaps in tokens that already exist in `tokens.json`. Before changing anything, present the candidate
-   tokens (2–3 when there are), what each one does, and why one is the better option than the other — then
-   wait for the design-system owner to pick. Never pick a token yourself, never write a raw px/hex/weight, and
-   never create a new token without asking first. Enforced: `scripts/claude-owner-gate-hook.mjs` makes Claude Code
-   ask the owner before any change to `tokens.json`, a contract or `prop-map.md` — when it asks, the options
-   and your recommendation must already be in the conversation, so the owner approves a choice, not a surprise.
-14. **Human review never counts in any score.** `a11y.humanReview` (and any other review by a person) is
-   recorded and shown, but never averaged into a component's score, the Accessibility score, Design System
-   Health or the stability status. Only automatic checks are scored.
-15. **A new or changed component must pass every accessibility check (`pnpm a11y all {Name}`) before it's
-   done.** If anything fails — when creating it, or when it's attached/published — say so plainly: which check,
-   which story and element, why it fails (WCAG criterion), and the options to make it pass (per rule 13, with
-   the tokens to choose from). Don't publish it silently as if it passed.
+## Where each rule lives
 
-16. **Figma properties = code props, exactly** (owner's decision 2026-10-20). Every prop a designer can see has a
-   Figma property with the **same name**, shown the **same way** in the properties panel: a code union is a VARIANT
-   with the same values; a code boolean is an on/off toggle — a BOOLEAN when it only shows/hides a part
-   (`required`, `dismissible`…), a `false`/`true` VARIANT when it changes the look (`disabled`, `invalid`,
-   `checked`, `isLoading`…: a Figma BOOLEAN can't change a color); a string is TEXT (`children` stays `children`);
-   an optional string part is BOOLEAN `name.` + TEXT `name`; an icon is BOOLEAN `name.` + INSTANCE_SWAP `name` — the property that is the code prop keeps its name, the Figma-only helper toggle gets a `.` at the end and comes first. The only
-   Figma-only property is `state` (hover / press / focus / open) — CSS pseudo-classes, never `disabled`/`invalid`.
-   **The conversion standard** — every rule by type, how variants are drawn (disabled only at `state=default`…) and
-   the common patterns (form-field, checkable, group, action, overlay, layout-slot) — is
-   `contracts/figma-conversion.json` (read by the scripts; owner-gated) explained in `.ai/maps/figma-conversion.md`.
-   It's approved once: a new component or prop converts by it with no per-component approval; the owner is asked
-   only for a prop no rule covers (`pnpm figma:props`, pre-commit) or a component exception (`figma.propertyMap`).
-   Figma's properties also come in **the same order as Storybook's props table**, and both list the props that are
-   Figma variants first, then the rest (Figma can't interleave them; Storybook follows via each story's `meta.args` order —
-   `pnpm figma:story-order`, figma-map's **Storybook order** line). Every component's code-vs-Figma listing: `.ai/maps/figma-map.md` (`pnpm docs:figma-map`, Figma side read from
-   the snapshot `.ai/figma-props.json`). A component isn't synced until all its rows are ✓.
+| Topic | ADR |
+|---|---|
+| Native HTML base, no `<div>` for layout, component hierarchy, a contract first, hover in CSS, charts, Web Components | [ADR-001](docs/ADR/ADR-001-component-foundation.md) |
+| Token policy (color, radius, spacing, off-scale distances, groups, field sizes, min/max, shadow, show/hide parts, border always, disabled), where tokens live, status icon colors, sizes, elevation, motion, icons | [ADR-002](docs/ADR/ADR-002-tokens-and-visual-foundations.md) |
+| AI context: `.ai/` as the canonical source | [ADR-003](docs/ADR/ADR-003-ai-context.md) |
+| Prop vocabulary, naming, Figma properties = code props, one prop order, alphabetical order, Layout not in Figma, the Figma doc card | [ADR-004](docs/ADR/ADR-004-naming-and-figma.md) |
+| Computed status (draft, beta, stable), quality metrics, human review, Storybook's Metrics section | [ADR-005](docs/ADR/ADR-005-status-and-quality.md) |
+| Accessibility: AA contrast in light and dark, disabled exempt, every check before done | [ADR-006](docs/ADR/ADR-006-accessibility.md) |
+
+`docs/ADR/` is for system-wide decisions only: a component's own choices go in its contract's `rationale`.
 
 ## Workflow commands
 
@@ -237,17 +98,16 @@ pnpm verify:contract-tokens a component's contract (`tokens`, the one source of 
 pnpm docs:missing-tokens    every raw value a component applies with no token (contract `value` rows), grouped by category,
                             each value once with the components that use it and their count → .ai/maps/missing-tokens.json,
                             shown in Storybook's Foundation › Missing Tokens (owner 2026-12-17). Pre-commit regenerates it;
-                            CI checks it's current. min/max sizes and distances above 128px (rule 3) are listed apart as allowed
+                            CI checks it's current. min/max sizes and distances above 128px (ADR-002) are listed apart as allowed
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
-pnpm verify:spacing-split   no padding or gap in globals.css adds spacing tokens in one box (calc(2xs + 3xs) = 6px): an
-                            off-scale distance is split across nested boxes, one token each (rule 3). Runs in pre-commit
+pnpm verify:spacing-split   ADR-002 › Token architecture "Off-scale distances": no padding or gap adds spacing tokens in one box. Pre-commit
 pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,
                             .types.ts JSDoc); colon, comma or parentheses instead (owner 2026-12-16). Runs in pre-commit
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in
-                            ADR-018 — needs Storybook running; --details lists what's missing.
+                            ADR-005 › Status — needs Storybook running; --details lists what's missing.
                             --only <Name,Name>: browser tests for those components only, the rest keep their last
                             results (~1 min) — while building or changing a component. Run it in full before a PR.
                             --skip-browser: recompute from the last results in seconds. A shallow git clone is
@@ -276,13 +136,13 @@ pnpm test:lint-hook         test that Claude Code lint hook
 pnpm test:contract-hook     test that Claude Code contract hook
                             scripts/claude-owner-gate-hook.mjs (PreToolUse) stops any edit to tokens.json, a contract
                             or prop-map.md — by Edit/Write, `pnpm token:add`, `pnpm contract`, or a shell write — and
-                            asks the design-system owner to approve it (rule 13 as a gate, not just a sentence)
+                            asks the design-system owner to approve it (Governance 2 as a gate, not just a sentence)
 pnpm test:owner-gate-hook   test that Claude Code owner-gate hook
                             scripts/claude-figma-props-hook.mjs (PreToolUse on the Figma MCP's use_figma) stops any Figma
                             script that adds, renames or deletes a component property, combines variants or renames a
                             variant, and asks the owner with that component's code-vs-Figma table from figma-map.md
                             (every code prop, the Figma property it must be, what Figma has, order, Figma-only extras) —
-                            rule 16's naming is approved by the owner, never chosen by the agent
+                            ADR-004's naming is approved by the owner, never chosen by the agent
 pnpm test:figma-props-hook  test that Figma properties hook
                             **Ask once, then run** (owner 2026-12-15): before any Figma work that changes properties, write the
                             whole plan to .ai/figma-batch.json — { components: [...], changes: "what each one gets", expiresAt }
@@ -318,7 +178,7 @@ pnpm eval:traces            what the hooks caught in real sessions — every lin
                             to stop): rules broken most, contracts skipped, whether agents recover. Feeds
                             evals/error-analysis.md. `pnpm test:traces` tests it
 pnpm eval:timeline          where agent time goes, from the Claude Code transcripts on this machine. TTFW (time to
-                            first write) is the key speed metric (ADR-020). --match helix --components: one row per
+                            first write) is the key speed metric (ADR-005 › Metrics). --match helix --components: one row per
                             component build · --explain <Name>: why one build was slow
 pnpm eval:speed             record those builds (TTFW, agent time, reads, writes, checks, Figma calls) in
                             quality/agent-speed.json + quality/agent-timeline.html (in color on white, prompt text left out) — Storybook's
@@ -439,10 +299,9 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 - `contracts/token-naming.schema.json` — JSON schema for the semantic token key grammar
   (`{role}[-interactive][-modifier][-state]`) — validates key structure/vocabulary only, not the
   relative light/dark-vs-siblings judgment call that `scripts/verify-token-naming.ts` still owns
-- `docs/ADR/`                          — architecture decisions (read the ADR governing what you're touching).
+- `docs/ADR/`                          — the design system's rules, six ADRs (index above): read the one governing what you touch.
   **`docs/ADR/*.md` is the only home for ADRs — never surface them in Storybook** (no `Decisions/*.mdx`
   page, no sidebar entry). This was tried once and reverted per explicit direction; don't reintroduce it.
-- `docs/ADR/ADR-004-size-standard.md`   — canonical size scale for interactive controls and fields
 - `.ai/memory/agnostic-lessons.md`     — lessons from previous sessions
 - `.ai/skills/components-to-figma.md`, `.ai/skills/tokens-to-figma.md`, `.ai/skills/icons-to-figma.md` —
   **read all three, in full, before touching Figma for any component work.** They're the actual process
@@ -454,23 +313,7 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
 
 ## Storybook
 
-**Metrics section** (owner's structure 2026-12-16) — every page about Helix's own numbers lives under `Metrics/`, in this
-order: **Health** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability and
-Component Status, equal weight; AI Speed is a time, shown on its card and chart but never averaged in (owner 2026-12-16) — the design system in numbers (components, semantic tokens by type), one card
-per metric and a chart of each by day, month or year · Table: every metric Helix measures, then what the Health Score measures today) · **Usage** (Table, Graph) · **Status** (Table, Overview — status by day)
-· **Accessibility** (Table, Graph) · **AI** last (Readability, Speed — Dashboard and a colored Timeline, Evals). One name per
-metric, everywhere: **AI Speed** (the median time to first write — never "TTFW" as a label), **AI Readability**, **Figma
-Alignment**, **Component Status**. Every daily value comes from `apps/storybook/stories/_shared/metrics-data.ts` (a day with no
-new measurement keeps the day before's value, so a chart never disappears). A new metric goes into `METRICS` there (and
-into `SCORED` if it is a % the Health Score averages); the order is
-`storySort`'s `metrics` list in `.storybook/preview.tsx`.
+The Metrics section's structure: ADR-005 › Metrics.
 
 Stories live co-located with components in `packages/core/src/components/`. Pattern stories in `apps/storybook/stories/`.
 Dev server: `pnpm --filter @helixds/storybook dev` (http://localhost:6006).
-
-## What NOT to do
-
-- Don't define colors in `:root` — tokens are defined in `packages/tokens/src/tokens.json`
-- Don't import from `@helixds/tokens` using `..` relative paths from inside packages/core
-- Don't write hover styles as JS props — use `data-*` attributes and CSS
-- Don't list yourself as co-author on commits (no Co-Authored-By trailers)

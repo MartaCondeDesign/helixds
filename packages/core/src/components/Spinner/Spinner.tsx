@@ -8,7 +8,7 @@ const SPINNER_PATH = 'M12 3a9 9 0 1 0 9 9';
 
 /**
  * One loading drawing for every component (Button, IconButton, Input…). Its line width follows the icon
- * stroke rule (ADR-014) and its color is currentColor, so it takes the icon color of the control it sits in.
+ * stroke rule (ADR-002 › Icons) and its color is currentColor, so it takes the icon color of the control it sits in.
  */
 const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
   ({ size = 16, label, className, ...rest }, ref) => (

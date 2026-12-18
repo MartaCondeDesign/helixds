@@ -15,6 +15,6 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
   size?: IconButtonSize;
   /** Async action in progress: shows a spinner in place of the icon, disables interaction. */
   isLoading?: boolean;
-  /** Primary action handler: React's own `onClick` (ADR-022). `onPress` is an anti-synonym. */
+  /** Primary action handler: React's own `onClick` (ADR-004 › Naming). `onPress` is an anti-synonym. */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }

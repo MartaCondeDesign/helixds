@@ -126,7 +126,7 @@ export const Table: Story = {
       <div>
         <StoryHeader
           title="Status"
-          description={`Status of ${rows.length} components, computed by pnpm verify:stable (ADR-018) from 8 automatic criteria (real checks run in a browser, in light and dark mode, not opinions) plus Figma (${figmaCount('synced')} aligned, ${figmaCount('drift')} out of date, ${figmaCount('missing')} not in Figma, ${figmaCount('exempt')} not required). Hover a ✗ or ⚠ to see what's missing or what changed. Last run: ${new Date(stability.generatedAt).toLocaleString()}.`}
+          description={`Status of ${rows.length} components, computed by pnpm verify:stable (ADR-005 › Status) from 8 automatic criteria (real checks run in a browser, in light and dark mode, not opinions) plus Figma (${figmaCount('synced')} aligned, ${figmaCount('drift')} out of date, ${figmaCount('missing')} not in Figma, ${figmaCount('exempt')} not required). Hover a ✗ or ⚠ to see what's missing or what changed. Last run: ${new Date(stability.generatedAt).toLocaleString()}.`}
         />
 
         <div style={{ display: 'flex', gap: 'var(--helix-spacing-s)', marginBottom: 'var(--helix-spacing-l)' }}>

@@ -24,7 +24,7 @@ export const doc: ComponentDoc = {
     "size: same height tokens/scale as Button: s=24px, m=32px (default), l=40px; width always equals height",
     'isLoading: shows spinner in place of the icon, disables interaction, sets aria-busy',
     'icon: a single required Tabler icon slot, sized relative to the button (s→16, m→18, l→20)',
-    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-022)',
+    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-004 › Naming)',
   ],
 
   examples: [

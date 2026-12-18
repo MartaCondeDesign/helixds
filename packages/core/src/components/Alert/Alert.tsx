@@ -55,7 +55,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
       >
         <span data-helix-part="alert-icon">
           {/* 24 — the same size as Toast's icon (both alias semantic.size.s). On a tint, the icon takes its
-              variant's text-* tone (root CLAUDE.md rule 10's exception), via --helix-alert-icon-*. */}
+              variant's text-* tone (ADR-002 › Token policy exception), via --helix-alert-icon-*. */}
           <Icon icon={ICON_BY_VARIANT[variant]} size={24} color={`var(--helix-alert-icon-${variant})`} />
         </span>
         <span data-helix-part="alert-content">

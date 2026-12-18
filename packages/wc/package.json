@@ -2,7 +2,7 @@
   "name": "@helixds/wc",
   "version": "0.1.0",
   "private": true,
-  "description": "Helix DS — Web Components pilot (Lit + Shadow DOM). See ADR-015. Icon, Badge, Button, Tooltip only — not a full port.",
+  "description": "Helix DS — Web Components pilot (Lit + Shadow DOM). See ADR-001 › Web Components. Icon, Badge, Button, Tooltip only — not a full port.",
   "type": "module",
   "license": "MIT",
   "author": "Marta Conde",

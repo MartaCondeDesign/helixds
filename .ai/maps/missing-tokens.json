@@ -815,7 +815,7 @@
           "value": "320px"
         }
       ],
-      "allowedBy": "above 128px (rule 3)"
+      "allowedBy": "above 128px (ADR-002 › Token policy)"
     },
     {
       "category": "Sizing",
@@ -836,7 +836,7 @@
           "value": "400px"
         }
       ],
-      "allowedBy": "min/max size (rule 3)"
+      "allowedBy": "min/max size (ADR-002 › Token policy)"
     }
   ]
 }

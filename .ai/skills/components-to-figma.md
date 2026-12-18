@@ -28,7 +28,7 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    (see `contracts/component.schema.json` → `figma`). Designing only "default + disabled" is a failed sync.
    **Since 2026-10-20 `state` holds only the pseudo-class states** (hover, press, focus, open…). Props that change
    the look — `disabled`, `invalid`, `checked`, `isLoading`, `current`, `expanded` — are their own `false`/`true`
-   VARIANT, named exactly like the prop (rule 10 below; root `CLAUDE.md` rule 16).
+   VARIANT, named exactly like the prop (rule 10 below; ADR-004 › Figma properties = code props).
 2. **Colors come from code, not from reading CSS.** Run `pnpm figma:expected <Name>` (Storybook running):
    it renders each variant × state in light AND dark and records the real computed colors. Bind each
    fill/stroke/text to the Theme variable that produces that color. Never a raw hex, never a Primitives
@@ -72,7 +72,7 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
      resize it to the final variant size after text styles are applied (instances then stretch fine).
 8. **Audit before recording.** Phase 6 must return `pass: true`, and its result is recorded in
    `contracts/figma-sync.json` (`audit: { pass, commit, date, counts }`) next to `syncedCommit`.
-10. **Exact property parity (root `CLAUDE.md` rule 16).** Every visible code prop is a Figma property with the
+10. **Exact property parity (ADR-004 › Figma properties = code props).** Every visible code prop is a Figma property with the
    same name and the same kind of control: union → VARIANT (same values); boolean that changes the look →
    `false`/`true` VARIANT (shown as a toggle — a BOOLEAN can only toggle a layer's visibility); boolean that
    only shows/hides a part → BOOLEAN; string → TEXT (`children` stays `children`); optional string part →
@@ -92,7 +92,7 @@ not done until **Phase 6's audit passes** — `pnpm verify:stable` won't show it
    `{ "figma": null, "reason": "…", "approved": "date" }` (behaviour only — a controlled demo — or not drawn on purpose). A keyboard story is
    never `null`: focus is drawn, so it maps to `state=focus` (owner's decision 2026-10-21). Never fill `figma.stories` without the owner's answer: it's a contract edit.
 9. **Page and doc frame.** Each component has its own page, placed at its **alphabetical** position — core
-   components A→Z after `Icons` — the same order as Storybook's sidebar (root `CLAUDE.md` rule 11). **Storybook's
+   components A→Z after `Icons` — the same order as Storybook's sidebar (ADR-004 › Alphabetical order). **Storybook's
    Layout components and Pages are not built in Figma for now** (rule 11b, owner decision 2026-10-21): don't
    create, rebuild or audit AppShell, PageHeader, SideNav, TopBar or any page story there. On the page, everything
    sits in **one doc card** (owner's layout, 2026-10-22 — Phase 7b): a white rounded frame named like the component
@@ -396,10 +396,10 @@ if (vec?.type === 'VECTOR') {
   const bound = figma.variables.setBoundVariableForPaint(base, 'color', colorVar);
   vec.strokes = [bound];
   vec.fills = [];
-  // Stroke WEIGHT = the ADR-014 real px for this display size (a resize never scales strokeWeight,
+  // Stroke WEIGHT = the ADR-002 › Icons real px for this display size (a resize never scales strokeWeight,
   // and the 24px master is 1.8): 12→1.3 · 14→1.4 · 16→1.5 · 18→1.5 · 20→1.7 · 24→1.8 · 28→2.0 ·
   // 32→2.2 · 36→2.4 · 40→2.8 (ICON_STROKE_PX_BY_SIZE in Icon/iconStroke.ts). Only exception:
-  // Checkbox's mark, 1.5 at 12px (ADR-014, stroke rule).
+  // Checkbox's mark, 1.5 at 12px (ADR-002 › Icons, stroke rule).
   vec.strokeWeight = 1.5; // ICON_SLOT_SIZE 16
 }
 
@@ -602,7 +602,7 @@ Button has no min/max-width in CSS — leave as `null` per contract.
 - [ ] Gap matches itemSpacing between anatomy parts (still a plain literal — no token backs it yet)
 - [ ] `height` is *bound* to the matching `Semantic` variable (`size/*`) — check `boundVariables.height`
       on the node, not just the rendered pixel value. Verify the size scale itself against the
-      component's own `.types.ts` union (source of truth) before assuming ADR-004's generic 5-step
+      component's own `.types.ts` union (source of truth) before assuming ADR-002 › Sizes's generic 5-step
       ladder applies — Button's is `ButtonSize = 's' | 'm' | 'l'` only (`s`=24, `m`=32, `l`=40), not
       `xs`-`xl`
 - [ ] `fills` on the component and on the label TEXT node are *bound* to `Theme` (`fill/*`, `text/*`)
@@ -913,7 +913,7 @@ After building the component:
 
 - [ ] A floating element (Tooltip, Popover…) has `children` as an INSTANCE_SWAP whose preferred values are the contract's `figma.triggers` (`editComponentProperty(key, { preferredValues })`)
 - [ ] A form field (form-field pattern) is fixed 320px wide in every variant, 600px with fullWidth=true, with its field / description / error on Fill and the open menu on Stretch (`.ai/maps/figma-conversion.md` → Form fields share one width)
-- [ ] Prop order (CLAUDE.md rule 6a): Storybook's `meta.args` lists the Figma variants first, then the rest; Figma's
+- [ ] Prop order (ADR-004 › One prop order): Storybook's `meta.args` lists the Figma variants first, then the rest; Figma's
       properties follow the same order — `pnpm figma:story-order` + `pnpm docs:figma-map` show **Property order** ✓
       and **Storybook order** ✓. Re-check it on every change to a component's props, not only when building it
 - [ ] Phase 6 audit returned `pass: true` and is recorded in `figma-sync.json` with `syncedCommit`
@@ -974,7 +974,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | Main component renders black, instances look right | the bound paint's own `color` is a black placeholder Figma falls back to | build it with the variable's resolved value: `{ type: 'SOLID', color: v.resolveForConsumer(node).value }` | builder |
 | A `color-mix` state is the wrong color | paint opacity is ignored on a bound paint | a `state-layer` child with LAYER opacity (rule 2) | builder (the blueprint records the mix) |
 | Focus ring missing or cut | spread only draws on a clipping frame, and a clipping parent cuts it | ring layer `clipsContent = true`, every frame around it `false`; a transparent control gets a fill/page fill | builder |
-| Line too thin on a resized icon | `resize` never scales `strokeWeight` (the 24px master is 1.8) | set the ADR-014 weight for the display size (`ICON_STROKE_PX_BY_SIZE`) | builder |
+| Line too thin on a resized icon | `resize` never scales `strokeWeight` (the 24px master is 1.8) | set the ADR-002 › Icons weight for the display size (`ICON_STROKE_PX_BY_SIZE`) | builder |
 | Icon stroke color won't stick | the instance is already nested: its children are inaccessible | style the vectors while the instance is at page level, then nest it | builder |
 | `findOne` crashes with "Node with id X not found" | it recurses into instances with dangling component refs | walk direct children; never into an INSTANCE | builder |
 | Icon appears too large | created at the icon's native 24×24 | resize the instance to the display size before nesting | builder |
@@ -996,7 +996,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 - `.ai/skills/icons-to-figma.md` — run in Phase 0 if component has icon slots
 - `contracts/figma-sync.json` — an audit log of whether the *live Figma file* currently matches code for
   each component (variant/token match, Text Style names actually applied, known incidents). Code
-  (`.types.ts`, `tokens.json`, contracts) is still the source of truth per root `CLAUDE.md` rule 8 —
+  (`.types.ts`, `tokens.json`, contracts) is still the source of truth per CLAUDE.md › Governance —
   this file only tells you where Figma has drifted from it, or confirms a past fix landed; never derive
   a variable/style name or a size scale from it instead of from code.
 - `packages/core/src/components/Button/` — canonical reference for anatomy + token bindings

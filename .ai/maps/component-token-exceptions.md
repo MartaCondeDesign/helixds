@@ -7,11 +7,11 @@ proposed token and value that should replace the current one.
 
 **This is not automatically a violation** — but a ✅ only stands if it's backed by an actual ADR, not a
 structural gap or a comment in the audit script. Exactly one thing currently qualifies: a **documented
-[ADR-004](../../docs/ADR/ADR-004-size-standard.md) exception** — Badge/Chip `height` use ADR-004's
+[ADR-002 › Sizes](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) exception** — Badge/Chip `height` use ADR-002 › Sizes's
 "Compact/status components" density model instead of the shared control ladder, and (added 2026-08-23)
 Chip's `gap` (`6px`, every size) stays an unreferenced literal because it doesn't land on the
 `primitive.spacing.*`/`primitive.size.*` 4px grid and a one-off rung to name it would cost more than it
-buys — see ADR-004's "One exception to that exception". The ADR names both explicitly.
+buys — see ADR-002 › Sizes's "One exception to that exception". The ADR names both explicitly.
 
 **Typography (`fontSize`/`fontWeight`) is not a ✅** (2026-08-23 review). It used to be, on the reasoning that
 no flat `semantic.fontSize.*`/`semantic.fontWeight.*` role layer exists — but that reasoning missed
@@ -106,13 +106,13 @@ exception (see Modal's contract rationale).
 
 | Flag | Meaning |
 |------|---------|
-| ✅ | Reviewed and correct as-is — no token needed. The only qualifying reason is a documented [ADR-004](../../docs/ADR/ADR-004-size-standard.md) density exception (Badge, Chip) |
+| ✅ | Reviewed and correct as-is — no token needed. The only qualifying reason is a documented [ADR-002 › Sizes](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) density exception (Badge, Chip) |
 | 🚩 | An existing token already has this exact value — should be reused instead of the current alias |
 | 🆕 | No existing token matches — a new one is proposed, named mechanically from where it currently lives |
 
 **What "Proposed Token" holds**, matching the flag:
 
-- ✅ rows: "Proposed Token" holds the reason instead of a name (`ADR-004 exception`); "Proposed Value" holds
+- ✅ rows: "Proposed Token" holds the reason instead of a name (`ADR-002 › Sizes exception`); "Proposed Value" holds
   the token's current, kept value (e.g. `6px` for Chip's `gap`) — not a change, just what it already is.
 - 🚩 rows: a real, existing token name (e.g. `spacing-component-l`) — this token already has the exact same
   resolved value ("Proposed Value"), so re-aliasing to it is low-risk, same visual result, cleaner alias
@@ -136,7 +136,7 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 
 - the prose around the table (this file's narrative context, ADR references, the code legend above)
 - the `KNOWN_EXCEPTIONS` allowlist inside the script itself — the one place a human judgment call
-  ("this is an intentional ADR-004 density exception", "this is a one-off color, not a reusable role")
+  ("this is an intentional ADR-002 › Sizes density exception", "this is a one-off color, not a reusable role")
   gets recorded. Everything else is inferred purely from `tokens.json`.
 
 **Workflow — this doc updates itself:**
@@ -146,7 +146,7 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
   component's tokens land in `tokens.json`, this file reflects them in the same commit, no one has to
   remember to update it by hand.
 - When the auto-classifier flags a token 🚩/🆕 and it's actually a documented ADR exception (like Badge/Chip
-  height under ADR-004), add one line to `KNOWN_EXCEPTIONS` in `scripts/audit-token-exceptions.ts` and rerun
+  height under ADR-002 › Sizes), add one line to `KNOWN_EXCEPTIONS` in `scripts/audit-token-exceptions.ts` and rerun
   — it becomes ✅ and the doc follows. **Don't add an entry for a one-off judgment call with no ADR behind
   it** — that's exactly the undocumented-exception pattern this table exists to surface (see 2026-08-23
   review above). Write the ADR first, then add the entry.
@@ -165,10 +165,10 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 | Accordion    | duration-chevron         | --   | ✅ Accordion contract exception | 250ms                             |
 | Accordion    | duration-collapse        | --   | ✅ Accordion contract exception | 250ms                             |
 | Accordion    | duration-expand          | --   | ✅ Accordion contract exception | 250ms                             |
-| Chart        | duration-update          | --   | ✅ ADR-021 exception            | 400ms                             |
-| Illustration | motion.duration-emphasis | --   | ✅ ADR-007 exception            | 500ms                             |
-| Illustration | motion.duration-enter    | --   | ✅ ADR-007 exception            | 450ms                             |
-| Illustration | motion.duration-recolor  | --   | ✅ ADR-007 exception            | 600ms                             |
+| Chart        | duration-update          | --   | ✅ ADR-001 › Charts exception   | 400ms                             |
+| Illustration | motion.duration-emphasis | --   | ✅ ADR-002 › Motion exception   | 500ms                             |
+| Illustration | motion.duration-enter    | --   | ✅ ADR-002 › Motion exception   | 450ms                             |
+| Illustration | motion.duration-recolor  | --   | ✅ ADR-002 › Motion exception   | 600ms                             |
 | Modal        | duration-close           | --   | ✅ Modal contract exception     | 150ms                             |
 | Modal        | duration-open            | --   | ✅ Modal contract exception     | 250ms                             |
 | SidePanel    | duration-close           | --   | ✅ Modal contract exception     | 350ms                             |
@@ -183,22 +183,22 @@ silently overwritten the next time the script runs. Two things stay hand-maintai
 | Menu         | gap                      | --   | ✅ Menu contract exception      | 2px                               |
 +--------------+--------------------------+------+---------------------------------+-----------------------------------+
 +-------------------------------------------------------- SIZE --------------------------------------------------------+
-| Badge        | height                   | xs   | ✅ ADR-004 exception            | 20px                              |
-| Fab          | action.height            | --   | ✅ ADR-004 exception            | 36px                              |
-| Switch       | height                   | m    | ✅ ADR-004 exception            | 20px                              |
+| Badge        | height                   | xs   | ✅ ADR-002 › Sizes exception    | 20px                              |
+| Fab          | action.height            | --   | ✅ ADR-002 › Sizes exception    | 36px                              |
+| Switch       | height                   | m    | ✅ ADR-002 › Sizes exception    | 20px                              |
 +--------------+--------------------------+------+---------------------------------+-----------------------------------+
 +------------------------------------------------------- SHADOW -------------------------------------------------------+
 | Switch       | thumb.shadow             | --   | 🚩 shadow-xs                    | 0 1px 2px rgba(0,0,0,0.05)        |
 +--------------+--------------------------+------+---------------------------------+-----------------------------------+
 +------------------------------------------------------- OTHER --------------------------------------------------------+
-| Button       | swap-scale               | --   | ✅ ADR-007 exception            | 0.25                              |
-| Chart        | area-opacity             | --   | ✅ ADR-021 exception            | 0.15                              |
-| Illustration | motion.easing-draw       | --   | ✅ ADR-007 exception            | cubic-bezier(0.65, 0, 0.35, 1)    |
-| Illustration | motion.easing-emphasis   | --   | ✅ ADR-007 exception            | cubic-bezier(0.34, 1.56, 0.64, 1) |
-| Illustration | motion.easing-exit       | --   | ✅ ADR-007 exception            | cubic-bezier(0.77, 0, 0.175, 1)   |
-| Illustration | motion.hold              | --   | ✅ ADR-007 exception            | 2200ms                            |
-| Input        | shake.distance           | --   | ✅ ADR-007 exception            | 6px                               |
-| Input        | shake.dur-b              | --   | ✅ ADR-007 exception            | 60ms                              |
+| Button       | swap-scale               | --   | ✅ ADR-002 › Motion exception   | 0.25                              |
+| Chart        | area-opacity             | --   | ✅ ADR-001 › Charts exception   | 0.15                              |
+| Illustration | motion.easing-draw       | --   | ✅ ADR-002 › Motion exception   | cubic-bezier(0.65, 0, 0.35, 1)    |
+| Illustration | motion.easing-emphasis   | --   | ✅ ADR-002 › Motion exception   | cubic-bezier(0.34, 1.56, 0.64, 1) |
+| Illustration | motion.easing-exit       | --   | ✅ ADR-002 › Motion exception   | cubic-bezier(0.77, 0, 0.175, 1)   |
+| Illustration | motion.hold              | --   | ✅ ADR-002 › Motion exception   | 2200ms                            |
+| Input        | shake.distance           | --   | ✅ ADR-002 › Motion exception   | 6px                               |
+| Input        | shake.dur-b              | --   | ✅ ADR-002 › Motion exception   | 60ms                              |
 | Menu         | scale-enter              | --   | ✅ Menu contract exception      | 0.97                              |
 | Menu         | scale-exit               | --   | ✅ Menu contract exception      | 0.99                              |
 | Modal        | scale-enter              | --   | ✅ Modal contract exception     | 0.96                              |

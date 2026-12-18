@@ -38,7 +38,7 @@ Ask in order; the first yes wins.
 | Size | Centered, focused | 400px, full height, right edge | 240px max, a short phrase | 32px rows, matches the field | 320px max | [SidePanel.rationale] [Tooltip.rationale] [Menu.rationale] [Popover.neverUseFor] |
 | Opens on | The consumer's state | The consumer's state | Hover or keyboard focus | Its trigger | A click on its trigger | [Toast.purpose] [Tooltip.purpose] [Menu.purpose] [Popover.purpose] |
 | Can be missed | No | No | Yes — never the only way to learn something required | No | No | [Tooltip.neverUseFor] |
-| Shadow | Yes, it floats (ADR-005) | Yes | Yes | Yes | Yes | [Tooltip.rationale] [Popover.rationale] |
+| Shadow | Yes, it floats (ADR-002 › Elevation) | Yes | Yes | Yes | Yes | [Tooltip.rationale] [Popover.rationale] |
 
 ## Don't use X — use Y
 

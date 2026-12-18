@@ -140,7 +140,7 @@ function MemberRow({ member, index, total, onMove, announce }: { member: Member;
   );
 }
 
-// ── Motion additions (ADR-007) ──────────────────────────────────────────────
+// ── Motion additions (ADR-002 › Motion) ──────────────────────────────────────────────
 // Role filter: the real Select component, single-value — a custom multi-select dropdown panel was tried
 // here and reverted, this page only uses real Helix components. Table rows: Motion's native
 // Reorder.Group/Reorder.Item (as="tbody"/as="tr" — real table elements, no CSS table box-generation
@@ -313,7 +313,7 @@ function DashboardPage() {
         </div>
       </div>
 
-      {/* Member table/cards — draggable to reorder via Motion's Reorder (ADR-007). Reorder.Item/
+      {/* Member table/cards — draggable to reorder via Motion's Reorder (ADR-002 › Motion). Reorder.Item/
           Reorder.Group both take an `as` prop — `tr`/`tbody` render as real table elements, so this
           doesn't hit the CSS table box-generation problem a generic wrapper element would. */}
       {view === 'table' ? (
@@ -390,7 +390,7 @@ export const TeamDashboard: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Full admin dashboard, built from Helix DS components: AppShell, SideNav, NavItem, TopBar, PageHeader, Card (KPI row uses the StatCard pattern, see .ai/maps/patterns/stat-card.md), Avatar, Table, Badge, Button, IconButton, Input, Select, Icon, FAB. Table rows drag-reorder via Motion Reorder (ADR-007); the FAB speed-dial uses Motion springs.',
+        story: 'Full admin dashboard, built from Helix DS components: AppShell, SideNav, NavItem, TopBar, PageHeader, Card (KPI row uses the StatCard pattern, see .ai/maps/patterns/stat-card.md), Avatar, Table, Badge, Button, IconButton, Input, Select, Icon, FAB. Table rows drag-reorder via Motion Reorder (ADR-002 › Motion); the FAB speed-dial uses Motion springs.',
       },
     },
   },

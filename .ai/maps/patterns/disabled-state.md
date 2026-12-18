@@ -45,7 +45,7 @@ rule can reach it. The error message keeps its danger color — it's still infor
   (a group: the `fieldset[data-disabled]` legend, its `*` and the group description).
 - **Figma:** the same — every disabled variant binds those text layers to `text/disabled`. Disabled has **no**
   hover / focus / invalid variants (`state` is default only): a disabled control doesn't react or validate.
-- **Contrast:** exempt (WCAG 1.4.3, "part of an inactive user interface component"; root CLAUDE.md rule 9).
+- **Contrast:** exempt (WCAG 1.4.3, "part of an inactive user interface component"; ADR-006).
   axe alone only knows that for a disabled control's own `<label>`, so the test-runner drops contrast nodes
   inside `[disabled]` / `[data-disabled]` / `[aria-disabled="true"]` — a disabled story never lowers a
   component's status.

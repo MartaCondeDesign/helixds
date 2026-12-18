@@ -1,5 +1,5 @@
 /**
- * The code prop → Figma property rule (root CLAUDE.md rule 16), applied from the conversion standard
+ * The code prop → Figma property rule (ADR-004 › Figma properties = code props), applied from the conversion standard
  * contracts/figma-conversion.json (human-readable: .ai/maps/figma-conversion.md). Every list of names and every
  * rule's wording comes from that file — this module only knows how to match a prop to a rule. Shared by:
  *   scripts/docs-figma-map.ts   the per-component listing, .ai/maps/figma-map.md
