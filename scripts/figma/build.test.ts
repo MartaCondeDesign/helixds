@@ -23,7 +23,6 @@ const calls = (name: string): string[] => JSON.parse(execFileSync('pnpm', ['-s',
 const KNOWN: Record<string, RegExp[]> = {
   Alert: [/^layout: alert-(label|description) (fontSize|lineHeight|fontWeight)/], // its typography comes from no Text Style in code
   Checkbox: [/checkbox-description: layer missing/], // code shows the error instead of the description
-  Chip: [/^spacing: chip-dismiss: padding(Left|Right) = 6 is a literal/], // 6px off-scale in code (rule 3): a token for the owner to pick
   Input: [/input-spinner (fill|width|height)/, /^toggles: (icon\.|iconEnd\.)/],
 };
 // Held to "the audit passes": the components pnpm figma:rehearse found ready, and those whose known findings are listed above.

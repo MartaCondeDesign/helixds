@@ -89,7 +89,10 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
               setIsDismissing(true);
             }}
           >
-            <Icon icon={IconX} size={12} />
+            {/* 2px of the button's 6px side padding (4px + 2px, rule 3: an off-scale distance is split across boxes) */}
+            <span data-helix-part="chip-dismiss-icon">
+              <Icon icon={IconX} size={12} />
+            </span>
           </button>
         )}
       </motion.span>

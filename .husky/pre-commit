@@ -1,6 +1,6 @@
 # Impact — warns which components a staged change reaches (scripts/check-impact.ts); never blocks.
 (pnpm -s check:impact --staged || true) &&
-pnpm verify:contract && (test -f packages/tokens/dist/helix.css || pnpm -s --filter @helixds/tokens build >/dev/null) && pnpm -s verify:contract-tokens && pnpm -s verify:archetypes && pnpm -s verify:field-sizes && pnpm -s verify:no-dashes && pnpm -s lint:stories && pnpm -s figma:props --staged && pnpm -s verify:a11y-contracts && pnpm verify:props && pnpm verify:tokens && pnpm -s verify:dtcg && pnpm -s verify:storybook-tokens && pnpm -s test:storybook-tokens && pnpm eval:run && pnpm eval:calibrate &&
+pnpm verify:contract && (test -f packages/tokens/dist/helix.css || pnpm -s --filter @helixds/tokens build >/dev/null) && pnpm -s verify:contract-tokens && pnpm -s verify:archetypes && pnpm -s verify:field-sizes && pnpm -s verify:spacing-split && pnpm -s verify:no-dashes && pnpm -s lint:stories && pnpm -s figma:props --staged && pnpm -s verify:a11y-contracts && pnpm verify:props && pnpm verify:tokens && pnpm -s verify:dtcg && pnpm -s verify:storybook-tokens && pnpm -s test:storybook-tokens && pnpm eval:run && pnpm eval:calibrate &&
 pnpm -s docs:contract-imports && git add contracts/components &&
 pnpm docs:token-exceptions && git add .ai/maps/component-token-exceptions.md &&
 pnpm -s docs:missing-tokens && git add .ai/maps/missing-tokens.json &&

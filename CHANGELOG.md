@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-18 — figma:build draws Combobox; figma:rehearse shows what the builder can draw (#83) ([#83](https://github.com/MartaCondeDesign/helixds/pull/83))
+- 2026-12-18 — Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84) ([#84](https://github.com/MartaCondeDesign/helixds/pull/84))
+  - Rule 3's off-scale split, enforced: Chip's dismiss is 4px + 2px across two boxes
+- 2026-12-18 — figma:build draws Combobox; figma:rehearse shows what the builder can draw (#83) ([`6d6b8f7`](https://github.com/MartaCondeDesign/helixds/commit/6d6b8f7))
   - figma:build draws Combobox: a bordered <input> field and the open Menu
   - figma:build anchors absolute icons, draws the field focus glow, audits both
   - figma audit 10c: a floating surface (open Menu, casts a shadow) may hang outside its parent

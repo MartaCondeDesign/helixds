@@ -77,7 +77,13 @@
     {
       "part": "chip-dismiss",
       "element": "button",
-      "description": "Close button after chip-icon-end, in the row: 2px on the label side (spacing-3xs) + the 12px ×. Its round hover (20px s / 24px m) is a pseudo-element that takes no space. Rendered only when dismissible=true and onDismiss is provided.",
+      "description": "Close button after chip-icon-end, in the row: 2px on the label side (spacing-3xs) + the 12px ×. Its round hover (20px s / 24px m) is a pseudo-element that takes no space. Its 6px side padding is split across two boxes (rule 3): 4px here (spacing-2xs) + 2px on chip-dismiss-icon (spacing-3xs). Rendered only when dismissible=true and onDismiss is provided.",
+      "optional": true
+    },
+    {
+      "part": "chip-dismiss-icon",
+      "element": "span",
+      "description": "Wrapper of the × inside chip-dismiss: the other 2px (spacing-3xs) of its 6px side padding.",
       "optional": true
     }
   ],
@@ -240,7 +246,7 @@
     {"part": "chip-icon-end", "label": "icon", "token": "--helix-color-icon-neutral", "kind": "color"},
     {"part": "chip-dismiss", "label": "height", "token": "--helix-primitive-size-150", "kind": "space", "axis": "vertical"},
     {"part": "chip-dismiss", "label": "padding", "token": "--helix-spacing-2xs", "kind": "space"},
-    {"part": "chip-dismiss", "label": "padding", "token": "--helix-spacing-3xs", "kind": "space"},
+    {"part": "chip-dismiss-icon", "label": "padding", "token": "--helix-spacing-3xs", "kind": "space", "axis": "horizontal"},
     {"part": "chip-dismiss", "label": "text", "token": "--helix-color-text-neutral-light", "kind": "color"},
     {"part": "chip-dismiss", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"},
     {"part": "chip-dismiss", "label": "transition", "token": "--helix-primitive-duration-base", "kind": "animation"},
@@ -286,18 +292,18 @@
         }
       },
       "announced": [
+        "button \"Chip\"",
         "button \"Recent\"",
         "button \"Dismiss Recent\"",
         "button \"Saved\"",
-        "button \"Dismiss Saved\"",
-        "button \"Filter\""
+        "button \"Dismiss Saved\""
       ],
       "contrast": {
         "chip-label (neutral s)": {
           "light": "17.06:1 — #0f172a on #f8fafc",
           "dark": "13.35:1 — #f1f5f9 on #1e293b"
         },
-        "chip-dismiss (icon neutral s)": {
+        "chip-dismiss-icon (icon neutral s)": {
           "light": "7.24:1 — #475569 on #f8fafc",
           "dark": "5.71:1 — #94a3b8 on #1e293b"
         },

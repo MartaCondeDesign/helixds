@@ -988,8 +988,9 @@
 
   /* Dismiss: a show/hide part in the row, exactly like chip-icon-end — it takes 2px (spacing-3xs) + the 12px ×
      of layout, and the chip keeps its own 12px end padding after it. The button box itself is a 24px square
-     centered on the × (WCAG 2.5.8 target size): 6px padding each side, pulled back with negative margins
-     (−4px left, −6px right) so the extra size takes no layout space. Its round hover/focus surface (20px on
+     centered on the × (WCAG 2.5.8 target size): 6px padding each side, split across two boxes like Badge
+     (4px spacing-2xs on the button + 2px spacing-3xs on chip-dismiss-icon, rule 3), pulled back with negative
+     margins (−4px left, −6px right) so the extra size takes no layout space. Its round hover/focus surface (20px on
      s, 24px on m) is ::before, centered on the ×. */
   [data-helix-part="chip-dismiss"] {
     position:        relative;
@@ -1000,7 +1001,7 @@
     flex-shrink:     0;
     box-sizing:      border-box;
     height:          var(--helix-primitive-size-150);
-    padding:         0 calc(var(--helix-spacing-2xs) + var(--helix-spacing-3xs));
+    padding:         0 var(--helix-spacing-2xs);
     margin:          0 calc(-1 * (var(--helix-spacing-2xs) + var(--helix-spacing-3xs))) 0 calc(-1 * var(--helix-spacing-2xs));
     border:          none;
     background:      none;
@@ -1009,6 +1010,11 @@
     outline:         none;
     -webkit-appearance: none;
     appearance:      none;
+  }
+  [data-helix-part="chip-dismiss-icon"] {
+    display:     flex;
+    align-items: center;
+    padding:     0 var(--helix-spacing-3xs);
   }
   [data-helix-part="chip-dismiss"]::before {
     content:       '';
