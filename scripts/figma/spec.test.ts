@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { check, scaffold, KNOWN } from './spec.ts';
+
+test('figma:spec --check: every spec gap is known, and every known one still open', () => {
+  const { gaps, builder } = check();
+  assert.deepEqual(gaps.filter(g => !(g in KNOWN)), []);
+  assert.deepEqual(Object.keys(KNOWN).filter(k => !gaps.includes(k)), []);
+  assert.ok(builder.includes('RadioGroup: no axis options'), 'a list-count axis is the builder\'s gap, not the spec\'s');
+});
+
+test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every optional part', () => {
+  const s = scaffold('DatePicker');
+  assert.match(s, /axes: \{ invalid: \['false', 'true'\], disabled: \['false', 'true'\], fullWidth: \['false', 'true'\] \}/);
+  assert.match(s, /states: \['default', 'hover', 'focus', 'open'\]/);
+  assert.match(s, /blueprintArgs: \{[^}]*errorMessage: 'Error message'/);
+  assert.match(s, /'\(root\)': \{ part: 'date-picker-root' \}/);
+});
+
+test('a list-count axis gets no arg, and an existing spec is refused', () => {
+  assert.match(scaffold('SegmentedControl'), /TODO options: a list-count axis/);
+  assert.doesNotMatch(scaffold('SegmentedControl'), /options: v\./);
+  assert.throws(() => scaffold('Combobox'), /already has a spec/);
+});

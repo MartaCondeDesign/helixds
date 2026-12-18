@@ -5,7 +5,7 @@ pnpm -s docs:contract-imports && git add contracts/components &&
 pnpm docs:token-exceptions && git add .ai/maps/component-token-exceptions.md &&
 pnpm -s docs:missing-tokens && git add .ai/maps/missing-tokens.json &&
 pnpm docs:figma-map && git add .ai/maps/figma-map.md &&
-pnpm -s figma:rehearse >/dev/null && git add .ai/maps/figma-builder-coverage.json .ai/skills/components-to-figma.md &&
+pnpm -s figma:spec --check && pnpm -s figma:rehearse >/dev/null && git add .ai/maps/figma-builder-coverage.json .ai/skills/components-to-figma.md &&
 pnpm docs:readme && git add README.md AGENTS.md llms.txt &&
 node scripts/sync-skills.mjs && git add -A .agents/skills .claude/skills .gemini/skills .github/skills &&
 pnpm -s readiness && git add quality/ai-readiness.json quality/ai-readiness-history.json

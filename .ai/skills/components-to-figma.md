@@ -107,7 +107,9 @@ for what it does, and the way to change an existing set in place.
 
 1. `pnpm helix brief <Name>` — one read instead of ~10: contract, its tokens resolved, patterns, family rules, the code →
    Figma table, status, files. (It counts as reading the contract for the contract hook.)
-2. The component needs a spec in `scripts/figma/expected-styles.ts` (axes, states, the story, the parts). Give it
+2. The component needs a spec in `scripts/figma/expected-styles.ts` (axes, states, the story, the parts). Start it with
+   `pnpm figma:spec <Name>`: it writes the axes from the component's Figma VARIANTs, so none is forgotten (a missing axis
+   leaves the builder nothing to draw: Avatar's `src.`, 2026-12-18), and `pnpm figma:spec --check` (pre-commit) keeps them in step. Give it
    `blueprintArgs` that render **every optional part** (`icon`, `iconEnd`, `errorMessage`…), or its BOOLEAN /
    INSTANCE_SWAP properties have no layer to toggle.
 3. Storybook running: `pnpm figma:expected <Name>` (the audit's input) and `pnpm figma:blueprint <Name>` (the builder's:
