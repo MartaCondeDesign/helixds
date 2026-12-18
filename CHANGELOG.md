@@ -35,7 +35,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Added
 
-- 2026-12-18 — Default stories Figma can be built from, for the 8 gap components; a new component needs a spec (latest commit)
+- 2026-12-18 — Default stories Figma can be built from, for the 8 gap components; a new component needs a spec ([`6b06e1e`](https://github.com/MartaCondeDesign/helixds/commit/6b06e1e))
 - 2026-12-05 — Add Combobox and use it as the Usage graph picker (#42) ([`d0e170e`](https://github.com/MartaCondeDesign/helixds/commit/d0e170e))
   - Add Combobox and use it as the Usage graph picker
   - Combobox: Select's field with a real <input role=combobox> that filters Helix's Menu below it (ADR-025) — search icon always shown, "No results" row, half-typed text never stays
@@ -100,6 +100,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
+- 2026-12-18 — Regenerate figma-map.json for the new Default stories (latest commit)
 - 2026-12-18 — Update CHANGELOG.md for #83 ([`8b90a39`](https://github.com/MartaCondeDesign/helixds/commit/8b90a39))
 - 2026-12-18 — Stories ready for Figma: the Default story draws every Figma variant from its args ([`7901e03`](https://github.com/MartaCondeDesign/helixds/commit/7901e03))
 - 2026-12-18 — Update CHANGELOG.md for #83 ([`d4b1719`](https://github.com/MartaCondeDesign/helixds/commit/d4b1719))
