@@ -99,7 +99,16 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (#81) ([#81](https://github.com/MartaCondeDesign/helixds/pull/81))
+- 2026-12-18 — figma:build draws Combobox; figma:rehearse shows what the builder can draw (#83) ([#83](https://github.com/MartaCondeDesign/helixds/pull/83))
+  - figma:build draws Combobox: a bordered <input> field and the open Menu
+  - figma:build anchors absolute icons, draws the field focus glow, audits both
+  - figma audit 10c: a floating surface (open Menu, casts a shadow) may hang outside its parent
+  - pnpm figma:rehearse: what the Figma builder can draw, for every component, before a build
+  - pnpm figma:spec: specs start from the contract, and pre-commit keeps their axes in step with Figma
+  - Stories ready for Figma: the Default story draws every Figma variant from its args
+  - Default stories Figma can be built from, for the 8 gap components; a new component needs a spec
+  - Regenerate figma-map.json for the new Default stories
+- 2026-12-17 — Foundation › Missing Tokens: every value with no token, by category (#81) ([`cbaf7d6`](https://github.com/MartaCondeDesign/helixds/commit/cbaf7d6))
   - Foundation › Missing Tokens: every value with no token, by category
 - 2026-12-17 — AI Speed charts: series names without "(min)" (#82) ([`3555d59`](https://github.com/MartaCondeDesign/helixds/commit/3555d59))
   - AI Speed charts: series names without "(min)"

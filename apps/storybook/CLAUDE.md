@@ -165,6 +165,18 @@ Enforced twice:
   the toast its button opens; Modal's `closeOnBackdropClick` changes behaviour) is listed in the story's
   `parameters.controlsCheck: { skip: ['name'], reason: '…' }` — the reason is required, like `controls-off`.
 
+## The Default story is Figma's
+
+Figma is built from Storybook (`pnpm figma:blueprint` opens a story with URL args and measures it), so every component's
+`Default` story renders **one** instance **entirely from its args** (owner 2026-12-18):
+- every prop that is a Figma VARIANT (`.ai/maps/figma-map.json`: size, variant, placement, `src.`…) is an arg it passes on;
+- an overlay (Popover, Tooltip, SidePanel, Modal, Toast…) is **open** when `expanded` is `true`, from the arg, not from a
+  `useState` of the story's own (a button that opens it is fine when `expanded` is off);
+- each optional part (icon, iconEnd, description, errorMessage, dismissible…) shows when its arg is set.
+Other stories (Sizes, Placements, With image…) can show several instances side by side for people; the spec walks Default.
+`pnpm figma:spec <Name>` writes a spec on Default, and `pnpm figma:rehearse --blueprint --only <Name>` says whether
+Default really draws every variant (✓ ready). A component isn't done until it does (ds-component-creator).
+
 ## Props in Figma's order: variants first
 
 The props table lists the props that are Figma VARIANTs first (variant, size, checked, disabled… —

@@ -24,6 +24,7 @@ import fs from 'fs';
 import path from 'path';
 import { ICON_STROKE_PX_BY_SIZE } from '../../packages/core/src/components/Icon/iconStroke.ts';
 import type { Blueprint, BpNode, Paint } from './blueprint.ts';
+import { setComponent, delegateOf } from './prop-rule.ts';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const read = <T>(p: string): T => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) as T;
@@ -70,7 +71,7 @@ function hex(v: string | undefined): string | null {
   return null;
 }
 
-type Prop = { name: string; type: 'BOOLEAN' | 'TEXT' | 'INSTANCE_SWAP'; default?: unknown; layer: string };
+type Prop = { name: string; type: 'BOOLEAN' | 'TEXT' | 'INSTANCE_SWAP'; default?: unknown; layer: string; when?: Record<string, string> };
 type Node = Omit<BpNode, 'of'> & { of?: BpNode['of'] & { variant?: Record<string, string>; expose?: boolean }; paint?: Paint & { strokeHidden?: boolean; stateLayer?: { fill: string; opacity: number } }; fixedWidth?: number };
 
 export function plan(name: string) {
@@ -92,6 +93,12 @@ export function plan(name: string) {
   const inFigma = new Set(read<any>('contracts/figma-sync.json').components.filter((c: any) => c.inFigma).map((c: any) => c.name));
   const exposedChildren = new Set(Object.values(contract.figma?.childProps ?? {}).flat().map((c: any) => c.component));
   const uses = new Set<string>();
+  // list-delegated (figma-conversion.json → listCount): the list is drawn by another Helix component (Select and
+  // Combobox hand `options` to Menu). Code portals it out of the root, so the blueprint never sees it: the open
+  // variants get an exposed instance of it under the field, the width of the field (audit check 12)
+  setComponent(name, contract);
+  const listProps: string[] = read<any>('contracts/figma-conversion.json').listCount?.props ?? [];
+  const delegated = [...new Set(((contract.props ?? []) as { name: string }[]).filter(p => listProps.includes(p.name)).map(p => delegateOf(p.name)).filter((c): c is string => !!c))];
   const instanceOf = (of: NonNullable<BpNode['of']>) => {
     const { component: child, props: given } = of;
     uses.add(child);
@@ -146,7 +153,7 @@ export function plan(name: string) {
     return null;
   };
 
-  const variants: { name: string; props: Record<string, string>; ring: boolean; tree: Node }[] = [];
+  const variants: { name: string; props: Record<string, string>; ring: boolean; glow?: { layer: string; spread: number }; tree: Node }[] = [];
   const seen = new Set<string>();
   for (const [key, colors] of Object.entries(bp.colors)) {
     const all = parse(key);
@@ -199,13 +206,27 @@ export function plan(name: string) {
       }
       for (const c of n.children as Node[]) annotate(c, n);
     })(tree, null);
+    if (delegated.length && (props.state === 'open' || !(bp.states ?? []).includes('open'))) {
+      const at = tree.children.findIndex(c => layers(c).some(n => n.layer === bp.ring || n.layer === `${prefix}-wrapper` || n.layer === `${prefix}-trigger`));
+      for (const child of delegated) {
+        const inst: Node = { layer: child, kind: 'instance', id: `${child}-list`, size: { w: tree.size.w, h: 0 }, sizing: { h: 'FILL', v: 'HUG' }, children: [], of: instanceOf({ component: child, props: {} }) } as unknown as Node;
+        inst.of!.expose = true;
+        tree.children.splice(at < 0 ? tree.children.length : at + 1, 0, inst);
+      }
+    }
     // the root has no parent to fill: fullWidth is drawn at 600px (form-field width rule); otherwise it hugs
     if (tree.sizing.h === 'FILL') { tree.sizing.h = 'FIXED'; tree.fixedWidth = 600; }
     // a component that is a drawing (Spinner): a fixed square the size of its <svg>, like code's width/height
     const art = tree.children.length === 1 && tree.children[0]!.kind === 'icon' && tree.children[0]!.icon?.svg ? tree.children[0]! : null;
     if (art) { tree.sizing = { h: 'FIXED', v: 'FIXED' }; tree.bind = { ...(tree.bind ?? {}), width: { value: art.icon!.size, figma: null, token: null }, height: { value: art.icon!.size, figma: null, token: null } }; }
     if (tree.sizing.v === 'FILL') tree.sizing.v = 'HUG';
-    variants.push({ name: vname, props, ring: props.state === 'focus', tree });
+    // the focus indicator code draws in this state: an outline → Figma's ring (focus state); a spread-only glow on a
+    // field → the shadow / focus effect style on that layer, in every state code shows it (a field's open state too)
+    const rings = Object.entries(colors.light ?? {}).filter(([, x]) => (x as Paint).ring);
+    const glowAt = rings.find(([, x]) => (x as Paint).ring!.startsWith('glow:'));
+    const outlined = rings.some(([, x]) => (x as Paint).ring === 'outline');
+    const glow = !outlined && glowAt ? { layer: glowAt[0], spread: Number((glowAt[1] as Paint).ring!.slice(5)) } : undefined;
+    variants.push({ name: vname, props, ring: props.state === 'focus' && !glow, ...(glow ? { glow } : {}), tree });
   }
   if (!variants.length) problems.push('no variant to build');
   // the default variant first: Figma makes the first one the set's default
@@ -237,7 +258,8 @@ export function plan(name: string) {
     const layer = layerOf(f.name, type);
     const def = type === 'BOOLEAN' ? (showHide.includes(f.name) ? defaults[f.name] === 'true' : !(map[p]!.figma ?? []).some(x => x.type === 'INSTANCE_SWAP')) : undefined;
     if (!layerNames.has(layer)) problems.push(`${type} ${f.name}: no layer ${layer} in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured`);
-    properties.push({ name: f.name, type, ...(def !== undefined ? { default: def } : {}), layer });
+    const when = bp.propertyWhen?.[f.name];
+    properties.push({ name: f.name, type, ...(def !== undefined ? { default: def } : {}), layer, ...(when ? { when } : {}) });
   }
 
   // ── Propstar table: rows = the look axes, columns = state (inside invalid), then the flags drawn at default ──
@@ -359,7 +381,7 @@ export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: st
   if (opts.auditOnly) return { build: [], audits, inOne: false };
 
   // ── the build: every variant in one call when it fits, else in parts ──
-  const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, tree: slim(v.tree) }));
+  const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, ...(v.glow ? { glow: v.glow } : {}), tree: slim(v.tree) }));
   const { variants: _v, ...head } = p.build;
   const part = (vs: typeof all, i: number, n: number, last: boolean, audit: boolean) => {
     const used = new Set(JSON.stringify(vs).match(/"component":"\w+"/g)?.map(s => s.slice(13, -1)) ?? []);

@@ -170,6 +170,17 @@ size and authored state; a keyboard `play` test per key in `a11y.keyboardNav` (`
 `userEvent.tab()`… from `@storybook/test`); `<MotionConfig reducedMotion="user">` around any Motion
 animation; a filled eval prompt. Never set `status` by hand — the script does.
 
+**Ready for Figma before it's done** (owner 2026-12-18): Figma is built from what Storybook shows, so the stories must
+show everything Figma draws. Combobox's build lost 11 of its 19 minutes, and 21 components were found with gaps, because
+a story never rendered a variant (Avatar's photo, Tooltip's placements, Toast's variants).
+1. **The Default story draws ONE instance entirely from its args** (see apps/storybook/CLAUDE.md, "The Default story
+   is Figma's"): every Figma VARIANT prop is an arg it passes on, an overlay is open when `expanded` is `true`, and each
+   optional part (icon, description, errorMessage…) shows when its arg is set. No state of its own that overrides an arg.
+2. `pnpm figma:spec {Name}`: paste the spec it prints into `scripts/figma/expected-styles.ts` (it points at Default and
+   walks every VARIANT); fill its TODOs.
+3. Storybook running: `pnpm figma:rehearse --blueprint --only {Name}` must say **✓ ready**. A gap it lists is fixed now,
+   in the story or the spec, not in the middle of a Figma build.
+
 ## Output
 
 A complete, contract-backed component with:
@@ -197,4 +208,5 @@ A complete, contract-backed component with:
 - [ ] `verify:stable --only {Name} --details` shows criteria 4–6 ✓ for it: axe light + dark, visible focus, target size, reflow
 - [ ] Accessible names read sensibly, and it was tried once with a real screen reader
 - [ ] Dark mode renders correctly (check in Storybook with theme toggle)
+- [ ] `pnpm figma:rehearse --blueprint --only {Name}` says ✓ ready (its Default story draws every Figma variant)
 - [ ] No hardcoded hex/px/rem in component CSS

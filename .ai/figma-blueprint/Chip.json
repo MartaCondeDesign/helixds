@@ -8,13 +8,16 @@
     "focus"
   ],
   "ring": "chip",
+  "layerFor": {
+    "dismissible": "chip-dismiss"
+  },
   "trees": {
     "variant=neutral, size=s, disabled=false": {
       "layer": "chip-shell",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 66,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -23,21 +26,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 40,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 40,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "neutral",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -45,6 +97,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -63,6 +164,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -119,7 +279,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 66,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -128,21 +288,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 40,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 40,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "neutral",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -150,6 +359,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -168,6 +426,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -219,12 +536,536 @@
         "stroke": "semantic.color.border.neutral"
       }
     },
+    "variant=neutral, size=m, disabled=false": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.surface",
+        "stroke": "semantic.color.border.neutral"
+      }
+    },
+    "variant=neutral, size=m, disabled=true": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.neutral"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.surface",
+        "stroke": "semantic.color.border.neutral"
+      }
+    },
     "variant=info, size=s, disabled=false": {
       "layer": "chip-shell",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 47.73,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -233,21 +1074,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 21.73,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 21.73,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "info",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -255,6 +1145,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.info"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -273,6 +1212,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -329,7 +1327,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 47.73,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -338,21 +1336,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 21.73,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 21.73,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "info",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -360,6 +1407,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.info"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -378,6 +1474,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -429,12 +1584,536 @@
         "stroke": "semantic.color.border.info"
       }
     },
+    "variant=info, size=m, disabled=false": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.info"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.info-light",
+        "stroke": "semantic.color.border.info"
+      }
+    },
+    "variant=info, size=m, disabled=true": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.info"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.info"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.info-light",
+        "stroke": "semantic.color.border.info"
+      }
+    },
     "variant=success, size=s, disabled=false": {
       "layer": "chip-shell",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 73.52,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -443,21 +2122,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 47.52,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 47.52,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "success",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -465,6 +2193,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.success"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -483,6 +2260,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -539,7 +2375,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 73.52,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -548,21 +2384,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 47.52,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 47.52,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "success",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -570,6 +2455,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.success"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -588,6 +2522,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -639,12 +2632,536 @@
         "stroke": "semantic.color.border.success"
       }
     },
+    "variant=success, size=m, disabled=false": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.success"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.success-light",
+        "stroke": "semantic.color.border.success"
+      }
+    },
+    "variant=success, size=m, disabled=true": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.success"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.success"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.success-light",
+        "stroke": "semantic.color.border.success"
+      }
+    },
     "variant=warning, size=s, disabled=false": {
       "layer": "chip-shell",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 72.44,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -653,21 +3170,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 46.44,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 46.44,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "warning",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -675,6 +3241,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.warning"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -693,6 +3308,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -749,7 +3423,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 72.44,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -758,21 +3432,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 46.44,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 46.44,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "warning",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -780,6 +3503,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.warning"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -798,6 +3570,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -849,12 +3680,536 @@
         "stroke": "semantic.color.border.warning"
       }
     },
+    "variant=warning, size=m, disabled=false": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.warning"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.warning-light",
+        "stroke": "semantic.color.border.warning"
+      }
+    },
+    "variant=warning, size=m, disabled=true": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.warning"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.warning"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.warning-light",
+        "stroke": "semantic.color.border.warning"
+      }
+    },
     "variant=danger, size=s, disabled=false": {
       "layer": "chip-shell",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 66.58,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -863,21 +4218,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 40.58,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 40.58,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "danger",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -885,6 +4289,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.danger"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -903,6 +4356,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -959,7 +4471,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 66.58,
+        "w": 110.47,
         "h": 24
       },
       "children": [
@@ -968,21 +4480,70 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 40.58,
+            "w": 66.47,
             "h": 22
           },
           "children": [
             {
-              "layer": "chip-label",
-              "kind": "text",
+              "layer": "chip-icon",
+              "kind": "frame",
               "id": "2",
               "size": {
-                "w": 40.58,
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
                 "h": 18
               },
               "children": [],
               "textAlign": "CENTER",
-              "text": "danger",
+              "text": "Chip",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -990,6 +4551,55 @@
               "textStyle": "body-s-medium",
               "vars": {
                 "text": "semantic.color.text.danger"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -1008,6 +4618,65 @@
               "value": 4,
               "token": "component.chip.gap.s",
               "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
             }
           }
         }
@@ -1058,6 +4727,530 @@
         "fill": "semantic.color.fill.danger-interactive-light-default",
         "stroke": "semantic.color.border.danger"
       }
+    },
+    "variant=danger, size=m, disabled=false": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.danger"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.danger-interactive-light-default",
+        "stroke": "semantic.color.border.danger"
+      }
+    },
+    "variant=danger, size=m, disabled=true": {
+      "layer": "chip-shell",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 110.47,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "chip",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 66.47,
+            "h": 30
+          },
+          "children": [
+            {
+              "layer": "chip-icon",
+              "kind": "frame",
+              "id": "2",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "3",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconFilter",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            },
+            {
+              "layer": "chip-label",
+              "kind": "text",
+              "id": "4",
+              "size": {
+                "w": 26.47,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "CENTER",
+              "text": "Chip",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-s-medium",
+              "vars": {
+                "text": "semantic.color.text.danger"
+              }
+            },
+            {
+              "layer": "chip-icon-end",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 16,
+                "h": 14
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "6",
+                  "size": {
+                    "w": 14,
+                    "h": 14
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconCheck",
+                    "size": 14
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.danger"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "bind": {
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FILL"
+          },
+          "bind": {
+            "itemSpacing": {
+              "value": 4,
+              "token": "component.chip.gap.m",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        },
+        {
+          "layer": "chip-dismiss",
+          "kind": "frame",
+          "id": "7",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [
+            {
+              "layer": "icon-root 3",
+              "kind": "icon",
+              "id": "8",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconX",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "FIXED"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "paddingLeft": {
+              "value": 6,
+              "token": null,
+              "figma": null
+            },
+            "height": {
+              "value": 24,
+              "token": "primitive.size.150",
+              "figma": "primitive.size.150"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.danger-interactive-light-default",
+        "stroke": "semantic.color.border.danger"
+      }
     }
   },
   "colors": {
@@ -1068,8 +5261,20 @@
           "stroke": "#e2e8f0"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
         "chip-label": {
           "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1078,8 +5283,20 @@
           "stroke": "#334155"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
         "chip-label": {
           "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1090,8 +5307,20 @@
           "stroke": "#94a3b8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
         "chip-label": {
           "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1100,8 +5329,20 @@
           "stroke": "#475569"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
         "chip-label": {
           "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1112,8 +5353,20 @@
           "stroke": "#94a3b8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
         "chip-label": {
           "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1122,8 +5375,20 @@
           "stroke": "#475569"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
         "chip-label": {
           "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1131,21 +5396,47 @@
       "light": {
         "chip-shell": {
           "fill": "#f8fafc",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
         "chip-label": {
           "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
         "chip-shell": {
           "fill": "#1e293b",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
         "chip-label": {
           "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1156,8 +5447,20 @@
           "stroke": "#e2e8f0"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
         "chip-label": {
           "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       },
       "dark": {
@@ -1166,8 +5469,252 @@
           "stroke": "#334155"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
         "chip-label": {
           "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f8fafc",
+          "stroke": "#e2e8f0"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "chip-label": {
+          "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#1e293b",
+          "stroke": "#334155"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "chip-label": {
+          "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=hover": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f1f5f9",
+          "stroke": "#94a3b8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "chip-label": {
+          "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#1e293b",
+          "stroke": "#475569"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "chip-label": {
+          "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=press": {
+      "light": {
+        "chip-shell": {
+          "fill": "#e2e8f0",
+          "stroke": "#94a3b8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "chip-label": {
+          "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#334155",
+          "stroke": "#475569"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "chip-label": {
+          "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=focus": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f8fafc",
+          "stroke": "#e2e8f0",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "chip-label": {
+          "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#1e293b",
+          "stroke": "#334155",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "chip-label": {
+          "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=true, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f8fafc",
+          "stroke": "#e2e8f0"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "chip-label": {
+          "text": "#0f172a"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0f172a"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#1e293b",
+          "stroke": "#334155"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "chip-label": {
+          "text": "#f1f5f9"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       }
     },
@@ -1178,8 +5725,20 @@
           "stroke": "#0284c7"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
         "chip-label": {
           "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1188,8 +5747,20 @@
           "stroke": "#38bdf8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
         "chip-label": {
           "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1205,8 +5776,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
         "chip-label": {
           "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1215,8 +5798,20 @@
           "stroke": "#38bdf8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
         "chip-label": {
           "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1232,8 +5827,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
         "chip-label": {
           "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1242,8 +5849,20 @@
           "stroke": "#38bdf8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
         "chip-label": {
           "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1251,21 +5870,47 @@
       "light": {
         "chip-shell": {
           "fill": "#f0f9ff",
-          "stroke": "#0284c7"
+          "stroke": "#0284c7",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
         "chip-label": {
           "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
         "chip-shell": {
           "fill": "#0c4a6e",
-          "stroke": "#38bdf8"
+          "stroke": "#38bdf8",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
         "chip-label": {
           "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1276,8 +5921,20 @@
           "stroke": "#0284c7"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
         "chip-label": {
           "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       },
       "dark": {
@@ -1286,8 +5943,262 @@
           "stroke": "#38bdf8"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
         "chip-label": {
           "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0f9ff",
+          "stroke": "#0284c7"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
+        "chip-label": {
+          "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
+        "chip-label": {
+          "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=hover": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f2faff",
+          "stroke": "#0284c7",
+          "mix": {
+            "a": "--helix-color-fill-info-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
+        "chip-label": {
+          "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#0c4263",
+          "stroke": "#38bdf8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
+        "chip-label": {
+          "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=press": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f4fbff",
+          "stroke": "#0284c7",
+          "mix": {
+            "a": "--helix-color-fill-info-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
+        "chip-label": {
+          "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#0d3c5b",
+          "stroke": "#38bdf8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
+        "chip-label": {
+          "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=focus": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0f9ff",
+          "stroke": "#0284c7",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
+        "chip-label": {
+          "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
+        "chip-label": {
+          "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=true, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0f9ff",
+          "stroke": "#0284c7"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#0369a1"
+        },
+        "chip-label": {
+          "text": "#0369a1"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#0369a1"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#7dd3fc"
+        },
+        "chip-label": {
+          "text": "#7dd3fc"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#7dd3fc"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       }
     },
@@ -1298,8 +6209,20 @@
           "stroke": "#16a34a"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
         "chip-label": {
           "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1308,8 +6231,20 @@
           "stroke": "#4ade80"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
         "chip-label": {
           "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1325,8 +6260,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
         "chip-label": {
           "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1335,8 +6282,20 @@
           "stroke": "#4ade80"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
         "chip-label": {
           "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1352,8 +6311,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
         "chip-label": {
           "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1362,8 +6333,20 @@
           "stroke": "#4ade80"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
         "chip-label": {
           "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1371,21 +6354,47 @@
       "light": {
         "chip-shell": {
           "fill": "#f0fdf4",
-          "stroke": "#16a34a"
+          "stroke": "#16a34a",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
         "chip-label": {
           "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
         "chip-shell": {
           "fill": "#14532d",
-          "stroke": "#4ade80"
+          "stroke": "#4ade80",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
         "chip-label": {
           "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1396,8 +6405,20 @@
           "stroke": "#16a34a"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
         "chip-label": {
           "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       },
       "dark": {
@@ -1406,8 +6427,262 @@
           "stroke": "#4ade80"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
         "chip-label": {
           "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0fdf4",
+          "stroke": "#16a34a"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
+        "chip-label": {
+          "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#14532d",
+          "stroke": "#4ade80"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
+        "chip-label": {
+          "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=hover": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f2fdf6",
+          "stroke": "#16a34a",
+          "mix": {
+            "a": "--helix-color-fill-success-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
+        "chip-label": {
+          "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#13492d",
+          "stroke": "#4ade80"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
+        "chip-label": {
+          "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=press": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f4fef7",
+          "stroke": "#16a34a",
+          "mix": {
+            "a": "--helix-color-fill-success-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
+        "chip-label": {
+          "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#13422c",
+          "stroke": "#4ade80"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
+        "chip-label": {
+          "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=focus": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0fdf4",
+          "stroke": "#16a34a",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
+        "chip-label": {
+          "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#14532d",
+          "stroke": "#4ade80",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
+        "chip-label": {
+          "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=true, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#f0fdf4",
+          "stroke": "#16a34a"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#15803d"
+        },
+        "chip-label": {
+          "text": "#15803d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#15803d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#14532d",
+          "stroke": "#4ade80"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#86efac"
+        },
+        "chip-label": {
+          "text": "#86efac"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#86efac"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       }
     },
@@ -1418,8 +6693,20 @@
           "stroke": "#d97706"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
         "chip-label": {
           "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1428,8 +6715,20 @@
           "stroke": "#fbbf24"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
         "chip-label": {
           "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1445,8 +6744,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
         "chip-label": {
           "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1455,8 +6766,20 @@
           "stroke": "#fbbf24"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
         "chip-label": {
           "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1472,8 +6795,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
         "chip-label": {
           "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1482,8 +6817,20 @@
           "stroke": "#fbbf24"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
         "chip-label": {
           "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1491,21 +6838,47 @@
       "light": {
         "chip-shell": {
           "fill": "#fffbeb",
-          "stroke": "#d97706"
+          "stroke": "#d97706",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
         "chip-label": {
           "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
         "chip-shell": {
           "fill": "#78350f",
-          "stroke": "#fbbf24"
+          "stroke": "#fbbf24",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
         "chip-label": {
           "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1516,8 +6889,20 @@
           "stroke": "#d97706"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
         "chip-label": {
           "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       },
       "dark": {
@@ -1526,8 +6911,262 @@
           "stroke": "#fbbf24"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
         "chip-label": {
           "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fffbeb",
+          "stroke": "#d97706"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
+        "chip-label": {
+          "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
+        "chip-label": {
+          "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=hover": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fffcee",
+          "stroke": "#d97706",
+          "mix": {
+            "a": "--helix-color-fill-warning-light",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
+        "chip-label": {
+          "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#673013",
+          "stroke": "#fbbf24"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
+        "chip-label": {
+          "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=press": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fffcf1",
+          "stroke": "#d97706",
+          "mix": {
+            "a": "--helix-color-fill-warning-light",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
+        "chip-label": {
+          "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#5b2d17",
+          "stroke": "#fbbf24"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
+        "chip-label": {
+          "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=focus": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fffbeb",
+          "stroke": "#d97706",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
+        "chip-label": {
+          "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
+        "chip-label": {
+          "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=true, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fffbeb",
+          "stroke": "#d97706"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b45309"
+        },
+        "chip-label": {
+          "text": "#b45309"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b45309"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fcd34d"
+        },
+        "chip-label": {
+          "text": "#fcd34d"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fcd34d"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       }
     },
@@ -1538,8 +7177,20 @@
           "stroke": "#dc2626"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
         "chip-label": {
           "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1548,8 +7199,20 @@
           "stroke": "#f87171"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
         "chip-label": {
           "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1565,8 +7228,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
         "chip-label": {
           "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1575,8 +7250,20 @@
           "stroke": "#f87171"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
         "chip-label": {
           "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1592,8 +7279,20 @@
           }
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
         "chip-label": {
           "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1602,8 +7301,20 @@
           "stroke": "#f87171"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
         "chip-label": {
           "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1611,21 +7322,47 @@
       "light": {
         "chip-shell": {
           "fill": "#fff1f2",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
         "chip-label": {
           "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       },
       "dark": {
         "chip-shell": {
           "fill": "#7f1d1d",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
         "chip-label": {
           "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       }
     },
@@ -1636,8 +7373,20 @@
           "stroke": "#dc2626"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
         "chip-label": {
           "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
         }
       },
       "dark": {
@@ -1646,11 +7395,268 @@
           "stroke": "#f87171"
         },
         "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
         "chip-label": {
           "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fff1f2",
+          "stroke": "#dc2626"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
+        "chip-label": {
+          "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
+        "chip-label": {
+          "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=hover": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fff3f4",
+          "stroke": "#dc2626",
+          "mix": {
+            "a": "--helix-color-fill-danger-interactive-light-default",
+            "pct": 84,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
+        "chip-label": {
+          "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#6d1c1f",
+          "stroke": "#f87171"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
+        "chip-label": {
+          "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=press": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fff5f6",
+          "stroke": "#dc2626",
+          "mix": {
+            "a": "--helix-color-fill-danger-interactive-light-default",
+            "pct": 72,
+            "b": "--helix-color-fill-page"
+          }
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
+        "chip-label": {
+          "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#601b21",
+          "stroke": "#f87171"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
+        "chip-label": {
+          "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=focus": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fff1f2",
+          "stroke": "#dc2626",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
+        "chip-label": {
+          "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171",
+          "ring": "outline"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
+        "chip-label": {
+          "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=true, state=default": {
+      "light": {
+        "chip-shell": {
+          "fill": "#fff1f2",
+          "stroke": "#dc2626"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#b91c1c"
+        },
+        "chip-label": {
+          "text": "#b91c1c"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#b91c1c"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "chip-shell": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171"
+        },
+        "chip": {},
+        "chip-icon": {},
+        "icon-root": {
+          "text": "#fecdd3"
+        },
+        "chip-label": {
+          "text": "#fecdd3"
+        },
+        "chip-icon-end": {},
+        "icon-root 2": {
+          "text": "#fecdd3"
+        },
+        "chip-dismiss": {},
+        "icon-root 3": {
+          "text": "#475569"
         }
       }
     }
   },
-  "warnings": []
+  "warnings": [
+    "chip-dismiss paddingRight = 6px comes from no --helix-* token (20 variants)",
+    "chip-dismiss paddingLeft = 6px comes from no --helix-* token (20 variants)"
+  ]
 }

@@ -4,6 +4,26 @@
     "default"
   ],
   "colors": {
+    "variant=neutral, size=xs": {
+      "light": {
+        "(root)": {
+          "fill": "#f1f5f9",
+          "stroke": "#e2e8f0"
+        },
+        "badge-label": {
+          "fill": "#475569"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e293b",
+          "stroke": "#334155"
+        },
+        "badge-label": {
+          "fill": "#94a3b8"
+        }
+      }
+    },
     "variant=neutral, size=s": {
       "light": {
         "(root)": {
@@ -21,6 +41,26 @@
         },
         "badge-label": {
           "fill": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=xs": {
+      "light": {
+        "(root)": {
+          "fill": "#f0f9ff",
+          "stroke": "#bae6fd"
+        },
+        "badge-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8"
+        },
+        "badge-label": {
+          "fill": "#7dd3fc"
         }
       }
     },
@@ -44,6 +84,26 @@
         }
       }
     },
+    "variant=success, size=xs": {
+      "light": {
+        "(root)": {
+          "fill": "#f0fdf4",
+          "stroke": "#bbf7d0"
+        },
+        "badge-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#14532d",
+          "stroke": "#4ade80"
+        },
+        "badge-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
     "variant=success, size=s": {
       "light": {
         "(root)": {
@@ -64,6 +124,26 @@
         }
       }
     },
+    "variant=warning, size=xs": {
+      "light": {
+        "(root)": {
+          "fill": "#fffbeb",
+          "stroke": "#fde68a"
+        },
+        "badge-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24"
+        },
+        "badge-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
     "variant=warning, size=s": {
       "light": {
         "(root)": {
@@ -81,6 +161,26 @@
         },
         "badge-label": {
           "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=danger, size=xs": {
+      "light": {
+        "(root)": {
+          "fill": "#fff1f2",
+          "stroke": "#fecdd3"
+        },
+        "badge-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171"
+        },
+        "badge-label": {
+          "fill": "#fecdd3"
         }
       }
     },
@@ -106,6 +206,53 @@
     }
   },
   "layout": {
+    "variant=neutral, size=xs": {
+      "(root)": {
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        },
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "badge-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.badge.fontSize",
+          "figma": "caption-semibold"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "component.badge.lineHeight",
+          "figma": "caption-semibold"
+        },
+        "fontWeight": {
+          "value": 600,
+          "token": "component.badge.fontWeight",
+          "figma": "caption-semibold"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "component.badge.fontFamily",
+          "figma": "caption-semibold"
+        },
+        "textStyle": "caption-semibold"
+      }
+    },
     "variant=neutral, size=s": {
       "(root)": {
         "height": {
@@ -122,6 +269,53 @@
           "value": 8,
           "token": "semantic.spacing.xs",
           "figma": "semantic.spacing.xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "badge-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.badge.fontSize",
+          "figma": "caption-semibold"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "component.badge.lineHeight",
+          "figma": "caption-semibold"
+        },
+        "fontWeight": {
+          "value": 600,
+          "token": "component.badge.fontWeight",
+          "figma": "caption-semibold"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "component.badge.fontFamily",
+          "figma": "caption-semibold"
+        },
+        "textStyle": "caption-semibold"
+      }
+    },
+    "variant=info, size=xs": {
+      "(root)": {
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        },
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
         },
         "cornerRadius": {
           "value": 9999,
@@ -200,6 +394,53 @@
         "textStyle": "caption-semibold"
       }
     },
+    "variant=success, size=xs": {
+      "(root)": {
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        },
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "badge-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.badge.fontSize",
+          "figma": "caption-semibold"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "component.badge.lineHeight",
+          "figma": "caption-semibold"
+        },
+        "fontWeight": {
+          "value": 600,
+          "token": "component.badge.fontWeight",
+          "figma": "caption-semibold"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "component.badge.fontFamily",
+          "figma": "caption-semibold"
+        },
+        "textStyle": "caption-semibold"
+      }
+    },
     "variant=success, size=s": {
       "(root)": {
         "height": {
@@ -247,6 +488,53 @@
         "textStyle": "caption-semibold"
       }
     },
+    "variant=warning, size=xs": {
+      "(root)": {
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        },
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "badge-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.badge.fontSize",
+          "figma": "caption-semibold"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "component.badge.lineHeight",
+          "figma": "caption-semibold"
+        },
+        "fontWeight": {
+          "value": 600,
+          "token": "component.badge.fontWeight",
+          "figma": "caption-semibold"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "component.badge.fontFamily",
+          "figma": "caption-semibold"
+        },
+        "textStyle": "caption-semibold"
+      }
+    },
     "variant=warning, size=s": {
       "(root)": {
         "height": {
@@ -263,6 +551,53 @@
           "value": 8,
           "token": "semantic.spacing.xs",
           "figma": "semantic.spacing.xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "badge-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.badge.fontSize",
+          "figma": "caption-semibold"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "component.badge.lineHeight",
+          "figma": "caption-semibold"
+        },
+        "fontWeight": {
+          "value": 600,
+          "token": "component.badge.fontWeight",
+          "figma": "caption-semibold"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "component.badge.fontFamily",
+          "figma": "caption-semibold"
+        },
+        "textStyle": "caption-semibold"
+      }
+    },
+    "variant=danger, size=xs": {
+      "(root)": {
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        },
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
         },
         "cornerRadius": {
           "value": 9999,

@@ -4738,6 +4738,12 @@
       }
     },
     "Badge": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
       "AllVariants": {
         "figma": null,
         "layout": true,
@@ -5010,6 +5016,12 @@
       }
     },
     "Chip": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
       "Dismissible": {
         "figma": "dismissible=true",
         "layout": false,
@@ -6051,6 +6063,12 @@
         "layout": true,
         "ok": true,
         "why": ""
+      },
+      "Shown": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       },
       "KeyboardReach": {
         "figma": null,

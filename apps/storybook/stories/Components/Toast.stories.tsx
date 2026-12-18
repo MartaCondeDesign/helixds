@@ -56,6 +56,19 @@ export const Default: Story = {
   },
 };
 
+// One toast, shown on load from the call's arguments: the story Figma is built from (every variant). Not in the docs page:
+// it would sit open over it
+export const Shown: StoryObj<PlaygroundArgs> = {
+  tags: ['!autodocs'],
+  args: Playground.args,
+  argTypes: Playground.argTypes,
+  render: function Render({ variant, label, description }) {
+    useEffect(() => { const id = toast[variant](label, description || undefined); return () => toast.dismiss(id); }, [variant, label, description]);
+    return <><NoAutoDismiss /><Toast /></>;
+  },
+  parameters: { controlsCheck: { reason: 'the args reach the toast, portaled to the body, not the canvas' } },
+};
+
 // controls-off: the play test opens two toasts and checks the keyboard reaches them — an overlay test, nothing to set
 export const KeyboardReach: Story = {
   render: () => (

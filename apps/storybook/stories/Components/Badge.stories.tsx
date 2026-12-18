@@ -37,6 +37,9 @@ const meta: Meta<typeof Badge> = {
 export default meta;
 type Story = StoryObj<typeof Badge>;
 
+// One badge from its args: the story Figma is built from (variant, size, icon)
+export const Default: Story = { args: { label: 'Active' } };
+
 export const AllVariants: Story = {
   argTypes: { variant: { control: false }, label: { control: false } },
   render: ({ size, icon }) => (

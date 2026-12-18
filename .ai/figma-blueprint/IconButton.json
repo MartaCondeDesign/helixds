@@ -2487,7 +2487,8 @@
       "light": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2496,7 +2497,8 @@
       "dark": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2601,7 +2603,8 @@
       "light": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2610,7 +2613,8 @@
       "dark": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2715,7 +2719,8 @@
       "light": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2724,7 +2729,8 @@
       "dark": {
         "icon-button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -2829,7 +2835,8 @@
       "light": {
         "icon-button": {
           "fill": "#f1f5f9",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#0f172a"
@@ -2838,7 +2845,8 @@
       "dark": {
         "icon-button": {
           "fill": "#1e293b",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#f1f5f9"
@@ -2943,7 +2951,8 @@
       "light": {
         "icon-button": {
           "fill": "#f1f5f9",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#0f172a"
@@ -2952,7 +2961,8 @@
       "dark": {
         "icon-button": {
           "fill": "#1e293b",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#f1f5f9"
@@ -3057,7 +3067,8 @@
       "light": {
         "icon-button": {
           "fill": "#f1f5f9",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#0f172a"
@@ -3066,7 +3077,8 @@
       "dark": {
         "icon-button": {
           "fill": "#1e293b",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#f1f5f9"
@@ -3159,13 +3171,17 @@
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, state=focus": {
       "light": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#0f172a"
         }
       },
       "dark": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#f1f5f9"
         }
@@ -3251,13 +3267,17 @@
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, state=focus": {
       "light": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#0f172a"
         }
       },
       "dark": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#f1f5f9"
         }
@@ -3343,13 +3363,17 @@
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, state=focus": {
       "light": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#0f172a"
         }
       },
       "dark": {
-        "icon-button": {},
+        "icon-button": {
+          "ring": "outline"
+        },
         "icon-root": {
           "text": "#f1f5f9"
         }
@@ -3447,7 +3471,8 @@
       "light": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -3456,7 +3481,8 @@
       "dark": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -3561,7 +3587,8 @@
       "light": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -3570,7 +3597,8 @@
       "dark": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -3675,7 +3703,8 @@
       "light": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"
@@ -3684,7 +3713,8 @@
       "dark": {
         "icon-button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "icon-root": {
           "text": "#ffffff"

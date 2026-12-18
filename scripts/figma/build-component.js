@@ -209,7 +209,7 @@ const built = await (async () => {
     for (const c of n.children ?? []) {
       const k = makeNode(c, vname, false, comp);
       f.appendChild(k);
-      if (c.absolute) { k.layoutPositioning = 'ABSOLUTE'; k.x = c.absolute.x; k.y = c.absolute.y; }
+      if (c.absolute) { k.layoutPositioning = 'ABSOLUTE'; k.x = c.absolute.x; k.y = c.absolute.y; anchored.push([k, c.absolute]); }
       else {
         if (c.kind === 'text') k.textAutoResize = c.sizing.h === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
         // an icon is a fixed-size instance: no HUG (its master has no auto layout) and no FILL; another component's instance
@@ -242,6 +242,29 @@ const built = await (async () => {
     if (n.sizing.h === 'FIXED' && w) { f.resize(w.value, f.height); if (!n.absolute && f.parent?.layoutMode && f.parent.layoutMode !== 'NONE') f.layoutSizingHorizontal = 'FIXED'; bindNum(f, 'width', w, where); }
     if (n.sizing.v === 'FIXED' && h) { f.resize(f.width, h.value); if (!n.absolute && f.parent?.layoutMode && f.parent.layoutMode !== 'NONE') f.layoutSizingVertical = 'FIXED'; bindNum(f, 'height', h, where); }
   };
+  // absolute layers keep code's gap to their nearer side once the variant has its width (fullWidth: the chevron at the end)
+  const anchored = [];
+  const anchor = () => {
+    for (const [k, a] of anchored.splice(0)) {
+      const end = a.right != null && a.right < a.x, bottom = a.bottom != null && a.bottom < a.y;
+      const centerV = a.bottom != null && Math.abs(a.bottom - a.y) <= 1;
+      if (end) k.x = k.parent.width - a.right - k.width;
+      if (bottom && !centerV) k.y = k.parent.height - a.bottom - k.height;
+      k.constraints = { horizontal: end ? 'MAX' : 'MIN', vertical: centerV ? 'CENTER' : bottom ? 'MAX' : 'MIN' };
+    }
+  };
+  // a field's focus glow (code: box-shadow 0 0 0 Npx): the Effect Style whose one shadow has that spread (shadow / focus)
+  const glowStyles = (await figma.getLocalEffectStylesAsync()).filter(s => s.effects.length === 1 && s.effects[0].type === 'DROP_SHADOW' && !s.effects[0].radius);
+  const applyGlow = async (comp, vname, g) => {
+    const find = (n) => n.name === g.layer ? n : ('children' in n && n.type !== 'INSTANCE' ? n.children.map(find).find(Boolean) : null);
+    const node = g.layer === BUILD.rootLayer ? comp : find(comp);
+    const style = glowStyles.find(s => s.effects[0].spread === g.spread);
+    if (!node) { todo.push(`${vname}: no layer ${g.layer} to draw the focus glow on`); return; }
+    if (!style) { todo.push(`${vname}: no Effect Style with one ${g.spread}px spread shadow (shadow / focus, tokens-to-figma) — no focus glow`); return; }
+    await node.setEffectStyleIdAsync(style.id);
+    node.clipsContent = true; // Figma only draws a shadow's spread on a clipping frame
+    for (let a = node.parent; a && a !== comp.parent; a = a.parent) if ('clipsContent' in a) a.clipsContent = false;
+  };
   const applyRing = (comp, vname) => {
     const find = (n) => n.name === ring ? n : ('children' in n && n.type !== 'INSTANCE' ? n.children.map(find).find(Boolean) : null);
     const node = ring === BUILD.rootLayer ? comp : find(comp);
@@ -273,7 +296,9 @@ const built = await (async () => {
     else comp.layoutSizingHorizontal = 'HUG';
     if (rs.v === 'FIXED' && v.tree.bind?.height) { comp.resize(comp.width, v.tree.bind.height.value); comp.layoutSizingVertical = 'FIXED'; bindNum(comp, 'height', v.tree.bind.height, v.name); }
     else comp.layoutSizingVertical = 'HUG';
+    anchor();
     if (v.ring) applyRing(comp, v.name);
+    if (v.glow) await applyGlow(comp, v.name, v.glow);
     for (const r of stateLayers.splice(0)) { r.resize(Math.max(1, r.parent.width), Math.max(1, r.parent.height)); r.x = 0; r.y = 0; }
     if (part) comp.setSharedPluginData('helix', 'build', BUILD.name);
     comps.push(comp);
@@ -293,7 +318,9 @@ const built = await (async () => {
   const props = [];
   for (const prop of BUILD.properties) {
     let def = prop.default;
-    if (prop.type === 'TEXT') def = prop.default ?? (findLayer(set.children[0], prop.layer)?.characters ?? prop.name);
+    // prop.when: wired only in the variants that match (Combobox's field text: placeholder when empty, value when selected)
+    const inScope = c => !prop.when || Object.entries(prop.when).every(([k, v]) => c.variantProperties?.[k] === v);
+    if (prop.type === 'TEXT') def = prop.default ?? (findLayer(set.children.find(inScope) ?? set.children[0], prop.layer)?.characters ?? prop.name);
     if (prop.type === 'INSTANCE_SWAP') {
       const first = set.children.map(c => findLayer(c, prop.layer)).find(n => n?.type === 'INSTANCE');
       const main = first && await first.getMainComponentAsync();
@@ -305,6 +332,7 @@ const built = await (async () => {
     const field = prop.type === 'TEXT' ? 'characters' : prop.type === 'BOOLEAN' ? 'visible' : 'mainComponent';
     let wired = 0;
     for (const c of set.children) {
+      if (!inScope(c)) continue;
       const layer = findLayer(c, prop.layer);
       if (!layer || (prop.type === 'TEXT' && layer.type !== 'TEXT') || (prop.type === 'INSTANCE_SWAP' && layer.type !== 'INSTANCE')) continue;
       refs.set(layer, { ...(refs.get(layer) ?? {}), [field]: key }); wired++;

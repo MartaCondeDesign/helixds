@@ -6,7 +6,7 @@ Every Helix component prop, the Figma property it must be (same name, same kind)
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
 **Parity today: 242 of 277 code props match Figma exactly.**
-**Story coverage: 216 of 244 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Story coverage: 216 of 247 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -208,8 +208,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✓ all 4 stories
+**Stories → Figma:** ✗ 1 of 5 without an approved Figma representation
 
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
 - `AllVariants` → ✓ layout of existing variants
 - `WithIcons` → ✓ `icon.=true`
 - `Sizes` → ✓ layout of existing variants
@@ -451,8 +452,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Figma-only `state`:** `default` / `hover` / `press` / `focus`
 
-**Stories → Figma:** ✓ all 5 stories
+**Stories → Figma:** ✗ 1 of 6 without an approved Figma representation
 
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
 - `Dismissible` → ✓ `dismissible=true`
 - `Variants` → ✓ layout of existing variants
 - `WithIcons` → ✓ `icon.=true, iconEnd.=true`
@@ -1357,10 +1359,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook props:** ✓ the same props as the contract
 
-**Stories → Figma:** ✓ all 4 stories
+**Stories → Figma:** ✗ 1 of 5 without an approved Figma representation
 
 - `Playground` → ✓ `variant=success, description.=true`
 - `Default` → ✓ layout of existing variants
+- `Shown` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
 - `KeyboardReach` → ✓ layout of existing variants — keyboard focus is drawn on the close IconButton inside it (state=focus)
 - `Opened` → ✓ layout of existing variants
 

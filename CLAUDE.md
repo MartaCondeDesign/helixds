@@ -208,6 +208,14 @@ pnpm figma:build <Name>     the use_figma script that builds the whole new set f
                             the audit finds on a fake Figma first (--out file.js; a set over 50 000 characters comes as
                             file-1.js, file-2.js…, run in order). --audit prints the audit alone, for after a fix.
                             `pnpm test:figma-build` runs it on the fake Figma
+pnpm figma:rehearse         what the Figma builder can draw today, for every core component: spec → blueprint → plan →
+                            the whole script on the fake Figma. ✓ ready · ⚠ gaps (fix the builder or spec BEFORE a build) ·
+                            ✗ fails · no blueprint / no spec. Writes .ai/maps/figma-builder-coverage.json and the table in
+                            components-to-figma.md (pre-commit, ~3 s). --blueprint re-measures first (Storybook running)
+pnpm figma:spec <Name>      a new Figma spec (scripts/figma/expected-styles.ts) from the contract and figma-map: every VARIANT
+                            as an axis, the Figma states, args, blueprintArgs that render every optional part, the anatomy's
+                            parts. --check (pre-commit): every spec walks its component's Figma VARIANTs with every value;
+                            known gaps live in scripts/figma/spec.ts KNOWN, each with its reason
 pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the official DTCG 2025.10 JSON Schema
                             (vendored in packages/tokens/schemas/) — values in their standard shape ({ value, unit },
                             color objects…), converted only by packages/tokens/src/dtcg.mjs — plus tokens.dark.json and
