@@ -100,7 +100,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-18 — Regenerate figma-map.json for the new Default stories (latest commit)
+- 2026-12-18 — Merge branch 'claude/project-thread-32upd8' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-32upd8 (latest commit)
+- 2026-12-18 — Regenerate figma-map.json for the new Default stories ([`167f58a`](https://github.com/MartaCondeDesign/helixds/commit/167f58a))
+- 2026-12-18 — Update CHANGELOG.md for #83 ([`4e2ab49`](https://github.com/MartaCondeDesign/helixds/commit/4e2ab49))
 - 2026-12-18 — Update CHANGELOG.md for #83 ([`8b90a39`](https://github.com/MartaCondeDesign/helixds/commit/8b90a39))
 - 2026-12-18 — Stories ready for Figma: the Default story draws every Figma variant from its args ([`7901e03`](https://github.com/MartaCondeDesign/helixds/commit/7901e03))
 - 2026-12-18 — Update CHANGELOG.md for #83 ([`d4b1719`](https://github.com/MartaCondeDesign/helixds/commit/d4b1719))
