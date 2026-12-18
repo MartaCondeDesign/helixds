@@ -5,7 +5,7 @@
 All notable changes to Helix DS. Entries come from commit subjects; the breaking/added/changed
 split is a heuristic (conventional prefix first, then keywords), not a semver guarantee.
 
-## [0.2.1] — unreleased
+## [0.3.0] — unreleased
 
 ### ⚠️ Breaking changes
 
@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-18 — Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84) ([#84](https://github.com/MartaCondeDesign/helixds/pull/84))
+- 2026-12-18 — Version Packages (#71) ([#71](https://github.com/MartaCondeDesign/helixds/pull/71))
+  - Version Packages
+- 2026-12-18 — Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84) ([`25ce6cd`](https://github.com/MartaCondeDesign/helixds/commit/25ce6cd))
   - Rule 3's off-scale split, enforced: Chip's dismiss is 4px + 2px across two boxes
 - 2026-12-18 — figma:build draws Combobox; figma:rehearse shows what the builder can draw (#83) ([`6d6b8f7`](https://github.com/MartaCondeDesign/helixds/commit/6d6b8f7))
   - figma:build draws Combobox: a bordered <input> field and the open Menu
