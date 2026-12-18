@@ -8,7 +8,7 @@ when: "Placing two or more controls side by side on one line — a top bar, a fi
 # Pattern: Same-row sizing
 
 **A rule, not a component.** Controls that sit next to each other on the same line share the same `size`
-(ADR-004's control ladder: `s` → 24px, `m` → 32px, `l` → 40px), so their heights match.
+(ADR-002 › Sizes's control ladder: `s` → 24px, `m` → 32px, `l` → 40px), so their heights match.
 
 ## Why
 
@@ -26,7 +26,7 @@ correct on its own. The Team dashboard's top bar had exactly this: `Input size="
 - **Applies wherever controls line up:** top bars, filter rows (search + selects + buttons), toolbars,
   action bars, view toggles, a form's inline submit row.
 - **Doesn't apply to** non-control content in the row: text, `Badge`, `Chip`, `Avatar`. Those follow
-  their own density model (see ADR-004's documented exceptions) and are vertically centered, not matched
+  their own density model (see ADR-002 › Sizes's documented exceptions) and are vertically centered, not matched
   in height.
 - **`SegmentedControl` has no `size` prop.** It is always 24px (`semantic.size.s`), so put it in a
   row of `s` controls, or accept the mismatch knowingly. Don't stretch it with `style`.

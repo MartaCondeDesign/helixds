@@ -12,7 +12,7 @@ import { mapped } from '../_shared/mapped-arg';
 
 // Stand-in for a foreign icon set whose prop dialect differs from Tabler's — `strokeWidth`
 // instead of `stroke`, no `color` prop at all (relies on `currentColor` via className/style
-// like most outline sets do). Demonstrates createIconAdapter (ADR-014) without adding a real
+// like most outline sets do). Demonstrates createIconAdapter (ADR-002 › Icons) without adding a real
 // third-party icon dependency just for this one story.
 const ForeignSetHeart = ({ size, strokeWidth, className }: { size?: number; strokeWidth?: number; className?: string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -98,7 +98,7 @@ export const CustomIconSet: Story = {
   args: { size: 24 },
   // The story fixes the icon (the adapted foreign set) and each one's color — size applies to both. The
   // foreign set only takes size / strokeWidth / className, so decorative and label have nothing to reach, and
-  // its stroke follows the size (ADR-014).
+  // its stroke follows the size (ADR-002 › Icons).
   argTypes: {
     icon: { control: false }, color: { control: false }, className: { control: false },
     decorative: { control: false }, label: { control: false }, stroke: { control: false },
@@ -110,7 +110,7 @@ export const CustomIconSet: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Icon is icon-set-agnostic (ADR-014): Tabler is the default, not a requirement. A foreign icon set whose props don\'t match Tabler\'s dialect (here, strokeWidth instead of stroke) is wrapped once with createIconAdapter, then passed to icon/iconEnd like any Tabler icon.' } },
+    docs: { description: { story: 'Icon is icon-set-agnostic (ADR-002 › Icons): Tabler is the default, not a requirement. A foreign icon set whose props don\'t match Tabler\'s dialect (here, strokeWidth instead of stroke) is wrapped once with createIconAdapter, then passed to icon/iconEnd like any Tabler icon.' } },
   },
 };
 

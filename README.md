@@ -34,7 +34,7 @@ Explicit per-component contracts, script-verified tokens, and a canonical prop v
 
 ## What this is
 
-Helix is a design system built directly on **native HTML elements** — no primitive kit underneath — plus Tailwind CSS v4 and Tabler Icons. [Why, in ADR-001](docs/ADR/ADR-001-primitive-foundation.md). Every component ships with:
+Helix is a design system built directly on **native HTML elements** — no primitive kit underneath — plus Tailwind CSS v4 and Tabler Icons. [Why, in ADR-001 › Native HTML](docs/ADR/ADR-001-component-foundation.md). Every component ships with:
 
 - A **contract** (`contracts/components/{Name}.json`) that defines props, variants, and rules before a single line of implementation exists.
 - **Tokens** in DTCG format (`--helix-*`), automatically checked against WCAG AA contrast and semantic naming.
@@ -127,7 +127,7 @@ pnpm eval:run               # LLM code-generation evals
 
 ## Repo structure
 
-- **`packages/tokens`** — DTCG tokens compiled to CSS and TS. [ADR-002](docs/ADR/ADR-002-token-strategy.md)
+- **`packages/tokens`** — DTCG tokens compiled to CSS and TS. [ADR-002 › Token architecture](docs/ADR/ADR-002-tokens-and-visual-foundations.md)
 - **`packages/core`** — the <!--helix:count-->41<!--/helix:count--> React components.
 - **`packages/storybook-addon-tokens`** — Storybook addon for inspecting tokens.
 - **`apps/storybook`** — stories per component and per pattern.

@@ -7,7 +7,7 @@ import { Icon } from '../Icon';
 import type { FABProps } from './FAB.types';
 
 // Action stack offset: each revealed action sits `ACTION_SIZE + GAP` further from the trigger than the
-// last. Read from tokens at render time (never hardcoded px) via resolveTokenPx — see ADR-007 (motion
+// last. Read from tokens at render time (never hardcoded px) via resolveTokenPx — see ADR-002 › Motion (motion
 // engine) and .ai/maps/patterns/motion-effects.md for why this indirection exists (Motion's animate.y is a
 // plain number, tokens are CSS custom properties, something has to bridge the two).
 function useStackOffset() {
@@ -134,7 +134,7 @@ const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
     return (
       // MotionConfig scoped locally, not relying on the consuming app to wrap its root in one — Motion
       // does NOT respect prefers-reduced-motion on its own (verified against motion.dev's docs). See
-      // ADR-007.
+      // ADR-002 › Motion.
       <MotionConfig reducedMotion="user">
         <div ref={rootRef} data-helix-part="fab-root-wrapper" className={cn(className)}>
           <motion.button

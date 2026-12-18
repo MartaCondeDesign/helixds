@@ -162,7 +162,7 @@ function HealthScoreDashboard() {
 }
 
 // Every number Helix measures about itself, where it shows and how to refresh it. Only automatic checks are scored
-// (root CLAUDE.md rule 14); "Report" rows are shown but never averaged into a score. The Health Score's own metrics
+// (ADR-005 › Metrics); "Report" rows are shown but never averaged into a score. The Health Score's own metrics
 // come first, from METRICS (_shared/metrics-data.ts), so their names and texts are the same as on the Dashboard.
 type Row = { metric: string; measures: string; page: string; command: string; source: string; scored: boolean };
 const SOURCES: Record<MetricKey, string> = { accessibility: 'quality/accessibility.json', figmaAlignment: 'contracts/figma-sync.json · quality/history.json', aiReadability: 'quality/ai-readiness.json', componentStatus: 'contracts/stability.json · quality/history.json', aiSpeed: 'quality/agent-speed.json' };

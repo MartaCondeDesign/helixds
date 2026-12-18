@@ -40,8 +40,8 @@ Several actions in a row (page CTAs, toolbar, batch actions) → the action-bar 
 | Element | `<button>` | `<button>` | `<button>` | `<a href>` | `role="tab"` buttons + a `tabpanel` | [NavItem.rationale] [Tabs.rationale] |
 | Visible text | Yes | No — label required in code | No (shortcut) | Yes | Yes | [IconButton.rationale] [Tabs.purpose] |
 | How many per view | Any, primary one at a time | Any | One at most | One per destination | ~6 tabs at most | [FAB.neverUseFor] [Tabs.neverUseFor] |
-| Floats / shadow | No | No | Yes (ADR-005) | No | No | [FAB.rationale] |
-| Heights | s / m / l (ADR-004) | Same as `Button` | 48px | Nav row | 32px, fixed | [Button.rationale] [IconButton.rationale] [FAB.rationale] [Tabs.rationale] |
+| Floats / shadow | No | No | Yes (ADR-002 › Elevation) | No | No | [FAB.rationale] |
+| Heights | s / m / l (ADR-002 › Sizes) | Same as `Button` | 48px | Nav row | 32px, fixed | [Button.rationale] [IconButton.rationale] [FAB.rationale] [Tabs.rationale] |
 
 ## Don't use X — use Y
 

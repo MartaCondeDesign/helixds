@@ -5,7 +5,7 @@ import { injectAxe, getViolations } from 'axe-playwright';
 import { checkFocusVisible, checkReflow, checkTargetSize, collectAria, collectContrast, collectTargets } from './a11y-extra-checks';
 import { checkControls } from './controls-check';
 
-// Stability criteria 4 (a11y) and 6 (contrast, light + dark) — see docs/ADR/ADR-018-stability-criteria.md.
+// Stability criteria 4 (a11y) and 6 (contrast, light + dark) — see docs/ADR/ADR-005-status-and-quality.md.
 // Beyond axe, criterion 4 also gets three checks axe can't do (a11y-extra-checks.ts): target size
 // (WCAG 2.5.8), visible focus per theme (2.4.7) and reflow at 320 px (1.4.10), plus the story's ARIA
 // snapshot — what a screen reader would announce — compared with the contract's role.
@@ -40,7 +40,7 @@ const config: TestRunnerConfig = {
       const violations = await getViolations(page, 'body', { // body: portaled overlays (Menu, Toast) live outside #storybook-root
         runOnly: { type: 'tag', values: AXE_TAGS },
       });
-      // WCAG 1.4.3 exempts text that is part of an inactive (disabled) component — root CLAUDE.md rule 9.
+      // WCAG 1.4.3 exempts text that is part of an inactive (disabled) component — ADR-006.
       // axe only knows it for a disabled control's own <label>; a description, hint or required * outside it
       // still gets flagged, so drop contrast nodes inside any disabled component.
       for (const v of violations) if (v.id === 'color-contrast') {

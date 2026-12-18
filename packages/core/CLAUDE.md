@@ -3,7 +3,7 @@
 ## What this package contains
 
 All Helix UI components, built directly on native HTML elements + Tailwind CSS v4.
-See [ADR-001](../../docs/ADR/ADR-001-primitive-foundation.md) for why there is no shadcn/ui or Radix primitive layer.
+See [ADR-001 › Native HTML](../../docs/ADR/ADR-001-component-foundation.md) for why there is no shadcn/ui or Radix primitive layer.
 
 **Before building a new component, check `contracts/manifest.json`** — the generated index of every existing
 component (status, contract/implementation/story paths, real exports). It's the fast way to confirm
@@ -43,7 +43,7 @@ CSS targets these attributes — never class selectors:
 
 ### An off-scale distance takes one box per token
 
-See [ADR-002](../../docs/ADR/ADR-002-token-strategy.md) → "Off-scale distances" (`pnpm verify:spacing-split`).
+See [ADR-002 › Token architecture](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) → "Off-scale distances" (`pnpm verify:spacing-split`).
 
 ## Icons — always through the `Icon` wrapper
 
@@ -61,8 +61,8 @@ import { Icon } from '../Icon';
 ```
 
 **Never pass `stroke` to adjust how heavy an icon looks.** `Icon` derives it from `size` via the
-stroke rule in `Icon/iconStroke.ts` (ADR-014): a real on-screen line of 1.3px at 12 → 2.8px at 40.
-To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-014 +
+stroke rule in `Icon/iconStroke.ts` (ADR-002 › Icons): a real on-screen line of 1.3px at 12 → 2.8px at 40.
+To make icons heavier or lighter, change `ICON_STROKE_PX_BY_SIZE` there (and keep ADR-002 › Icons +
 `Icon.json`'s `iconStyle.helixStrokeRule` in sync) — every icon in the system follows. A per-call
 `stroke` is only for a deliberate, commented one-off at least as thick as the rule (Checkbox's
 checkmark).
@@ -75,7 +75,7 @@ never `icon={<IconPlus size={16} />}`. See `Button`, `Badge`, `Chip`, `Input` fo
 ## Prop order
 
 When a component is created or its props change, the order its story lists them in is the order Figma uses: the
-props that are Figma VARIANTs first, then the rest (root CLAUDE.md rule 6a). Update the story's `meta.args` and the
+props that are Figma VARIANTs first, then the rest (ADR-004 › One prop order). Update the story's `meta.args` and the
 Figma set together, then check `pnpm figma:story-order` + `pnpm docs:figma-map` (Property order ✓, Storybook order ✓).
 
 ## State pattern

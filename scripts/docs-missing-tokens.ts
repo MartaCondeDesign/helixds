@@ -10,7 +10,7 @@
  *
  * Writes .ai/maps/missing-tokens.json (generated, never hand-edited). Runs in pre-commit; CI runs
  * `--check`, which fails when the file is stale. Values that aren't design (display, cursor, keywords
- * such as transparent or currentColor) are left out. What CLAUDE.md rule 3 allows without a token
+ * such as transparent or currentColor) are left out. What ADR-002 › Token policy allows without a token
  * (min/max sizes, distances above 128px) is listed apart, under `allowed`.
  */
 import fs from 'node:fs';
@@ -51,11 +51,11 @@ export function categoryFor(property: string, literal: string): string {
   return 'Other';
 }
 
-// CLAUDE.md rule 3: min/max sizes are a per-component characteristic, and distances above 128px have no token.
+// ADR-002 › Token policy: min/max sizes are a per-component characteristic, and distances above 128px have no token.
 export function allowedBy(property: string, literal: string, category: string): string | undefined {
-  if (/^(min|max)-/.test(property)) return 'min/max size (rule 3)';
+  if (/^(min|max)-/.test(property)) return 'min/max size (ADR-002 › Token policy)';
   const px = literal.match(/^(\d+(?:\.\d+)?)px$/);
-  if (px && Number(px[1]) > 128 && (category === 'Spacing' || category === 'Sizing')) return 'above 128px (rule 3)';
+  if (px && Number(px[1]) > 128 && (category === 'Spacing' || category === 'Sizing')) return 'above 128px (ADR-002 › Token policy)';
   return undefined;
 }
 

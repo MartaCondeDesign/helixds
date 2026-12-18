@@ -15,7 +15,7 @@
     "Anything other than the single most important action in the current view — a second FAB on the same screen competes with itself"
   ],
 
-  "rationale": "FAB is a single prominent floating shortcut: it reuses semantic.size.xl (48px) as its one 'm' rung per ADR-004 and is one of the few surfaces allowed a shadow because it genuinely floats (ADR-005). It must never be the only path to an action, and the speed-dial is capped at 1-3 related actions.",
+  "rationale": "FAB is a single prominent floating shortcut: it reuses semantic.size.xl (48px) as its one 'm' rung per ADR-002 › Sizes and is one of the few surfaces allowed a shadow because it genuinely floats (ADR-002 › Elevation). It must never be the only path to an action, and the speed-dial is capped at 1-3 related actions.",
 
   "governance": {
     "mayExtendLocally": [
@@ -69,7 +69,7 @@
       "mode": "fixed",
       "values": { "m": 48 },
       "unit": "px",
-      "note": "Single size only, v1 — reuses the existing semantic.size.xl token (48px), already defined but unwired to any component before this. Per ADR-004, a component with only one rung must still label it 'm'. Revealed actions (fab-action) render at 36px (primitive.size.225), a documented local exception, same category as Badge/Chip's local density model."
+      "note": "Single size only, v1 — reuses the existing semantic.size.xl token (48px), already defined but unwired to any component before this. Per ADR-002 › Sizes, a component with only one rung must still label it 'm'. Revealed actions (fab-action) render at 36px (primitive.size.225), a documented local exception, same category as Badge/Chip's local density model."
     },
     "width": {
       "default": "fixed",
@@ -88,7 +88,7 @@
     {"part": "fab-root", "label": "fill.press", "token": "--helix-fab-fill-press", "kind": "color", "state": "press"},
     {"part": "fab-root", "label": "icon", "token": "--helix-fab-icon", "kind": "color"},
     {"part": "fab-root", "label": "radius", "token": "--helix-fab-radius", "kind": "radius", "meta": "semantic.radius.full: true circle"},
-    {"part": "fab-root", "label": "shadow", "token": "--helix-fab-shadow", "kind": "shadow", "meta": "ADR-005 amendment: FAB is the first non-overlay component allowed a shadow"},
+    {"part": "fab-root", "label": "shadow", "token": "--helix-fab-shadow", "kind": "shadow", "meta": "ADR-002 › Elevation amendment: FAB is the first non-overlay component allowed a shadow"},
     {"part": "fab-root", "label": "size.m", "token": "--helix-fab-height", "kind": "space", "size": "m", "meta": "width = height (circle), single size: reuses semantic.size.xl (48px)"},
     {"part": "fab-action", "label": "size", "token": "--helix-fab-action-height", "kind": "space", "meta": "36px, local exception: revealed actions are smaller than the trigger"},
     {"part": "fab-action", "label": "fill", "token": "--helix-fab-action-fill", "kind": "color", "meta": "White: same look as an IconButton secondary variant"},

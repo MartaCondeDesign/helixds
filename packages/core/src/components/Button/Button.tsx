@@ -44,7 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       onClick,
       // Not forwarded to motion.button: Motion's HTMLMotionProps redefines these native names (style,
       // onDrag and its siblings) with incompatible signatures for its own gesture/animation system —
-      // same reason FAB (ADR-007) doesn't spread them either. Everything else in ...props still passes
+      // same reason FAB (ADR-002 › Motion) doesn't spread them either. Everything else in ...props still passes
       // through untouched (type, form, name, title, data-*, aria-*, ...).
       style: _style,
       onDrag: _onDrag,
@@ -112,7 +112,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         // While loading, a click (or Enter submitting its form) does nothing, as native disabled would.
         onClick={isLoading ? (e: React.MouseEvent<HTMLButtonElement>) => e.preventDefault() : onClick}
         // Subtle press feedback — Motion, not CSS, so it composes with the loading/disabled states via
-        // the same isDisabled check rather than fighting a :active pseudo-class. See ADR-007 /
+        // the same isDisabled check rather than fighting a :active pseudo-class. See ADR-002 › Motion /
         // .ai/maps/patterns/motion-effects.md.
         transition={{ duration: 0.1 }}
         {...(isDisabled ? {} : { whileTap: { scale: PRESS_SCALE_DEFAULT } })}

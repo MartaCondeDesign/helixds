@@ -46,7 +46,7 @@ function buildPattern(name: string) {
 type Violation = { file: string; line: number; invalid: string; canonical: string; snippet: string };
 const violations: Violation[] = [];
 
-// Motion (motion/react, ADR-007) has its own animation-target vocabulary — `scale`, `type`
+// Motion (motion/react, ADR-002 › Motion) has its own animation-target vocabulary — `scale`, `type`
 // (spring vs tween), `drag`, etc. — set inside `initial`/`animate`/`exit`/`whileTap`/
 // `whileHover`/`whileFocus`/`whileInView`/`transition` object literals. Those are Motion's own
 // keys, not Helix component props, so they can't be renamed to satisfy prop-map.md — a line that

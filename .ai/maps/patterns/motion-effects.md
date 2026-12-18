@@ -7,8 +7,8 @@ when: "Deciding whether a component should use a Motion-based animation, and how
 
 # Pattern: Motion effects
 
-Governed by [ADR-007](../../docs/ADR/ADR-007-motion-engine.md) (Motion replaced `liquid-gooey` the same
-day it was adopted, after real debugging cost). Read ADR-007's two hard rules before using any of this — this file is the
+Governed by [ADR-002 › Motion](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) (Motion replaced `liquid-gooey` the same
+day it was adopted, after real debugging cost). Read ADR-002 › Motion's two hard rules before using any of this — this file is the
 day-to-day reference, the ADR is the reasoning.
 
 ## What's available
@@ -21,7 +21,7 @@ day-to-day reference, the ADR is the reasoning.
 
 There is no gooey blob-merge equivalent — Motion animates individual elements' transform/opacity/color, it
 doesn't blend SVG silhouettes into one shape. Don't reach for Motion expecting that specific look; that was
-`liquid-gooey`'s one differentiator and it's gone with it (see ADR-007's Consequences).
+`liquid-gooey`'s one differentiator and it's gone with it (see ADR-002 › Motion's Consequences).
 
 ## Approved component ↔ effect table
 
@@ -67,7 +67,7 @@ this exception.
    `MotionConfig` you added actually degrades this specific usage, not just that the prop is present.
 3. `fill`/`background`/`color` values inside `animate`/`initial`/`exit` are `--helix-*` token references
    (`var(--helix-...)`), same rule as everywhere else in Helix — Motion can animate CSS custom properties
-   directly, no resolution hack needed (that hack was `liquid-gooey`-specific and is gone, see ADR-007).
+   directly, no resolution hack needed (that hack was `liquid-gooey`-specific and is gone, see ADR-002 › Motion).
 4. Expect `verify:props` to flag Motion's own object keys that collide with `prop-map.md` names by
    coincidence — `type: 'spring'` (Transition), `scale` (animate/initial/exit target) are confirmed false
    positives, report-only, not a Helix prop. Add a one-line comment at the call site when you hit a new one
@@ -90,8 +90,8 @@ Switch/NavItem drift happened.
 - [expand-collapse-chevron.md](expand-collapse-chevron.md) — the sibling pattern for a disclosure
   component's chevron icon (Accordion's `scaleY` flip). Plain CSS, not Motion, so it lives in its own
   file rather than this table — read it before adding a chevron to any new expand/collapse component.
-- [ADR-007](../../docs/ADR/ADR-007-motion-engine.md) — why Motion, what replaced `liquid-gooey` and why.
-- [ADR-005](../../docs/ADR/ADR-005-elevation-policy.md) — which components may ever carry a shadow (FAB's
+- [ADR-002 › Motion](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) — why Motion, what replaced `liquid-gooey` and why.
+- [ADR-002 › Elevation](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md) — which components may ever carry a shadow (FAB's
   `box-shadow` is now plain CSS, no special resolution needed).
 - `packages/core/src/lib/resolveTokenPx.ts` — shared `getComputedStyle`-based numeric token resolver, used
   by FAB's speed-dial offsets and Switch's thumb position (Motion's `animate.x`/`animate.y` are plain

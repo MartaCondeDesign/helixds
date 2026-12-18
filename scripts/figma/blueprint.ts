@@ -276,7 +276,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       bind[figmaProp] = { value, token: chain[0] ?? null, figma: figmaTarget(chain, 'variable') };
       if (figmaProp === 'width') sizing.h = 'FIXED';
       if (figmaProp === 'height') sizing.v = 'FIXED';
-      // a hand-typed number is allowed for sizes (min/max/width, CLAUDE.md rule 3) — never for padding, gap or radius
+      // a hand-typed number is allowed for sizes (min/max/width, ADR-002 › Token policy) — never for padding, gap or radius
       if (!v && !['width', 'height', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token${Number.isFinite(pct) ? ` (code: ${raw})` : ''}`);
     }
   }

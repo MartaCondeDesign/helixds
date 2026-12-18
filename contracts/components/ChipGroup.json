@@ -80,7 +80,7 @@
         "m": 32
       },
       "unit": "px",
-      "note": "Inherited unchanged from Chip's own size scale (Chip's local density model, not the ADR-004 control ladder)."
+      "note": "Inherited unchanged from Chip's own size scale (Chip's local density model, not the ADR-002 › Sizes control ladder)."
     },
     "width": {
       "default": "fill",

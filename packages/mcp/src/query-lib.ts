@@ -88,7 +88,7 @@ function dependenciesOf(entry: ManifestEntry) {
     usedInPages: entry.dependents.compositions.map(c => c.title),
     impact,
     note: impact.length
-      ? `Changing ${entry.name} can change how these ${impact.length} components render — check them too; a stable one drops to beta until it is re-verified (ADR-018).`
+      ? `Changing ${entry.name} can change how these ${impact.length} components render — check them too; a stable one drops to beta until it is re-verified (ADR-005 › Status).`
       : `No other Helix component renders ${entry.name}: a change to it stays inside it.`,
   };
 }

@@ -4,7 +4,7 @@
  * INSTANCE_SWAP properties, the Propstar table and the doc card. One call instead of the 20 to 150 a build took (AI Speed:
  * ~43 s of agent time per Figma call, 2026-12-16).
  *
- * Inputs, all from code (root CLAUDE.md rule 8: Figma is reference only):
+ * Inputs, all from code (CLAUDE.md › Governance: Figma is reference only):
  *   .ai/figma-blueprint/{Name}.json   layers, auto layout, token bindings, text styles, icons, colors (pnpm figma:blueprint)
  *   .ai/maps/figma-map.json           which Figma property each prop is (pnpm docs:figma-map, the conversion standard)
  *   .ai/storybook-prop-order.json     the property order (pnpm figma:story-order)

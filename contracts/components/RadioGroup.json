@@ -14,7 +14,7 @@
     "Multiple simultaneous selections — use a Checkbox group instead"
   ],
 
-  "rationale": "RadioGroup uses native fieldset/legend and radio inputs so arrow-key selection and the group label are handled by the browser. Like Checkbox it has one fixed 16px control outside the ADR-004 field scale, and it is for small visible sets — larger ones belong in Select.",
+  "rationale": "RadioGroup uses native fieldset/legend and radio inputs so arrow-key selection and the group label are handled by the browser. Like Checkbox it has one fixed 16px control outside the ADR-002 › Sizes field scale, and it is for small visible sets — larger ones belong in Select.",
 
   "governance": {
     "mayExtendLocally": [
@@ -73,7 +73,7 @@
       "mode": "fixed",
       "values": { "default": 16 },
       "unit": "px",
-      "note": "No size prop exists — each radio control is one fixed size (16px), matching Checkbox. Does not follow the ADR-004 field scale."
+      "note": "No size prop exists — each radio control is one fixed size (16px), matching Checkbox. Does not follow the ADR-002 › Sizes field scale."
     },
     "width": {
       "default": "hug"

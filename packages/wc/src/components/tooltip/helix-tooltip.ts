@@ -8,7 +8,7 @@ let idCounter = 0;
 
 /**
  * `<helix-tooltip>` — pilot Web Components equivalent of `@helixds/react`'s `Tooltip` (the Tooltip contract,
- * ported per ADR-015). The hardest of the four piloted components: no native HTML equivalent, and a
+ * ported per ADR-001 › Web Components). The hardest of the four piloted components: no native HTML equivalent, and a
  * real Shadow DOM accessibility problem to solve, not just a styling port.
  *
  * **Why the content node lives in light DOM, not inside the shadow root:** `aria-describedby` is an ID

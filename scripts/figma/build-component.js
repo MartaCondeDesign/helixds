@@ -4,7 +4,7 @@
  * propstar.js's drawing code and doc-card.js, each in its own scope. Never paste it by hand: re-run the command.
  *
  * What it does, in this order (the phases of .ai/skills/components-to-figma.md, with every rule the audit checks built in):
- *   page      the component's page at its alphabetical place (rule 11), and its doc frame — refuses if a set named like
+ *   page      the component's page at its alphabetical place (ADR-004 › Alphabetical order), and its doc frame — refuses if a set named like
  *             the component is already there (a rebuild breaks the instances other components hold: do that on purpose)
  *   variants  one COMPONENT per variant, its layers named like the data-helix-part, each with its auto layout; every
  *             padding / gap / radius / border width / fixed size bound to the variable code's token resolves to; every

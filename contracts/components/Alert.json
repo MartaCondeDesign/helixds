@@ -12,7 +12,7 @@
     "Validation errors on a single form field — show them inline on the field (Input, Textarea…)",
     "The status of one record in a list or table — use Badge"
   ],
-  "rationale": "Alert is the persistent, in-flow sibling of Toast: it is rendered where the consumer places it and stays until the condition goes away or the user dismisses it, so it can be read and referred back to. It wraps a native <div>; there is no native alert element, and no primitive is needed because it has no popup, focus trap or positioning — only its close and action buttons are interactive, and those are the existing IconButton and Button. Unlike Toast (color only on the icon, on the page fill), Alert tints its whole surface per variant, Badge's convention, so it reads as a message and not as content or a floating notification. On a tinted fill, the icon takes its variant's text-* tone, not icon-* (root CLAUDE.md rule 10's exception): icon-* is tuned for the plain page and drops to about 2:1 on the dark-mode tints. Title and description both use text.neutral, because text.neutral-light falls to about 3:1 on the dark tints; the title is set apart by weight. The icon is fixed per variant (Toast's Filled shapes), not caller-supplied, so every danger alert looks the same. danger and warning use role=\"alert\" (announced at once); neutral, info and success use role=\"status\" (announced politely), since only a problem should interrupt a screen reader.",
+  "rationale": "Alert is the persistent, in-flow sibling of Toast: it is rendered where the consumer places it and stays until the condition goes away or the user dismisses it, so it can be read and referred back to. It wraps a native <div>; there is no native alert element, and no primitive is needed because it has no popup, focus trap or positioning — only its close and action buttons are interactive, and those are the existing IconButton and Button. Unlike Toast (color only on the icon, on the page fill), Alert tints its whole surface per variant, Badge's convention, so it reads as a message and not as content or a floating notification. On a tinted fill, the icon takes its variant's text-* tone, not icon-* (ADR-002 › Token policy exception): icon-* is tuned for the plain page and drops to about 2:1 on the dark-mode tints. Title and description both use text.neutral, because text.neutral-light falls to about 3:1 on the dark tints; the title is set apart by weight. The icon is fixed per variant (Toast's Filled shapes), not caller-supplied, so every danger alert looks the same. danger and warning use role=\"alert\" (announced at once); neutral, info and success use role=\"status\" (announced politely), since only a problem should interrupt a screen reader.",
   "governance": {
     "mayExtendLocally": [
       "Write the label, description and action text, and pick the documented variant",
@@ -116,7 +116,7 @@
   "sizing": {
     "height": {
       "mode": "content-driven",
-      "note": "Grows with the label, description and action; not on the control scale (ADR-004) — Alert is a message, not a control."
+      "note": "Grows with the label, description and action; not on the control scale (ADR-002 › Sizes) — Alert is a message, not a control."
     },
     "width": {
       "default": "fill",

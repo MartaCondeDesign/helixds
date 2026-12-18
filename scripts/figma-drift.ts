@@ -1,5 +1,5 @@
 /**
- * Figma drift — is a component that's in Figma still aligned with its code? (ADR-018, criterion 9)
+ * Figma drift — is a component that's in Figma still aligned with its code? (ADR-005 › Status, criterion 9)
  *
  * contracts/figma-sync.json records WHEN each component was last synced to Figma (`syncedCommit`, or the
  * older `lastChecked` date). This compares everything visual about the component at that point against the
@@ -144,7 +144,7 @@ export function figmaCheck(name: string, contractPath: string, figmaEntry: any |
     if (!ca?.pass) return { state: 'drift', details: ['Not audited in the Figma Community file — run scripts/figma/audit-component.js there (figmaCommunityFileKey) and record it as auditCommunity in figma-sync.json (components-to-figma.md, Phase 8)'] };
     if (ca.commit !== audit.commit) return { state: 'drift', details: [`Community-file audit is for ${String(ca.commit).slice(0, 7)}, not ${String(audit.commit).slice(0, 7)} — re-run it there`] };
   }
-  // Exact property parity (root CLAUDE.md rule 16): every code prop has its Figma property with the same name and
+  // Exact property parity (ADR-004 › Figma properties = code props): every code prop has its Figma property with the same name and
   // kind — read from .ai/maps/figma-map.md (pnpm docs:figma-map, Figma side from .ai/figma-props.json).
   const map = readNow('.ai/maps/figma-map.md') ?? '';
   const section = map.split(/^### /m).find(sec => sec.startsWith(`${name} (`)) ?? '';

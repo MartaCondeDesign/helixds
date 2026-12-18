@@ -66,7 +66,7 @@
       "mode": "fixed",
       "values": { "default": 16 },
       "unit": "px",
-      "note": "No size prop exists — each checkbox control is one fixed size (16px), inherited unchanged from Checkbox. Does not follow the ADR-004 field scale."
+      "note": "No size prop exists — each checkbox control is one fixed size (16px), inherited unchanged from Checkbox. Does not follow the ADR-002 › Sizes field scale."
     },
     "width": {
       "default": "hug"

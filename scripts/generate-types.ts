@@ -78,7 +78,7 @@ const rootAnatomy = (contract.anatomy ?? []).find(a => a.element !== 'slot');
 const nativeTag = rootAnatomy?.element && NATIVE_ELEMENT_MAP[rootAnatomy.element] ? rootAnatomy.element : null;
 const native = nativeTag ? NATIVE_ELEMENT_MAP[nativeTag]! : null;
 
-// The action handler is React's own onClick (ADR-022), so the native attributes are extended as they are.
+// The action handler is React's own onClick (ADR-004 › Naming), so the native attributes are extended as they are.
 const extendsClause = native ? `extends React.${native.attrs}<${native.el}>` : null;
 
 // ── Build type aliases + interface fields ───────────────────────────────────

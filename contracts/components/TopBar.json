@@ -14,7 +14,7 @@
     "Scrollable content — TopBar is fixed chrome, never part of the scrolling main area"
   ],
 
-  "rationale": "TopBar is fixed chrome at 56px — past the ADR-004 control scale's 48px top rung, so it aliases the next primitive rung and is documented in component-token-exceptions.md. It hosts search, global actions and the current user, never the page title or the primary navigation.",
+  "rationale": "TopBar is fixed chrome at 56px — past the ADR-002 › Sizes control scale's 48px top rung, so it aliases the next primitive rung and is documented in component-token-exceptions.md. It hosts search, global actions and the current user, never the page title or the primary navigation.",
 
   "governance": {
     "mayExtendLocally": [
@@ -51,7 +51,7 @@
       "mode": "fixed",
       "values": { "default": 56 },
       "unit": "px",
-      "note": "Past ADR-004's Control scale top rung (xl=48px) — aliases the next primitive rung up (primitive.size.350), documented in component-token-exceptions.md."
+      "note": "Past ADR-002 › Sizes's Control scale top rung (xl=48px) — aliases the next primitive rung up (primitive.size.350), documented in component-token-exceptions.md."
     }
   },
 

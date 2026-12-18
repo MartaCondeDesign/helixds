@@ -10,7 +10,7 @@ const meta: Meta<typeof Spinner> = {
   component:  Spinner,
   tags:      ['autodocs'],
   parameters: createComponentDocsParameters(SpinnerDoc),
-  // Figma variant first (size), then the rest: the same order as the Figma properties (rule 6a)
+  // Figma variant first (size), then the rest: the same order as the Figma properties (ADR-004 › One prop order)
   args: { size: 16, label: undefined },
   argTypes: {
     size:  { control: 'select', options: [...SIZES] },
@@ -56,6 +56,6 @@ export const Sizes: Story = {
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Icon\'s size scale. The line width follows the icon stroke rule (ADR-014), so it grows steadily with the size.' } },
+    docs: { description: { story: 'Icon\'s size scale. The line width follows the icon stroke rule (ADR-002 › Icons), so it grows steadily with the size.' } },
   },
 };

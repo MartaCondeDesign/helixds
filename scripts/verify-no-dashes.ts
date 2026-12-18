@@ -1,7 +1,7 @@
 /**
  * verify:no-dashes — no em dash (—) or en dash (–) as a separator in any text Storybook shows (owner's rule
  * 2026-12-16). Checks every string, template and JSX text in the stories, the component .doc.ts files and the
- * JSDoc of the .types.ts files (the props table). Hyphens in names stay (ADR-018, pre-commit); a lone "—" as an
+ * JSDoc of the .types.ts files (the props table). Hyphens in names stay (ADR-005 › Status, pre-commit); a lone "—" as an
  * empty cell ("no value") is allowed. Also reads quality/agent-timeline.html, the page `pnpm eval:speed` generates for
  * Metrics/AI/Speed › Timeline. Code comments aren't shown, so they aren't checked.
  *

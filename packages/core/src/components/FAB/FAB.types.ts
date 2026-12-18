@@ -24,9 +24,9 @@ export interface FABProps {
   disabled?: boolean;
   /** Additional className for the root wrapper. */
   className?: string;
-  /** Trigger press handler: React's own `onClick` (ADR-022). `onPress` is an anti-synonym.
+  /** Trigger press handler: React's own `onClick` (ADR-004 › Naming). `onPress` is an anti-synonym.
    *  No other native <button> passthrough is supported: Motion's HTMLMotionProps redefines several native
    *  event names (style, onDrag, onAnimationStart, ...) for its own gesture/animation system, so FAB's
-   *  root no longer extends ButtonHTMLAttributes wholesale (it did before the Motion migration, ADR-007). */
+   *  root no longer extends ButtonHTMLAttributes wholesale (it did before the Motion migration, ADR-002 › Motion). */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }

@@ -42,7 +42,7 @@ const meta: Meta<typeof Chip> = {
     onDismiss: {
       control: false,
       table: { category: 'Events' },
-      description: 'Fires after a Motion fade+scale exit finishes, not on click itself (ADR-007): the chip stays visible until the exit animation completes, then this callback runs, so removing it from a list lands exactly as it goes invisible. See .ai/maps/patterns/motion-effects.md.',
+      description: 'Fires after a Motion fade+scale exit finishes, not on click itself (ADR-002 › Motion): the chip stays visible until the exit animation completes, then this callback runs, so removing it from a list lands exactly as it goes invisible. See .ai/maps/patterns/motion-effects.md.',
     },
     icon: {
       control: 'select',
@@ -123,7 +123,7 @@ export const Sizes: Story = {
 };
 
 // Hidden from the sidebar and Docs (!dev, !autodocs) but still run by the test-runner — it's the
-// keyboard play test ADR-018's "Keyboard" criterion reads.
+// keyboard play test ADR-005 › Status's "Keyboard" criterion reads.
 export const KeyboardActivation: Story = {
   tags: ['!dev', '!autodocs'],
   args: { label: 'Filter', onClick: fn() },

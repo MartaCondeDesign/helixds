@@ -2,16 +2,16 @@
 /**
  * PreToolUse hook (Claude Code and Cursor: .claude/settings.json · Codex: .codex/hooks.json · Gemini CLI:
  * .gemini/settings.json BeforeTool — scripts/hook-io.mjs translates each agent's payload and answer): the files that define
- * what Helix IS stop the agent and ask the design-system owner before they change. CLAUDE.md rule 13 says
+ * what Helix IS stop the agent and ask the design-system owner before they change. CLAUDE.md › Governance says
  * the token is the owner's choice and a new token is never created without asking — this makes that a
  * gate instead of a sentence. Claude Code shows the owner the reason below and the change only goes ahead
  * if they approve it (permissionDecision "ask"); a denial goes back to the agent as the answer.
  *
  * Gated files:
  *   packages/tokens/src/tokens.json, tokens.dark.json, helix.resolver.json
- *                                     every token and theme — rule 13: the owner picks it, the agent proposes 2–3
- *   contracts/components/*.json       what each component IS — rule 7: the contract wins over everything
- *   .ai/maps/prop-map.md              the canonical prop vocabulary — rule 5: every prop name follows it
+ *                                     every token and theme — CLAUDE.md › Governance: the owner picks it, the agent proposes 2–3
+ *   contracts/components/*.json       what each component IS — CLAUDE.md › Governance: the contract wins over everything
+ *   .ai/maps/prop-map.md              the canonical prop vocabulary — ADR-004 › Prop vocabulary: every prop name follows it
  *   node_modules/@helixds/**, patches/@helixds*
  *                                     in an app (installed by `pnpm setup:ai`): Helix itself, patched in place —
  *                                     a local fork of the design system, which every contract's governance says
@@ -32,22 +32,22 @@ const GATED = [
   {
     match: p => /(^|\/)packages\/tokens\/src\/(tokens(\.[\w-]+)?\.json|[\w-]+\.resolver\.json)$/.test(p),
     what: 'packages/tokens/src/tokens.json (or tokens.dark.json / helix.resolver.json — the themes)',
-    why: 'Tokens are the design-system owner\'s choice (CLAUDE.md rule 13): the agent proposes 2–3 existing tokens with what each does and which it recommends, and never creates or edits one without the owner\'s approval.',
+    why: 'Tokens are the design-system owner\'s choice (CLAUDE.md › Governance): the agent proposes 2–3 existing tokens with what each does and which it recommends, and never creates or edits one without the owner\'s approval.',
   },
   {
     match: p => /(^|\/)contracts\/components\/[^/]+\.json$/.test(p),
     what: 'contracts/components/<Name>.json',
-    why: 'A contract defines what the component IS (CLAUDE.md rules 6–7): its props, accessibility and governance. Changing one changes the component for every app and agent that reads it.',
+    why: 'A contract defines what the component IS (ADR-001 and CLAUDE.md › Governance): its props, accessibility and governance. Changing one changes the component for every app and agent that reads it.',
   },
   {
     match: p => /(^|\/)\.ai\/maps\/prop-map\.md$/.test(p),
     what: '.ai/maps/prop-map.md',
-    why: 'The prop map is the canonical prop vocabulary (CLAUDE.md rule 5): every contract, the linter and the evals follow it.',
+    why: 'The prop map is the canonical prop vocabulary (ADR-004 › Prop vocabulary): every contract, the linter and the evals follow it.',
   },
   {
     match: p => /(^|\/)contracts\/figma-conversion\.json$/.test(p),
     what: 'contracts/figma-conversion.json',
-    why: 'The code → Figma conversion standard (CLAUDE.md rule 16): every component\'s Figma properties follow it, so a change converts every component differently.',
+    why: 'The code → Figma conversion standard (ADR-004 › Figma properties = code props): every component\'s Figma properties follow it, so a change converts every component differently.',
   },
   {
     match: p => /(^|\/)(?:node_modules\/@helixds\/|patches\/@helixds)/.test(p),

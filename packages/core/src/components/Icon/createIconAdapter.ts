@@ -15,7 +15,7 @@ export interface IconAdapterConfig {
  * Wraps a foreign icon component (Lucide, Heroicons, a custom SVG component, ...) so it satisfies
  * `HelixIconComponent` and can be passed to Helix's `icon`/`iconEnd` props. Only needed when the
  * icon set's prop names differ from Tabler's (`size`/`stroke`/`color`) — a set that already
- * matches that shape needs no adapter. See ADR-014.
+ * matches that shape needs no adapter. See ADR-002 › Icons.
  *
  * @example
  * import { Search } from 'lucide-react';

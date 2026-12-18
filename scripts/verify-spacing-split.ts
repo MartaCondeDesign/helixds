@@ -1,5 +1,5 @@
 /**
- * pnpm verify:spacing-split — ADR-002 "Off-scale distances": an off-scale distance (6px, 10px…) is never one box's padding or gap.
+ * pnpm verify:spacing-split — ADR-002 › Token architecture "Off-scale distances": an off-scale distance (6px, 10px…) is never one box's padding or gap.
  * It is split into scale tokens across nested boxes (Badge: 4px on the root + 2px on badge-content; Chip's
  * dismiss: 4px on the button + 2px on chip-dismiss-icon), so Figma binds each part to one spacing variable.
  *
@@ -47,7 +47,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const key = (f: { part: string; property: string }) => `${f.part} ${f.property.replace(/-.*/, '')}`;
   const bad = found.filter(f => !KNOWN[key(f)]);
   const fixed = Object.keys(KNOWN).filter(k => !found.some(f => key(f) === k));
-  for (const f of bad) console.error(`❌ ${CSS}:${f.line} ${f.part} ${f.property}: ${f.value}\n   an off-scale distance summed in one box: split it across nested boxes, one spacing token each (ADR-002 "Off-scale distances"; Badge and Chip's dismiss do it)`);
+  for (const f of bad) console.error(`❌ ${CSS}:${f.line} ${f.part} ${f.property}: ${f.value}\n   an off-scale distance summed in one box: split it across nested boxes, one spacing token each (ADR-002 › Token architecture "Off-scale distances"; Badge and Chip's dismiss do it)`);
   for (const k of fixed) console.error(`❌ verify:spacing-split: "${k}" no longer sums spacing tokens: take it off KNOWN in scripts/verify-spacing-split.ts`);
   if (bad.length || fixed.length) process.exit(1);
   console.log(`✅ verify:spacing-split: no padding or gap sums spacing tokens in one box (${Object.keys(KNOWN).length} known, with its reason)`);

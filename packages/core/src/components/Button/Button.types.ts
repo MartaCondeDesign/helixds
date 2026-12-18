@@ -17,7 +17,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   iconEnd?: HelixIconComponent;
   /** Expand to 100% of container width. */
   fullWidth?: boolean;
-  /** Primary action handler: React's own `onClick` (ADR-022: names follow what agents expect). `onPress` is an anti-synonym. */
+  /** Primary action handler: React's own `onClick` (ADR-004 › Naming: names follow what agents expect). `onPress` is an anti-synonym. */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   /** The button's text. Button has no `label` prop: its text is children; icon-only actions use IconButton. */
   children?: React.ReactNode;

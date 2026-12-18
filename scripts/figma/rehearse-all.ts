@@ -8,7 +8,7 @@
  *   ⚠ gaps        the builder runs but leaves gaps or audit findings: fix the builder or the spec BEFORE the build
  *   ✗ fails       the script throws on the fake Figma
  *   · no blueprint / no spec   the first step is missing (pnpm figma:blueprint, or a spec in expected-styles.ts)
- * Layout components aren't built in Figma (root CLAUDE.md rule 11b), so they're left out.
+ * Layout components aren't built in Figma (ADR-004 › Layout and Pages are not built in Figma), so they're left out.
  *
  * Why (owner 2026-12-18): Combobox's rebuild spent 11 of its 19 minutes teaching the builder a bordered field and an open
  * Menu, in the middle of the build. Rehearsing every component up front shows that work before a build starts.
@@ -40,7 +40,7 @@ const has = (p: string) => fs.existsSync(path.join(root, p));
 const ICON: Record<Status, string> = { ready: '✓', gaps: '⚠', fails: '✗', 'no-blueprint': '·', 'no-spec': '·' };
 const LABEL: Record<Status, string> = { ready: 'ready', gaps: 'gaps', fails: 'fails', 'no-blueprint': 'no blueprint', 'no-spec': 'no spec' };
 
-/** The core components, A→Z (Layout isn't built in Figma, rule 11b). */
+/** The core components, A→Z (Layout isn't built in Figma, ADR-004). */
 export function components(): string[] {
   const m = JSON.parse(fs.readFileSync(path.join(root, 'contracts/manifest.json'), 'utf8'));
   return m.components.filter((c: any) => c.category === 'core').map((c: any) => c.name as string)

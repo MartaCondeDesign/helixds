@@ -82,7 +82,7 @@ export function Switch({
           disabled={disabled}
           onClick={handleToggle}
         >
-          {/* Motion spring — see ADR-007. Motion does NOT respect prefers-reduced-motion on its own
+          {/* Motion spring — see ADR-002 › Motion. Motion does NOT respect prefers-reduced-motion on its own
               (verified against motion.dev's own accessibility docs). MotionConfig is scoped locally to
               this component rather than relying on the consuming app to wrap its root in one — a shared
               component can't assume that setup exists. */}

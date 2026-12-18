@@ -20,7 +20,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       className,
       disabled,
       onClick,
-      // Not forwarded to motion.button — same reason as Button (ADR-007): Motion's HTMLMotionProps
+      // Not forwarded to motion.button — same reason as Button (ADR-002 › Motion): Motion's HTMLMotionProps
       // redefines these native names for its own gesture/animation system.
       style: _style,
       onDrag: _onDrag,
