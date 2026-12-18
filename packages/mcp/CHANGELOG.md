@@ -1,5 +1,14 @@
 # @helixds/mcp
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [[`9d941c7`](https://github.com/MartaCondeDesign/helixds/commit/9d941c7f29f229536dd0829cfbd5039907825d04), [`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadfddd360c5af8adb19726c28c4d808b331e), [`cbaf7d6`](https://github.com/MartaCondeDesign/helixds/commit/cbaf7d61b7ecf5e46bf0a1820d26da08fe8c7d7e), [`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59d7b6ee39d222856279f567e6107cf5767)]:
+  - @helixds/react@0.3.0
+  - @helixds/tokens@0.3.0
+  - @helixds/eslint-plugin@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes
