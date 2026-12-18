@@ -1,5 +1,11 @@
 # @helixds/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- [#69](https://github.com/MartaCondeDesign/helixds/pull/69) [`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadfddd360c5af8adb19726c28c4d808b331e) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - New components: `Calendar`, `DatePicker` and `DateRangePicker`, with the `component.calendar.*` tokens.
+
 ## 0.2.1
 
 ## 0.2.0
