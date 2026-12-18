@@ -21,6 +21,8 @@
     "verify:contract-tokens": "tsx scripts/verify-contract-tokens.ts",
     "docs:missing-tokens": "tsx scripts/docs-missing-tokens.ts",
     "verify:field-sizes": "tsx scripts/verify-field-sizes.ts",
+    "verify:spacing-split": "tsx scripts/verify-spacing-split.ts",
+    "test:spacing-split": "tsx --test scripts/verify-spacing-split.test.ts",
     "verify:no-dashes": "tsx scripts/verify-no-dashes.ts",
     "verify:a11y-contracts": "tsx scripts/verify-a11y-contracts.ts",
     "a11y": "tsx scripts/a11y.ts",

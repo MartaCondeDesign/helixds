@@ -177,24 +177,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -210,14 +243,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -439,24 +472,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -472,14 +538,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -701,24 +767,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -734,14 +833,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -963,24 +1062,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -996,14 +1128,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -1225,24 +1357,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -1258,14 +1423,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -1487,24 +1652,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -1520,14 +1718,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -1749,24 +1947,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -1782,14 +2013,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -2011,24 +2242,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -2044,14 +2308,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -2273,24 +2537,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -2306,14 +2603,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -2535,24 +2832,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -2568,14 +2898,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -2797,24 +3127,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -2830,14 +3193,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -3059,24 +3422,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -3092,14 +3488,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -3321,24 +3717,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -3354,14 +3783,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -3583,24 +4012,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -3616,14 +4078,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -3845,24 +4307,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -3878,14 +4373,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -4107,24 +4602,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -4140,14 +4668,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -4369,24 +4897,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -4402,14 +4963,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -4631,24 +5192,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -4664,14 +5258,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -4893,24 +5487,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.neutral-light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral-light"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -4926,14 +5553,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -5155,24 +5782,57 @@
           },
           "children": [
             {
-              "layer": "icon-root 3",
-              "kind": "icon",
+              "layer": "chip-dismiss-icon",
+              "kind": "frame",
               "id": "8",
               "size": {
-                "w": 12,
+                "w": 16,
                 "h": 12
               },
-              "children": [],
-              "icon": {
-                "name": "IconX",
-                "size": 12
+              "children": [
+                {
+                  "layer": "icon-root 3",
+                  "kind": "icon",
+                  "id": "9",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconX",
+                    "size": 12
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
               },
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
               },
-              "vars": {
-                "text": "semantic.color.text.disabled"
+              "bind": {
+                "paddingRight": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                },
+                "paddingLeft": {
+                  "value": 2,
+                  "token": "semantic.spacing.3xs",
+                  "figma": "semantic.spacing.3xs"
+                }
               }
             }
           ],
@@ -5188,14 +5848,14 @@
           },
           "bind": {
             "paddingRight": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
-              "value": 6,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "height": {
               "value": 24,
@@ -5273,6 +5933,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5295,6 +5956,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5319,6 +5981,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5341,6 +6004,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5365,6 +6029,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5387,6 +6052,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5412,6 +6078,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5435,6 +6102,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5459,6 +6127,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5481,6 +6150,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5505,6 +6175,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5527,6 +6198,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5551,6 +6223,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5573,6 +6246,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5597,6 +6271,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5619,6 +6294,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5644,6 +6320,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5667,6 +6344,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5691,6 +6369,7 @@
           "text": "#0f172a"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5713,6 +6392,7 @@
           "text": "#f1f5f9"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5737,6 +6417,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5759,6 +6440,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5788,6 +6470,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5810,6 +6493,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5839,6 +6523,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5861,6 +6546,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5886,6 +6572,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5909,6 +6596,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5933,6 +6621,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -5955,6 +6644,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -5979,6 +6669,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6001,6 +6692,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6030,6 +6722,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6052,6 +6745,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6081,6 +6775,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6103,6 +6798,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6128,6 +6824,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6151,6 +6848,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6175,6 +6873,7 @@
           "text": "#0369a1"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6197,6 +6896,7 @@
           "text": "#7dd3fc"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6221,6 +6921,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6243,6 +6944,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6272,6 +6974,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6294,6 +6997,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6323,6 +7027,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6345,6 +7050,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6370,6 +7076,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6393,6 +7100,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6417,6 +7125,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6439,6 +7148,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6463,6 +7173,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6485,6 +7196,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6514,6 +7226,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6536,6 +7249,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6565,6 +7279,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6587,6 +7302,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6612,6 +7328,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6635,6 +7352,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6659,6 +7377,7 @@
           "text": "#15803d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6681,6 +7400,7 @@
           "text": "#86efac"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6705,6 +7425,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6727,6 +7448,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6756,6 +7478,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6778,6 +7501,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6807,6 +7531,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6829,6 +7554,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6854,6 +7580,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6877,6 +7604,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6901,6 +7629,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6923,6 +7652,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6947,6 +7677,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -6969,6 +7700,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -6998,6 +7730,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7020,6 +7753,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7049,6 +7783,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7071,6 +7806,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7096,6 +7832,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7119,6 +7856,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7143,6 +7881,7 @@
           "text": "#b45309"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7165,6 +7904,7 @@
           "text": "#fcd34d"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7189,6 +7929,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7211,6 +7952,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7240,6 +7982,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7262,6 +8005,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7291,6 +8035,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7313,6 +8058,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7338,6 +8084,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7361,6 +8108,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7385,6 +8133,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7407,6 +8156,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7431,6 +8181,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7453,6 +8204,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7482,6 +8234,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7504,6 +8257,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7533,6 +8287,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7555,6 +8310,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7580,6 +8336,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
@@ -7603,6 +8360,7 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7627,6 +8385,7 @@
           "text": "#b91c1c"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#94a3b8"
         }
@@ -7649,14 +8408,12 @@
           "text": "#fecdd3"
         },
         "chip-dismiss": {},
+        "chip-dismiss-icon": {},
         "icon-root 3": {
           "text": "#475569"
         }
       }
     }
   },
-  "warnings": [
-    "chip-dismiss paddingRight = 6px comes from no --helix-* token (20 variants)",
-    "chip-dismiss paddingLeft = 6px comes from no --helix-* token (20 variants)"
-  ]
+  "warnings": []
 }

@@ -129,14 +129,11 @@
     },
     {
       "name": "Chip",
-      "status": "gaps",
+      "status": "ready",
       "variants": 50,
       "calls": 2,
       "gaps": [],
-      "findings": [
-        "spacing: chip-dismiss: paddingLeft = 6 is a literal — bind a spacing variable (50 variants, e.g. variant=neutral, size=s, disabled=false, state=default)",
-        "spacing: chip-dismiss: paddingRight = 6 is a literal — bind a spacing variable (50 variants, e.g. variant=neutral, size=s, disabled=false, state=default)"
-      ]
+      "findings": []
     },
     {
       "name": "ChipGroup",

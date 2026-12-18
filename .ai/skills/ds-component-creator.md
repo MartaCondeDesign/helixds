@@ -210,3 +210,6 @@ A complete, contract-backed component with:
 - [ ] Dark mode renders correctly (check in Storybook with theme toggle)
 - [ ] `pnpm figma:rehearse --blueprint --only {Name}` says ✓ ready (its Default story draws every Figma variant)
 - [ ] No hardcoded hex/px/rem in component CSS
+- [ ] An off-scale distance (6px, 10px…) is split across nested boxes, one spacing token each (Badge: 4px root +
+      2px `badge-content`; Chip's dismiss: 4px button + 2px `chip-dismiss-icon`), never `calc(2xs + 3xs)` in one box;
+      the same nested auto layouts in Figma. `pnpm verify:spacing-split` passes
