@@ -130,8 +130,10 @@ if (ringsKnown) for (const variant of VARIANTS) {
   } else if (Object.keys(want).length && drawn.length) issues.ring.push(`${variant.name}: a focus ring in Figma where code shows none`);
 }
 // 10c inside — an absolute layer (a field's chevron) sits inside its parent at every width: fullWidth moves the parent's
-// edge, so a layer placed at code's x for 320px falls outside a 600px field unless it's anchored to its side
-for (const variant of VARIANTS) for (const n of variant.findAll(n => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer')) {
+// edge, so a layer placed at code's x for 320px falls outside a 600px field unless it's anchored to its side.
+// A floating surface (it casts a shadow, ADR-005: an open Menu under its field) hangs outside on purpose: skipped
+const floats = n => 'effects' in n && n.effects.some(e => e.type === 'DROP_SHADOW' && e.visible !== false && e.radius > 0);
+for (const variant of VARIANTS) for (const n of variant.findAll(n => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer' && !floats(n))) {
   const p = n.parent;
   if (!p || !('width' in p)) continue;
   if (n.x < -0.5 || n.y < -0.5 || n.x + n.width > p.width + 0.5 || n.y + n.height > p.height + 0.5) issues.layout.push(`${where(variant, n)}: outside its parent ${p.name} (x ${Math.round(n.x)}, width ${Math.round(n.width)} in ${Math.round(p.width)}) — anchor it to its side (constraints)`);
