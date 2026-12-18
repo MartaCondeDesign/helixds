@@ -10,14 +10,14 @@
     h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: #666; }
     .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 
-    /* Live token-override demo (ADR-015 verification) — redefines a token on this one wrapper's
+    /* Live token-override demo (ADR-001 › Web Components verification) — redefines a token on this one wrapper's
        :root-scoped custom property to prove --helix-* inherits through Shadow DOM unchanged. */
     .override-demo { --helix-button-fill-primary-default: #7c3aed; --helix-button-fill-primary-hover: #6d28d9; }
   </style>
 </head>
 <body>
   <h1>@helixds/wc pilot sandbox</h1>
-  <p>Four piloted custom elements (ADR-015) — <code>helix-icon</code>, <code>helix-badge</code>, <code>helix-button</code>, <code>helix-tooltip</code>. No React, no build-time framework in this page at all.</p>
+  <p>Four piloted custom elements (ADR-001 › Web Components) — <code>helix-icon</code>, <code>helix-badge</code>, <code>helix-button</code>, <code>helix-tooltip</code>. No React, no build-time framework in this page at all.</p>
 
   <section>
     <h2>Icon — any inline SVG, any icon set</h2>
@@ -72,7 +72,7 @@
         <helix-button variant="secondary" size="m">Near top edge</helix-button>
       </helix-tooltip>
     </div>
-    <p style="font-size: 13px; color: #666;">Check the browser Accessibility tree on the first trigger button — it should carry <code>aria-describedby</code> pointing at a real element id, both in light DOM (see ADR-015's "why the content node lives in light DOM" note).</p>
+    <p style="font-size: 13px; color: #666;">Check the browser Accessibility tree on the first trigger button — it should carry <code>aria-describedby</code> pointing at a real element id, both in light DOM (see ADR-001 › Web Components's "why the content node lives in light DOM" note).</p>
   </section>
 
   <script type="module" src="/src/main.ts"></script>

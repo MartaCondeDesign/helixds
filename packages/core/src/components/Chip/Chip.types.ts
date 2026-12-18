@@ -17,7 +17,7 @@ export interface ChipProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonEle
   icon?: HelixIconComponent;
   /** Trailing icon. Same fixed size as `icon`. */
   iconEnd?: HelixIconComponent;
-  /** Primary press handler: React's own `onClick` (ADR-022). */
+  /** Primary press handler: React's own `onClick` (ADR-004 › Naming). */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   /** Shows a close button for removing the chip. */
   dismissible?: boolean;

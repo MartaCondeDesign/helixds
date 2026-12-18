@@ -14,7 +14,7 @@
     "Page-level layout structure — use AppShell for the page shell; Card is a content container, not a layout primitive"
   ],
 
-  "rationale": "Card is a flat content container: per ADR-005 it never uses shadow, because a shadow reads as 'this floats' and Card sits inline in the page. Its width is decided by the consumer's layout, and it groups content without implying a landmark, so it composes into dashboards and settings without competing with Modal or AppShell.",
+  "rationale": "Card is a flat content container: per ADR-002 › Elevation it never uses shadow, because a shadow reads as 'this floats' and Card sits inline in the page. Its width is decided by the consumer's layout, and it groups content without implying a landmark, so it composes into dashboards and settings without competing with Modal or AppShell.",
 
   "governance": {
     "mayExtendLocally": [
@@ -34,7 +34,7 @@
   },
 
   "anatomy": [
-    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-005; Helix is a flat design, shadow is reserved for overlay surfaces (Modal, Tooltip, Popover, Menu)." },
+    { "part": "card-root",   "element": "div", "description": "Root flat container — fill, border, radius. No shadow — see ADR-002 › Elevation; Helix is a flat design, shadow is reserved for overlay surfaces (Modal, Tooltip, Popover, Menu)." },
     { "part": "card-header", "element": "div", "description": "Optional header row for a title and trailing actions.", "optional": true },
     { "part": "card-body",   "element": "div", "description": "Wraps the card's main content." }
   ],

@@ -105,7 +105,7 @@ role, which is exactly what the naming overhaul (below) was fixing.
    **For a color token specifically, also check WCAG AA contrast against its paired fill by hand** —
    `verify:tokens` checks naming, not contrast, and a token that looks fine next to a same-hue sibling
    (e.g. `danger` reusing a different primitive step than `success`/`warning`/`info` do) can quietly fail
-   4.5:1 while the others pass. See root `CLAUDE.md` rule 9. Check both light and dark mode's resolved
+   4.5:1 while the others pass. See ADR-006. Check both light and dark mode's resolved
    pair independently.
 5. **Update Figma** — add or rename the matching variable in the live file's `Theme` (or
    other relevant) collection via `use_figma`, **and set the Figma variable's own `.description` to the
@@ -229,7 +229,7 @@ category-first, with the exact key grammar for each.
   - `color` — `fill`/`text`/`icon`/`border` roles (the "theme" — what the Figma `Theme` collection mirrors)
   - `radius` — `none`/`xs`/`s`/`m`/`l`/`xl`/`2xl`/`3xl`/`full` (radius has **no** primitive layer — the
     semantic names ARE the scale, nothing to alias underneath)
-  - `size.control` — the ADR-004 control/field height ladder (`xs`-`xl`)
+  - `size.control` — the ADR-002 › Sizes control/field height ladder (`xs`-`xl`)
   - `spacing` — `xs`/`s`/`m`/`l`/`xl` t-shirt scale, plus the older `component-*`/`layout-*` context scale
   - `fontSize.mobile` — the `<tablet` override for each `primitive.fontSize.*` rung that's
     **`>= 18px`** (currently `l` through `6xl`; `s`/`m` don't get a mobile override — 87.5% of
@@ -381,18 +381,18 @@ scale from — the named steps themselves are the source of truth):
 
 **Component height is the one dimension category that DOES have a semantic layer** — unlike
 spacing(-for-components)/typography above, and unlike radius (which skips primitive entirely instead). Two
-tiers, per [ADR-004](../../docs/ADR/ADR-004-size-standard.md):
+tiers, per [ADR-002 › Sizes](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md):
 - `primitive.size.{50,75,100,125,150,175,200,225,250,300,350}` — percentage scale, same `100` = `16px`
   anchor as `primitive.spacing`, kept as its own scale rather than reusing spacing's keys because "a
   control's own dimension" and "the gap around it" are different concerns.
 - `semantic.size.{xs,s,m,l,xl}` → aliases `primitive.size.{100,150,200,250,300}` = 16/24/32/40/48px.
-  This is ADR-004's "Control scale" (`Button`) and, via its `s`/`m`/`l` subset, its "Field scale"
-  (`Input`/`Select`). `m` lands exactly on `primitive.size.200`, the scale's own anchor rung — see ADR-004
+  This is ADR-002 › Sizes's "Control scale" (`Button`) and, via its `s`/`m`/`l` subset, its "Field scale"
+  (`Input`/`Select`). `m` lands exactly on `primitive.size.200`, the scale's own anchor rung — see ADR-002 › Sizes
   "Choosing `m`".
 - `component.button.height.*` aliases the full `semantic.size.*` ladder; `input.height.*`/
   `select.height.*` alias its `s`/`m`/`l` subset.
 - `badge.height.*` and `chip.height.*` skip the semantic layer and alias `primitive.size.*` directly —
-  they're ADR-004's documented per-component exceptions (a local density model, not the shared control
+  they're ADR-002 › Sizes's documented per-component exceptions (a local density model, not the shared control
   ladder), which is why they don't go through `semantic.size` — but they're still real token
   references, never an unreferenced px literal.
 
@@ -504,7 +504,7 @@ custom property at all — the naming vocabulary is shared, the storage mechanis
   caught real drift: Switch's thumb spring and NavItem's sliding indicator were meant to feel
   identical and had quietly diverged (`damping: 32` vs `damping: 35`, no comment explaining why) —
   exactly the "re-implemented at every call site and drifts" problem the `Icon` wrapper rule (root
-  `CLAUDE.md` rule 2) already solves for icons, just for spring physics instead.
+  ADR-002 › Icons) already solves for icons, just for spring physics instead.
   - Where a JS-only value happens to coincide with a real duration token, derive it from
     `@helixds/tokens`'s generated `tokens` export instead of retyping the literal — see
     `motionPresets.ts`'s `FAB_COLLAPSE_TRANSITION` (300ms, same value as `semantic.duration.slower`,

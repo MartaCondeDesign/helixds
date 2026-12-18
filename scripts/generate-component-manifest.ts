@@ -16,7 +16,7 @@ const contractsDir   = path.join(root, 'contracts/components');
 const indexPath      = path.join(root, 'packages/core/src/index.ts');
 const componentsDir  = path.join(root, 'packages/core/src/components');
 const layoutDir      = path.join(root, 'packages/core/src/layout');
-// Additive only (ADR-015) — a component may also have a Web Components pilot implementation
+// Additive only (ADR-001 › Web Components) — a component may also have a Web Components pilot implementation
 // alongside its React one. Most components have none; this stays null for those, same as
 // `story` staying null when a story file doesn't exist yet.
 const wcComponentsDir = path.join(root, 'packages/wc/src/components');

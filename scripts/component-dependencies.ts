@@ -13,7 +13,7 @@
  * second export of the same folder (TableCell) — is a subcomponent, not a dependency.
  *
  * `impact` is the transitive closure of the reverse instance + slot edges: every component a change
- * here can reach — the ones that may drop from stable to beta with it (ADR-018).
+ * here can reach — the ones that may drop from stable to beta with it (ADR-005 › Status).
  *
  * Consumed by scripts/generate-component-manifest.ts (`dependsOn`, `dependents`, `subcomponents`, `impact`
  * on each manifest entry). Tests: scripts/component-dependencies.test.ts (`pnpm test:dependencies`).

@@ -16,7 +16,7 @@
  * vocabulary" section for the full reasoning, including why the other durations here stay bespoke
  * literals instead of being forced onto the scale.
  *
- * See ADR-007 and .ai/maps/patterns/motion-effects.md.
+ * See ADR-002 › Motion and .ai/maps/patterns/motion-effects.md.
  */
 import type { Transition } from 'motion/react';
 import { tokens } from '@helixds/tokens';

@@ -40,7 +40,7 @@ const LEGEND: { term: string; description: string }[] = [
   { term: 'Used by', description: 'The other side: the components whose code renders this one or take it in a slot.' },
   { term: 'In examples', description: 'Other components’ stories that show it: documentation, not a real use, so it isn’t counted in Uses or Used by.' },
   { term: 'Compositions', description: 'Pages and Patterns stories that compose it.' },
-  { term: 'Impact', description: 'Every component a change to this one reaches: Used by, directly and indirectly (through another component). A stable one drops to beta until re-verified (ADR-018).' },
+  { term: 'Impact', description: 'Every component a change to this one reaches: Used by, directly and indirectly (through another component). A stable one drops to beta until re-verified (ADR-005 › Status).' },
 ];
 
 // Same id sanitizer as the Status page: "{Components|Layout}/{Name}" → its docs page.

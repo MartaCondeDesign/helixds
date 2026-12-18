@@ -77,7 +77,7 @@
     {
       "part": "chip-dismiss",
       "element": "button",
-      "description": "Close button after chip-icon-end, in the row: 2px on the label side (spacing-3xs) + the 12px ×. Its round hover (20px s / 24px m) is a pseudo-element that takes no space. Its 6px side padding is split across two boxes (rule 3): 4px here (spacing-2xs) + 2px on chip-dismiss-icon (spacing-3xs). Rendered only when dismissible=true and onDismiss is provided.",
+      "description": "Close button after chip-icon-end, in the row: 2px on the label side (spacing-3xs) + the 12px ×. Its round hover (20px s / 24px m) is a pseudo-element that takes no space. Its 6px side padding is split across two boxes (ADR-002 › Off-scale distances): 4px here (spacing-2xs) + 2px on chip-dismiss-icon (spacing-3xs). Rendered only when dismissible=true and onDismiss is provided.",
       "optional": true
     },
     {
@@ -98,7 +98,7 @@
       "name": "size",
       "type": "'s' | 'm'",
       "default": "s",
-      "description": "Horizontal density preset. Chip is a documented exception to the global scale — default is 's', not 'm', a deliberate deviation from ADR-004's general 'm is the default' convention for this component specifically."
+      "description": "Horizontal density preset. Chip is a documented exception to the global scale — default is 's', not 'm', a deliberate deviation from ADR-002 › Sizes's general 'm is the default' convention for this component specifically."
     },
     {
       "name": "disabled",

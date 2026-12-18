@@ -1,4 +1,6 @@
-# ADR-003 — AI context structure: .ai/ as canonical source
+# ADR-003 — AI context: .ai/ as canonical source
+
+> Was the former ADR-003 — AI context structure: .ai/ as canonical source.
 
 **Date:** 2026-08-18
 **Status:** Accepted

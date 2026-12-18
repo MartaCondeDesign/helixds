@@ -24,7 +24,7 @@ Using Helix DS, show a list of team members as a table with three columns: Name,
 
 - `<table` — a raw HTML table instead of Helix Table
 - `<td` — raw cells instead of TableCell
-- `boxShadow` — tables are flat content (ADR-005)
+- `boxShadow` — tables are flat content (ADR-002 › Elevation)
 
 # Expected output shape
 

@@ -18,11 +18,11 @@ function runHook(tool_name, tool_input) {
 const asks = (tool, input) => runHook(tool, input)?.permissionDecision === 'ask';
 
 describe('claude-owner-gate-hook', () => {
-  it('asks the owner before an edit to tokens.json, naming rule 13', () => {
+  it('asks the owner before an edit to tokens.json, naming the governance rule', () => {
     const result = runHook('Edit', { file_path: `${root}/packages/tokens/src/tokens.json`, old_string: 'a', new_string: 'b' });
     assert.equal(result.permissionDecision, 'ask');
     assert.match(result.permissionDecisionReason, /owner approval/);
-    assert.match(result.permissionDecisionReason, /rule 13/);
+    assert.match(result.permissionDecisionReason, /CLAUDE.md › Governance/);
   });
 
   it('asks before the dark theme or the resolver changes too', () => {

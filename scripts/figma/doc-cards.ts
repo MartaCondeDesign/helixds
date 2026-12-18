@@ -2,7 +2,7 @@
  * `pnpm figma:doc-cards [Name…]` — prints scripts/figma/doc-card.js with its CONFIG filled in, ready to paste into
  * the Figma MCP's use_figma: one entry per core component page, its description = the `purpose` of its
  * {Name}.doc.ts (the sentence Storybook's docs page opens with). No names = every core component with a page.
- * Layout components and Icon have no component page in Figma (CLAUDE.md rule 11b), so they're left out.
+ * Layout components and Icon have no component page in Figma (ADR-004 › Layout and Pages are not built in Figma), so they're left out.
  */
 import fs from 'fs';
 import path from 'path';

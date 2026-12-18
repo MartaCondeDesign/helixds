@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Tokens define what Helix is, so the maintainer decides them (CLAUDE.md rule 13). The fastest
+        Tokens define what Helix is, so the maintainer decides them (CLAUDE.md › Governance). The fastest
         proposals list the options considered and recommend one. Prefer an existing token: `pnpm helix tokens "<what it's for>"` searches them.
   - type: textarea
     id: need

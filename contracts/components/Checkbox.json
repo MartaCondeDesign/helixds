@@ -11,7 +11,7 @@
     "A single on/off setting applied immediately — use Switch instead",
     "Triggering an action — use Button instead"
   ],
-  "rationale": "Checkbox wraps a native <input type='checkbox'> so Space-to-toggle, focus and the checked state come from the browser. It deliberately has one fixed 16px control and no size prop — it does not follow the ADR-004 field scale, because a selection mark doesn't need density variants and a single size keeps forms visually consistent.",
+  "rationale": "Checkbox wraps a native <input type='checkbox'> so Space-to-toggle, focus and the checked state come from the browser. It deliberately has one fixed 16px control and no size prop — it does not follow the ADR-002 › Sizes field scale, because a selection mark doesn't need density variants and a single size keeps forms visually consistent.",
   "governance": {
     "mayExtendLocally": [
       "Write the label and helper text per usage",
@@ -187,7 +187,7 @@
         "default": 16
       },
       "unit": "px",
-      "note": "No size prop exists — Checkbox has one fixed control size (--helix-checkbox-size, 16px). Unlike Input/Select/Textarea, it does not follow the ADR-004 field scale."
+      "note": "No size prop exists — Checkbox has one fixed control size (--helix-checkbox-size, 16px). Unlike Input/Select/Textarea, it does not follow the ADR-002 › Sizes field scale."
     },
     "width": {
       "default": "hug"

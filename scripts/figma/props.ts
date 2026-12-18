@@ -1,5 +1,5 @@
 /**
- * `pnpm figma:props` — every code prop must have a Figma conversion the owner approved (root CLAUDE.md rule 16).
+ * `pnpm figma:props` — every code prop must have a Figma conversion the owner approved (ADR-004 › Figma properties = code props).
  * The conversion comes from the standard, contracts/figma-conversion.json (approved once, owner-gated); a
  * component's own contract only holds EXCEPTIONS to it (figma.propertyMap).
  *

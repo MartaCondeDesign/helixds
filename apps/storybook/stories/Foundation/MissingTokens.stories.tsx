@@ -103,7 +103,7 @@ function MissingTokensPage() {
       ))}
       {data.allowed.length ? (
         <div>
-          <SectionHead title={`Allowed without a token, rule 3 (${data.allowed.length})`} />
+          <SectionHead title={`Allowed without a token, ADR-002 › Token policy (${data.allowed.length})`} />
           <EntryTable entries={data.allowed} muted />
         </div>
       ) : null}

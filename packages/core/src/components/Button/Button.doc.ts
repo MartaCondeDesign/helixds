@@ -25,7 +25,7 @@ export const doc: ComponentDoc = {
     'isLoading: shows spinner, disables interaction, sets aria-busy',
     'icon / iconEnd: Tabler icon slots with aria-hidden',
     'fullWidth: stretches to container width',
-    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-022)',
+    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-004 › Naming)',
   ],
 
   examples: [

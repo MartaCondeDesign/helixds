@@ -43,7 +43,7 @@ import '@helixds/react/globals.css';   // Tailwind base + component styles
 ## Component inventory
 
 Every component's current status (draft / beta / stable) is **computed**, not listed here — see
-Storybook → **Status**, or `contracts/stability.json` (`pnpm verify:stable`, ADR-018). draft = exists and
+Storybook → **Status**, or `contracts/stability.json` (`pnpm verify:stable`, ADR-005 › Status). draft = exists and
 works; beta = passes all 8 automatic quality criteria; stable = beta + modeled in Figma.
 
 All components import from `@helixds/react`. Generated from `contracts/manifest.json` on every commit

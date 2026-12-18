@@ -160,7 +160,7 @@
     font-size:   var(--helix-button-fontSize-l);
     font-weight: var(--helix-button-fontWeight-l);
   }
-  /* 16px button padding + 4px label box = 20px per side — two scale steps instead of an off-scale 20px (ADR-004). */
+  /* 16px button padding + 4px label box = 20px per side — two scale steps instead of an off-scale 20px (ADR-002 › Sizes). */
   [data-helix-part="button"][data-size="l"] [data-helix-part="button-label"] {
     padding: 0 var(--helix-button-label-padding-x-l);
   }
@@ -458,7 +458,7 @@
      FAB
      Contract: contracts/components/FAB.json
      Tokens:   --helix-fab-*  (component layer)
-     Motion:   Speed-dial expand/collapse via Motion springs — see ADR-007 and
+     Motion:   Speed-dial expand/collapse via Motion springs — see ADR-002 › Motion and
                .ai/maps/patterns/motion-effects.md. Position/transform of the
                trigger and its actions is owned by motion.button at the JS
                layer (FAB.tsx) — this block only styles the buttons' own
@@ -989,7 +989,7 @@
   /* Dismiss: a show/hide part in the row, exactly like chip-icon-end — it takes 2px (spacing-3xs) + the 12px ×
      of layout, and the chip keeps its own 12px end padding after it. The button box itself is a 24px square
      centered on the × (WCAG 2.5.8 target size): 6px padding each side, split across two boxes like Badge
-     (4px spacing-2xs on the button + 2px spacing-3xs on chip-dismiss-icon, rule 3), pulled back with negative
+     (4px spacing-2xs on the button + 2px spacing-3xs on chip-dismiss-icon, ADR-002 › Off-scale distances), pulled back with negative
      margins (−4px left, −6px right) so the extra size takes no layout space. Its round hover/focus surface (20px on
      s, 24px on m) is ::before, centered on the ×. */
   [data-helix-part="chip-dismiss"] {
@@ -2218,7 +2218,7 @@
     outline-offset: 2px;
   }
 
-  /* Position/transform of the thumb is owned by motion.span at the JS layer (Switch.tsx) — see ADR-007
+  /* Position/transform of the thumb is owned by motion.span at the JS layer (Switch.tsx) — see ADR-002 › Motion
      and .ai/maps/patterns/motion-effects.md — so this block only styles the thumb's own resting look,
      never its position. */
   [data-helix-part="switch-thumb"] {
@@ -3100,7 +3100,7 @@
      Rationale: contracts/components/Popover.json — native popover="manual" (top layer, no z-index).
      Tokens:   --helix-popover-*
      The UA's [popover] styles (inset: 0; margin: auto) are reset: Popover.tsx sets top/left from the
-     trigger's rect (flip + clamp, Tooltip's contract). Shadow allowed: it floats above the page (ADR-005).
+     trigger's rect (flip + clamp, Tooltip's contract). Shadow allowed: it floats above the page (ADR-002 › Elevation).
      ════════════════════════════════════════════════════════════════════════ */
 
   [data-helix-part="popover-root"] {

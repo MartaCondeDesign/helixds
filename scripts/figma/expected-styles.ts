@@ -6,7 +6,7 @@
  * disabled/invalid = props), in light AND dark theme, and records the computed colors of each part.
  * Writes .ai/figma-expected/{Name}.json — the EXPECTED input of scripts/figma/audit-component.js, which
  * compares those colors against the Figma variants (the parity check). Nothing here is hand-typed color:
- * if Figma disagrees with this file, Figma is wrong (root CLAUDE.md rule 8).
+ * if Figma disagrees with this file, Figma is wrong (CLAUDE.md › Governance).
  *
  * Layout (light theme, default state, per variant without its state): the root's height, padding, gap and
  * radius, every icon part's size, and every text part's font size / line height / weight / family — each with

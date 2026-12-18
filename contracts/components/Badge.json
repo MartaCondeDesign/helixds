@@ -12,7 +12,7 @@
     "Navigation items — use NavItem or Tabs instead"
   ],
 
-  "rationale": "Badge uses its own local density model (20/24px) instead of the ADR-004 control ladder because it is a non-interactive label, not a control. Its off-scale 6px side padding is split into 4px + 2px scale tokens across nested boxes so no value is hardcoded, and every tone pairs a tinted fill with a text-* token checked for AA contrast in both themes.",
+  "rationale": "Badge uses its own local density model (20/24px) instead of the ADR-002 › Sizes control ladder because it is a non-interactive label, not a control. Its off-scale 6px side padding is split into 4px + 2px scale tokens across nested boxes so no value is hardcoded, and every tone pairs a tinted fill with a text-* token checked for AA contrast in both themes.",
 
   "governance": {
     "mayExtendLocally": [

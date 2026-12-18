@@ -300,12 +300,12 @@ function run() {
     const table = rows.length
       ? `| Code prop | Code type | Figma property | Why | Figma today |\n|---|---|---|---|---|\n${rows.join('\n')}`
       : '_No design props._';
-    // A Figma property with no code prop breaks rule 16 unless the owner approved it (contract figma.figmaOnly).
+    // A Figma property with no code prop breaks ADR-004 › Figma properties = code props unless the owner approved it (contract figma.figmaOnly).
     const figmaOnly = ((contract as any).figma?.figmaOnly ?? {}) as Record<string, { approved?: string; reason?: string }>;
     const extraOk = extra.filter(f => figmaOnly[f.name]?.approved);
     const extraBad = extra.filter(f => !figmaOnly[f.name]?.approved);
     const fmt = (f: { name: string; type: string; values?: string[] }) => `\`${f.name}\` (${f.type}${f.values ? ': ' + f.values.join(' / ') : ''})`;
-    const extraLine = (extraBad.length ? `\n\n**Only in Figma:** ✗ ${extraBad.map(fmt).join(', ')} — no code prop of that name and type (rule 16): rename it to the code prop, remove it, or record an approved exception in the contract's \`figma.figmaOnly\`` : '')
+    const extraLine = (extraBad.length ? `\n\n**Only in Figma:** ✗ ${extraBad.map(fmt).join(', ')} — no code prop of that name and type (ADR-004): rename it to the code prop, remove it, or record an approved exception in the contract's \`figma.figmaOnly\`` : '')
       + (extraOk.length ? `\n\n**Only in Figma (approved):** ${extraOk.map(f => `${fmt(f)} — ${figmaOnly[f.name].reason} (approved ${figmaOnly[f.name].approved})`).join('; ')}` : '');
     const stateLine = figma?.find(f => f.name === 'state') ? `\n\n**Figma-only \`state\`:** ${figma.find(f => f.name === 'state')!.values!.map(v => `\`${v}\``).join(' / ')}` : '';
     // Stories → Figma: each story's Figma representation (contract figma.stories), or ✗ — ask the owner.

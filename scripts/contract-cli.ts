@@ -126,7 +126,7 @@ const contract = {
       mode: 'fixed',
       values: {},
       unit: 'px',
-      note: 'TODO: use the shared control/field scale from ADR-004, or document a local exception.',
+      note: 'TODO: use the shared control/field scale from ADR-002 › Sizes, or document a local exception.',
     },
     width: {
       default: 'hug',

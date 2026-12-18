@@ -7,7 +7,7 @@ body:
       value: |
         Every component starts as a contract (`contracts/components/{Name}.json`). Components with no
         native HTML equivalent (dialogs, popovers, comboboxes…) also need an ADR choosing how they're built
-        (ADR-001). Check the existing ones first: `pnpm helix components`.
+        (ADR-001 › Native HTML). Check the existing ones first: `pnpm helix components`.
   - type: textarea
     id: need
     attributes:

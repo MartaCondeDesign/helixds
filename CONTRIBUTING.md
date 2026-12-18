@@ -44,7 +44,7 @@ Read [`CLAUDE.md`](CLAUDE.md) → "Critical rules" before your first change. The
   touching the component; a new component starts with `pnpm contract <Name>`.
 - **Tokens only.** Colors, radii and spacing are always `--helix-*` tokens. An off-scale distance is
   split into scale tokens across nested boxes, never hardcoded.
-- **Native HTML + hand-written ARIA.** No primitive library underneath ([ADR-001](docs/ADR/ADR-001-primitive-foundation.md)).
+- **Native HTML + hand-written ARIA.** No primitive library underneath ([ADR-001 › Native HTML](docs/ADR/ADR-001-component-foundation.md)).
 - **Icons go through `<Icon>`**, never a raw `<IconXxx>` tag.
 - **WCAG 2.2 AA in light *and* dark.** `pnpm a11y all <Name>` must pass for a new or changed component.
 - **No layout `<div>`s** in app code: use the layout components.
@@ -74,7 +74,7 @@ The first release has its own steps: [`docs/launch-checklist.md`](docs/launch-ch
 The Figma library is generated **from** code and kept in sync by the maintainer
 ([`.ai/skills/components-to-figma.md`](.ai/skills/components-to-figma.md)). A contributor never needs
 to touch Figma: a component reaches `beta` without it, and the maintainer takes it to `stable`
-([ADR-018](docs/ADR/ADR-018-stability-criteria.md)).
+([ADR-005 › Status](docs/ADR/ADR-005-status-and-quality.md)).
 
 The public file on [Figma Community](https://www.figma.com/community/file/1694774234251657372/ai-ready-design-system-helix)
 is a published **copy** of the working file, not the file the sync scripts edit (both are in

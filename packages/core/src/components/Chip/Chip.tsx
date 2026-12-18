@@ -35,7 +35,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
 
     // `scale` (in animate below) is Motion's own animation-target key — a verify:props false positive,
     // same category as Button.tsx's whileTap.
-    // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-007).
+    // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-002 › Motion).
     return (
       <MotionConfig reducedMotion="user">
       <motion.span
@@ -89,7 +89,7 @@ const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
               setIsDismissing(true);
             }}
           >
-            {/* 2px of the button's 6px side padding (4px + 2px, rule 3: an off-scale distance is split across boxes) */}
+            {/* 2px of the button's 6px side padding (4px + 2px, ADR-002: an off-scale distance is split across boxes) */}
             <span data-helix-part="chip-dismiss-icon">
               <Icon icon={IconX} size={12} />
             </span>

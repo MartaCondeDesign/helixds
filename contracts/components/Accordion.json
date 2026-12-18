@@ -38,7 +38,7 @@
   },
 
   "anatomy": [
-    { "part": "accordion-root",         "element": "details", "description": "Native disclosure element — provides the open/closed state, keyboard support, and implicit ARIA for free (see ADR-001: wraps a native element directly, no hand-rolled ARIA pattern needed)." },
+    { "part": "accordion-root",         "element": "details", "description": "Native disclosure element — provides the open/closed state, keyboard support, and implicit ARIA for free (see ADR-001 › Native HTML: wraps a native element directly, no hand-rolled ARIA pattern needed)." },
     { "part": "accordion-header",       "element": "summary", "description": "The clickable header. Native focus/keyboard (Enter/Space) support." },
     { "part": "accordion-title",        "element": "span",    "description": "The header's text label." },
     { "part": "accordion-chevron",      "element": "span",    "description": "Wraps a Tabler chevron-down icon (via the Icon component) — flips vertically (scaleY) between closed (v) and open (^). This is the canonical Helix expand/collapse chevron treatment — see .ai/maps/patterns/expand-collapse-chevron.md before adding a chevron to any other hand-rolled disclosure component." },

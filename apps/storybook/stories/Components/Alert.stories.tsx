@@ -97,7 +97,7 @@ export const LabelOnly: Story = {
 };
 
 // Hidden from the sidebar and Docs (!dev, !autodocs) but still run by the test-runner — the keyboard
-// play test ADR-018's "Keyboard" criterion reads (contract a11y.keyboardNav).
+// play test ADR-005 › Status's "Keyboard" criterion reads (contract a11y.keyboardNav).
 export const KeyboardNavigation: Story = {
   tags: ['!dev', '!autodocs'],
   args: {

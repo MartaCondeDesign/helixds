@@ -25,8 +25,8 @@ export const doc: ComponentDoc = {
     'size: horizontal density preset (documented exception to the global scale)',
     'dismissible: optional close button for removable chips',
     'icon / iconEnd: optional icon slots with aria-hidden',
-    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-022)',
-    'onDismiss: close button handler; fires after a Motion fade+scale exit finishes (ADR-007), not on click itself, so the consumer removes it from their list exactly as it goes invisible: see .ai/maps/patterns/motion-effects.md',
+    'onClick: canonical handler (React\'s own; onClick is an anti-synonym, ADR-004 › Naming)',
+    'onDismiss: close button handler; fires after a Motion fade+scale exit finishes (ADR-002 › Motion), not on click itself, so the consumer removes it from their list exactly as it goes invisible: see .ai/maps/patterns/motion-effects.md',
     'disabled: native button disabled state',
   ],
 

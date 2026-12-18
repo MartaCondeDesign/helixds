@@ -1,6 +1,6 @@
 /**
  * Re-scores every saved answer in evals/outputs/ against the current prompts and global checks, and
- * re-runs the mechanical checks (compile + lint, eval-mechanical.ts) — no agent runs, no tokens. Run it after changing a prompt's criteria or the prop vocabulary (ADR-022 renamed
+ * re-runs the mechanical checks (compile + lint, eval-mechanical.ts) — no agent runs, no tokens. Run it after changing a prompt's criteria or the prop vocabulary (ADR-004 › Naming renamed
  * onPress → onClick and loading → isLoading, so older answers were scored against the old names), so
  * the galleries' stored scores match what Metrics computes.
  *

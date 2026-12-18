@@ -3,7 +3,7 @@
  * PreToolUse hook on the Figma MCP's `use_figma` (.claude/settings.json): a Figma script that creates, renames
  * or deletes a component property — or builds a component or variant set — stops and asks the design-system
  * owner first, showing the code-vs-Figma table of every component it touches (owner's decision 2026-10-21,
- * CLAUDE.md rule 16). The comparison is automatic — the table is .ai/maps/figma-map.md's section for that
+ * ADR-004 › Figma properties = code props). The comparison is automatic — the table is .ai/maps/figma-map.md's section for that
  * component: every code prop from the contract, the Figma property the standard (contracts/figma-conversion.json)
  * says it must be, what Figma has today (.ai/figma-props.json), the property order and any Figma-only property.
  * The naming decision is the owner's: the change only runs if they approve it (permissionDecision "ask").

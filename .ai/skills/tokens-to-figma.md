@@ -542,7 +542,7 @@ return { created: Object.keys(sizingTokens).length };
 
 ### Phase 4c — Semantic size variables (→ `Semantic`)
 
-Source: `semantic.size.{xs,s,m,l,xl}` — ADR-004's control/field ladder, aliasing the `Primitives`
+Source: `semantic.size.{xs,s,m,l,xl}` — ADR-002 › Sizes's control/field ladder, aliasing the `Primitives`
 size values above. Figma name uses the `tokens.json` category (`size`) directly — stays
 parallel with `radius/*` and `spacing/*`, the other two scales sharing this collection. **Components must bind height
 here, never straight to a `Primitives` size value** — matches how component colors bind to `Theme`, never

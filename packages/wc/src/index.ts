@@ -1,5 +1,5 @@
 /**
- * @helixds/wc — Web Components pilot (ADR-015). Registers the four piloted custom elements:
+ * @helixds/wc — Web Components pilot (ADR-001 › Web Components). Registers the four piloted custom elements:
  * <helix-icon>, <helix-badge>, <helix-button>, <helix-tooltip>. Not a full port of @helixds/react.
  *
  * Consumers must load `@helixds/tokens/helix.css` on the page once — custom properties inherit

@@ -8,11 +8,11 @@ import type { NavItemProps } from './NavItem.types';
 // Shared across every NavItem instance in the tree — Motion's layout animation system uses this to
 // recognize "the same element" moving from one NavItem to another when `current` changes, and animates
 // its position/size (a FLIP-style transition) instead of the background just cutting to the new item.
-// See ADR-007 / .ai/maps/patterns/motion-effects.md.
+// See ADR-002 › Motion / .ai/maps/patterns/motion-effects.md.
 const ACTIVE_INDICATOR_LAYOUT_ID = 'helix-nav-item-active-indicator';
 
 const NavItem = ({ label, href, icon, current = false, className }: NavItemProps) => {
-  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-007).
+  // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-002 › Motion).
   return (
     <MotionConfig reducedMotion="user">
     <a

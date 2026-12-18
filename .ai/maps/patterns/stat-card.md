@@ -95,11 +95,11 @@ function StatCard({
 2. The delta is a `Badge`: `success` + up arrow when `trend="up"`, `danger` + down arrow when `trend="down"`.
    Omit `trend` for a delta with no clear direction — a `neutral` Badge with no icon
 3. Lay several of these out with a real CSS grid (`grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))`), not `display: flex` with no basis — flex items without an explicit width just hug their own content, so cards end up different widths with no logic. See `apps/storybook/stories/Dashboard.stories.tsx`'s KPI row.
-4. No shadow — Card is flat by design (see [ADR-005](../../docs/ADR/ADR-005-elevation-policy.md))
+4. No shadow — Card is flat by design (see [ADR-002 › Elevation](../../docs/ADR/ADR-002-tokens-and-visual-foundations.md))
 
 ## Anti-patterns
 
 - ❌ Reaching for a `StatCard` import — it doesn't exist; copy the code above
 - ❌ Hardcoded px/hex values instead of the tokens shown above
 - ❌ The delta as loose colored text + a separate Icon — it's a Badge, which already pairs color, icon and text
-- ❌ A `box-shadow` on the card to make it "pop" — see ADR-005
+- ❌ A `box-shadow` on the card to make it "pop" — see ADR-002 › Elevation
