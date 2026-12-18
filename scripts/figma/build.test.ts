@@ -23,7 +23,7 @@ const calls = (name: string): string[] => JSON.parse(execFileSync('pnpm', ['-s',
 const KNOWN: Record<string, RegExp[]> = {
   Alert: [/^layout: alert-(label|description) (fontSize|lineHeight|fontWeight)/], // its typography comes from no Text Style in code
   Checkbox: [/checkbox-description: layer missing/], // code shows the error instead of the description
-  Chip: [/^toggles: (dismissible|icon\.|iconEnd\.)/], // the spec's story doesn't render them
+  Chip: [/^spacing: chip-dismiss: padding(Left|Right) = 6 is a literal/], // 6px off-scale in code (rule 3): a token for the owner to pick
   Input: [/input-spinner (fill|width|height)/, /^toggles: (icon\.|iconEnd\.)/],
 };
 // Held to "the audit passes": the components pnpm figma:rehearse found ready, and those whose known findings are listed above.
@@ -116,7 +116,7 @@ test('a set that does not fit in one call is built in parts, each safe to repeat
   assert.ok(build.length > 1 && [...build, ...audits].every(c => c.length <= 26_000), `${build.map(c => c.length)}`);
   const figma = helixFile(p);
   const early = await runScript(build.at(-1)!, figma);
-  assert.match(early.error, /0 of 5 variants/); // nothing to combine yet
+  assert.match(early.error, /0 of \d+ variants/); // nothing to combine yet
   for (const c of build.slice(0, -1)) { assert.ok((await runScript(c, figma)).stop); assert.ok((await runScript(c, figma)).stop); }
   const { result, audits: found } = await rehearse([build.at(-1)!, ...audits], figma);
   const set = await figma.getNodeByIdAsync(result.setId);

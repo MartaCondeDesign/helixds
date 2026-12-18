@@ -71,6 +71,28 @@
       "light": {
         "(root)": {
           "fill": "#f8fafc",
+          "stroke": "#e2e8f0",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e293b",
+          "stroke": "#334155",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "variant=neutral, size=s, disabled=true, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f8fafc",
           "stroke": "#e2e8f0"
         },
         "chip-label": {
@@ -87,7 +109,89 @@
         }
       }
     },
-    "variant=neutral, size=s, disabled=true, state=default": {
+    "variant=neutral, size=m, disabled=false, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f8fafc",
+          "stroke": "#e2e8f0"
+        },
+        "chip-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e293b",
+          "stroke": "#334155"
+        },
+        "chip-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=hover": {
+      "light": {
+        "(root)": {
+          "fill": "#f1f5f9",
+          "stroke": "#94a3b8"
+        },
+        "chip-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e293b",
+          "stroke": "#475569"
+        },
+        "chip-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=press": {
+      "light": {
+        "(root)": {
+          "fill": "#e2e8f0",
+          "stroke": "#94a3b8"
+        },
+        "chip-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#334155",
+          "stroke": "#475569"
+        },
+        "chip-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=false, state=focus": {
+      "light": {
+        "(root)": {
+          "fill": "#f8fafc",
+          "stroke": "#e2e8f0",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e293b",
+          "stroke": "#334155",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "variant=neutral, size=m, disabled=true, state=default": {
       "light": {
         "(root)": {
           "fill": "#f8fafc",
@@ -171,6 +275,28 @@
       "light": {
         "(root)": {
           "fill": "#f0f9ff",
+          "stroke": "#0284c7",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#7dd3fc"
+        }
+      }
+    },
+    "variant=info, size=s, disabled=true, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f0f9ff",
           "stroke": "#0284c7"
         },
         "chip-label": {
@@ -187,7 +313,89 @@
         }
       }
     },
-    "variant=info, size=s, disabled=true, state=default": {
+    "variant=info, size=m, disabled=false, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f0f9ff",
+          "stroke": "#0284c7"
+        },
+        "chip-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8"
+        },
+        "chip-label": {
+          "fill": "#7dd3fc"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=hover": {
+      "light": {
+        "(root)": {
+          "fill": "#f2faff",
+          "stroke": "#0284c7"
+        },
+        "chip-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0c4263",
+          "stroke": "#38bdf8"
+        },
+        "chip-label": {
+          "fill": "#7dd3fc"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=press": {
+      "light": {
+        "(root)": {
+          "fill": "#f4fbff",
+          "stroke": "#0284c7"
+        },
+        "chip-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0d3c5b",
+          "stroke": "#38bdf8"
+        },
+        "chip-label": {
+          "fill": "#7dd3fc"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=false, state=focus": {
+      "light": {
+        "(root)": {
+          "fill": "#f0f9ff",
+          "stroke": "#0284c7",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#0369a1"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#7dd3fc"
+        }
+      }
+    },
+    "variant=info, size=m, disabled=true, state=default": {
       "light": {
         "(root)": {
           "fill": "#f0f9ff",
@@ -271,6 +479,28 @@
       "light": {
         "(root)": {
           "fill": "#f0fdf4",
+          "stroke": "#16a34a",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#14532d",
+          "stroke": "#4ade80",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
+    "variant=success, size=s, disabled=true, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f0fdf4",
           "stroke": "#16a34a"
         },
         "chip-label": {
@@ -287,7 +517,89 @@
         }
       }
     },
-    "variant=success, size=s, disabled=true, state=default": {
+    "variant=success, size=m, disabled=false, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#f0fdf4",
+          "stroke": "#16a34a"
+        },
+        "chip-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#14532d",
+          "stroke": "#4ade80"
+        },
+        "chip-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=hover": {
+      "light": {
+        "(root)": {
+          "fill": "#f2fdf6",
+          "stroke": "#16a34a"
+        },
+        "chip-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#13492d",
+          "stroke": "#4ade80"
+        },
+        "chip-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=press": {
+      "light": {
+        "(root)": {
+          "fill": "#f4fef7",
+          "stroke": "#16a34a"
+        },
+        "chip-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#13422c",
+          "stroke": "#4ade80"
+        },
+        "chip-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=false, state=focus": {
+      "light": {
+        "(root)": {
+          "fill": "#f0fdf4",
+          "stroke": "#16a34a",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#15803d"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#14532d",
+          "stroke": "#4ade80",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#86efac"
+        }
+      }
+    },
+    "variant=success, size=m, disabled=true, state=default": {
       "light": {
         "(root)": {
           "fill": "#f0fdf4",
@@ -371,6 +683,28 @@
       "light": {
         "(root)": {
           "fill": "#fffbeb",
+          "stroke": "#d97706",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=warning, size=s, disabled=true, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#fffbeb",
           "stroke": "#d97706"
         },
         "chip-label": {
@@ -387,7 +721,89 @@
         }
       }
     },
-    "variant=warning, size=s, disabled=true, state=default": {
+    "variant=warning, size=m, disabled=false, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#fffbeb",
+          "stroke": "#d97706"
+        },
+        "chip-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24"
+        },
+        "chip-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=hover": {
+      "light": {
+        "(root)": {
+          "fill": "#fffcee",
+          "stroke": "#d97706"
+        },
+        "chip-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#673013",
+          "stroke": "#fbbf24"
+        },
+        "chip-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=press": {
+      "light": {
+        "(root)": {
+          "fill": "#fffcf1",
+          "stroke": "#d97706"
+        },
+        "chip-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#5b2d17",
+          "stroke": "#fbbf24"
+        },
+        "chip-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=false, state=focus": {
+      "light": {
+        "(root)": {
+          "fill": "#fffbeb",
+          "stroke": "#d97706",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#b45309"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#fcd34d"
+        }
+      }
+    },
+    "variant=warning, size=m, disabled=true, state=default": {
       "light": {
         "(root)": {
           "fill": "#fffbeb",
@@ -471,6 +887,28 @@
       "light": {
         "(root)": {
           "fill": "#fff1f2",
+          "stroke": "#dc2626",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#fecdd3"
+        }
+      }
+    },
+    "variant=danger, size=s, disabled=true, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#fff1f2",
           "stroke": "#dc2626"
         },
         "chip-label": {
@@ -487,7 +925,89 @@
         }
       }
     },
-    "variant=danger, size=s, disabled=true, state=default": {
+    "variant=danger, size=m, disabled=false, state=default": {
+      "light": {
+        "(root)": {
+          "fill": "#fff1f2",
+          "stroke": "#dc2626"
+        },
+        "chip-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171"
+        },
+        "chip-label": {
+          "fill": "#fecdd3"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=hover": {
+      "light": {
+        "(root)": {
+          "fill": "#fff3f4",
+          "stroke": "#dc2626"
+        },
+        "chip-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#6d1c1f",
+          "stroke": "#f87171"
+        },
+        "chip-label": {
+          "fill": "#fecdd3"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=press": {
+      "light": {
+        "(root)": {
+          "fill": "#fff5f6",
+          "stroke": "#dc2626"
+        },
+        "chip-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#601b21",
+          "stroke": "#f87171"
+        },
+        "chip-label": {
+          "fill": "#fecdd3"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=false, state=focus": {
+      "light": {
+        "(root)": {
+          "fill": "#fff1f2",
+          "stroke": "#dc2626",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#b91c1c"
+        }
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171",
+          "ring": "outline"
+        },
+        "chip-label": {
+          "fill": "#fecdd3"
+        }
+      }
+    },
+    "variant=danger, size=m, disabled=true, state=default": {
       "light": {
         "(root)": {
           "fill": "#fff1f2",
@@ -613,6 +1133,110 @@
         "textStyle": "body-s-medium"
       }
     },
+    "variant=neutral, size=m, disabled=false": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=neutral, size=m, disabled=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
     "variant=info, size=s, disabled=false": {
       "(root)": {
         "height": {
@@ -697,6 +1321,110 @@
         "fontSize": {
           "value": 12,
           "token": "component.chip.fontSize.s",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=info, size=m, disabled=false": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=info, size=m, disabled=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
           "figma": "body-s-medium"
         },
         "lineHeight": {
@@ -821,6 +1549,110 @@
         "textStyle": "body-s-medium"
       }
     },
+    "variant=success, size=m, disabled=false": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=success, size=m, disabled=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
     "variant=warning, size=s, disabled=false": {
       "(root)": {
         "height": {
@@ -925,6 +1757,110 @@
         "textStyle": "body-s-medium"
       }
     },
+    "variant=warning, size=m, disabled=false": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=warning, size=m, disabled=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
     "variant=danger, size=s, disabled=false": {
       "(root)": {
         "height": {
@@ -1009,6 +1945,110 @@
         "fontSize": {
           "value": 12,
           "token": "component.chip.fontSize.s",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=danger, size=m, disabled=false": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
+          "figma": "body-s-medium"
+        },
+        "lineHeight": {
+          "value": 18,
+          "token": "semantic.textStyle.body-s-medium.lineHeight",
+          "figma": "body-s-medium"
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.chip.fontWeight",
+          "figma": "body-s-medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "body-s-medium"
+      }
+    },
+    "variant=danger, size=m, disabled=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.chip.height.m",
+          "figma": "semantic.size.m"
+        },
+        "paddingRight": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "paddingLeft": {
+          "value": 12,
+          "token": "component.chip.padding-x.m",
+          "figma": "semantic.spacing.component-m"
+        },
+        "itemSpacing": {
+          "value": 4,
+          "token": "component.chip.gap.m",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.chip.radius",
+          "figma": "semantic.radius.full"
+        }
+      },
+      "chip-label": {
+        "fontSize": {
+          "value": 12,
+          "token": "component.chip.fontSize.m",
           "figma": "body-s-medium"
         },
         "lineHeight": {

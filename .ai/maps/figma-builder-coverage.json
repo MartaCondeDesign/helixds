@@ -3,20 +3,10 @@
   "components": [
     {
       "name": "Accordion",
-      "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        "expanded=false, state=default: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "expanded=false, state=focus: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "expanded=false, state=disabled: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "expanded=true, state=default: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "expanded=true, state=focus: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "expanded=true, state=disabled: the blueprint has no disabled — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer accordion-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT children: no layer accordion-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
-      ],
+      "status": "ready",
+      "variants": 6,
+      "calls": 1,
+      "gaps": [],
       "findings": []
     },
     {
@@ -36,16 +26,14 @@
     {
       "name": "Avatar",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        "size=s: the blueprint has no src. — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "size=m: the blueprint has no src. — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "size=l: the blueprint has no src. — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer avatar-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
-      ],
-      "findings": []
+      "variants": 6,
+      "calls": 1,
+      "gaps": [],
+      "findings": [
+        "spacers: avatar-image: empty FRAME used as spacing — use padding/gap bound to a spacing variable (3 variants, e.g. size=m, src.=true)",
+        "layout: avatar-initials lineHeight: Figma 18 ≠ code 12 (primitive.lineHeight.normal) (2 variants, e.g. size=s, src.=false)",
+        "layout: avatar-initials lineHeight: Figma 21 ≠ code 14 (primitive.lineHeight.normal) (size=l, src.=false)"
+      ]
     },
     {
       "name": "AvatarGroup",
@@ -64,7 +52,7 @@
     {
       "name": "Badge",
       "status": "ready",
-      "variants": 5,
+      "variants": 10,
       "calls": 1,
       "gaps": [],
       "findings": []
@@ -142,19 +130,12 @@
     {
       "name": "Chip",
       "status": "gaps",
-      "variants": 25,
+      "variants": 50,
       "calls": 2,
-      "gaps": [
-        "BOOLEAN dismissible: no layer chip-dismissible in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN icon.: no layer chip-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "INSTANCE_SWAP icon: no layer chip-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN iconEnd.: no layer chip-icon-end in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "INSTANCE_SWAP iconEnd: no layer chip-icon-end in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
-      ],
+      "gaps": [],
       "findings": [
-        "toggles: dismissible: toggles no layer",
-        "toggles: icon.: toggles no layer",
-        "toggles: iconEnd.: toggles no layer"
+        "spacing: chip-dismiss: paddingLeft = 6 is a literal — bind a spacing variable (50 variants, e.g. variant=neutral, size=s, disabled=false, state=default)",
+        "spacing: chip-dismiss: paddingRight = 6 is a literal — bind a spacing variable (50 variants, e.g. variant=neutral, size=s, disabled=false, state=default)"
       ]
     },
     {
@@ -285,16 +266,19 @@
     {
       "name": "Popover",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 4,
+      "calls": 1,
       "gaps": [
-        "expanded=true: the blueprint has no placement — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer popover-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT children: no layer popover-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "INSTANCE_SWAP trigger: no layer popover-trigger in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [
+        "parity: popover-body-text: layer missing (8 variants, e.g. placement=top, expanded=true)",
+        "layout: popover-content: outside its parent placement=bottom, expanded=true (x 199, width 100 in 100) — anchor it to its side (constraints) (placement=bottom, expanded=true)",
+        "layout: popover-content: outside its parent placement=top, expanded=true (x 199, width 100 in 100) — anchor it to its side (constraints) (placement=top, expanded=true)",
+        "layout: popover-content: outside its parent placement=left, expanded=true (x 195, width 100 in 100) — anchor it to its side (constraints) (placement=left, expanded=true)",
+        "layout: popover-content: outside its parent placement=right, expanded=true (x 271, width 100 in 100) — anchor it to its side (constraints) (placement=right, expanded=true)",
+        "layout: popover-body-text: layer missing (4 variants, e.g. placement=top, expanded=true)"
+      ]
     },
     {
       "name": "RadioButton",
@@ -360,17 +344,15 @@
     {
       "name": "SidePanel",
       "status": "gaps",
-      "variants": 1,
+      "variants": 2,
       "calls": 1,
-      "gaps": [
-        "BOOLEAN showCloseButton: no layer side-panel-show-close-button in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
-      ],
+      "gaps": [],
       "findings": [
-        "spacing: side-panel-header: paddingLeft = 24 is a literal — bind a spacing variable (placement=right)",
-        "spacing: side-panel-header: paddingRight = 72 is a literal — bind a spacing variable (placement=right)",
-        "layout: side-panel-body fontSize: Figma none ≠ code 14 (primitive.fontSize.m) (placement=right)",
-        "layout: side-panel-body lineHeight: Figma none ≠ code 21 (primitive.lineHeight.normal) (placement=right)",
-        "toggles: showCloseButton: toggles no layer"
+        "spacing: side-panel-header: paddingLeft = 24 is a literal — bind a spacing variable (2 variants, e.g. placement=right)",
+        "spacing: side-panel-header: paddingRight = 72 is a literal — bind a spacing variable (2 variants, e.g. placement=right)",
+        "layout: side-panel-close: outside its parent placement=bottom (x 1164, width 100 in 1280) — anchor it to its side (constraints) (placement=bottom)",
+        "layout: side-panel-body fontSize: Figma none ≠ code 14 (primitive.fontSize.m) (2 variants, e.g. placement=right)",
+        "layout: side-panel-body lineHeight: Figma none ≠ code 21 (primitive.lineHeight.normal) (2 variants, e.g. placement=right)"
       ]
     },
     {
@@ -421,29 +403,23 @@
     {
       "name": "Toast",
       "status": "gaps",
-      "variants": 2,
+      "variants": 5,
       "calls": 1,
       "gaps": [],
       "findings": [
-        "layout: toast-title fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (2 variants, e.g. variant=success)",
-        "layout: toast-title lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (2 variants, e.g. variant=success)",
-        "layout: toast-title fontWeight: Figma 400 ≠ code 700 (primitive.fontWeight.bold) (2 variants, e.g. variant=success)",
-        "layout: toast-description fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (2 variants, e.g. variant=success)",
-        "layout: toast-description lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (2 variants, e.g. variant=success)"
+        "layout: toast-title fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (5 variants, e.g. variant=neutral)",
+        "layout: toast-title lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (5 variants, e.g. variant=neutral)",
+        "layout: toast-title fontWeight: Figma 400 ≠ code 700 (primitive.fontWeight.bold) (5 variants, e.g. variant=neutral)",
+        "layout: toast-description fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (5 variants, e.g. variant=neutral)",
+        "layout: toast-description lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (5 variants, e.g. variant=neutral)"
       ]
     },
     {
       "name": "Tooltip",
-      "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        ": the blueprint has no placement, expanded — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer tooltip-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "INSTANCE_SWAP children: no layer tooltip-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
-      ],
-      "findings": []
+      "status": "fails",
+      "gaps": [],
+      "findings": [],
+      "note": "in set_layoutSizingHorizontal: HUG can only be set on auto-layout frames and text nodes"
     }
   ]
 }

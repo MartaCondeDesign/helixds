@@ -23,18 +23,12 @@ type FigmaProp = { name: string; type: string; values?: string[] };
 type MapEntry = { figma: FigmaProp[] | null; rule?: string };
 
 /** Spec gaps known on 2026-12-18, why each is still open. Fix one → take it off (the check says so). */
-export const KNOWN: Record<string, string> = {
-  'Accordion: no axis disabled': 'the spec walks disabled as a state; Figma has it as a false/true VARIANT (rule 16)',
-  'Avatar: no axis src.': 'src.=true needs a story with a photo (With image) per size',
-  'Badge: size skips xs': 'the All variants story renders size s only',
-  'Chip: size skips m': 'the Variants story renders size s only',
-  'Popover: no axis placement': 'the Opened story opens one placement only',
-  'Popover: expanded skips false': 'expanded=false draws only the trigger: no panel to measure',
-  'Tooltip: no axis placement': 'the Always expanded story shows one placement only',
-  'Tooltip: no axis expanded': 'measured open only',
-  'SidePanel: placement skips bottom': 'the Opened story opens on the right only',
-  'Toast: variant skips neutral, info, warning': 'the Opened story fires success and danger only',
-};
+/** Spec gaps still open, each with why. Empty since 2026-12-18 (the 10 found that day were closed): keep it that way. */
+export const KNOWN: Record<string, string> = {};
+
+/** Core components with no spec yet (2026-12-18). A NEW component isn't in this list: it needs a spec before its commit
+ *  (pnpm figma:spec <Name>). Give one of these its spec → take it off. */
+export const NO_SPEC_YET = ['Chart', 'ChipGroup', 'DatePicker', 'DateRangePicker', 'Icon', 'Menu', 'SegmentedControl', 'Table', 'Tabs'];
 
 /** What figma-map says each component draws: VARIANT name → values and rule, `state` aside. */
 function variantsOf(name: string): Record<string, { values: string[]; rule?: string }> | null {
@@ -53,11 +47,16 @@ export function check() {
     if (!fv) continue; // a child set (MenuItem, TabsItem…) is drawn inside its parent's page: figma-map lists the parent
     for (const [axis, { values, rule }] of Object.entries(fv)) {
       if (!(axis in spec.axes)) { (rule === 'list-count' || /^\d+$/.test(values[0] ?? '') ? builder : gaps).push(`${name}: no axis ${axis}`); continue; }
-      const skipped = values.filter(v => !spec.axes[axis]!.includes(v));
+      // an overlay closed draws only its trigger: nothing of its own to measure
+      const skipped = values.filter(v => !spec.axes[axis]!.includes(v) && !(axis === 'expanded' && v === 'false'));
       if (skipped.length) gaps.push(`${name}: ${axis} skips ${skipped.join(', ')}`);
     }
   }
-  return { gaps, builder };
+  // every core component has a spec (the ones listed in NO_SPEC_YET aside): a new component gets one before its commit
+  const core: string[] = read('contracts/manifest.json').components.filter((c: { category: string }) => c.category === 'core').map((c: { name: string }) => c.name);
+  const noSpec = core.filter(n => !SPECS[n] && !NO_SPEC_YET.includes(n));
+  const specced = NO_SPEC_YET.filter(n => SPECS[n]);
+  return { gaps, builder, noSpec, specced };
 }
 
 const pascalToKebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
@@ -111,12 +110,14 @@ export function scaffold(name: string): string {
 function main() {
   const args = process.argv.slice(2);
   if (args[0] === '--check') {
-    const { gaps, builder } = check();
+    const { gaps, builder, noSpec, specced } = check();
     const unknown = gaps.filter(g => !(g in KNOWN));
     const fixed = Object.keys(KNOWN).filter(k => !gaps.includes(k));
     if (unknown.length) console.error(`❌ figma:spec — a spec doesn't walk what Figma draws (scripts/figma/expected-styles.ts):\n${unknown.map(g => '  ' + g).join('\n')}\n  Add the axis or the values to the spec, so pnpm figma:blueprint measures them.`);
     if (fixed.length) console.error(`❌ figma:spec — fixed, take it off KNOWN in scripts/figma/spec.ts:\n${fixed.map(g => '  ' + g).join('\n')}`);
-    if (unknown.length || fixed.length) process.exit(1);
+    if (noSpec.length) console.error(`❌ figma:spec — no Figma spec for ${noSpec.join(', ')}: run pnpm figma:spec <Name>, paste it into scripts/figma/expected-styles.ts and fill its TODOs (a component isn't done until Figma can be built from its Default story)`);
+    if (specced.length) console.error(`❌ figma:spec — ${specced.join(', ')} has a spec now: take it off NO_SPEC_YET in scripts/figma/spec.ts`);
+    if (unknown.length || fixed.length || noSpec.length || specced.length) process.exit(1);
     console.log(`✅ figma:spec — every spec walks its Figma VARIANTs (${gaps.length} known gaps, ${builder.length} list-count axes the builder can't draw yet: ${builder.join('; ')})`);
     return;
   }

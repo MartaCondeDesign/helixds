@@ -69,6 +69,9 @@ const VARIANTS = ['neutral', 'warning', 'info', 'success', 'danger'] as const;
 // is fixed per chip. onDismiss is always wired so the dismissible control has an effect too.
 const ROW = { display: 'flex', gap: 'var(--helix-spacing-2xs)', flexWrap: 'wrap', alignItems: 'center' } as const;
 
+// One chip from its args: the story Figma is built from (variant, size, disabled, icons, dismissible)
+export const Default: Story = { args: { onDismiss: () => {} } };
+
 export const Dismissible: Story = {
   // Default is neutral (gray) via meta.args — dismissible chips are a removable-item pattern (recent
   // searches, attached files), not primarily a status/variant showcase.

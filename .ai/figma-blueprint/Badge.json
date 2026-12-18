@@ -6,13 +6,13 @@
   ],
   "ring": "badge",
   "trees": {
-    "variant=neutral, size=s": {
+    "variant=neutral, size=xs": {
       "layer": "badge",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 66.67,
-        "h": 24
+        "w": 66.84,
+        "h": 20
       },
       "children": [
         {
@@ -20,7 +20,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 48.67,
+            "w": 56.84,
             "h": 18
           },
           "children": [
@@ -50,12 +50,143 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 28.67,
+                "w": 36.84,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Draft",
+              "text": "Active",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "caption-semibold",
+              "vars": {
+                "text": "semantic.color.text.neutral-light"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "paddingLeft": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "itemSpacing": {
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.secondary-interactive-default",
+        "stroke": "semantic.color.border.neutral"
+      }
+    },
+    "variant=neutral, size=s": {
+      "layer": "badge",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 74.84,
+        "h": 24
+      },
+      "children": [
+        {
+          "layer": "badge-content",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 56.84,
+            "h": 18
+          },
+          "children": [
+            {
+              "layer": "badge-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconCheck",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.neutral-light"
+              }
+            },
+            {
+              "layer": "badge-label",
+              "kind": "text",
+              "id": "3",
+              "size": {
+                "w": 36.84,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Active",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -137,13 +268,13 @@
         "stroke": "semantic.color.border.neutral"
       }
     },
-    "variant=info, size=s": {
+    "variant=info, size=xs": {
       "layer": "badge",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 99.81,
-        "h": 24
+        "w": 66.84,
+        "h": 20
       },
       "children": [
         {
@@ -151,7 +282,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 81.81,
+            "w": 56.84,
             "h": 18
           },
           "children": [
@@ -181,12 +312,143 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 61.81,
+                "w": 36.84,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Scheduled",
+              "text": "Active",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "caption-semibold",
+              "vars": {
+                "text": "semantic.color.text.info"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "paddingLeft": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "itemSpacing": {
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.info-light",
+        "stroke": "semantic.color.border.info-light"
+      }
+    },
+    "variant=info, size=s": {
+      "layer": "badge",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 74.84,
+        "h": 24
+      },
+      "children": [
+        {
+          "layer": "badge-content",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 56.84,
+            "h": 18
+          },
+          "children": [
+            {
+              "layer": "badge-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconCheck",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.info"
+              }
+            },
+            {
+              "layer": "badge-label",
+              "kind": "text",
+              "id": "3",
+              "size": {
+                "w": 36.84,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Active",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -266,6 +528,137 @@
       "vars": {
         "fill": "semantic.color.fill.info-light",
         "stroke": "semantic.color.border.info-light"
+      }
+    },
+    "variant=success, size=xs": {
+      "layer": "badge",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 66.84,
+        "h": 20
+      },
+      "children": [
+        {
+          "layer": "badge-content",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 56.84,
+            "h": 18
+          },
+          "children": [
+            {
+              "layer": "badge-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconCheck",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.success"
+              }
+            },
+            {
+              "layer": "badge-label",
+              "kind": "text",
+              "id": "3",
+              "size": {
+                "w": 36.84,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Active",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "caption-semibold",
+              "vars": {
+                "text": "semantic.color.text.success"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "paddingLeft": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "itemSpacing": {
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.success-light",
+        "stroke": "semantic.color.border.success-light"
       }
     },
     "variant=success, size=s": {
@@ -399,13 +792,13 @@
         "stroke": "semantic.color.border.success-light"
       }
     },
-    "variant=warning, size=s": {
+    "variant=warning, size=xs": {
       "layer": "badge",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 85.58,
-        "h": 24
+        "w": 66.84,
+        "h": 20
       },
       "children": [
         {
@@ -413,7 +806,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 67.58,
+            "w": 56.84,
             "h": 18
           },
           "children": [
@@ -443,12 +836,143 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 47.58,
+                "w": 36.84,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Pending",
+              "text": "Active",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "caption-semibold",
+              "vars": {
+                "text": "semantic.color.text.warning"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "paddingLeft": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "itemSpacing": {
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.warning-light",
+        "stroke": "semantic.color.border.warning-light"
+      }
+    },
+    "variant=warning, size=s": {
+      "layer": "badge",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 74.84,
+        "h": 24
+      },
+      "children": [
+        {
+          "layer": "badge-content",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 56.84,
+            "h": 18
+          },
+          "children": [
+            {
+              "layer": "badge-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconCheck",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.warning"
+              }
+            },
+            {
+              "layer": "badge-label",
+              "kind": "text",
+              "id": "3",
+              "size": {
+                "w": 36.84,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Active",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -530,13 +1054,13 @@
         "stroke": "semantic.color.border.warning-light"
       }
     },
-    "variant=danger, size=s": {
+    "variant=danger, size=xs": {
       "layer": "badge",
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 72.59,
-        "h": 24
+        "w": 66.84,
+        "h": 20
       },
       "children": [
         {
@@ -544,7 +1068,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 54.59,
+            "w": 56.84,
             "h": 18
           },
           "children": [
@@ -574,12 +1098,143 @@
               "kind": "text",
               "id": "3",
               "size": {
-                "w": 34.59,
+                "w": 36.84,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Failed",
+              "text": "Active",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "caption-semibold",
+              "vars": {
+                "text": "semantic.color.text.danger"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingRight": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "paddingLeft": {
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
+            },
+            "itemSpacing": {
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
+            }
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "FIXED"
+      },
+      "bind": {
+        "paddingRight": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "paddingLeft": {
+          "value": 4,
+          "token": "semantic.spacing.2xs",
+          "figma": "semantic.spacing.2xs"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "component.badge.radius",
+          "figma": "semantic.radius.full"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        },
+        "height": {
+          "value": 20,
+          "token": "component.badge.height.xs",
+          "figma": "primitive.size.125"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.danger-interactive-light-default",
+        "stroke": "semantic.color.border.danger-light"
+      }
+    },
+    "variant=danger, size=s": {
+      "layer": "badge",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 74.84,
+        "h": 24
+      },
+      "children": [
+        {
+          "layer": "badge-content",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 56.84,
+            "h": 18
+          },
+          "children": [
+            {
+              "layer": "badge-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 12,
+                "h": 12
+              },
+              "children": [],
+              "icon": {
+                "name": "IconCheck",
+                "size": 12
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.danger"
+              }
+            },
+            {
+              "layer": "badge-label",
+              "kind": "text",
+              "id": "3",
+              "size": {
+                "w": 36.84,
+                "h": 18
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Active",
               "sizing": {
                 "h": "HUG",
                 "v": "HUG"
@@ -663,6 +1318,34 @@
     }
   },
   "colors": {
+    "variant=neutral, size=xs": {
+      "light": {
+        "badge": {
+          "fill": "#f1f5f9",
+          "stroke": "#e2e8f0"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#475569"
+        },
+        "badge-label": {
+          "text": "#475569"
+        }
+      },
+      "dark": {
+        "badge": {
+          "fill": "#1e293b",
+          "stroke": "#334155"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#94a3b8"
+        },
+        "badge-label": {
+          "text": "#94a3b8"
+        }
+      }
+    },
     "variant=neutral, size=s": {
       "light": {
         "badge": {
@@ -688,6 +1371,34 @@
         },
         "badge-label": {
           "text": "#94a3b8"
+        }
+      }
+    },
+    "variant=info, size=xs": {
+      "light": {
+        "badge": {
+          "fill": "#f0f9ff",
+          "stroke": "#bae6fd"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#0369a1"
+        },
+        "badge-label": {
+          "text": "#0369a1"
+        }
+      },
+      "dark": {
+        "badge": {
+          "fill": "#0c4a6e",
+          "stroke": "#38bdf8"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#0284c7"
+        },
+        "badge-label": {
+          "text": "#7dd3fc"
         }
       }
     },
@@ -719,6 +1430,34 @@
         }
       }
     },
+    "variant=success, size=xs": {
+      "light": {
+        "badge": {
+          "fill": "#f0fdf4",
+          "stroke": "#bbf7d0"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#15803d"
+        },
+        "badge-label": {
+          "text": "#15803d"
+        }
+      },
+      "dark": {
+        "badge": {
+          "fill": "#14532d",
+          "stroke": "#4ade80"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#16a34a"
+        },
+        "badge-label": {
+          "text": "#86efac"
+        }
+      }
+    },
     "variant=success, size=s": {
       "light": {
         "badge": {
@@ -747,6 +1486,34 @@
         }
       }
     },
+    "variant=warning, size=xs": {
+      "light": {
+        "badge": {
+          "fill": "#fffbeb",
+          "stroke": "#fde68a"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#b45309"
+        },
+        "badge-label": {
+          "text": "#b45309"
+        }
+      },
+      "dark": {
+        "badge": {
+          "fill": "#78350f",
+          "stroke": "#fbbf24"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#d97706"
+        },
+        "badge-label": {
+          "text": "#fcd34d"
+        }
+      }
+    },
     "variant=warning, size=s": {
       "light": {
         "badge": {
@@ -772,6 +1539,34 @@
         },
         "badge-label": {
           "text": "#fcd34d"
+        }
+      }
+    },
+    "variant=danger, size=xs": {
+      "light": {
+        "badge": {
+          "fill": "#fff1f2",
+          "stroke": "#fecdd3"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#dc2626"
+        },
+        "badge-label": {
+          "text": "#b91c1c"
+        }
+      },
+      "dark": {
+        "badge": {
+          "fill": "#7f1d1d",
+          "stroke": "#f87171"
+        },
+        "badge-content": {},
+        "badge-icon": {
+          "text": "#ef4444"
+        },
+        "badge-label": {
+          "text": "#fecdd3"
         }
       }
     },

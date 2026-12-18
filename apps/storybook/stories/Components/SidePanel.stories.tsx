@@ -25,12 +25,13 @@ export default meta;
 type Story = StoryObj<typeof SidePanel>;
 
 export const Default: Story = {
+  // The expanded control opens it (the story Figma is built from); with it off, the button does
   render: (args) => {
     const [open, setOpen] = useState(false);
     return (
       <>
         <Button variant="primary" onClick={() => setOpen(true)}>Open SidePanel</Button>
-        <SidePanel {...args} expanded={open} onDismiss={() => setOpen(false)} />
+        <SidePanel {...args} expanded={args.expanded ?? open} onDismiss={() => setOpen(false)} />
       </>
     );
   },

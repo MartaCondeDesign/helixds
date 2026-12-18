@@ -80,14 +80,16 @@ export const fixToday = (today: string) => {
 // component, and every pointer state (hover/press) silently measures the overlay instead.
 export const SPECS: Record<string, Spec> = {
   Chip: {
-    story: 'components-chip--variants',
-    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['s'], disabled: ['false', 'true'] },
+    story: 'components-chip--default',
+    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['s', 'm'], disabled: ['false', 'true'] },
     states: ['default', 'hover', 'press', 'focus'],
-    args: v => ({ size: v.size!, disabled: v.disabled === 'true' }),
+    args: v => ({ variant: v.variant!, size: v.size!, disabled: v.disabled === 'true' }),
     // the pill is chip-shell (Figma's root); hover/press/focus go to the chip button inside it
     parts: { '(root)': { part: 'chip-shell', fill: true, stroke: true }, 'chip-label': { part: 'chip-label', text: true } },
     target: 'chip',
-    scope: v => `[data-helix-part="chip-shell"][data-variant="${v.variant}"]`,
+    // every optional part rendered so it's measured; Figma's dismissible toggles the chip-dismiss layer
+    blueprintArgs: { icon: 'IconFilter', iconEnd: 'IconCheck', dismissible: true },
+    layerFor: { dismissible: 'chip-dismiss' },
   },
   Input: {
     story: 'components-input--default',
@@ -264,10 +266,11 @@ export const SPECS: Record<string, Spec> = {
   },
   Avatar: {
     story: 'components-avatar--default',
-    axes: { size: ['s', 'm', 'l'] },
+    // src.=true: the With image story's photo (Figma can't load a URL: its image fill is changed per instance)
+    axes: { size: ['s', 'm', 'l'], 'src.': ['false', 'true'] },
     states: ['default'],
-    args: v => ({ size: v.size }),
-    parts: { '(root)': { part: 'avatar-root', fill: true }, 'avatar-initials': { part: 'avatar-initials', text: true } },
+    args: v => ({ size: v.size!, label: 'Pau Torres', ...(v['src.'] === 'true' ? { src: 'avatars/pau.jpg' } : {}) }),
+    parts: { '(root)': { part: 'avatar-root', fill: true }, 'avatar-image': { part: 'avatar-image' }, 'avatar-initials': { part: 'avatar-initials', text: true } },
     target: 'avatar-root',
   },
   PageHeader: {
@@ -288,20 +291,20 @@ export const SPECS: Record<string, Spec> = {
     scope: v => `div:has(> [data-helix-part="spinner"][data-size="${v.size}"])`,
   },
   Badge: {
-    story: 'components-badge--all-variants',
-    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['s'] },
+    story: 'components-badge--default',
+    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'], size: ['xs', 's'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ variant: v.variant!, size: v.size! }),
     parts: { '(root)': { part: 'badge', fill: true, stroke: true }, 'badge-label': { part: 'badge-label', text: true } },
     target: 'badge',
-    scope: v => `[data-helix-part="badge"][data-variant="${v.variant}"]`,
     blueprintArgs: { icon: 'Check' },
   },
   Accordion: {
     story: 'components-accordion--default',
-    axes: { expanded: ['false', 'true'] },
-    states: ['default', 'focus', 'disabled'],
-    args: (v, s) => ({ defaultExpanded: v.expanded === 'true', disabled: s === 'disabled' }),
+    axes: { expanded: ['false', 'true'], disabled: ['false', 'true'] },
+    states: ['default', 'focus'],
+    args: v => ({ defaultExpanded: v.expanded === 'true', disabled: v.disabled === 'true' }),
+    skip: (v, s) => v.disabled === 'true' && s !== 'default', // disabled has no focus (disabled-state.md)
     parts: {
       '(root)': { part: 'accordion-root', fill: true, stroke: true },
       'accordion-title': { part: 'accordion-title', text: true },
@@ -408,10 +411,10 @@ export const SPECS: Record<string, Spec> = {
     },
   },
   Popover: {
-    story: 'components-popover--opened',
-    axes: { expanded: ['true'] }, // expanded=false draws only the trigger: no panel to measure
+    story: 'components-popover--default',
+    axes: { placement: ['top', 'bottom', 'left', 'right'], expanded: ['true'] }, // expanded=false draws only the trigger: no panel to measure
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ placement: v.placement!, expanded: true }),
     parts: {
       'popover-content': { part: 'popover-content', fill: true, stroke: true },
       'popover-title': { part: 'popover-title', text: true },
@@ -420,10 +423,10 @@ export const SPECS: Record<string, Spec> = {
     target: 'popover-content',
   },
   Tooltip: {
-    story: 'components-tooltip--always-expanded',
-    axes: {},
+    story: 'components-tooltip--default',
+    axes: { placement: ['top', 'bottom', 'left', 'right'], expanded: ['true'] }, // expanded=false draws only the trigger
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ placement: v.placement!, expanded: true }),
     parts: { '(root)': { part: 'tooltip-content', fill: true }, 'tooltip-label': { part: 'tooltip-content', text: true } },
     target: 'tooltip-content',
   },
@@ -454,10 +457,11 @@ export const SPECS: Record<string, Spec> = {
     scope: () => '[data-helix-part="modal-root"][open]',
   },
   SidePanel: {
-    story: 'components-sidepanel--opened',
-    axes: { placement: ['right'] },
+    story: 'components-sidepanel--default',
+    axes: { placement: ['right', 'bottom'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ placement: v.placement!, expanded: true }),
+    layerFor: { showCloseButton: 'side-panel-close' },
     parts: { '(root)': { part: 'side-panel-root', fill: true }, 'side-panel-title': { part: 'side-panel-title', text: true }, 'side-panel-body': { part: 'side-panel-body', text: true } },
     target: 'side-panel-root',
     scope: () => '[data-helix-part="side-panel-root"][open]',
@@ -487,10 +491,10 @@ export const SPECS: Record<string, Spec> = {
     target: 'calendar-day',
   },
   Toast: {
-    story: 'components-toast--opened',
-    axes: { variant: ['success', 'danger'] },
+    story: 'components-toast--shown',
+    axes: { variant: ['neutral', 'info', 'success', 'warning', 'danger'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ variant: v.variant!, label: 'Published', description: 'Your changes are now live.' }),
     parts: { '(root)': { part: 'toast', fill: true, stroke: true }, 'toast-icon': { part: 'toast-icon', text: true }, 'toast-title': { part: 'toast-title', text: true }, 'toast-description': { part: 'toast-description', text: true } },
     target: 'toast',
     scope: v => `[data-helix-part="toast"][data-variant="${v.variant}"]`,

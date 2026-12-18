@@ -4,7 +4,7 @@
     "default"
   ],
   "colors": {
-    "size=s": {
+    "size=s, src.=false": {
       "light": {
         "(root)": {
           "fill": "#eff6ff"
@@ -22,7 +22,21 @@
         }
       }
     },
-    "size=m": {
+    "size=s, src.=true": {
+      "light": {
+        "(root)": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
+      }
+    },
+    "size=m, src.=false": {
       "light": {
         "(root)": {
           "fill": "#eff6ff"
@@ -40,7 +54,21 @@
         }
       }
     },
-    "size=l": {
+    "size=m, src.=true": {
+      "light": {
+        "(root)": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
+      }
+    },
+    "size=l, src.=false": {
       "light": {
         "(root)": {
           "fill": "#eff6ff"
@@ -56,11 +84,25 @@
         "avatar-initials": {
           "fill": "#93c5fd"
         }
+      }
+    },
+    "size=l, src.=true": {
+      "light": {
+        "(root)": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "(root)": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
       }
     }
   },
   "layout": {
-    "size=s": {
+    "size=s, src.=false": {
       "(root)": {
         "height": {
           "value": 24,
@@ -97,7 +139,21 @@
         "textStyle": "caption-semibold"
       }
     },
-    "size=m": {
+    "size=s, src.=true": {
+      "(root)": {
+        "height": {
+          "value": 24,
+          "token": "component.avatar.height.s",
+          "figma": "semantic.size.s"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        }
+      }
+    },
+    "size=m, src.=false": {
       "(root)": {
         "height": {
           "value": 32,
@@ -134,7 +190,21 @@
         "textStyle": "caption-semibold"
       }
     },
-    "size=l": {
+    "size=m, src.=true": {
+      "(root)": {
+        "height": {
+          "value": 32,
+          "token": "component.avatar.height.m",
+          "figma": "semantic.size.m"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        }
+      }
+    },
+    "size=l, src.=false": {
       "(root)": {
         "height": {
           "value": 40,
@@ -169,6 +239,20 @@
           "figma": null
         },
         "textStyle": "body-m-semibold"
+      }
+    },
+    "size=l, src.=true": {
+      "(root)": {
+        "height": {
+          "value": 40,
+          "token": "component.avatar.height.l",
+          "figma": "semantic.size.l"
+        },
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        }
       }
     }
   }

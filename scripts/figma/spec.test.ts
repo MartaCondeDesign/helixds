@@ -9,6 +9,12 @@ test('figma:spec --check: every spec gap is known, and every known one still ope
   assert.ok(builder.includes('RadioGroup: no axis options'), 'a list-count axis is the builder\'s gap, not the spec\'s');
 });
 
+test('figma:spec --check: every core component has a spec, the ones not done yet aside', () => {
+  const { noSpec, specced } = check();
+  assert.deepEqual(noSpec, []);
+  assert.deepEqual(specced, []);
+});
+
 test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every optional part', () => {
   const s = scaffold('DatePicker');
   assert.match(s, /axes: \{ invalid: \['false', 'true'\], disabled: \['false', 'true'\], fullWidth: \['false', 'true'\] \}/);

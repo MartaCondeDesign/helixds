@@ -6,7 +6,67 @@
   ],
   "ring": "tooltip-content",
   "trees": {
-    "": {
+    "placement=top, expanded=true": {
+      "layer": "tooltip-content",
+      "kind": "text",
+      "id": "0",
+      "size": {
+        "w": 52.38,
+        "h": 26
+      },
+      "children": [],
+      "textAlign": "LEFT",
+      "text": "Delete",
+      "sizing": {
+        "h": "HUG",
+        "v": "HUG"
+      },
+      "textStyle": "caption-regular",
+      "vars": {
+        "text": "semantic.color.text.inverse"
+      }
+    },
+    "placement=bottom, expanded=true": {
+      "layer": "tooltip-content",
+      "kind": "text",
+      "id": "0",
+      "size": {
+        "w": 52.38,
+        "h": 26
+      },
+      "children": [],
+      "textAlign": "LEFT",
+      "text": "Delete",
+      "sizing": {
+        "h": "HUG",
+        "v": "HUG"
+      },
+      "textStyle": "caption-regular",
+      "vars": {
+        "text": "semantic.color.text.inverse"
+      }
+    },
+    "placement=left, expanded=true": {
+      "layer": "tooltip-content",
+      "kind": "text",
+      "id": "0",
+      "size": {
+        "w": 52.38,
+        "h": 26
+      },
+      "children": [],
+      "textAlign": "LEFT",
+      "text": "Delete",
+      "sizing": {
+        "h": "HUG",
+        "v": "HUG"
+      },
+      "textStyle": "caption-regular",
+      "vars": {
+        "text": "semantic.color.text.inverse"
+      }
+    },
+    "placement=right, expanded=true": {
       "layer": "tooltip-content",
       "kind": "text",
       "id": "0",
@@ -28,7 +88,43 @@
     }
   },
   "colors": {
-    "": {
+    "placement=top, expanded=true": {
+      "light": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "placement=bottom, expanded=true": {
+      "light": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "placement=left, expanded=true": {
+      "light": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "tooltip-content": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "placement=right, expanded=true": {
       "light": {
         "tooltip-content": {
           "text": "#ffffff"

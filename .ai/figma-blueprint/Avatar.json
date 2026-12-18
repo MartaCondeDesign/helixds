@@ -6,7 +6,7 @@
   ],
   "ring": "avatar-root",
   "trees": {
-    "size=s": {
+    "size=s, src.=false": {
       "layer": "avatar-root",
       "kind": "frame",
       "id": "0",
@@ -20,12 +20,12 @@
           "kind": "text",
           "id": "1",
           "size": {
-            "w": 8.73,
+            "w": 7.75,
             "h": 12
           },
           "children": [],
           "textAlign": "LEFT",
-          "text": "A",
+          "text": "P",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -67,7 +67,68 @@
         "fill": "semantic.color.fill.primary-interactive-light-default"
       }
     },
-    "size=m": {
+    "size=s, src.=true": {
+      "layer": "avatar-root",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "children": [
+        {
+          "layer": "avatar-image",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 24,
+            "h": 24
+          },
+          "children": [],
+          "layout": {
+            "mode": "VERTICAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "FILL"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "CENTER",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        },
+        "width": {
+          "value": 24,
+          "token": "component.avatar.height.s",
+          "figma": "semantic.size.s"
+        },
+        "height": {
+          "value": 24,
+          "token": "component.avatar.height.s",
+          "figma": "semantic.size.s"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.primary-interactive-light-default"
+      }
+    },
+    "size=m, src.=false": {
       "layer": "avatar-root",
       "kind": "frame",
       "id": "0",
@@ -81,12 +142,12 @@
           "kind": "text",
           "id": "1",
           "size": {
-            "w": 8.73,
+            "w": 7.75,
             "h": 12
           },
           "children": [],
           "textAlign": "LEFT",
-          "text": "A",
+          "text": "P",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -128,7 +189,68 @@
         "fill": "semantic.color.fill.primary-interactive-light-default"
       }
     },
-    "size=l": {
+    "size=m, src.=true": {
+      "layer": "avatar-root",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "children": [
+        {
+          "layer": "avatar-image",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 32,
+            "h": 32
+          },
+          "children": [],
+          "layout": {
+            "mode": "VERTICAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "FILL"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "CENTER",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        },
+        "width": {
+          "value": 32,
+          "token": "component.avatar.height.m",
+          "figma": "semantic.size.m"
+        },
+        "height": {
+          "value": 32,
+          "token": "component.avatar.height.m",
+          "figma": "semantic.size.m"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.primary-interactive-light-default"
+      }
+    },
+    "size=l, src.=false": {
       "layer": "avatar-root",
       "kind": "frame",
       "id": "0",
@@ -142,12 +264,12 @@
           "kind": "text",
           "id": "1",
           "size": {
-            "w": 10.19,
+            "w": 9.03,
             "h": 14
           },
           "children": [],
           "textAlign": "LEFT",
-          "text": "A",
+          "text": "P",
           "sizing": {
             "h": "HUG",
             "v": "HUG"
@@ -188,10 +310,71 @@
       "vars": {
         "fill": "semantic.color.fill.primary-interactive-light-default"
       }
+    },
+    "size=l, src.=true": {
+      "layer": "avatar-root",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 40,
+        "h": 40
+      },
+      "children": [
+        {
+          "layer": "avatar-image",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 40,
+            "h": 40
+          },
+          "children": [],
+          "layout": {
+            "mode": "VERTICAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "FILL"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "CENTER",
+        "counter": "CENTER",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "cornerRadius": {
+          "value": 9999,
+          "token": "semantic.radius.full",
+          "figma": "semantic.radius.full"
+        },
+        "width": {
+          "value": 40,
+          "token": "component.avatar.height.l",
+          "figma": "semantic.size.l"
+        },
+        "height": {
+          "value": 40,
+          "token": "component.avatar.height.l",
+          "figma": "semantic.size.l"
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.primary-interactive-light-default"
+      }
     }
   },
   "colors": {
-    "size=s": {
+    "size=s, src.=false": {
       "light": {
         "avatar-root": {
           "fill": "#eff6ff"
@@ -209,7 +392,21 @@
         }
       }
     },
-    "size=m": {
+    "size=s, src.=true": {
+      "light": {
+        "avatar-root": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "avatar-root": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
+      }
+    },
+    "size=m, src.=false": {
       "light": {
         "avatar-root": {
           "fill": "#eff6ff"
@@ -227,7 +424,21 @@
         }
       }
     },
-    "size=l": {
+    "size=m, src.=true": {
+      "light": {
+        "avatar-root": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "avatar-root": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
+      }
+    },
+    "size=l, src.=false": {
       "light": {
         "avatar-root": {
           "fill": "#eff6ff"
@@ -243,6 +454,20 @@
         "avatar-initials": {
           "text": "#93c5fd"
         }
+      }
+    },
+    "size=l, src.=true": {
+      "light": {
+        "avatar-root": {
+          "fill": "#eff6ff"
+        },
+        "avatar-image": {}
+      },
+      "dark": {
+        "avatar-root": {
+          "fill": "#1e3a8a"
+        },
+        "avatar-image": {}
       }
     }
   },

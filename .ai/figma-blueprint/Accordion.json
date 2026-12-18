@@ -3,12 +3,11 @@
   "name": "Accordion",
   "states": [
     "default",
-    "focus",
-    "disabled"
+    "focus"
   ],
   "ring": "accordion-header",
   "trees": {
-    "expanded=false": {
+    "expanded=false, disabled=false": {
       "layer": "accordion-root",
       "kind": "frame",
       "id": "0",
@@ -153,7 +152,152 @@
         "stroke": "semantic.color.border.neutral"
       }
     },
-    "expanded=true": {
+    "expanded=false, disabled=true": {
+      "layer": "accordion-root",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 1248,
+        "h": 47
+      },
+      "children": [
+        {
+          "layer": "accordion-header",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 1246,
+            "h": 45
+          },
+          "children": [
+            {
+              "layer": "accordion-title",
+              "kind": "text",
+              "id": "2",
+              "size": {
+                "w": 106.92,
+                "h": 21
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Shipping details",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-m-medium",
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            },
+            {
+              "layer": "accordion-chevron",
+              "kind": "icon",
+              "id": "3",
+              "size": {
+                "w": 16,
+                "h": 16
+              },
+              "children": [],
+              "icon": {
+                "name": "IconChevronDown",
+                "size": 16
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "SPACE_BETWEEN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            },
+            "paddingRight": {
+              "value": 16,
+              "token": "component.accordion.padding-x",
+              "figma": "semantic.spacing.component-l"
+            },
+            "paddingBottom": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            },
+            "paddingLeft": {
+              "value": 16,
+              "token": "component.accordion.padding-x",
+              "figma": "semantic.spacing.component-l"
+            },
+            "itemSpacing": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            }
+          }
+        },
+        {
+          "layer": "accordion-panel",
+          "kind": "text",
+          "id": "4",
+          "size": {
+            "w": 1246,
+            "h": 0
+          },
+          "children": [],
+          "textAlign": "LEFT",
+          "text": "Orders ship within 3-5 business days. Express shipping is available at checkout.",
+          "sizing": {
+            "h": "FILL",
+            "v": "HUG"
+          },
+          "vars": {
+            "text": "semantic.color.text.neutral"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "HUG"
+      },
+      "bind": {
+        "cornerRadius": {
+          "value": 8,
+          "token": "component.accordion.radius",
+          "figma": "semantic.radius.l"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
+      }
+    },
+    "expanded=true, disabled=false": {
       "layer": "accordion-root",
       "kind": "frame",
       "id": "0",
@@ -318,10 +462,176 @@
         "fill": "semantic.color.fill.page",
         "stroke": "semantic.color.border.neutral"
       }
+    },
+    "expanded=true, disabled=true": {
+      "layer": "accordion-root",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 1248,
+        "h": 80
+      },
+      "children": [
+        {
+          "layer": "accordion-header",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 1246,
+            "h": 45
+          },
+          "children": [
+            {
+              "layer": "accordion-title",
+              "kind": "text",
+              "id": "2",
+              "size": {
+                "w": 106.92,
+                "h": 21
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Shipping details",
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "textStyle": "body-m-medium",
+              "vars": {
+                "text": "semantic.color.text.disabled"
+              }
+            },
+            {
+              "layer": "accordion-chevron",
+              "kind": "icon",
+              "id": "3",
+              "size": {
+                "w": 16,
+                "h": 16
+              },
+              "children": [],
+              "icon": {
+                "name": "IconChevronDown",
+                "size": 16
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "SPACE_BETWEEN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            },
+            "paddingRight": {
+              "value": 16,
+              "token": "component.accordion.padding-x",
+              "figma": "semantic.spacing.component-l"
+            },
+            "paddingBottom": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            },
+            "paddingLeft": {
+              "value": 16,
+              "token": "component.accordion.padding-x",
+              "figma": "semantic.spacing.component-l"
+            },
+            "itemSpacing": {
+              "value": 12,
+              "token": "component.accordion.padding-y",
+              "figma": "semantic.spacing.component-m"
+            }
+          }
+        },
+        {
+          "layer": "accordion-panel",
+          "kind": "frame",
+          "id": "4",
+          "size": {
+            "w": 1246,
+            "h": 33
+          },
+          "children": [
+            {
+              "layer": "accordion-panel-inner",
+              "kind": "text",
+              "id": "5",
+              "size": {
+                "w": 1246,
+                "h": 33
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "text": "Orders ship within 3-5 business days. Express shipping is available at checkout.",
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.text.neutral"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "VERTICAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FILL",
+            "v": "HUG"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "HUG",
+        "v": "HUG"
+      },
+      "bind": {
+        "cornerRadius": {
+          "value": 8,
+          "token": "component.accordion.radius",
+          "figma": "semantic.radius.l"
+        },
+        "strokeWeight": {
+          "value": 1,
+          "token": null,
+          "figma": null
+        }
+      },
+      "vars": {
+        "fill": "semantic.color.fill.disabled",
+        "stroke": "semantic.color.border.neutral-light"
+      }
     }
   },
   "colors": {
-    "expanded=false, state=default": {
+    "expanded=false, disabled=false, state=default": {
       "light": {
         "accordion-root": {
           "fill": "#ffffff",
@@ -355,7 +665,7 @@
         }
       }
     },
-    "expanded=false, state=focus": {
+    "expanded=false, disabled=false, state=focus": {
       "light": {
         "accordion-root": {
           "fill": "#ffffff",
@@ -393,7 +703,7 @@
         }
       }
     },
-    "expanded=false, state=disabled": {
+    "expanded=false, disabled=true, state=default": {
       "light": {
         "accordion-root": {
           "fill": "#f1f5f9",
@@ -427,7 +737,7 @@
         }
       }
     },
-    "expanded=true, state=default": {
+    "expanded=true, disabled=false, state=default": {
       "light": {
         "accordion-root": {
           "fill": "#ffffff",
@@ -463,7 +773,7 @@
         }
       }
     },
-    "expanded=true, state=focus": {
+    "expanded=true, disabled=false, state=focus": {
       "light": {
         "accordion-root": {
           "fill": "#ffffff",
@@ -503,7 +813,7 @@
         }
       }
     },
-    "expanded=true, state=disabled": {
+    "expanded=true, disabled=true, state=default": {
       "light": {
         "accordion-root": {
           "fill": "#f1f5f9",
@@ -541,7 +851,7 @@
     }
   },
   "warnings": [
-    "accordion-panel: its typography comes from no semantic.textStyle — no Text Style to apply",
-    "accordion-panel-inner: its typography comes from no semantic.textStyle — no Text Style to apply"
+    "accordion-panel: its typography comes from no semantic.textStyle — no Text Style to apply (2 variants)",
+    "accordion-panel-inner: its typography comes from no semantic.textStyle — no Text Style to apply (2 variants)"
   ]
 }
