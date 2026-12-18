@@ -38,12 +38,8 @@ Scope: `@helixds`. Token prefix: `--helix-`. Data prefix: `data-helix-`.
    - **Border-radius:** always a `--helix-*` token. No exceptions.
    - **Spacing/padding:** always a token, **except** values above `128px` (`primitive.spacing.32`,
      the top of the scale) — those have no token and are legitimately hardcoded px.
-     **An off-scale distance (6px, 10px…) is never hardcoded:** split it into scale tokens across nested
-     boxes — e.g. Badge's 6px side padding = 4px on the root (`spacing-2xs`) + 2px on an inner
-     `badge-content` wrapper (`spacing-3xs`); Chip's 6px icon gap = 4px gap + 2px padding on `chip-icon`.
-     Same structure in Figma: a nested auto-layout with each part bound to its spacing variable.
-     A `calc()` that adds spacing tokens in one box (`calc(var(--helix-spacing-2xs) + var(--helix-spacing-3xs))`) is the
-     same off-scale value hidden: Figma can't bind a sum. `pnpm verify:spacing-split` (pre-commit) refuses it.
+     **An off-scale distance (6px, 10px…)** is split across nested boxes, one token each, in code and in Figma:
+     [ADR-002](docs/ADR/ADR-002-token-strategy.md) → "Off-scale distances".
    - **Groups:** elements of the same kind one after another (buttons, icon buttons, chips, badges) are
      `var(--helix-spacing-2xs)` (4px) apart — wider only between different groups. See
      `.ai/maps/patterns/group-spacing.md`.
@@ -240,8 +236,7 @@ pnpm docs:missing-tokens    every raw value a component applies with no token (c
                             CI checks it's current. min/max sizes and distances above 128px (rule 3) are listed apart as allowed
 pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern form-field) share one size set — today m only,
                             no size prop; one field with more sizes fails it. Runs in pre-commit
-pnpm verify:spacing-split   no padding or gap in globals.css adds spacing tokens in one box (calc(2xs + 3xs) = 6px): an
-                            off-scale distance is split across nested boxes, one token each (rule 3). Runs in pre-commit
+pnpm verify:spacing-split   ADR-002 "Off-scale distances": no padding or gap adds spacing tokens in one box. Pre-commit
 pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,
                             .types.ts JSDoc); colon, comma or parentheses instead (owner 2026-12-16). Runs in pre-commit
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract

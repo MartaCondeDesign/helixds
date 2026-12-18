@@ -34,6 +34,27 @@ CSS naming: `--helix-{path-with-dashes}` (semantic and primitive prefixes stripp
 **Dark mode:** Token file defines semantic overrides under `[data-theme="dark"]`
 AND `@media (prefers-color-scheme: dark)` to handle both explicit toggle and OS default.
 
+## Off-scale distances: one box per token (2026-12-18)
+
+The spacing scale has no 6px, 10px… An off-scale distance is never hardcoded and never summed in one box: it is
+split into scale tokens across nested boxes, each box bound to one spacing token.
+
+- Badge's 6px side padding = 4px on the root (`semantic.spacing.2xs`) + 2px on the inner `badge-content` (`semantic.spacing.3xs`).
+- Chip's 6px icon gap = 4px gap + 2px padding on `chip-icon`.
+- Chip's dismiss button: 4px on `chip-dismiss` + 2px on the inner `chip-dismiss-icon`.
+
+**Not allowed:** `calc(var(--helix-spacing-2xs) + var(--helix-spacing-3xs))` on one box. It is the same off-scale
+value hidden: Figma can't bind a sum to a variable, so the design ends up with a raw 6.
+
+**In code:** the inner box is a part of its own (`data-helix-part`), listed in the contract's anatomy.
+**In Figma:** the same nested auto layouts, each padding or gap bound to its spacing variable.
+
+**Enforced:** `pnpm verify:spacing-split` (`scripts/verify-spacing-split.ts`, pre-commit) fails on a padding or gap
+that adds spacing tokens in one box. Its `KNOWN` list holds the one accepted case, with its reason: Combobox's
+input padding, which reserves room for an absolutely positioned icon.
+
+Distances above 128px (the top of the scale) and min/max sizes are not covered: they have no token.
+
 ## Consequences
 
 - **Positive:** Adding a dark mode value is a one-line change in tokens.json.

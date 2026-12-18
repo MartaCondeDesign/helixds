@@ -43,11 +43,7 @@ CSS targets these attributes — never class selectors:
 
 ### An off-scale distance takes one box per token
 
-6px, 10px… have no spacing token. Split them across nested boxes, each bound to one token: Badge's 6px side padding is
-4px on the root (`spacing-2xs`) + 2px on an inner `badge-content` (`spacing-3xs`); Chip's dismiss is 4px on the button +
-2px on `chip-dismiss-icon`. Never one box with `calc(var(--helix-spacing-2xs) + var(--helix-spacing-3xs))`: Figma can't
-bind a sum, so the design would carry a raw 6. Add the inner part to the contract's anatomy, and draw the same nested auto
-layouts in Figma. `pnpm verify:spacing-split` (pre-commit) refuses a sum.
+See [ADR-002](../../docs/ADR/ADR-002-token-strategy.md) → "Off-scale distances" (`pnpm verify:spacing-split`).
 
 ## Icons — always through the `Icon` wrapper
 
