@@ -8184,7 +8184,9 @@
           "text": "#475569"
         },
         "calendar-grid-row 2": {},
-        "calendar-day": {},
+        "calendar-day": {
+          "ring": "outline"
+        },
         "calendar-day-text": {
           "text": "#0f172a"
         },
@@ -8354,7 +8356,9 @@
           "text": "#94a3b8"
         },
         "calendar-grid-row 2": {},
-        "calendar-day": {},
+        "calendar-day": {
+          "ring": "outline"
+        },
         "calendar-day-text": {
           "text": "#f1f5f9"
         },
@@ -9973,7 +9977,9 @@
           "text": "#475569"
         },
         "calendar-grid-row 2": {},
-        "calendar-day": {},
+        "calendar-day": {
+          "ring": "outline"
+        },
         "calendar-day-text": {
           "text": "#0f172a"
         },
@@ -10332,7 +10338,9 @@
           "text": "#94a3b8"
         },
         "calendar-grid-row 2": {},
-        "calendar-day": {},
+        "calendar-day": {
+          "ring": "outline"
+        },
         "calendar-day-text": {
           "text": "#f1f5f9"
         },

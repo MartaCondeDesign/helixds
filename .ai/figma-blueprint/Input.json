@@ -51,7 +51,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -89,21 +89,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -225,7 +259,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -263,21 +297,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 286,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -290,24 +358,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "6",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -453,7 +520,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -491,21 +558,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -622,7 +723,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -660,21 +761,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1214,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -687,24 +822,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "6",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -822,21 +956,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -935,21 +1103,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 286,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -962,24 +1164,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "4",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -1102,21 +1303,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -1210,21 +1445,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1214,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -1237,24 +1506,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "4",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -1395,7 +1663,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -1433,21 +1701,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -1570,7 +1872,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -1608,21 +1910,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -1717,21 +2053,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -1831,21 +2201,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -1963,7 +2367,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -2001,21 +2405,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -2138,7 +2576,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -2176,21 +2614,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -2285,21 +2757,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -2399,21 +2905,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Placeholder",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Placeholder",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -2531,7 +3071,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -2569,21 +3109,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -2705,7 +3279,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -2743,21 +3317,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 286,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -2770,24 +3378,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "6",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -2933,7 +3540,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -2971,21 +3578,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -3102,7 +3743,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -3140,21 +3781,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1214,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -3167,24 +3842,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "6",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -3302,21 +3976,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -3415,21 +4123,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 286,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -3442,24 +4184,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "4",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -3582,21 +4323,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -3690,21 +4465,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1214,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             },
             {
@@ -3717,24 +4526,23 @@
               },
               "children": [
                 {
-                  "layer": "input-spinner-icon",
-                  "kind": "icon",
+                  "layer": "spinner",
+                  "kind": "instance",
                   "id": "4",
                   "size": {
                     "w": 16,
                     "h": 16
                   },
                   "children": [],
-                  "icon": {
-                    "name": null,
-                    "size": 16
+                  "of": {
+                    "component": "Spinner",
+                    "props": {
+                      "size": 16
+                    }
                   },
                   "sizing": {
                     "h": "HUG",
                     "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.icon.neutral-light"
                   }
                 }
               ],
@@ -3875,7 +4683,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -3913,21 +4721,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4050,7 +4892,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -4088,21 +4930,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4197,21 +5073,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4311,21 +5221,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.disabled"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4443,7 +5387,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -4481,21 +5425,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4618,7 +5596,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 11.02,
+                "w": 11.03,
                 "h": 17
               },
               "children": [],
@@ -4656,21 +5634,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "4",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "4",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4765,21 +5777,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 318,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4879,21 +5925,55 @@
           "children": [
             {
               "layer": "input-field",
-              "kind": "text",
+              "kind": "frame",
               "id": "2",
               "size": {
                 "w": 1246,
                 "h": 30
               },
-              "children": [],
-              "textAlign": "LEFT",
-              "text": "Typed text",
+              "children": [
+                {
+                  "layer": "input-field-text",
+                  "kind": "text",
+                  "id": "2",
+                  "text": "Typed text",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  },
+                  "textStyle": "body-m-regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
               "sizing": {
                 "h": "FILL",
-                "v": "HUG"
+                "v": "FILL"
               },
-              "vars": {
-                "text": "semantic.color.text.neutral"
+              "bind": {
+                "paddingRight": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                },
+                "paddingLeft": {
+                  "value": 12,
+                  "token": "primitive.spacing.75",
+                  "figma": "primitive.spacing.75"
+                }
               }
             }
           ],
@@ -4984,7 +6064,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5004,7 +6085,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5026,7 +6108,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5046,7 +6129,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5066,9 +6150,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5086,9 +6172,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5110,13 +6198,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -5134,13 +6220,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -5160,7 +6244,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5180,7 +6265,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5202,7 +6288,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5222,7 +6309,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5242,9 +6330,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5262,9 +6352,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5286,13 +6378,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -5310,13 +6400,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -5329,7 +6417,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5342,7 +6431,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5357,7 +6447,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5370,7 +6461,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5383,9 +6475,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5396,9 +6490,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5413,13 +6509,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -5430,13 +6524,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -5449,7 +6541,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5462,7 +6555,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5477,7 +6571,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5490,7 +6585,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5503,9 +6599,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-description": {
@@ -5516,9 +6614,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5533,13 +6633,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -5550,13 +6648,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -5576,7 +6672,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5596,7 +6693,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -5618,7 +6716,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5638,7 +6737,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -5653,7 +6753,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5666,7 +6767,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -5681,7 +6783,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -5694,7 +6797,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -5716,7 +6820,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5736,7 +6841,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5758,7 +6864,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5778,7 +6885,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5798,9 +6906,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5818,9 +6928,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5842,7 +6954,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5862,7 +6975,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5884,7 +6998,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5904,7 +7019,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5924,9 +7040,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5944,9 +7062,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5961,7 +7081,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -5974,7 +7095,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -5989,7 +7111,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -6002,7 +7125,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -6015,9 +7139,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -6028,9 +7154,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -6045,7 +7173,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -6058,7 +7187,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -6073,7 +7203,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -6086,7 +7217,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -6099,9 +7231,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#64748b"
         },
         "input-error": {
@@ -6112,9 +7246,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-error": {
@@ -6136,7 +7272,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6156,7 +7293,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6178,7 +7316,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6198,7 +7337,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6218,9 +7358,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6238,9 +7380,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6262,13 +7406,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -6286,13 +7428,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -6312,7 +7452,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6332,7 +7473,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6354,7 +7496,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6374,7 +7517,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6394,9 +7538,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6414,9 +7560,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6438,13 +7586,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -6462,13 +7608,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -6481,7 +7625,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6494,7 +7639,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6509,7 +7655,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6522,7 +7669,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6535,9 +7683,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6548,9 +7698,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6565,13 +7717,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -6582,13 +7732,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -6601,7 +7749,8 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6614,7 +7763,8 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6629,7 +7779,8 @@
           "fill": "#ffffff",
           "stroke": "#94a3b8"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6642,7 +7793,8 @@
           "fill": "#0f172a",
           "stroke": "#475569"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6655,9 +7807,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#3b82f6"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-description": {
@@ -6668,9 +7822,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#60a5fa"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-description": {
@@ -6685,13 +7841,11 @@
           "fill": "#ffffff",
           "stroke": "#e2e8f0"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#475569"
-        },
         "input-description": {
           "text": "#475569"
         }
@@ -6702,13 +7856,11 @@
           "fill": "#0f172a",
           "stroke": "#334155"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-spinner": {},
-        "input-spinner-icon": {
-          "text": "#94a3b8"
-        },
         "input-description": {
           "text": "#94a3b8"
         }
@@ -6728,7 +7880,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -6748,7 +7901,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -6770,7 +7924,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -6790,7 +7945,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -6805,7 +7961,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -6818,7 +7975,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -6833,7 +7991,8 @@
           "fill": "#f1f5f9",
           "stroke": "#f1f5f9"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#94a3b8"
         },
         "input-description": {
@@ -6846,7 +8005,8 @@
           "fill": "#1e293b",
           "stroke": "#1e293b"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#475569"
         },
         "input-description": {
@@ -6868,7 +8028,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -6888,7 +8049,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -6910,7 +8072,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -6930,7 +8093,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -6950,9 +8114,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -6970,9 +8136,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -6994,7 +8162,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7014,7 +8183,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7036,7 +8206,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7056,7 +8227,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7076,9 +8248,11 @@
         },
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7096,9 +8270,11 @@
         },
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7113,7 +8289,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7126,7 +8303,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7141,7 +8319,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7154,7 +8333,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7167,9 +8347,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7180,9 +8362,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7197,7 +8381,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7210,7 +8395,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7225,7 +8411,8 @@
           "fill": "#ffffff",
           "stroke": "#dc2626"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7238,7 +8425,8 @@
           "fill": "#0f172a",
           "stroke": "#f87171"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7251,9 +8439,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#0f172a"
         },
         "input-error": {
@@ -7264,9 +8454,11 @@
         "input-root": {},
         "input-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
-        "input-field": {
+        "input-field": {},
+        "input-field-text": {
           "text": "#f1f5f9"
         },
         "input-error": {
@@ -7275,7 +8467,5 @@
       }
     }
   },
-  "warnings": [
-    "input-field: its typography comes from no semantic.textStyle — no Text Style to apply (32 variants)"
-  ]
+  "warnings": []
 }

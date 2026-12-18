@@ -644,7 +644,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 72.44,
+        "w": 72.45,
         "h": 24
       },
       "children": [
@@ -653,7 +653,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 46.44,
+            "w": 46.45,
             "h": 22
           },
           "children": [
@@ -662,7 +662,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 46.44,
+                "w": 46.45,
                 "h": 18
               },
               "children": [],
@@ -749,7 +749,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 72.44,
+        "w": 72.45,
         "h": 24
       },
       "children": [
@@ -758,7 +758,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 46.44,
+            "w": 46.45,
             "h": 22
           },
           "children": [
@@ -767,7 +767,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 46.44,
+                "w": 46.45,
                 "h": 18
               },
               "children": [],
@@ -1131,7 +1131,8 @@
       "light": {
         "chip-shell": {
           "fill": "#f8fafc",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1141,7 +1142,8 @@
       "dark": {
         "chip-shell": {
           "fill": "#1e293b",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1251,7 +1253,8 @@
       "light": {
         "chip-shell": {
           "fill": "#f0f9ff",
-          "stroke": "#0284c7"
+          "stroke": "#0284c7",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1261,7 +1264,8 @@
       "dark": {
         "chip-shell": {
           "fill": "#0c4a6e",
-          "stroke": "#38bdf8"
+          "stroke": "#38bdf8",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1371,7 +1375,8 @@
       "light": {
         "chip-shell": {
           "fill": "#f0fdf4",
-          "stroke": "#16a34a"
+          "stroke": "#16a34a",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1381,7 +1386,8 @@
       "dark": {
         "chip-shell": {
           "fill": "#14532d",
-          "stroke": "#4ade80"
+          "stroke": "#4ade80",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1491,7 +1497,8 @@
       "light": {
         "chip-shell": {
           "fill": "#fffbeb",
-          "stroke": "#d97706"
+          "stroke": "#d97706",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1501,7 +1508,8 @@
       "dark": {
         "chip-shell": {
           "fill": "#78350f",
-          "stroke": "#fbbf24"
+          "stroke": "#fbbf24",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1611,7 +1619,8 @@
       "light": {
         "chip-shell": {
           "fill": "#fff1f2",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {
@@ -1621,7 +1630,8 @@
       "dark": {
         "chip-shell": {
           "fill": "#7f1d1d",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "chip": {},
         "chip-label": {

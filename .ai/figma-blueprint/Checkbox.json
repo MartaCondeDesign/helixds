@@ -1870,7 +1870,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "checkbox-text": {},
         "checkbox-text-text": {
@@ -1888,7 +1889,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "checkbox-text": {},
         "checkbox-text-text": {
@@ -2022,7 +2024,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-text": {},
         "checkbox-text-text": {
@@ -2040,7 +2043,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-text": {},
         "checkbox-text-text": {
@@ -2148,7 +2152,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2169,7 +2174,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2324,7 +2330,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2345,7 +2352,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2456,7 +2464,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2477,7 +2486,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2632,7 +2642,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"
@@ -2653,7 +2664,8 @@
         "checkbox-label": {},
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-indicator": {
           "text": "#ffffff"

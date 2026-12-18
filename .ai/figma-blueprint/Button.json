@@ -267,7 +267,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -365,7 +366,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -939,7 +941,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -1037,7 +1040,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -1611,7 +1615,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -1709,7 +1714,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -2283,7 +2289,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -2381,7 +2388,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -2955,7 +2963,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -3053,7 +3062,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -3627,7 +3637,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -3725,7 +3736,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -4291,7 +4303,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -4385,7 +4398,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -4947,7 +4961,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -5041,7 +5056,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -5603,7 +5619,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -5697,7 +5714,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -6267,7 +6285,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -6365,7 +6384,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -6939,7 +6959,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -7037,7 +7058,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -7611,7 +7633,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -7709,7 +7732,8 @@
           "children": [],
           "icon": {
             "name": null,
-            "size": 14
+            "size": 14,
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 9 9\"/></svg>"
           },
           "sizing": {
             "h": "HUG",
@@ -8127,7 +8151,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8142,7 +8167,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8255,7 +8281,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8270,7 +8297,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8499,7 +8527,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8514,7 +8543,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8627,7 +8657,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8642,7 +8673,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8871,7 +8903,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8886,7 +8919,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -8999,7 +9033,8 @@
       "light": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -9014,7 +9049,8 @@
       "dark": {
         "button": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -9243,7 +9279,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -9258,7 +9295,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -9371,7 +9409,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -9386,7 +9425,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -9615,7 +9655,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -9630,7 +9671,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -9743,7 +9785,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -9758,7 +9801,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -9987,7 +10031,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -10002,7 +10047,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -10115,7 +10161,8 @@
       "light": {
         "button": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#0f172a"
@@ -10130,7 +10177,8 @@
       "dark": {
         "button": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#f1f5f9"
@@ -10347,7 +10395,9 @@
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, fullWidth=false, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -10359,7 +10409,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -10459,7 +10511,9 @@
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, fullWidth=true, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -10471,7 +10525,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -10675,7 +10731,9 @@
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, fullWidth=false, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -10687,7 +10745,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -10787,7 +10847,9 @@
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, fullWidth=true, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -10799,7 +10861,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -11003,7 +11067,9 @@
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, fullWidth=false, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -11015,7 +11081,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -11115,7 +11183,9 @@
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, fullWidth=true, state=focus": {
       "light": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#0f172a"
         },
@@ -11127,7 +11197,9 @@
         }
       },
       "dark": {
-        "button": {},
+        "button": {
+          "ring": "outline"
+        },
         "button-icon": {
           "text": "#f1f5f9"
         },
@@ -11343,7 +11415,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11358,7 +11431,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11471,7 +11545,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11486,7 +11561,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11715,7 +11791,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11730,7 +11807,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11843,7 +11921,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -11858,7 +11937,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -12087,7 +12167,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -12102,7 +12183,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -12215,7 +12297,8 @@
       "light": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
@@ -12230,7 +12313,8 @@
       "dark": {
         "button": {
           "fill": "#dc2626",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "button-icon": {
           "text": "#ffffff"
