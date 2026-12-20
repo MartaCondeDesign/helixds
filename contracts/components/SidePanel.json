@@ -74,7 +74,7 @@
     {"part": "side-panel-root", "label": "transition", "token": "--helix-sidePanel-duration-close", "kind": "animation"},
     {"part": "side-panel-root", "label": "transition", "token": "--helix-sidePanel-easing", "kind": "animation"},
     {"part": "side-panel-root", "label": "transition-duration", "token": "--helix-sidePanel-duration-open", "kind": "animation", "meta": "When state open"},
-    {"part": "side-panel-root", "label": "max-width", "token": "--helix-spacing-xl", "kind": "space", "meta": "When placement right"},
+    {"part": "side-panel-root", "label": "max-width", "value": "100vw - 64px", "kind": "other", "meta": "When placement right. Raw value, never a token (ADR-002, owner 2026-12-20)"},
     {"part": "side-panel-header", "label": "padding", "token": "--helix-sidePanel-padding", "kind": "space"},
     {"part": "side-panel-header", "label": "padding", "token": "--helix-sidePanel-closeInset", "kind": "space"},
     {"part": "side-panel-title", "label": "font-family", "token": "--helix-textStyle-heading-xl-bold-fontFamily", "kind": "typography"},

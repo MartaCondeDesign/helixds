@@ -25,6 +25,10 @@
   characteristic decided by the consumer, the component, or the pattern in use (e.g. Modal's
   `min-height: 400px`). There is no system token for this — a hardcoded px value here is correct,
   not a violation (see `Button.json`'s `sizing.width` note).
+  **Never a token, not even in part** (owner 2026-12-20): a max-width or min-width is written whole as a raw value,
+  including the margin it keeps from the viewport (`min(560px, calc(100vw - 64px))`, not
+  `calc(100vw - var(--helix-spacing-xl) * 2)`). A spacing token there would tie a layout limit to the spacing scale,
+  and the Tokens panel would list it as spacing. The contract's `tokens` row for it is a `value` row, not a token row.
 - **Shadow:** reserved for surfaces that visually float above other content — Modal, Tooltip,
   Popover, Menu (see [ADR-002 › Elevation](docs/ADR/ADR-002-tokens-and-visual-foundations.md)). Never use shadow on inline
   content groupings like `Card` (and anything composed from it, e.g. the StatCard metric-card
