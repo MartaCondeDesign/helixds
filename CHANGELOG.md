@@ -99,11 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name (latest commit)
-  - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
-  - Tiles are white (Card fill), like every card
-  - Sort arrows in every TableCard header take the header's gray, like its text
-  - An opened row has 16px above and below, and its content starts in the Name column
+- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88) ([#88](https://github.com/MartaCondeDesign/helixds/pull/88))
+  - Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name
 - 2026-12-20 — Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86) ([`6d3f7e5`](https://github.com/MartaCondeDesign/helixds/commit/6d3f7e5))
   - Metrics › Props: every prop name across the catalogue, and Prop Consistency in the Health Score
   - pnpm analyze:props reads every contract's props into .ai/maps/props-analysis.json (pre-commit, CI checks it's current): each name, how many components carry it, its kind (enum, string, boolean, slot, number, icon, function, object), type discordance (one name, two kinds) and enum discordance (one name, several value sets)
