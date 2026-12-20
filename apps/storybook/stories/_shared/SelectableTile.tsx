@@ -18,9 +18,9 @@ const CSS = `
   background: var(--helix-color-fill-page);
   transition: background-color var(--helix-duration-fast) ease, border-color var(--helix-duration-fast) ease;
 }
-[data-selectable-tile]:hover { background: var(--helix-color-fill-surface); }
+[data-selectable-tile]:hover { background: var(--helix-color-fill-secondary-interactive-default); }
 [data-selectable-tile][data-tone="muted"] { background: var(--helix-color-fill-surface); }
-[data-selectable-tile][data-tone="muted"]:hover { background: var(--helix-color-fill-secondary-interactive-default); }
+[data-selectable-tile][data-tone="muted"]:hover { background: var(--helix-color-fill-secondary-interactive-hover); }
 [data-selectable-tile][aria-pressed="true"],
 [data-selectable-tile][aria-pressed="true"]:hover {
   border-color: var(--helix-color-border-focus);
