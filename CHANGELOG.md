@@ -99,7 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-18 — Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85) ([#85](https://github.com/MartaCondeDesign/helixds/pull/85))
+- 2026-12-20 — Metrics › Props: every prop name across the catalogue, and Prop Consistency in the Health Score (latest commit)
+  - pnpm analyze:props reads every contract's props into .ai/maps/props-analysis.json (pre-commit, CI checks it's current): each name, how many components carry it, its kind (enum, string, boolean, slot, number, icon, function, object), type discordance (one name, two kinds) and enum discordance (one name, several value sets)
+  - Metrics › Props page: By name / By component, filter tiles per kind and per discordance, a filter, rows that open to their components, the type split and the value-set matrix (Set A, B, C; bold rows are in every set)
+  - Prop Consistency (shared prop names that agree, 83% today) is a fifth % metric of the Health Score (owner 2026-12-20), with its card on Health; ADR-005 › Metrics updated
+- 2026-12-18 — Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85) ([`ca97d22`](https://github.com/MartaCondeDesign/helixds/commit/ca97d22))
   - The off-scale spacing rule lives in ADR-002; CLAUDE.md and the guides point to it
   - Twelve ADRs become six; CLAUDE.md keeps only governance
 - 2026-12-18 — Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84) ([`25ce6cd`](https://github.com/MartaCondeDesign/helixds/commit/25ce6cd))
