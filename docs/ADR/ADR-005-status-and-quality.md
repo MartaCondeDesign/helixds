@@ -114,12 +114,12 @@ Health or the stability status. Only automatic checks are scored.
 ### Metrics section in Storybook
 
 **Metrics section** (owner's structure 2026-12-16) — every page about Helix's own numbers lives under `Metrics/`, in this
-order: **Health** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability and
-Component Status, equal weight; AI Speed is a time, shown on its card and chart but never averaged in (owner 2026-12-16) — the design system in numbers (components, semantic tokens by type), one card
-per metric and a chart of each by day, month or year · Table: every metric Helix measures, then what the Health Score measures today) · **Usage** (Table, Graph) · **Status** (Table, Overview — status by day)
+order: **Health** (Dashboard: the Health Score big — the average of Accessibility, Figma Alignment, AI Readability,
+Component Status and Prop Consistency (owner 2026-12-20), equal weight; AI Speed is a time, shown on its card and chart but never averaged in (owner 2026-12-16) — the design system in numbers (components, semantic tokens by type), one card
+per metric and a chart of each by day, month or year · Table: every metric Helix measures, then what the Health Score measures today) · **Usage** (Table, Graph) · **Props** (every prop name across the catalogue, By name and By component, with its type and enum discordances: `pnpm analyze:props`) · **Status** (Table, Overview — status by day)
 · **Accessibility** (Table, Graph) · **AI** last (Readability, Speed — Dashboard and a colored Timeline, Evals). One name per
 metric, everywhere: **AI Speed** (the median time to first write — never "TTFW" as a label), **AI Readability**, **Figma
-Alignment**, **Component Status**. Every daily value comes from `apps/storybook/stories/_shared/metrics-data.ts` (a day with no
+Alignment**, **Component Status**, **Prop Consistency**. Every daily value comes from `apps/storybook/stories/_shared/metrics-data.ts` (a day with no
 new measurement keeps the day before's value, so a chart never disappears). A new metric goes into `METRICS` there (and
 into `SCORED` if it is a % the Health Score averages); the order is
 `storySort`'s `metrics` list in `.storybook/preview.tsx`.

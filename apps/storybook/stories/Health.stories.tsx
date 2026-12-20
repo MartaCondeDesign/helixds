@@ -5,12 +5,12 @@ import { StoryHeader } from './_shared/StoryHeader';
 import { StatCard } from './_shared/StatCard';
 import { CardTitle, TableCard } from './_shared/TableCard';
 import {
-  COMPONENTS, DAYS, METRICS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
+  COMPONENTS, DAYS, METRICS, PROPS, SEMANTIC_TOKENS, SEMANTIC_TOTAL, TODAY,
   SCORED, before, longDate, minSec, shortDate, type Day, type MetricKey,
 } from './_shared/metrics-data';
 
 // Metrics/Health (owner's structure 2026-12-16: Overview and Health merged): the Health Score — the average of Accessibility, Figma Alignment,
-// AI Readability and Component Status (AI Speed is a time, shown on its own) — big, the design system in numbers, one card per metric, and every
+// AI Readability, Component Status and Prop Consistency (AI Speed is a time, shown on its own) — big, the design system in numbers, one card per metric, and every
 // metric by day. Every value comes from _shared/metrics-data.ts, the same one the other Metrics pages read.
 
 const small = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' } as const;
@@ -102,7 +102,7 @@ function HealthScoreDashboard() {
     <div style={{ display: 'grid', gap: 'var(--helix-spacing-l)', maxWidth: '1200px' }}>
       <StoryHeader
         title="Health"
-        description="How healthy Helix is today: the Health Score (the average of Accessibility, Figma Alignment, AI Readability and Component Status) the design system in numbers, each metric on its own card (AI Speed too, a time that isn't averaged in) and every one of them by day."
+        description="How healthy Helix is today: the Health Score (the average of Accessibility, Figma Alignment, AI Readability, Component Status and Prop Consistency) the design system in numbers, each metric on its own card (AI Speed too, a time that isn't averaged in) and every one of them by day."
       />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
@@ -151,6 +151,7 @@ function HealthScoreDashboard() {
         <MetricCard label="Figma Alignment" value={pct(TODAY.figmaAlignment)} detail={`${TODAY.figma?.synced ?? 0} aligned · ${TODAY.figma?.stale ?? 0} drifted · ${TODAY.figma?.missing ?? 0} not in Figma`} trend={<Trend metric="figmaAlignment" />} />
         <MetricCard label="AI Readability" value={pct(TODAY.aiReadability)} detail="How well an agent understands Helix" trend={<Trend metric="aiReadability" />} />
         <MetricCard label="Component Status" value={`${stable} of ${COMPONENTS.total}`} detail={`stable · ${COMPONENTS.byStatus.beta ?? 0} beta · ${COMPONENTS.byStatus.draft ?? 0} draft`} trend={<Trend metric="componentStatus" />} />
+        <MetricCard label="Prop Consistency" value={pct(TODAY.propConsistency)} detail={`${PROPS.consistent} of ${PROPS.shared} shared prop names agree`} trend={<Trend metric="propConsistency" />} />
         <MetricCard label="AI Speed" value={minSec(TODAY.aiSpeedSec)} detail="Before an agent writes its first file" trend={<Trend metric="aiSpeedSec" time />} />
       </div>
 
@@ -165,10 +166,10 @@ function HealthScoreDashboard() {
 // (ADR-005 › Metrics); "Report" rows are shown but never averaged into a score. The Health Score's own metrics
 // come first, from METRICS (_shared/metrics-data.ts), so their names and texts are the same as on the Dashboard.
 type Row = { metric: string; measures: string; page: string; command: string; source: string; scored: boolean };
-const SOURCES: Record<MetricKey, string> = { accessibility: 'quality/accessibility.json', figmaAlignment: 'contracts/figma-sync.json · quality/history.json', aiReadability: 'quality/ai-readiness.json', componentStatus: 'contracts/stability.json · quality/history.json', aiSpeed: 'quality/agent-speed.json' };
+const SOURCES: Record<MetricKey, string> = { accessibility: 'quality/accessibility.json', figmaAlignment: 'contracts/figma-sync.json · quality/history.json', aiReadability: 'quality/ai-readiness.json', componentStatus: 'contracts/stability.json · quality/history.json', propConsistency: '.ai/maps/props-analysis.json', aiSpeed: 'quality/agent-speed.json' };
 const GROUPS: Array<{ title: string; rows: Row[] }> = [
   { title: 'Health', rows: [
-    { metric: 'Health Score', measures: 'Average of Accessibility, Figma Alignment, AI Readability and Component Status, equal weight. AI Speed is a time and isn’t averaged in.', page: 'Health', command: '—', source: 'apps/storybook/stories/_shared/metrics-data.ts', scored: true },
+    { metric: 'Health Score', measures: 'Average of Accessibility, Figma Alignment, AI Readability, Component Status and Prop Consistency, equal weight. AI Speed is a time and isn’t averaged in.', page: 'Health', command: '—', source: 'apps/storybook/stories/_shared/metrics-data.ts', scored: true },
     ...METRICS.map(m => ({ metric: m.label, measures: m.measures, page: m.page.replace('Metrics/', ''), command: m.command, source: SOURCES[m.key], scored: (SCORED as string[]).includes(m.key) })),
   ] },
   { title: 'The design system', rows: [
