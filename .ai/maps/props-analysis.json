@@ -14,8 +14,9 @@
       "function": 32,
       "object": 31
     },
-    "typeDiscordance": 5,
-    "enumDiscordance": 3,
+    "typeDiscordance": 2,
+    "enumDiscordance": 0,
+    "accepted": 5,
     "booleans": 90,
     "booleanPrefixed": [
       "isLoading"
@@ -23,16 +24,18 @@
   },
   "consistency": {
     "shared": 40,
-    "consistent": 33,
-    "score": 83,
+    "consistent": 38,
+    "score": 95,
     "discordant": [
+      "max",
+      "actions"
+    ],
+    "accepted": [
       "value",
       "defaultValue",
       "size",
       "variant",
-      "max",
-      "placement",
-      "actions"
+      "placement"
     ]
   },
   "names": [
@@ -44,6 +47,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -215,6 +219,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -386,6 +391,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -492,6 +498,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Alert",
@@ -578,6 +585,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Calendar",
@@ -689,6 +697,12 @@
         }
       ],
       "enumDiscordance": [],
+      "accepted": [
+        {
+          "rule": "selection-model",
+          "reason": "One choice takes a string, several a string[], a date a Date or DateRange; each component's value and defaultValue agree."
+        }
+      ],
       "uses": [
         {
           "component": "Calendar",
@@ -765,6 +779,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -831,6 +846,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -897,6 +913,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -963,6 +980,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -1029,6 +1047,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -1117,6 +1136,12 @@
         }
       ],
       "enumDiscordance": [],
+      "accepted": [
+        {
+          "rule": "selection-model",
+          "reason": "One choice takes a string, several a string[], a date a Date or DateRange; each component's value and defaultValue agree."
+        }
+      ],
       "uses": [
         {
           "component": "Calendar",
@@ -1275,6 +1300,16 @@
           ]
         }
       ],
+      "accepted": [
+        {
+          "rule": "exception",
+          "reason": "Icon and Spinner size in px on the Tabler icon grid (12 to 40); the component that holds them picks the px."
+        },
+        {
+          "rule": "subset",
+          "reason": "Every set is part of the size scale (xs, s, m, l, xl)."
+        }
+      ],
       "uses": [
         {
           "component": "Avatar",
@@ -1396,6 +1431,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "CheckboxGroup",
@@ -1452,6 +1488,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Button",
@@ -1503,6 +1540,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Combobox",
@@ -1554,6 +1592,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Badge",
@@ -1605,6 +1644,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -1656,6 +1696,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -1851,6 +1892,12 @@
           ]
         }
       ],
+      "accepted": [
+        {
+          "rule": "family",
+          "reason": "variant is compared inside each component family; inside each one, the values agree."
+        }
+      ],
       "uses": [
         {
           "component": "Alert",
@@ -1949,6 +1996,7 @@
         }
       ],
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AvatarGroup",
@@ -1980,6 +2028,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Button",
@@ -2011,6 +2060,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Alert",
@@ -2042,6 +2092,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Combobox",
@@ -2073,6 +2124,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -2099,6 +2151,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -2125,6 +2178,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -2151,6 +2205,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Button",
@@ -2177,6 +2232,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Button",
@@ -2203,6 +2259,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Calendar",
@@ -2229,6 +2286,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Accordion",
@@ -2316,6 +2374,12 @@
           ]
         }
       ],
+      "accepted": [
+        {
+          "rule": "subset",
+          "reason": "Every set is part of the placement scale (top, bottom, left, right)."
+        }
+      ],
       "uses": [
         {
           "component": "Popover",
@@ -2372,6 +2436,7 @@
         }
       ],
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "FAB",
@@ -2393,6 +2458,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Avatar",
@@ -2414,6 +2480,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -2435,6 +2502,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Alert",
@@ -2456,6 +2524,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Alert",
@@ -2477,6 +2546,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "CheckboxGroup",
@@ -2506,6 +2576,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Alert",
@@ -2527,6 +2598,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -2548,6 +2620,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Menu",
@@ -2564,6 +2637,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Menu",
@@ -2580,6 +2654,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AvatarGroup",
@@ -2596,6 +2671,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "SideNav",
@@ -2612,6 +2688,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Chart",
@@ -2628,6 +2705,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Icon",
@@ -2644,6 +2722,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "NavItem",
@@ -2660,6 +2739,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Icon",
@@ -2676,6 +2756,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AppShell",
@@ -2692,6 +2773,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "TopBar",
@@ -2708,6 +2790,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "SideNav",
@@ -2724,6 +2807,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Card",
@@ -2740,6 +2824,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Chart",
@@ -2756,6 +2841,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "NavItem",
@@ -2772,6 +2858,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Checkbox",
@@ -2788,6 +2875,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Input",
@@ -2804,6 +2892,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "PageHeader",
@@ -2824,6 +2913,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Textarea",
@@ -2840,6 +2930,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Menu",
@@ -2856,6 +2947,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -2872,6 +2964,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Menu",
@@ -2888,6 +2981,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AppShell",
@@ -2904,6 +2998,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -2920,6 +3015,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Card",
@@ -2940,6 +3036,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Calendar",
@@ -2956,6 +3053,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Textarea",
@@ -2978,6 +3076,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Textarea",
@@ -2994,6 +3093,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -3010,6 +3110,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Chart",
@@ -3026,6 +3127,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Textarea",
@@ -3042,6 +3144,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AppShell",
@@ -3058,6 +3161,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AppShell",
@@ -3074,6 +3178,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Avatar",
@@ -3090,6 +3195,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "TopBar",
@@ -3106,6 +3212,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Icon",
@@ -3122,6 +3229,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Modal",
@@ -3138,6 +3246,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "AppShell",
@@ -3154,6 +3263,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Popover",
@@ -3170,6 +3280,7 @@
       ],
       "typeDiscordance": null,
       "enumDiscordance": [],
+      "accepted": null,
       "uses": [
         {
           "component": "Menu",
@@ -3190,7 +3301,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -3198,7 +3310,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "expanded",
@@ -3206,7 +3319,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultExpanded",
@@ -3214,7 +3328,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onExpandedChange",
@@ -3222,7 +3337,8 @@
           "kind": "function",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -3230,7 +3346,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3238,7 +3355,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3259,7 +3377,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "label",
@@ -3267,7 +3386,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -3275,7 +3395,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "dismissible",
@@ -3283,7 +3404,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onDismiss",
@@ -3291,7 +3413,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "primaryActionLabel",
@@ -3299,7 +3422,8 @@
           "kind": "string",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onPrimaryAction",
@@ -3307,7 +3431,8 @@
           "kind": "function",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3315,7 +3440,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3329,7 +3455,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "topbar",
@@ -3337,7 +3464,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -3345,7 +3473,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "sidenavExpanded",
@@ -3353,7 +3482,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultSidenavExpanded",
@@ -3361,7 +3491,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onSidenavExpandedChange",
@@ -3369,7 +3500,8 @@
           "kind": "function",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3377,7 +3509,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3391,7 +3524,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "src",
@@ -3399,7 +3533,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "aria-describedby",
@@ -3407,7 +3542,8 @@
           "kind": "string",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "size",
@@ -3419,8 +3555,9 @@
             "l"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "className",
@@ -3428,7 +3565,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3442,7 +3580,8 @@
           "kind": "object",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "max",
@@ -3450,7 +3589,8 @@
           "kind": "number",
           "sharedWith": 3,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "size",
@@ -3462,8 +3602,9 @@
             "l"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "className",
@@ -3471,7 +3612,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3492,7 +3634,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "size",
@@ -3503,8 +3646,9 @@
             "s"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "icon",
@@ -3512,7 +3656,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -3520,7 +3665,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3528,7 +3674,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3548,7 +3695,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "size",
@@ -3560,8 +3708,9 @@
             "l"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "isLoading",
@@ -3569,7 +3718,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -3577,7 +3727,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "icon",
@@ -3585,7 +3736,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "iconEnd",
@@ -3593,7 +3745,8 @@
           "kind": "icon",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -3601,7 +3754,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onClick",
@@ -3609,7 +3763,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -3617,7 +3772,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3631,7 +3787,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "range",
@@ -3639,23 +3796,26 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "Date | DateRange | null | undefined",
           "kind": "object",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "Date | DateRange | null | undefined",
           "kind": "object",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -3663,7 +3823,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "min",
@@ -3671,7 +3832,8 @@
           "kind": "object",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "max",
@@ -3679,7 +3841,8 @@
           "kind": "object",
           "sharedWith": 3,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3687,7 +3850,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3701,7 +3865,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -3709,7 +3874,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "padding",
@@ -3721,7 +3887,8 @@
           ],
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3729,7 +3896,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3751,7 +3919,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "categories",
@@ -3759,7 +3928,8 @@
           "kind": "object",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "series",
@@ -3767,7 +3937,8 @@
           "kind": "object",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -3775,7 +3946,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -3783,7 +3955,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "height",
@@ -3791,7 +3964,8 @@
           "kind": "number",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -3799,7 +3973,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3813,7 +3988,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -3821,7 +3997,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -3829,7 +4006,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "checked",
@@ -3837,7 +4015,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultChecked",
@@ -3845,7 +4024,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onChange",
@@ -3853,7 +4033,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -3861,7 +4042,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -3869,7 +4051,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -3877,7 +4060,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "indeterminate",
@@ -3885,7 +4069,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -3893,7 +4078,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -3901,15 +4087,17 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "aria-describedby",
@@ -3917,7 +4105,8 @@
           "kind": "string",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -3931,7 +4120,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -3939,23 +4129,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string[] | undefined",
           "kind": "object",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string[] | undefined",
           "kind": "object",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -3963,7 +4156,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "orientation",
@@ -3975,7 +4169,8 @@
           ],
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -3983,7 +4178,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -3991,7 +4187,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -3999,7 +4196,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4007,7 +4205,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -4015,7 +4214,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -4023,7 +4223,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4044,7 +4245,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "size",
@@ -4055,8 +4257,9 @@
             "m"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "disabled",
@@ -4064,7 +4267,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -4072,7 +4276,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "icon",
@@ -4080,7 +4285,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "iconEnd",
@@ -4088,7 +4294,8 @@
           "kind": "icon",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onClick",
@@ -4096,7 +4303,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "dismissible",
@@ -4104,7 +4312,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onDismiss",
@@ -4112,7 +4321,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4126,7 +4336,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -4134,7 +4345,8 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "size",
@@ -4145,8 +4357,9 @@
             "m"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "disabled",
@@ -4154,7 +4367,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4168,7 +4382,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -4176,23 +4391,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -4200,7 +4418,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placeholder",
@@ -4208,7 +4427,8 @@
           "kind": "string",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -4216,7 +4436,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -4224,7 +4445,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -4232,7 +4454,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4240,7 +4463,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -4248,7 +4472,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -4256,7 +4481,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -4264,7 +4490,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -4272,7 +4499,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -4280,7 +4508,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4288,7 +4517,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4302,23 +4532,26 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "Date | null | undefined",
           "kind": "object",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "Date | null | undefined",
           "kind": "object",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -4326,7 +4559,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "min",
@@ -4334,7 +4568,8 @@
           "kind": "object",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "max",
@@ -4342,7 +4577,8 @@
           "kind": "object",
           "sharedWith": 3,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placeholder",
@@ -4350,7 +4586,8 @@
           "kind": "string",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -4358,7 +4595,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -4366,7 +4604,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -4374,7 +4613,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4382,7 +4622,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -4390,7 +4631,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -4398,7 +4640,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -4406,7 +4649,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -4414,7 +4658,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -4422,7 +4667,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4430,7 +4676,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4444,23 +4691,26 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "DateRange | undefined",
           "kind": "object",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "DateRange | undefined",
           "kind": "object",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -4468,7 +4718,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "min",
@@ -4476,7 +4727,8 @@
           "kind": "object",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "max",
@@ -4484,7 +4736,8 @@
           "kind": "object",
           "sharedWith": 3,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -4492,7 +4745,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -4500,7 +4754,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -4508,7 +4763,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4516,7 +4772,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -4524,7 +4781,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -4532,7 +4790,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -4540,7 +4799,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -4548,7 +4808,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -4556,7 +4817,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4564,7 +4826,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4578,7 +4841,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -4586,7 +4850,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "actions",
@@ -4594,7 +4859,8 @@
           "kind": "object",
           "sharedWith": 1,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "expanded",
@@ -4602,7 +4868,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultExpanded",
@@ -4610,7 +4877,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onExpandedChange",
@@ -4618,7 +4886,8 @@
           "kind": "function",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4626,7 +4895,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onClick",
@@ -4634,7 +4904,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4642,7 +4913,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4656,7 +4928,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "size",
@@ -4675,8 +4948,9 @@
             "40"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "stroke",
@@ -4684,7 +4958,8 @@
           "kind": "number",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "color",
@@ -4692,7 +4967,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -4700,7 +4976,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "decorative",
@@ -4708,7 +4985,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4716,7 +4994,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4730,7 +5009,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "label",
@@ -4738,7 +5018,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "variant",
@@ -4752,7 +5033,8 @@
           ],
           "sharedWith": 5,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "size",
@@ -4764,8 +5046,9 @@
             "l"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "isLoading",
@@ -4773,7 +5056,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4781,7 +5065,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onClick",
@@ -4789,7 +5074,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4797,7 +5083,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4811,7 +5098,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -4819,7 +5107,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -4827,7 +5116,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -4835,7 +5125,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -4843,7 +5134,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "isLoading",
@@ -4851,7 +5143,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "icon",
@@ -4859,7 +5152,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "iconEnd",
@@ -4867,7 +5161,8 @@
           "kind": "icon",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -4875,7 +5170,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -4883,7 +5179,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalidAttempt",
@@ -4891,7 +5188,8 @@
           "kind": "number",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -4899,7 +5197,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onChange",
@@ -4907,7 +5206,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -4921,7 +5221,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "expanded",
@@ -4929,7 +5230,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "anchorRef",
@@ -4937,7 +5239,8 @@
           "kind": "object",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -4945,15 +5248,17 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "multiple",
@@ -4961,7 +5266,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "values",
@@ -4969,7 +5275,8 @@
           "kind": "object",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "activeValue",
@@ -4977,7 +5284,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onSelect",
@@ -4985,7 +5293,8 @@
           "kind": "function",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -4993,7 +5302,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5007,7 +5317,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -5015,7 +5326,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "expanded",
@@ -5023,7 +5335,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onDismiss",
@@ -5031,7 +5344,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "showCloseButton",
@@ -5039,7 +5353,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "closeOnBackdropClick",
@@ -5047,7 +5362,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "primaryActionLabel",
@@ -5055,7 +5371,8 @@
           "kind": "string",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onPrimaryAction",
@@ -5063,7 +5380,8 @@
           "kind": "function",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "secondaryActionLabel",
@@ -5071,7 +5389,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onSecondaryAction",
@@ -5079,7 +5398,8 @@
           "kind": "function",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "tertiaryActionLabel",
@@ -5087,7 +5407,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onTertiaryAction",
@@ -5095,7 +5416,8 @@
           "kind": "function",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5103,7 +5425,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5117,7 +5440,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -5125,23 +5449,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string[] | undefined",
           "kind": "object",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string[] | undefined",
           "kind": "object",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -5149,7 +5476,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placeholder",
@@ -5157,7 +5485,8 @@
           "kind": "string",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -5165,7 +5494,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -5173,7 +5503,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -5181,7 +5512,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -5189,7 +5521,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -5197,7 +5530,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -5205,7 +5539,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -5213,7 +5548,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -5221,7 +5557,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -5229,7 +5566,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5237,7 +5575,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5251,7 +5590,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "href",
@@ -5259,7 +5599,8 @@
           "kind": "string",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "icon",
@@ -5267,7 +5608,8 @@
           "kind": "icon",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "current",
@@ -5275,7 +5617,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5283,7 +5626,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5297,7 +5641,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -5305,7 +5650,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "level",
@@ -5317,7 +5663,8 @@
           ],
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "actions",
@@ -5325,7 +5672,8 @@
           "kind": "slot",
           "sharedWith": 1,
           "typeDiscordance": true,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5333,7 +5681,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5347,7 +5696,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -5355,7 +5705,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "trigger",
@@ -5363,7 +5714,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placement",
@@ -5377,7 +5729,8 @@
           ],
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "expanded",
@@ -5385,7 +5738,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultExpanded",
@@ -5393,7 +5747,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onExpandedChange",
@@ -5401,7 +5756,8 @@
           "kind": "function",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5409,7 +5765,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5423,7 +5780,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -5431,15 +5789,17 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "checked",
@@ -5447,7 +5807,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultChecked",
@@ -5455,7 +5816,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onChange",
@@ -5463,7 +5825,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -5471,7 +5834,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -5479,7 +5843,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -5487,7 +5852,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -5495,7 +5861,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -5503,7 +5870,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5511,7 +5879,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5525,7 +5894,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -5533,23 +5903,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -5557,7 +5930,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "orientation",
@@ -5569,7 +5943,8 @@
           ],
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -5577,7 +5952,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -5585,7 +5961,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -5593,7 +5970,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -5601,7 +5979,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -5609,7 +5988,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -5617,7 +5997,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5631,7 +6012,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -5639,23 +6021,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -5663,7 +6048,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -5671,7 +6057,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -5679,7 +6066,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5687,7 +6075,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5701,7 +6090,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -5709,23 +6099,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -5733,7 +6126,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placeholder",
@@ -5741,7 +6135,8 @@
           "kind": "string",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -5749,7 +6144,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -5757,7 +6153,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -5765,7 +6162,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -5773,7 +6171,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -5781,7 +6180,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -5789,7 +6189,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -5797,7 +6198,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "id",
@@ -5805,7 +6207,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -5813,7 +6216,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5821,7 +6225,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5835,7 +6240,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -5843,7 +6249,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "footer",
@@ -5851,7 +6258,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5859,7 +6267,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5873,7 +6282,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -5881,7 +6291,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "expanded",
@@ -5889,7 +6300,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onDismiss",
@@ -5897,7 +6309,8 @@
           "kind": "function",
           "sharedWith": 3,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "showCloseButton",
@@ -5905,7 +6318,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "closeOnBackdropClick",
@@ -5913,7 +6327,8 @@
           "kind": "boolean",
           "sharedWith": 1,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placement",
@@ -5925,7 +6340,8 @@
           ],
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "className",
@@ -5933,7 +6349,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5958,8 +6375,9 @@
             "40"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "label",
@@ -5967,7 +6385,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -5975,7 +6394,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -5989,7 +6409,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -5997,7 +6418,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -6005,7 +6427,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "checked",
@@ -6013,7 +6436,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "defaultChecked",
@@ -6021,7 +6445,8 @@
           "kind": "boolean",
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onChange",
@@ -6029,7 +6454,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -6037,7 +6463,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "size",
@@ -6048,8 +6475,9 @@
             "m"
           ],
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": true
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "id",
@@ -6057,7 +6485,8 @@
           "kind": "string",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "name",
@@ -6065,7 +6494,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6079,7 +6509,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -6087,7 +6518,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6101,7 +6533,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "options",
@@ -6109,23 +6542,26 @@
           "kind": "object",
           "sharedWith": 8,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "value",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 12,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "defaultValue",
           "type": "string | undefined",
           "kind": "string",
           "sharedWith": 9,
-          "typeDiscordance": true,
-          "enumDiscordance": false
+          "typeDiscordance": false,
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "onChange",
@@ -6133,7 +6569,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -6141,7 +6578,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -6149,7 +6587,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6163,7 +6602,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "description",
@@ -6171,7 +6611,8 @@
           "kind": "string",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "errorMessage",
@@ -6179,7 +6620,8 @@
           "kind": "string",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "invalid",
@@ -6187,7 +6629,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "disabled",
@@ -6195,7 +6638,8 @@
           "kind": "boolean",
           "sharedWith": 18,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "required",
@@ -6203,7 +6647,8 @@
           "kind": "boolean",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "fullWidth",
@@ -6211,7 +6656,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "hideLabel",
@@ -6219,7 +6665,8 @@
           "kind": "boolean",
           "sharedWith": 7,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "rows",
@@ -6227,7 +6674,8 @@
           "kind": "number",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "maxLength",
@@ -6235,7 +6683,8 @@
           "kind": "number",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "resize",
@@ -6249,7 +6698,8 @@
           ],
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "showCount",
@@ -6257,7 +6707,8 @@
           "kind": "boolean",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "onChange",
@@ -6265,7 +6716,8 @@
           "kind": "function",
           "sharedWith": 14,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6279,7 +6731,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6293,7 +6746,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "children",
@@ -6301,7 +6755,8 @@
           "kind": "slot",
           "sharedWith": 10,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "placement",
@@ -6315,7 +6770,8 @@
           ],
           "sharedWith": 2,
           "typeDiscordance": false,
-          "enumDiscordance": true
+          "enumDiscordance": false,
+          "accepted": true
         },
         {
           "name": "expanded",
@@ -6323,7 +6779,8 @@
           "kind": "boolean",
           "sharedWith": 6,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -6331,7 +6788,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     },
@@ -6345,7 +6803,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "end",
@@ -6353,7 +6812,8 @@
           "kind": "slot",
           "sharedWith": 0,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         },
         {
           "name": "className",
@@ -6361,7 +6821,8 @@
           "kind": "string",
           "sharedWith": 31,
           "typeDiscordance": false,
-          "enumDiscordance": false
+          "enumDiscordance": false,
+          "accepted": false
         }
       ]
     }

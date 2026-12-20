@@ -18,12 +18,13 @@ type Kind = 'enum' | 'string' | 'boolean' | 'slot' | 'number' | 'icon' | 'functi
 type Use = { component: string; kind: Kind; type: string; values?: string[] };
 type ValueSet = { name: string; values: string[]; components: string[] };
 type EnumDiscordance = { kind: Kind; sets: ValueSet[]; values: { value: string; inEvery: boolean; sets: string[] }[] };
-type NameRow = { name: string; count: number; kinds: Kind[]; typeDiscordance: { kind: Kind; components: string[] }[] | null; enumDiscordance: EnumDiscordance[]; uses: Use[] };
-type ComponentProp = { name: string; type: string; kind: Kind; values?: string[]; sharedWith: number; typeDiscordance: boolean; enumDiscordance: boolean };
+type NameRow = { name: string; count: number; kinds: Kind[]; typeDiscordance: { kind: Kind; components: string[] }[] | null; enumDiscordance: EnumDiscordance[]; accepted: Accepted[] | null; uses: Use[] };
+type Accepted = { rule: string; reason: string };
+type ComponentProp = { name: string; type: string; kind: Kind; values?: string[]; sharedWith: number; typeDiscordance: boolean; enumDiscordance: boolean; accepted: boolean };
 type ComponentRow = { name: string; count: number; props: ComponentProp[] };
 const data = analysis as unknown as {
-  summary: { components: number; props: number; names: number; kinds: Record<Kind, number>; typeDiscordance: number; enumDiscordance: number; booleans: number; booleanPrefixed: string[] };
-  consistency: { shared: number; consistent: number; score: number | null; discordant: string[] };
+  summary: { components: number; props: number; names: number; kinds: Record<Kind, number>; typeDiscordance: number; enumDiscordance: number; accepted: number; booleans: number; booleanPrefixed: string[] };
+  consistency: { shared: number; consistent: number; score: number | null; discordant: string[]; accepted: string[] };
   names: NameRow[];
   components: ComponentRow[];
 };
@@ -48,8 +49,8 @@ const KIND_HELP: Record<Kind, (n: number) => string> = {
   function: n => `${n} props are functions: a handler the component calls when something happens, e.g. onChange or onClick.`,
   object: n => `${n} props take structured data: an array, a date or an object, e.g. options, or value in DatePicker.`,
 };
-const TYPE_HELP = (n: number) => `${n} prop names take two kinds of value depending on the component, e.g. size is an enum in Button and a number in Icon. Click to list them.`;
-const ENUM_HELP = (n: number) => `${n} prop names offer different sets of values depending on the component, e.g. size is s, m, l in Button but xs, s in Badge. Click to list them.`;
+const TYPE_HELP = (n: number) => `${n} prop names take two kinds of value depending on the component, e.g. max is a number in AvatarGroup and a Date in DatePicker. Accepted differences don't count. Click to list them.`;
+const ENUM_HELP = (n: number) => `${n} prop names offer different sets of values depending on the component, e.g. a status variant against an emphasis one. Accepted differences (part of one scale, compared inside a family) don't count. Click to list them.`;
 
 const muted: CSSProperties = { color: 'var(--helix-color-text-neutral-light)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' };
 const mono: CSSProperties = { fontFamily: 'var(--helix-textStyle-code-regular-fontFamily)', fontSize: 'var(--helix-textStyle-code-regular-fontSize)' };
@@ -103,11 +104,13 @@ function Tiles({ filter, setFilter, counts, typeCount, enumCount }: { filter: Fi
   );
 }
 
-function DiscordanceBadges({ type, enums }: { type: boolean; enums: boolean }) {
+// An accepted difference (a rule or an approved exception, owner 2026-12-20) shows gray: it counts as agreeing.
+function DiscordanceBadges({ type, enums, accepted = false }: { type: boolean; enums: boolean; accepted?: boolean }) {
   return (
     <span style={{ ...wrap, justifyContent: 'flex-end' }}>
-      {type && <Badge variant="danger" label="type discordance" />}
-      {enums && <Badge variant="warning" label="enum discordance" />}
+      {accepted && <Badge variant="neutral" label="accepted" />}
+      {!accepted && type && <Badge variant="danger" label="type discordance" />}
+      {!accepted && enums && <Badge variant="warning" label="enum discordance" />}
     </span>
   );
 }
@@ -140,9 +143,17 @@ function EnumMatrix({ d }: { d: EnumDiscordance }) {
   );
 }
 
+const RULE_LABEL: Record<string, string> = { subset: 'Part of one scale', 'selection-model': 'Follows what is selected', family: 'Compared inside its family', exception: 'Approved exception' };
+
 function NameDetail({ row }: { row: NameRow }) {
   return (
     <div style={{ ...stack, gap: 'var(--helix-spacing-l)' }}>
+      {row.accepted && (
+        <div style={stack}>
+          <span style={caps}>Accepted: counts as agreeing</span>
+          {row.accepted.map(a => <span key={a.rule + a.reason}><strong>{RULE_LABEL[a.rule] ?? a.rule}</strong>: {a.reason}</span>)}
+        </div>
+      )}
       {row.typeDiscordance ? (
         <div style={stack}>
           <span style={caps}>Type discordance</span>
@@ -171,7 +182,7 @@ function ComponentDetail({ row }: { row: ComponentRow }) {
           <span style={{ ...mono, fontWeight: 600 }}>{p.name}</span>
           <KindLabel kind={p.kind} />
           <span style={{ ...mono, ...muted }}>{p.type}{p.sharedWith ? `  (in ${p.sharedWith} more)` : ''}</span>
-          <DiscordanceBadges type={p.typeDiscordance} enums={p.enumDiscordance} />
+          <DiscordanceBadges type={p.typeDiscordance} enums={p.enumDiscordance} accepted={p.accepted} />
         </Fragment>
       ))}
     </div>
@@ -211,7 +222,7 @@ function matches(filter: Filter, kinds: Kind[], type: boolean, enums: boolean) {
 
 function ByName({ filter, query }: { filter: Filter; query: string }) {
   const rows = useMemo(() => data.names.filter(r =>
-    r.name.toLowerCase().includes(query.toLowerCase()) && matches(filter, r.kinds, !!r.typeDiscordance, r.enumDiscordance.length > 0)), [filter, query]);
+    r.name.toLowerCase().includes(query.toLowerCase()) && matches(filter, r.kinds, !!r.typeDiscordance && !r.accepted, r.enumDiscordance.length > 0 && !r.accepted)), [filter, query]);
   const by = useMemo(() => ({ name: (r: NameRow) => r.name, count: (r: NameRow) => r.count }), []);
   const { rows: sorted, sort, toggle } = useSort(rows, by, { key: 'count', dir: 'desc' });
   return (
@@ -231,7 +242,7 @@ function ByName({ filter, query }: { filter: Filter; query: string }) {
             <strong style={mono}>{r.name}</strong>,
             r.count,
             <span style={{ ...wrap, gap: 'var(--helix-spacing-s)' }}>{r.kinds.map(k => <KindLabel key={k} kind={k} />)}</span>,
-            <DiscordanceBadges type={!!r.typeDiscordance} enums={r.enumDiscordance.length > 0} />,
+            <DiscordanceBadges type={!!r.typeDiscordance} enums={r.enumDiscordance.length > 0} accepted={!!r.accepted} />,
           ]} />
         ))}
       </TableBody>
@@ -289,7 +300,7 @@ function PropsPage() {
       <StoryHeader title="Props" description={`The prop API surface across the catalogue: ${s.names} distinct prop names over ${s.components} components, whether each name takes one kind of value and one set of values, and where the catalogue disagrees with itself. Generated from every contract by pnpm analyze:props. Prop Consistency (the share of shared names that agree) counts in the Health Score.`} />
       <div style={{ display: 'grid', gap: 'var(--helix-spacing-m)' }}>
         <Tiles filter={filter} setFilter={setFilter} counts={s.kinds} typeCount={s.typeDiscordance} enumCount={s.enumDiscordance} />
-        <span style={{ ...muted, maxWidth: '96ch' }}><strong style={{ color: 'var(--helix-color-text-neutral)' }}>Prop Consistency {data.consistency.score ?? '—'}%</strong>: {data.consistency.consistent} of the {data.consistency.shared} prop names two or more components share agree on one kind and one set of values (counts in the Health Score). {bare}</span>
+        <span style={{ ...muted, maxWidth: '96ch' }}><strong style={{ color: 'var(--helix-color-text-neutral)' }}>Prop Consistency {data.consistency.score ?? '—'}%</strong>: {data.consistency.consistent} of the {data.consistency.shared} prop names two or more components share agree on one kind and one set of values, {data.consistency.accepted.length} of them through an accepted rule or exception (open a row marked accepted for why). Counts in the Health Score. {bare}</span>
       </div>
       {/* The table is a TableCard like every other one (owner 2026-12-20); By name / By component is a toggle on the right. */}
       <TableCard

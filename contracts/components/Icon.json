@@ -14,7 +14,7 @@
     "Animated icons — Tabler outline icons are static; wrap in a motion component if animation is needed"
   ],
 
-  "rationale": "Every Tabler icon renders through Icon so size, stroke, color and aria-hidden are decided once instead of at each call site, which is how components drifted before. Stroke is derived from size by the stroke rule (ADR-002 › Icons), the icon set is swappable (ADR-002 › Icons), and Icon is always supplemental to text — accessibility lives at the usage site.",
+  "rationale": "Every Tabler icon renders through Icon so size, stroke, color and aria-hidden are decided once instead of at each call site, which is how components drifted before. Stroke is derived from size by the stroke rule (ADR-002 › Icons), the icon set is swappable (ADR-002 › Icons), and Icon is always supplemental to text — accessibility lives at the usage site. size is a number in px (12 to 40, the Tabler icon grid), not s/m/l like the rest of the catalogue: the component that holds the icon picks the exact px (approved exception, owner 2026-12-20; pnpm analyze:props KNOWN).",
 
   "governance": {
     "mayExtendLocally": [
