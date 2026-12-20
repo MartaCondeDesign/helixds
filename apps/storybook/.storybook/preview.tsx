@@ -54,7 +54,7 @@ const preview: Preview = {
       storySort: (a, b) => {
         const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
         // Metrics (owner 2026-12-16): Health first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
-        const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Status', 'Metrics/Accessibility', 'Metrics/AI/Readability', 'Metrics/AI/Speed', 'Metrics/AI/Evals'];
+        const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Props', 'Metrics/Status', 'Metrics/Accessibility', 'Metrics/AI/Readability', 'Metrics/AI/Speed', 'Metrics/AI/Evals'];
         // Foundation: the token collections, then Missing Tokens (owner 2026-12-17) last.
         const foundation = ['Foundation/Primitives', 'Foundation/Semantic', 'Foundation/Text Styles', 'Foundation/Theme', 'Foundation/Missing Tokens'];
         const section = a.title.split('/')[0];
