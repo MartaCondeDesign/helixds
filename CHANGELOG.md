@@ -99,9 +99,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([#91](https://github.com/MartaCondeDesign/helixds/pull/91))
+- 2026-12-20 — Props: stronger hover on the selectable tiles (latest commit)
+- 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([`93543c8`](https://github.com/MartaCondeDesign/helixds/commit/93543c8))
   - Metrics › Props: no divider before the discordance tiles (gray tiles, a gap)
   - Metrics › Props: selectable tiles across the page, the table in its own TableCard, whole rows open
+  - _shared/SelectableTile: a reusable selectable card (border always; hover changes the fill; selected = blue border and a light blue fill; muted tone starts gray) with its Tooltip
+  - Tiles fill the page's width; the gray discordance group wraps as a whole and takes a full row on a narrow page
+  - The table is a TableCard of its own (title Props by name / by component), with By name / By component as a SegmentedControl on the right beside the filter
+  - The description wraps near "catalogue"; a click anywhere on a row opens or closes it
 - 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88) ([`d008b88`](https://github.com/MartaCondeDesign/helixds/commit/d008b88))
   - Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name
   - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
