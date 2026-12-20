@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props: discordance tiles gray, after a divider (latest commit)
+- 2026-12-20 — Merge branch 'claude/project-thread-jc7wil' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-jc7wil (latest commit)
+- 2026-12-20 — Metrics › Props: discordance tiles gray, after a divider ([`de2cfb1`](https://github.com/MartaCondeDesign/helixds/commit/de2cfb1))
+- 2026-12-20 — Update CHANGELOG.md for #88 ([`d542845`](https://github.com/MartaCondeDesign/helixds/commit/d542845))
 - 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name ([`42c15a8`](https://github.com/MartaCondeDesign/helixds/commit/42c15a8))
   - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
   - Tiles are white (Card fill), like every card
