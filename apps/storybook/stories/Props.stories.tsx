@@ -98,8 +98,8 @@ function Tiles({ filter, setFilter, counts, typeCount, enumCount }: { filter: Fi
   return (
     <div role="group" aria-label="Filter by kind or discordance" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--helix-spacing-s)' }}>
       {KINDS.map(k => <Tile key={k} count={counts[k]} label={k} help={KIND_HELP[k](counts[k])} color={KIND_COLOR[k]} pressed={filter === k} onClick={() => toggle(k)} />)}
-      {/* The discordance tiles count prop names in conflict, not props: gray, after a divider (owner 2026-12-20). */}
-      <span aria-hidden="true" style={{ alignSelf: 'stretch', borderLeft: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral)', marginInline: 'var(--helix-spacing-xs)' }} />
+      {/* The discordance tiles count prop names in conflict, not props: gray, after a gap; no divider (owner 2026-12-20). */}
+      <span aria-hidden="true" style={{ flex: '0 0 var(--helix-spacing-s)' }} />
       <Tile wide muted help={TYPE_HELP(typeCount)} count={typeCount} label="type discordance" color="var(--helix-color-border-danger)" pressed={filter === 'type'} onClick={() => toggle('type')} />
       <Tile wide muted help={ENUM_HELP(enumCount)} count={enumCount} label="enum discordance" color="var(--helix-color-border-warning)" pressed={filter === 'enum'} onClick={() => toggle('enum')} />
     </div>
