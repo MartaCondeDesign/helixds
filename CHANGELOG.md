@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name (latest commit)
+- 2026-12-20 — Metrics › Props: discordance tiles gray, after a divider (latest commit)
+- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name ([`42c15a8`](https://github.com/MartaCondeDesign/helixds/commit/42c15a8))
   - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
   - Tiles are white (Card fill), like every card
   - Sort arrows in every TableCard header take the header's gray, like its text

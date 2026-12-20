@@ -77,14 +77,14 @@ function Components({ names }: { names: string[] }) {
 }
 
 // A tile: the count big, the kind under it. Pressed = the table shows only that kind (a second click clears it).
-function Tile({ count, label, help, color, pressed, onClick, wide = false }: { wide?: boolean; help: string; count: number; label: string; color: string; pressed: boolean; onClick: () => void }) {
+function Tile({ count, label, help, color, pressed, onClick, wide = false, muted = false }: { muted?: boolean; wide?: boolean; help: string; count: number; label: string; color: string; pressed: boolean; onClick: () => void }) {
   return (
     <Tooltip label={help}>
     <button type="button" aria-pressed={pressed} onClick={onClick} data-props-tile="" style={{
       display: 'grid', gap: 'var(--helix-spacing-3xs)', justifyItems: 'start', textAlign: 'left', cursor: 'pointer', flex: wide ? '1 1 140px' : '1 1 80px', minWidth: wide ? 140 : 80,
       padding: 'var(--helix-spacing-s)', borderRadius: 'var(--helix-radius-m)', font: 'inherit',
       border: `1px solid ${pressed ? 'var(--helix-color-border-focus)' : 'var(--helix-color-border-neutral)'}`,
-      background: pressed ? 'var(--helix-color-fill-primary-light)' : 'var(--helix-card-fill)', color: 'var(--helix-color-text-neutral)',
+      background: pressed ? 'var(--helix-color-fill-primary-light)' : muted ? 'var(--helix-color-fill-surface)' : 'var(--helix-card-fill)', color: 'var(--helix-color-text-neutral)',
     }}>
       <span style={{ fontSize: 'var(--helix-textStyle-heading-xl-bold-fontSize)', fontWeight: 'var(--helix-textStyle-heading-xl-bold-fontWeight)', lineHeight: 'var(--helix-textStyle-heading-xl-bold-lineHeight)' }}>{count}</span>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-2xs)', fontSize: 'var(--helix-textStyle-body-s-regular-fontSize)' }}><Dot color={color} />{label}</span>
@@ -98,9 +98,10 @@ function Tiles({ filter, setFilter, counts, typeCount, enumCount }: { filter: Fi
   return (
     <div role="group" aria-label="Filter by kind or discordance" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--helix-spacing-s)' }}>
       {KINDS.map(k => <Tile key={k} count={counts[k]} label={k} help={KIND_HELP[k](counts[k])} color={KIND_COLOR[k]} pressed={filter === k} onClick={() => toggle(k)} />)}
-      <span aria-hidden="true" style={{ flex: '0 0 var(--helix-spacing-s)' }} />
-      <Tile wide help={TYPE_HELP(typeCount)} count={typeCount} label="type discordance" color="var(--helix-color-border-danger)" pressed={filter === 'type'} onClick={() => toggle('type')} />
-      <Tile wide help={ENUM_HELP(enumCount)} count={enumCount} label="enum discordance" color="var(--helix-color-border-warning)" pressed={filter === 'enum'} onClick={() => toggle('enum')} />
+      {/* The discordance tiles count prop names in conflict, not props: gray, after a divider (owner 2026-12-20). */}
+      <span aria-hidden="true" style={{ alignSelf: 'stretch', borderLeft: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral)', marginInline: 'var(--helix-spacing-xs)' }} />
+      <Tile wide muted help={TYPE_HELP(typeCount)} count={typeCount} label="type discordance" color="var(--helix-color-border-danger)" pressed={filter === 'type'} onClick={() => toggle('type')} />
+      <Tile wide muted help={ENUM_HELP(enumCount)} count={enumCount} label="enum discordance" color="var(--helix-color-border-warning)" pressed={filter === 'enum'} onClick={() => toggle('enum')} />
     </div>
   );
 }
