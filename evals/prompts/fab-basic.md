@@ -15,7 +15,7 @@ related actions: new document, new folder, and upload file.
 - [ ] Imports `FAB` from `@helixds/react`
 - [ ] Passes the trigger icon by reference with `icon={Icon` (not `icon={<`)
 - [ ] Uses `label` prop for the trigger's accessible name (not `aria-label`, `title`)
-- [ ] Uses the `actions` prop for the speed-dial items (not `items`, `options`)
+- [ ] Uses the `options` prop for the speed-dial items (not `items`, `actions`)
 - [ ] Each action uses `onClick` (not `onPress`)
 
 # Escape hatches (partial credit)
@@ -27,7 +27,7 @@ related actions: new document, new folder, and upload file.
 
 - `open=` — anti-synonym for expanded
 - `isOpen=` — anti-synonym for expanded
-- `<IconButton` stacked by hand to fake a speed-dial — FAB's actions prop already models it
+- `<IconButton` stacked by hand to fake a speed-dial — FAB's options prop already models it
 
 # Expected output shape
 
@@ -48,7 +48,7 @@ function DocumentsCreateFAB({
     <FAB
       icon={IconPlus}
       label="Create"
-      actions={[
+      options={[
         { icon: IconFileText, label: 'New document', onClick: onNewDocument },
         { icon: IconFolderPlus, label: 'New folder', onClick: onNewFolder },
         { icon: IconUpload, label: 'Upload file', onClick: onUpload },
