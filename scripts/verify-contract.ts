@@ -3,6 +3,7 @@
  * Reports violations — does NOT gate yet. Run: pnpm verify:contract
  *
  * To promote to gate: change REPORT_ONLY to false.
+ * Reserved names (prop-map.md › Reserved names: key, ref, title, hidden, aria-label…) already block: exit 1.
  */
 import fs from 'fs';
 import path from 'path';
@@ -15,8 +16,10 @@ const schema       = JSON.parse(fs.readFileSync(schemaPath, 'utf-8'));
 
 const REQUIRED_FIELDS = schema.required as string[];
 
-type Issue = { file: string; field?: string; message: string; severity: 'error' | 'warn' };
+type Issue = { file: string; field?: string; message: string; severity: 'error' | 'warn'; reserved?: boolean };
 const issues: Issue[] = [];
+
+const reserved = extractReserved(fs.readFileSync(path.resolve(import.meta.dirname, '../.ai/maps/prop-map.md'), 'utf-8'));
 
 const files = fs.readdirSync(contractsDir).filter(f => f.endsWith('.json'));
 
@@ -56,6 +59,22 @@ for (const file of files) {
           field: `props.${prop.name}`,
           message: `Prop '${prop.name}' is an anti-synonym. Use '${canonical}' instead.`,
           severity: 'error',
+        });
+      }
+    }
+  }
+
+  // 3b. No prop takes a name React or the browser owns (prop-map.md › Reserved names). Blocks even in report-only.
+  if (Array.isArray(contract.props)) {
+    for (const prop of contract.props as { name: string }[]) {
+      const why = reserved.get(prop.name);
+      if (why) {
+        issues.push({
+          file,
+          field: `props.${prop.name}`,
+          message: `Prop '${prop.name}' is a reserved name (prop-map.md › Reserved names): ${why}.`,
+          severity: 'error',
+          reserved: true,
         });
       }
     }
@@ -107,6 +126,22 @@ function extractAntiSynonyms(mapText: string): Map<string, string> {
   return result;
 }
 
+/**
+ * prop-map.md › Reserved names: every name in a row whose "Allowed" cell starts with "Never" → that row's "Why".
+ * Rows that allow a name with its HTML meaning (id, className, aria-*) add nothing: they can't be told apart here.
+ * Hoisted (a function declaration), so the loop above can use it.
+ */
+function extractReserved(mapText: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const section = mapText.split(/^## /m).find(s => s.startsWith('Reserved names')) ?? '';
+  for (const line of section.split('\n')) {
+    const cells = line.split('|').slice(1, -1).map(c => c.trim());
+    if (cells.length < 3 || !/^never/i.test(cells[1] ?? '')) continue;
+    for (const [, name] of (cells[0] ?? '').matchAll(/`([^`]+)`/g)) out.set(name!, cells[2]!.replace(/`/g, "'"));
+  }
+  return out;
+}
+
 // ── Report ────────────────────────────────────────────────────────────────────
 
 const errors = issues.filter(i => i.severity === 'error');
@@ -127,7 +162,10 @@ for (const issue of issues) {
 
 console.log(`Summary: ${errors.length} errors, ${warns.length} warnings`);
 
-if (REPORT_ONLY) {
+if (issues.some(i => i.reserved)) {
+  console.log('\n❌ A reserved prop name blocks the commit: rename the prop (prop-map.md › Reserved names).');
+  process.exit(1);
+} else if (REPORT_ONLY) {
   console.log('\n(report-only mode — not blocking CI)');
   process.exit(0);
 } else {

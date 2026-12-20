@@ -2,6 +2,7 @@
  * `pnpm figma:snapshot <file> [--merge]` — write the Figma property snapshot (.ai/figma-props.json) from the JSON that
  * scripts/figma/read-props.js returns through the Figma MCP, then regenerate .ai/maps/figma-map.md.
  * Run it after every change to a component in Figma: the code-vs-Figma listing is then never hand-edited.
+ * Then prints `pnpm figma:diff`: what changed against the committed snapshot, graded, and what it does to the contract.
  * --merge: the file holds only some components (read-props.js with a NAMES filter) — update those, keep the rest.
  */
 import fs from 'fs';
@@ -28,3 +29,4 @@ const added = Object.keys(read).filter(k => !prev[k]), gone = Object.keys(prev).
 const changed = Object.keys(read).filter(k => prev[k] && JSON.stringify(prev[k].properties) !== JSON.stringify(read[k].properties));
 console.log(`✅ .ai/figma-props.json — ${Object.keys(merged).length} components${changed.length ? ` · changed: ${changed.join(', ')}` : ''}${added.length ? ` · new: ${added.join(', ')}` : ''}${gone.length ? ` · gone: ${gone.join(', ')}` : ''}`);
 execSync('pnpm -s docs:figma-map', { cwd: root, stdio: 'inherit' });
+execSync('pnpm -s figma:diff', { cwd: root, stdio: 'inherit' });

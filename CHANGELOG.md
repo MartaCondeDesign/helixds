@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-18 — Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85) ([#85](https://github.com/MartaCondeDesign/helixds/pull/85))
+- 2026-12-20 — figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular) (latest commit)
+- 2026-12-18 — Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85) ([`ca97d22`](https://github.com/MartaCondeDesign/helixds/commit/ca97d22))
   - The off-scale spacing rule lives in ADR-002; CLAUDE.md and the guides point to it
   - Twelve ADRs become six; CLAUDE.md keeps only governance
 - 2026-12-18 — Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84) ([`25ce6cd`](https://github.com/MartaCondeDesign/helixds/commit/25ce6cd))

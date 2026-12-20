@@ -115,6 +115,8 @@
     "release:dry": "pnpm -r --filter './packages/*' build && node scripts/release-publish.mjs --dry-run",
     "figma:props": "tsx scripts/figma/props.ts",
     "figma:snapshot": "tsx scripts/figma/snapshot.ts",
+    "figma:diff": "tsx scripts/figma/diff.ts",
+    "test:figma-diff": "tsx --test scripts/figma/diff.test.ts",
     "figma:story-order": "tsx scripts/figma/story-order.ts",
     "eval:timeline": "node scripts/eval-timeline.mjs",
     "test:timeline": "node --test scripts/eval-timeline.test.mjs",

@@ -70,6 +70,20 @@ The `verify:props` script rejects any prop name in the "Never" column found in `
 | `max`       | `maxDate`, `maxValue`, `until`, `latest`  | Latest (or largest) value the user can pick — same name as the native `<input>` attribute (owner 2026-12-16, DatePicker) |
 | `range`     | `isRange`, `selectionMode`, `isRangePicker` | Boolean: the value is a `{ start, end }` span instead of one value (Calendar) |
 
+## Reserved names
+
+A Helix prop never takes a name that the browser or React already owns, unless it means exactly that and goes
+straight to the element. Otherwise two things compete for one name: React keeps `key`, the browser shows a tooltip
+for `title` or stops rendering for `hidden`, whatever the component meant (from Spectacular's prop-naming guide,
+owner 2026-12-20). `pnpm verify:contract` fails on a contract that breaks a row below.
+
+| Names | Allowed | Why |
+|-------|---------|-----|
+| `key`, `ref` | Never as a contract prop | React uses them, so they never reach the component |
+| `title`, `hidden`, `role`, `style`, `class`, `slot`, `tabIndex`, `tabindex`, `lang`, `dir`, `part`, `popover`, `inert`, `contentEditable`, `draggable`, `spellCheck`, `translate` | Never as a contract prop | Global HTML attributes: the browser acts on them whatever the component meant |
+| `aria-label`, `aria-labelledby` | Never as a contract prop | The accessible name comes from `label` (see Content + layout), so a second one would compete with it |
+| `id`, `className`, `aria-*` (any other) | Only with their HTML meaning, passed to the element | Same meaning as in HTML, so nothing competes (`id` on a field, `aria-describedby` on Checkbox today) |
+
 ## Anatomy size values
 
 Always use the short single-letter scale:
