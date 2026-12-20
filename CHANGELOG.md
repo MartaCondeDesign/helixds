@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Props: accepted differences count as agreeing (latest commit)
+- 2026-12-20 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([#95](https://github.com/MartaCondeDesign/helixds/pull/95))
+  - Props: accepted differences count as agreeing
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
   - Props: stronger hover on the selectable tiles
 - 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([`93543c8`](https://github.com/MartaCondeDesign/helixds/commit/93543c8))
