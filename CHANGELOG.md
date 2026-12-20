@@ -99,8 +99,15 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88) ([#88](https://github.com/MartaCondeDesign/helixds/pull/88))
+- 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([#91](https://github.com/MartaCondeDesign/helixds/pull/91))
+  - Metrics › Props: no divider before the discordance tiles (gray tiles, a gap)
+  - Metrics › Props: selectable tiles across the page, the table in its own TableCard, whole rows open
+- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88) ([`d008b88`](https://github.com/MartaCondeDesign/helixds/commit/d008b88))
   - Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name
+  - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
+  - Tiles are white (Card fill), like every card
+  - Sort arrows in every TableCard header take the header's gray, like its text
+  - An opened row has 16px above and below, and its content starts in the Name column
   - Metrics › Props: discordance tiles gray, after a divider
 - 2026-12-20 — Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86) ([`6d3f7e5`](https://github.com/MartaCondeDesign/helixds/commit/6d3f7e5))
   - Metrics › Props: every prop name across the catalogue, and Prop Consistency in the Health Score
