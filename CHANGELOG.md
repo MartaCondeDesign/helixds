@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props: no divider before the discordance tiles (gray tiles, a gap) (latest commit)
+- 2026-12-20 — Metrics › Props: no divider before the discordance tiles (#90) ([#90](https://github.com/MartaCondeDesign/helixds/pull/90))
+  - Metrics › Props: no divider before the discordance tiles (gray tiles, a gap)
 - 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88) ([`d008b88`](https://github.com/MartaCondeDesign/helixds/commit/d008b88))
   - Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name
   - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
