@@ -14,6 +14,7 @@ const CSS = `
 [data-table-card] tbody tr:last-child td { padding-bottom: var(--helix-card-padding) !important; }
 [data-table-card] tbody tr:last-child { border-bottom: none !important; }
 [data-table-card] th [data-helix-part="button"] { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; padding-inline: 0; height: auto; min-height: 0; gap: var(--helix-spacing-3xs); }
+[data-table-card] th [data-helix-part="button"] [data-helix-part="button-icon-end"] { color: inherit; } /* the sort arrow is gray like the header text (owner 2026-12-20) */
 `;
 
 // A title row: the title on the left, the actions on the right; on a narrow page the actions wrap under it.

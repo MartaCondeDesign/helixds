@@ -99,8 +99,16 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86) ([#86](https://github.com/MartaCondeDesign/helixds/pull/86))
+- 2026-12-20 — Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, opened rows aligned with Name (latest commit)
+  - Each tile explains itself in a Helix Tooltip on hover or focus (what an enum, a string, a slot… is, with an example)
+  - Tiles are white (Card fill), like every card
+  - Sort arrows in every TableCard header take the header's gray, like its text
+  - An opened row has 16px above and below, and its content starts in the Name column
+- 2026-12-20 — Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86) ([`6d3f7e5`](https://github.com/MartaCondeDesign/helixds/commit/6d3f7e5))
   - Metrics › Props: every prop name across the catalogue, and Prop Consistency in the Health Score
+  - pnpm analyze:props reads every contract's props into .ai/maps/props-analysis.json (pre-commit, CI checks it's current): each name, how many components carry it, its kind (enum, string, boolean, slot, number, icon, function, object), type discordance (one name, two kinds) and enum discordance (one name, several value sets)
+  - Metrics › Props page: By name / By component, filter tiles per kind and per discordance, a filter, rows that open to their components, the type split and the value-set matrix (Set A, B, C; bold rows are in every set)
+  - Prop Consistency (shared prop names that agree, 83% today) is a fifth % metric of the Health Score (owner 2026-12-20), with its card on Health; ADR-005 › Metrics updated
 - 2026-12-18 — Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85) ([`ca97d22`](https://github.com/MartaCondeDesign/helixds/commit/ca97d22))
   - The off-scale spacing rule lives in ADR-002; CLAUDE.md and the guides point to it
   - Twelve ADRs become six; CLAUDE.md keeps only governance
