@@ -3,7 +3,7 @@
   "summary": {
     "components": 41,
     "props": 350,
-    "names": 79,
+    "names": 80,
     "kinds": {
       "enum": 21,
       "string": 136,
@@ -14,7 +14,7 @@
       "function": 32,
       "object": 31
     },
-    "typeDiscordance": 2,
+    "typeDiscordance": 1,
     "enumDiscordance": 0,
     "accepted": 5,
     "booleans": 90,
@@ -24,10 +24,9 @@
   },
   "consistency": {
     "shared": 40,
-    "consistent": 38,
-    "score": 95,
+    "consistent": 39,
+    "score": 98,
     "discordant": [
-      "max",
       "actions"
     ],
     "accepted": [
@@ -1973,54 +1972,6 @@
       ]
     },
     {
-      "name": "max",
-      "count": 4,
-      "kinds": [
-        "number",
-        "object"
-      ],
-      "typeDiscordance": [
-        {
-          "kind": "number",
-          "components": [
-            "AvatarGroup"
-          ]
-        },
-        {
-          "kind": "object",
-          "components": [
-            "Calendar",
-            "DatePicker",
-            "DateRangePicker"
-          ]
-        }
-      ],
-      "enumDiscordance": [],
-      "accepted": null,
-      "uses": [
-        {
-          "component": "AvatarGroup",
-          "kind": "number",
-          "type": "number | undefined"
-        },
-        {
-          "component": "Calendar",
-          "kind": "object",
-          "type": "Date | undefined"
-        },
-        {
-          "component": "DatePicker",
-          "kind": "object",
-          "type": "Date | undefined"
-        },
-        {
-          "component": "DateRangePicker",
-          "kind": "object",
-          "type": "Date | undefined"
-        }
-      ]
-    },
-    {
       "name": "onClick",
       "count": 4,
       "kinds": [
@@ -2248,6 +2199,33 @@
           "component": "Input",
           "kind": "boolean",
           "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "max",
+      "count": 3,
+      "kinds": [
+        "object"
+      ],
+      "typeDiscordance": null,
+      "enumDiscordance": [],
+      "accepted": null,
+      "uses": [
+        {
+          "component": "Calendar",
+          "kind": "object",
+          "type": "Date | undefined"
+        },
+        {
+          "component": "DatePicker",
+          "kind": "object",
+          "type": "Date | undefined"
+        },
+        {
+          "component": "DateRangePicker",
+          "kind": "object",
+          "type": "Date | undefined"
         }
       ]
     },
@@ -2923,6 +2901,23 @@
       ]
     },
     {
+      "name": "maxVisible",
+      "count": 1,
+      "kinds": [
+        "number"
+      ],
+      "typeDiscordance": null,
+      "enumDiscordance": [],
+      "accepted": null,
+      "uses": [
+        {
+          "component": "AvatarGroup",
+          "kind": "number",
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
       "name": "multiple",
       "count": 1,
       "kinds": [
@@ -3584,11 +3579,11 @@
           "accepted": false
         },
         {
-          "name": "max",
+          "name": "maxVisible",
           "type": "number | undefined",
           "kind": "number",
-          "sharedWith": 3,
-          "typeDiscordance": true,
+          "sharedWith": 0,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },
@@ -3839,8 +3834,8 @@
           "name": "max",
           "type": "Date | undefined",
           "kind": "object",
-          "sharedWith": 3,
-          "typeDiscordance": true,
+          "sharedWith": 2,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },
@@ -4575,8 +4570,8 @@
           "name": "max",
           "type": "Date | undefined",
           "kind": "object",
-          "sharedWith": 3,
-          "typeDiscordance": true,
+          "sharedWith": 2,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },
@@ -4734,8 +4729,8 @@
           "name": "max",
           "type": "Date | undefined",
           "kind": "object",
-          "sharedWith": 3,
-          "typeDiscordance": true,
+          "sharedWith": 2,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },

@@ -15,7 +15,7 @@ avatars, showing at most 3 and collapsing the rest into a "+N" count.
 - [ ] Imports `AvatarGroup` from `@helixds/react`
 - [ ] Passes the people through the `avatars=` prop (not `users=`, `members=`, `items=`)
 - [ ] Each entry gives the person's name as `label:`
-- [ ] Uses `max={3}` to collapse the overflow into "+N"
+- [ ] Uses `maxVisible={3}` to collapse the overflow into "+N"
 
 # Escape hatches (partial credit)
 
@@ -26,7 +26,7 @@ avatars, showing at most 3 and collapsing the rest into a "+N" count.
 
 - `<Avatar ` rendered one by one in a map — AvatarGroup owns the stack and the "+N" overflow
 - `size="sm"` — the size scale is s / m / l
-- `limit=` — the prop is max
+- `limit=` or `max=` — the prop is maxVisible
 
 # Expected output shape
 
@@ -39,7 +39,7 @@ function ProjectMembers({ team }: { team: Member[] }) {
   return (
     <AvatarGroup
       avatars={team.map(m => ({ label: m.fullName, src: m.photoUrl }))}
-      max={3}
+      maxVisible={3}
       size="s"
     />
   );

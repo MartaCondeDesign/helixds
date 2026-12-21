@@ -135,7 +135,7 @@
     ],
     "AvatarGroup": [
       "avatars",
-      "max",
+      "maxVisible",
       "size",
       "className"
     ],
