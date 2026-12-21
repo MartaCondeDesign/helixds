@@ -14,12 +14,12 @@ export const doc: ComponentDoc = {
   sizes: ['s', 'm', 'l'],
   features: [
     'avatars: the people/entities to render, first entry stacks on top',
-    'max: caps how many avatars render before collapsing the rest into a +N indicator, always rendered last (rightmost, on top), in a neutral gray distinct from Avatar\'s own tinted fill',
+    'maxVisible: caps how many avatars render before collapsing the rest into a +N indicator, always rendered last (rightmost, on top), in a neutral gray distinct from Avatar\'s own tinted fill',
     'size: shared s/m/l scale, applied to every avatar and the overflow indicator',
   ],
   examples: [
     { label: 'Basic', code: `<AvatarGroup avatars={[{ label: 'Ana García' }, { label: 'Marta Conde' }, { label: 'Luis Pérez' }]} />` },
-    { label: 'With overflow', code: `<AvatarGroup avatars={people} max={3} />` },
+    { label: 'With overflow', code: `<AvatarGroup avatars={people} maxVisible={3} />` },
     { label: 'Small', code: `<AvatarGroup avatars={people} size="s" />` },
   ],
 };

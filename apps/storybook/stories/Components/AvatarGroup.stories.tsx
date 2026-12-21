@@ -28,7 +28,7 @@ const meta: Meta<typeof AvatarGroup> = {
       control: 'select',
       options: ['s', 'm', 'l'],
     },
-    max: { control: 'number' },
+    maxVisible: { control: 'number' },
   },
 };
 
@@ -43,21 +43,21 @@ export const Default: Story = {
 };
 
 export const WithOverflow: Story = {
-  args: { avatars: PEOPLE_WITH_PHOTOS, max: 3 },
+  args: { avatars: PEOPLE_WITH_PHOTOS, maxVisible: 3 },
   parameters: {
-    docs: { description: { story: "3 visible photos + max=3 against 5 people: the remaining 2 collapse into a neutral '+2', always last (rightmost, on top)." } },
+    docs: { description: { story: "3 visible photos + maxVisible=3 against 5 people: the remaining 2 collapse into a neutral '+2', always last (rightmost, on top)." } },
   },
 };
 
 export const Sizes: Story = {
-  args: { avatars: PEOPLE_INITIALS, max: 3 },
-  // The story fixes size (s / m / l) — avatars and max apply to all three
+  args: { avatars: PEOPLE_INITIALS, maxVisible: 3 },
+  // The story fixes size (s / m / l) — avatars and maxVisible apply to all three
   argTypes: { size: { control: false } },
-  render: ({ avatars, max }) => (
+  render: ({ avatars, maxVisible }) => (
     <div style={{ display: 'flex', gap: 'var(--helix-primitive-spacing-150)', alignItems: 'center' }}>
-      <AvatarGroup avatars={avatars} max={max} size="s" />
-      <AvatarGroup avatars={avatars} max={max} size="m" />
-      <AvatarGroup avatars={avatars} max={max} size="l" />
+      <AvatarGroup avatars={avatars} maxVisible={maxVisible} size="s" />
+      <AvatarGroup avatars={avatars} maxVisible={maxVisible} size="m" />
+      <AvatarGroup avatars={avatars} maxVisible={maxVisible} size="l" />
     </div>
   ),
   parameters: {
