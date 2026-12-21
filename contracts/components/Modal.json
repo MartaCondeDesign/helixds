@@ -96,7 +96,7 @@
     {"part": "modal-root", "label": "duration.close", "token": "--helix-modal-duration-close", "kind": "other"},
     {"part": "modal-root", "label": "easing", "token": "--helix-modal-easing", "kind": "other"},
     {"part": "modal-root", "label": "animation.scale-enter", "token": "--helix-modal-scale-enter", "kind": "other", "meta": "Scale the dialog enters from and exits to"},
-    {"part": "modal-root", "label": "max-width", "token": "--helix-spacing-xl", "kind": "space"},
+    {"part": "modal-root", "label": "max-width", "value": "min(560px, 100vw - 64px)", "kind": "other", "meta": "Raw value, never a token (ADR-002, owner 2026-12-20)"},
     {"part": "modal-root", "label": "fill", "token": "--helix-modal-overlay-opacity", "kind": "color"},
     {"part": "modal-title", "label": "font-family", "token": "--helix-textStyle-heading-xl-bold-fontFamily", "kind": "typography"},
     {"part": "modal-title", "label": "line-height", "token": "--helix-textStyle-heading-xl-bold-lineHeight", "kind": "typography"},
