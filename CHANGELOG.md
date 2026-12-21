@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([#97](https://github.com/MartaCondeDesign/helixds/pull/97))
+- 2026-12-21 — figma:diff grades Figma changes; reserved prop names (ideas from Spectacular) (#87) ([#87](https://github.com/MartaCondeDesign/helixds/pull/87))
+  - figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular)
+- 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([`602e02c`](https://github.com/MartaCondeDesign/helixds/commit/602e02c))
   - AvatarGroup: max -> maxVisible (0.2.0)
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
   - Props: stronger hover on the selectable tiles
