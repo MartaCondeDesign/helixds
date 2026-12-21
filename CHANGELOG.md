@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/project-thread-xycuos (latest commit)
+- 2026-12-21 — figma:diff grades Figma changes; reserved prop names (ideas from Spectacular) (#87) ([#87](https://github.com/MartaCondeDesign/helixds/pull/87))
+  - figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular)
 - 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([`602e02c`](https://github.com/MartaCondeDesign/helixds/commit/602e02c))
   - AvatarGroup: max -> maxVisible (0.2.0)
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
@@ -118,9 +119,6 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
   - Sort arrows in every TableCard header take the header's gray, like its text
   - An opened row has 16px above and below, and its content starts in the Name column
   - Metrics › Props: discordance tiles gray, after a divider
-- 2026-12-20 — Update CHANGELOG.md for #87 ([`813772c`](https://github.com/MartaCondeDesign/helixds/commit/813772c))
-- 2026-12-20 — Merge remote-tracking branch 'origin/main' into claude/project-thread-xycuos ([`53bf9dd`](https://github.com/MartaCondeDesign/helixds/commit/53bf9dd))
-- 2026-12-20 — figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular) ([`72cc912`](https://github.com/MartaCondeDesign/helixds/commit/72cc912))
 - 2026-12-20 — Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86) ([`6d3f7e5`](https://github.com/MartaCondeDesign/helixds/commit/6d3f7e5))
   - Metrics › Props: every prop name across the catalogue, and Prop Consistency in the Health Score
   - pnpm analyze:props reads every contract's props into .ai/maps/props-analysis.json (pre-commit, CI checks it's current): each name, how many components carry it, its kind (enum, string, boolean, slot, number, icon, function, object), type discordance (one name, two kinds) and enum discordance (one name, several value sets)
