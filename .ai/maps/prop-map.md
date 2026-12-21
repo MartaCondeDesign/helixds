@@ -68,6 +68,7 @@ The `verify:props` script rejects any prop name in the "Never" column found in `
 |-------------|----------------------------------|---------------------------------------------------|
 | `min`       | `minDate`, `minValue`, `from`, `earliest` | Earliest (or smallest) value the user can pick — same name as the native `<input>` attribute (owner 2026-12-16, DatePicker) |
 | `max`       | `maxDate`, `maxValue`, `until`, `latest`  | Latest (or largest) value the user can pick — same name as the native `<input>` attribute (owner 2026-12-16, DatePicker) |
+| `maxVisible` | `limit`, `maxItems`, `maxCount`  | How many items show before the rest collapse into a "+N" — never `max`, which is a value the user picks (owner 2026-12-20, AvatarGroup) |
 | `range`     | `isRange`, `selectionMode`, `isRangePicker` | Boolean: the value is a `{ start, end }` span instead of one value (Calendar) |
 
 ## Reserved names
