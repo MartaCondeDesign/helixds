@@ -166,20 +166,21 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `avatar-root`, `avatar-image`, `avatar-initials`
 
-### AvatarGroup (`v0.1.0`, stable)
+### AvatarGroup (`v0.2.0`, stable)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `avatars` | `{ label: string; src?: string }[]` | `VARIANT` `avatars` = `1` / `2` / `3` / `4` / `5` / `6` / `7` | exception, approved 2026-10-21 — code takes the list of people; Figma draws how many there are — 1 to 7, like Storybook's examples (owner's request) | ✓ |
-| `max` | `number \| undefined` | `TEXT` `max` | exception, approved 2026-10-21 — code takes a number (how many avatars show before +N); Figma can't count, so max holds the +N text it produces | ✓ |
+| `maxVisible` | `number \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `size` | `'s' \| 'm' \| 'l'` | `VARIANT` `size` = `s` / `m` / `l` | same values as code · `union` | ✓ |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `max` (native) | `number \| undefined` | `TEXT` `max` | exception, approved 2026-10-21 — code takes a number (how many avatars show before +N); Figma can't count, so max holds the +N text it produces | ✓ |
 
 **Property order:** ✓ same as code
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✓ the same props as the contract
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `maxVisible`
 
 **Only in Figma (approved):** `withOverflow` (BOOLEAN) — shows or hides the +N item — in code it appears on its own when avatars exceed max, so there is no prop to name it after (approved 2026-10-21); `src.` (VARIANT: false / true) — like Avatar's src.: false = every avatar shows initials, true = every avatar shows its photo (code: each entry's src) — change a photo per instance through the nested Avatar (approved 2026-10-21)
 

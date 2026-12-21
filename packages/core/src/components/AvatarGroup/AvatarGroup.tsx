@@ -4,8 +4,8 @@ import { Avatar } from '../Avatar';
 import { Tooltip } from '../Tooltip';
 import type { AvatarGroupProps } from './AvatarGroup.types';
 
-const AvatarGroup = ({ avatars, max, size = 'm', className }: AvatarGroupProps) => {
-  const displayed = typeof max === 'number' ? avatars.slice(0, max) : avatars;
+const AvatarGroup = ({ avatars, maxVisible, size = 'm', className }: AvatarGroupProps) => {
+  const displayed = typeof maxVisible === 'number' ? avatars.slice(0, maxVisible) : avatars;
   const hidden = avatars.slice(displayed.length);
   const overflowCount = hidden.length;
   const stacked = [...displayed].reverse();

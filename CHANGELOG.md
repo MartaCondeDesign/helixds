@@ -99,8 +99,11 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-20 — FAB: actions pasa a options (#96) ([#96](https://github.com/MartaCondeDesign/helixds/pull/96))
-  - FAB: actions -> options (3.0.0)
+- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/fab-options-1797770771 (latest commit)
+- 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([`602e02c`](https://github.com/MartaCondeDesign/helixds/commit/602e02c))
+  - AvatarGroup: max -> maxVisible (0.2.0)
+- 2026-12-20 — Update CHANGELOG.md for #96 ([`0677f63`](https://github.com/MartaCondeDesign/helixds/commit/0677f63))
+- 2026-12-20 — FAB: actions -> options (3.0.0) ([`ed54721`](https://github.com/MartaCondeDesign/helixds/commit/ed54721))
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
   - Props: stronger hover on the selectable tiles
 - 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([`93543c8`](https://github.com/MartaCondeDesign/helixds/commit/93543c8))

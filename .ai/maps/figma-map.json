@@ -379,17 +379,12 @@
           }
         ]
       },
-      "max": {
-        "description": "Maximum number of avatars to render before collapsing the rest into a '+N' overflow indicator. Unset shows every avatar.",
-        "figma": [
-          {
-            "name": "max",
-            "type": "TEXT"
-          }
-        ],
-        "codeOnly": false,
-        "rule": "exception",
-        "why": "exception, approved 2026-10-21 — code takes a number (how many avatars show before +N); Figma can't count, so max holds the +N text it produces"
+      "maxVisible": {
+        "description": "Maximum number of avatars to render before collapsing the rest into a '+N' overflow indicator. Unset shows every avatar. Was `max` until 0.2.0: `max` is the latest value a user can pick (Calendar, DatePicker), owner 2026-12-20.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       },
       "size": {
         "description": "Physical size applied to every avatar and the overflow indicator. Shares Avatar's field scale (s=24, m=32, l=40).",
@@ -414,6 +409,17 @@
         "codeOnly": true,
         "rule": "skip",
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "max": {
+        "figma": [
+          {
+            "name": "max",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "code takes a number (how many avatars show before +N); Figma can't count, so max holds the +N text it produces"
       }
     },
     "Badge": {
