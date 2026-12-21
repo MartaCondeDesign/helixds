@@ -2630,7 +2630,7 @@
     inset: 0;
     margin: auto;
     min-height: 400px; /* per-component characteristic, not a token — same policy as min/max-width */
-    max-width: min(560px, calc(100vw - var(--helix-spacing-xl) * 2));
+    max-width: min(560px, calc(100vw - 64px)); /* max-width is a raw value, never a token (ADR-002, owner 2026-12-20) */
     display: flex;
     flex-direction: column;
     border-radius:    var(--helix-modal-radius);
@@ -2743,7 +2743,7 @@
     height: 100vh;
     max-height: 100vh;
     width: var(--helix-sidePanel-width);
-    max-width: calc(100vw - var(--helix-spacing-xl) * 2);
+    max-width: calc(100vw - 64px); /* raw, never a token (ADR-002) */
     box-shadow: var(--helix-sidePanel-shadow);
     transform: translateX(100%);
   }
@@ -3113,7 +3113,7 @@
     margin:        0;
     box-sizing:    border-box;
     width:         max-content;
-    max-width:     min(320px, calc(100vw - 2 * var(--helix-spacing-xs)));
+    max-width:     min(320px, calc(100vw - 16px)); /* raw, never a token (ADR-002) */
     display:       none;
     flex-direction: column;
     gap:           var(--helix-popover-gap);
@@ -3428,7 +3428,7 @@
 
   /* The range calendar is two months wide: lift the Popover's 320px max-width, still inside the viewport. */
   [data-picker-popover="range"] {
-    max-width: calc(100vw - 2 * var(--helix-spacing-xs));
+    max-width: calc(100vw - 16px); /* raw, never a token (ADR-002) */
   }
 
   /* ════════════════════════════════════════════════════════════════════════

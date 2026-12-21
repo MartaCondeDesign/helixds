@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — Props: filtro arriba a la derecha y toggle debajo (#93) ([#93](https://github.com/MartaCondeDesign/helixds/pull/93))
+- 2026-12-21 — max-width siempre en px, nunca con token (#94) ([#94](https://github.com/MartaCondeDesign/helixds/pull/94))
+  - max-width is a raw value, never a token
+- 2026-12-21 — Props: filtro arriba a la derecha y toggle debajo (#93) ([`937176c`](https://github.com/MartaCondeDesign/helixds/commit/937176c))
   - Props: filter on top right, By name / By component toggle under it
 - 2026-12-21 — figma:diff grades Figma changes; reserved prop names (ideas from Spectacular) (#87) ([`e477389`](https://github.com/MartaCondeDesign/helixds/commit/e477389))
   - figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular)
