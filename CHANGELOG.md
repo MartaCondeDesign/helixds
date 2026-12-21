@@ -99,19 +99,14 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/max-width-raw-1797770382 (latest commit)
+- 2026-12-21 — max-width siempre en px, nunca con token (#94) ([#94](https://github.com/MartaCondeDesign/helixds/pull/94))
+  - max-width is a raw value, never a token
 - 2026-12-21 — Props: filtro arriba a la derecha y toggle debajo (#93) ([`937176c`](https://github.com/MartaCondeDesign/helixds/commit/937176c))
   - Props: filter on top right, By name / By component toggle under it
-- 2026-12-21 — Update CHANGELOG.md for #94 ([`1d3226f`](https://github.com/MartaCondeDesign/helixds/commit/1d3226f))
-- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/max-width-raw-1797770382 ([`cd7088d`](https://github.com/MartaCondeDesign/helixds/commit/cd7088d))
 - 2026-12-21 — figma:diff grades Figma changes; reserved prop names (ideas from Spectacular) (#87) ([`e477389`](https://github.com/MartaCondeDesign/helixds/commit/e477389))
   - figma:diff grades every Figma property change; reserved prop names block a contract (ideas from Spectacular)
-- 2026-12-21 — Update CHANGELOG.md for #94 ([`625c3da`](https://github.com/MartaCondeDesign/helixds/commit/625c3da))
-- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/max-width-raw-1797770382 ([`a2c207f`](https://github.com/MartaCondeDesign/helixds/commit/a2c207f))
 - 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([`602e02c`](https://github.com/MartaCondeDesign/helixds/commit/602e02c))
   - AvatarGroup: max -> maxVisible (0.2.0)
-- 2026-12-20 — Update CHANGELOG.md for #94 ([`0bf605a`](https://github.com/MartaCondeDesign/helixds/commit/0bf605a))
-- 2026-12-20 — max-width is a raw value, never a token ([`6cc8d16`](https://github.com/MartaCondeDesign/helixds/commit/6cc8d16))
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
   - Props: stronger hover on the selectable tiles
 - 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([`93543c8`](https://github.com/MartaCondeDesign/helixds/commit/93543c8))
