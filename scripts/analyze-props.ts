@@ -9,6 +9,14 @@
  * Each contract is right on its own; only the catalogue as a whole shows these. Prop Consistency (the share of
  * shared names that agree) is one of the % metrics the Health Score averages (owner 2026-12-20).
  *
+ * Some differences are Helix's design, not drift (owner 2026-12-20). They stay in the file and on the page, marked
+ * `accepted` with the rule or exception that allows them, and they count as agreeing:
+ *   - subset: every value set is part of the name's scale (SCALES, from prop-map) or of the biggest set;
+ *   - selection-model: value / defaultValue take the type of what is selected (string, string[], Date…), and each
+ *     component's value and defaultValue agree with each other;
+ *   - family: variant is compared inside each archetype (feedback-status, actions-navigation…), not across them;
+ *   - an approved exception in KNOWN, with its reason.
+ *
  * Writes .ai/maps/props-analysis.json (generated, never hand-edited), shown in Storybook's Metrics › Props.
  * Runs in pre-commit; CI runs `--check`, which fails when the file is stale.
  */
@@ -23,6 +31,24 @@ export type Kind = typeof KINDS[number];
 
 interface ContractProp { name: string; type?: string; default?: unknown }
 interface Use { component: string; kind: Kind; type: string; values?: string[] }
+export interface Accepted { rule: 'subset' | 'selection-model' | 'family' | 'exception'; reason: string }
+
+/** Scales a name's values come from (prop-map.md › Core variants + sizes): a component may use part of one. */
+const SCALES: Record<string, string[]> = {
+  size: ['xs', 's', 'm', 'l', 'xl'],
+  placement: ['top', 'bottom', 'left', 'right'],
+};
+/** Names whose value set is compared only inside each component family (the contract's `archetype`). */
+const BY_FAMILY = new Set(['variant']);
+/** Names that take the type of what the component selects. */
+const SELECTION = new Set(['value', 'defaultValue']);
+/** Approved exceptions (owner 2026-12-20): the components that take another kind of value, and why. */
+export const KNOWN: { name: string; kind: Kind; components: string[]; reason: string }[] = [
+  { name: 'size', kind: 'number', components: ['Icon', 'Spinner'],
+    reason: 'Icon and Spinner size in px on the Tabler icon grid (12 to 40); the component that holds them picks the px.' },
+];
+
+const subsetOf = (a: string[], b: string[]) => a.every(v => b.includes(v));
 
 /** Splits a TypeScript union on its top-level `|` only (not inside parentheses, brackets or braces). */
 function topLevelUnion(type: string): string[] {
@@ -71,9 +97,11 @@ function valueSets(uses: Use[]) {
 export function build() {
   const dir = path.join(root, 'contracts/components');
   const byName = new Map<string, Use[]>();
+  const archetypes = new Map<string, string>();
   const components: { name: string; props: { name: string; kind: Kind; type: string; values?: string[] }[] }[] = [];
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
-    const contract = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as { name: string; props?: ContractProp[] };
+    const contract = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as { name: string; archetype?: string; props?: ContractProp[] };
+    archetypes.set(contract.name, contract.archetype ?? '');
     const props = (contract.props ?? []).map(p => {
       const type = (p.type ?? '').trim();
       return { name: p.name, type, ...classify(type) };
@@ -85,6 +113,18 @@ export function build() {
       byName.set(p.name, list);
     }
   }
+
+  // value and defaultValue of one component must take the same type.
+  const selectionAgrees = (name: string) => components.every(c => {
+    const a = c.props.find(p => p.name === 'value'), b = c.props.find(p => p.name === 'defaultValue');
+    return !SELECTION.has(name) || !a || !b || a.type === b.type;
+  });
+  // Inside each family, one value set, or every set part of the family's biggest.
+  const familiesAgree = (uses: Use[]) => [...new Set(uses.map(u => archetypes.get(u.component)))].every(family => {
+    const sets = uses.filter(u => archetypes.get(u.component) === family).map(u => u.values ?? []);
+    const biggest = sets.reduce((a, b) => (b.length > a.length ? b : a), [] as string[]);
+    return sets.every(s => subsetOf(s, biggest));
+  });
 
   const names = [...byName.entries()].map(([name, uses]) => {
     const kinds = KINDS.filter(k => uses.some(u => u.kind === k));
@@ -99,12 +139,31 @@ export function build() {
       const values = all.sort((a, b) => inSets(b) - inSets(a)).map(value => ({ value, inEvery: inSets(value) === sets.length, sets: sets.filter(s => s.values.includes(value)).map(s => s.name) }));
       return { kind, sets, values };
     }).filter(Boolean);
+    const typeDiscordance = kinds.length > 1 ? byKind : null;
+    const accepted: Accepted[] = [];
+    let open = false;
+    if (typeDiscordance) {
+      const known = KNOWN.find(k => k.name === name && byKind.some(b => b.kind === k.kind && b.components.join() === [...k.components].sort().join()));
+      const selectionOk = SELECTION.has(name) && kinds.every(k => k === 'string' || k === 'object') && selectionAgrees(name);
+      if (known && kinds.length === 2) accepted.push({ rule: 'exception', reason: known.reason });
+      else if (selectionOk) accepted.push({ rule: 'selection-model', reason: 'One choice takes a string, several a string[], a date a Date or DateRange; each component\'s value and defaultValue agree.' });
+      else open = true;
+    }
+    for (const d of enumDiscordance) {
+      const scale = SCALES[name];
+      const biggest = d!.sets.reduce((a, b) => (b.values.length > a.values.length ? b : a)).values;
+      if (scale && d!.sets.every(s => subsetOf(s.values, scale))) accepted.push({ rule: 'subset', reason: `Every set is part of the ${name} scale (${scale.join(', ')}).` });
+      else if (d!.sets.every(s => subsetOf(s.values, biggest))) accepted.push({ rule: 'subset', reason: `Every set is part of ${biggest.join(', ')}.` });
+      else if (BY_FAMILY.has(name) && familiesAgree(uses.filter(u => u.kind === d!.kind))) accepted.push({ rule: 'family', reason: `${name} is compared inside each component family; inside each one, the values agree.` });
+      else open = true;
+    }
     return {
       name,
       count: uses.length,
       kinds,
-      typeDiscordance: kinds.length > 1 ? byKind : null,
+      typeDiscordance,
       enumDiscordance,
+      accepted: accepted.length && !open ? accepted : null,
       uses,
     };
   }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -116,7 +175,8 @@ export function build() {
   // Prop Consistency (owner 2026-12-20: counts in the Health Score from day one): of the prop names two or more
   // components share, the share that agree (one kind of value and, for an enum, one value set).
   const shared = names.filter(n => n.count >= 2);
-  const consistent = shared.filter(n => !n.typeDiscordance && !n.enumDiscordance.length);
+  const disagrees = (n: typeof names[number]) => !n.accepted && (!!n.typeDiscordance || n.enumDiscordance.length > 0);
+  const consistent = shared.filter(n => !disagrees(n));
   return {
     $comment: 'Generated by `pnpm analyze:props` from contracts/components/*.json (props). Do not hand-edit.',
     summary: {
@@ -124,8 +184,10 @@ export function build() {
       props: components.reduce((n, c) => n + c.props.length, 0),
       names: names.length,
       kinds: kindCounts,
-      typeDiscordance: names.filter(n => n.typeDiscordance).length,
-      enumDiscordance: names.filter(n => n.enumDiscordance.length).length,
+      // Open discordances only (an accepted one is counted under `accepted`).
+      typeDiscordance: names.filter(n => n.typeDiscordance && !n.accepted).length,
+      enumDiscordance: names.filter(n => n.enumDiscordance.length && !n.accepted).length,
+      accepted: names.filter(n => n.accepted).length,
       booleans: booleans.length,
       booleanPrefixed: prefixed,
     },
@@ -133,7 +195,8 @@ export function build() {
       shared: shared.length,
       consistent: consistent.length,
       score: shared.length ? Math.round((consistent.length / shared.length) * 100) : null,
-      discordant: shared.filter(n => n.typeDiscordance || n.enumDiscordance.length).map(n => n.name),
+      discordant: shared.filter(disagrees).map(n => n.name),
+      accepted: shared.filter(n => n.accepted).map(n => n.name),
     },
     names,
     components: components.map(c => ({
@@ -141,7 +204,7 @@ export function build() {
       count: c.props.length,
       props: c.props.map(p => {
         const n = names.find(x => x.name === p.name)!;
-        return { ...p, sharedWith: n.count - 1, typeDiscordance: !!n.typeDiscordance, enumDiscordance: n.enumDiscordance.length > 0 };
+        return { ...p, sharedWith: n.count - 1, typeDiscordance: !!n.typeDiscordance && !n.accepted, enumDiscordance: n.enumDiscordance.length > 0 && !n.accepted, accepted: !!n.accepted };
       }),
     })),
   };

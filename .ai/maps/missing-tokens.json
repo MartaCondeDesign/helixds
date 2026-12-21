@@ -4,7 +4,7 @@
     "values": 13,
     "components": 30,
     "sharedByTwoOrMore": 11,
-    "allowed": 2
+    "allowed": 5
   },
   "categories": [
     {
@@ -798,7 +798,7 @@
           "storyId": "components-popover--docs",
           "part": "popover-content",
           "property": "max-width",
-          "value": "320px"
+          "value": "min(320px, 100vw - 16px)"
         },
         {
           "component": "Select",
@@ -819,6 +819,56 @@
     },
     {
       "category": "Sizing",
+      "value": "64px",
+      "properties": [
+        "max-width"
+      ],
+      "count": 2,
+      "components": [
+        "Modal",
+        "SidePanel"
+      ],
+      "uses": [
+        {
+          "component": "Modal",
+          "storyId": "components-modal--docs",
+          "part": "modal-root",
+          "property": "max-width",
+          "value": "min(560px, 100vw - 64px)"
+        },
+        {
+          "component": "SidePanel",
+          "storyId": "components-sidepanel--docs",
+          "part": "side-panel-root",
+          "property": "max-width",
+          "value": "100vw - 64px"
+        }
+      ],
+      "allowedBy": "min/max size (ADR-002 › Token policy)"
+    },
+    {
+      "category": "Sizing",
+      "value": "16px",
+      "properties": [
+        "max-width"
+      ],
+      "count": 1,
+      "components": [
+        "Popover"
+      ],
+      "uses": [
+        {
+          "component": "Popover",
+          "storyId": "components-popover--docs",
+          "part": "popover-content",
+          "property": "max-width",
+          "value": "min(320px, 100vw - 16px)"
+        }
+      ],
+      "allowedBy": "min/max size (ADR-002 › Token policy)"
+    },
+    {
+      "category": "Sizing",
       "value": "400px",
       "properties": [
         "min-height"
@@ -834,6 +884,27 @@
           "part": "modal-root",
           "property": "min-height",
           "value": "400px"
+        }
+      ],
+      "allowedBy": "min/max size (ADR-002 › Token policy)"
+    },
+    {
+      "category": "Sizing",
+      "value": "560px",
+      "properties": [
+        "max-width"
+      ],
+      "count": 1,
+      "components": [
+        "Modal"
+      ],
+      "uses": [
+        {
+          "component": "Modal",
+          "storyId": "components-modal--docs",
+          "part": "modal-root",
+          "property": "max-width",
+          "value": "min(560px, 100vw - 64px)"
         }
       ],
       "allowedBy": "min/max size (ADR-002 › Token policy)"
