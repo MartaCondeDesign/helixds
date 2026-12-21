@@ -11,7 +11,7 @@ const meta: Meta<typeof FAB> = {
   parameters: createComponentDocsParameters(FABDoc),
   // Figma's order: the props that are Figma variants first, then the rest (each group in code order)
   args: {
-    actions: undefined,
+    options: undefined,
     expanded: undefined,
     disabled: undefined,
     icon:  IconPlus,
@@ -55,7 +55,7 @@ export const Default: Story = {
 
 export const SpeedDial: Story = {
   args: {
-    actions: [
+    options: [
       { icon: IconUserPlus, label: 'Add member', onClick: fn() },
       { icon: IconDownload, label: 'Export', onClick: fn() },
     ],
@@ -82,7 +82,7 @@ export const SpeedDial: Story = {
 export const Expanded: Story = {
   args: {
     defaultExpanded: true,
-    actions: [
+    options: [
       { icon: IconUserPlus, label: 'Add member', onClick: fn() },
       { icon: IconDownload, label: 'Export', onClick: fn() },
     ],
@@ -116,7 +116,7 @@ export const Disabled: Story = {
 
 export const KeyboardSpeedDial: Story = {
   args: {
-    actions: [
+    options: [
       { icon: IconUserPlus, label: 'Add member', onClick: fn() },
       { icon: IconDownload, label: 'Export', onClick: fn() },
     ],

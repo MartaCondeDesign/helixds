@@ -365,7 +365,7 @@ function DashboardPage() {
         <FAB
           icon={IconUserPlus}
           label="Add"
-          actions={[
+          options={[
             { icon: IconUserPlus, label: 'Invite member', onClick: () => {} },
             { icon: IconDownload, label: 'Export list', onClick: () => {} },
           ]}

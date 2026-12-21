@@ -12,8 +12,9 @@ export interface FABProps {
   icon: HelixIconComponent;
   /** Accessible name for the trigger: required, there is no visible text. */
   label: string;
-  /** Speed-dial actions revealed when expanded. Omit for a plain FAB with no speed-dial. */
-  actions?: FABAction[];
+  /** Speed-dial actions revealed when expanded, one entry per action (`options`, like Menu: prop-map, owner 2026-12-20).
+   *  Omit for a plain FAB with no speed-dial. */
+  options?: FABAction[];
   /** Controlled expanded state. */
   expanded?: boolean;
   /** Uncontrolled initial expanded state. Default: false */

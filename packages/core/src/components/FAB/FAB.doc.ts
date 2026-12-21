@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   contract: 'contracts/components/FAB.json',
   a11y: [
     '`label` is required: it is the only accessible name the trigger has, rendered as aria-label.',
-    'aria-expanded is set on the trigger whenever `actions` is provided, reflecting the speed-dial state.',
+    'aria-expanded is set on the trigger whenever `options` is provided, reflecting the speed-dial state.',
     'Escape collapses an expanded speed-dial; so does a press outside the FAB.',
     'Never the only way to reach an action: it is a shortcut, not the sole path (see contract neverUseFor).',
   ],
@@ -35,7 +35,7 @@ export const doc: ComponentDoc = {
       code: `<FAB
   icon={IconPlus}
   label="Add"
-  actions={[
+  options={[
     { icon: IconUserPlus, label: 'Add member', onClick: () => {} },
     { icon: IconDownload, label: 'Export', onClick: () => {} },
   ]}

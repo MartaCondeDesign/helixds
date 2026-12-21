@@ -1996,11 +1996,11 @@
         "rule": "aria-text",
         "why": "read by screen readers only — no part draws it"
       },
-      "actions": {
-        "description": "The speed-dial actions revealed when expanded. Omit for a plain single-action FAB with no speed-dial at all.",
+      "options": {
+        "description": "The speed-dial actions revealed when expanded, one entry each. Named options like Menu's list (prop-map; was `actions` until 3.0.0, owner 2026-12-20: `actions` is PageHeader's slot). Omit for a plain single-action FAB with no speed-dial at all.",
         "figma": [
           {
-            "name": "actions",
+            "name": "options",
             "type": "VARIANT",
             "values": [
               "2",
@@ -2017,7 +2017,7 @@
         "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
       },
       "expanded": {
-        "description": "Controlled expanded state. Omit `actions` to skip the speed-dial entirely rather than passing expanded with nothing to reveal.",
+        "description": "Controlled expanded state. Omit `options` to skip the speed-dial entirely rather than passing expanded with nothing to reveal.",
         "figma": [
           {
             "name": "expanded",
@@ -2063,7 +2063,7 @@
         "why": "changes the look → false/true toggle"
       },
       "onClick": {
-        "description": "Trigger press handler — fires whether or not `actions` is set. When `actions` is set, pressing the trigger also toggles `expanded`.",
+        "description": "Trigger press handler — fires whether or not `options` is set. When `options` is set, pressing the trigger also toggles `expanded`.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",

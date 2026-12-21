@@ -49,7 +49,7 @@ const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
     {
       icon,
       label,
-      actions,
+      options,
       expanded: expandedProp,
       defaultExpanded = false,
       onExpandedChange,
@@ -65,7 +65,7 @@ const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
   ) => {
     const [uncontrolledExpanded, setUncontrolledExpanded] = React.useState(defaultExpanded);
     const expanded = expandedProp ?? uncontrolledExpanded;
-    const hasActions = !!actions && actions.length > 0;
+    const hasActions = !!options && options.length > 0;
     const rootRef = React.useRef<HTMLDivElement>(null);
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     const { baseOffset, step, center } = useStackOffset();
@@ -160,7 +160,7 @@ const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
             <div data-helix-part="fab-actions">
               <AnimatePresence>
                 {expanded &&
-                  actions.map((action, i) => (
+                  options.map((action, i) => (
                     <motion.button
                       key={action.label}
                       type="button"
@@ -180,7 +180,7 @@ const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
                       exit={{ opacity: 0, scale: 0.5, y: 0 }}
                       transition={{
                         ...(expanded ? EXPAND_TRANSITION : COLLAPSE_TRANSITION),
-                        delay: expanded ? i * 0.04 : (actions.length - i) * 0.04,
+                        delay: expanded ? i * 0.04 : (options.length - i) * 0.04,
                       }}
                     >
                       <Icon icon={action.icon} size={16} />

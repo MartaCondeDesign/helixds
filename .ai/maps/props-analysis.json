@@ -14,7 +14,7 @@
       "function": 32,
       "object": 31
     },
-    "typeDiscordance": 1,
+    "typeDiscordance": 0,
     "enumDiscordance": 0,
     "accepted": 5,
     "booleans": 90,
@@ -23,12 +23,10 @@
     ]
   },
   "consistency": {
-    "shared": 40,
+    "shared": 39,
     "consistent": 39,
-    "score": 98,
-    "discordant": [
-      "actions"
-    ],
+    "score": 100,
+    "discordant": [],
     "accepted": [
       "value",
       "defaultValue",
@@ -1195,6 +1193,68 @@
       ]
     },
     {
+      "name": "options",
+      "count": 10,
+      "kinds": [
+        "object"
+      ],
+      "typeDiscordance": null,
+      "enumDiscordance": [],
+      "accepted": null,
+      "uses": [
+        {
+          "component": "CheckboxGroup",
+          "kind": "object",
+          "type": "CheckboxOption[]"
+        },
+        {
+          "component": "ChipGroup",
+          "kind": "object",
+          "type": "ChipGroupOption[]"
+        },
+        {
+          "component": "Combobox",
+          "kind": "object",
+          "type": "ComboboxOption[]"
+        },
+        {
+          "component": "FAB",
+          "kind": "object",
+          "type": "Array<{ icon: TablerIcon; label: string; onClick: () => void }>"
+        },
+        {
+          "component": "Menu",
+          "kind": "object",
+          "type": "(MenuOption | MenuOptionGroup)[]"
+        },
+        {
+          "component": "MultiSelect",
+          "kind": "object",
+          "type": "(MultiSelectOption | MultiSelectOptionGroup)[]"
+        },
+        {
+          "component": "RadioGroup",
+          "kind": "object",
+          "type": "RadioOption[]"
+        },
+        {
+          "component": "SegmentedControl",
+          "kind": "object",
+          "type": "SegmentedControlOption[]"
+        },
+        {
+          "component": "Select",
+          "kind": "object",
+          "type": "(SelectOption | SelectOptionGroup)[]"
+        },
+        {
+          "component": "Tabs",
+          "kind": "object",
+          "type": "TabsOption[]"
+        }
+      ]
+    },
+    {
       "name": "size",
       "count": 10,
       "kinds": [
@@ -1419,63 +1479,6 @@
             "s",
             "m"
           ]
-        }
-      ]
-    },
-    {
-      "name": "options",
-      "count": 9,
-      "kinds": [
-        "object"
-      ],
-      "typeDiscordance": null,
-      "enumDiscordance": [],
-      "accepted": null,
-      "uses": [
-        {
-          "component": "CheckboxGroup",
-          "kind": "object",
-          "type": "CheckboxOption[]"
-        },
-        {
-          "component": "ChipGroup",
-          "kind": "object",
-          "type": "ChipGroupOption[]"
-        },
-        {
-          "component": "Combobox",
-          "kind": "object",
-          "type": "ComboboxOption[]"
-        },
-        {
-          "component": "Menu",
-          "kind": "object",
-          "type": "(MenuOption | MenuOptionGroup)[]"
-        },
-        {
-          "component": "MultiSelect",
-          "kind": "object",
-          "type": "(MultiSelectOption | MultiSelectOptionGroup)[]"
-        },
-        {
-          "component": "RadioGroup",
-          "kind": "object",
-          "type": "RadioOption[]"
-        },
-        {
-          "component": "SegmentedControl",
-          "kind": "object",
-          "type": "SegmentedControlOption[]"
-        },
-        {
-          "component": "Select",
-          "kind": "object",
-          "type": "(SelectOption | SelectOptionGroup)[]"
-        },
-        {
-          "component": "Tabs",
-          "kind": "object",
-          "type": "TabsOption[]"
         }
       ]
     },
@@ -2393,42 +2396,6 @@
       ]
     },
     {
-      "name": "actions",
-      "count": 2,
-      "kinds": [
-        "slot",
-        "object"
-      ],
-      "typeDiscordance": [
-        {
-          "kind": "slot",
-          "components": [
-            "PageHeader"
-          ]
-        },
-        {
-          "kind": "object",
-          "components": [
-            "FAB"
-          ]
-        }
-      ],
-      "enumDiscordance": [],
-      "accepted": null,
-      "uses": [
-        {
-          "component": "FAB",
-          "kind": "object",
-          "type": "Array<{ icon: TablerIcon; label: string; onClick: () => void }>"
-        },
-        {
-          "component": "PageHeader",
-          "kind": "slot",
-          "type": "React.ReactNode | undefined"
-        }
-      ]
-    },
-    {
       "name": "aria-describedby",
       "count": 2,
       "kinds": [
@@ -2587,6 +2554,23 @@
           "component": "SidePanel",
           "kind": "boolean",
           "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "actions",
+      "count": 1,
+      "kinds": [
+        "slot"
+      ],
+      "typeDiscordance": null,
+      "enumDiscordance": [],
+      "accepted": null,
+      "uses": [
+        {
+          "component": "PageHeader",
+          "kind": "slot",
+          "type": "React.ReactNode | undefined"
         }
       ]
     },
@@ -4122,7 +4106,7 @@
           "name": "options",
           "type": "CheckboxOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -4338,7 +4322,7 @@
           "name": "options",
           "type": "ChipGroupOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -4384,7 +4368,7 @@
           "name": "options",
           "type": "ComboboxOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -4849,11 +4833,11 @@
           "accepted": false
         },
         {
-          "name": "actions",
+          "name": "options",
           "type": "Array<{ icon: TablerIcon; label: string; onClick: () => void }>",
           "kind": "object",
-          "sharedWith": 1,
-          "typeDiscordance": true,
+          "sharedWith": 9,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },
@@ -5241,7 +5225,7 @@
           "name": "options",
           "type": "(MenuOption | MenuOptionGroup)[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -5442,7 +5426,7 @@
           "name": "options",
           "type": "(MultiSelectOption | MultiSelectOptionGroup)[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -5665,8 +5649,8 @@
           "name": "actions",
           "type": "React.ReactNode | undefined",
           "kind": "slot",
-          "sharedWith": 1,
-          "typeDiscordance": true,
+          "sharedWith": 0,
+          "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
         },
@@ -5896,7 +5880,7 @@
           "name": "options",
           "type": "RadioOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -6014,7 +5998,7 @@
           "name": "options",
           "type": "SegmentedControlOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -6092,7 +6076,7 @@
           "name": "options",
           "type": "(SelectOption | SelectOptionGroup)[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false
@@ -6535,7 +6519,7 @@
           "name": "options",
           "type": "TabsOption[]",
           "kind": "object",
-          "sharedWith": 8,
+          "sharedWith": 9,
           "typeDiscordance": false,
           "enumDiscordance": false,
           "accepted": false

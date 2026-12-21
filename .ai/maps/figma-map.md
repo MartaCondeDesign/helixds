@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 242 of 277 code props match Figma exactly.**
+**Parity today: 241 of 277 code props match Figma exactly.**
 **Story coverage: 216 of 247 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -625,7 +625,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `date-range-picker-root`, `date-range-picker-label`, `date-range-picker-required`, `date-range-picker-wrapper`, `date-range-picker-separator`, `date-range-picker-description`, `date-range-picker-error`
 
-### FAB (`v2.0.0`, stable)
+### FAB (`v3.0.0`, stable)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -633,7 +633,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 |---|---|---|---|---|
 | `icon` | `TablerIcon` | `INSTANCE_SWAP` `icon` | which icon · `icon` | ✓ |
 | `label` | `string` | — no Figma property | read by screen readers only — no part draws it · `aria-text` | — |
-| `actions` | `Array<{ icon: TablerIcon; label: string; onClick: () => void }>` | `VARIANT` `actions` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✓ |
+| `options` | `Array<{ icon: TablerIcon; label: string; onClick: () => void }>` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ missing |
 | `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
@@ -643,9 +643,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Property order:** ✓ same as code
 
-**Storybook order:** ✓ Figma variants first, then the rest
+**Storybook order:** ✗ variant props after the rest: `expanded`, `disabled` — Storybook actions, expanded, disabled, icon, label, onClick, defaultExpanded, onExpandedChange (reorder the story file's meta.args: Figma variants first)
 
-**Storybook props:** ✓ the same props as the contract
+**Storybook props:** ✗ in Storybook, not in the contract: `actions` · in the contract, not in Storybook's props table: `options`
+
+**Only in Figma:** ✗ `actions` (VARIANT: 2 / 3 / 4 / 5 / 6 / 7) — no code prop of that name and type (ADR-004): rename it to the code prop, remove it, or record an approved exception in the contract's `figma.figmaOnly`
 
 **Figma-only `state`:** `default` / `hover` / `press` / `focus`
 
