@@ -99,11 +99,10 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — Merge remote-tracking branch 'origin/main' into claude/props-filter-toggle-1797769142 (latest commit)
+- 2026-12-21 — Props: filtro arriba a la derecha y toggle debajo (#93) ([#93](https://github.com/MartaCondeDesign/helixds/pull/93))
+  - Props: filter on top right, By name / By component toggle under it
 - 2026-12-21 — AvatarGroup: max pasa a maxVisible (#97) ([`602e02c`](https://github.com/MartaCondeDesign/helixds/commit/602e02c))
   - AvatarGroup: max -> maxVisible (0.2.0)
-- 2026-12-20 — Update CHANGELOG.md for #93 ([`8a0d00c`](https://github.com/MartaCondeDesign/helixds/commit/8a0d00c))
-- 2026-12-20 — Props: filter on top right, By name / By component toggle under it ([`d302816`](https://github.com/MartaCondeDesign/helixds/commit/d302816))
 - 2026-12-20 — Props: hover más visible en las cards (#92) ([`b5ec91b`](https://github.com/MartaCondeDesign/helixds/commit/b5ec91b))
   - Props: stronger hover on the selectable tiles
 - 2026-12-20 — Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91) ([`93543c8`](https://github.com/MartaCondeDesign/helixds/commit/93543c8))
