@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — max-width siempre en px, nunca con token (#94) ([#94](https://github.com/MartaCondeDesign/helixds/pull/94))
+- 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([#95](https://github.com/MartaCondeDesign/helixds/pull/95))
+  - Props: accepted differences count as agreeing
+- 2026-12-21 — max-width siempre en px, nunca con token (#94) ([`84f4bc7`](https://github.com/MartaCondeDesign/helixds/commit/84f4bc7))
   - max-width is a raw value, never a token
 - 2026-12-21 — Props: filtro arriba a la derecha y toggle debajo (#93) ([`937176c`](https://github.com/MartaCondeDesign/helixds/commit/937176c))
   - Props: filter on top right, By name / By component toggle under it
