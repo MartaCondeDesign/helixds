@@ -295,10 +295,13 @@ function PropsPage() {
       <TableCard
         title={tab === 'name' ? 'Props by name' : 'Props by component'}
         description={<span style={{ display: 'inline-block', maxWidth: '62ch' }}>Click a tile to filter; open a row for its components and, where the catalogue disagrees, the full discordance.</span>}
-        actions={<>
-          <SegmentedControl label="Group props" value={tab} onChange={setTab} options={[{ value: 'name', label: 'By name' }, { value: 'component', label: 'By component' }]} />
-          <Input label="Filter names" hideLabel placeholder="Filter names..." icon={IconSearch} value={query} onChange={e => setQuery(e.target.value)} />
-        </>}
+        actions={
+          // Owner 2026-12-20: the filter on top, right; the By name / By component toggle just under it.
+          <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 'var(--helix-spacing-s)' }}>
+            <Input label="Filter names" hideLabel placeholder="Filter names..." icon={IconSearch} value={query} onChange={e => setQuery(e.target.value)} />
+            <SegmentedControl label="Group props" value={tab} onChange={setTab} options={[{ value: 'name', label: 'By name' }, { value: 'component', label: 'By component' }]} />
+          </span>
+        }
         columns={['48px', '22%', '12%', 'auto', '30%']}
       >
         {tab === 'name' ? <ByName filter={filter} query={query} /> : <ByComponent filter={filter} query={query} />}
