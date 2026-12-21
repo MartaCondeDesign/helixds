@@ -79,13 +79,21 @@ pnpm figma:spec <Name>      a new Figma spec (scripts/figma/expected-styles.ts) 
                             as an axis, the Figma states, args, blueprintArgs that render every optional part, the anatomy's
                             parts. --check (pre-commit): every spec walks its component's Figma VARIANTs with every value;
                             known gaps live in scripts/figma/spec.ts KNOWN, each with its reason
+pnpm figma:diff             what changed in Figma between two property snapshots (.ai/figma-props.json), each change
+                            graded (major: breaks instances, a property/value removed or renamed, a component recreated ·
+                            minor: added · patch: order) and against the contract (now matches / no longer matches /
+                            still differs / not in the contract). HEAD → working tree by default; --staged (pre-commit,
+                            warns only), --base <ref>, --file <read.json> (a fresh read before writing it), --strict.
+                            `pnpm figma:snapshot` prints it after every write. `pnpm test:figma-diff` tests it
 pnpm verify:dtcg            validate packages/tokens/src/tokens.json against the official DTCG 2025.10 JSON Schema
                             (vendored in packages/tokens/schemas/) — values in their standard shape ({ value, unit },
                             color objects…), converted only by packages/tokens/src/dtcg.mjs — plus tokens.dark.json and
                             helix.resolver.json (the 2025.10 Resolver: light/dark themes), resolving each theme and
                             checking every alias reaches a token of its type. Runs in pre-commit
 pnpm verify:contract        validate a contract's own structure against component.schema.json + prop-map
-                            (schema/naming only — does NOT read the implementation; see verify:types for that)
+                            (schema/naming only — does NOT read the implementation; see verify:types for that).
+                            A reserved prop name (prop-map.md › Reserved names: key, ref, title, hidden, aria-label…)
+                            fails it and blocks the commit
 pnpm verify:archetypes      the family playbooks (.ai/maps/archetypes/*.md) agree with the contracts: every contract has
                             an `archetype`, a playbook lists exactly its family's components, names no component that
                             doesn't exist (unless declared in `gaps`), and every rule carries an evidence tag that
