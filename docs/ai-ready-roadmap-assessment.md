@@ -28,7 +28,7 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 
 | Fase | Área | Estado | En una frase |
 |---|---|---|---|
-| Define | Goals | 🟡 | El propósito está en el README; faltan resultados medibles y prioridades escritas. |
+| Define | Goals | ✅ | [docs/goals.md](goals.md): propósito, cinco resultados con su métrica y tres prioridades. |
 | Define | Principles | 🟡 | Las reglas están en los ADR, pero no hay una lista corta de principios con sus compromisos. |
 | Define | Scope | 🟡 | Lo que no existe está repartido (gaps de archetypes, ADR-004, @helixds/wc privado). |
 | Define | Architecture | ✅ | Paquetes, capas de tokens, jerarquía de componentes y grafo de dependencias. |
@@ -49,7 +49,7 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 | Evolve | Deprecation | ❌ | Existe el estado `deprecated`, pero no hay proceso, sustituto ni plazo. |
 | Evolve | Prioritization | 🟡 | Hay señales (missing tokens, errores, impacto), pero no un roadmap que las ordene. |
 
-Resultado: 11 áreas listas, 8 parciales y 1 que falta. Helix está fuerte donde la guía pone el peso de la IA
+Resultado: 12 áreas listas, 7 parciales y 1 que falta (Goals se cerró el 22 de diciembre). Helix está fuerte donde la guía pone el peso de la IA
 (Create, Governance, Metrics) y flojo en lo que conecta Define con Evolve: objetivos medibles, alcance
 explícito, retirada de piezas y priorización.
 
@@ -60,14 +60,12 @@ prioridades (Goals); intención, compromisos y excepciones (Principles); cobertu
 aplazado (Scope); capas, dependencias y fuentes (Architecture); dueños, derechos de decisión y escalado
 (Ownership).
 
-### Goals 🟡
+### Goals ✅
 
-- **Qué hay**: el README dice el propósito ("The design system an AI agent can use without guessing") y el
-  Health Score mide cinco señales.
-- **Carencia**: no hay un sitio que diga qué resultados busca Helix este trimestre ni en qué orden. Un agente
-  sabe qué es Helix, pero no qué es prioritario.
-- **Propuesta**: una sección "Objetivos" de pocas líneas (propósito, tres resultados medibles con la métrica
-  de Metrics que los mide, y prioridades). Los objetivos los escribe Marta.
+- **Antes**: el README decía el propósito, pero no qué resultados se buscaban ni en qué orden.
+- **Ahora**: [docs/goals.md](goals.md), aprobado por Marta el 22 de diciembre, con el propósito, cinco
+  resultados ligados a métricas que ya existen (fiabilidad de agentes, Figma, stable, TTFW, accesibilidad),
+  su valor de partida, su meta y tres prioridades. Enlazado desde el README y el AGENTS.md.
 
 ### Principles 🟡
 
@@ -237,7 +235,7 @@ Más de veinte verificadores en pre-commit, `drift` del manifest, `docs:*` regen
 1. **Deprecation** (la única área que falta): proceso, campo en el contrato y regla de lint.
 2. **Notas de migración** para cambios que rompen, junto con lo anterior.
 3. **Scope** generado desde el manifest: es barato y evita que un agente invente componentes.
-4. **Goals y Principles**: unas pocas líneas que escribe Marta y que luego ordenan la priorización.
+4. **Principles**: unas pocas líneas que escribe Marta y que, con los Goals ya escritos, ordenan la priorización.
 5. **Code Connect**, cuando Marta quiera tocar Figma.
 
 ## Qué falta
