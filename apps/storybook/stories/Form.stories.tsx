@@ -84,7 +84,7 @@ function WorkspacePage() {
 
   if (submitted) {
     return (
-      <div style={{
+      <main style={{
         minHeight: '100vh',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: 'var(--helix-color-fill-page)',
@@ -112,7 +112,7 @@ function WorkspacePage() {
             Go to dashboard
           </Button>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -130,8 +130,9 @@ function WorkspacePage() {
           pair is AA against both gradient ends (#0f172a top, #1e3a8a bottom) — gray-300 for the small
           supporting text, since gray-500 was 2.18:1 at the bottom. */}
       {/* ── Left panel: brand hero ──────────────────────────────────── */}
-      {/* Fills the full screen-tall row, testimonial pinned to the bottom. */}
-      <div style={{
+      {/* Fills the full screen-tall row, testimonial pinned to the bottom. An <aside>, the form a <main>:
+          every part of the page sits in a landmark (axe region, pnpm a11y:pages). */}
+      <aside aria-label="About Helix" style={{
         background: 'linear-gradient(160deg, var(--helix-primitive-color-gray-900) 0%, var(--helix-primitive-color-blue-900) 100%)',
         padding: 'var(--helix-spacing-layout-l) var(--helix-spacing-layout-xl)',
         display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
@@ -192,10 +193,10 @@ function WorkspacePage() {
             Sara M.: Lead Designer, Lumino
           </footer>
         </blockquote>
-      </div>
+      </aside>
 
       {/* ── Right panel: form ────────────────────────────────────────── */}
-      <div style={{
+      <main style={{
         background: 'var(--helix-color-fill-page)',
         padding: 'var(--helix-spacing-layout-l) var(--helix-spacing-layout-xl)',
         overflowY: 'auto',
@@ -366,13 +367,13 @@ function WorkspacePage() {
 
             <p style={{ margin: 0, textAlign: 'center', fontSize: 'var(--helix-primitive-fontSize-s)', color: 'var(--helix-color-text-neutral-lightest)' }}>
               By creating a workspace you agree to our{' '}
-              <a href="#" style={{ color: 'var(--helix-color-text-neutral-light)' }}>Terms</a>
+              <a href="#" style={{ color: 'var(--helix-color-text-neutral-light)', textDecoration: 'underline' }}>Terms</a>
               {' '}and{' '}
-              <a href="#" style={{ color: 'var(--helix-color-text-neutral-light)' }}>Privacy Policy</a>.
+              <a href="#" style={{ color: 'var(--helix-color-text-neutral-light)', textDecoration: 'underline' }}>Privacy Policy</a>.
             </p>
           </form>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

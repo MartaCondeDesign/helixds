@@ -72,33 +72,37 @@ Helix hace bien en no usar las buenas prácticas en las stories de componentes. 
    (Helix mira claro y oscuro) y sin las comprobaciones extra.
 2. **Lo que sí destapa es el hueco de alcance**: `pnpm a11y` solo mira `Components/` y `Layout/`. Las páginas de
    ejemplo (`Pages/`), la documentación (`Foundation/`, `Metrics/`, `Assets/`) tienen 6 fallos WCAG reales.
-3. **Donde puede servir el plan gratuito**: en las apps que consumen Helix (`pnpm setup:ai`), para que el agente
-   compruebe la pantalla que acaba de construir sin montar Playwright. Esa es la parte que Helix no cubre.
+3. **Lo que el plan gratuito haría en las apps** (que el agente compruebe la pantalla que acaba de construir) Helix
+   lo hace ya sin cuenta: `helix_check_accessibility`, más abajo.
 4. **El plan de pago** (reglas avanzadas, IGT, `remediate`) es lo único que iría más allá de axe-core. Para
    valorarlo habría que pedir una prueba a Deque.
 
-## Propuestas (sin aplicar, pendientes de Marta)
+## Lo que se aplicó (Marta, 22 dic)
 
-- **A.** Ampliar `pnpm a11y:axe` a `Pages/` (WCAG y, solo ahí, buenas prácticas como `region` y `heading-order`).
-- **B.** Un escaneo axe de la documentación (`Foundation/`, `Metrics/`, `Assets/`) que avise sin bloquear.
-- **C.** Arreglar los 6 fallos de la tabla de arriba. Los de contraste y enlaces dependen de tokens: se proponen
-  antes de tocar nada (CLAUDE.md, regla 1).
-- **D.** Añadir axe MCP como opción en `pnpm setup:ai` para las apps, si Marta lo quiere tras probarlo.
+Marta quiere que nadie tenga que descargar nada de Deque ni crear una cuenta. Por eso **Helix no usa axe MCP
+Server**: usa axe-core, el motor libre, en un navegador local. Nada sale de la máquina.
 
-## Cómo probar el MCP de verdad
+- **A y B. `pnpm a11y:pages`** ([scripts/a11y-pages.ts](../../../scripts/a11y-pages.ts)): axe-core en claro y oscuro
+  sobre lo que `pnpm a11y` no mira. `Pages/` con WCAG 2.2 AA más las reglas de página (landmarks, un h1, orden de
+  encabezados) **bloquea**; la documentación (`Foundation/`, `Metrics/`, `Assets/`, `Patterns/`…) solo con WCAG
+  **avisa**. Va en la CI, junto a `a11y:flows`.
+- **C. Arreglos** sin tokens nuevos ni cambiados:
+  - Pages/Form: el panel del formulario es `<main>` y el de la marca `<aside>`; los enlaces "Terms" y
+    "Privacy Policy" van subrayados (WCAG 1.4.1).
+  - Metrics/Accessibility (y toda tabla con scroll de `TableCard`): la zona con scroll es una región enfocable
+    con el teclado (2.1.1).
+  - Metrics/AI/Evals: el campo de fecha lleva `role="combobox"`, el único rol donde `aria-expanded` vale (4.1.2).
+  - Metrics/Usage › Graph: la leyenda ya no mete encabezados dentro del `<dl>` (1.3.1).
+  - Assets/Icons: el control de tamaño tiene su etiqueta (4.1.2).
+  - Pendiente de Marta: Foundation/Theme › Color muestra `text.inverse` (blanco) y `text.disabled` sobre la
+    superficie clara. Es una decisión de tokens (CLAUDE.md, regla 1).
+- **D. `helix_check_accessibility`**, una herramienta nueva del MCP de Helix (`@helixds/mcp`), que ya se instala en
+  las apps con `pnpm setup:ai`. El agente le da una URL (también `localhost`) y recibe los fallos de axe en claro y
+  oscuro. Sin cuenta ni clave. Solo necesita Chromium de Playwright o Google Chrome en la máquina; si faltan, el
+  error dice cómo instalarlo.
 
-No se añade a `.mcp.json` del repo: sin API key el servidor no arranca y aparecería como fallido en todas las
-sesiones. Cada persona lo instala para sí:
-
-1. Crear una cuenta gratuita en [axe.deque.com](https://axe.deque.com) y una API key para "Axe MCP Server" en
-   el portal de la cuenta.
-2. En Claude Code: `/plugin install axe-accessibility` y luego `/axe-accessibility:mcp-setup claude-code`
-   (elige npm o Docker, guarda la configuración y hace un escaneo de prueba).
-3. Con la clave en el entorno (`export AXE_API_KEY=...`), arrancar Storybook (`pnpm --filter @helixds/storybook dev`)
-   y pedir: "analiza http://localhost:6006/iframe.html?id=pages-form--form con axe".
-
-La versión npm (`npx -y axe-mcp-server`) necesita Node 22.19 o superior y Chromium de Playwright; la de Docker
-usa la imagen `dequesystems/axe-mcp-server`.
+Resultado: `pnpm a11y:pages` revisa 44 stories, 0 fallos en `Pages/` y 1 aviso en la documentación (el de los
+tokens, pendiente).
 
 ## Repetir el escaneo
 
