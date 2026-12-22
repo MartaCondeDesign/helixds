@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StoryHeader } from './_shared';
 // Every list on this page comes from tokens.json through _tokens.tsx — rows, values and $description. Add,
 // rename or change a semantic token there and it shows here with no edit; previews draw through the token's

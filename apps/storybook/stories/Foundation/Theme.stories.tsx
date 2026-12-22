@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconFolder } from '@tabler/icons-react';
 import { SectionHead, StoryHeader, TableFrame } from './_shared';
 // Imported directly from source (not dist/index.ts, which only holds resolved values) so this table

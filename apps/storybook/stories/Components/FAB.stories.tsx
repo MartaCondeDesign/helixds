@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { expect, fn, userEvent, within } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { IconPlus, IconUserPlus, IconDownload, IconPencil } from '@tabler/icons-react';
 import { FAB, FABDoc } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';

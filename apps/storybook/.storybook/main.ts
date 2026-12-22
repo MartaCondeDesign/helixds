@@ -1,7 +1,10 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import tailwindcss from '@tailwindcss/vite';
-import path from 'path';
+import path, { dirname } from 'path';
 import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const config: StorybookConfig = {
   stories: [
@@ -9,7 +12,7 @@ const config: StorybookConfig = {
   ],
 
   addons: [
-    '@storybook/addon-essentials',   // Docs, Controls, Actions, Backgrounds, Viewport
+    '@storybook/addon-docs',         // Docs pages and the blocks FigmaDocsPage uses
     '@storybook/addon-a11y',         // Accessibility checks on every story
     '@storybook/addon-themes',       // Light / Dark theme switcher
     // Bare package name — NOT '/manager', NOT '/preview'. Storybook's addon resolver
@@ -19,7 +22,14 @@ const config: StorybookConfig = {
     // and silently contributes nothing. The bare name is the only form that makes the
     // resolver auto-discover BOTH the "./manager" and "./preview" exports below.
     '@helixds/storybook-addon-tokens',
+    // Storybook as an agent-readable API: an MCP server at /mcp (dev server) and the component manifests
+    // (/manifests/components.json). Roadmap item M1 of the State of AI audit (.state-of-ai/roadmaps/).
+    '@storybook/addon-mcp',
   ],
+
+  // Storybook 10's onboarding checklist and "what's new" toast: noise on a design system's docs site.
+  features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
+  core: { disableWhatsNewNotifications: true },
 
   framework: {
     name: '@storybook/react-vite',
@@ -63,11 +73,7 @@ const config: StorybookConfig = {
     };
 
     return config;
-  },
-
-  docs: {
-    autodocs: 'tag',
-  },
+  }
 };
 
 export default config;

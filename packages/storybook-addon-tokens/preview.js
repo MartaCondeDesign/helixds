@@ -1,4 +1,4 @@
-import { addons } from '@storybook/preview-api';
+import { addons } from 'storybook/preview-api';
 import { HELIX_HIGHLIGHT_EVENT, HELIX_HIGHLIGHT_COLOR, DEFAULT_CONFIG } from './constants.js';
 
 const OUTLINE_CLASS = 'helix-token-highlight';

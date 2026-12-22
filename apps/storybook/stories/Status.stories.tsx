@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 import { IconAlertTriangleFilled, IconCircleCheckFilled, IconCircleXFilled, IconMinus } from '@tabler/icons-react';
 import { Badge, Card, Chart, Icon, SegmentedControl, Tooltip } from '@helixds/react';

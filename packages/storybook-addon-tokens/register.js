@@ -1,6 +1,6 @@
 import React from 'react';
 import { AddonPanel } from 'storybook/internal/components';
-import { addons, types, useStorybookApi } from '@storybook/manager-api';
+import { addons, types, useStorybookApi } from 'storybook/manager-api';
 import { HELIX_HIGHLIGHT_EVENT, resolveConfig } from './constants.js';
 
 const ADDON_ID = 'helix-ds/storybook-addon-tokens';

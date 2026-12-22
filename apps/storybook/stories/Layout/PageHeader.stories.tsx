@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconPlus } from '@tabler/icons-react';
 import { PageHeader, PageHeaderDoc, Button, Badge } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';

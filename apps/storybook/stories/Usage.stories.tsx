@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Badge, Combobox, Tooltip } from '@helixds/react';
@@ -530,7 +530,7 @@ export const Graph: Story = {
   argTypes: {
     component: { control: 'select', options: [...rows].map(x => x.name).sort((a, b) => a.localeCompare(b)), description: 'The component in the middle' },
   },
-  render: ({ component }) => (
+  render: ({ component }: { component?: string }) => (
     <div>
       <StoryHeader
         title="Usage Graph"

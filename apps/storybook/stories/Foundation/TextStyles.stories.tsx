@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StoryHeader, TableFrame, TableGroup, type TokenLeaf } from './_shared';
 import { cssVarOf } from './_tokens';
 // Read from tokens.json: the styles (TEXT_STYLES, scripts/text-styles.ts — also what scripts/audit-token-exceptions.ts
