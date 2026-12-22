@@ -20,7 +20,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### ⚠️ Breaking changes
 
-- 2026-12-22 — Release and Communication: changelog per published version, migration notes for breaking changes (latest commit)
+- 2026-12-22 — Release and Communication: changelog per published version, migration notes for breaking changes ([`49ac126`](https://github.com/MartaCondeDesign/helixds/commit/49ac126))
 
 ### Changed & fixed
 
