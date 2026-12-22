@@ -34,11 +34,14 @@ ECharts options, or introduce another chart library. Choose `variant="line"`, `"
 
 ## Setup (required, once)
 
-```tsx
-// app/layout.tsx or main.tsx
-import '@helixds/tokens/helix.css';   // CSS custom properties
-import '@helixds/react/globals.css';   // Tailwind base + component styles
+In the CSS file Tailwind processes (the one with `@import "tailwindcss";` today), replace that line with:
+
+```css
+@import "@helixds/react/globals.css";
 ```
+
+`globals.css` already imports Tailwind and `@helixds/tokens/helix.css` (every `--helix-*` custom property,
+light and dark), so don't import either of them again. Full steps: [docs/getting-started.md](docs/getting-started.md).
 
 ## Component inventory
 
@@ -128,7 +131,7 @@ tokens.color.fill.primary; // '#1d4ed8'
 ## Lint while you write
 
 `@helixds/eslint-plugin` catches the mistakes agents make most — an invented import path
-(`@helixds/react` → `@helixds/react`), anti-synonym props and values (`onPress` → `onClick`,
+(`@helix/react` or `@helix-ds/core` → `@helixds/react`), anti-synonym props and values (`onPress` → `onClick`,
 `size="md"` → `size="m"`), raw colors (`#1d4ed8` → the semantic token with that color) and native
 controls (`<button>` → `Button`). Run `pnpm lint` (or `npx eslint --fix <file>`) after writing UI code;
 the editor shows the same warnings live. See `packages/eslint-plugin/README.md`.

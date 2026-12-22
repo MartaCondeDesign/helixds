@@ -6,6 +6,7 @@
  * no second copy of the documentation. In this repo: `pnpm helix:mcp` (stdio). In an app with @helixds/react
  * installed: `npx @helixds/mcp` — it reads the installed packages instead (./sources.ts).
  */
+import { createRequire } from 'node:module';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -22,7 +23,11 @@ const INSTRUCTIONS = [
   'Use helix_search_tokens for any color or spacing instead of a raw value, and run helix_validate_snippet on your code before you finish.',
 ].join('\n');
 
-const server = new McpServer({ name: 'helix', version: '0.1.0' }, { instructions: INSTRUCTIONS });
+// The version clients see is the published package's: src/server.ts and dist/server.js both sit one folder
+// below package.json.
+const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
+
+const server = new McpServer({ name: 'helix', version }, { instructions: INSTRUCTIONS });
 
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 const error = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });

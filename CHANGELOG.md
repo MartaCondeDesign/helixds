@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-21 — FAB: actions pasa a options (#96) ([#96](https://github.com/MartaCondeDesign/helixds/pull/96))
+- 2026-12-22 — Fix three AI guide details: setup CSS, lint import example, MCP version (latest commit)
+- 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
   - Props: accepted differences count as agreeing

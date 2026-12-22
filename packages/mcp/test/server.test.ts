@@ -2,6 +2,7 @@
 // Claude Code or Cursor do. Run: pnpm --filter @helixds/mcp test
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -33,6 +34,11 @@ describe('@helixds/mcp', () => {
     assert.ok(data.accessibility.role);
     assert.ok(data.rationale);
     assert.ok(data.governance.mustEscalateToDS.length);
+  });
+
+  it('tells the client the version of the published package, not a hard-coded one', () => {
+    const { version } = JSON.parse(fs.readFileSync(path.join(pkg, 'package.json'), 'utf8')) as { version: string };
+    assert.equal(client.getServerVersion()?.version, version);
   });
 
   it('tells the agent, on connect, the package to import and to read every contract first', () => {
