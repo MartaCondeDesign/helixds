@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-22 — Storybook 10 with manifests and addon-mcp (latest commit)
+- 2026-12-22 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
+  - Storybook 10 with manifests and addon-mcp
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
