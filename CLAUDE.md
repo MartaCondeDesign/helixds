@@ -112,6 +112,11 @@ pnpm verify:field-sizes     Input, Textarea, Select and MultiSelect (pattern for
 pnpm verify:spacing-split   ADR-002 › Token architecture "Off-scale distances": no padding or gap adds spacing tokens in one box. Pre-commit
 pnpm verify:no-dashes       no em dash (—) or en dash (–) as a separator in any text Storybook shows (stories, .doc.ts,
                             .types.ts JSDoc); colon, comma or parentheses instead (owner 2026-12-16). Runs in pre-commit
+pnpm verify:changesets      a breaking change ships with its migration note: every **Breaking:** changeset has a
+                            **Migration:** (before → after), and a prop removed or renamed in a published package's
+                            *.types.ts needs a changeset that names it (.changeset/README.md › Breaking changes).
+                            --staged in pre-commit, --base in CI. The root CHANGELOG.md has one section per version
+                            published on npm (from the release tags) with its Migration notes. `pnpm test:changesets`
 pnpm generate:types <Name>  scaffold {Name}.types.ts from an approved, props-filled contract
                             (--dry-run prints instead of writing; refuses to overwrite an existing file)
 pnpm verify:stable          compute every component's status (draft/beta/stable) from the 8 criteria in

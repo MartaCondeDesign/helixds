@@ -38,8 +38,8 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 | Create | Components | ✅ | 41 contratos, todos con `neverUseFor` y `rationale`, estado calculado. |
 | Create | Design–Code Alignment | 🟡 | Propiedades de Figma = props de código y diff; falta Code Connect. |
 | Create | Documentation | ✅ | Storybook, AGENTS.md, llms.txt, MCP y `pnpm helix brief`. |
-| Adopt | Release | 🟡 | Changesets y release.yml funcionan, pero el estado publicado no se lee bien. |
-| Adopt | Communication | 🟡 | El changelog se genera solo, sin notas de migración para los cambios que rompen. |
+| Adopt | Release | ✅ | El CHANGELOG.md raíz tiene una sección por versión publicada, con su fecha, y lo pendiente aparte. |
+| Adopt | Communication | ✅ | Cada cambio que rompe lleva su nota de migración, y `verify:changesets` lo exige. |
 | Adopt | Enablement | ✅ | `setup:ai` instala contexto y guardarraíles en Claude, Cursor, Codex y Gemini. |
 | Adopt | Contribution | ✅ | CONTRIBUTING, plantillas de componente y token, `scaffold:custom`. |
 | Adopt | Governance | ✅ | Las reglas se hacen cumplir con lint, hooks y pre-commit, no solo se escriben. |
@@ -49,7 +49,7 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 | Evolve | Deprecation | ❌ | Existe el estado `deprecated`, pero no hay proceso, sustituto ni plazo. |
 | Evolve | Prioritization | 🟡 | Hay señales (missing tokens, errores, impacto), pero no un roadmap que las ordene. |
 
-Resultado: 12 áreas listas, 7 parciales y 1 que falta (Goals se cerró el 22 de diciembre). Helix está fuerte donde la guía pone el peso de la IA
+Resultado: 14 áreas listas, 5 parciales y 1 que falta (Goals, Release y Communication se cerraron el 22 de diciembre). Helix está fuerte donde la guía pone el peso de la IA
 (Create, Governance, Metrics) y flojo en lo que conecta Define con Evolve: objetivos medibles, alcance
 explícito, retirada de piezas y priorización.
 
@@ -156,23 +156,31 @@ Storybook con la cabecera de cada story, `.doc.ts` por componente, AGENTS.md, ll
 
 ## Adopt: uso en los equipos
 
-### Release 🟡
+### Release ✅
 
-- **Qué hay**: changesets, `release.yml` con Trusted Publishing, seis paquetes en npm (0.2.1, publicado el 15
-  de diciembre).
-- **Carencia**: CHANGELOG.md muestra 0.2.1 como "unreleased" aunque ya está en npm, y no hay tags de git por
-  versión. Un agente en una app no puede saber qué cambios trae la versión que tiene instalada.
-- **Propuesta**: que la release cree el tag `vX.Y.Z` y cierre la sección del changelog con la fecha de
-  publicación.
+- **Antes**: changesets, `release.yml` con Trusted Publishing, tags por paquete (`@helixds/react@0.2.1`) y
+  releases de GitHub ya funcionaban. Pero el CHANGELOG.md raíz, el que leen los agentes, metía todos los
+  commits desde agosto bajo "0.2.1 unreleased" aunque 0.2.1 está en npm desde el 15 de diciembre. (En la
+  primera versión de esta evaluación dije que faltaban los tags: no era así, mi copia no los había descargado.)
+- **Ahora**: `scripts/generate-changelog.ts --md` parte el historial por versión publicada, con los tags de
+  release (o, sin tags, los commits "Version Packages"): `## [Unreleased]` arriba, luego `## [0.2.1] -
+  2026-12-15`, `## [0.2.0] - 2026-12-05` y `## [0.1.0] - 2026-10-21`, cada una con su enlace a npm.
 
-### Communication 🟡
+### Communication ✅
 
-- **Qué hay**: el changelog se genera de `git log` en cada commit y PR, con una etiqueta major, minor o patch
-  por palabras clave (CLAUDE.md avisa de que es aproximada).
-- **Carencia**: los cambios que rompen no traen cómo migrar. Ejemplo: "FAB: actions pasa a options" (#96). Un
-  agente que actualiza una app ve el error de tipos, pero no la regla de sustitución.
-- **Propuesta**: una nota de migración por cambio que rompe ("antes → ahora"), legible por agentes y servida
-  por el MCP. Se une a Deprecation, abajo.
+- **Antes**: los cambios que rompen no decían cómo migrar. #96 (FAB `actions` → `options`) y #97
+  (AvatarGroup `max` → `maxVisible`) llegaron a `@helixds/react` sin changeset.
+- **Ahora**:
+  1. Convención en `.changeset/README.md` › Breaking changes: un párrafo **Breaking:** (qué cambia, entre
+     backticks) y otro **Migration:** (antes → después).
+  2. `pnpm verify:changesets`, en pre-commit (`--staged`) y en CI (`--base`): falla si un **Breaking:** no
+     tiene **Migration:**, o si una prop sale del `*.types.ts` de un paquete publicado sin un changeset que
+     la nombre. Probado con los diffs reales de #96 y #97: los dos fallan sin su changeset.
+  3. Changesets con su nota para #96 y #97, y nota de migración en el de `ComponentDoc.tokens`.
+  4. El CHANGELOG.md raíz muestra las **Migration notes** de lo pendiente y de cada versión publicada (las
+     lee del CHANGELOG.md de cada paquete, que va dentro del paquete de npm).
+- **Siguiente paso posible**: que el MCP devuelva la nota de migración cuando un agente pide una prop que ya
+  no existe.
 
 ### Enablement ✅
 
@@ -233,7 +241,7 @@ Más de veinte verificadores en pre-commit, `drift` del manifest, `docs:*` regen
 ## Por dónde empezaría
 
 1. **Deprecation** (la única área que falta): proceso, campo en el contrato y regla de lint.
-2. **Notas de migración** para cambios que rompen, junto con lo anterior.
+2. ~~Notas de migración para cambios que rompen~~: hecho el 22 de diciembre (Communication).
 3. **Scope** generado desde el manifest: es barato y evita que un agente invente componentes.
 4. **Principles**: unas pocas líneas que escribe Marta y que, con los Goals ya escritos, ordenan la priorización.
 5. **Code Connect**, cuando Marta quiera tocar Figma.
