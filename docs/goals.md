@@ -1,34 +1,34 @@
-# Helix goals
+# Objetivos de Helix
 
-Set by Marta (the design-system owner) on 2026-12-22. Each outcome is tied to a metric Helix already measures,
-so progress is read from `pnpm helix dashboard` and Storybook's Metrics section, not estimated. Changing a goal
-or a target is the owner's decision (CLAUDE.md › Governance).
+Fijados por Marta (dueña del design system) el 22 de diciembre de 2026. Cada resultado va ligado a una métrica
+que Helix ya mide, así que el avance se lee en `pnpm helix dashboard` y en la sección Metrics de Storybook, no
+se estima. Cambiar un objetivo o una meta es decisión de la dueña (CLAUDE.md › Governance).
 
-## Purpose
+## Propósito
 
-An AI agent builds interfaces with Helix without guessing, and gets them right on the first try, the same as
-someone on the team would.
+Que un agente de IA construya interfaces con Helix sin adivinar y que el resultado salga bien a la primera,
+igual que si lo hiciera alguien del equipo.
 
-## Outcomes
+## Resultados
 
-| # | Outcome | Metric | Baseline (2026-12-22) | Target |
+| # | Resultado | Métrica | Punto de partida (22 dic 2026) | Meta |
 |---|---|---|---|---|
-| 1 | Agents use Helix correctly | Agent reliability (evals, `pnpm eval:report`) | Not measured: 0 runs since the last breaking change | First, 5+ tasks measured, 3+ of them screens. Then ≥ 90% of answers compile and invent no prop |
-| 2 | Figma reflects the code | Figma alignment (`pnpm verify:stable`) | 68%: 9 components out of date, 3 not in Figma | 100% of the components modelled in Figma |
-| 3 | Components are ready | Components `stable` (`pnpm verify:stable`) | 29 of 41 (the other 12 wait only on Figma) | 41 of 41, reached through outcome 2 |
-| 4 | Building is fast | Median TTFW (`pnpm eval:speed`) | 98 s in Figma, 88 s in code | Stays under 2 min |
-| 5 | Nobody is left out | Accessibility (`pnpm a11y`) | 100% | Stays at 100% |
+| 1 | Los agentes usan Helix bien | Agent reliability (evals, `pnpm eval:report`) | Sin medir: 0 ejecuciones desde el último cambio que rompe | Primero, medir 5 tareas o más, 3 de ellas pantallas. Después, ≥ 90 % de respuestas que compilan y no inventan props |
+| 2 | Figma refleja el código | Figma alignment (`pnpm verify:stable`) | 68 %: 9 componentes desactualizados, 3 sin hacer | 100 % de los componentes que están en Figma |
+| 3 | Los componentes están listos | Componentes `stable` (`pnpm verify:stable`) | 29 de 41 (los otros 12 solo esperan a Figma) | 41 de 41, que llega con el resultado 2 |
+| 4 | Construir es rápido | TTFW mediano (`pnpm eval:speed`) | 98 s en Figma, 88 s en código | Por debajo de 2 min |
+| 5 | Nadie se queda fuera | Accesibilidad (`pnpm a11y`) | 100 % | Mantener el 100 % |
 
-## Priorities, in order
+## Prioridades, en orden
 
-1. **Measure agent reliability.** It is the only Health Score signal with no data.
-2. **A deprecation process**: the one area missing in the AI-Ready Roadmap assessment
+1. **Medir la fiabilidad de los agentes.** Es la única señal del Health Score sin datos.
+2. **Un proceso de deprecation**: el área que falta en la evaluación AI-Ready Roadmap
    ([ai-ready-roadmap-assessment.md](ai-ready-roadmap-assessment.md) › Deprecation).
-3. **Bring the 9 out-of-date components up to date in Figma.** Figma is touched only when the owner asks
+3. **Poner al día en Figma los 9 componentes desactualizados.** Figma solo se toca cuando la dueña lo pide
    (CLAUDE.md › Governance 4).
 
-## For agents
+## Para los agentes
 
-When a choice isn't covered by a contract, an ADR or a pattern, prefer the option that serves these outcomes,
-and say which one. A goal never overrides a contract or an ADR, and never lets an agent pick a token or a
-Figma property on its own: those stay the owner's call.
+Cuando ningún contrato, ADR o pattern decide una elección, elige la opción que sirve a estos resultados y di
+cuál. Un objetivo nunca pasa por encima de un contrato ni de un ADR, y nunca deja que un agente elija un token
+o una propiedad de Figma por su cuenta: eso sigue siendo decisión de la dueña.
