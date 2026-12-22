@@ -74,9 +74,13 @@ function SwatchPreview({ kind, varName }: { kind: ColorKind; varName: string }) 
       </div>
     );
   }
-  // text
+  // text: on the fill it's used on (owner 2026-12-22): text.inverse on fill.inverse, text.disabled on
+  // fill.disabled. The disabled sample is marked data-disabled: WCAG 1.4.3 exempts disabled text (ADR-006).
+  const fill = varName === '--helix-color-text-inverse' ? 'var(--helix-color-fill-inverse)'
+    : varName === '--helix-color-text-disabled' ? 'var(--helix-color-fill-disabled)' : 'var(--helix-color-fill-surface)';
   return (
-    <div style={{ ...box, background: 'var(--helix-color-fill-surface)', border: '1px solid var(--helix-color-border-neutral-light)' }}>
+    <div data-disabled={varName === '--helix-color-text-disabled' ? '' : undefined}
+      style={{ ...box, background: fill, border: '1px solid var(--helix-color-border-neutral-light)' }}>
       <span style={{ fontSize: 14, fontWeight: 700, color: `var(${varName})` }}>Aa</span>
     </div>
   );

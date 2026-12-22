@@ -94,15 +94,14 @@ Server**: usa axe-core, el motor libre, en un navegador local. Nada sale de la m
   - Metrics/AI/Evals: el campo de fecha lleva `role="combobox"`, el único rol donde `aria-expanded` vale (4.1.2).
   - Metrics/Usage › Graph: la leyenda ya no mete encabezados dentro del `<dl>` (1.3.1).
   - Assets/Icons: el control de tamaño tiene su etiqueta (4.1.2).
-  - Pendiente de Marta: Foundation/Theme › Color muestra `text.inverse` (blanco) y `text.disabled` sobre la
-    superficie clara. Es una decisión de tokens (CLAUDE.md, regla 1).
+  - Foundation/Theme › Color (Marta eligió los tokens): `text.inverse` se muestra sobre `fill.inverse` y
+    `text.disabled` sobre `fill.disabled`, marcada como deshabilitada (exenta por WCAG 1.4.3).
 - **D. `helix_check_accessibility`**, una herramienta nueva del MCP de Helix (`@helixds/mcp`), que ya se instala en
   las apps con `pnpm setup:ai`. El agente le da una URL (también `localhost`) y recibe los fallos de axe en claro y
   oscuro. Sin cuenta ni clave. Solo necesita Chromium de Playwright o Google Chrome en la máquina; si faltan, el
   error dice cómo instalarlo.
 
-Resultado: `pnpm a11y:pages` revisa 44 stories, 0 fallos en `Pages/` y 1 aviso en la documentación (el de los
-tokens, pendiente).
+Resultado: `pnpm a11y:pages` revisa 44 stories, 0 fallos en `Pages/` y 0 avisos en la documentación.
 
 ## Repetir el escaneo
 
