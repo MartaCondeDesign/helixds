@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 import { useMemo, useState } from 'react';
 import { Reorder, useDragControls } from 'motion/react';

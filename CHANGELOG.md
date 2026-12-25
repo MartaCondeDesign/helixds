@@ -20,8 +20,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
-  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
+  - Storybook 10 with manifests and addon-mcp
+  - FileInput stories: imports de Storybook 10
+  - List stories: imports de Storybook 10
 - 2026-12-25 — Guía para agentes: CSS de instalación, ejemplo de import y versión del MCP (#102) ([`98f3fab`](https://github.com/MartaCondeDesign/helixds/commit/98f3fab))
   - Fix three AI guide details: setup CSS, lint import example, MCP version
 - 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([`9b72f60`](https://github.com/MartaCondeDesign/helixds/commit/9b72f60))

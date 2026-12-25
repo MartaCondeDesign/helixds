@@ -1,5 +1,5 @@
 // Metrics › Props. The filter tiles are _shared/SelectableTile (a selectable card); every other control is Helix.
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { IconChevronDown, IconChevronRight, IconSearch } from '@tabler/icons-react';
 import { Badge, IconButton, Input, SegmentedControl, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';

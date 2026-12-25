@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type * as React from 'react';
 import { useState } from 'react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { IconActivity, IconLayoutDashboard, IconSettings } from '@tabler/icons-react';
 import { Tabs, TabsDoc } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';

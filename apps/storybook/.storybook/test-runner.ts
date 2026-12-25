@@ -1,9 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import type { TestRunnerConfig } from '@storybook/test-runner';
 import { injectAxe, getViolations } from 'axe-playwright';
-import { checkFocusVisible, checkReflow, checkTargetSize, collectAria, collectContrast, collectTargets } from './a11y-extra-checks';
-import { checkControls } from './controls-check';
+import { checkFocusVisible, checkReflow, checkTargetSize, collectAria, collectContrast, collectTargets } from './a11y-extra-checks.ts';
+import { checkControls } from './controls-check.ts';
 
 // Stability criteria 4 (a11y) and 6 (contrast, light + dark) — see docs/ADR/ADR-005-status-and-quality.md.
 // Beyond axe, criterion 4 also gets three checks axe can't do (a11y-extra-checks.ts): target size
@@ -14,7 +15,8 @@ import { checkControls } from './controls-check';
 // `pnpm verify:stable` aggregates per component. Results are written, never thrown, so one story's
 // violations don't hide the rest of the report. The folder is cleared by verify:stable before a run,
 // not here — setup() runs once per parallel worker, so clearing here wiped other workers' results.
-const RESULTS_DIR = path.resolve(__dirname, '../.test-results/a11y');
+// test-runner 0.26 (Storybook 10) loads this file as ES module, where __dirname doesn't exist.
+const RESULTS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.test-results/a11y');
 const THEMES = ['light', 'dark'] as const;
 const DISABLED = '[disabled], [data-disabled], [aria-disabled="true"]';
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
