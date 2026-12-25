@@ -108,6 +108,9 @@ When no rule decides a choice, follow them in that order and say which one you f
 Helix components are built directly on native HTML elements — there is no primitive library
 underneath to reach for. If a Helix component doesn't exist yet, file a request.
 
+Looking for a component that isn't in the inventory? [docs/scope.md](docs/scope.md) (in Spanish) says whether it's
+deferred ("Aplazado") or out of scope ("Fuera de alcance") and what to use today. Never invent it.
+
 ## Token usage
 
 Use Helix semantic tokens, never Tailwind primitives directly:

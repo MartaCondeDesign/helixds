@@ -96,6 +96,7 @@ jobs:
           pnpm -s docs:contract-imports
           pnpm docs:token-exceptions
           pnpm -s docs:missing-tokens
+          pnpm -s docs:scope
           pnpm -s analyze:props
           pnpm docs:figma-map
           pnpm docs:readme
