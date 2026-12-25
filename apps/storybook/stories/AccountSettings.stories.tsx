@@ -74,22 +74,17 @@ const FIELD_LABEL: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral)',
 };
 
-const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' };
+const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-xl)' };
 const ROW_END: React.CSSProperties = { display: 'flex', justifyContent: 'flex-end', gap: 'var(--helix-spacing-xs)' };
 
 // Sections are not Cards (owner 2026-12-25, a Stripe-like settings page): the title sits on the page,
-// above its content, and a thin line separates one section from the next.
-function Section({ title, description, first = false, children }: { title: string; description?: string; first?: boolean; children: React.ReactNode }) {
+// above its content. No divider between sections (owner 2026-12-25): the title and the space mark them.
+function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
     <section
       aria-label={title}
       style={{
         display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)',
-        // The first section sits right under the tab row's own line: no second line.
-        ...(first ? {} : {
-          paddingTop: 'var(--helix-spacing-l)',
-          borderTop: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)',
-        }),
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-3xs)' }}>
@@ -154,7 +149,7 @@ function ProfileSection() {
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Profile" style={STACK}>
-      <Section first title="Photo" description="Shown next to your name across the workspace.">
+      <Section title="Photo" description="Shown next to your name across the workspace.">
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
           <Avatar label={form.name || 'Your photo'} size="l" {...(photo ? { src: photo } : {})} />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -250,7 +245,7 @@ function NotificationsSection() {
   return (
     <div style={STACK}>
       {NOTIFICATION_GROUPS.map(group => (
-        <Section key={group.title} first={group === NOTIFICATION_GROUPS[0]} title={group.title} description={group.description}>
+        <Section key={group.title} title={group.title} description={group.description}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
             {group.items.map(item => (
               <Switch key={item.name} name={item.name} label={item.label} description={item.description} defaultChecked={item.on} />
@@ -296,7 +291,7 @@ function SecuritySection() {
   return (
     <div style={STACK}>
       <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Change password">
-        <Section first title="Password" description="Use at least 8 characters. You stay signed in on this device.">
+        <Section title="Password" description="Use at least 8 characters. You stay signed in on this device.">
           <div style={STACK}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
               <Input
@@ -429,7 +424,7 @@ const meta: Meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: 'Account settings screen built only from Helix components: Tabs for the three sections, FileInput with an Avatar preview, Input, Select, SegmentedControl, Switch, Modal and Toast, inside AppShell. Sections are titled blocks on the page, separated by a line (no Cards).',
+        component: 'Account settings screen built only from Helix components: Tabs for the three sections, FileInput with an Avatar preview, Input, Select, SegmentedControl, Switch, Modal and Toast, inside AppShell. Sections are titled blocks on the page, no Cards and no dividers.',
       },
     },
   },
