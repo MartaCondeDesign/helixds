@@ -18,3 +18,22 @@ When it merges, `.github/workflows/release.yml` opens (or updates) a **Version P
 that bumps the versions and writes each package's `CHANGELOG.md`. Merging that one publishes to npm.
 
 Changes that don't reach a package (stories, docs, scripts, evals, CI) need no changeset.
+
+## Breaking changes
+
+A change that makes an app's code stop working (a prop or value removed or renamed, a type changed, an
+export gone) says so, and says how to move, in two paragraphs of its changeset:
+
+```md
+**Breaking:** FAB's `actions` prop is now `options` (#96).
+
+**Migration:** rename the prop, `<FAB actions={items} />` → `<FAB options={items} />`.
+```
+
+Name what changed in backticks in **Breaking:**, and give the before → after in **Migration:**, so a person
+or an agent updating an app can apply it without reading the diff. The notes reach users in each package's
+`CHANGELOG.md` (shipped in the npm package) and in the root `CHANGELOG.md` › Migration notes, per version.
+
+`pnpm verify:changesets` (pre-commit with `--staged`, CI with `--base`) fails when a **Breaking:** has no
+**Migration:**, or when a prop leaves a published package's `*.types.ts` and no changeset's **Breaking:**
+names it.

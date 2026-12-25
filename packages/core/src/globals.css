@@ -1058,6 +1058,124 @@
   }
 
   /* ════════════════════════════════════════════════════════════════════════
+     FILE INPUT
+     Contract: contracts/components/FileInput.json
+     Tokens:   --helix-fileInput-*  (component layer)
+     The native <input type="file"> is stretched invisibly over the field (contract rationale): it takes the
+     clicks, the focus and the dropped files. The Button and the file name under it are only drawn.
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="file-input-root"] {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--helix-fileInput-gap);
+    /* Every form field shares one width (owner's rule 2026-10-21, form-field pattern); fullWidth fills. */
+    width:          320px;
+    max-width:      100%;
+  }
+  [data-helix-part="file-input-root"][data-full-width] {
+    width: 100%;
+  }
+
+  [data-helix-part="file-input-label"] {
+    font-family: var(--helix-textStyle-body-m-medium-fontFamily);
+    font-size:   var(--helix-fileInput-text-labelFontSize);
+    font-weight: var(--helix-fileInput-text-labelFontWeight);
+    color:       var(--helix-fileInput-text-label);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
+  }
+  [data-helix-part="file-input-required"] {
+    color:       var(--helix-color-text-danger);
+    margin-left: var(--helix-spacing-3xs);
+  }
+  /* Disabled dims every text part: .ai/maps/patterns/disabled-state.md */
+  [data-helix-part="file-input-root"][data-disabled] :is([data-helix-part="file-input-label"], [data-helix-part="file-input-required"], [data-helix-part="file-input-description"]) {
+    color: var(--helix-fileInput-text-disabled);
+  }
+
+  [data-helix-part="file-input-wrapper"] {
+    position:         relative;
+    display:          flex;
+    align-items:      center;
+    gap:              var(--helix-primitive-spacing-50);
+    padding-left:     var(--helix-primitive-spacing-25);
+    padding-right:    var(--helix-primitive-spacing-75);
+    background-color: var(--helix-fileInput-fill-default);
+    border:           var(--helix-borderWidth-thin) solid var(--helix-fileInput-border-default);
+    border-radius:    var(--helix-fileInput-radius);
+    height:           var(--helix-fileInput-height-m);
+    transition:
+      border-color var(--helix-primitive-duration-base) var(--helix-primitive-easing-base),
+      box-shadow   var(--helix-primitive-duration-base) var(--helix-primitive-easing-base);
+  }
+  [data-helix-part="file-input-wrapper"]:hover:not([data-disabled]):not([data-invalid]):not(:focus-within) {
+    border-color: var(--helix-fileInput-border-hover);
+  }
+  [data-helix-part="file-input-wrapper"]:focus-within:not([data-invalid]),
+  [data-helix-part="file-input-wrapper"][data-dragging]:not([data-invalid]) {
+    border-color: var(--helix-fileInput-border-focus);
+    box-shadow:   var(--helix-fileInput-shadow-focus);
+  }
+  [data-helix-part="file-input-wrapper"][data-invalid] {
+    border-color: var(--helix-fileInput-border-invalid);
+  }
+  [data-helix-part="file-input-wrapper"][data-invalid]:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--helix-fileInput-border-invalid) 20%, transparent);
+  }
+  [data-helix-part="file-input-wrapper"][data-disabled] {
+    background-color: var(--helix-fileInput-fill-disabled);
+    border-color:     var(--helix-fileInput-border-disabled);
+  }
+
+  [data-helix-part="file-input-button"] {
+    display:     flex;
+    flex-shrink: 0;
+  }
+
+  [data-helix-part="file-input-value"] {
+    flex:          1;
+    min-width:     0;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+    color:         var(--helix-fileInput-text-value);
+    font-size:     var(--helix-fileInput-text-valueFontSize-m);
+    font-weight:   var(--helix-textStyle-body-m-regular-fontWeight);
+    line-height:   var(--helix-lineHeight-m);
+  }
+  [data-helix-part="file-input-value"][data-empty] {
+    color: var(--helix-fileInput-text-placeholder);
+  }
+  [data-helix-part="file-input-wrapper"][data-disabled] [data-helix-part="file-input-value"] {
+    color: var(--helix-fileInput-text-disabled);
+  }
+
+  /* The native control, invisible and over everything: a click anywhere opens the picker, a drop lands in it */
+  [data-helix-part="file-input-field"] {
+    position: absolute;
+    inset:    0;
+    width:    100%;
+    height:   100%;
+    opacity:  0;
+    cursor:   pointer;
+  }
+  [data-helix-part="file-input-field"]:disabled {
+    cursor: not-allowed;
+  }
+
+  [data-helix-part="file-input-description"] {
+    font-size:   var(--helix-fileInput-text-descriptionFontSize);
+    color:       var(--helix-fileInput-text-description);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+  [data-helix-part="file-input-error"] {
+    font-size:   var(--helix-fileInput-text-errorFontSize);
+    color:       var(--helix-fileInput-text-error);
+    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
      TEXTAREA
      Contract: contracts/components/Textarea.json
      Tokens:   --helix-textarea-*
