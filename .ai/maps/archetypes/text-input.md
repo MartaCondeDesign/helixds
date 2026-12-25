@@ -2,9 +2,9 @@
 archetype: text-input
 title: Typing text
 question: "The user has to type something. Which field?"
-components: [Input, Textarea, DatePicker, DateRangePicker]
+components: [Input, Textarea, DatePicker, DateRangePicker, FileInput]
 boundary: [Calendar, Select, RadioGroup, CheckboxGroup, MultiSelect, Button, Chip]
-gaps: [FileInput]
+gaps: []
 ---
 
 # Archetype: Typing text
@@ -23,7 +23,7 @@ before anyone treats it as Helix's rule. `pnpm verify:archetypes` checks every t
 Ask in order; the first yes wins.
 
 1. Is the answer one of a set of known options? → not free text: `Select`, `RadioGroup` or `CheckboxGroup` (form-selection archetype). [Textarea.neverUseFor]
-2. Is it a file? → **no Helix component yet** (`FileInput` is a gap). [Input.neverUseFor] [Textarea.neverUseFor]
+2. Is it a file? → `FileInput` (one field with a button; a file dropped on it is chosen too). A big drop area with an upload list has no Helix component yet. [Input.neverUseFor] [Textarea.neverUseFor] [FileInput.purpose] [FileInput.neverUseFor]
 3. Is it a date? → one day: `DatePicker`; a span with a start and an end: `DateRangePicker`. A time of day has no Helix component yet. [Input.neverUseFor] [DatePicker.purpose] [DateRangePicker.purpose] [DatePicker.neverUseFor]
 4. One line of text (a name, an email, a search)? → `Input`. [Input.purpose]
 5. Several lines (a comment, a description)? → `Textarea`. [Textarea.purpose] [Input.neverUseFor]
@@ -47,6 +47,7 @@ A form that validates on submit → the form-validation pattern: a failed submit
 - A date typed in an `Input` → `DatePicker`. [Input.neverUseFor]
 - A from/to span as two `DatePicker`s → one `DateRangePicker`. [DatePicker.neverUseFor]
 - One date in a `DateRangePicker` → `DatePicker`. [DateRangePicker.neverUseFor]
+- A file path or URL typed in a `FileInput` → `Input`. [FileInput.neverUseFor]
 - Choosing from options in a `Textarea` → `Select`, `RadioGroup` or `CheckboxGroup`. [Textarea.neverUseFor]
 - Free-form tags typed in a `MultiSelect` → `Input`. [MultiSelect.neverUseFor]
 - One field taller or shorter than the others in a form → every field is size `m`. [Input.rationale] [Textarea.rationale]
@@ -54,8 +55,4 @@ A form that validates on submit → the form-validation pattern: a failed submit
 
 ## Gaps — referenced by contracts, not in Helix
 
-| Name | Cited by | What to use today |
-|---|---|---|
-| `FileInput` | `Input`, `Textarea` (neverUseFor) | Nothing in Helix — a local [CUSTOM] component |
-
-The owner decides for each one: build it, or correct the contracts that cite it.
+None today: `FileInput` was the only one, and it was built on 2026-12-25.

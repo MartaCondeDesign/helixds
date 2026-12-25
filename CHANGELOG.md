@@ -20,8 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
-  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([#108](https://github.com/MartaCondeDesign/helixds/pull/108))
+  - FileInput: componente nuevo para elegir archivos
+  - FileInput: changeset
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
