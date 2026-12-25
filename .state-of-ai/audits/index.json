@@ -1,0 +1,15 @@
+{
+  "schema": "dsai-audit-index",
+  "updated_at": "2026-12-22T16:10:19Z",
+  "audits": [
+    {
+      "id": "helix-ds-20261222T161019Z",
+      "generated_at": "2026-12-22T16:10:19Z",
+      "target": { "raw": "(directorio actual)", "resolved": "Helix DS", "kind": "path" },
+      "run_from": { "repo_root": "helixds", "subdirectory": "" },
+      "compared_to": ["daisyui", "heroui", "nord-design-system"],
+      "record": ".state-of-ai/audits/helix-ds-20261222T161019Z.json",
+      "readable": ".state-of-ai/audits/helix-ds-20261222T161019Z.md"
+    }
+  ]
+}

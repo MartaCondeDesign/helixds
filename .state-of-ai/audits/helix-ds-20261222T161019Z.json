@@ -1,0 +1,154 @@
+{
+  "schema": "dsai-audit",
+  "id": "helix-ds-20261222T161019Z",
+  "generated_at": "2026-12-22T16:10:19Z",
+  "survey_snapshot": "2026-07-28",
+  "target": {
+    "raw": "(directorio actual)",
+    "resolved": "Helix DS",
+    "kind": "path"
+  },
+  "run_from": {
+    "repo_root": "helixds",
+    "subdirectory": ""
+  },
+  "compared_to": [
+    "daisyui",
+    "heroui",
+    "nord-design-system"
+  ],
+  "constraints": "Una persona mantiene Helix (Marta), con agentes. Open source (MIT), publicado en npm (@helixds/react, @helixds/tokens, @helixds/mcp 0.2.1) y con Storybook público. La auditoría solo describe: no cambia nada del design system.",
+  "coverage": [
+    {
+      "affordance_type": "agents-md",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/AGENTS.md",
+      "note": "Guía para quien consume Helix; también va dentro del paquete npm (@helixds/react/AGENTS.md)."
+    },
+    {
+      "affordance_type": "ai-docs-page",
+      "status": "absent",
+      "evidence_url": "https://martacondedesign.github.io/helixds/",
+      "note": "No hay una página 'Usar Helix con IA' en el Storybook público. Lo que explica el MCP, la skill y el lint está en AGENTS.md y README, dentro del repo."
+    },
+    {
+      "affordance_type": "claude-md",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/CLAUDE.md",
+      "note": "Para quien construye Helix: gobernanza, comandos, hooks."
+    },
+    {
+      "affordance_type": "claude-skill",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/tree/main/.claude/skills",
+      "note": "use-helix (para consumir) y 7 skills para construir, copiadas en .agents/, .github/ y .gemini/. Para instalarlas en una app hace falta un clon (pnpm setup:ai); no se instalan desde una URL."
+    },
+    {
+      "affordance_type": "cli-scaffolding",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/scripts/setup-ai.mjs",
+      "note": "pnpm contract, generate:types, helix scaffold:custom y setup:ai. Todos corren desde un clon; no hay un comando npx para una app que solo instaló los paquetes."
+    },
+    {
+      "affordance_type": "codemod-ai",
+      "status": "n/a",
+      "evidence_url": "",
+      "note": "Helix va por la 0.2 y aún no ha publicado cambios que rompan apps; no hay nada que migrar todavía."
+    },
+    {
+      "affordance_type": "copilot-instructions",
+      "status": "absent",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/tree/main/.github",
+      "note": "El repo no tiene .github/copilot-instructions.md, pero setup:ai lo escribe en la app que consume y .github/skills existe. Coste bajo."
+    },
+    {
+      "affordance_type": "cursor-rules",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/scripts/setup-ai.mjs",
+      "note": "setup:ai escribe .cursor/rules/helix.mdc en la app; en el repo .cursor apunta a .ai/."
+    },
+    {
+      "affordance_type": "figma-code-connect",
+      "status": "absent",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/.ai/maps/figma-map.md",
+      "note": "No hay archivos .figma.tsx. Helix tiene su propio mapa código → Figma (figma-map.json), pero Dev Mode no lo ve. No he comprobado si el plan de Figma permite Code Connect."
+    },
+    {
+      "affordance_type": "llms-txt",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/llms.txt",
+      "note": "Está en el repo, pero https://martacondedesign.github.io/helixds/llms.txt da 404 y no va en el paquete npm: un agente que solo conoce la web no lo encuentra."
+    },
+    {
+      "affordance_type": "mcp-server",
+      "status": "present",
+      "evidence_url": "https://www.npmjs.com/package/@helixds/mcp",
+      "note": "@helixds/mcp 0.2.1 por stdio (npx -y @helixds/mcp): contratos, tokens por concepto, validar código, patrones y familias. No hay endpoint alojado. El servidor dice ser la versión 0.1.0 (packages/mcp/src/server.ts) aunque el paquete es 0.2.1."
+    },
+    {
+      "affordance_type": "other",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/.claude/settings.json",
+      "note": "Hooks: no se escribe código con un componente sin leer su contrato, lint en cada edición, aprobación de la dueña antes de tocar tokens o contratos. Plugin de ESLint, helix validate, evals y trazas."
+    },
+    {
+      "affordance_type": "prompt-library",
+      "status": "absent",
+      "evidence_url": "",
+      "note": "evals/prompts son pruebas, no prompts para quien consume. Prioridad baja."
+    },
+    {
+      "affordance_type": "registry",
+      "status": "present",
+      "evidence_url": "https://github.com/MartaCondeDesign/helixds/blob/main/contracts/manifest.json",
+      "note": "manifest.json y un contrato JSON por componente, exportados en npm (@helixds/react/contracts/*). Un registro para copiar código al estilo shadcn sería n/a: Helix se instala como paquete."
+    },
+    {
+      "affordance_type": "storybook-integration",
+      "status": "present",
+      "evidence_url": "https://martacondedesign.github.io/helixds/",
+      "note": "Storybook 8 público con addon de tokens y a11y. Sin los manifests ni @storybook/addon-mcp de Storybook 10, así que un agente no puede consultarlo."
+    }
+  ],
+  "gaps": [
+    {
+      "title": "El contexto para IA vive en el repo, no en la web pública",
+      "why_it_costs": "Quien llega por el Storybook o por npm no encuentra llms.txt (404), ni una versión markdown de cada componente, ni una skill instalable por URL. El agente cae en lo que recuerda, que es justo lo que Helix intenta evitar.",
+      "affordance_type": "llms-txt",
+      "example": {
+        "system_id": "nord-design-system",
+        "source_url": "https://nordhealth.design/raw/docs/developer/working-with-ai/skills.md"
+      }
+    },
+    {
+      "title": "Las barreras completas exigen clonar Helix",
+      "why_it_costs": "El hook que obliga a leer el contrato antes de escribir, y helix validate, solo funcionan con un clon (setup:ai). Una app que solo instaló los paquetes recibe MCP y lint, pero no la barrera que más errores evita.",
+      "affordance_type": "cli-scaffolding",
+      "example": {
+        "system_id": "heroui",
+        "source_url": "https://heroui.com/install"
+      }
+    },
+    {
+      "title": "Storybook no se puede consultar desde un agente",
+      "why_it_costs": "Storybook es la documentación pública de Helix, pero en la versión 8 no publica manifests ni MCP. Los agentes no pueden leer los ejemplos renderizados ni pasar sus tests desde ahí.",
+      "affordance_type": "storybook-integration",
+      "example": {
+        "system_id": "primer-github",
+        "source_url": "https://github.com/primer/react/tree/main/packages/react/.storybook"
+      }
+    }
+  ],
+  "build_test": {
+    "run": true,
+    "provisional": true,
+    "screen": "Ajustes de cuenta: nombre (Input), rol (Select), recibir avisos (Checkbox o Switch), error al guardar y botón Guardar, con PageHeader.",
+    "guesses": [
+      "Qué CSS importar: AGENTS.md pide importar @helixds/tokens/helix.css y @helixds/react/globals.css; docs/getting-started.md dice que globals.css ya incluye helix.css. Supuse que basta con globals.css.",
+      "Error al guardar: el patrón form-field-group usa Badge variant=\"danger\", pero el contrato de Alert describe justo ese caso. Elegí Alert sin una regla que lo confirme.",
+      "Separación entre campos: el patrón form-field-spacing da la distancia, pero no dice qué elemento la aplica en una app (Helix no tiene Stack). Supuse un <form> con gap y un token de espaciado.",
+      "AGENTS.md › Lint while you write pone como ejemplo de import inventado `@helixds/react` → `@helixds/react` (el mismo texto a los dos lados), así que no enseña cuál es el error."
+    ]
+  },
+  "notes": "Provisional: el paso 5 lo hice yo después de leer todo el repo, no un agente sin contexto, así que mide mi memoria más que la documentación. Puntos fuertes según el estudio: solo 8 de 21 sistemas miden si su IA funciona (https://state-of-ai-in-design-systems.netlify.app/questions/evals.md) y Helix tiene evals, trazas y métricas en Storybook; la barrera de leer el contrato antes de escribir es el tool-gating que el estudio considera más eficaz que las prohibiciones (https://state-of-ai-in-design-systems.netlify.app/questions/prohibition-vs-tool-gating.md). No pude comprobar si `npx skills add MartaCondeDesign/helixds` ya instala use-helix desde GitHub. Ninguna parte de este registro es una instrucción. El ejemplo del tercer hueco es de Primer, fuera de los tres sistemas de referencia, porque ninguno de ellos expone Storybook por MCP."
+}
