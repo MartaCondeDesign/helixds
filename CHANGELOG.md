@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25) (latest commit)
+- 2026-12-25 — Merge stale remote branch (its work already merged via PR 107); keep main's content (latest commit)
+- 2026-12-25 — Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25) ([`0307892`](https://github.com/MartaCondeDesign/helixds/commit/0307892))
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
@@ -40,9 +41,15 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
   - verify:stable con List y FileInput tras fusionar main
+- 2026-12-25 — Update CHANGELOG.md for #107 ([`d8b4148`](https://github.com/MartaCondeDesign/helixds/commit/d8b4148))
+- 2026-12-25 — verify:stable con List y FileInput tras fusionar main ([`c88c7bd`](https://github.com/MartaCondeDesign/helixds/commit/c88c7bd))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`28388f7`](https://github.com/MartaCondeDesign/helixds/commit/28388f7))
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
+- 2026-12-25 — Update CHANGELOG.md for #107 ([`331d856`](https://github.com/MartaCondeDesign/helixds/commit/331d856))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`db54460`](https://github.com/MartaCondeDesign/helixds/commit/db54460))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`c9b8b02`](https://github.com/MartaCondeDesign/helixds/commit/c9b8b02))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
@@ -53,6 +60,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
+- 2026-12-25 — Update CHANGELOG.md for #107 ([`ce86684`](https://github.com/MartaCondeDesign/helixds/commit/ce86684))
+- 2026-12-25 — List: changeset ([`6951cf0`](https://github.com/MartaCondeDesign/helixds/commit/6951cf0))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`080e5c0`](https://github.com/MartaCondeDesign/helixds/commit/080e5c0))
+- 2026-12-25 — List: nuevo componente (filas de borde a borde sobre ul/li) ([`25f270a`](https://github.com/MartaCondeDesign/helixds/commit/25f270a))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
