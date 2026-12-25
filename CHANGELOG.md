@@ -18,12 +18,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 - **Breaking:** `ComponentDoc` no longer has `tokens`.
   **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
 
-### Added
-
-- 2026-12-25 — Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen (latest commit)
-
 ### Changed & fixed
 
+- 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([#110](https://github.com/MartaCondeDesign/helixds/pull/110))
+  - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
