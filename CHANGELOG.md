@@ -20,8 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Notifications: filter 16px above the Cards, Cards 24px apart (latest commit)
-- 2026-12-25 — Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings ([`3d36bb4`](https://github.com/MartaCondeDesign/helixds/commit/3d36bb4))
+- 2026-12-25 — Pages/Projects and Pages/Notifications (#116) ([#116](https://github.com/MartaCondeDesign/helixds/pull/116))
+  - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
 - 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2f))
   - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
   - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)
