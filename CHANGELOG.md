@@ -25,6 +25,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)
   - Account Settings: no dividers between sections
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
+- 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([#113](https://github.com/MartaCondeDesign/helixds/pull/113))
   - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
   - FileInput in Figma: page built (28 variants, audit passes), synced and stable
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))

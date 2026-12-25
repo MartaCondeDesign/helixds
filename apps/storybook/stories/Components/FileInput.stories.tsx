@@ -101,6 +101,19 @@ export const FullWidth: Story = {
   },
 };
 
+export const Chosen: Story = {
+  args: { label: 'Attachment' },
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByLabelText(/Attachment/);
+    // A chosen file: the field shows its name in the value color
+    await userEvent.upload(field, new File(['hello'], 'report.pdf', { type: 'application/pdf' }));
+    await expect(within(canvasElement).getByText('report.pdf')).toBeInTheDocument();
+  },
+  parameters: {
+    docs: { description: { story: 'A chosen file: the field shows its name. With `multiple` and several files it shows how many.' } },
+  },
+};
+
 export const Dragging: Story = {
   args: { label: 'Attachment', description: 'Drop a file on the field to choose it.' },
   play: async ({ canvasElement }) => {
