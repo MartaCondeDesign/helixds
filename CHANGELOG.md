@@ -20,8 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
-  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([#114](https://github.com/MartaCondeDesign/helixds/pull/114))
+  - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
+  - Skill: error table names TABLE_OUTER_ROWS (states in rows)
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
   - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
   - FileInput in Figma: page built (28 variants, audit passes), synced and stable
