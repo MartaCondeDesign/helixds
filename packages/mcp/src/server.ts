@@ -11,6 +11,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { getArchetype, getComponent, getPattern, listArchetypes, listComponents, searchTokens } from './query-lib.ts';
 import { validateSnippet } from './validate.ts';
+import { scanUrl } from './a11y-scan.ts';
 
 // Sent to the client when it connects; Claude Code and other clients put it in the agent's context. Evals
 // (2026-10-09) showed agents with these tools still guessed: they imported a made-up package until the
@@ -20,6 +21,7 @@ const INSTRUCTIONS = [
   'Helix is a React design system. Import every component from @helixds/react — never @helix/…, @helix-ds/… or any other name.',
   'Before writing JSX that uses Helix, read the contract of EVERY Helix component you will use, including layout ones (PageHeader, Card, AppShell…): call helix_get_contracts once with all their names. Use only the props a contract lists — guessed props (title, style, open…) are usually wrong in Helix.',
   'Use helix_search_tokens for any color or spacing instead of a raw value, and run helix_validate_snippet on your code before you finish.',
+  'When the screen renders (a dev server, a Storybook story), run helix_check_accessibility on its URL and fix what it finds.',
 ].join('\n');
 
 const server = new McpServer({ name: 'helix', version: '0.1.0' }, { instructions: INSTRUCTIONS });
@@ -105,6 +107,26 @@ server.registerTool('helix_get_archetype', {
 }, async ({ name }) => {
   const archetype = getArchetype(name);
   return archetype ? json(archetype) : error(`No archetype or component named "${name}". Archetypes: ${listArchetypes().map(a => a.archetype).join(', ')}.`);
+});
+
+server.registerTool('helix_check_accessibility', {
+  title: 'Check a rendered page for accessibility (axe)',
+  description: 'Open a URL in a local browser and run axe-core on it: WCAG 2.2 A/AA rules, in light and dark (Helix\'s data-theme), plus, with pageRules, page-level rules (landmarks, one h1, heading order). Works on localhost (your dev server, a Storybook iframe URL). Local only: no account, no API key, nothing is sent anywhere. Returns each violation with its rule, WCAG criteria, help link and the first elements that fail. Contrast of disabled components is left out (WCAG 1.4.3 exempts it). Needs Playwright with Chromium, or Google Chrome, on the machine; if missing, the error says how to install it. axe finds about half of accessibility issues: also test keyboard use (Tab through the screen, submit a form with errors).',
+  inputSchema: {
+    url: z.string().url().describe('The page to check, e.g. http://localhost:3000/signup'),
+    pageRules: z.boolean().optional().describe('Also check page-level rules (landmarks, h1, heading order). Default true; false for a component shown alone'),
+    themes: z.array(z.enum(['light', 'dark'])).optional().describe('Themes to check (default both)'),
+    waitFor: z.string().optional().describe('CSS selector to wait for before checking, e.g. "main"'),
+  },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+}, async ({ url, pageRules, themes, waitFor }) => {
+  try {
+    const byTheme = await scanUrl(url, { pageRules: pageRules ?? true, themes: themes ?? ['light', 'dark'], waitFor });
+    const count = Object.values(byTheme).reduce((n, v) => n + v.length, 0);
+    return json({ url, engine: 'axe-core (local)', passed: count === 0, violations: byTheme });
+  } catch (e) {
+    return error(`Couldn't check ${url}: ${(e as Error).message}`);
+  }
 });
 
 await server.connect(new StdioServerTransport());

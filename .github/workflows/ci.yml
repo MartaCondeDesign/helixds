@@ -90,6 +90,7 @@ jobs:
           python3 -m http.server 6006 --directory apps/storybook/dist >/dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:6006/index.json && break; sleep 1; done
           pnpm -s a11y:flows
+          pnpm -s a11y:pages
           (cd apps/storybook && npx test-storybook --url http://localhost:6006 stories/Form.stories.tsx)
 
       - name: Package tests
