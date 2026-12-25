@@ -82,7 +82,7 @@ Se hará, o se decidirá si se hace, más adelante. Cada fila dice de qué depen
 
 ## Huecos: los citan los contratos y Helix no los tiene
 
-Nombres que aparecen en el `neverUseFor` de algún contrato. `pnpm docs:scope` falla si una familia declara un
+Nombres que aparecen en el `neverUseFor` de algún contrato. Clasificados por Marta el 25 de diciembre de 2026. `pnpm docs:scope` falla si una familia declara un
 hueco que no está en esta tabla, o si una fila ya no es un hueco.
 
 | Nombre | Decisión | Qué usar hoy | Citado por |
