@@ -4,6 +4,9 @@
 # All Variants
 - text: Draft Scheduled Active Pending Failed
 
+# Default
+- text: Active
+
 # Sizes
 - text: Active Active
 
