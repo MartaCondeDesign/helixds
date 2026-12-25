@@ -30,6 +30,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Regenerate manifest after merging main
   - Account Settings: fields capped at 320px, section text at 14px, no icon on Full name
   - Card: 16px between header and body (spacing.component.l)
+  - Regenerate figma-map
 - 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))
   - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
   - Use with AI: spacing.xl junto al botón de copiar
