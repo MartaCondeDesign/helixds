@@ -58,8 +58,8 @@
     {"part": "table-header-cell", "label": "border-bottom", "token": "--helix-table-header-border", "kind": "color"},
     {"part": "table-row", "label": "border-bottom", "token": "--helix-table-row-border", "kind": "color"},
     {"part": "table-row", "label": "hover fill", "token": "--helix-table-row-hoverFill", "kind": "color", "state": "hover"},
-    {"part": "table-cell", "label": "fontSize", "token": "--helix-table-cell-fontSize", "kind": "typography", "meta": "Body / s / Regular"},
-    {"part": "table-cell", "label": "fontWeight", "token": "--helix-table-cell-fontWeight", "kind": "typography", "meta": "Body / s / Regular"},
+    {"part": "table-cell", "label": "fontSize", "token": "--helix-table-cell-fontSize", "kind": "typography", "meta": "Body / m / Regular"},
+    {"part": "table-cell", "label": "fontWeight", "token": "--helix-table-cell-fontWeight", "kind": "typography", "meta": "Body / m / Regular"},
     {"part": "table-cell", "label": "text", "token": "--helix-table-cell-color", "kind": "color"},
     {"part": "table-header-cell", "label": "padding", "token": "--helix-primitive-spacing-50", "kind": "space"},
     {"part": "table-header-cell", "label": "padding", "token": "--helix-primitive-spacing-100", "kind": "space"},
@@ -141,7 +141,7 @@
     "properties": [
       { "name": "state", "type": "VARIANT", "values": ["default", "hover"], "figmaOnly": true, "description": "On the TableRow set only — :hover in code fills the body row with fill/secondary/interactive/default." },
       { "name": "label", "type": "TEXT", "codeProp": "children", "description": "TableHeaderCell's text (Label / Uppercase, uppercased + letterSpacing wide at the call site)." },
-      { "name": "content", "type": "TEXT", "codeProp": "children", "description": "TableCell's text (Body / s / Regular)." }
+      { "name": "content", "type": "TEXT", "codeProp": "children", "description": "TableCell's text (Body / m / Regular, 14px)." }
     ],
     "structure": "Three building blocks — TableHeaderCell, TableCell (components) and TableRow (set: state) — composed into a static Table component. The last body row's instance drops its bottom stroke, like `:last-child { border-bottom: none }` in code.",
     "stories": {

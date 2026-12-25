@@ -2941,21 +2941,21 @@
     min-width: 0;
   }
 
-  /* level 1 = "Heading / 2xl / Bold", level 2 = "Heading / xl / Bold" — the text styles, as in Figma */
+  /* level 1 and level 2 = "Heading / xl / Bold" (level 1 went from 2xl to xl, owner 2026-12-25) — the text styles, as in Figma */
   [data-helix-part="page-header-title"] {
     margin:      0;
     color:       var(--helix-pageHeader-title-color);
-    font-family: var(--helix-textStyle-heading-2xl-bold-fontFamily);
+    font-family: var(--helix-textStyle-heading-xl-bold-fontFamily);
   }
-  [data-helix-part="page-header-title"][data-level="1"] { font-size: var(--helix-pageHeader-title-fontSize-1); font-weight: var(--helix-pageHeader-title-fontWeight-1); line-height: var(--helix-textStyle-heading-2xl-bold-lineHeight); }
+  [data-helix-part="page-header-title"][data-level="1"] { font-size: var(--helix-pageHeader-title-fontSize-1); font-weight: var(--helix-pageHeader-title-fontWeight-1); line-height: var(--helix-textStyle-heading-xl-bold-lineHeight); }
   [data-helix-part="page-header-title"][data-level="2"] { font-size: var(--helix-pageHeader-title-fontSize-2); font-weight: var(--helix-pageHeader-title-fontWeight-2); line-height: var(--helix-textStyle-heading-xl-bold-lineHeight); }
 
   [data-helix-part="page-header-description"] {
     margin:      var(--helix-primitive-spacing-25) 0 0;
-    font-family: var(--helix-textStyle-body-s-regular-fontFamily); /* "Body / s / Regular" */
+    font-family: var(--helix-textStyle-body-m-regular-fontFamily); /* "Body / m / Regular" */
     font-size:   var(--helix-pageHeader-description-fontSize);
     font-weight: var(--helix-pageHeader-description-fontWeight);
-    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+    line-height: var(--helix-textStyle-body-m-regular-lineHeight);
     color:       var(--helix-pageHeader-description-color);
   }
 
@@ -3687,6 +3687,39 @@
   [data-helix-part="tabs-panel"]:focus-visible {
     outline:        2px solid var(--helix-color-border-focus);
     outline-offset: 2px;
+  }
+
+  /* Vertical (orientation="vertical"): the tabs are a column to the left of the panel. The same tokens, turned
+     90 degrees: the list's line runs down its right edge, the indicator sits on it, the panel gap is on its left. */
+  [data-helix-part="tabs-root"][data-orientation="vertical"] {
+    flex-direction: row;
+    align-items:    flex-start;
+  }
+  [data-orientation="vertical"] > [data-helix-part="tabs-list"] {
+    flex-direction: column;
+    align-items:    stretch;
+    flex-shrink:    0;
+    border-bottom:  0;
+    border-right:   var(--helix-tabs-borderWidth) solid var(--helix-tabs-border);
+  }
+  [data-orientation="vertical"] > [data-helix-part="tabs-list"] > [data-helix-part="tabs-tab"] {
+    justify-content: flex-start;
+    margin-bottom:   0;
+    margin-right:    calc(-1 * var(--helix-tabs-borderWidth));
+  }
+  [data-orientation="vertical"] [data-helix-part="tabs-indicator"] {
+    top:    0;
+    bottom: 0;
+    left:   auto;
+    right:  0;
+    width:  var(--helix-tabs-indicatorWidth);
+    height: auto;
+  }
+  [data-orientation="vertical"] > [data-helix-part="tabs-panel"] {
+    flex:         1;
+    min-width:    0;
+    padding-top:  0;
+    padding-left: var(--helix-tabs-panelGap);
   }
 
   /* ════════════════════════════════════════════════════════════════════════

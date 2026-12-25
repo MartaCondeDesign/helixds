@@ -132,7 +132,7 @@ export type { AlertProps, AlertVariant }                             from './com
 export type { ToastProps, ToastVariant, ToastRecord, ToastOptions } from './components/Toast';
 export type { SegmentedControlProps, SegmentedControlOption }        from './components/SegmentedControl';
 export type { PopoverProps, PopoverPlacement }                       from './components/Popover';
-export type { TabsProps, TabsOption }                                from './components/Tabs';
+export type { TabsProps, TabsOption, TabsOrientation }               from './components/Tabs';
 export type { ChartProps, ChartSeries, ChartVariant }                from './components/Chart';
 export type { CalendarProps, CalendarValue, CalendarHandle, DateRange } from './components/Calendar';
 export type { DatePickerProps }                                      from './components/DatePicker';

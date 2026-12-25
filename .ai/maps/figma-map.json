@@ -704,7 +704,7 @@
     },
     "Card": {
       "header": {
-        "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 8px of space between them, no divider.",
+        "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 16px of space between them (spacing.component.l, owner 2026-12-25), no divider.",
         "figma": [
           {
             "name": "showHeader",
@@ -4413,6 +4413,22 @@
         "rule": "exception",
         "why": "exception, approved 2026-12-05 — the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs"
       },
+      "orientation": {
+        "description": "Where the tabs sit: horizontal, a row above the panel; vertical, a column to its left (a settings page). Vertical tabs move with Arrow Up/Down.",
+        "figma": [
+          {
+            "name": "orientation",
+            "type": "VARIANT",
+            "values": [
+              "horizontal",
+              "vertical"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
       "className": {
         "description": "Additional className for the root element.",
         "figma": null,
@@ -6317,6 +6333,12 @@
       },
       "WithIcons": {
         "figma": "icon.=true",
+        "layout": false,
+        "ok": true,
+        "why": ""
+      },
+      "Vertical": {
+        "figma": "orientation=vertical",
         "layout": false,
         "ok": true,
         "why": ""

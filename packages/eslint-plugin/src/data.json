@@ -518,6 +518,7 @@
       "defaultValue",
       "onChange",
       "children",
+      "orientation",
       "className"
     ],
     "Textarea": [
@@ -999,6 +1000,7 @@
     "Tabs",
     "TabsDoc",
     "TabsOption",
+    "TabsOrientation",
     "TabsProps",
     "Textarea",
     "TextareaDoc",

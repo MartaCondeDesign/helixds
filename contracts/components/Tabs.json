@@ -12,15 +12,16 @@
     "Content the user needs to compare side by side, or read in sequence — show it on the page, or use Accordion",
     "More than ~6 tabs, or tabs with long labels — split the page or use a Select"
   ],
-  "rationale": "Tabs is a hand-rolled WAI-ARIA tablist because no native element renders a tab set: tablist > tab buttons (aria-selected) > one tabpanel (aria-labelledby the selected tab, tabIndex 0, so a panel with nothing focusable can still be reached). It uses a roving tabindex with automatic activation: the arrow keys move and select at once, because the consumer swaps the panel's content without delay. This is the same keyboard model as SegmentedControl, so the two feel alike. The panel is a slot (owner 2026-12-05, replacing one panel per option): `children` holds whatever the selected tab shows and the consumer swaps it from `value`; with no children Tabs is only the tab row — no tabpanel, no aria-controls. What the user typed or scrolled survives a switch only if the consumer keeps that content mounted or in state. Its options/value/onChange API has the same shape as SegmentedControl's, plus `children`. It has one fixed height, semantic.size.m (32px), with 8px side padding and tabs 4px apart (group spacing). Hover changes only the label color, from text.neutral.light to text.neutral, with no background. The indicator is a 2px borderWidth.thick line in fill.primary.interactive.default over a thin border.neutral line under the list, with 12px before the panel. The indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem, scoped per instance and inside MotionConfig reducedMotion=\"user\". It switches sections of a page — that's the line that separates it from SegmentedControl, which switches a mode. Vertical, closable and overflow-scrolling tabs aren't built yet.",
+  "rationale": "Tabs is a hand-rolled WAI-ARIA tablist because no native element renders a tab set: tablist > tab buttons (aria-selected) > one tabpanel (aria-labelledby the selected tab, tabIndex 0, so a panel with nothing focusable can still be reached). It uses a roving tabindex with automatic activation: the arrow keys move and select at once, because the consumer swaps the panel's content without delay. This is the same keyboard model as SegmentedControl, so the two feel alike. The panel is a slot (owner 2026-12-05, replacing one panel per option): `children` holds whatever the selected tab shows and the consumer swaps it from `value`; with no children Tabs is only the tab row — no tabpanel, no aria-controls. What the user typed or scrolled survives a switch only if the consumer keeps that content mounted or in state. Its options/value/onChange API has the same shape as SegmentedControl's, plus `children`. It has one fixed height, semantic.size.m (32px), with 8px side padding and tabs 4px apart (group spacing). The label is body.m.medium, 14px (owner 2026-12-25: 14px is the base size, like field labels and NavItem). Hover changes only the label color, from text.neutral.light to text.neutral, with no background. The indicator is a 2px borderWidth.thick line in fill.primary.interactive.default over a thin border.neutral line under the list, with 12px before the panel. The indicator slides with Motion layoutId (SPRING_SNAPPY), like NavItem, scoped per instance and inside MotionConfig reducedMotion=\"user\". It switches sections of a page — that's the line that separates it from SegmentedControl, which switches a mode. `orientation=\"vertical\"` (owner 2026-12-25, for a settings page) puts the tabs in a column to the left of the panel with the same tokens turned 90 degrees: the thin line runs down the list's right edge, the indicator sits on it, the 12px gap is on the panel's left, and Arrow Up/Down replace Left/Right (APG, aria-orientation=\"vertical\"). Closable and overflow-scrolling tabs aren't built yet.",
   "governance": {
     "mayExtendLocally": [
       "Choose the tabs, their labels and icons",
       "Choose what the panel slot shows — or leave it out and show the content elsewhere",
-      "Choose the selected tab"
+      "Choose the selected tab",
+      "Choose the orientation: a row above the panel or a column to its left"
     ],
     "mustEscalateToDS": [
-      "Adding sizes, vertical orientation or manual activation",
+      "Adding sizes or manual activation",
       "Using it for routing between pages",
       "Changing the keyboard model or the indicator motion"
     ]
@@ -114,6 +115,12 @@
       "description": "The panel: a free slot under the tab row, wrapped in one role=\"tabpanel\" labelled by the selected tab. Put anything in it and swap it from `value`/`onChange`. Leave it out and Tabs is only the tab row."
     },
     {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "default": "horizontal",
+      "description": "Where the tabs sit: horizontal, a row above the panel; vertical, a column to its left (a settings page). Vertical tabs move with Arrow Up/Down."
+    },
+    {
       "name": "className",
       "type": "string | undefined",
       "description": "Additional className for the root element."
@@ -174,7 +181,7 @@
   "a11y": {
     "role": "tablist / tab / tabpanel (hand-rolled — see rationale)",
     "keyboardNav": [
-      "Arrow Left/Right — move to the previous/next tab and select it, wrapping at the ends; disabled tabs are skipped",
+      "Arrow Left/Right (Arrow Up/Down when orientation=\"vertical\") — move to the previous/next tab and select it, wrapping at the ends; disabled tabs are skipped",
       "Home/End — move to the first/last tab and select it",
       "Tab — moves focus into the tab row (on the selected tab), then to the panel"
     ],
@@ -208,6 +215,9 @@
           ],
           "aria-label": [
             "Project"
+          ],
+          "aria-orientation": [
+            "vertical"
           ]
         },
         "tabs-tab": {
@@ -220,7 +230,7 @@
           ],
           "aria-controls": [
             "(id)",
-            "helix-tabs-_r_a_-panel"
+            "helix-tabs-_r_b_-panel"
           ]
         },
         "tabs-indicator": {
@@ -234,7 +244,7 @@
           ],
           "aria-labelledby": [
             "(id)",
-            "helix-tabs-_r_a_-tab-settings"
+            "helix-tabs-_r_b_-tab-settings"
           ]
         }
       },
@@ -256,8 +266,8 @@
         }
       },
       "targetSize": {
-        "tabs-tab": "smallest 60×32 px",
-        "tabs-panel": "smallest 1248×33 px"
+        "tabs-tab": "smallest 67×32 px",
+        "tabs-panel": "smallest 1148×21 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule",
@@ -308,6 +318,16 @@
       "default"
     ],
     "properties": [
+      {
+        "name": "orientation",
+        "type": "VARIANT",
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "codeProp": "orientation",
+        "description": "On Tabs: horizontal, the row above the slot; vertical, a column to its left with the line on its right edge."
+      },
       {
         "name": "selected",
         "type": "VARIANT",
@@ -360,6 +380,7 @@
     "stories": {
       "Default": "default",
       "WithIcons": "icon.=true",
+      "Vertical": "orientation=vertical",
       "WithDisabledTab": {
         "figma": "layout",
         "reason": "one TabsItem at state=disabled — drawn in the child (owner 2026-12-05)"

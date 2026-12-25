@@ -49,6 +49,13 @@ export async function checkFormFlow(page: Page, opts: { maxTabs?: number; settle
       const drawn = r.width > 0 && r.height > 0 || !!el.closest('label');
       if (hidden || !drawn || (el as HTMLInputElement).disabled) return [];
       el.dataset.flowId = String(i);
+      // An ARIA radio group (SegmentedControl) has one stop too: roving tabindex, arrows move inside it.
+      const group = el.getAttribute('role') === 'radio' ? el.closest<HTMLElement>('[role="radiogroup"]') : null;
+      if (group) {
+        group.dataset.flowGroup ??= String(i);
+        el.dataset.flowId = `radiogroup:${group.dataset.flowGroup}`;
+        return [el.dataset.flowId];
+      }
       // Radios: one stop per group, as the keyboard has it (arrows move inside the group).
       const radio = el as HTMLInputElement;
       return [radio.type === 'radio' && radio.name ? `radio:${radio.name}` : String(i)];

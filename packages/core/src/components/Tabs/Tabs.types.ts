@@ -10,6 +10,8 @@ export interface TabsOption {
   disabled?: boolean;
 }
 
+export type TabsOrientation = 'horizontal' | 'vertical';
+
 export interface TabsProps {
   /** Accessible name for the tab row (aria-label on the tablist). */
   label:         string;
@@ -24,5 +26,10 @@ export interface TabsProps {
    * Put anything in it and swap it with `value`/`onChange`. Leave it out and Tabs is only the tab row.
    */
   children?:     React.ReactNode;
+  /**
+   * Where the tabs sit: `horizontal`, a row above the panel; `vertical`, a column to its left (a settings page).
+   * Vertical tabs move with Arrow Up/Down instead of Left/Right.
+   */
+  orientation?:  TabsOrientation;
   className?:    string;
 }

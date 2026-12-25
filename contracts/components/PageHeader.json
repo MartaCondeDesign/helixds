@@ -54,21 +54,21 @@
   },
 
   "tokens": [
-    {"part": "page-header-title", "label": "fontSize", "token": "--helix-pageHeader-title-fontSize-1", "kind": "typography", "meta": "level=1: Heading / 2xl / Bold"},
-    {"part": "page-header-title", "label": "fontWeight", "token": "--helix-pageHeader-title-fontWeight-1", "kind": "typography", "meta": "level=1: Heading / 2xl / Bold"},
+    {"part": "page-header-title", "label": "fontSize", "token": "--helix-pageHeader-title-fontSize-1", "kind": "typography", "meta": "level=1: Heading / xl / Bold"},
+    {"part": "page-header-title", "label": "fontWeight", "token": "--helix-pageHeader-title-fontWeight-1", "kind": "typography", "meta": "level=1: Heading / xl / Bold"},
     {"part": "page-header-title", "label": "fontSize", "token": "--helix-pageHeader-title-fontSize-2", "kind": "typography", "meta": "level=2: Heading / xl / Bold"},
     {"part": "page-header-title", "label": "fontWeight", "token": "--helix-pageHeader-title-fontWeight-2", "kind": "typography", "meta": "level=2: Heading / xl / Bold"},
     {"part": "page-header-title", "label": "text", "token": "--helix-pageHeader-title-color", "kind": "color"},
-    {"part": "page-header-description", "label": "fontSize", "token": "--helix-pageHeader-description-fontSize", "kind": "typography", "meta": "Body / s / Regular"},
-    {"part": "page-header-description", "label": "fontWeight", "token": "--helix-pageHeader-description-fontWeight", "kind": "typography", "meta": "Body / s / Regular"},
+    {"part": "page-header-description", "label": "fontSize", "token": "--helix-pageHeader-description-fontSize", "kind": "typography", "meta": "Body / m / Regular"},
+    {"part": "page-header-description", "label": "fontWeight", "token": "--helix-pageHeader-description-fontWeight", "kind": "typography", "meta": "Body / m / Regular"},
     {"part": "page-header-description", "label": "text", "token": "--helix-pageHeader-description-color", "kind": "color"},
     {"part": "page-header-root", "label": "gap", "token": "--helix-primitive-spacing-100", "kind": "space"},
-    {"part": "page-header-title", "label": "font-family", "token": "--helix-textStyle-heading-2xl-bold-fontFamily", "kind": "typography"},
-    {"part": "page-header-title", "label": "line-height", "token": "--helix-textStyle-heading-2xl-bold-lineHeight", "kind": "typography", "meta": "When level 1"},
+    {"part": "page-header-title", "label": "font-family", "token": "--helix-textStyle-heading-xl-bold-fontFamily", "kind": "typography"},
+    {"part": "page-header-title", "label": "line-height", "token": "--helix-textStyle-heading-xl-bold-lineHeight", "kind": "typography", "meta": "When level 1"},
     {"part": "page-header-title", "label": "line-height", "token": "--helix-textStyle-heading-xl-bold-lineHeight", "kind": "typography", "meta": "When level 2"},
     {"part": "page-header-description", "label": "margin", "token": "--helix-primitive-spacing-25", "kind": "space"},
-    {"part": "page-header-description", "label": "font-family", "token": "--helix-textStyle-body-s-regular-fontFamily", "kind": "typography"},
-    {"part": "page-header-description", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
+    {"part": "page-header-description", "label": "font-family", "token": "--helix-textStyle-body-m-regular-fontFamily", "kind": "typography"},
+    {"part": "page-header-description", "label": "line-height", "token": "--helix-textStyle-body-m-regular-lineHeight", "kind": "typography"},
     {"part": "page-header-actions", "label": "gap", "token": "--helix-primitive-spacing-50", "kind": "space"}
   ],
 
@@ -139,7 +139,7 @@
     "childProps": {"actions": [{"component": "Button", "property": null, "note": "the buttons placed in the actions slot"}]},
     "states": ["default"],
     "properties": [
-      { "name": "level", "type": "VARIANT", "values": ["1", "2"], "codeProp": "level", "description": "1 = h1, Heading / 2xl / Bold · 2 = h2, Heading / xl / Bold." },
+      { "name": "level", "type": "VARIANT", "values": ["1", "2"], "codeProp": "level", "description": "1 = h1 and 2 = h2, both Heading / xl / Bold." },
       { "name": "label", "type": "TEXT", "codeProp": "label" },
       { "name": "description.", "type": "BOOLEAN", "codeProp": "description", "description": "Show/hide part: the line carries its own 4px top (spacing/2xs), so hiding it changes nothing else." },
       { "name": "description", "type": "TEXT", "codeProp": "description" },
