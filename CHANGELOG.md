@@ -20,26 +20,21 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai (latest commit)
+- 2026-12-25 — Storybook: página Use with AI (#103) ([#103](https://github.com/MartaCondeDesign/helixds/pull/103))
+  - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
 - 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([`9b72f60`](https://github.com/MartaCondeDesign/helixds/commit/9b72f60))
   - Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts
   - Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light)
   - Changeset: nombres de token con punto
   - tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular)
   - CLAUDE.md: la gramática de tokens con punto
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`6cef3df`](https://github.com/MartaCondeDesign/helixds/commit/6cef3df))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`07b25c5`](https://github.com/MartaCondeDesign/helixds/commit/07b25c5))
 - 2026-12-25 — List: nuevo componente (#107) ([`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82))
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
   - verify:stable con List y FileInput tras fusionar main
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`37c7ef2`](https://github.com/MartaCondeDesign/helixds/commit/37c7ef2))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`c5f5952`](https://github.com/MartaCondeDesign/helixds/commit/c5f5952))
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`f78530d`](https://github.com/MartaCondeDesign/helixds/commit/f78530d))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`d0c0a59`](https://github.com/MartaCondeDesign/helixds/commit/d0c0a59))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
@@ -50,17 +45,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`cd74c40`](https://github.com/MartaCondeDesign/helixds/commit/cd74c40))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`63cd12d`](https://github.com/MartaCondeDesign/helixds/commit/63cd12d))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`c58892e`](https://github.com/MartaCondeDesign/helixds/commit/c58892e))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`6aea729`](https://github.com/MartaCondeDesign/helixds/commit/6aea729))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
-- 2026-12-22 — Update CHANGELOG.md for #103 ([`b8ab761`](https://github.com/MartaCondeDesign/helixds/commit/b8ab761))
-- 2026-12-22 — Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt) ([`288745c`](https://github.com/MartaCondeDesign/helixds/commit/288745c))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
