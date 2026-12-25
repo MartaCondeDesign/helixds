@@ -75,7 +75,10 @@ pnpm figma:build <Name>     the use_figma script that builds the whole new set f
                             `pnpm test:figma-build` runs it on the fake Figma
 pnpm figma:rehearse         what the Figma builder can draw today, for every core component: spec → blueprint → plan →
                             the whole script on the fake Figma. ✓ ready · ⚠ gaps (fix the builder or spec BEFORE a build) ·
-                            ✗ fails · no blueprint / no spec. Writes .ai/maps/figma-builder-coverage.json and the table in
+                            ✗ fails · no blueprint / no spec, and each one's time against the owner's 5-minute goal
+                            (scripts/figma/estimate.ts: calls × the recorded seconds per Figma call, or a build by hand)
+                            with its gaps by KIND, each with the same fix for every component (--only <Name> prints it;
+                            figma:build prints it first). Writes .ai/maps/figma-builder-coverage.json and the table in
                             components-to-figma.md (pre-commit, ~3 s). --blueprint re-measures first (Storybook running)
 pnpm figma:spec <Name>      a new Figma spec (scripts/figma/expected-styles.ts) from the contract and figma-map: every VARIANT
                             as an axis, the Figma states, args, blueprintArgs that render every optional part, the anatomy's

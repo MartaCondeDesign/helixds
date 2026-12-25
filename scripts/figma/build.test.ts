@@ -133,11 +133,39 @@ test('pack sends what repeats once, and loses nothing', () => {
   assert.equal(JSON.stringify({ table, packed }).match(/semantic\.spacing\.2xs/g)!.length, 1);
 });
 
-test("the property table follows Button's in the file: rows variant > size, columns fullWidth > state, disabled, isLoading", () => {
+test('the property table shows states top to bottom: rows fullWidth > state, disabled, isLoading; columns variant > size', () => {
   const { rows, cols } = plan('Button').propstar;
-  assert.deepEqual(Object.keys(rows[0]!.props), ['variant', 'size']);
-  assert.equal(rows.length, 4 * 3);
-  const col = (c: { props: Record<string, string> }) => c.props.disabled === 'true' ? 'disabled' : c.props.isLoading === 'true' ? 'isLoading' : c.props.state;
+  assert.deepEqual(Object.keys(cols[0]!.props), ['variant', 'size']);
+  assert.equal(cols.length, 4 * 3);
+  const row = (r: { props: Record<string, string> }) => r.props.disabled === 'true' ? 'disabled' : r.props.isLoading === 'true' ? 'isLoading' : r.props.state;
   const half = ['default', 'hover', 'press', 'focus', 'disabled', 'isLoading'];
-  assert.deepEqual(cols.map(c => `${c.props.fullWidth}:${col(c)}`), [...half.map(h => `false:${h}`), ...half.map(h => `true:${h}`)]);
+  assert.deepEqual(rows.map(r => `${r.props.fullWidth}:${row(r)}`), [...half.map(h => `false:${h}`), ...half.map(h => `true:${h}`)]);
+});
+
+test('a list set draws options 2 to 7 as item instances, the last row without its border when code drops it', async () => {
+  const p = plan('List');
+  assert.deepEqual(p.build.variants.map(v => v.name), ['2', '3', '4', '5', '6', '7'].map(n => `options=${n}`));
+  const figma = helixFile(p);
+  const { result } = await rehearse(calls('List'), figma);
+  const set = await figma.getNodeByIdAsync(result.setId);
+  const rows = (v: string) => set.children.find((c: { name: string }) => c.name === v).children;
+  for (const n of [2, 7]) {
+    const r = rows(`options=${n}`);
+    assert.equal(r.length, n);
+    assert.ok(r.every((x: any) => x.type === 'INSTANCE' && x.mainComponent.parent.name === 'ListItem'));
+    // :last-child — code's last row has no border, so the last instance has none
+    assert.equal(r.at(-1).name, 'list-item (last)');
+    assert.deepEqual(r.at(-1).strokes, []);
+  }
+  // the rows code renders keep their texts, the ones past them are at the item's defaults
+  const two = p.build.variants.find(v => v.name === 'options=2')!.tree.children as any[];
+  assert.deepEqual(two.map(r => r.of.props.label), ['Ana García', 'Pau Torres']);
+  const seven = p.build.variants.find(v => v.name === 'options=7')!.tree.children as any[];
+  assert.deepEqual(seven.slice(3).map(r => r.of.props), [{}, {}, {}, {}]);
+  // a row's state comes from code: SegmentedControl's first option is checked, a disabled group's rows are disabled;
+  // a row rests at state=default otherwise (itemsAtRest)
+  const sc = plan('SegmentedControl').build.variants.find(v => v.name === 'options=3, disabled=true')!.tree.children as any[];
+  assert.deepEqual(sc.map(r => [r.of.variant.checked, r.of.variant.state]), [['true', 'disabled'], ['false', 'disabled'], ['false', 'disabled']]);
+  const menu = plan('Menu').build.variants.find(v => v.name === 'options=4, multiple=true')!.tree.children as any[];
+  assert.ok(menu.every(r => r.of.component === 'MenuItem' && r.of.variant.state === 'default'));
 });
