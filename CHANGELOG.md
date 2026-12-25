@@ -99,7 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([#106](https://github.com/MartaCondeDesign/helixds/pull/106))
+- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
+  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
