@@ -50,11 +50,11 @@ const THEMES = [
 // Text styles come from semantic.textStyle.* (one family per role), never a raw size or weight.
 const SECTION_TITLE: React.CSSProperties = {
   margin: 0,
-  fontFamily:    'var(--helix-textStyle-heading-m-bold-fontFamily)',
-  fontSize:      'var(--helix-textStyle-heading-m-bold-fontSize)',
-  fontWeight:    'var(--helix-textStyle-heading-m-bold-fontWeight)',
-  lineHeight:    'var(--helix-textStyle-heading-m-bold-lineHeight)',
-  letterSpacing: 'var(--helix-textStyle-heading-m-bold-letterSpacing)',
+  fontFamily:    'var(--helix-textStyle-heading-l-bold-fontFamily)',
+  fontSize:      'var(--helix-textStyle-heading-l-bold-fontSize)',
+  fontWeight:    'var(--helix-textStyle-heading-l-bold-fontWeight)',
+  lineHeight:    'var(--helix-textStyle-heading-l-bold-lineHeight)',
+  letterSpacing: 'var(--helix-textStyle-heading-l-bold-letterSpacing)',
   color: 'var(--helix-color-text-neutral)',
 };
 

@@ -2941,13 +2941,13 @@
     min-width: 0;
   }
 
-  /* level 1 = "Heading / 2xl / Bold", level 2 = "Heading / xl / Bold" — the text styles, as in Figma */
+  /* level 1 and level 2 = "Heading / xl / Bold" (level 1 went from 2xl to xl, owner 2026-12-25) — the text styles, as in Figma */
   [data-helix-part="page-header-title"] {
     margin:      0;
     color:       var(--helix-pageHeader-title-color);
-    font-family: var(--helix-textStyle-heading-2xl-bold-fontFamily);
+    font-family: var(--helix-textStyle-heading-xl-bold-fontFamily);
   }
-  [data-helix-part="page-header-title"][data-level="1"] { font-size: var(--helix-pageHeader-title-fontSize-1); font-weight: var(--helix-pageHeader-title-fontWeight-1); line-height: var(--helix-textStyle-heading-2xl-bold-lineHeight); }
+  [data-helix-part="page-header-title"][data-level="1"] { font-size: var(--helix-pageHeader-title-fontSize-1); font-weight: var(--helix-pageHeader-title-fontWeight-1); line-height: var(--helix-textStyle-heading-xl-bold-lineHeight); }
   [data-helix-part="page-header-title"][data-level="2"] { font-size: var(--helix-pageHeader-title-fontSize-2); font-weight: var(--helix-pageHeader-title-fontWeight-2); line-height: var(--helix-textStyle-heading-xl-bold-lineHeight); }
 
   [data-helix-part="page-header-description"] {
