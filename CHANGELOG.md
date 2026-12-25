@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — List: nuevo componente (#107) ([#107](https://github.com/MartaCondeDesign/helixds/pull/107))
+- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
+  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — List: nuevo componente (#107) ([`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82))
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
   - verify:stable con List y FileInput tras fusionar main
