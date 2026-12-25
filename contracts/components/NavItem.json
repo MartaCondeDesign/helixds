@@ -63,8 +63,8 @@
     {"part": "nav-item-icon", "label": "icon.default", "token": "--helix-navItem-icon-default", "kind": "color"},
     {"part": "nav-item-icon", "label": "icon.current", "token": "--helix-navItem-icon-current", "kind": "color"},
     {"part": "nav-item", "label": "radius", "token": "--helix-navItem-radius", "kind": "radius"},
-    {"part": "nav-item-label", "label": "fontSize", "token": "--helix-navItem-fontSize", "kind": "typography", "meta": "Body / s / Medium"},
-    {"part": "nav-item-label", "label": "fontWeight", "token": "--helix-navItem-fontWeight", "kind": "typography", "meta": "Body / s / Medium"},
+    {"part": "nav-item-label", "label": "fontSize", "token": "--helix-navItem-fontSize", "kind": "typography", "meta": "Body / m / Medium"},
+    {"part": "nav-item-label", "label": "fontWeight", "token": "--helix-navItem-fontWeight", "kind": "typography", "meta": "Body / m / Medium"},
     {"part": "nav-item", "label": "gap", "token": "--helix-primitive-spacing-50", "kind": "space"},
     {"part": "nav-item", "label": "padding", "token": "--helix-primitive-spacing-75", "kind": "space"},
     {"part": "nav-item", "label": "transition", "token": "--helix-primitive-duration-base", "kind": "animation"},
@@ -118,7 +118,7 @@
         }
       },
       "targetSize": {
-        "nav-item": "smallest 200×34 px"
+        "nav-item": "smallest 200×37 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule",
