@@ -87,28 +87,32 @@ function NotificationsPage({ initialView = 'all', allRead = false }: { initialVi
         </Button>
       }
     >
-      <div style={{ alignSelf: 'flex-start' }}>
-        <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
-      </div>
-
-      {groups.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon={IconBellOff}
-            title={view === 'unread' ? 'No unread notifications' : 'No mentions yet'}
-            description={view === 'unread' ? 'You have read everything. New activity shows up here.' : 'When someone mentions you in a project, it shows up here.'}
-            action={<Button variant="secondary" onClick={() => setView('all')}>Show all notifications</Button>}
-          />
-        </Card>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
-          {groups.map(({ group, rows }) => (
-            <Card key={group} header={<h2 style={SECTION_TITLE}>{group}</h2>}>
-              <List label={`${group}'s notifications`} options={rows.map(toOption)} />
-            </Card>
-          ))}
+      {/* The filter sits 16px above what it filters (spacing.m); the day Cards are 24px apart (spacing.l),
+          owner 2026-12-25. */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
+        <div style={{ alignSelf: 'flex-start' }}>
+          <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
         </div>
-      )}
+
+        {groups.length === 0 ? (
+          <Card>
+            <EmptyState
+              icon={IconBellOff}
+              title={view === 'unread' ? 'No unread notifications' : 'No mentions yet'}
+              description={view === 'unread' ? 'You have read everything. New activity shows up here.' : 'When someone mentions you in a project, it shows up here.'}
+              action={<Button variant="secondary" onClick={() => setView('all')}>Show all notifications</Button>}
+            />
+          </Card>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
+            {groups.map(({ group, rows }) => (
+              <Card key={group} header={<h2 style={SECTION_TITLE}>{group}</h2>}>
+                <List label={`${group}'s notifications`} options={rows.map(toOption)} />
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
       <Toast />
     </PageFrame>
   );
