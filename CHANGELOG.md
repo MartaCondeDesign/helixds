@@ -20,13 +20,12 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-igqof1 (latest commit)
+- 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([#113](https://github.com/MartaCondeDesign/helixds/pull/113))
+  - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
+  - FileInput in Figma: page built (28 variants, audit passes), synced and stable
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
-- 2026-12-25 — Update CHANGELOG.md for #113 ([`f2104de`](https://github.com/MartaCondeDesign/helixds/commit/f2104de))
-- 2026-12-25 — FileInput in Figma: page built (28 variants, audit passes), synced and stable ([`1c0018c`](https://github.com/MartaCondeDesign/helixds/commit/1c0018c))
-- 2026-12-25 — FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer ([`5915570`](https://github.com/MartaCondeDesign/helixds/commit/5915570))
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
