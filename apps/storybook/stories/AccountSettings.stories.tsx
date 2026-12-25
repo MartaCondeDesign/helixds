@@ -3,12 +3,12 @@ import type * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
-  AppShell, SideNav, NavItem, TopBar, PageHeader, Avatar, Icon,
-  Tabs, FileInput, Input, Select, Switch, SegmentedControl, Modal, Toast, toast,
+  AppShell, SideNav, NavItem, PageHeader, Card, Avatar, Icon,
+  Tabs, FileInput, Input, Select, Switch, RadioGroup, Modal, Toast, toast,
   Button, IconButton,
 } from '@helixds/react';
 import {
-  IconBolt, IconBell, IconHelp, IconSearch, IconUser, IconLock, IconMail,
+  IconBolt, IconBell, IconHelp, IconUser, IconLock, IconMail,
   IconTrash, IconDots,
 } from '@tabler/icons-react';
 import { NAV_ITEMS } from './fixtures/dashboard.fixture';
@@ -49,12 +49,7 @@ const THEMES = [
 
 // Text styles come from semantic.textStyle.* (one family per role), never a raw size or weight.
 const SECTION_TITLE: React.CSSProperties = {
-  margin: 0,
-  fontFamily:    'var(--helix-textStyle-heading-l-bold-fontFamily)',
-  fontSize:      'var(--helix-textStyle-heading-l-bold-fontSize)',
-  fontWeight:    'var(--helix-textStyle-heading-l-bold-fontWeight)',
-  lineHeight:    'var(--helix-textStyle-heading-l-bold-lineHeight)',
-  letterSpacing: 'var(--helix-textStyle-heading-l-bold-letterSpacing)',
+  margin: 0, font: 'inherit',
   color: 'var(--helix-color-text-neutral)',
 };
 
@@ -66,33 +61,23 @@ const BODY_LIGHT: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral-light)',
 };
 
-const FIELD_LABEL: React.CSSProperties = {
-  fontFamily: 'var(--helix-textStyle-body-m-medium-fontFamily)',
-  fontSize:   'var(--helix-textStyle-body-m-medium-fontSize)',
-  fontWeight: 'var(--helix-textStyle-body-m-medium-fontWeight)',
-  lineHeight: 'var(--helix-textStyle-body-m-medium-lineHeight)',
-  color: 'var(--helix-color-text-neutral)',
-};
-
-const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-xl)' };
+const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' };
 const ROW_END: React.CSSProperties = { display: 'flex', justifyContent: 'flex-end', gap: 'var(--helix-spacing-xs)' };
 
-// Sections are not Cards (owner 2026-12-25, a Stripe-like settings page): the title sits on the page,
-// above its content. No divider between sections (owner 2026-12-25): the title and the space mark them.
+// Each section is a Card with its title inside, in the header (owner 2026-12-25); Cards stand 16px apart
+// (spacing.m, STACK). The h2 takes the Card header's own text style (heading.l.bold, 18px) by inheriting it.
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section
-      aria-label={title}
-      style={{
-        display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)',
-      }}
+    <Card
+      header={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-3xs)' }}>
+          <h2 style={SECTION_TITLE}>{title}</h2>
+          {description && <p style={BODY_LIGHT}>{description}</p>}
+        </div>
+      }
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-3xs)' }}>
-        <h2 style={SECTION_TITLE}>{title}</h2>
-        {description && <p style={BODY_LIGHT}>{description}</p>}
-      </div>
       {children}
-    </section>
+    </Card>
   );
 }
 
@@ -169,7 +154,9 @@ function ProfileSection() {
       </Section>
 
       <Section title="Personal details">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
+        {/* Full name and Email stacked in the first column, Role beside them (owner 2026-12-25). */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--helix-spacing-m)', alignItems: 'start' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
           <Input
             label="Full name"
             required
@@ -191,24 +178,16 @@ function ProfileSection() {
             invalid={Boolean(errors.email)}
             errorMessage={errors.email ?? ''}
           />
+          </div>
           <Select label="Role" fullWidth options={ROLES} value={form.role} onChange={v => set('role', v)} />
         </div>
       </Section>
 
       <Section title="Preferences">
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--helix-spacing-xl)', flexWrap: 'wrap' }}>
           <Select label="Language" options={LANGUAGES} value={form.language} onChange={v => set('language', v)} />
-          {/* SegmentedControl has no visible legend (its label is the aria-label): the visible one copies the
-              form label's text style, so it reads like Language next to it. aria-hidden: no double reading. */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-xs)' }}>
-            <span aria-hidden="true" style={FIELD_LABEL}>Theme</span>
-            <SegmentedControl
-              label="Theme"
-              options={THEMES}
-              value={form.theme}
-              onChange={v => set('theme', v)}
-            />
-          </div>
+          {/* One choice out of three, with its own visible legend: RadioGroup (owner 2026-12-25). */}
+          <RadioGroup label="Theme" options={THEMES} value={form.theme} onChange={v => set('theme', v)} />
         </div>
       </Section>
 
@@ -387,23 +366,22 @@ function AccountSettingsPage({ initialTab = 'profile' }: { initialTab?: string }
           {SETTINGS_NAV.map(item => <NavItem key={item.label} {...item} />)}
         </SideNav>
       }
-      topbar={
-        <TopBar
-          start={<Input label="Search" hideLabel icon={IconSearch} placeholder="Search settings…" />}
-          end={
+    >
+      {/* max-width is a manual value, never a token (owner 2026-12-20, ADR-002). */}
+      <div style={{ maxWidth: 1080, display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
+        {/* No TopBar (owner 2026-12-25): the page's own actions sit on the title's row. */}
+        <PageHeader
+          label="Account settings"
+          description="Your profile, how we reach you and how you sign in."
+          actions={
             <>
               <IconButton variant="ghost" size="m" icon={IconBell} label="Notifications" />
               <IconButton variant="ghost" size="m" icon={IconHelp} label="Help" />
             </>
           }
         />
-      }
-    >
-      {/* max-width is a manual value, never a token (owner 2026-12-20, ADR-002). */}
-      <div style={{ maxWidth: 880, display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
-        <PageHeader label="Account settings" description="Your profile, how we reach you and how you sign in." />
-        <Tabs label="Settings sections" options={TABS} value={tab} onChange={setTab}>
-          <div style={{ paddingTop: 'var(--helix-spacing-l)' }}>
+        <Tabs label="Settings sections" orientation="vertical" options={TABS} value={tab} onChange={setTab}>
+          <div>
             {tab === 'profile'       && <ProfileSection />}
             {tab === 'notifications' && <NotificationsSection />}
             {tab === 'security'      && <SecuritySection />}
@@ -424,7 +402,7 @@ const meta: Meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: 'Account settings screen built only from Helix components: Tabs for the three sections, FileInput with an Avatar preview, Input, Select, SegmentedControl, Switch, Modal and Toast, inside AppShell. Sections are titled blocks on the page, no Cards and no dividers.',
+        component: 'Account settings screen built only from Helix components: vertical Tabs for the three sections, one Card per section with its title inside, FileInput with an Avatar preview, Input, Select, RadioGroup, Switch, Modal and Toast, inside AppShell with no TopBar.',
       },
     },
   },
@@ -436,7 +414,7 @@ type Story = StoryObj;
 export const Profile: Story = {
   render: () => <AccountSettingsPage />,
   parameters: {
-    docs: { description: { story: 'Photo (FileInput with an Avatar preview), personal details and preferences (Select, SegmentedControl). Saving shows a Toast; an empty name focuses that field.' } },
+    docs: { description: { story: 'Photo (FileInput with an Avatar preview), personal details and preferences (Select, RadioGroup). Saving shows a Toast; an empty name focuses that field.' } },
   },
 };
 

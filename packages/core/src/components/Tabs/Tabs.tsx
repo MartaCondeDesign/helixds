@@ -5,7 +5,7 @@ import { Icon } from '../Icon';
 import { SPRING_SNAPPY } from '../../lib/motionPresets';
 import type { TabsProps } from './Tabs.types';
 
-export function Tabs({ label, options, value, defaultValue, onChange, children, className }: TabsProps) {
+export function Tabs({ label, options, value, defaultValue, onChange, children, orientation = 'horizontal', className }: TabsProps) {
   // One id per instance: it scopes the tab/panel ids and the indicator's layoutId, so two Tabs on the
   // same page never share Motion's FLIP animation.
   const uid = `helix-tabs-${React.useId()}`;
@@ -36,8 +36,11 @@ export function Tabs({ label, options, value, defaultValue, onChange, children, 
     const index = enabled.findIndex(o => o.value === optionValue);
 
     let nextIndex: number;
-    if (e.key === 'ArrowRight') nextIndex = (index + 1) % enabled.length;
-    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + enabled.length) % enabled.length;
+    // APG: a horizontal tablist moves with Left/Right, a vertical one with Up/Down.
+    const nextKey = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight';
+    const prevKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
+    if (e.key === nextKey) nextIndex = (index + 1) % enabled.length;
+    else if (e.key === prevKey) nextIndex = (index - 1 + enabled.length) % enabled.length;
     else if (e.key === 'Home') nextIndex = 0;
     else if (e.key === 'End') nextIndex = enabled.length - 1;
     else return;
@@ -51,8 +54,13 @@ export function Tabs({ label, options, value, defaultValue, onChange, children, 
   // MotionConfig scoped locally — Motion doesn't honor prefers-reduced-motion on its own (ADR-002 › Motion).
   return (
     <MotionConfig reducedMotion="user">
-      <div data-helix-part="tabs-root" className={cn(className)}>
-        <div data-helix-part="tabs-list" role="tablist" aria-label={label}>
+      <div data-helix-part="tabs-root" data-orientation={orientation} className={cn(className)}>
+        <div
+          data-helix-part="tabs-list"
+          role="tablist"
+          aria-label={label}
+          aria-orientation={orientation === 'vertical' ? 'vertical' : undefined}
+        >
           {options.map(opt => {
             const isSelected = opt.value === current;
             return (

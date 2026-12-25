@@ -37,6 +37,7 @@ const meta: Meta<typeof Tabs> = {
   parameters: createComponentDocsParameters(TabsDoc),
   // Figma's order: the props that are Figma variants first, then the rest (each group in code order)
   args: {
+    orientation: 'horizontal',
     options: PROJECT_OPTIONS,
     label: 'Project',
     value: undefined,
@@ -45,6 +46,7 @@ const meta: Meta<typeof Tabs> = {
     children: undefined,
   },
   argTypes: {
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     value: { control: false },
     children: { control: 'text', description: 'The panel slot: any content; leave it empty for only the tab row.' },
   },
@@ -78,6 +80,30 @@ export const WithIcons: Story = {
       { value: 'activity', label: 'Activity', icon: IconActivity },
       { value: 'settings', label: 'Settings', icon: IconSettings },
     ],
+  },
+};
+
+export const Vertical: Story = {
+  args: {
+    orientation: 'vertical',
+    options: [
+      { value: 'overview', label: 'Overview', icon: IconLayoutDashboard },
+      { value: 'activity', label: 'Activity', icon: IconActivity },
+      { value: 'settings', label: 'Settings', icon: IconSettings },
+    ],
+  },
+  parameters: {
+    docs: { description: { story: 'A column of tabs to the left of the panel, for a settings page. Arrow Up/Down move and select.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('tab', { name: 'Activity' })).toHaveFocus();
+    await expect(canvas.getByRole('tab', { name: 'Activity' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
   },
 };
 
