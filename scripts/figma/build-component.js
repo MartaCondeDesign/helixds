@@ -324,7 +324,7 @@ const built = await (async () => {
     let def = prop.default;
     // prop.when: wired only in the variants that match (Combobox's field text: placeholder when empty, value when selected)
     const inScope = c => !prop.when || Object.entries(prop.when).every(([k, v]) => c.variantProperties?.[k] === v);
-    if (prop.type === 'TEXT') def = prop.default ?? (findLayer(set.children.find(inScope) ?? set.children[0], prop.layer)?.characters ?? prop.name);
+    if (prop.type === 'TEXT') def = prop.default ?? (set.children.filter(inScope).map(v => findLayer(v, prop.layer)).find(n => n?.type === 'TEXT')?.characters ?? prop.name); // the first variant that has the layer (errorMessage lives in invalid ones only)
     if (prop.type === 'INSTANCE_SWAP') {
       const first = set.children.map(c => findLayer(c, prop.layer)).find(n => n?.type === 'INSTANCE');
       const main = first && await first.getMainComponentAsync();

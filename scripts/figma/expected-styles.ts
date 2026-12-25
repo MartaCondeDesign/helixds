@@ -111,9 +111,11 @@ export const SPECS: Record<string, Spec> = {
   },
   FileInput: {
     story: 'components-fileinput--default',
-    axes: { invalid: ['false', 'true'], disabled: ['false', 'true'], multiple: ['false', 'true'], fullWidth: ['false', 'true'] },
+    // value.=filled: the Chosen story's play picks report.pdf (code has no value prop: it follows the chosen files)
+    storyOf: v => (v['value.'] === 'filled' ? 'components-fileinput--chosen' : undefined),
+    axes: { 'value.': ['empty', 'filled'], invalid: ['false', 'true'], disabled: ['false', 'true'], fullWidth: ['false', 'true'] },
     states: ['default', 'hover', 'focus'],
-    args: v => ({ invalid: v.invalid === 'true', disabled: v.disabled === 'true', multiple: v.multiple === 'true', fullWidth: v.fullWidth === 'true' }),
+    args: v => ({ label: 'Attachment', invalid: v.invalid === 'true', disabled: v.disabled === 'true', fullWidth: v.fullWidth === 'true' }),
     parts: {
       '(root)': { part: 'file-input-root' },
       'file-input-label': { part: 'file-input-label', text: true },
@@ -124,8 +126,11 @@ export const SPECS: Record<string, Spec> = {
       'file-input-description': { part: 'file-input-description', text: true },
       'file-input-error': { part: 'file-input-error', text: true },
     },
-    target: 'file-input-field',
-    blueprintArgs: { label: 'Label', required: true, buttonLabel: 'Choose file', placeholder: 'No file chosen', description: 'Description', errorMessage: 'Error message' },
+    target: 'file-input-wrapper',
+    focusTarget: 'file-input-field',
+    propertyWhen: { placeholder: { 'value.': 'empty' }, value: { 'value.': 'filled' } },
+    layerFor: { placeholder: 'file-input-value', value: 'file-input-value', label: 'file-input-label-text' },
+    blueprintArgs: { required: true, description: 'Description', errorMessage: 'Error message' },
   },
   Textarea: {
     story: 'components-textarea--with-character-count',

@@ -463,6 +463,65 @@
       }
     },
     {
+      "name": "FileInput",
+      "inFigma": true,
+      "figmaNodeId": "944:428",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-25",
+      "compSetId": "944:428",
+      "syncedCommit": "5915570a450ea8069dc4cee73d556590f541ba66",
+      "notes": "Built 2026-12-25 by pnpm figma:build FileInput on its own page (\"FileInput\"): 28 variants (invalid, disabled, fullWidth, value. empty/filled, state default/hover/focus), a Button instance secondary s exposed (its children is buttonLabel), Propstar table 2x14 and doc card, in one use_figma call. Fixed after the build: value TEXT wired to value.=filled only and placeholder to value.=empty (the blueprint predated propertyWhen.value), errorMessage default 'Error message' (the builder took it from a variant without the layer; fixed in build-component.js).",
+      "audit": {
+        "pass": true,
+        "commit": "5915570a450ea8069dc4cee73d556590f541ba66",
+        "date": "2026-12-25",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        }
+      },
+      "auditCommunity": {
+        "pass": true,
+        "commit": "5915570a450ea8069dc4cee73d556590f541ba66",
+        "date": "2026-12-25",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "setId": "944:428",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        }
+      }
+    },
+    {
       "name": "Icon",
       "inFigma": true,
       "figmaNodeId": "35:2",

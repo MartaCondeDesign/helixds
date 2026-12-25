@@ -21,6 +21,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 ### Changed & fixed
 
 - 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
+  - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
+  - FileInput in Figma: page built (28 variants, audit passes), synced and stable
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`a8d0d56`](https://github.com/MartaCondeDesign/helixds/commit/a8d0d56))
 - 2026-12-25 — figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl) ([`8cb32e0`](https://github.com/MartaCondeDesign/helixds/commit/8cb32e0))
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
