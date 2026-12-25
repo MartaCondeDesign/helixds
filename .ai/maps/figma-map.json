@@ -2654,19 +2654,10 @@
       },
       "label": {
         "description": "Accessible name of the list (aria-label on the <ul>), when the heading above it doesn't already name it.",
-        "figma": [
-          {
-            "name": "label.",
-            "type": "BOOLEAN"
-          },
-          {
-            "name": "label",
-            "type": "TEXT"
-          }
-        ],
-        "codeOnly": false,
-        "rule": "optional-text",
-        "why": "shows the part (Figma-only helper) · its text"
+        "figma": null,
+        "codeOnly": true,
+        "rule": "exception",
+        "why": "the list's aria-label: never drawn; the visible text is each row's own label (list-item-label), like SegmentedControl (approved 2026-12-25)"
       },
       "className": {
         "description": "Additional className for the root <ul>.",
@@ -5759,28 +5750,28 @@
     },
     "List": {
       "Default": {
-        "figma": null,
+        "figma": "options=3",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "WithIcons": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "each ListItem with avatar.=false, icon.=true and its file icon, no labelEnd or actions"
       },
       "WithActions": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "each ListItem's actions instance swapped for a Button, Badge or nothing (labelEnd English): drawn in the child"
       },
       "LabelOnly": {
         "figma": null,
-        "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "layout": true,
+        "ok": true,
+        "why": "each ListItem with every optional part off"
       }
     },
     "Menu": {

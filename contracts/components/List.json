@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "List",
   "version": "0.1.0",
-  "status": "beta",
+  "status": "stable",
   "purpose": "Shows a vertical list of related items edge to edge, one row each (a member roster, a file list, a settings list), each row with a label and optional description, icon or avatar, end text and actions.",
   "import": "import { List } from '@helixds/react';",
   "archetype": "data-display",
