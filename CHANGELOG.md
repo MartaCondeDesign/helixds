@@ -20,7 +20,12 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([#114](https://github.com/MartaCondeDesign/helixds/pull/114))
+- 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([#110](https://github.com/MartaCondeDesign/helixds/pull/110))
+  - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
+  - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)
+  - Account Settings: no dividers between sections
+  - PageHeader title 24px (Heading / xl / Bold); Account Settings section titles 18px (Heading / l / Bold)
+- 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
   - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
   - Skill: error table names TABLE_OUTER_ROWS (states in rows)
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
