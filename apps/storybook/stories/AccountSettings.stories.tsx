@@ -3,23 +3,21 @@ import type * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
-  AppShell, SideNav, NavItem, PageHeader, Card, Avatar, Icon,
+  Card, Avatar,
   Tabs, FileInput, Input, Select, Switch, RadioGroup, Modal, Toast, toast,
-  Button, IconButton,
+  Button,
 } from '@helixds/react';
 import {
-  IconBolt, IconBell, IconHelp, IconUser, IconLock, IconMail,
-  IconTrash, IconDots,
+  IconBell, IconUser, IconLock, IconMail,
+  IconTrash,
 } from '@tabler/icons-react';
-import { NAV_ITEMS } from './fixtures/dashboard.fixture';
+import { PageFrame } from './_shared/page-frame';
 
 // ── Account settings: a real settings screen built only from Helix components ─────────────────────
 // Three sections behind Tabs (the Tabs contract: sections of one page, not routes). Profile and Security
 // are <form>s that follow .ai/maps/patterns/form-validation.md: a failed submit focuses the first invalid
 // field, the success is a Toast (the form stays on screen). Notification Switches take effect at once (the
 // Switch contract), so they have no save button. Deleting the account blocks the page: Modal.
-
-const SETTINGS_NAV = NAV_ITEMS.map(item => ({ ...item, current: item.label === 'Settings' }));
 
 const TABS = [
   { value: 'profile',       label: 'Profile',       icon: IconUser },
@@ -341,63 +339,20 @@ function AccountSettingsPage({ initialTab = 'profile' }: { initialTab?: string }
   const [tab, setTab] = useState(initialTab);
 
   return (
-    <AppShell
-      sidenav={
-        <SideNav
-          brand={
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-              <Icon icon={IconBolt} size={20} color="var(--helix-color-icon-primary)" />
-              <span style={{
-                fontSize:   'var(--helix-textStyle-body-m-semibold-fontSize)',
-                fontWeight: 'var(--helix-textStyle-body-m-semibold-fontWeight)',
-                color: 'var(--helix-color-text-neutral)',
-              }}>
-                Helix DS
-              </span>
-            </div>
-          }
-          footer={
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-              <Avatar label="Marta Conde" />
-              <span style={{
-                flex: 1, minWidth: 0,
-                fontSize:   'var(--helix-textStyle-body-s-medium-fontSize)',
-                fontWeight: 'var(--helix-textStyle-body-s-medium-fontWeight)',
-                color: 'var(--helix-color-text-neutral)',
-              }}>
-                Marta Conde
-              </span>
-              <IconButton variant="ghost" size="s" icon={IconDots} label="Account menu" />
-            </div>
-          }
-        >
-          {SETTINGS_NAV.map(item => <NavItem key={item.label} {...item} />)}
-        </SideNav>
-      }
+    <PageFrame
+      current="Settings"
+      label="Account settings"
+      description="Your profile, how we reach you and how you sign in."
     >
-      {/* max-width is a manual value, never a token (owner 2026-12-20, ADR-002). */}
-      <div style={{ maxWidth: 1080, display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
-        {/* No TopBar (owner 2026-12-25): the page's own actions sit on the title's row. */}
-        <PageHeader
-          label="Account settings"
-          description="Your profile, how we reach you and how you sign in."
-          actions={
-            <>
-              <IconButton variant="ghost" size="m" icon={IconBell} label="Notifications" />
-              <IconButton variant="ghost" size="m" icon={IconHelp} label="Help" />
-            </>
-          }
-        />
-        <Tabs label="Settings sections" orientation="vertical" options={TABS} value={tab} onChange={setTab}>
-          <div>
-            {tab === 'profile'       && <ProfileSection />}
-            {tab === 'notifications' && <NotificationsSection />}
-            {tab === 'security'      && <SecuritySection />}
-          </div>
-        </Tabs>
-      </div>
+      <Tabs label="Settings sections" orientation="vertical" options={TABS} value={tab} onChange={setTab}>
+        <div>
+          {tab === 'profile'       && <ProfileSection />}
+          {tab === 'notifications' && <NotificationsSection />}
+          {tab === 'security'      && <SecuritySection />}
+        </div>
+      </Tabs>
       <Toast />
-    </AppShell>
+    </PageFrame>
   );
 }
 

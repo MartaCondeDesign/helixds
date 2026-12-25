@@ -10,7 +10,7 @@ when: "Building or changing any page (Pages/ stories or a product screen): its t
 **Rule: every Helix page has the same structure and the same type scale. 14px is the base text size:
 labels, navigation, tabs and descriptions are 14px; only titles are bigger.** Decided by the owner on
 2026-12-25 while building Pages/Account Settings (`apps/storybook/stories/AccountSettings.stories.tsx`
-is the reference page).
+is the reference page; Pages/Projects and Pages/Notifications follow it). Page stories share the frame in `apps/storybook/stories/_shared/page-frame.tsx` (`PageFrame`, `EmptyState`).
 
 ## Structure, top to bottom
 
