@@ -3,7 +3,7 @@ import type * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import {
-  AppShell, SideNav, NavItem, TopBar, PageHeader, Card, Avatar, Icon,
+  AppShell, SideNav, NavItem, TopBar, PageHeader, Avatar, Icon,
   Tabs, FileInput, Input, Select, Switch, SegmentedControl, Modal, Toast, toast,
   Button, IconButton,
 } from '@helixds/react';
@@ -74,15 +74,30 @@ const FIELD_LABEL: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral)',
 };
 
-const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' };
+const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' };
 const ROW_END: React.CSSProperties = { display: 'flex', justifyContent: 'flex-end', gap: 'var(--helix-spacing-xs)' };
 
-function SectionTitle({ title, description }: { title: string; description?: string }) {
+// Sections are not Cards (owner 2026-12-25, a Stripe-like settings page): the title sits on the page,
+// above its content, and a thin line separates one section from the next.
+function Section({ title, description, first = false, children }: { title: string; description?: string; first?: boolean; children: React.ReactNode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-3xs)' }}>
-      <h2 style={SECTION_TITLE}>{title}</h2>
-      {description && <p style={BODY_LIGHT}>{description}</p>}
-    </div>
+    <section
+      aria-label={title}
+      style={{
+        display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)',
+        // The first section sits right under the tab row's own line: no second line.
+        ...(first ? {} : {
+          paddingTop: 'var(--helix-spacing-l)',
+          borderTop: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)',
+        }),
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-3xs)' }}>
+        <h2 style={SECTION_TITLE}>{title}</h2>
+        {description && <p style={BODY_LIGHT}>{description}</p>}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -139,7 +154,7 @@ function ProfileSection() {
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Profile" style={STACK}>
-      <Card header={<SectionTitle title="Photo" description="Shown next to your name across the workspace." />}>
+      <Section first title="Photo" description="Shown next to your name across the workspace.">
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
           <Avatar label={form.name || 'Your photo'} size="l" {...(photo ? { src: photo } : {})} />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -156,9 +171,9 @@ function ProfileSection() {
             />
           </div>
         </div>
-      </Card>
+      </Section>
 
-      <Card header={<SectionTitle title="Personal details" />}>
+      <Section title="Personal details">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
           <Input
             label="Full name"
@@ -183,9 +198,9 @@ function ProfileSection() {
           />
           <Select label="Role" fullWidth options={ROLES} value={form.role} onChange={v => set('role', v)} />
         </div>
-      </Card>
+      </Section>
 
-      <Card header={<SectionTitle title="Preferences" />}>
+      <Section title="Preferences">
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
           <Select label="Language" options={LANGUAGES} value={form.language} onChange={v => set('language', v)} />
           {/* SegmentedControl has no visible legend (its label is the aria-label): the visible one copies the
@@ -200,7 +215,7 @@ function ProfileSection() {
             />
           </div>
         </div>
-      </Card>
+      </Section>
 
       <div style={ROW_END}>
         <Button type="submit" variant="primary" isLoading={saving}>Save changes</Button>
@@ -235,13 +250,13 @@ function NotificationsSection() {
   return (
     <div style={STACK}>
       {NOTIFICATION_GROUPS.map(group => (
-        <Card key={group.title} header={<SectionTitle title={group.title} description={group.description} />}>
+        <Section key={group.title} first={group === NOTIFICATION_GROUPS[0]} title={group.title} description={group.description}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
             {group.items.map(item => (
               <Switch key={item.name} name={item.name} label={item.label} description={item.description} defaultChecked={item.on} />
             ))}
           </div>
-        </Card>
+        </Section>
       ))}
     </div>
   );
@@ -281,7 +296,7 @@ function SecuritySection() {
   return (
     <div style={STACK}>
       <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Change password">
-        <Card header={<SectionTitle title="Password" description="Use at least 8 characters. You stay signed in on this device." />}>
+        <Section first title="Password" description="Use at least 8 characters. You stay signed in on this device.">
           <div style={STACK}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
               <Input
@@ -311,14 +326,14 @@ function SecuritySection() {
               <Button type="submit" variant="primary" isLoading={saving}>Update password</Button>
             </div>
           </div>
-        </Card>
+        </Section>
       </form>
 
-      <Card header={<SectionTitle title="Delete account" description="Removes your profile and your access to every workspace. This can't be undone." />}>
+      <Section title="Delete account" description="Removes your profile and your access to every workspace. This can't be undone.">
         <div style={ROW_END}>
           <Button variant="danger" icon={IconTrash} onClick={() => setConfirmDelete(true)}>Delete account</Button>
         </div>
-      </Card>
+      </Section>
 
       <Modal
         label="Delete your account?"
@@ -414,7 +429,7 @@ const meta: Meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: 'Account settings screen built only from Helix components: Tabs for the three sections, FileInput with an Avatar preview, Input, Select, SegmentedControl, Switch, Modal and Toast, inside AppShell.',
+        component: 'Account settings screen built only from Helix components: Tabs for the three sections, FileInput with an Avatar preview, Input, Select, SegmentedControl, Switch, Modal and Toast, inside AppShell. Sections are titled blocks on the page, separated by a line (no Cards).',
       },
     },
   },
