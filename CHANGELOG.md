@@ -20,8 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable (latest commit)
-- 2026-12-25 — List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected ([`2904f80`](https://github.com/MartaCondeDesign/helixds/commit/2904f80))
+- 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([#112](https://github.com/MartaCondeDesign/helixds/pull/112))
+  - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
+  - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
