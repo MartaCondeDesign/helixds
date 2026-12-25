@@ -20,11 +20,14 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
-  - Storybook 10 with manifests and addon-mcp
+- 2026-12-25 — FileInput stories: imports de Storybook 10 (latest commit)
+- 2026-12-25 — Update CHANGELOG.md for #104 ([`aa1a7d1`](https://github.com/MartaCondeDesign/helixds/commit/aa1a7d1))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp ([`9cdef01`](https://github.com/MartaCondeDesign/helixds/commit/9cdef01))
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
+- 2026-12-25 — Update CHANGELOG.md for #104 ([`baaf1ba`](https://github.com/MartaCondeDesign/helixds/commit/baaf1ba))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp ([`d3f3221`](https://github.com/MartaCondeDesign/helixds/commit/d3f3221))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
@@ -35,11 +38,17 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
+- 2026-12-25 — Update CHANGELOG.md for #104 ([`76f1466`](https://github.com/MartaCondeDesign/helixds/commit/76f1466))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp ([`8aca263`](https://github.com/MartaCondeDesign/helixds/commit/8aca263))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
+- 2026-12-25 — Update CHANGELOG.md for #104 ([`2bf98cf`](https://github.com/MartaCondeDesign/helixds/commit/2bf98cf))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp ([`9203fcc`](https://github.com/MartaCondeDesign/helixds/commit/9203fcc))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
+- 2026-12-22 — Update CHANGELOG.md for #104 ([`e67fd0f`](https://github.com/MartaCondeDesign/helixds/commit/e67fd0f))
+- 2026-12-22 — Storybook 10 with manifests and addon-mcp ([`aa3f9fa`](https://github.com/MartaCondeDesign/helixds/commit/aa3f9fa))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
