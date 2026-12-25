@@ -28,7 +28,6 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup
   - Regenerate figma-map for Tabs orientation
 - 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))
-- 2026-12-25 — Storybook: página Use with AI (#103) ([#103](https://github.com/MartaCondeDesign/helixds/pull/103))
   - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
   - Use with AI: spacing.xl junto al botón de copiar
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
