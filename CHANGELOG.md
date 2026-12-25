@@ -99,16 +99,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-k71a7o (latest commit)
+- 2026-12-25 — axe MCP Server: prueba en Helix (#101) ([#101](https://github.com/MartaCondeDesign/helixds/pull/101))
+  - axe MCP Server: prueba en Helix, informe y script de escaneo
+  - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
+  - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
-- 2026-12-22 — Update CHANGELOG.md for #101 ([`cac79f2`](https://github.com/MartaCondeDesign/helixds/commit/cac79f2))
-- 2026-12-22 — Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled ([`0f04aaa`](https://github.com/MartaCondeDesign/helixds/commit/0f04aaa))
-- 2026-12-22 — Update CHANGELOG.md for #101 ([`dd11a1c`](https://github.com/MartaCondeDesign/helixds/commit/dd11a1c))
-- 2026-12-22 — axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación ([`cfdd273`](https://github.com/MartaCondeDesign/helixds/commit/cfdd273))
-- 2026-12-22 — Update CHANGELOG.md for #101 ([`bc2b243`](https://github.com/MartaCondeDesign/helixds/commit/bc2b243))
-- 2026-12-22 — axe MCP Server: prueba en Helix, informe y script de escaneo ([`f3825bb`](https://github.com/MartaCondeDesign/helixds/commit/f3825bb))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
