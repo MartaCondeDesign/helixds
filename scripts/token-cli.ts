@@ -9,7 +9,7 @@
  * one-token addition into a 2000-line diff). This only touches the lines it needs to.
  *
  * Run: pnpm token:add <dot.path.to.key> <css-value | {alias}> [--type color|dimension|fontWeight|shadow|number|duration|fontFamily] [--description "text"]
- * Example: pnpm token:add semantic.color.text.neutral-lightest "{primitive.color.gray.500}" --type color
+ * Example: pnpm token:add semantic.color.text.neutral.lightest "{primitive.color.gray.500}" --type color
  *
  * Does NOT push to Figma or update Storybook — those are separate manual/agent steps. After this
  * succeeds: sync Figma following .ai/skills/tokens-to-figma.md → "Entry C — single token addition",
@@ -27,7 +27,7 @@ const [dotPath, value] = args;
 
 if (!dotPath || value === undefined) {
   console.error('Usage: pnpm token:add <dot.path.to.key> <value> [--type color] [--description "text"]');
-  console.error('Example: pnpm token:add semantic.color.text.neutral-lightest "{primitive.color.gray.500}" --type color');
+  console.error('Example: pnpm token:add semantic.color.text.neutral.lightest "{primitive.color.gray.500}" --type color');
   process.exit(1);
 }
 

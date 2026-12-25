@@ -107,8 +107,8 @@ own in `tokens.json`. The grammar of a color key under its surface is `{role}[.i
 (`contracts/token-naming.schema.json`, worked examples in `packages/tokens/CLAUDE.md` › Semantic naming vocabulary).
 
 - **A base value with tones beside it is its group's `$root` token** (DTCG 2025.10): `color.border.neutral` holds
-  `$root` (the base), `light` and `dark`. Its name stays `color.border.neutral`; an alias to it is
-  `{semantic.color.border.neutral.$root}`.
+  `$root` (the base), `light` and `dark`. Its name stays `color.border.neutral`; an alias to it names the group,
+  `{semantic.color.border.neutral}` (the DTCG schema allows no `$` in a reference).
 - **CSS vars don't change**: they join the levels with dashes and leave `$root` out, so `color.border.neutral.light` is
   `--helix-color-border-neutral-light` and `color.border.neutral` is `--helix-color-border-neutral`, as before.
 - **Figma names don't change**: variables keep `/` and `-` (`color/border/neutral-light`) and the builder reads both

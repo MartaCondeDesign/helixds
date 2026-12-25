@@ -412,13 +412,13 @@ rule targets; it only applies where the varying part IS the size scale itself.
 
 **A dot joins every level of a token's name; a dash never does** (owner 2026-12-25). `color.border.neutral.light`,
 `color.fill.primary.interactive.hover`, `spacing.component.xs`, `textStyle.body.m.regular`, `color.chart.series.1.light`,
-`shadow.xl.up` — never `color.border.neutral-light`. Each level is its own group in `tokens.json`. The CSS var doesn't
+`shadow.xl.up` — never `color.border.neutral.light`. Each level is its own group in `tokens.json`. The CSS var doesn't
 change, since it joins the levels with dashes anyway: `--helix-color-border-neutral-light`. Figma names its variables
 and Text Styles with `/` and `-` (`color/border/neutral-light`, `body-m-regular`); the Figma builder reads both forms
 as the same name.
 - **A base value that has tones beside it is its group's `$root` token** (DTCG 2025.10): `color.border.neutral` is
   `"neutral": { "$root": { … }, "light": { … }, "dark": { … } }`. It is still called `color.border.neutral` and its var is
-  `--helix-color-border-neutral`; an alias to it is written `{semantic.color.border.neutral.$root}`. A dark value for it
+  `--helix-color-border-neutral`; an alias to it names the group, `{semantic.color.border.neutral}` (the DTCG schema allows no `$` in a reference). A dark value for it
   in `tokens.dark.json` goes in the same `$root` slot: a plain token there would replace the whole group in dark mode.
 - `pnpm verify:tokens` fails a key with a dash in the layers this rule covers (`checkNoDash`, scripts/token-naming-lib.ts).
 
@@ -444,7 +444,7 @@ for the worked-through reasoning.
     than base, added alongside it) → `border.neutral.light`; `border.strong` (darker than base) →
     `border.neutral.dark`.
   - Example: `text.default` (the base — the only body-text color before `secondary`/`tertiary` were
-    split out) → `text.neutral`, **not** `text.neutral-dark`, even though it's visually the darkest
+    split out) → `text.neutral`, **not** `text.neutral.dark`, even though it's visually the darkest
     tone in the group. `text.secondary` (lighter than base) → `text.neutral.light`; `text.tertiary`
     (lighter still) → `text.neutral.lightest`.
   - Same logic outside gray scales: `fill.surface` (base) stays plain; `fill.surface.dark` (a darker
@@ -476,9 +476,9 @@ for the worked-through reasoning.
   - **`modifier`** — `light`/`dark`/`lightest`/`darkest`, per the base-tone rule above. Sits after
     `interactive`, before `state`.
   - **`state`** — `default`/`hover`/`press`/`disabled`, present ONLY when `interactive` is present.
-  - Examples: `fill.primary` → `fill.primary.interactive.default`; `fill.primary-hover` →
+  - Examples: `fill.primary` → `fill.primary.interactive.default`; `fill.primary.hover` →
     `fill.primary.interactive.hover`; `fill.primary.light` (a lighter tint, also has its own hover)
-    → `fill.primary.interactive.light.default`; `fill.primary-light-hover` →
+    → `fill.primary.interactive.light.default`; `fill.primary.light.hover` →
     `fill.primary.interactive.light.hover`. But `fill.success.light` (a badge background — no hover
     sibling of its own) stays plain, no `interactive` layer.
   - When adding a new token, ask: does this exact value have (or will it have) a `.hover`/`.press`

@@ -174,6 +174,8 @@ function getNode(dottedPath: string): any {
     node = node?.[key];
     if (node === undefined) throw new Error(`Path not found in tokens.json: ${dottedPath}`);
   }
+  // A reference to a group means its $root token (DTCG 2025.10: color.border.neutral → its base value).
+  if (node && typeof node === 'object' && !('$value' in node) && node.$root) node = node.$root;
   if (typeof node === 'string') return { $value: node };
   if (node === undefined) throw new Error(`Path not found in tokens.json: ${dottedPath}`);
   return node;

@@ -144,7 +144,7 @@ for anyone browsing it by hand. This applies to every t-shirt-scaled category: `
 this writing — keep it that way on every future addition.
 
 **In `Theme`, every grammar segment joins with `/`, not `-`.** A semantic color token's key in
-`tokens.json` is a flat hyphenated string — `fill.primary-interactive-light-hover` — per the
+`tokens.json` is a flat hyphenated string — `fill.primary.interactive.light.hover` — per the
 `{role}[-interactive][-modifier][-state]` grammar in `packages/tokens/CLAUDE.md`. In Figma, translate each
 of those segments into its own `/`-delimited path level instead, so Figma groups them as nested folders in
 the variable picker: `fill/primary/interactive/light/hover`, not `fill/primary-interactive-light-hover`.

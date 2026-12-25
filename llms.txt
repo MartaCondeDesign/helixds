@@ -75,10 +75,10 @@ contracts/manifest.json on every commit.
 
 ## Tokens (semantic layer — use these in app code)
 
-- color.text.*    — neutral, neutral-light, neutral-lightest, disabled, inverse, primary, link, danger, success, warning, info
+- color.text.*    — neutral, neutral.light, neutral.lightest, disabled, inverse, primary, link, danger, success, warning, info
 - color.icon.*    — same roles as text; status icons use icon-*, never text-* (they differ in dark mode)
-- color.fill.*    — page, surface, overlay, disabled, {primary|secondary|danger|success|warning|info}-interactive-*, *-light tints
-- color.border.*  — neutral(-light|-dark), focus, danger, success, warning, info (+ -light)
+- color.fill.*    — page, surface, overlay, disabled, {primary|secondary|danger|success|warning|info}.interactive.*, *.light tints
+- color.border.*  — neutral(.light|.dark), focus, danger, success, warning, info (+ .light)
 - spacing.*       — 3xs 2xs xs s m l xl (2 4 8 12 16 24 32 px)
 - radius.*        — none xs s m l xl 2xl 3xl full
 - shadow.*        — xs s m l xl focus (only on floating surfaces — ADR-002 › Elevation; Helix is flat)
@@ -127,7 +127,7 @@ Every color has a light and a dark value; all text/icon pairs are checked for WC
 When a shell is available, prefer the read-only Helix CLI for focused discovery over loading many
 source files: `pnpm helix search "<need>" --json`, `pnpm helix component <Name> --json`,
 `pnpm helix token <semantic.path> --json`, or `pnpm helix pattern <name> --json`. Run multiple
-lookups as `pnpm helix batch --command "component Button" --command "token color.fill.primary-interactive-default" --json`.
+lookups as `pnpm helix batch --command "component Button" --command "token color.fill.primary.interactive.default" --json`.
 The CLI derives results from the same contracts, tokens, and maps; it is not a second source of truth.
 
 - CLAUDE.md (root + per package) — rules for agents working ON Helix

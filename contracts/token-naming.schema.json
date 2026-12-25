@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helixds/schemas/token-naming.schema.json",
   "title": "Helix Semantic Token Naming Grammar",
-  "description": "Formalizes the key grammar for semantic.color.{fill,text,icon,border}.* keys documented in packages/tokens/CLAUDE.md's \"Semantic naming vocabulary\" (decided 2026-08-21): {role}[.interactive][.modifier][.state]. A key here is the token's path below its surface, every level joined by a dot and never by a dash (owner 2026-12-25: color.border.neutral.light, not color.border.neutral-light); a role whose base value also has tones beside it keeps that base as the group's DTCG 2025.10 `$root` token, named by the role alone (color.border.neutral). The CSS var is the same either way: --helix-color-border-neutral-light. This is the STRUCTURAL/vocabulary half of token-name validation only — it checks that a key is built from the right words in the right order. It deliberately does NOT (and cannot) check the one rule that matters most in practice: whether a `-light`/`-dark` modifier is correct RELATIVE to a token's siblings in the same role group (e.g. is this really the lightest of three tones?) — that's a comparison across resolved values, which a per-key schema has no way to see. scripts/verify-token-naming.ts still owns that check; this schema and that script are complementary, not redundant — see packages/tokens/CLAUDE.md for the prose version of these same rules and scripts/token-naming-lib.ts for the banned-segment list this schema's `not` block mirrors.",
+  "description": "Formalizes the key grammar for semantic.color.{fill,text,icon,border}.* keys documented in packages/tokens/CLAUDE.md's \"Semantic naming vocabulary\" (decided 2026-08-21): {role}[.interactive][.modifier][.state]. A key here is the token's path below its surface, every level joined by a dot and never by a dash (owner 2026-12-25: color.border.neutral.light, not color.border.neutral.light); a role whose base value also has tones beside it keeps that base as the group's DTCG 2025.10 `$root` token, named by the role alone (color.border.neutral). The CSS var is the same either way: --helix-color-border-neutral-light. This is the STRUCTURAL/vocabulary half of token-name validation only — it checks that a key is built from the right words in the right order. It deliberately does NOT (and cannot) check the one rule that matters most in practice: whether a `-light`/`-dark` modifier is correct RELATIVE to a token's siblings in the same role group (e.g. is this really the lightest of three tones?) — that's a comparison across resolved values, which a per-key schema has no way to see. scripts/verify-token-naming.ts still owns that check; this schema and that script are complementary, not redundant — see packages/tokens/CLAUDE.md for the prose version of these same rules and scripts/token-naming-lib.ts for the banned-segment list this schema's `not` block mirrors.",
 
   "$defs": {
     "role": {
@@ -88,7 +88,7 @@
   ],
   "counterExamples": {
     "$comment": "Real violations this schema rejects — mirrors scripts/token-naming-lib.ts's own worked examples.",
-    "border.neutral-light": "a dash joins two levels — use a dot: border.neutral.light",
+    "border.neutral.light": "a dash joins two levels — use a dot: border.neutral.light",
     "fill.primary.rest": "banned segment 'rest' — use 'default'",
     "fill.primary.active": "banned segment 'active' — use 'press'",
     "border.neutral.subtle": "banned segment 'subtle' — use a '.light' modifier",

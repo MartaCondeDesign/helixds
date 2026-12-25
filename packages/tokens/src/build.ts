@@ -4,7 +4,7 @@
  *
  * Layer naming → CSS var:
  *   primitive.color.blue.600    → --helix-primitive-color-blue-600
- *   semantic.color.fill.primary-interactive-default → --helix-color-fill-primary-interactive-default
+ *   semantic.color.fill.primary.interactive.default → --helix-color-fill-primary-interactive-default
  *   component.button.fill.primary-default → --helix-button-fill-primary-default
  *
  * Run: pnpm --filter @helixds/tokens build
@@ -51,8 +51,8 @@ type CSSVar = {
 // Same naming rule flatten() uses, applied to a DTCG reference path.
 function refToCssVar(value: unknown): string | undefined {
   if (typeof value !== 'string' || !/^\{[^}]+\}$/.test(value)) return undefined;
-  // A group's base value is its `$root` token (DTCG 2025.10): {semantic.color.border.neutral.$root} is
-  // --helix-color-border-neutral, the same var a plain token at that path would get.
+  // A group's base value is its `$root` token (DTCG 2025.10). An alias names the group ({semantic.color.border.neutral}),
+  // which is --helix-color-border-neutral; a `$root` segment, if one is written, is left out of the var too.
   const [layer, ...rest] = value.slice(1, -1).split('.').filter(part => part !== ROOT);
   return '--helix-' + (layer === 'primitive' ? ['primitive', ...rest] : rest).join('-');
 }
@@ -113,7 +113,7 @@ function flatten(obj: Tree, root: Tree, prefix: string[], layer: CSSVar['layer']
       const key = rawKey === ROOT ? [] : [rawKey];
 
       if (isComposite(token)) {
-        // One CSS var per sub-property — e.g. semantic.textStyle.body-s-medium.fontSize →
+        // One CSS var per sub-property — e.g. semantic.textStyle.body.s.medium.fontSize →
         // --helix-textStyle-body-s-medium-fontSize. A sub-value is an alias or a literal of its own type.
         return Object.entries(token.$value).map(([subKey, subVal]) => {
           const name = '--helix-' + [...basePrefix, ...key, subKey].join('-').replace(/\./g, '-');

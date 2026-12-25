@@ -23,16 +23,21 @@ const rgb = (v: string) => { const h = v.match(/^#([0-9a-f]{6})/i)?.[1]; return 
 const px = (v: string) => (/rem$/.test(v) ? parseFloat(v) * 16 : parseFloat(v));
 
 // the file's variables as tokens-to-figma creates them: Theme colors, Semantic and Primitives numbers
+// A group's tokens by their levels joined with dashes, as the Figma file names them (spacing component-xs, text style
+// body-m-regular); a $root token (DTCG 2025.10) takes its group's name.
+const flatKeys = (node: Record<string, any> = {}, at: string[] = []): string[] => Object.entries(node).flatMap(([k, v]) =>
+  (k.startsWith('$') && k !== '$root') || !v || typeof v !== 'object' ? []
+    : '$value' in v ? [[...at, ...(k === '$root' ? [] : [k])].join('-')] : flatKeys(v, k === '$root' ? at : [...at, k]));
 function fileVariables() {
   const out: { name: string; collection: string; value: unknown; dark?: unknown }[] = [];
   for (const k of light.keys()) if (k.startsWith('--helix-color-')) out.push({ name: k.slice('--helix-color-'.length).replace(/-/g, '/'), collection: 'Theme', value: rgb(valueOf(k)), dark: rgb(valueOf(k, true)) });
-  for (const group of ['spacing', 'size', 'radius', 'borderWidth']) for (const k of Object.keys(tokens.semantic[group] ?? {})) out.push({ name: `${group}/${k.replace(/-/g, '/')}`, collection: 'Semantic', value: 4 });
-  for (const group of ['spacing', 'size', 'radius']) for (const k of Object.keys(tokens.primitive[group] ?? {})) out.push({ name: `${group}/${k}`, collection: 'Primitives', value: 4 });
+  for (const group of ['spacing', 'size', 'radius', 'borderWidth']) for (const k of flatKeys(tokens.semantic[group])) out.push({ name: `${group}/${k.replace(/-/g, '/')}`, collection: 'Semantic', value: 4 });
+  for (const group of ['spacing', 'size', 'radius']) for (const k of flatKeys(tokens.primitive[group])) out.push({ name: `${group}/${k}`, collection: 'Primitives', value: 4 });
   return out;
 }
-const textStyles = Object.keys(tokens.semantic.textStyle).map(k => {
+const textStyles = flatKeys(tokens.semantic.textStyle).map(k => {
   const p = k.split('-'), cap = (s: string) => s[0]!.toUpperCase() + s.slice(1), v = (x: string) => valueOf(`--helix-textStyle-${k}-${x}`);
-  return { name: [cap(p[0]!), ...p.slice(1, -1), cap(p.at(-1)!)].join(' / '), fontSize: px(v('fontSize')), lineHeight: /px|rem/.test(v('lineHeight')) ? px(v('lineHeight')) : Number(v('lineHeight')) * px(v('fontSize')), fontWeight: Number(v('fontWeight')) };
+  return { name: ['textStyle', ...p].join('/'), style: cap(p.at(-1)!), fontSize: px(v('fontSize')), lineHeight: /px|rem/.test(v('lineHeight')) ? px(v('lineHeight')) : Number(v('lineHeight')) * px(v('fontSize')), fontWeight: Number(v('fontWeight')) };
 });
 // the other Helix components in the file, with the properties figma-map.json gives them
 const map = JSON.parse(fs.readFileSync(path.join(root, '.ai/maps/figma-map.json'), 'utf8')).components as Record<string, Record<string, { figma: { name: string; type: string; values?: string[] }[] | null }>>;

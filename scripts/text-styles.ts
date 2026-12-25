@@ -36,7 +36,7 @@ export interface TextStyleDef {
   /** The token's path below semantic.textStyle, levels joined by dots: 'body.s.medium'. */
   path: string;
   group: TextStyleGroup;
-  /** Human-readable name mirroring the Figma Text Style, e.g. 'Body / s / Medium'. */
+  /** Human-readable name, from the token's $description: 'Body / s / Medium'. In Figma the style is named after the token's path: textStyle/body/s/medium. */
   name: string;
   weight: 'regular' | 'medium' | 'semibold' | 'bold';
   /** primitive.fontSize.* key this style binds to (also the paired semantic.lineHeight.* key). */

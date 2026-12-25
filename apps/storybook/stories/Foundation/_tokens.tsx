@@ -66,7 +66,9 @@ export function resolvedCss(token: TokenLeaf): { alias?: string; css: string } {
   let alias: string | undefined;
   for (let hops = 0; current && isAlias(current.$value) && hops < 10; hops++) {
     alias ??= current.$value.slice(1, -1);
-    const target = nodeAt(current.$value.slice(1, -1));
+    const named = nodeAt(current.$value.slice(1, -1));
+    // A reference to a group means its $root token (DTCG 2025.10).
+    const target = !isLeaf(named) && named && typeof named === 'object' ? (named as Group)['$root'] : named;
     current = isLeaf(target) ? target : undefined;
   }
   if (!current) return { alias, css: '—' };

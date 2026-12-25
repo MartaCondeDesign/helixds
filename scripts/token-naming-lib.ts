@@ -18,7 +18,7 @@ export function hasSegment(key: string, word: string): boolean {
 }
 
 /** A dot joins every level of a token's name (owner 2026-12-25): color.border.neutral.light, never
- *  color.border.neutral-light. The CSS var is the same either way (--helix-color-border-neutral-light). */
+ *  color.border.neutral.light. The CSS var is the same either way (--helix-color-border-neutral-light). */
 export function checkNoDash(key: string): string[] {
   return key.includes('-') ? [`Key '${key}' joins levels with a dash: use a dot, a level of its own (${key.split('-').join('.')}).`] : [];
 }
@@ -53,8 +53,8 @@ export function checkOpacityStep(key: string, value: unknown): string[] {
 //
 // The one naming rule that was previously undocumented-as-code: packages/tokens/CLAUDE.md says
 // a `-light`/`-dark`/`-lightest`/`-darkest` modifier must be correct RELATIVE to its role's base
-// tone and its own siblings (e.g. is `text.neutral-lightest` actually lighter than
-// `text.neutral-light`, which must itself be lighter than the base `text.neutral`?). Neither
+// tone and its own siblings (e.g. is `text.neutral.lightest` actually lighter than
+// `text.neutral.light`, which must itself be lighter than the base `text.neutral`?). Neither
 // contracts/token-naming.schema.json nor checkKeyNaming can check this — a schema/single-key check
 // has no way to compare RESOLVED values across sibling tokens. This does that comparison for real:
 // resolves each key's alias chain down to a literal hex, computes HSL lightness, and checks the

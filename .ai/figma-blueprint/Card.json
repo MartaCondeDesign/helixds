@@ -30,7 +30,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "heading-l-bold",
+          "textStyle": "textStyle/heading/l/bold",
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -50,7 +50,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-m-regular",
+          "textStyle": "textStyle/body/m/regular",
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -70,7 +70,7 @@
         "paddingTop": {
           "value": 24,
           "token": "component.card.padding",
-          "figma": "semantic.spacing.component-xl"
+          "figma": "semantic.spacing.component.xl"
         },
         "cornerRadius": {
           "value": 8,
@@ -112,7 +112,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "heading-l-bold",
+          "textStyle": "textStyle/heading/l/bold",
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -132,7 +132,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-m-regular",
+          "textStyle": "textStyle/body/m/regular",
           "vars": {
             "text": "semantic.color.text.neutral"
           }

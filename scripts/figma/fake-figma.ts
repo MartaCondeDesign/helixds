@@ -22,7 +22,7 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
   const combined = new WeakSet<object>();
   const collections = [...new Set(opts.variables.map(v => v.collection))].map(name => ({ id: `C:${name}`, name, modes: name === 'Theme' ? [{ name: 'light', modeId: 'light' }, { name: 'dark', modeId: 'dark' }] : [{ name: 'value', modeId: 'value' }] }));
   const variables = opts.variables.map((v, i) => ({ id: `VariableID:${i}`, name: v.name, variableCollectionId: `C:${v.collection}`, resolvedType: typeof v.value === 'number' ? 'FLOAT' : 'COLOR', resolveForConsumer: (n: Any) => { let dark = false; for (let p = n; p; p = p.parent) if (p._mode) { dark = p._mode === 'dark'; break; } return { value: dark ? v.dark ?? v.value : v.value }; } }));
-  const styles: Any[] = opts.textStyles.map(x => (typeof x === 'string' ? { name: x } : x) as Any).map((x, i) => ({ ...x, id: `S:${i}`, fontName: { family: 'Inter', style: x.name.split(' / ').at(-1)!.replace('Semibold', 'Semi Bold') } }));
+  const styles: Any[] = opts.textStyles.map(x => (typeof x === 'string' ? { name: x } : x) as Any).map((x, i) => ({ ...x, id: `S:${i}`, fontName: { family: 'Inter', style: String(x.style ?? x.name.split(/\s*\/\s*/).at(-1)).replace(/^semibold$/i, 'Semi Bold').replace(/^./, (c: string) => c.toUpperCase()) } }));
 
   class N {
     id = `${nextId++}:1`; name = ''; children: N[] = []; parent: N | null = null; x = 0; y = 0; width = 100; height = 100;
