@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
+- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
+  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
   - List stories: imports de Storybook 10
