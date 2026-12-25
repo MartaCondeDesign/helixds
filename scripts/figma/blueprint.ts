@@ -34,6 +34,7 @@ export type BpNode = {
   text?: string;
   icon?: { name: string | null; size: number; svg?: string }; // svg: a drawing that isn't a Tabler icon (Spinner), drawn from its paths
   of?: { component: string; props: Record<string, string | number | boolean> }; // kind instance: which component, with which code props (an icon prop: its name)
+  flags?: ('checked' | 'selected' | 'disabled')[]; // its ARIA state in code: a list's rows become item instances with that variant (pnpm figma:build)
   layout?: { mode: 'HORIZONTAL' | 'VERTICAL'; primary: string; counter: string; wrap: boolean };
   sizing: { h: 'HUG' | 'FILL' | 'FIXED'; v: 'HUG' | 'FILL' | 'FIXED' };
   size: { w: number; h: number };
@@ -129,6 +130,9 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       // its gaps to all four sides: Figma anchors it to the nearer side (a chevron at the end stays at the end when the field is wider)
       if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y), right: Math.round(pr!.right - r.right), bottom: Math.round(pr!.bottom - r.bottom) };
       if (kind === 'frame') out.layout = { mode: modeOf(el, cs), primary: ALIGN[cs.justifyContent] ?? 'MIN', counter: ALIGN[cs.alignItems] ?? 'MIN', wrap: cs.flexWrap === 'wrap', stretch: /normal|stretch/.test(cs.alignItems) };
+      // a row's state as code marks it (aria-checked, aria-selected, disabled): which variant of the item it is
+      const flags = (['checked', 'selected', 'disabled'] as const).filter(f => el.getAttribute(`aria-${f}`) === 'true' || (f !== 'selected' && (el as HTMLInputElement)[f] === true));
+      if (flags.length) out.flags = flags;
       if (kind === 'text') out.textAlign = cs.textAlign === 'center' ? 'CENTER' : /right|end/.test(cs.textAlign) ? 'RIGHT' : 'LEFT';
       return out;
     };
@@ -296,6 +300,15 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
         if (!v) warnings.push(`${key} › ${s.layer} ${k} = ${px[k]}px comes from no --helix-* token`);
       }
     }
+    // a border on some sides only (List's rows: bottom): each side's weight, 0 where there is none
+    const sides = Object.fromEntries(await Promise.all((['Top', 'Right', 'Bottom', 'Left'] as const).map(async k => [k, parseFloat(await cs(`border-${k.toLowerCase()}-width`)) || 0])));
+    if (new Set(Object.values(sides)).size > 1) {
+      delete bind.strokeWeight;
+      for (const [k, w] of Object.entries(sides)) {
+        const v = w ? await declaredVar(page, cdp, `border-${k.toLowerCase()}-width`) : null, chain = v ? tokenChain(v) : [];
+        bind[`stroke${k}Weight`] = { value: w, token: chain[0] ?? null, figma: figmaTarget(chain, 'variable') };
+      }
+    }
     if (s.rowWidth) { sizing.h = 'FIXED'; bind.width = { value: s.rowWidth, token: null, figma: null }; }
   }
   if (s.kind === 'icon') for (const p of ['width', 'height'] as const) { // the token that sizes the icon's slot
@@ -329,7 +342,8 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
   };
   if (s.kind === 'frame' && !s.layer.endsWith('-text')) {
     const f = await colorVar('background-color', false); if (f) vars.fill = f;
-    const b = await colorVar('border-top-color', false); if (b) vars.stroke = b;
+    const side = (['top', 'bottom', 'left', 'right'] as const).find(k => bind[`stroke${k[0]!.toUpperCase()}${k.slice(1)}Weight`]?.value) ?? 'top';
+    const b = await colorVar(`border-${side}-color`, false); if (b) vars.stroke = b;
   }
   if (s.kind === 'text' || s.kind === 'icon') { const t = await colorVar('color', true); if (t) vars.text = t; }
   await mark(page, s.id);
@@ -365,7 +379,8 @@ async function paints(page: Page, tree: Skel): Promise<Record<string, Paint>> {
       if (!el) continue;
       const cs = getComputedStyle(el), p: Record<string, string | number> = {};
       if (n.kind === 'frame' || (n.kind === 'icon' && !(el instanceof SVGElement) && !n.textChild)) {
-        if (!n.textChild) { p.fill = cs.backgroundColor; if (parseFloat(cs.borderTopWidth) > 0) p.stroke = cs.borderTopColor; }
+        // a one-side border (List's rows: bottom only) is still the stroke, in that side's color
+        if (!n.textChild) { p.fill = cs.backgroundColor; const side = (['Top', 'Bottom', 'Left', 'Right'] as const).find(k => parseFloat(cs[`border${k}Width`]) > 0); if (side) p.stroke = cs[`border${side}Color`]; }
         // the focus indicator on this layer, in this state: an outline, or a spread-only box-shadow glow (see expected-styles)
         if (!n.textChild && n.kind === 'frame') { const ring = (cs => cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 ? 'outline' : (m => m ? 'glow:' + parseFloat(m[1]) : null)((/inset/.test(cs.boxShadow) ? null : /(?:^|[\s)])0px 0px 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow))))(cs); if (ring) p.ring = ring; }
       }

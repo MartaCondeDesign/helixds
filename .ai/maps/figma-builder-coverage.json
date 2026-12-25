@@ -101,29 +101,17 @@
       "calls": 2,
       "gaps": [],
       "findings": [
-        "parity: checkbox-description: layer missing (18 variants, e.g. checked=false, indeterminate=false, invalid=true, disabled=false, state=default)",
+        "parity: checkbox-description: layer missing (18 variants, e.g. checked=false, disabled=false, invalid=true, indeterminate=false, state=default)",
         "layout: checkbox-description: layer missing (9 variants, e.g. checked=false, disabled=false, invalid=true, indeterminate=false, state=default)"
       ]
     },
     {
       "name": "CheckboxGroup",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 36,
+      "calls": 2,
       "gaps": [
-        "orientation=vertical, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer checkbox-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN description.: no layer checkbox-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT description: no layer checkbox-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN errorMessage.: no layer checkbox-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT errorMessage: no layer checkbox-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN required: no layer checkbox-group-required in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
+        "TEXT label: no layer checkbox-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
       "findings": []
     },
@@ -170,6 +158,7 @@
       "variants": 0,
       "calls": 0,
       "gaps": [
+        "options: a list-count axis with no item component — name it in the contract's figma.childProps.options",
         "no variant to build",
         "INSTANCE_SWAP icon: no layer fab-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
@@ -223,38 +212,43 @@
     },
     {
       "name": "List",
-      "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        ": the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build"
-      ],
+      "status": "ready",
+      "variants": 6,
+      "calls": 1,
+      "gaps": [],
       "findings": []
     },
     {
       "name": "Menu",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 12,
+      "calls": 1,
       "gaps": [],
-      "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "findings": []
     },
     {
       "name": "Modal",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 1,
+      "calls": 1,
       "gaps": [
-        ": no layer tree in the blueprint",
-        "no variant to build",
-        "TEXT label: no layer modal-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT children: no layer modal-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN showCloseButton: no layer modal-show-close-button in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN primaryActionLabel: no layer modal-primary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN secondaryActionLabel: no layer modal-secondary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN tertiaryActionLabel: no layer modal-tertiary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [
+        "spacing:  › modal-header: paddingLeft = 24 is a literal — bind a spacing variable",
+        "spacing:  › modal-header: paddingRight = 72 is a literal — bind a spacing variable",
+        "layout:  › modal-close: outside its parent  (x -16, width 100 in 100) — anchor it to its side (constraints)",
+        "layout:  › modal-body fontSize: Figma none ≠ code 14 (primitive.fontSize.m)",
+        "layout:  › modal-body lineHeight: Figma none ≠ code 21 (primitive.lineHeight.normal)",
+        "toggles: showCloseButton: toggles no layer",
+        "toggles: primaryActionLabel: toggles no layer",
+        "toggles: secondaryActionLabel: toggles no layer",
+        "toggles: tertiaryActionLabel: toggles no layer",
+        "names: 1 variant name(s) not in the property order (), e.g. \"\" — rename them"
+      ]
     },
     {
       "name": "MultiSelect",
@@ -299,7 +293,7 @@
       "name": "RadioButton",
       "status": "gaps",
       "variants": 14,
-      "calls": 1,
+      "calls": 2,
       "gaps": [
         "TEXT label: no layer radio-button-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN description.: no layer radio-button-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
@@ -319,16 +313,9 @@
     {
       "name": "RadioGroup",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 36,
+      "calls": 2,
       "gaps": [
-        "orientation=vertical, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
         "TEXT label: no layer radio-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN description.: no layer radio-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "TEXT description: no layer radio-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
@@ -336,14 +323,19 @@
         "TEXT errorMessage: no layer radio-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN required: no layer radio-group-required in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [
+        "toggles: description.: toggles no layer",
+        "toggles: errorMessage.: toggles no layer",
+        "toggles: required: toggles no layer"
+      ]
     },
     {
       "name": "SegmentedControl",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 12,
+      "calls": 1,
       "gaps": [],
-      "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "findings": []
     },
     {
       "name": "Select",

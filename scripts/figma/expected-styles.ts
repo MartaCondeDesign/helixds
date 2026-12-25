@@ -340,7 +340,7 @@ export const SPECS: Record<string, Spec> = {
   },
   List: {
     story: 'components-list--default',
-    // options is a list-count axis (how many rows): the builder can't draw it yet (pnpm figma:rehearse)
+    // options is a list-count axis (how many rows): measured once, drawn at every count by pnpm figma:build
     axes: {},
     states: ['default'],
     args: () => ({}),
@@ -355,6 +355,31 @@ export const SPECS: Record<string, Spec> = {
       'list-item-actions': { part: 'list-item-actions' },
     },
     target: 'list-root',
+  },
+  // list sets (list-count): measured once from the story's options; pnpm figma:build draws options 2–7 as instances of
+  // the item component (contract figma.childProps), each row's texts and checked / disabled flags from code
+  Menu: {
+    story: 'components-menu--default',
+    axes: { multiple: ['false', 'true'] },
+    states: ['default'],
+    args: v => ({ expanded: true, multiple: v.multiple === 'true' }),
+    parts: {
+      '(root)': { part: 'menu', fill: true, stroke: true },
+      'menu-item': { part: 'menu-item', fill: true },
+      'menu-item-label': { part: 'menu-item', text: true },
+    },
+    target: 'menu',
+  },
+  SegmentedControl: {
+    story: 'components-segmentedcontrol--default',
+    axes: { disabled: ['false', 'true'] },
+    states: ['default'],
+    args: v => ({ disabled: v.disabled === 'true' }),
+    parts: {
+      '(root)': { part: 'segmented-control-root', fill: true },
+      'segmented-control-item-label': { part: 'segmented-control-item-label', text: true },
+    },
+    target: 'segmented-control-root',
   },
   CheckboxGroup: {
     story: 'components-checkboxgroup--default',
