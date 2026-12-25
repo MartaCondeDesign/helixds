@@ -115,3 +115,20 @@ test('catches a group whose error is linked on the fieldset only', async () => {
   const r = await run(html);
   assert.ok(r.issues.some(i => i.check === 'error-linked'), JSON.stringify(r.issues));
 });
+
+// An ARIA radio group (SegmentedControl) has one Tab stop: only the checked radio is tabbable (roving tabindex).
+const segmented = (tabbable: string) => good({ prefill: true }).replace('<button type="submit" id="go">',
+  `<div role="radiogroup" aria-label="Theme">
+    <button type="button" role="radio" aria-checked="true" tabindex="${tabbable}">Light</button>
+    <button type="button" role="radio" aria-checked="false" tabindex="-1">Dark</button>
+  </div><button type="submit" id="go">`);
+
+test('an ARIA radio group with roving tabindex is one stop, not a skipped radio', async () => {
+  const r = await run(segmented('0'));
+  assert.deepEqual(r.issues, []);
+});
+
+test('catches an ARIA radio group with no tabbable radio', async () => {
+  const r = await run(segmented('-1'));
+  assert.ok(r.issues.some(i => i.check === 'reach'), JSON.stringify(r.issues));
+});
