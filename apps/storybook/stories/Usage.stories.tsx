@@ -489,7 +489,9 @@ function DependencyGraph({ initial }: { initial: string }) {
 
       {/* Same layout as the Table legend: the term on the left, what it means on the right — first what a chip is
           (its border color), then how it's related (the line's pattern). */}
-      <dl style={{
+      {/* A <div> grid: the headings can't sit inside a <dl> (axe definition-list, WCAG 1.3.1), so each group is
+          its own <dl>, laid out by the parent grid (display: contents). */}
+      <div style={{
         display: 'grid',
         gridTemplateColumns: 'auto 1fr',
         alignItems: 'center',
@@ -504,13 +506,16 @@ function DependencyGraph({ initial }: { initial: string }) {
         lineHeight: 1.5,
       }}>
         <div style={LEGEND_HEADING_STYLE}>What it is: the chip’s background</div>
+        <dl style={{ display: 'contents' }}>
         {(Object.keys(NODE_TYPE) as NodeType[]).flatMap(type => [
           <dt key={`${type}-t`} style={LEGEND_TERM_STYLE}>
             <span style={{ ...CHIP_STYLE, background: NODE_TYPE[type].color, borderColor: NODE_TYPE[type].color }}>{NODE_TYPE[type].label}</span>
           </dt>,
           <dd key={`${type}-d`} style={LEGEND_DESC_STYLE}>{capitalize(NODE_TYPE[type].description)}.</dd>,
         ])}
+        </dl>
         <div style={{ ...LEGEND_HEADING_STYLE, marginTop: 'var(--helix-spacing-l)' }}>How it’s related: the line</div>
+        <dl style={{ display: 'contents' }}>
         {(Object.keys(EDGE) as Relation[]).flatMap(kind => [
           <dt key={`${kind}-t`} style={LEGEND_TERM_STYLE}>
             <svg width="40" height="8" aria-hidden="true" style={{ flex: 'none' }}>
@@ -520,7 +525,8 @@ function DependencyGraph({ initial }: { initial: string }) {
           </dt>,
           <dd key={`${kind}-d`} style={LEGEND_DESC_STYLE}>{capitalize(EDGE[kind].description)}.</dd>,
         ])}
-      </dl>
+        </dl>
+      </div>
     </div>
   );
 }

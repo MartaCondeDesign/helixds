@@ -148,8 +148,8 @@ function IconBrowser() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-          <label style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>Size</label>
-          <input type="range" min={16} max={40} step={4} value={size}
+          <label htmlFor="icons-size" style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)' }}>Size</label>
+          <input id="icons-size" type="range" min={16} max={40} step={4} value={size}
             onChange={e => setSize(Number(e.target.value))} style={{ width: 80 }} />
           <span style={{ fontSize: 13, fontFamily: 'monospace', color: 'var(--helix-color-text-neutral-lightest)', width: 28 }}>
             {size}
