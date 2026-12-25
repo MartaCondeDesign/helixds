@@ -18,36 +18,23 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 - **Breaking:** `ComponentDoc` no longer has `tokens`.
   **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
 
-### ⚠️ Breaking changes
-
-- 2026-12-22 — Release and Communication: changelog per published version, migration notes for breaking changes ([`49ac126`](https://github.com/MartaCondeDesign/helixds/commit/49ac126))
-
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ntfrld (latest commit)
+- 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([#98](https://github.com/MartaCondeDesign/helixds/pull/98))
+  - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
+  - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
+  - Helix goals in Spanish, like the assessment
+  - Release and Communication: changelog per published version, migration notes for breaking changes
+  - Assessment: Scope done (#105)
 - 2026-12-25 — axe MCP Server: prueba en Helix (#101) ([`b77c006`](https://github.com/MartaCondeDesign/helixds/commit/b77c006))
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
-- 2026-12-25 — Update CHANGELOG.md for #98 ([`144f367`](https://github.com/MartaCondeDesign/helixds/commit/144f367))
-- 2026-12-25 — Update CHANGELOG.md for #98 ([`8a1e9ec`](https://github.com/MartaCondeDesign/helixds/commit/8a1e9ec))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ntfrld ([`1a2d7f4`](https://github.com/MartaCondeDesign/helixds/commit/1a2d7f4))
-- 2026-12-25 — Update CHANGELOG.md for #98 ([`815dc82`](https://github.com/MartaCondeDesign/helixds/commit/815dc82))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
-- 2026-12-25 — Assessment: Scope done (#105) ([`89e13f8`](https://github.com/MartaCondeDesign/helixds/commit/89e13f8))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ntfrld ([`0c48b88`](https://github.com/MartaCondeDesign/helixds/commit/0c48b88))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
-- 2026-12-22 — Update CHANGELOG.md for #98 ([`06579dc`](https://github.com/MartaCondeDesign/helixds/commit/06579dc))
-- 2026-12-22 — Merge branch 'claude/project-thread-ntfrld' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ntfrld ([`03da03e`](https://github.com/MartaCondeDesign/helixds/commit/03da03e))
-- 2026-12-22 — Update CHANGELOG.md for #98 ([`bad9508`](https://github.com/MartaCondeDesign/helixds/commit/bad9508))
-- 2026-12-22 — Helix goals in Spanish, like the assessment ([`052f0fb`](https://github.com/MartaCondeDesign/helixds/commit/052f0fb))
-- 2026-12-22 — Update CHANGELOG.md for #98 ([`c8037be`](https://github.com/MartaCondeDesign/helixds/commit/c8037be))
-- 2026-12-22 — Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md) ([`d9fe57a`](https://github.com/MartaCondeDesign/helixds/commit/d9fe57a))
-- 2026-12-22 — Update CHANGELOG.md for #98 ([`9521471`](https://github.com/MartaCondeDesign/helixds/commit/9521471))
-- 2026-12-22 — Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf) ([`d6aaf18`](https://github.com/MartaCondeDesign/helixds/commit/d6aaf18))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
