@@ -250,7 +250,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=neutral, size=s": {
@@ -297,7 +297,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=info, size=xs": {
@@ -344,7 +344,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=info, size=s": {
@@ -391,7 +391,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=success, size=xs": {
@@ -438,7 +438,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=success, size=s": {
@@ -485,7 +485,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=warning, size=xs": {
@@ -532,7 +532,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=warning, size=s": {
@@ -579,7 +579,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=xs": {
@@ -626,7 +626,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s": {
@@ -673,7 +673,7 @@
           "token": "component.badge.fontFamily",
           "figma": "caption-semibold"
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     }
   }

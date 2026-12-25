@@ -127,7 +127,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       }
     },
     "checked=true": {
@@ -152,7 +152,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       }
     }
   }

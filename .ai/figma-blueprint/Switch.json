@@ -110,7 +110,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.secondary-interactive-dark-default"
+                "fill": "semantic.color.fill.secondary.interactive.dark.default"
               }
             },
             {
@@ -128,7 +128,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -167,9 +167,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -311,7 +311,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -350,7 +350,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -476,7 +476,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.secondary-interactive-dark-default"
+                "fill": "semantic.color.fill.secondary.interactive.dark.default"
               }
             }
           ],
@@ -513,9 +513,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -676,7 +676,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -802,7 +802,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.secondary-interactive-dark-default"
+                "fill": "semantic.color.fill.secondary.interactive.dark.default"
               }
             },
             {
@@ -820,7 +820,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -859,9 +859,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -1003,7 +1003,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -1042,7 +1042,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1168,7 +1168,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.secondary-interactive-dark-default"
+                "fill": "semantic.color.fill.secondary.interactive.dark.default"
               }
             }
           ],
@@ -1205,9 +1205,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -1368,7 +1368,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1494,7 +1494,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default"
               }
             },
             {
@@ -1512,7 +1512,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -1551,9 +1551,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -1695,7 +1695,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -1734,7 +1734,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1860,7 +1860,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default"
               }
             }
           ],
@@ -1897,9 +1897,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -2060,7 +2060,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -2186,7 +2186,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default"
               }
             },
             {
@@ -2204,7 +2204,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -2243,9 +2243,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -2387,7 +2387,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -2426,7 +2426,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -2552,7 +2552,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default"
               }
             }
           ],
@@ -2589,9 +2589,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -2752,7 +2752,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }

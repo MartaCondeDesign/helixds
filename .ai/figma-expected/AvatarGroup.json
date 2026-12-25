@@ -76,7 +76,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-semibold.lineHeight",
+          "token": "semantic.textStyle.caption.semibold.lineHeight",
           "figma": "caption-semibold"
         },
         "fontWeight": {
@@ -89,7 +89,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "size=m": {
@@ -102,7 +102,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-semibold.lineHeight",
+          "token": "semantic.textStyle.caption.semibold.lineHeight",
           "figma": "caption-semibold"
         },
         "fontWeight": {
@@ -115,7 +115,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "size=l": {
@@ -128,7 +128,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-semibold.lineHeight",
+          "token": "semantic.textStyle.body.m.semibold.lineHeight",
           "figma": "body-m-semibold"
         },
         "fontWeight": {
@@ -141,7 +141,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     }
   }

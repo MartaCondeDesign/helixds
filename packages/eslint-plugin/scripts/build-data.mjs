@@ -65,7 +65,16 @@ for (const file of fs.readdirSync(path.join(root, 'contracts/components')).filte
 
 // ── tokens ──────────────────────────────────────────────────────────────────
 const tokens = JSON.parse(read('packages/tokens/src/tokens.json'));
-const get = dotted => dotted.split('.').reduce((node, key) => node?.[key], tokens);
+// A reference that names a group with a $root token (DTCG 2025.10) means that token.
+const get = dotted => {
+  const node = dotted.split('.').reduce((n, key) => n?.[key], tokens);
+  return node && !('$value' in node) && node.$root ? node.$root : node;
+};
+// Every token under a group as [name parts, token]; a $root token is its group's own base value (no part).
+const leaves = (node, at = []) => Object.entries(node).flatMap(([key, child]) =>
+  (key.startsWith('$') && key !== '$root') || !child || typeof child !== 'object' ? []
+    : '$value' in child ? [[key === '$root' ? at : [...at, key], child]]
+      : leaves(child, key === '$root' ? at : [...at, key]));
 // Follows aliases to the final token, then renders its DTCG 2025.10 value as CSS ("#2563eb", "16px").
 const resolve = value => {
   let token = { $value: value };
@@ -79,22 +88,20 @@ for (const [hue, steps] of Object.entries(tokens.primitive.color)) {
 }
 
 const colors = {};
-for (const [surface, group] of Object.entries(tokens.semantic.color)) {
-  for (const [key, token] of Object.entries(group)) {
-    const hex = resolve(token.$value);
-    if (!hex?.startsWith('#')) continue;
-    (colors[hex] ??= []).push(`--helix-color-${surface}-${key}`);
-  }
+for (const [parts, token] of leaves(tokens.semantic.color)) {
+  const hex = resolve(token.$value);
+  if (!hex?.startsWith('#')) continue;
+  (colors[hex] ??= []).push(`--helix-color-${parts.join('-')}`);
 }
 
 // T-shirt keys (xs, m, …) first: they are the canonical scale; component-*/layout-* are the older
 // context scale, suggested only after them (or alone, for 48/64px, which have no t-shirt key).
 const spacing = {};
-const spacingKeys = Object.keys(tokens.semantic.spacing);
-const contextKey = key => /^(component|layout)-/.test(key);
-for (const key of [...spacingKeys.filter(k => !contextKey(k)), ...spacingKeys.filter(contextKey)]) {
-  const px = resolve(tokens.semantic.spacing[key].$value);
-  if (px?.endsWith('px')) (spacing[px] ??= []).push(`--helix-spacing-${key}`);
+const spacingLeaves = leaves(tokens.semantic.spacing);
+const contextKey = ([first]) => first === 'component' || first === 'layout';
+for (const [parts, token] of [...spacingLeaves.filter(l => !contextKey(l[0])), ...spacingLeaves.filter(l => contextKey(l[0]))]) {
+  const px = resolve(token.$value);
+  if (px?.endsWith('px')) (spacing[px] ??= []).push(`--helix-spacing-${parts.join('-')}`);
 }
 
 // ── @helixds/react exports ──────────────────────────────────────────────────

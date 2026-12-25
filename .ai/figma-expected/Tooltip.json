@@ -83,22 +83,22 @@
         "paddingTop": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "paddingBottom": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "cornerRadius": {
           "value": 4,
@@ -114,7 +114,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-regular.lineHeight",
+          "token": "semantic.textStyle.caption.regular.lineHeight",
           "figma": "caption-regular"
         },
         "fontWeight": {
@@ -124,10 +124,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption-regular.fontFamily",
+          "token": "semantic.textStyle.caption.regular.fontFamily",
           "figma": "caption-regular"
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=bottom, expanded=true": {
@@ -135,22 +135,22 @@
         "paddingTop": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "paddingBottom": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "cornerRadius": {
           "value": 4,
@@ -166,7 +166,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-regular.lineHeight",
+          "token": "semantic.textStyle.caption.regular.lineHeight",
           "figma": "caption-regular"
         },
         "fontWeight": {
@@ -176,10 +176,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption-regular.fontFamily",
+          "token": "semantic.textStyle.caption.regular.fontFamily",
           "figma": "caption-regular"
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=left, expanded=true": {
@@ -187,22 +187,22 @@
         "paddingTop": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "paddingBottom": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "cornerRadius": {
           "value": 4,
@@ -218,7 +218,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-regular.lineHeight",
+          "token": "semantic.textStyle.caption.regular.lineHeight",
           "figma": "caption-regular"
         },
         "fontWeight": {
@@ -228,10 +228,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption-regular.fontFamily",
+          "token": "semantic.textStyle.caption.regular.fontFamily",
           "figma": "caption-regular"
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=right, expanded=true": {
@@ -239,22 +239,22 @@
         "paddingTop": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "paddingBottom": {
           "value": 4,
           "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 8,
           "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "cornerRadius": {
           "value": 4,
@@ -270,7 +270,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.caption-regular.lineHeight",
+          "token": "semantic.textStyle.caption.regular.lineHeight",
           "figma": "caption-regular"
         },
         "fontWeight": {
@@ -280,10 +280,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption-regular.fontFamily",
+          "token": "semantic.textStyle.caption.regular.fontFamily",
           "figma": "caption-regular"
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       }
     }
   }

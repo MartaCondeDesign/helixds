@@ -8,7 +8,7 @@ when: "Adding or touching the vertical spacing around any form field's label or 
 # Pattern: Form field spacing
 
 **Rule: every form field's label-to-control gap, and its control-to-description/error gap, is
-exactly `semantic.spacing.component-s` (8px) — the same value, everywhere, no per-component
+exactly `semantic.spacing.component.s` (8px) — the same value, everywhere, no per-component
 exception.** This applies to `Input`, `Select`, `Textarea`, `Checkbox`, `CheckboxGroup`,
 `RadioGroup`, and `RadioButton`. Decided after review found these had silently drifted — Select
 briefly shipped a 16px label gap as a one-off before this rule replaced it, and every other
@@ -39,7 +39,7 @@ a different design question (horizontal control-to-label spacing), out of this r
 ## Implementation
 
 Each component gets its own `gap` token under `component.{name}.gap`, aliasing
-`semantic.spacing.component-s` — never a raw `primitive.spacing.*` reference and never a literal.
+`semantic.spacing.component.s` — never a raw `primitive.spacing.*` reference and never a literal.
 Since label→control and control→description want the same value everywhere today, one shared
 token is enough — don't split into two identically-valued tokens purely for documentation's sake.
 A plain flex `gap` on the root usually applies it to every in-flow child directly; a `*-legend`
@@ -64,7 +64,7 @@ leaves to the consumer/pattern. Three distinct gaps, not to be confused with eac
    24px (`primitive.spacing.150`), deliberately larger than #1/#2 so a scan of the page reads the
    block boundaries before the field boundaries within them.
 
-**Block header typography: `semantic.textStyle.heading-m-bold`** (14px, bold, normal case) —
+**Block header typography: `semantic.textStyle.heading.m.bold`** (14px, bold, normal case) —
 not the smaller, muted, uppercase "eyebrow" treatment `Menu`'s own group label uses
 (`label-uppercase`, a different, much quieter role for a popup listbox, not a full page section).
 A form block header is a real heading; render it as one.
@@ -91,7 +91,7 @@ A form block header is a real heading; render it as one.
 ## Reference
 
 - `packages/tokens/src/tokens.json` — `component.{input,select,textarea,checkbox,radio}.gap`;
-  `semantic.textStyle.heading-m-bold` for block headers.
+  `semantic.textStyle.heading.m.bold` for block headers.
 - `apps/storybook/stories/ProductPage.stories.tsx` (`Pages/CreateWorkspace`) — the reference
   implementation of the multi-block layout above.
 - [expand-collapse-chevron.md](expand-collapse-chevron.md) — the sibling pattern for a cross-component

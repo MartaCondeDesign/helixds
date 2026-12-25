@@ -9,7 +9,7 @@
  * one-token addition into a 2000-line diff). This only touches the lines it needs to.
  *
  * Run: pnpm token:add <dot.path.to.key> <css-value | {alias}> [--type color|dimension|fontWeight|shadow|number|duration|fontFamily] [--description "text"]
- * Example: pnpm token:add semantic.color.text.neutral-lightest "{primitive.color.gray.500}" --type color
+ * Example: pnpm token:add semantic.color.text.neutral.lightest "{primitive.color.gray.500}" --type color
  *
  * Does NOT push to Figma or update Storybook — those are separate manual/agent steps. After this
  * succeeds: sync Figma following .ai/skills/tokens-to-figma.md → "Entry C — single token addition",
@@ -19,7 +19,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { checkKeyNaming, checkIconAliasNaming, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
+import { checkKeyNaming, checkNoDash, checkIconAliasNaming, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
 import { fromCss } from '../packages/tokens/src/dtcg.mjs';
 
 const args = process.argv.slice(2);
@@ -27,7 +27,7 @@ const [dotPath, value] = args;
 
 if (!dotPath || value === undefined) {
   console.error('Usage: pnpm token:add <dot.path.to.key> <value> [--type color] [--description "text"]');
-  console.error('Example: pnpm token:add semantic.color.text.neutral-lightest "{primitive.color.gray.500}" --type color');
+  console.error('Example: pnpm token:add semantic.color.text.neutral.lightest "{primitive.color.gray.500}" --type color');
   process.exit(1);
 }
 
@@ -54,7 +54,8 @@ const layer = pathParts[0];
 
 // ── Naming check — refuse to write on violation, same rules as verify:tokens ──
 
-const keyViolations = checkKeyNaming(newKey);
+// A dot joins every level (owner 2026-12-25): give each level its own segment of the dot path.
+const keyViolations = [...checkKeyNaming(newKey), ...(layer === 'primitive' || layer === 'semantic' ? pathParts.slice(1).flatMap(checkNoDash) : [])];
 if (keyViolations.length > 0) {
   console.error(`❌ '${dotPath}' violates the naming vocabulary:`);
   for (const v of keyViolations) console.error(`   ${v}`);
@@ -104,7 +105,7 @@ for (const part of parentPath) {
   node = node[part];
 }
 if (typeof node !== 'object' || node === null || '$value' in node) {
-  console.error(`❌ '${parentPath.join('.')}' is a leaf token, not an object — can't add a child to it.`);
+  console.error(`❌ '${parentPath.join('.')}' is a leaf token, not an object — can't add a child to it. Move it into a group first, as that group's $root token (DTCG 2025.10: "${parentPath.at(-1)}": { "$root": { … } }), then add the child.`);
   process.exit(1);
 }
 if (newKey in node) {

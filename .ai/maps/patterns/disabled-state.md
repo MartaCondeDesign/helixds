@@ -26,7 +26,7 @@ different effective gray per variant and per theme instead of one deliberate, co
 1. **Background** → `component.{name}.fill.disabled` → `{semantic.color.fill.disabled}`
 2. **Text** → `component.{name}.text.disabled` → `{semantic.color.text.disabled}`
 3. **Icon** (if the component renders one) → `component.{name}.icon.disabled` → `{semantic.color.icon.disabled}`
-4. **Border** (if the component has one) → `component.{name}.border.disabled` → `{semantic.color.border.neutral-light}`
+4. **Border** (if the component has one) → `component.{name}.border.disabled` → `{semantic.color.border.neutral.light}`
    — the established convention across every compliant component so far, not a dedicated
    `semantic.color.border.disabled` (no such token exists).
 

@@ -95,7 +95,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -115,7 +115,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -166,9 +166,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -186,7 +186,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -278,7 +278,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -298,7 +298,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -349,7 +349,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -369,7 +369,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -461,7 +461,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -481,7 +481,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -532,7 +532,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -552,7 +552,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -638,8 +638,8 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default",
-                "stroke": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default",
+                "stroke": "semantic.color.fill.primary.interactive.default"
               }
             },
             {
@@ -666,7 +666,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -686,7 +686,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -737,9 +737,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -757,7 +757,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -871,7 +871,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -891,7 +891,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -942,7 +942,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -962,7 +962,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -1048,7 +1048,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default",
+                "fill": "semantic.color.fill.primary.interactive.default",
                 "stroke": "semantic.color.border.danger"
               }
             },
@@ -1076,7 +1076,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -1096,7 +1096,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -1147,7 +1147,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -1167,7 +1167,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -1253,8 +1253,8 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default",
-                "stroke": "semantic.color.fill.primary-interactive-default"
+                "fill": "semantic.color.fill.primary.interactive.default",
+                "stroke": "semantic.color.fill.primary.interactive.default"
               }
             },
             {
@@ -1281,7 +1281,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -1301,7 +1301,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -1352,9 +1352,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -1372,7 +1372,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -1486,7 +1486,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -1506,7 +1506,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -1557,7 +1557,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1577,7 +1577,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     },
@@ -1663,7 +1663,7 @@
                 }
               },
               "vars": {
-                "fill": "semantic.color.fill.primary-interactive-default",
+                "fill": "semantic.color.fill.primary.interactive.default",
                 "stroke": "semantic.color.border.danger"
               }
             },
@@ -1691,7 +1691,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -1711,7 +1711,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.danger"
                   }
@@ -1762,7 +1762,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -1782,7 +1782,7 @@
         "itemSpacing": {
           "value": 4,
           "token": "component.checkbox.gapDescription",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         }
       }
     }

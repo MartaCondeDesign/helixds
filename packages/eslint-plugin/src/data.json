@@ -610,6 +610,16 @@
     "#cbd5e1": [
       "--helix-color-fill-secondary-interactive-press"
     ],
+    "#64748b": [
+      "--helix-color-fill-secondary-interactive-dark-default",
+      "--helix-color-text-neutral-lightest",
+      "--helix-color-chart-series-6"
+    ],
+    "#475569": [
+      "--helix-color-fill-secondary-interactive-dark-hover",
+      "--helix-color-text-neutral-light",
+      "--helix-color-icon-neutral-light"
+    ],
     "#dc2626": [
       "--helix-color-fill-danger-interactive-default",
       "--helix-color-icon-danger",
@@ -665,16 +675,6 @@
     ],
     "#f0f9ff": [
       "--helix-color-fill-info-light"
-    ],
-    "#64748b": [
-      "--helix-color-fill-secondary-interactive-dark-default",
-      "--helix-color-text-neutral-lightest",
-      "--helix-color-chart-series-6"
-    ],
-    "#475569": [
-      "--helix-color-fill-secondary-interactive-dark-hover",
-      "--helix-color-text-neutral-light",
-      "--helix-color-icon-neutral-light"
     ],
     "#94a3b8": [
       "--helix-color-text-disabled",

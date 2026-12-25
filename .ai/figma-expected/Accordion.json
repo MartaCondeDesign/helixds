@@ -192,7 +192,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "accordion-chevron": {
         "width": {
@@ -236,7 +236,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "accordion-chevron": {
         "width": {
@@ -280,7 +280,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "accordion-chevron": {
         "width": {
@@ -324,7 +324,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "accordion-chevron": {
         "width": {
