@@ -661,7 +661,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `fab-root-wrapper`, `fab-root`, `fab-icon`, `fab-actions`, `fab-action`
 
-### FileInput (`v0.1.0`, draft)
+### FileInput (`v0.1.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|

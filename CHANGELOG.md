@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz (latest commit)
+- 2026-12-25 — verify:stable con List y FileInput tras fusionar main (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`28388f7`](https://github.com/MartaCondeDesign/helixds/commit/28388f7))
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
