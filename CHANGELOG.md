@@ -99,9 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — List: changeset (latest commit)
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz ([`080e5c0`](https://github.com/MartaCondeDesign/helixds/commit/080e5c0))
-- 2026-12-25 — List: nuevo componente (filas de borde a borde sobre ul/li) ([`25f270a`](https://github.com/MartaCondeDesign/helixds/commit/25f270a))
+- 2026-12-25 — List: nuevo componente (#107) ([#107](https://github.com/MartaCondeDesign/helixds/pull/107))
+  - List: nuevo componente (filas de borde a borde sobre ul/li)
+  - List: changeset
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
