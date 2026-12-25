@@ -99,8 +99,12 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-22 — Storybook: página Use with AI (#103) ([#103](https://github.com/MartaCondeDesign/helixds/pull/103))
-  - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai (latest commit)
+- 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
+  - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
+  - Scope: gaps classified by the owner (25 Dec)
+- 2026-12-22 — Update CHANGELOG.md for #103 ([`b8ab761`](https://github.com/MartaCondeDesign/helixds/commit/b8ab761))
+- 2026-12-22 — Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt) ([`288745c`](https://github.com/MartaCondeDesign/helixds/commit/288745c))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
