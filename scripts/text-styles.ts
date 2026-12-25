@@ -16,15 +16,25 @@
  */
 import tokensJson from '../packages/tokens/src/tokens.json';
 
-const tokens = tokensJson as unknown as {
-  semantic: { textStyle: Record<string, { $value: Record<string, string>; $description: string }> };
-};
+type TextStyleToken = { $value: Record<string, string>; $description: string };
+const tokens = tokensJson as unknown as { semantic: { textStyle: Record<string, unknown> } };
+
+/** Every text style token with its levels (body, m, regular): semantic.textStyle.body.m.regular. */
+function styleTokens(node: Record<string, unknown>, at: string[] = []): Array<[string[], TextStyleToken]> {
+  return Object.entries(node).flatMap(([k, v]): Array<[string[], TextStyleToken]> => {
+    if ((k.startsWith('$') && k !== '$root') || !v || typeof v !== 'object') return [];
+    const where = k === '$root' ? at : [...at, k];
+    return '$value' in v ? [[where, v as TextStyleToken]] : styleTokens(v as Record<string, unknown>, where);
+  });
+}
 
 export type TextStyleGroup = 'Display' | 'Heading' | 'Body' | 'Other';
 
 export interface TextStyleDef {
-  /** kebab-case key under semantic.textStyle.* — e.g. 'body-s-medium'. */
+  /** The token's levels joined by dashes, as in its CSS vars and Figma Text Style: semantic.textStyle.body.s.medium → 'body-s-medium'. */
   key: string;
+  /** The token's path below semantic.textStyle, levels joined by dots: 'body.s.medium'. */
+  path: string;
   group: TextStyleGroup;
   /** Human-readable name mirroring the Figma Text Style, e.g. 'Body / s / Medium'. */
   name: string;
@@ -40,12 +50,14 @@ function aliasKey(value: string): string {
 
 const GROUP_NAMES: TextStyleGroup[] = ['Display', 'Heading', 'Body', 'Other'];
 
-export const TEXT_STYLES: TextStyleDef[] = Object.entries(tokens.semantic.textStyle).map(([key, node]) => {
+export const TEXT_STYLES: TextStyleDef[] = styleTokens(tokens.semantic.textStyle).map(([parts, node]) => {
+  const key = parts.join('-');
   // $description is authored as "{Name} — {usage note}"; the name is the part before the em dash.
   const name = node.$description.split(' — ')[0];
   const group = GROUP_NAMES.find(g => name.startsWith(g)) ?? 'Other';
   return {
     key,
+    path: parts.join('.'),
     group,
     name,
     weight: aliasKey(node.$value.fontWeight) as TextStyleDef['weight'],

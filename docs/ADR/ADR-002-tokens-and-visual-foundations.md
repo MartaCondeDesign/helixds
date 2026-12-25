@@ -99,6 +99,22 @@ CSS naming: `--helix-{path-with-dashes}` (semantic and primitive prefixes stripp
 **Dark mode:** Token file defines semantic overrides under `[data-theme="dark"]`
 AND `@media (prefers-color-scheme: dark)` to handle both explicit toggle and OS default.
 
+### Token names: a dot joins every level (2026-12-25)
+
+A token's name joins its levels with dots, never with a dash: `color.border.neutral.light`,
+`color.fill.primary.interactive.hover`, `spacing.component.xs`, `textStyle.body.m.regular`. Each level is a group of its
+own in `tokens.json`. The grammar of a color key under its surface is `{role}[.interactive][.modifier][.state]`
+(`contracts/token-naming.schema.json`, worked examples in `packages/tokens/CLAUDE.md` › Semantic naming vocabulary).
+
+- **A base value with tones beside it is its group's `$root` token** (DTCG 2025.10): `color.border.neutral` holds
+  `$root` (the base), `light` and `dark`. Its name stays `color.border.neutral`; an alias to it is
+  `{semantic.color.border.neutral.$root}`.
+- **CSS vars don't change**: they join the levels with dashes and leave `$root` out, so `color.border.neutral.light` is
+  `--helix-color-border-neutral-light` and `color.border.neutral` is `--helix-color-border-neutral`, as before.
+- **Figma names don't change**: variables keep `/` and `-` (`color/border/neutral-light`) and the builder reads both
+  forms as one name. Renaming the Figma variables is a separate step, done only when the owner asks.
+- `pnpm verify:tokens` reports a key with a dash.
+
 ### Off-scale distances: one box per token (2026-12-18)
 
 The spacing scale has no 6px, 10px… An off-scale distance is never hardcoded and never summed in one box: it is
@@ -240,8 +256,8 @@ traceable primitive alias, not a magic number.
 - `Switch` `m` is **20px** (`primitive.size.125`) — the Switch uses its own track proportions, not the
   control ladder (which jumps from 16px to 24px), same category as Badge/Chip above.
 - `Button` `l` keeps **20px** of horizontal space per side, built from two real scale steps instead of an
-  off-scale 20px: the button pads `16px` (`semantic.spacing.component-l`, same as size `m`) and its
-  `button-label` box — a box inside the box — adds `4px` per side (`semantic.spacing.component-xs`, via
+  off-scale 20px: the button pads `16px` (`semantic.spacing.component.l`, same as size `m`) and its
+  `button-label` box — a box inside the box — adds `4px` per side (`semantic.spacing.component.xs`, via
   `component.button.label.padding.x-l`). No literal, no exception: both values are on the scale.
 
 ### Rules

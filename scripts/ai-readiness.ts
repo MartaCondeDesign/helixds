@@ -100,7 +100,7 @@ function tokens(): Check {
   let semantic = 0, described = 0;
   (function walk(node: Record<string, any>) {
     for (const [k, v] of Object.entries(node)) {
-      if (k.startsWith('$') || !v || typeof v !== 'object') continue;
+      if ((k.startsWith('$') && k !== '$root') || !v || typeof v !== 'object') continue;
       if ('$value' in v) { semantic++; if (v.$description) described++; } else walk(v);
     }
   })(json.semantic);
@@ -109,7 +109,7 @@ function tokens(): Check {
   let aliasCount = 0;
   (function walk(node: Record<string, any>) {
     for (const [k, v] of Object.entries(node)) {
-      if (k.startsWith('$') || !v || typeof v !== 'object') continue;
+      if ((k.startsWith('$') && k !== '$root') || !v || typeof v !== 'object') continue;
       if ('$value' in v) {
         const values = typeof v.$value === 'object' ? Object.values(v.$value) : [v.$value];
         aliasCount += values.filter(x => typeof x === 'string' && x.startsWith('{')).length;

@@ -99,7 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — axe MCP Server: prueba en Helix (#101) ([#101](https://github.com/MartaCondeDesign/helixds/pull/101))
+- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts (latest commit)
+- 2026-12-25 — axe MCP Server: prueba en Helix (#101) ([`b77c006`](https://github.com/MartaCondeDesign/helixds/commit/b77c006))
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled

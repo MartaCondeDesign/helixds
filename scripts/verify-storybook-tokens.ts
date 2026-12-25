@@ -36,11 +36,11 @@ function expected(): Array<[string, string]> {
   const walk = (node: unknown, at: string[]) => {
     if (!node || typeof node !== 'object') return;
     if ('$value' in (node as Node)) {
-      const name = at[0] === 'semantic' ? at.slice(1) : at;
+      const name = (at[0] === 'semantic' ? at.slice(1) : at).filter(p => p !== '$root'); // $root: the group's own var
       out.push([at.join('.'), `--helix-${name.join('-')}`]);
       return;
     }
-    for (const [k, v] of Object.entries(node as Node)) if (!k.startsWith('$')) walk(v, [...at, k]);
+    for (const [k, v] of Object.entries(node as Node)) if (k === '$root' || !k.startsWith('$')) walk(v, [...at, k]);
   };
   walk(tokens.primitive, ['primitive']);
   walk(tokens.semantic, ['semantic']);

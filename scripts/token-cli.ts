@@ -19,7 +19,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { checkKeyNaming, checkIconAliasNaming, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
+import { checkKeyNaming, checkNoDash, checkIconAliasNaming, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
 import { fromCss } from '../packages/tokens/src/dtcg.mjs';
 
 const args = process.argv.slice(2);
@@ -54,7 +54,8 @@ const layer = pathParts[0];
 
 // ── Naming check — refuse to write on violation, same rules as verify:tokens ──
 
-const keyViolations = checkKeyNaming(newKey);
+// A dot joins every level (owner 2026-12-25): give each level its own segment of the dot path.
+const keyViolations = [...checkKeyNaming(newKey), ...(layer === 'primitive' || layer === 'semantic' ? pathParts.slice(1).flatMap(checkNoDash) : [])];
 if (keyViolations.length > 0) {
   console.error(`❌ '${dotPath}' violates the naming vocabulary:`);
   for (const v of keyViolations) console.error(`   ${v}`);
@@ -104,7 +105,7 @@ for (const part of parentPath) {
   node = node[part];
 }
 if (typeof node !== 'object' || node === null || '$value' in node) {
-  console.error(`❌ '${parentPath.join('.')}' is a leaf token, not an object — can't add a child to it.`);
+  console.error(`❌ '${parentPath.join('.')}' is a leaf token, not an object — can't add a child to it. Move it into a group first, as that group's $root token (DTCG 2025.10: "${parentPath.at(-1)}": { "$root": { … } }), then add the child.`);
   process.exit(1);
 }
 if (newKey in node) {

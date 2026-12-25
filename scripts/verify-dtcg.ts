@@ -33,7 +33,7 @@ type Token = { $value: unknown; $type?: string };
 const leaves = (node: unknown, at: string[] = []): Array<[string, Token]> =>
   !node || typeof node !== 'object' ? []
     : '$value' in node ? [[at.join('.'), node as Token]]
-      : Object.entries(node).flatMap(([k, v]) => (k.startsWith('$') ? [] : leaves(v, [...at, k])));
+      : Object.entries(node).flatMap(([k, v]) => (k === '$root' ? leaves(v, [...at, k]) : k.startsWith('$') ? [] : leaves(v, [...at, k])));
 
 let failed = false;
 const rel = (f: string) => path.relative(root, f);

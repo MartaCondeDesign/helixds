@@ -205,6 +205,7 @@ function collectLeaves(node: any, prefix: string[]): Leaf[] {
   if ('$value' in node) return [{ path: prefix.join('.'), value: isAlias(node.$value) ? node.$value : toCss(node.$value, node.$type, { extensions: node.$extensions }) }];
   const out: Leaf[] = [];
   for (const [key, child] of Object.entries(node)) {
+    if (key === '$root') { out.push(...collectLeaves(child, prefix)); continue; } // a group's base value (DTCG 2025.10)
     if (key.startsWith('$')) continue;
     out.push(...collectLeaves(child, [...prefix, key]));
   }

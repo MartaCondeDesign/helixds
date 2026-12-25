@@ -20,12 +20,13 @@ const root = path.resolve(import.meta.dirname, '../..');
 const tokens = JSON.parse(fs.readFileSync(path.join(root, 'packages/tokens/src/tokens.json'), 'utf8'));
 
 // Same naming rule as packages/tokens/src/build.ts (refToCssVar / flatten).
-const cssVarOf = (p: string[]) => '--helix-' + (p[0] === 'primitive' ? p : p.slice(1)).join('-');
+// A $root token (DTCG 2025.10) is its group's base value and takes the group's var.
+const cssVarOf = (p: string[]) => '--helix-' + (p[0] === 'primitive' ? p : p.slice(1)).filter(x => x !== '$root').join('-');
 const byCssVar = new Map<string, { path: string; value: unknown; composite?: boolean }>();
 (function flatten(node: Record<string, unknown>, at: string[]) {
   for (const [k, v] of Object.entries(node)) {
-    if (k.startsWith('$')) continue;
-    if (v && typeof v === 'object' && '$value' in (v as object)) byCssVar.set(cssVarOf([...at, k]), { path: [...at, k].join('.'), value: (v as Token).$value, composite: (v as Token).$type === 'typography' });
+    if (k.startsWith('$') && k !== '$root') continue;
+    if (v && typeof v === 'object' && '$value' in (v as object)) byCssVar.set(cssVarOf([...at, k]), { path: [...at, k].filter(x => x !== '$root').join('.'), value: (v as Token).$value, composite: (v as Token).$type === 'typography' });
     else if (v && typeof v === 'object') flatten(v as Record<string, unknown>, [...at, k]);
   }
 })(tokens, []);
@@ -68,7 +69,9 @@ export function tokenChain(cssVar: string): string[] {
 export function figmaTarget(chain: string[], kind: 'variable' | 'textStyle'): string | null {
   if (kind === 'textStyle') {
     const t = chain.find(p => p.startsWith('semantic.textStyle.'));
-    return t ? t.split('.')[2]! : null; // caption-semibold
+    // The Text Style's Figma name joins the token's levels with dashes: semantic.textStyle.caption.semibold → caption-semibold.
+    // A chain can land on one of its properties (….caption.semibold.fontSize): that segment isn't part of the name.
+    return t ? t.split('.').slice(2).filter(p => !/^(fontFamily|fontSize|fontWeight|letterSpacing|lineHeight)$/.test(p)).join('-') : null;
   }
   return chain.find(p => !p.startsWith('component.')) ?? null;
 }

@@ -116,7 +116,8 @@ export function getComponent(name: string) {
 
 function flattenTokens(value: Record<string, unknown>, prefix = ''): Array<{ path: string; token: TokenLeaf }> {
   return Object.entries(value).flatMap(([key, child]) => {
-    const tokenPath = prefix ? `${prefix}.${key}` : key;
+    // A group's $root token (DTCG 2025.10) is the group's own base value: it answers to the group's path.
+    const tokenPath = key === '$root' ? prefix : prefix ? `${prefix}.${key}` : key;
     if (child && typeof child === 'object' && '$value' in child) {
       return [{ path: tokenPath, token: child as TokenLeaf }];
     }
@@ -127,8 +128,10 @@ function flattenTokens(value: Record<string, unknown>, prefix = ''): Array<{ pat
 }
 
 export function getToken(tokenPath: string) {
-  const token = flattenTokens(readJson<Record<string, unknown>>(sources().tokensJson))
-    .find(entry => entry.path === tokenPath || entry.path === `semantic.${tokenPath}`);
+  const all = flattenTokens(readJson<Record<string, unknown>>(sources().tokensJson));
+  const find = (p: string) => all.find(entry => entry.path === p || entry.path === `semantic.${p}`);
+  // Names used to join levels with a dash (color.border.neutral-light); a dot joins them now.
+  const token = find(tokenPath) ?? find(tokenPath.replace(/-/g, '.'));
   if (!token) return undefined;
   return {
     path: token.path.replace(/^semantic\./, ''),

@@ -14,7 +14,13 @@ import { toCss } from '../packages/tokens/src/dtcg.mjs';
 export const BANNED_SEGMENTS: Record<string, string> = tokenNamingSchema.bannedSegmentReplacements;
 
 export function hasSegment(key: string, word: string): boolean {
-  return key.toLowerCase().split('-').includes(word);
+  return key.toLowerCase().split(/[-.]/).includes(word);
+}
+
+/** A dot joins every level of a token's name (owner 2026-12-25): color.border.neutral.light, never
+ *  color.border.neutral-light. The CSS var is the same either way (--helix-color-border-neutral-light). */
+export function checkNoDash(key: string): string[] {
+  return key.includes('-') ? [`Key '${key}' joins levels with a dash: use a dot, a level of its own (${key.split('-').join('.')}).`] : [];
 }
 
 /** Checks a single key against the banned-segment rules. Returns violation messages, empty if clean. */
@@ -54,7 +60,17 @@ export function checkOpacityStep(key: string, value: unknown): string[] {
 // resolves each key's alias chain down to a literal hex, computes HSL lightness, and checks the
 // modifier's implied ordering against the measured one.
 
-const GRAMMAR_KEY = /^(neutral|primary|secondary|danger|success|warning|info)(?:-interactive(?:-(light|dark|lightest|darkest))?-(default|hover|press))?(?:-(light|dark|lightest|darkest))?$/;
+// A key below its surface, levels joined by dots (neutral.interactive.light.hover); a $root token is its group's name.
+const GRAMMAR_KEY = /^(neutral|primary|secondary|danger|success|warning|info)(?:\.interactive(?:\.(light|dark|lightest|darkest))?\.(default|hover|press))?(?:\.(light|dark|lightest|darkest))?$/;
+
+/** Every token below a surface by its dotted name under it; a $root token (DTCG 2025.10) takes its group's name. */
+function surfaceTokens(node: Record<string, unknown>, at: string[] = []): Array<[string, { $value?: unknown }]> {
+  return Object.entries(node).flatMap(([key, child]): Array<[string, { $value?: unknown }]> => {
+    if ((key.startsWith('$') && key !== '$root') || !child || typeof child !== 'object') return [];
+    const where = key === '$root' ? at : [...at, key];
+    return '$value' in child ? [[where.join('.'), child as { $value?: unknown }]] : surfaceTokens(child as Record<string, unknown>, where);
+  });
+}
 
 type ParsedColorKey = { role: string; interactive: boolean; state: string | null; modifier: string | null };
 
@@ -76,6 +92,7 @@ function resolveHex(tokens: unknown, ref: string, depth = 0): string | null {
     if (node === null || typeof node !== 'object' || !(part in node)) return null;
     node = (node as Record<string, unknown>)[part];
   }
+  if (node && typeof node === 'object' && !('$value' in node) && '$root' in node) node = (node as Record<string, unknown>).$root;
   if (node === null || typeof node !== 'object' || !('$value' in node)) return null;
   const val = (node as { $value: unknown }).$value;
   if (typeof val === 'string') return resolveHex(tokens, val, depth + 1);
@@ -101,7 +118,7 @@ type LightnessGroupMember = { key: string; modifier: string | null; lightness: n
  */
 export function checkRelativeLightness(tokens: unknown): string[] {
   const issues: string[] = [];
-  const color = (tokens as { semantic?: { color?: Record<string, Record<string, { $value?: unknown }>> } })?.semantic?.color;
+  const color = (tokens as { semantic?: { color?: Record<string, Record<string, unknown>> } })?.semantic?.color;
   if (!color) return issues;
 
   const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -111,8 +128,7 @@ export function checkRelativeLightness(tokens: unknown): string[] {
     if (!group) continue;
 
     const buckets = new Map<string, LightnessGroupMember[]>();
-    for (const [key, entry] of Object.entries(group)) {
-      if (key.startsWith('$')) continue;
+    for (const [key, entry] of surfaceTokens(group)) {
       const parsed = parseColorKey(key);
       if (!parsed) continue; // documented exception (link, page, focus, ...) — out of scope here
       const value = entry?.$value;
@@ -131,12 +147,12 @@ export function checkRelativeLightness(tokens: unknown): string[] {
       for (const m of members) {
         if (m.modifier === 'light' || m.modifier === 'lightest') {
           if (!(m.lightness > base.lightness)) {
-            issues.push(`${surface}.${m.key}: named '-${m.modifier}' but resolves no lighter than the base ${surface}.${base.key} (${pct(m.lightness)} vs ${pct(base.lightness)} lightness).`);
+            issues.push(`${surface}.${m.key}: named '.${m.modifier}' but resolves no lighter than the base ${surface}.${base.key} (${pct(m.lightness)} vs ${pct(base.lightness)} lightness).`);
           }
         }
         if (m.modifier === 'dark' || m.modifier === 'darkest') {
           if (!(m.lightness < base.lightness)) {
-            issues.push(`${surface}.${m.key}: named '-${m.modifier}' but resolves no darker than the base ${surface}.${base.key} (${pct(m.lightness)} vs ${pct(base.lightness)} lightness).`);
+            issues.push(`${surface}.${m.key}: named '.${m.modifier}' but resolves no darker than the base ${surface}.${base.key} (${pct(m.lightness)} vs ${pct(base.lightness)} lightness).`);
           }
         }
       }
@@ -144,12 +160,12 @@ export function checkRelativeLightness(tokens: unknown): string[] {
       const light = members.find(m => m.modifier === 'light');
       const lightest = members.find(m => m.modifier === 'lightest');
       if (light && lightest && !(lightest.lightness > light.lightness)) {
-        issues.push(`${surface}.${lightest.key}: named '-lightest' but is not lighter than ${surface}.${light.key} ('-light') (${pct(lightest.lightness)} vs ${pct(light.lightness)}).`);
+        issues.push(`${surface}.${lightest.key}: named '.lightest' but is not lighter than ${surface}.${light.key} ('.light') (${pct(lightest.lightness)} vs ${pct(light.lightness)}).`);
       }
       const dark = members.find(m => m.modifier === 'dark');
       const darkest = members.find(m => m.modifier === 'darkest');
       if (dark && darkest && !(darkest.lightness < dark.lightness)) {
-        issues.push(`${surface}.${darkest.key}: named '-darkest' but is not darker than ${surface}.${dark.key} ('-dark') (${pct(darkest.lightness)} vs ${pct(dark.lightness)}).`);
+        issues.push(`${surface}.${darkest.key}: named '.darkest' but is not darker than ${surface}.${dark.key} ('.dark') (${pct(darkest.lightness)} vs ${pct(dark.lightness)}).`);
       }
     }
   }
