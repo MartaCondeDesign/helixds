@@ -41,14 +41,17 @@ const textStyles = flatKeys(tokens.semantic.textStyle).map(k => {
 });
 // the other Helix components in the file, with the properties figma-map.json gives them
 const map = JSON.parse(fs.readFileSync(path.join(root, '.ai/maps/figma-map.json'), 'utf8')).components as Record<string, Record<string, { figma: { name: string; type: string; values?: string[] }[] | null }>>;
+// a component with no code of its own (ListItem, MenuItem): its properties as the file has them (pnpm figma:snapshot)
+const figmaProps = JSON.parse(fs.readFileSync(path.join(root, '.ai/figma-props.json'), 'utf8')).components as Record<string, { properties: { name: string; type: string; values?: string[] }[] }>;
 const fileComponents = (names: string[]) => names.map(name => {
+  if (!map[name]) { const props = figmaProps[name]!.properties; return { name, axes: Object.fromEntries(props.filter(p => p.type === 'VARIANT').map(p => [p.name, p.values!])), props: props.filter(p => p.type !== 'VARIANT') }; }
   const props = Object.values(map[name]!).flatMap(p => p.figma ?? []);
   return { name, axes: { ...Object.fromEntries(props.filter(p => p.type === 'VARIANT').map(p => [p.name, p.values!])), state: ['default', 'hover'] }, props: props.filter(p => p.type !== 'VARIANT') };
 });
 
 const iconsIn = (p: Plan) => [...new Set(['IconPlus', ...(JSON.stringify(p.build.variants).match(/"(?:name|icon)":"Icon[A-Za-z0-9]+"/g)?.map(s => s.split('"')[3]!) ?? [])])];
 /** A file as Helix's is before this component is built. */
-export const helixFile = (p: Plan) => fakeFigma({ variables: fileVariables(), textStyles, icons: iconsIn(p), components: fileComponents(p.build.uses.filter(u => map[u])) });
+export const helixFile = (p: Plan) => fakeFigma({ variables: fileVariables(), textStyles, icons: iconsIn(p), components: fileComponents(p.build.uses.filter(u => map[u] || figmaProps[u])) });
 
 export type Audit = { pass: boolean; counts: Record<string, number>; issues: Record<string, string[]> };
 /** Runs the calls in order: the build's result (its last call), and the audit, in that call or in its own. */

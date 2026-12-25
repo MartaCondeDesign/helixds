@@ -6,7 +6,7 @@ test('figma:spec --check: every spec gap is known, and every known one still ope
   const { gaps, builder } = check();
   assert.deepEqual(gaps.filter(g => !(g in KNOWN)), []);
   assert.deepEqual(Object.keys(KNOWN).filter(k => !gaps.includes(k)), []);
-  assert.ok(builder.includes('RadioGroup: no axis options'), 'a list-count axis is the builder\'s gap, not the spec\'s');
+  assert.ok(builder.includes('RadioGroup: no axis options'), 'a list-count axis is not a spec axis: the builder draws every count');
 });
 
 test('figma:spec --check: every core component has a spec, the ones not done yet aside', () => {
@@ -23,8 +23,8 @@ test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every 
   assert.match(s, /'\(root\)': \{ part: 'date-picker-root' \}/);
 });
 
-test('a list-count axis gets no arg, and an existing spec is refused', () => {
-  assert.match(scaffold('SegmentedControl'), /TODO options: a list-count axis/);
-  assert.doesNotMatch(scaffold('SegmentedControl'), /options: v\./);
+test('a list-count axis gets no axis and no arg, and an existing spec is refused', () => {
+  assert.match(scaffold('Tabs'), /options is a list-count axis/);
+  assert.doesNotMatch(scaffold('Tabs'), /options: v\.|options: \[/);
   assert.throws(() => scaffold('Combobox'), /already has a spec/);
 });
