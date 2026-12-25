@@ -20,20 +20,36 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([#115](https://github.com/MartaCondeDesign/helixds/pull/115))
-  - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
-  - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
-  - figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl)
-  - figma:rehearse and figma:build say the time against the 5-minute goal, and what to fix first by kind
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))
+  - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
+  - Use with AI: spacing.xl junto al botón de copiar
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`dd55c46`](https://github.com/MartaCondeDesign/helixds/commit/dd55c46))
+- 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws ([`d36cd1d`](https://github.com/MartaCondeDesign/helixds/commit/d36cd1d))
+- 2026-12-25 — figma:rehearse and figma:build say the time against the 5-minute goal, and what to fix first by kind ([`99f64a2`](https://github.com/MartaCondeDesign/helixds/commit/99f64a2))
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`80cd326`](https://github.com/MartaCondeDesign/helixds/commit/80cd326))
+- 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws ([`e079271`](https://github.com/MartaCondeDesign/helixds/commit/e079271))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`c230d6c`](https://github.com/MartaCondeDesign/helixds/commit/c230d6c))
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`6ef6063`](https://github.com/MartaCondeDesign/helixds/commit/6ef6063))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`7581258`](https://github.com/MartaCondeDesign/helixds/commit/7581258))
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
   - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
   - Skill: error table names TABLE_OUTER_ROWS (states in rows)
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`a92c416`](https://github.com/MartaCondeDesign/helixds/commit/a92c416))
+- 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws ([`17ac57c`](https://github.com/MartaCondeDesign/helixds/commit/17ac57c))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`b28a472`](https://github.com/MartaCondeDesign/helixds/commit/b28a472))
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
   - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
   - FileInput in Figma: page built (28 variants, audit passes), synced and stable
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`9c7a690`](https://github.com/MartaCondeDesign/helixds/commit/9c7a690))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`a8d0d56`](https://github.com/MartaCondeDesign/helixds/commit/a8d0d56))
+- 2026-12-25 — figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl) ([`8cb32e0`](https://github.com/MartaCondeDesign/helixds/commit/8cb32e0))
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
+- 2026-12-25 — Update CHANGELOG.md for #112 ([`d9eaae6`](https://github.com/MartaCondeDesign/helixds/commit/d9eaae6))
+- 2026-12-25 — List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable ([`031ddc0`](https://github.com/MartaCondeDesign/helixds/commit/031ddc0))
+- 2026-12-25 — List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected ([`2904f80`](https://github.com/MartaCondeDesign/helixds/commit/2904f80))
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10

@@ -78,7 +78,7 @@ const preview: Preview = {
       // so it must stay self-contained plain JavaScript (no outside references, no TS annotations).
       // @ts-expect-error -- untyped on purpose: Storybook evaluates this source as plain JS when indexing
       storySort: (a, b) => {
-        const sections = ['Getting Started', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
+        const sections = ['Getting Started', 'Use with AI', 'Metrics', 'Changelog', 'Foundation', 'Assets', 'Components', 'Patterns', 'Pages', 'Layout'];
         // Metrics (owner 2026-12-16): Health first, then Usage, Status, AI (Readability, Evals, AI Speed) and Accessibility.
         const metrics = ['Metrics/Health', 'Metrics/Usage', 'Metrics/Props', 'Metrics/Status', 'Metrics/Accessibility', 'Metrics/AI/Readability', 'Metrics/AI/Speed', 'Metrics/AI/Evals'];
         // Foundation: the token collections, then Missing Tokens (owner 2026-12-17) last.

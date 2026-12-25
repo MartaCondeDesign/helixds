@@ -2066,42 +2066,14 @@
   },
   {
     "date": "2026-12-25",
-    "commit": "a8d0d56",
+    "commit": "9c3561f0",
     "score": null,
     "readable": 100,
     "used": null
   },
   {
     "date": "2026-12-25",
-    "commit": "b28a472",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "a92c416",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "c230d6c",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "e079271",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "99f64a2",
+    "commit": "dd55c46",
     "score": null,
     "readable": 100,
     "used": null
