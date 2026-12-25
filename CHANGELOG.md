@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25) (latest commit)
+- 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([#114](https://github.com/MartaCondeDesign/helixds/pull/114))
+  - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
