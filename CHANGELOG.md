@@ -20,23 +20,19 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-igqof1 (latest commit)
+- 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([#108](https://github.com/MartaCondeDesign/helixds/pull/108))
+  - FileInput: componente nuevo para elegir archivos
+  - FileInput: changeset
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
   - Helix goals in Spanish, like the assessment
   - Release and Communication: changelog per published version, migration notes for breaking changes
   - Assessment: Scope done (#105)
-- 2026-12-25 — Update CHANGELOG.md for #108 ([`824ad4d`](https://github.com/MartaCondeDesign/helixds/commit/824ad4d))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-igqof1 ([`2545b11`](https://github.com/MartaCondeDesign/helixds/commit/2545b11))
 - 2026-12-25 — axe MCP Server: prueba en Helix (#101) ([`b77c006`](https://github.com/MartaCondeDesign/helixds/commit/b77c006))
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
-- 2026-12-25 — Update CHANGELOG.md for #108 ([`73a1157`](https://github.com/MartaCondeDesign/helixds/commit/73a1157))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-igqof1 ([`ddbf7ff`](https://github.com/MartaCondeDesign/helixds/commit/ddbf7ff))
-- 2026-12-25 — FileInput: changeset ([`ad6a22c`](https://github.com/MartaCondeDesign/helixds/commit/ad6a22c))
-- 2026-12-25 — FileInput: componente nuevo para elegir archivos ([`d837572`](https://github.com/MartaCondeDesign/helixds/commit/d837572))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
