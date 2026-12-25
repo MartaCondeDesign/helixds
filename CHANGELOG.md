@@ -33,6 +33,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Regenerate figma-map
   - Regenerate manifest after merging main
   - Tabs and NavItem labels to 14px (body.m.medium), Helix's base text size
+  - Page text at 14px: PageHeader description and Table cells (body.m.regular); page-structure pattern
 - 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([`f5ea6d6`](https://github.com/MartaCondeDesign/helixds/commit/f5ea6d6))
   - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
 - 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([`41eaabc`](https://github.com/MartaCondeDesign/helixds/commit/41eaabc))
