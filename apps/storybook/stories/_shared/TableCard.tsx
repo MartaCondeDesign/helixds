@@ -47,7 +47,8 @@ export function TableCard({ title, description, actions, scroll = false, columns
           </span>
         : <CardTitle title={title} actions={actions} />} padding="none">
         {/* scroll: a wide table scrolls sideways inside the card (it then can't show tooltips above its header) */}
-        {scroll ? <div style={{ overflowX: 'auto' }}>{children}</div> : children}
+        {/* tabIndex + role region: a keyboard user can focus it and scroll it with the arrows (WCAG 2.1.1, axe scrollable-region-focusable) */}
+        {scroll ? <div role="region" aria-label={typeof title === 'string' ? title : 'Table'} tabIndex={0} style={{ overflowX: 'auto' }}>{children}</div> : children}
       </Card>
     </div>
   );
