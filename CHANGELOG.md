@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai (latest commit)
+- 2026-12-25 — Storybook: página Use with AI (#103) ([#103](https://github.com/MartaCondeDesign/helixds/pull/103))
+  - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
@@ -31,17 +32,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`cd74c40`](https://github.com/MartaCondeDesign/helixds/commit/cd74c40))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`63cd12d`](https://github.com/MartaCondeDesign/helixds/commit/63cd12d))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
-- 2026-12-25 — Update CHANGELOG.md for #103 ([`c58892e`](https://github.com/MartaCondeDesign/helixds/commit/c58892e))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-use-with-ai ([`6aea729`](https://github.com/MartaCondeDesign/helixds/commit/6aea729))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
-- 2026-12-22 — Update CHANGELOG.md for #103 ([`b8ab761`](https://github.com/MartaCondeDesign/helixds/commit/b8ab761))
-- 2026-12-22 — Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt) ([`288745c`](https://github.com/MartaCondeDesign/helixds/commit/288745c))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
