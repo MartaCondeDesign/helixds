@@ -87,8 +87,8 @@ function NotificationsPage({ initialView = 'all', allRead = false }: { initialVi
         </Button>
       }
     >
-      {/* The filter sits 16px above what it filters (spacing.m); the day Cards are 24px apart (spacing.l),
-          owner 2026-12-25. */}
+      {/* Blocks (page-structure.md): the filter sits 16px above what it filters and the day Cards are 16px
+          apart, spacing.m (owner 2026-12-25). */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
         <div style={{ alignSelf: 'flex-start' }}>
           <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
@@ -104,7 +104,7 @@ function NotificationsPage({ initialView = 'all', allRead = false }: { initialVi
             />
           </Card>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-l)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
             {groups.map(({ group, rows }) => (
               <Card key={group} header={<h2 style={SECTION_TITLE}>{group}</h2>}>
                 <List label={`${group}'s notifications`} options={rows.map(toOption)} />

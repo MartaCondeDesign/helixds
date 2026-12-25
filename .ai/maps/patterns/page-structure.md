@@ -19,7 +19,9 @@ is the reference page; Pages/Projects and Pages/Notifications follow it). Page s
    icon actions (notifications, help…) in `actions`, so they sit on the title's row.
 3. **Tabs, when a page has sections you switch between.** On a settings page, `Tabs orientation="vertical"`
    on the left of the content.
-4. **Sections.** One `Card` per section, 16px apart (`semantic.spacing.m`). The section's title (an `<h2>`) and
+4. **Sections are blocks.** One `Card` per section (a block), every block 16px from the next (`semantic.spacing.m`),
+   on every page; a filter or view switch (search, Select, SegmentedControl) sits 16px above the block it filters.
+   The page header is 24px above the first block (`semantic.spacing.l`). The section's title (an `<h2>`) and
    its description go in the Card's `header`; the fields go in the body, 16px below the header
    (`component.card.header.paddingBottom`). No dividers between sections.
 5. **Fields.** At most 320px wide (a manual max-width, not a token: ADR-002), side by side in a grid when they
@@ -45,5 +47,6 @@ tooltips. A page's own text (titles, descriptions, labels, navigation) never goe
 ## Don't
 
 - Don't put section titles outside the Card or separate sections with dividers.
+- Don't space blocks (Cards) or a filter and its block other than 16px.
 - Don't write a page or section description at 12px (`body.s`).
 - Don't add a TopBar only to hold the page's icons: they go in `PageHeader actions`.

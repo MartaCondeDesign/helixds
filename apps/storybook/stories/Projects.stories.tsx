@@ -137,74 +137,77 @@ function ProjectsPage({ initialProject, initialQuery = '' }: { initialProject?: 
       description="Every product built with Helix, who owns it and how much of it uses the system."
       actions={<Button icon={IconPlus}>New project</Button>}
     >
-      {/* Search + filter (.ai/maps/patterns/search-filter.md): fields at most 320px wide (page-structure.md). */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-s)' }}>
-        <div style={{ width: 320, maxWidth: '100%' }}>
-          <Input
-            label="Search projects"
-            hideLabel
-            type="search"
-            icon={IconSearch}
-            placeholder="Search by project or owner"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-          />
+      {/* Blocks (page-structure.md): the filter row sits 16px above the table it filters, spacing.m. */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
+        {/* Search + filter (.ai/maps/patterns/search-filter.md): fields at most 320px wide (page-structure.md). */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--helix-spacing-s)' }}>
+          <div style={{ width: 320, maxWidth: '100%' }}>
+            <Input
+              label="Search projects"
+              hideLabel
+              type="search"
+              icon={IconSearch}
+              placeholder="Search by project or owner"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+            />
+          </div>
+          <div style={{ width: 200 }}>
+            <Select label="Status" hideLabel options={STATUS_OPTIONS} value={status} onChange={setStatus} />
+          </div>
+          <span style={COUNT} aria-live="polite">{rows.length} of {PROJECTS.length} projects</span>
         </div>
-        <div style={{ width: 200 }}>
-          <Select label="Status" hideLabel options={STATUS_OPTIONS} value={status} onChange={setStatus} />
-        </div>
-        <span style={COUNT} aria-live="polite">{rows.length} of {PROJECTS.length} projects</span>
-      </div>
 
-      <Card padding="none">
-        {rows.length === 0 ? (
-          <EmptyState
-            icon={IconFolderSearch}
-            title="No projects match"
-            description="Try another name or owner, or show every status."
-            action={<Button variant="secondary" onClick={clear}>Clear filters</Button>}
-          />
-        ) : (
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>Project</TableHeaderCell>
-                <TableHeaderCell>Owner</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell>Adoption</TableHeaderCell>
-                <TableHeaderCell>Updated</TableHeaderCell>
-                <TableHeaderCell><span style={VISUALLY_HIDDEN}>Details</span></TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map(p => (
-                <TableRow key={p.id}>
-                  <TableCell><span style={NAME}>{p.name}</span></TableCell>
-                  <TableCell>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-                      <Avatar label={p.owner} size="s" />
-                      {p.owner}
-                    </span>
-                  </TableCell>
-                  <TableCell><Badge variant={STATUS_VARIANT[p.status]} label={p.status} /></TableCell>
-                  <TableCell>{p.adoption}%</TableCell>
-                  <TableCell>{p.updated}</TableCell>
-                  <TableCell>
-                    <IconButton
-                      variant="ghost"
-                      size="s"
-                      icon={IconChevronRight}
-                      label={`Open ${p.name}`}
-                      aria-haspopup="dialog"
-                      onClick={() => setOpenId(p.id)}
-                    />
-                  </TableCell>
+        <Card padding="none">
+          {rows.length === 0 ? (
+            <EmptyState
+              icon={IconFolderSearch}
+              title="No projects match"
+              description="Try another name or owner, or show every status."
+              action={<Button variant="secondary" onClick={clear}>Clear filters</Button>}
+            />
+          ) : (
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell>Project</TableHeaderCell>
+                  <TableHeaderCell>Owner</TableHeaderCell>
+                  <TableHeaderCell>Status</TableHeaderCell>
+                  <TableHeaderCell>Adoption</TableHeaderCell>
+                  <TableHeaderCell>Updated</TableHeaderCell>
+                  <TableHeaderCell><span style={VISUALLY_HIDDEN}>Details</span></TableHeaderCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </Card>
+              </TableHead>
+              <TableBody>
+                {rows.map(p => (
+                  <TableRow key={p.id}>
+                    <TableCell><span style={NAME}>{p.name}</span></TableCell>
+                    <TableCell>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
+                        <Avatar label={p.owner} size="s" />
+                        {p.owner}
+                      </span>
+                    </TableCell>
+                    <TableCell><Badge variant={STATUS_VARIANT[p.status]} label={p.status} /></TableCell>
+                    <TableCell>{p.adoption}%</TableCell>
+                    <TableCell>{p.updated}</TableCell>
+                    <TableCell>
+                      <IconButton
+                        variant="ghost"
+                        size="s"
+                        icon={IconChevronRight}
+                        label={`Open ${p.name}`}
+                        aria-haspopup="dialog"
+                        onClick={() => setOpenId(p.id)}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </Card>
+      </div>
 
       <SidePanel label={open?.name ?? 'Project'} expanded={!!open} onDismiss={() => setOpenId(undefined)}>
         {open && <ProjectDetails project={open} />}
