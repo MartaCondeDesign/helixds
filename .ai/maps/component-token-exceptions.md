@@ -32,7 +32,7 @@ fully wired: a row only disappears from the table when its `fontSize` *and* `fon
 straight into the **same named** `semantic.textStyle.{key}` (not just two values that happen to resolve to
 a matching style — the actual reference has to name it). As of 2026-08-23, every `component.*`
 fontSize/fontWeight token aliases a Text Style's own sub-property directly — `component.badge.fontSize` →
-`{semantic.textStyle.caption-semibold.fontSize}`, not a step short at `{primitive.fontSize.s}` — the full
+`{semantic.textStyle.caption.semibold.fontSize}`, not a step short at `{primitive.fontSize.s}` — the full
 `primitive → semantic.textStyle → component` chain the rest of the token layers already use. Getting there
 took a few kinds of fixes, worth remembering as the pattern for the next gap:
 - **Filling in the untokenized half** — Button (`fontWeight`), Avatar (`fontSize`), and
@@ -60,7 +60,7 @@ took a few kinds of fixes, worth remembering as the pattern for the next gap:
   after every other fix — value matched, but not wired to *that* size's actual style. Fixed by turning each
   into a `fontWeight.{size}` object (mirroring the `fontSize.{size}` shape it already had), one entry per
   size pointing at its own correct style — `component.button.fontWeight.xs/s/m` →
-  `{semantic.textStyle.caption-semibold.fontWeight}`, `.l` → `{...body-m-semibold...}`, `.xl` →
+  `{semantic.textStyle.caption.semibold.fontWeight}`, `.l` → `{...body-m-semibold...}`, `.xl` →
   `{...body-l-semibold...}`. `globals.css` updated to match (the shared `font-weight` declaration moved out
   of each component's base rule into its per-size rule, alongside `font-size`). Every value is identical to
   before — this only makes explicit, per size, which named style it belongs to.

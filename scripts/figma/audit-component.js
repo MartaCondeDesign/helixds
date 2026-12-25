@@ -260,7 +260,7 @@ if (EXPECTED.colors && theme) {
 // 8 layout + 9 binding
 const norm = s => String(s).toLowerCase().replace(/[\s/.\-]+/g, '.').replace(/^\.|\.$/g, '');
 // code token → the names a correct Figma variable can have: with or without its category prefix
-// (semantic.color.fill.page → fill/page in Theme; semantic.spacing.component-l → spacing/component/l)
+// (semantic.color.fill.page → fill/page in Theme; semantic.spacing.component.l → spacing/component/l)
 const accepted = target => { const rest = target.split('.').slice(1); return [norm(rest.join('.')), norm(rest.slice(1).join('.'))]; };
 const FIGMA_KEY = { height: 'height', width: 'width', paddingTop: 'paddingTop', paddingRight: 'paddingRight', paddingBottom: 'paddingBottom', paddingLeft: 'paddingLeft', itemSpacing: 'itemSpacing', cornerRadius: 'topLeftRadius' };
 const WEIGHT = { thin: 100, extralight: 200, light: 300, regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800, black: 900 };

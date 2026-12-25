@@ -63,7 +63,7 @@
         "paddingTop": {
           "value": 24,
           "token": "component.card.padding",
-          "figma": "semantic.spacing.component-xl"
+          "figma": "semantic.spacing.component.xl"
         },
         "cornerRadius": {
           "value": 8,
@@ -92,30 +92,30 @@
           "token": "component.card.header.fontFamily",
           "figma": "heading-l-bold"
         },
-        "textStyle": "heading-l-bold"
+        "textStyle": "textStyle/heading/l/bold"
       },
       "card-body": {
         "fontSize": {
           "value": 14,
-          "token": "semantic.textStyle.body-m-regular.fontSize",
+          "token": "semantic.textStyle.body.m.regular.fontSize",
           "figma": "body-m-regular"
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
           "value": 400,
-          "token": "semantic.textStyle.body-m-regular.fontWeight",
+          "token": "semantic.textStyle.body.m.regular.fontWeight",
           "figma": "body-m-regular"
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-regular.fontFamily",
+          "token": "semantic.textStyle.body.m.regular.fontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     },
     "padding=none": {
@@ -147,30 +147,30 @@
           "token": "component.card.header.fontFamily",
           "figma": "heading-l-bold"
         },
-        "textStyle": "heading-l-bold"
+        "textStyle": "textStyle/heading/l/bold"
       },
       "card-body": {
         "fontSize": {
           "value": 14,
-          "token": "semantic.textStyle.body-m-regular.fontSize",
+          "token": "semantic.textStyle.body.m.regular.fontSize",
           "figma": "body-m-regular"
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
           "value": 400,
-          "token": "semantic.textStyle.body-m-regular.fontWeight",
+          "token": "semantic.textStyle.body.m.regular.fontWeight",
           "figma": "body-m-regular"
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-regular.fontFamily",
+          "token": "semantic.textStyle.body.m.regular.fontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     }
   }

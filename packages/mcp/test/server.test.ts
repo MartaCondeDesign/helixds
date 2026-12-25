@@ -115,7 +115,7 @@ describe('@helixds/mcp', () => {
   it('helix_search_tokens ignores words that name no token, and says when nothing matches fully', async () => {
     const button = await call('helix_search_tokens', { query: 'primary button hover' });
     assert.deepEqual(button.data.ignored, ['button']);
-    assert.equal(button.data.results[0].path, 'color.fill.primary-interactive-hover');
+    assert.equal(button.data.results[0].path, 'color.fill.primary.interactive.hover');
     const border = await call('helix_search_tokens', { query: 'hover border' });
     assert.match(border.data.note, /No token matches all/);
   });

@@ -174,7 +174,7 @@ to `Responsive`. See `.ai/skills/tokens-to-figma.md` → Phase 5/6/7 for the exa
 
 `pnpm verify:tokens` (`scripts/verify-token-naming.ts`) checks new/renamed **keys** in `tokens.json`
 against the naming rules above (no `rest`/`active`/`subtle`/`strong`/`brand`, icon tokens never
-aliasing `text.*`, AND — since 2026-08-25 — that every `-light`/`-dark`/`-lightest`/`-darkest` key
+aliasing `text.*`, AND — since 2026-08-25 — that every `.light`/`.dark`/`.lightest`/`.darkest` key
 actually resolves lighter/darker than its role's base tone and its own siblings, via
 `checkRelativeLightness` in `token-naming-lib.ts`: it follows the alias chain to a literal hex,
 computes HSL lightness, and compares) — run it after adding a token. `pnpm token:add` runs this same
@@ -333,8 +333,8 @@ skipping semantic:
 
 **Color** — `primitive → semantic → component`, component always goes through semantic, full grammar:
 - `primitive.color.{scale}.{50-900}` — e.g. `blue.600`
-- `semantic.color.{surface}.{role}[-interactive][-modifier][-state]` — `surface` = `fill`/`text`/`icon`/`border`,
-  e.g. `fill.primary-interactive-hover`
+- `semantic.color.{surface}.{role}[.interactive][.modifier][.state]` — `surface` = `fill`/`text`/`icon`/`border`,
+  e.g. `fill.primary.interactive.hover`
 - `component.{name}.{surface}.{variant}[-state]` — e.g. `button.fill.primary-hover` → aliases the `semantic.*` token above
 
 **Spacing** — percentage-keyed primitive scale, `100` = `16px` (`1rem`) anchor; component tokens still alias
@@ -361,7 +361,7 @@ scale from — the named steps themselves are the source of truth):
 - **`semantic.textStyle.{key}`** — a DTCG **composite** token (`$type: "typography"`), added 2026-08-23. Each
   `$value` is an object aliasing 4 primitives at once — `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`
   (the last aliasing `semantic.lineHeight.{fontSize's key}`, per the pairing rule below) — under one named
-  role, e.g. `semantic.textStyle.body-s-medium`. These 16 styles mirror the Figma file's Text Styles 1:1
+  role, e.g. `semantic.textStyle.body.s.medium`. These 16 styles mirror the Figma file's Text Styles 1:1
   (`.ai/skills/tokens-to-figma.md` → Phase 6) — they ARE the semantic layer for typography; `component.*`
   tokens should match one of these (by fontSize+fontWeight combo) before falling back to a direct primitive
   alias. `scripts/text-styles.ts` loads and reshapes this JSON for `scripts/audit-token-exceptions.ts` and
@@ -370,8 +370,8 @@ scale from — the named steps themselves are the source of truth):
   var per sub-property (`--helix-textStyle-body-s-medium-fontSize`, etc.) instead of the single-leaf path
   every other token takes — this is currently the only composite token category in the file.
 - `component.{name}.fontSize`/`fontWeight` → alias a **sub-property of the matching `semantic.textStyle.*`**
-  when one exists (added 2026-08-23) — e.g. `badge.fontSize` → `{semantic.textStyle.caption-semibold.fontSize}`,
-  `badge.fontWeight` → `{semantic.textStyle.caption-semibold.fontWeight}`. This is a path that continues
+  when one exists (added 2026-08-23) — e.g. `badge.fontSize` → `{semantic.textStyle.caption.semibold.fontSize}`,
+  `badge.fontWeight` → `{semantic.textStyle.caption.semibold.fontWeight}`. This is a path that continues
   *past* a composite token into one of its own sub-properties — `resolveRef()` (`build.ts`) and `getNode()`
   (`scripts/audit-token-exceptions.ts`) both special-case this: reaching a composite mid-path routes the
   remaining segments into its `$value` object instead of treating them as further child keys. Falls back to
@@ -410,10 +410,23 @@ rule targets; it only applies where the varying part IS the size scale itself.
 
 ### Semantic naming vocabulary (decided 2026-08-21)
 
-Formalized as a JSON Schema at `contracts/token-naming.schema.json` — the `{role}[-interactive][-modifier]
-[-state]` grammar below, plus the banned-segment list, as `enum`/`pattern` constraints instead of only prose.
+**A dot joins every level of a token's name; a dash never does** (owner 2026-12-25). `color.border.neutral.light`,
+`color.fill.primary.interactive.hover`, `spacing.component.xs`, `textStyle.body.m.regular`, `color.chart.series.1.light`,
+`shadow.xl.up` — never `color.border.neutral.light`. Each level is its own group in `tokens.json`. The CSS var doesn't
+change, since it joins the levels with dashes anyway: `--helix-color-border-neutral-light`. Figma names its variables
+and Text Styles with `/` and `-` (`color/border/neutral-light`, `body-m-regular`); the Figma builder reads both forms
+as the same name.
+- **A base value that has tones beside it is its group's `$root` token** (DTCG 2025.10): `color.border.neutral` is
+  `"neutral": { "$root": { … }, "light": { … }, "dark": { … } }`. It is still called `color.border.neutral` and its var is
+  `--helix-color-border-neutral`; an alias to it names the group, `{semantic.color.border.neutral}` (the DTCG schema allows no `$` in a reference). A dark value for it
+  in `tokens.dark.json` goes in the same `$root` slot: a plain token there would replace the whole group in dark mode.
+- `pnpm verify:tokens` fails a key with a dash in the layers this rule covers (`checkNoDash`, scripts/token-naming-lib.ts).
+
+
+Formalized as a JSON Schema at `contracts/token-naming.schema.json` — the `{role}[.interactive][.modifier]
+[.state]` grammar below, plus the banned-segment list, as `enum`/`pattern` constraints instead of only prose.
 It validates a key's STRUCTURE (right words, right order) — it does NOT and cannot check whether a
-`-light`/`-dark` modifier is correct relative to a token's siblings (e.g. whether this is genuinely the
+`.light`/`.dark` modifier is correct relative to a token's siblings (e.g. whether this is genuinely the
 lightest of three tones in its group), since that's a comparison across resolved values, not something a
 per-key schema can see. `scripts/verify-token-naming.ts` still owns that relative check — the schema and
 the script are complementary, not redundant; read the schema's own `description`/`counterExamples` fields
@@ -424,20 +437,20 @@ for the worked-through reasoning.
 - **`light` / `dark` (and `lightest` / `darkest`) are modifiers for tones *added on top of* a role's
   base value — the base itself never carries one.** Every semantic color role has one base tone (its
   plain name, e.g. `neutral`, `primary`, `surface`) plus zero or more tones added beside it. A tone
-  lighter than the base gets `-light` (or `-lightest` if there's an even lighter one past that); a
-  tone darker than the base gets `-dark` (or `-darkest`). The base keeps the bare role name — it does
+  lighter than the base gets `.light` (or `.lightest` if there's an even lighter one past that); a
+  tone darker than the base gets `.dark` (or `.darkest`). The base keeps the bare role name — it does
   NOT get a modifier just because it happens to be the darkest or lightest value in the group.
   - Example: `border.default` (the original/base value) → `border.neutral`; `border.subtle` (lighter
-    than base, added alongside it) → `border.neutral-light`; `border.strong` (darker than base) →
-    `border.neutral-dark`.
+    than base, added alongside it) → `border.neutral.light`; `border.strong` (darker than base) →
+    `border.neutral.dark`.
   - Example: `text.default` (the base — the only body-text color before `secondary`/`tertiary` were
-    split out) → `text.neutral`, **not** `text.neutral-dark`, even though it's visually the darkest
-    tone in the group. `text.secondary` (lighter than base) → `text.neutral-light`; `text.tertiary`
-    (lighter still) → `text.neutral-lightest`.
-  - Same logic outside gray scales: `fill.surface` (base) stays plain; `fill.surface-dark` (a darker
+    split out) → `text.neutral`, **not** `text.neutral.dark`, even though it's visually the darkest
+    tone in the group. `text.secondary` (lighter than base) → `text.neutral.light`; `text.tertiary`
+    (lighter still) → `text.neutral.lightest`.
+  - Same logic outside gray scales: `fill.surface` (base) stays plain; `fill.surface.dark` (a darker
     surface added on top of it) gets the modifier.
-  - `subtle` always maps to a `-light` modifier on the non-base tone it describes. `strong` always
-    maps to `-dark`. Neither word ever survives as-is.
+  - `subtle` always maps to a `.light` modifier on the non-base tone it describes. `strong` always
+    maps to `.dark`. Neither word ever survives as-is.
 - **Icon color uses its own `icon.*` semantic family**, mirroring `text.*` role-for-role but bound
   independently (see `contracts/components/Icon.json` `colorRules`). Component-level icon tokens
   (`button.icon.*`, `select.icon.*`, etc.) alias `semantic.color.icon.*`.
@@ -446,29 +459,29 @@ for the worked-through reasoning.
   anti-synonyms there too, so this keeps tokens and props consistent). `press` maps to the CSS
   `:active` pseudo-class — the pseudo-class name itself doesn't change, only the token name does.
   Example: `button.fill.primary-rest` → `button.fill.primary-default`.
-- **A semantic key's full grammar** (decided 2026-08-21): `{role}[-interactive][-modifier][-state]`,
+- **A semantic key's full grammar** (decided 2026-08-21, dots since 2026-12-25): `{role}[.interactive][.modifier][.state]`,
   read in that order — the object key it lives under (`fill`/`text`/`icon`/`border`) is the "surface"
   and isn't repeated in the key itself.
   - **`role`** — `neutral`, `primary`, `secondary`, `danger`, `success`, `warning`, `info`, etc.
   - **`interactive`** — the literal word, present only when this exact role+modifier combination
-    has genuine interaction-state siblings (a `-hover` and/or `-press` variant). It exists to
+    has genuine interaction-state siblings (a `.hover` and/or `.press` variant). It exists to
     disambiguate a role that gets used BOTH as a plain static value (a headline in `primary` text
     color, no states) AND as an interactive fill/border (a `primary` button, which does have
     hover/press) — the same role name would otherwise be ambiguous about which one a given key is.
-    Once a role is interactive, its base value becomes explicit: `fill.primary` → `fill.primary-interactive-default`.
+    Once a role is interactive, its base value becomes explicit: `fill.primary` → `fill.primary.interactive.default`.
   - **Skip `interactive` for a role that is interactive by definition, with no non-interactive
-    counterpart to disambiguate from** — e.g. `text.link`/`text.link-hover` stay as-is. A link token
+    counterpart to disambiguate from** — e.g. `text.link`/`text.link.hover` stay as-is. A link token
     never has a "static, non-clickable" sibling use, so the marker adds no information; only add it
     where the SAME role name is genuinely also used somewhere non-interactive.
   - **`modifier`** — `light`/`dark`/`lightest`/`darkest`, per the base-tone rule above. Sits after
     `interactive`, before `state`.
   - **`state`** — `default`/`hover`/`press`/`disabled`, present ONLY when `interactive` is present.
-  - Examples: `fill.primary` → `fill.primary-interactive-default`; `fill.primary-hover` →
-    `fill.primary-interactive-hover`; `fill.primary-light` (a lighter tint, also has its own hover)
-    → `fill.primary-interactive-light-default`; `fill.primary-light-hover` →
-    `fill.primary-interactive-light-hover`. But `fill.success-light` (a badge background — no hover
+  - Examples: `fill.primary` → `fill.primary.interactive.default`; `fill.primary.hover` →
+    `fill.primary.interactive.hover`; `fill.primary.light` (a lighter tint, also has its own hover)
+    → `fill.primary.interactive.light.default`; `fill.primary.light.hover` →
+    `fill.primary.interactive.light.hover`. But `fill.success.light` (a badge background — no hover
     sibling of its own) stays plain, no `interactive` layer.
-  - When adding a new token, ask: does this exact value have (or will it have) a `-hover`/`-press`
+  - When adding a new token, ask: does this exact value have (or will it have) a `.hover`/`.press`
     sibling, AND is the role also used somewhere non-interactive? Both yes → add `interactive` and
     make the state explicit. Either no → leave it plain.
 
@@ -482,7 +495,7 @@ custom property at all — the naming vocabulary is shared, the storage mechanis
   `semantic.easing.{base,in,out,gentle}`, `semantic.transform.{lift,scale}.{s,m,l}`, and
   `semantic.blur.{enter}`. None of these have a role/modifier/state axis like color does — they're flat
   named scales (a short enum with a `$description` each), so there's no grammar schema to write for them
-  the way `contracts/token-naming.schema.json` formalizes color's `{role}[-interactive][-modifier][-state]`.
+  the way `contracts/token-naming.schema.json` formalizes color's `{role}[.interactive][.modifier][.state]`.
   `component.*` tokens should alias one of these (`component.avatarGroup.hover.lift` →
   `{semantic.transform.lift.m}`) the same way `component.button.transition` aliases
   `{semantic.duration.base}` — never a raw px/ms/number literal at the component layer unless it's a

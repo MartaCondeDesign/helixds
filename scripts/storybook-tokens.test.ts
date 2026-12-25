@@ -32,7 +32,7 @@ const plain = allRows.filter(row => row.token.$type !== 'typography'); // a typo
 describe('Foundation token rows (_tokens.tsx)', () => {
   it('reads every primitive and semantic token in tokens.json', () => {
     assert.ok(allRows.length > 300, `only ${allRows.length} rows`);
-    assert.ok(allRows.some(row => row.path === 'primitive.shadow.dark.xl-up'), 'nested groups are walked');
+    assert.ok(allRows.some(row => row.path === 'primitive.shadow.dark.xl.up'), 'nested groups are walked');
   });
 
   it('names each token by the CSS var the build really writes', () => {

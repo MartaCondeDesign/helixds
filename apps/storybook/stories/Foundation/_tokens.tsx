@@ -35,7 +35,7 @@ function nodeAt(path: string): unknown {
 }
 
 /** The build's name rule (packages/tokens/CLAUDE.md → Name rules): drop `semantic.`, keep `primitive-`. */
-export const cssVarOf = (path: string) => `--helix-${path.split('.').filter((part, i) => !(i === 0 && part === 'semantic')).join('-')}`;
+export const cssVarOf = (path: string) => `--helix-${path.split('.').filter((part, i) => part !== '$root' && !(i === 0 && part === 'semantic')).join('-')}`;
 
 /** Every token below `path` (e.g. `primitive.spacing`, `semantic.fontSize`), in tokens.json order. */
 export function tokenRows(path: string): TokenRow[] {
@@ -46,7 +46,11 @@ export function tokenRows(path: string): TokenRow[] {
       return;
     }
     if (!node || typeof node !== 'object') return;
-    for (const [key, child] of Object.entries(node as Group)) if (!key.startsWith('$')) walk(child, [...at, key]);
+    // A group's $root token (DTCG 2025.10) is the group's own base value: it takes the group's path.
+    for (const [key, child] of Object.entries(node as Group)) {
+      if (key === '$root') walk(child, at);
+      else if (!key.startsWith('$')) walk(child, [...at, key]);
+    }
   };
   walk(nodeAt(path), []);
   return rows;
@@ -62,7 +66,9 @@ export function resolvedCss(token: TokenLeaf): { alias?: string; css: string } {
   let alias: string | undefined;
   for (let hops = 0; current && isAlias(current.$value) && hops < 10; hops++) {
     alias ??= current.$value.slice(1, -1);
-    const target = nodeAt(current.$value.slice(1, -1));
+    const named = nodeAt(current.$value.slice(1, -1));
+    // A reference to a group means its $root token (DTCG 2025.10).
+    const target = !isLeaf(named) && named && typeof named === 'object' ? (named as Group)['$root'] : named;
     current = isLeaf(target) ? target : undefined;
   }
   if (!current) return { alias, css: '—' };

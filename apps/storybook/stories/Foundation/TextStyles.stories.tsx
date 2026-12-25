@@ -7,7 +7,8 @@ import { cssVarOf } from './_tokens';
 import tokensJson from '../../../../packages/tokens/src/tokens.json';
 import { TEXT_STYLES } from '../../../../scripts/text-styles';
 
-const textStyleTokens = tokensJson.semantic.textStyle as unknown as Record<string, TokenLeaf>;
+const textStyleTokens = tokensJson.semantic.textStyle as unknown as Record<string, unknown>;
+const textStyleToken = (path: string) => path.split('.').reduce<unknown>((n, k) => (n as Record<string, unknown> | undefined)?.[k], textStyleTokens) as TokenLeaf | undefined;
 
 const meta: Meta = {
   title: 'Foundation/Text Styles',
@@ -61,14 +62,14 @@ export const All: Story = {
               </thead>
               <tbody>
                 {TEXT_STYLES.filter(style => style.group === group).map(style => {
-                  const token = textStyleTokens[style.key];
+                  const token = textStyleToken(style.path);
                   const value = (token?.$value ?? {}) as Record<string, unknown>;
-                  const cssVar = cssVarOf(`semantic.textStyle.${style.key}`);
+                  const cssVar = cssVarOf(`semantic.textStyle.${style.path}`);
                   return (
                     <tr key={style.key} style={{ borderTop: '1px solid var(--helix-color-border-neutral-light)' }}>
                       <td style={td}>
                         <div style={{ ...mono, fontSize: 12, fontWeight: 600, color: 'var(--helix-color-text-neutral)' }}>{style.name}</div>
-                        <div style={{ ...mono, color: 'var(--helix-color-text-neutral-lightest)' }}>textStyle.{style.key}</div>
+                        <div style={{ ...mono, color: 'var(--helix-color-text-neutral-lightest)' }}>textStyle.{style.path}</div>
                       </td>
                       <td style={td}>
                         <div style={{ ...mono, color: 'var(--helix-color-text-neutral-lightest)', lineHeight: 1.6 }}>

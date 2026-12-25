@@ -92,7 +92,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.text.neutral-light"
+                "text": "semantic.color.text.neutral.light"
               }
             }
           ],
@@ -289,7 +289,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.text.neutral-light"
+                "text": "semantic.color.text.neutral.light"
               }
             }
           ],
@@ -486,7 +486,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.text.neutral-light"
+                "text": "semantic.color.text.neutral.light"
               }
             }
           ],
@@ -683,7 +683,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.text.neutral-light"
+                "text": "semantic.color.text.neutral.light"
               }
             }
           ],
@@ -880,7 +880,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.text.neutral-light"
+                "text": "semantic.color.text.neutral.light"
               }
             }
           ],

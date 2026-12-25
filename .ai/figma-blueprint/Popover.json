@@ -63,7 +63,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-medium",
+              "textStyle": "textStyle/body/s/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -83,7 +83,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -109,27 +109,27 @@
             "paddingTop": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingRight": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingBottom": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingLeft": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "itemSpacing": {
               "value": 12,
               "token": "component.popover.gap",
-              "figma": "semantic.spacing.component-m"
+              "figma": "semantic.spacing.component.m"
             },
             "cornerRadius": {
               "value": 8,
@@ -215,7 +215,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-medium",
+              "textStyle": "textStyle/body/s/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -235,7 +235,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -261,27 +261,27 @@
             "paddingTop": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingRight": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingBottom": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingLeft": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "itemSpacing": {
               "value": 12,
               "token": "component.popover.gap",
-              "figma": "semantic.spacing.component-m"
+              "figma": "semantic.spacing.component.m"
             },
             "cornerRadius": {
               "value": 8,
@@ -367,7 +367,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-medium",
+              "textStyle": "textStyle/body/s/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -387,7 +387,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -413,27 +413,27 @@
             "paddingTop": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingRight": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingBottom": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingLeft": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "itemSpacing": {
               "value": 12,
               "token": "component.popover.gap",
-              "figma": "semantic.spacing.component-m"
+              "figma": "semantic.spacing.component.m"
             },
             "cornerRadius": {
               "value": 8,
@@ -519,7 +519,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-medium",
+              "textStyle": "textStyle/body/s/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -539,7 +539,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "body-s-regular",
+              "textStyle": "textStyle/body/s/regular",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -565,27 +565,27 @@
             "paddingTop": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingRight": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingBottom": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "paddingLeft": {
               "value": 16,
               "token": "component.popover.padding",
-              "figma": "semantic.spacing.component-l"
+              "figma": "semantic.spacing.component.l"
             },
             "itemSpacing": {
               "value": 12,
               "token": "component.popover.gap",
-              "figma": "semantic.spacing.component-m"
+              "figma": "semantic.spacing.component.m"
             },
             "cornerRadius": {
               "value": 8,

@@ -4,7 +4,7 @@
  *
  * Layer naming → CSS var:
  *   primitive.color.blue.600    → --helix-primitive-color-blue-600
- *   semantic.color.fill.primary-interactive-default → --helix-color-fill-primary-interactive-default
+ *   semantic.color.fill.primary.interactive.default → --helix-color-fill-primary-interactive-default
  *   component.button.fill.primary-default → --helix-button-fill-primary-default
  *
  * Run: pnpm --filter @helixds/tokens build
@@ -51,11 +51,17 @@ type CSSVar = {
 // Same naming rule flatten() uses, applied to a DTCG reference path.
 function refToCssVar(value: unknown): string | undefined {
   if (typeof value !== 'string' || !/^\{[^}]+\}$/.test(value)) return undefined;
-  const [layer, ...rest] = value.slice(1, -1).split('.');
+  // A group's base value is its `$root` token (DTCG 2025.10). An alias names the group ({semantic.color.border.neutral}),
+  // which is --helix-color-border-neutral; a `$root` segment, if one is written, is left out of the var too.
+  const [layer, ...rest] = value.slice(1, -1).split('.').filter(part => part !== ROOT);
   return '--helix-' + (layer === 'primitive' ? ['primitive', ...rest] : rest).join('-');
 }
 
 // ─── Resolve DTCG references ({a.b.c} → value) ───────────────────────────────
+
+/** DTCG 2025.10's root token: a group's own base value, beside its children (color.border.neutral.$root next to
+ *  color.border.neutral.light). Its path and CSS var drop the segment: --helix-color-border-neutral. */
+const ROOT = '$root';
 
 function resolveRef(value: string, root: Tree): string {
   if (!isAlias(value)) return value;
@@ -77,6 +83,8 @@ function resolveRef(value: string, root: Tree): string {
     node = (node as Record<string, unknown>)[key];
   }
   if (typeof node === 'string') return resolveRef(node, root); // landed on a composite sub-property's alias/literal
+  // {a.b} naming a group that has a root token means that root token.
+  if (typeof node === 'object' && node !== null && !('$value' in node) && ROOT in node) node = (node as Tree)[ROOT];
   if (typeof node === 'object' && node !== null && '$value' in node) {
     const t = node as TokenNode;
     if (isComposite(t)) {
@@ -90,8 +98,8 @@ function resolveRef(value: string, root: Tree): string {
 // ─── Flatten tree to CSS vars ─────────────────────────────────────────────────
 
 function flatten(obj: Tree, root: Tree, prefix: string[], layer: CSSVar['layer']): CSSVar[] {
-  return Object.entries(obj).flatMap(([key, val]) => {
-    if (key.startsWith('$')) return [];
+  return Object.entries(obj).flatMap(([rawKey, val]) => {
+    if (rawKey.startsWith('$') && rawKey !== ROOT) return [];
     const node = val as Tree;
     if ('$value' in node) {
       const token = node as unknown as TokenNode;
@@ -100,22 +108,24 @@ function flatten(obj: Tree, root: Tree, prefix: string[], layer: CSSVar['layer']
       // primitive.*  → --helix-primitive-{path}
       // semantic.*   → --helix-{path} (strip 'semantic.' prefix)
       // component.*  → --helix-{path} (strip 'component.' prefix)
+      // A $root token takes its group's own name (no segment of its own).
       const basePrefix = layer === 'primitive' ? ['primitive', ...prefix] : prefix;
+      const key = rawKey === ROOT ? [] : [rawKey];
 
       if (isComposite(token)) {
-        // One CSS var per sub-property — e.g. semantic.textStyle.body-s-medium.fontSize →
+        // One CSS var per sub-property — e.g. semantic.textStyle.body.s.medium.fontSize →
         // --helix-textStyle-body-s-medium-fontSize. A sub-value is an alias or a literal of its own type.
         return Object.entries(token.$value).map(([subKey, subVal]) => {
-          const name = '--helix-' + [...basePrefix, key, subKey].join('-').replace(/\./g, '-');
+          const name = '--helix-' + [...basePrefix, ...key, subKey].join('-').replace(/\./g, '-');
           return { name, value: cssOf(subVal, TYPOGRAPHY_TYPES[subKey], root), layer, description: token.$description, alias: refToCssVar(subVal) };
         });
       }
 
       const rawValue = cssOf(token.$value, token.$type, root, token.$extensions);
-      const name = '--helix-' + [...basePrefix, key].join('-').replace(/\./g, '-');
+      const name = '--helix-' + [...basePrefix, ...key].join('-').replace(/\./g, '-');
       return [{ name, value: rawValue, layer, description: token.$description, alias: refToCssVar(token.$value) }];
     }
-    return flatten(node, root, [...prefix, key], layer);
+    return flatten(node, root, [...prefix, rawKey], layer);
   });
 }
 
@@ -243,7 +253,7 @@ function buildTs(obj: Tree, root: Tree, indent = 1): string[] {
   const pad = '  '.repeat(indent);
   const lines: string[] = [];
   for (const [key, val] of Object.entries(obj)) {
-    if (key.startsWith('$')) continue;
+    if (key.startsWith('$') && key !== ROOT) continue; // a $root token stays `$root` in the constants
     const node = val as Tree;
     // A key needs quoting if it has any non-identifier character, OR starts with a digit — the
     // original check only tested the first case, which let `2xl`/`100` (spacing/size/fontSize scale

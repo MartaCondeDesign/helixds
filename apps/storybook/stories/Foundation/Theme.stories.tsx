@@ -16,8 +16,25 @@ export default meta;
 type Story = StoryObj;
 
 type ColorToken = { $value: string; $type: string; $description?: string };
+/** One surface's tokens by their name under it, levels joined by dots (`neutral.light`); a group's $root token
+ *  (DTCG 2025.10) is the group's own name (`neutral`). */
 type ColorGroup = Record<string, ColorToken>;
-const semanticColor = tokensJson.semantic.color as unknown as Record<string, ColorGroup>;
+function flatGroup(node: Record<string, unknown>, at: string[] = []): ColorGroup {
+  return Object.entries(node).reduce<ColorGroup>((out, [key, child]) => {
+    if ((key.startsWith('$') && key !== '$root') || !child || typeof child !== 'object') return out;
+    const where = key === '$root' ? at : [...at, key];
+    if ('$value' in child) out[where.join('.')] = child as ColorToken;
+    else Object.assign(out, flatGroup(child as Record<string, unknown>, where));
+    return out;
+  }, {});
+}
+const semanticColor: Record<string, ColorGroup> = Object.fromEntries(
+  Object.entries(tokensJson.semantic.color as unknown as Record<string, Record<string, unknown>>)
+    .filter(([kind]) => !kind.startsWith('$'))
+    .map(([kind, group]) => [kind, flatGroup(group)]),
+);
+/** The CSS var of a token named `kind` + `key` (`border`, `neutral.light` → --helix-color-border-neutral-light). */
+const colorVar = (kind: string, key: string) => `--helix-color-${kind}-${key.replace(/\./g, '-')}`;
 
 function primitiveRef(value: string): string {
   return value.startsWith('{') && value.endsWith('}') ? value.slice(1, -1) : value;
@@ -37,7 +54,7 @@ function useResolvedHexes(): Record<string, string> {
       const next: Record<string, string> = {};
       for (const [kind, group] of Object.entries(semanticColor)) {
         for (const key of Object.keys(group)) {
-          const varName = `--helix-color-${kind}-${key}`;
+          const varName = colorVar(kind, key);
           next[`${kind}-${key}`] = styles.getPropertyValue(varName).trim() || varName;
         }
       }
@@ -114,13 +131,13 @@ function ColorTable({ kind, tokens, hexes }: { kind: ColorKind; tokens: ColorGro
       </thead>
       <tbody>
         {Object.entries(tokens).map(([key, tok]) => {
-          const hex = hexes[`${kind}-${key}`] ?? `--helix-color-${kind}-${key}`;
+          const hex = hexes[`${kind}-${key}`] ?? colorVar(kind, key);
           return (
             <tr key={key} style={{ borderTop: '1px solid var(--helix-color-border-neutral-light)' }}>
               <td style={tdStyle}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-xs)' }}>
-                  <SwatchPreview kind={kind} varName={`--helix-color-${kind}-${key}`} />
-                  <code style={{ fontSize: 12, color: 'var(--helix-color-text-neutral)' }}>{kind}-{key}</code>
+                  <SwatchPreview kind={kind} varName={colorVar(kind, key)} />
+                  <code style={{ fontSize: 12, color: 'var(--helix-color-text-neutral)' }}>{kind}.{key}</code>
                 </div>
               </td>
               <td style={tdStyle}>
