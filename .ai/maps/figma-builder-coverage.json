@@ -23,19 +23,13 @@
     },
     {
       "name": "Avatar",
-      "status": "gaps",
+      "status": "ready",
       "variants": 6,
       "calls": 1,
       "gaps": [],
-      "findings": [
-        "layout: avatar-initials lineHeight: Figma 18 ≠ code 12 (primitive.lineHeight.normal) (2 variants, e.g. size=s, src.=false)",
-        "layout: avatar-initials lineHeight: Figma 21 ≠ code 14 (primitive.lineHeight.normal) (size=l, src.=false)"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token"
-      ]
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "AvatarGroup",
@@ -89,14 +83,29 @@
     },
     {
       "name": "Chart",
-      "status": "no-spec",
-      "gaps": [],
+      "status": "gaps",
+      "variants": 0,
+      "calls": 0,
+      "gaps": [
+        "variant=line, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=line, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=area, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=area, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=bar, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=bar, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=stacked-bar, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=stacked-bar, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=donut, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=donut, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=timeline, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "variant=timeline, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "no variant to build"
+      ],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts",
       "minutes": 15,
       "fits": false,
       "blockers": [
-        "spec"
+        "axis"
       ]
     },
     {
@@ -151,44 +160,93 @@
     },
     {
       "name": "DatePicker",
-      "status": "no-spec",
+      "status": "gaps",
+      "variants": 18,
+      "calls": 2,
       "gaps": [],
-      "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "findings": [
+        "spacing: date-picker-wrapper: paddingLeft = 12 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "spacing: date-picker-wrapper: paddingRight = 4 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "ring: invalid=false, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=false, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=true, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=true, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none"
+      ],
       "minutes": 15,
       "fits": false,
       "blockers": [
-        "spec"
+        "token",
+        "other"
       ]
     },
     {
       "name": "DateRangePicker",
-      "status": "no-spec",
+      "status": "gaps",
+      "variants": 18,
+      "calls": 2,
       "gaps": [],
-      "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "findings": [
+        "spacing: date-range-picker-wrapper: paddingLeft = 12 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "spacing: date-range-picker-wrapper: paddingRight = 4 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "layout: date-range-picker-separator fontSize: Figma none ≠ code 14 (primitive.fontSize.m) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "layout: date-range-picker-separator lineHeight: Figma auto ≠ code 21 (primitive.lineHeight.normal) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "layout: date-range-picker-separator fontWeight: Figma none ≠ code 400 (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "layout: date-range-picker-separator fontFamily: Figma none ≠ code Inter (primitive.fontFamily.sans) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
+        "ring: invalid=false, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=false, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=true, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
+        "ring: invalid=true, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none"
+      ],
       "minutes": 15,
       "fits": false,
       "blockers": [
-        "spec"
+        "token",
+        "layout",
+        "other"
       ]
     },
     {
       "name": "FAB",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        "options: a list-count axis with no item component — name it in the contract's figma.childProps.options",
-        "no variant to build",
-        "INSTANCE_SWAP icon: no layer fab-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
+      "variants": 29,
+      "calls": 2,
+      "gaps": [],
+      "findings": [
+        "layout: fab-actions: outside its parent options=3, expanded=true, disabled=false, state=default (x 0, width 24 in 48) — anchor it to its side (constraints) (options=3, expanded=true, disabled=false, state=default)",
+        "layout: fab-actions: outside its parent options=4, expanded=true, disabled=false, state=default (x 0, width 24 in 48) — anchor it to its side (constraints) (options=4, expanded=true, disabled=false, state=default)",
+        "layout: fab-actions: outside its parent options=5, expanded=true, disabled=false, state=default (x 0, width 24 in 48) — anchor it to its side (constraints) (options=5, expanded=true, disabled=false, state=default)",
+        "layout: fab-actions: outside its parent options=6, expanded=true, disabled=false, state=default (x 0, width 24 in 48) — anchor it to its side (constraints) (options=6, expanded=true, disabled=false, state=default)",
+        "layout: fab-actions: outside its parent options=7, expanded=true, disabled=false, state=default (x 0, width 24 in 48) — anchor it to its side (constraints) (options=7, expanded=true, disabled=false, state=default)",
+        "layout: fab-actions: outside its parent options=3, expanded=true, disabled=false, state=hover (x 0, width 24 in 48) — anchor it to its side (constraints) (options=3, expanded=true, disabled=false, state=hover)",
+        "layout: fab-actions: outside its parent options=4, expanded=true, disabled=false, state=hover (x 0, width 24 in 48) — anchor it to its side (constraints) (options=4, expanded=true, disabled=false, state=hover)",
+        "layout: fab-actions: outside its parent options=5, expanded=true, disabled=false, state=hover (x 0, width 24 in 48) — anchor it to its side (constraints) (options=5, expanded=true, disabled=false, state=hover)",
+        "layout: fab-actions: outside its parent options=6, expanded=true, disabled=false, state=hover (x 0, width 24 in 48) — anchor it to its side (constraints) (options=6, expanded=true, disabled=false, state=hover)",
+        "layout: fab-actions: outside its parent options=7, expanded=true, disabled=false, state=hover (x 0, width 24 in 48) — anchor it to its side (constraints) (options=7, expanded=true, disabled=false, state=hover)",
+        "layout: fab-actions: outside its parent options=3, expanded=true, disabled=false, state=press (x 0, width 24 in 48) — anchor it to its side (constraints) (options=3, expanded=true, disabled=false, state=press)",
+        "layout: fab-actions: outside its parent options=4, expanded=true, disabled=false, state=press (x 0, width 24 in 48) — anchor it to its side (constraints) (options=4, expanded=true, disabled=false, state=press)",
+        "layout: fab-actions: outside its parent options=5, expanded=true, disabled=false, state=press (x 0, width 24 in 48) — anchor it to its side (constraints) (options=5, expanded=true, disabled=false, state=press)",
+        "layout: fab-actions: outside its parent options=6, expanded=true, disabled=false, state=press (x 0, width 24 in 48) — anchor it to its side (constraints) (options=6, expanded=true, disabled=false, state=press)",
+        "layout: fab-actions: outside its parent options=7, expanded=true, disabled=false, state=press (x 0, width 24 in 48) — anchor it to its side (constraints) (options=7, expanded=true, disabled=false, state=press)",
+        "layout: fab-actions: outside its parent options=3, expanded=true, disabled=false, state=focus (x 0, width 24 in 48) — anchor it to its side (constraints) (options=3, expanded=true, disabled=false, state=focus)",
+        "layout: fab-actions: outside its parent options=4, expanded=true, disabled=false, state=focus (x 0, width 24 in 48) — anchor it to its side (constraints) (options=4, expanded=true, disabled=false, state=focus)",
+        "layout: fab-actions: outside its parent options=5, expanded=true, disabled=false, state=focus (x 0, width 24 in 48) — anchor it to its side (constraints) (options=5, expanded=true, disabled=false, state=focus)",
+        "layout: fab-actions: outside its parent options=6, expanded=true, disabled=false, state=focus (x 0, width 24 in 48) — anchor it to its side (constraints) (options=6, expanded=true, disabled=false, state=focus)",
+        "layout: fab-actions: outside its parent options=7, expanded=true, disabled=false, state=focus (x 0, width 24 in 48) — anchor it to its side (constraints) (options=7, expanded=true, disabled=false, state=focus)",
+        "layout: fab-icon width: Figma 28 ≠ code 20 (24 variants, e.g. options=2, expanded=true, disabled=false, state=default)",
+        "layout: fab-icon height: Figma 28 ≠ code 20 (24 variants, e.g. options=2, expanded=true, disabled=false, state=default)",
+        "ring: options=2, expanded=false, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=2, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=3, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=4, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=5, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=6, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma",
+        "ring: options=7, expanded=true, disabled=false, state=focus: code draws a focus outline here — no ring in Figma"
       ],
-      "findings": [],
       "minutes": 15,
       "fits": false,
       "blockers": [
-        "item",
-        "part"
+        "layout",
+        "other"
       ]
     },
     {
@@ -203,15 +261,13 @@
     },
     {
       "name": "Icon",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 1,
+      "calls": 1,
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts",
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "spec"
-      ]
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "IconButton",
@@ -255,36 +311,23 @@
     },
     {
       "name": "Modal",
-      "status": "gaps",
+      "status": "ready",
       "variants": 1,
       "calls": 1,
       "gaps": [],
-      "findings": [
-        "spacing: Modal › modal-header: paddingRight = 72 is a literal — bind a spacing variable"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token"
-      ]
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "MultiSelect",
-      "status": "gaps",
+      "status": "ready",
       "variants": 36,
       "calls": 2,
       "gaps": [],
-      "findings": [
-        "spacing: multi-select-field: paddingLeft = 3 is a literal — bind a spacing variable (36 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)",
-        "spacing: multi-select-field: paddingTop = 3 is a literal — bind a spacing variable (36 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)",
-        "spacing: multi-select-field: paddingBottom = 3 is a literal — bind a spacing variable (36 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)",
-        "spacing: multi-select-trigger: paddingLeft = 9 is a literal — bind a spacing variable (18 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token"
-      ]
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "NavItem",
@@ -308,19 +351,13 @@
     },
     {
       "name": "RadioButton",
-      "status": "gaps",
+      "status": "ready",
       "variants": 14,
       "calls": 2,
       "gaps": [],
-      "findings": [
-        "spacing: radio-control: topLeftRadius = 8 is a literal — bind a radius variable (14 variants, e.g. checked=false, invalid=false, disabled=false, state=default)",
-        "spacing: radio-dot: topLeftRadius = 3 is a literal — bind a radius variable (7 variants, e.g. checked=true, invalid=false, disabled=false, state=default)"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token"
-      ]
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "RadioGroup",
@@ -354,18 +391,13 @@
     },
     {
       "name": "SidePanel",
-      "status": "gaps",
+      "status": "ready",
       "variants": 2,
       "calls": 1,
       "gaps": [],
-      "findings": [
-        "spacing: side-panel-header: paddingRight = 72 is a literal — bind a spacing variable (2 variants, e.g. placement=right)"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token"
-      ]
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Spinner",
@@ -389,15 +421,13 @@
     },
     {
       "name": "Table",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 1,
+      "calls": 1,
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts",
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "spec"
-      ]
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Tabs",

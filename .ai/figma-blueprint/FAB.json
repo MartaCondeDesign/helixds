@@ -8,17 +8,780 @@
     "focus"
   ],
   "ring": "fab-root",
-  "trees": {},
-  "colors": {},
-  "warnings": [
-    "expanded=false, disabled=false, state=default: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=false, disabled=false, state=hover: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=false, disabled=false, state=press: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=false, disabled=false, state=focus: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=false, disabled=true, state=default: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=true, disabled=false, state=default: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=true, disabled=false, state=hover: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=true, disabled=false, state=press: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]",
-    "expanded=true, disabled=false, state=focus: no root at [data-helix-part=\"fab-root-wrapper\"] [data-helix-part=\"fab-root-wrapper\"]"
-  ]
+  "trees": {
+    "expanded=false, disabled=false": {
+      "layer": "fab-root-wrapper",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "children": [
+        {
+          "layer": "fab-root",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 48,
+            "h": 48
+          },
+          "children": [
+            {
+              "layer": "fab-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 20,
+                "h": 20
+              },
+              "children": [],
+              "icon": {
+                "name": "IconPlus",
+                "size": 20
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.inverse"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FIXED",
+            "v": "FIXED"
+          },
+          "bind": {
+            "cornerRadius": {
+              "value": 9999,
+              "token": "component.fab.radius",
+              "figma": "semantic.radius.full"
+            },
+            "width": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            },
+            "height": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            }
+          },
+          "shadow": "shadow / m",
+          "vars": {
+            "fill": "semantic.color.fill.primary.interactive.default"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "width": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        },
+        "height": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        }
+      }
+    },
+    "expanded=false, disabled=true": {
+      "layer": "fab-root-wrapper",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "children": [
+        {
+          "layer": "fab-root",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 48,
+            "h": 48
+          },
+          "children": [
+            {
+              "layer": "fab-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 20,
+                "h": 20
+              },
+              "children": [],
+              "icon": {
+                "name": "IconPlus",
+                "size": 20
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.disabled"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "flags": [
+            "disabled"
+          ],
+          "sizing": {
+            "h": "FIXED",
+            "v": "FIXED"
+          },
+          "bind": {
+            "cornerRadius": {
+              "value": 9999,
+              "token": "component.fab.radius",
+              "figma": "semantic.radius.full"
+            },
+            "width": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            },
+            "height": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            }
+          },
+          "vars": {
+            "fill": "semantic.color.fill.disabled"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "width": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        },
+        "height": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        }
+      }
+    },
+    "expanded=true, disabled=false": {
+      "layer": "fab-root-wrapper",
+      "kind": "frame",
+      "id": "0",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "children": [
+        {
+          "layer": "fab-root",
+          "kind": "frame",
+          "id": "1",
+          "size": {
+            "w": 48,
+            "h": 48
+          },
+          "children": [
+            {
+              "layer": "fab-icon",
+              "kind": "icon",
+              "id": "2",
+              "size": {
+                "w": 28.28,
+                "h": 28.28
+              },
+              "children": [],
+              "icon": {
+                "name": "IconPlus",
+                "size": 28
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              },
+              "vars": {
+                "text": "semantic.color.icon.inverse"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "FIXED",
+            "v": "FIXED"
+          },
+          "bind": {
+            "cornerRadius": {
+              "value": 9999,
+              "token": "component.fab.radius",
+              "figma": "semantic.radius.full"
+            },
+            "width": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            },
+            "height": {
+              "value": 48,
+              "token": "component.fab.height",
+              "figma": "semantic.size.xl"
+            }
+          },
+          "shadow": "shadow / m",
+          "vars": {
+            "fill": "semantic.color.fill.primary.interactive.default"
+          }
+        },
+        {
+          "layer": "fab-actions",
+          "kind": "frame",
+          "id": "3",
+          "size": {
+            "w": 48,
+            "h": 48
+          },
+          "children": [
+            {
+              "layer": "fab-action",
+              "kind": "frame",
+              "id": "4",
+              "size": {
+                "w": 36,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "icon-root",
+                  "kind": "icon",
+                  "id": "5",
+                  "size": {
+                    "w": 16,
+                    "h": 16
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconUserPlus",
+                    "size": 16
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "absolute": {
+                "x": 6,
+                "y": -44,
+                "right": 6,
+                "bottom": 56
+              },
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FIXED",
+                "v": "FIXED"
+              },
+              "bind": {
+                "cornerRadius": {
+                  "value": 9999,
+                  "token": "component.fab.radius",
+                  "figma": "semantic.radius.full"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                },
+                "width": {
+                  "value": 36,
+                  "token": "component.fab.action.height",
+                  "figma": "primitive.size.225"
+                },
+                "height": {
+                  "value": 36,
+                  "token": "component.fab.action.height",
+                  "figma": "primitive.size.225"
+                }
+              },
+              "shadow": "shadow / s",
+              "vars": {
+                "fill": "semantic.color.fill.page",
+                "stroke": "semantic.color.border.neutral"
+              }
+            },
+            {
+              "layer": "fab-action 2",
+              "kind": "frame",
+              "id": "6",
+              "size": {
+                "w": 36,
+                "h": 36
+              },
+              "children": [
+                {
+                  "layer": "icon-root 2",
+                  "kind": "icon",
+                  "id": "7",
+                  "size": {
+                    "w": 16,
+                    "h": 16
+                  },
+                  "children": [],
+                  "icon": {
+                    "name": "IconDownload",
+                    "size": 16
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "vars": {
+                    "text": "semantic.color.icon.neutral"
+                  }
+                }
+              ],
+              "absolute": {
+                "x": 6,
+                "y": -88,
+                "right": 6,
+                "bottom": 100
+              },
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "FIXED",
+                "v": "FIXED"
+              },
+              "bind": {
+                "cornerRadius": {
+                  "value": 9999,
+                  "token": "component.fab.radius",
+                  "figma": "semantic.radius.full"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                },
+                "width": {
+                  "value": 36,
+                  "token": "component.fab.action.height",
+                  "figma": "primitive.size.225"
+                },
+                "height": {
+                  "value": 36,
+                  "token": "component.fab.action.height",
+                  "figma": "primitive.size.225"
+                }
+              },
+              "shadow": "shadow / s",
+              "vars": {
+                "fill": "semantic.color.fill.page",
+                "stroke": "semantic.color.border.neutral"
+              }
+            }
+          ],
+          "absolute": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "layout": {
+            "mode": "VERTICAL",
+            "primary": "MIN",
+            "counter": "MIN",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
+      "sizing": {
+        "h": "FIXED",
+        "v": "FIXED"
+      },
+      "bind": {
+        "width": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        },
+        "height": {
+          "value": 48,
+          "token": "component.fab.height",
+          "figma": "semantic.size.xl"
+        }
+      }
+    }
+  },
+  "colors": {
+    "expanded=false, disabled=false, state=default": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "expanded=false, disabled=false, state=hover": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1d4ed8"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1d4ed8"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "expanded=false, disabled=false, state=press": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1e40af"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1e40af"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "expanded=false, disabled=false, state=focus": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb",
+          "ring": "outline"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb",
+          "ring": "outline"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        }
+      }
+    },
+    "expanded=false, disabled=true, state=default": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#f1f5f9"
+        },
+        "fab-icon": {
+          "text": "#94a3b8"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1e293b"
+        },
+        "fab-icon": {
+          "text": "#475569"
+        }
+      }
+    },
+    "expanded=true, disabled=false, state=default": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "fab-action 2": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root 2": {
+          "text": "#0f172a"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "fab-action 2": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        }
+      }
+    },
+    "expanded=true, disabled=false, state=hover": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1d4ed8"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "fab-action 2": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root 2": {
+          "text": "#0f172a"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1d4ed8"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "fab-action 2": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        }
+      }
+    },
+    "expanded=true, disabled=false, state=press": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1e40af"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "fab-action 2": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root 2": {
+          "text": "#0f172a"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#1e40af"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "fab-action 2": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        }
+      }
+    },
+    "expanded=true, disabled=false, state=focus": {
+      "light": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb",
+          "ring": "outline"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root": {
+          "text": "#0f172a"
+        },
+        "fab-action 2": {
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0"
+        },
+        "icon-root 2": {
+          "text": "#0f172a"
+        }
+      },
+      "dark": {
+        "fab-root-wrapper": {},
+        "fab-root": {
+          "fill": "#2563eb",
+          "ring": "outline"
+        },
+        "fab-icon": {
+          "text": "#ffffff"
+        },
+        "fab-actions": {},
+        "fab-action": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root": {
+          "text": "#f1f5f9"
+        },
+        "fab-action 2": {
+          "fill": "#0f172a",
+          "stroke": "#334155"
+        },
+        "icon-root 2": {
+          "text": "#f1f5f9"
+        }
+      }
+    }
+  },
+  "warnings": []
 }

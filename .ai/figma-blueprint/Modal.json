@@ -26,7 +26,7 @@
           "id": "1",
           "size": {
             "w": 560,
-            "h": 56.39
+            "h": 64
           },
           "children": [
             {
@@ -34,7 +34,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 464,
+                "w": 460,
                 "h": 32.39
               },
               "children": [],
@@ -48,10 +48,54 @@
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
+            },
+            {
+              "layer": "modal-close",
+              "kind": "frame",
+              "id": "3",
+              "size": {
+                "w": 40,
+                "h": 40
+              },
+              "children": [
+                {
+                  "layer": "icon-button",
+                  "kind": "instance",
+                  "id": "4",
+                  "size": {
+                    "w": 40,
+                    "h": 40
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "IconButton",
+                    "props": {
+                      "icon": "IconX",
+                      "label": "Close",
+                      "size": "l",
+                      "variant": "ghost"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
             }
           ],
           "layout": {
-            "mode": "VERTICAL",
+            "mode": "HORIZONTAL",
             "primary": "MIN",
             "counter": "MIN",
             "wrap": false
@@ -67,65 +111,20 @@
               "figma": "semantic.spacing.component.xl"
             },
             "paddingRight": {
-              "value": 72,
-              "token": null,
-              "figma": null
+              "value": 24,
+              "token": "component.modal.padding",
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingLeft": {
               "value": 24,
               "token": "component.modal.padding",
               "figma": "semantic.spacing.component.xl"
+            },
+            "itemSpacing": {
+              "value": 12,
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             }
-          }
-        },
-        {
-          "layer": "modal-close",
-          "kind": "frame",
-          "id": "3",
-          "size": {
-            "w": 40,
-            "h": 40
-          },
-          "children": [
-            {
-              "layer": "icon-button",
-              "kind": "instance",
-              "id": "4",
-              "size": {
-                "w": 40,
-                "h": 40
-              },
-              "children": [],
-              "of": {
-                "component": "IconButton",
-                "props": {
-                  "icon": "IconX",
-                  "label": "Close",
-                  "size": "l",
-                  "variant": "ghost"
-                }
-              },
-              "sizing": {
-                "h": "HUG",
-                "v": "HUG"
-              }
-            }
-          ],
-          "absolute": {
-            "x": 504,
-            "y": 16,
-            "right": 16,
-            "bottom": 344
-          },
-          "layout": {
-            "mode": "HORIZONTAL",
-            "primary": "MIN",
-            "counter": "MIN",
-            "wrap": false
-          },
-          "sizing": {
-            "h": "HUG",
-            "v": "HUG"
           }
         },
         {
@@ -134,7 +133,7 @@
           "id": "5",
           "size": {
             "w": 560,
-            "h": 287.61
+            "h": 280
           },
           "children": [],
           "textAlign": "LEFT",
@@ -381,7 +380,6 @@
     }
   },
   "warnings": [
-    "modal-header paddingRight = 72px comes from no --helix-* token",
     "modal-body: its typography comes from no semantic.textStyle — no Text Style to apply"
   ]
 }

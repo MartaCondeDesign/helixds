@@ -365,6 +365,75 @@ export const SPECS: Record<string, Spec> = {
   },
   // list sets (list-count): measured once from the story's options; pnpm figma:build draws options 2–7 as instances of
   // the item component (contract figma.childProps), each row's texts and checked / disabled flags from code
+  DatePicker: {
+    story: 'components-datepicker--default',
+    axes: { invalid: ['false', 'true'], disabled: ['false', 'true'], fullWidth: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'open'],
+    args: v => ({ label: 'Date', required: true, description: 'Helper text', invalid: v.invalid === 'true', disabled: v.disabled === 'true', fullWidth: v.fullWidth === 'true' }),
+    // code shows the error instead of the description: only the invalid variants get it
+    blueprintArgs: (v): Record<string, string> => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
+    parts: {
+      '(root)': { part: 'date-picker-root' },
+      'date-picker-label': { part: 'date-picker-label', text: true },
+      'date-picker-required': { part: 'date-picker-required', text: true },
+      'date-picker-wrapper': { part: 'date-picker-wrapper', fill: true, stroke: true },
+      'date-picker-description': { part: 'date-picker-description', text: true },
+      'date-picker-error': { part: 'date-picker-error', text: true },
+    },
+    target: 'date-picker-wrapper',
+  },
+  DateRangePicker: {
+    story: 'components-daterangepicker--default',
+    axes: { invalid: ['false', 'true'], disabled: ['false', 'true'], fullWidth: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'open'],
+    args: v => ({ label: 'Dates', required: true, description: 'Helper text', invalid: v.invalid === 'true', disabled: v.disabled === 'true', fullWidth: v.fullWidth === 'true' }),
+    blueprintArgs: (v): Record<string, string> => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
+    parts: {
+      '(root)': { part: 'date-range-picker-root' },
+      'date-range-picker-label': { part: 'date-range-picker-label', text: true },
+      'date-range-picker-required': { part: 'date-range-picker-required', text: true },
+      'date-range-picker-wrapper': { part: 'date-range-picker-wrapper', fill: true, stroke: true },
+      'date-range-picker-separator': { part: 'date-range-picker-separator', text: true },
+      'date-range-picker-description': { part: 'date-range-picker-description', text: true },
+      'date-range-picker-error': { part: 'date-range-picker-error', text: true },
+    },
+    target: 'date-range-picker-wrapper',
+  },
+  Table: {
+    story: 'components-table--default',
+    // no VARIANT of its own in Figma (a COMPONENT): its rows are TableRow instances, hover is the row's own state
+    axes: {},
+    states: ['default'],
+    args: () => ({}),
+    parts: {
+      // header cells and cells are TableHeaderCell / TableCell instances: their texts are checked on their own components
+      '(root)': { part: 'table', fill: true, stroke: true },
+    },
+    target: 'table',
+  },
+  Icon: {
+    story: 'components-icon--default',
+    // Icon has no set of its own: the ✨ Icons page holds one COMPONENT per Tabler icon (icons-to-figma). Its spec
+    // measures the drawing's size and color so the audit checks every instance against code
+    axes: {},
+    states: ['default'],
+    args: () => ({}),
+    parts: { '(root)': { part: 'icon-root' } }, // its color is the instance's: set where it is used
+    target: 'icon-root',
+  },
+  Chart: {
+    story: 'components-chart--default',
+    // categories and series are list-count axes: measured once from the story, drawn at every count
+    axes: { variant: ['line', 'area', 'bar', 'stacked-bar', 'donut', 'timeline'] },
+    states: ['default', 'hover'],
+    args: v => ({ variant: v.variant! }),
+    parts: {
+      '(root)': { part: 'chart-root' },
+      'chart-legend': { part: 'chart-legend' },
+      'chart-legend-swatch': { part: 'chart-legend-swatch', fill: true },
+    },
+    target: 'chart-canvas',
+  },
   ChipGroup: {
     story: 'components-chipgroup--default',
     axes: { size: ['s', 'm'], disabled: ['false', 'true'] },

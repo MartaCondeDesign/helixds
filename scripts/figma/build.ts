@@ -233,7 +233,7 @@ export function plan(name: string) {
     const props = Object.fromEntries(axes.filter(a => a.name in all).map(a => [a.name, all[a.name]!]));
     const missing = axes.filter(a => !(a.name in all) && a !== listAxis).map(a => a.name);
     if (missing.length) { problems.push(`${key}: the blueprint has no ${missing.join(', ')} — add the axis to the spec in scripts/figma/expected-styles.ts`); continue; }
-    for (const count of listAxis && item ? listAxis.values : [null]) {
+    for (let count of listAxis && item ? listAxis.values : [null]) {
     if (count) props[listAxis!.name] = count;
     const vname = axes.map(a => `${a.name}=${props[a.name]}`).join(', ');
     if (seen.has(vname)) continue; seen.add(vname);
@@ -241,6 +241,9 @@ export function plan(name: string) {
     if (treeKey === undefined) { problems.push(`${vname}: no layer tree in the blueprint`); continue; }
     const words = Object.values(props).concat(props.disabled === 'true' ? ['disabled'] : []);
     const tree = structuredClone(bp.trees[treeKey]!) as Node;
+    // a variant code draws with no rows (FAB collapsed: the actions aren't on screen) exists at the first count only
+    const repeats = (t: BpNode) => layers(t).some(f => f.kind === 'frame' && f.children.some((c, i) => f.children.findIndex(d => base(d.layer) === base(c.layer)) !== i));
+    if (count && !repeats(tree as BpNode)) { if (count !== listAxis!.values[0]) continue; count = null; }
     const sw = new Map<string, number>(); // a stroked layer's weight, for its stroke-less variants
     for (const t of Object.values(bp.trees)) for (const n of layers(t)) if (n.bind?.strokeWeight) sw.set(n.layer, n.bind.strokeWeight.value);
     (function annotate(n: Node, parent: Node | null) {
@@ -514,12 +517,14 @@ export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: st
   // ── the build: every variant in one call when it fits, else in parts ──
   const all = p.build.variants.map(v => ({ name: v.name, ring: v.ring, ...(v.glow ? { glow: v.glow } : {}), tree: slim(v.tree) }));
   const { variants: _v, ...head } = p.build;
+  const single = all.length === 1 && all[0]!.name === '';
   const part = (vs: typeof all, i: number, n: number, last: boolean, audit: boolean) => {
     const used = new Set(JSON.stringify(vs).match(/"component":"\w+"/g)?.map(s => s.slice(13, -1)) ?? []);
     const build = { ...head, name: opts.as, variants: vs, uses: head.uses.filter(u => used.has(u)), ...(last ? {} : { properties: [] }), ...(n > 1 ? { part: { i, n, total: all.length, first: all[0]?.name } } : {}) };
     const code = [fill(builderCode, '__BUILD__', JSON.stringify(pack(build)))];
     if (last) code.push(
-      `const table = await (async () => {\nconst CONFIG = { setId: built.setId, ...${JSON.stringify(p.propstar)} };\n${propstar}\n})();`,
+      // one component with no VARIANT (Modal, Icon, Table) has no variants to lay out in a table
+      single ? 'const table = null;' : `const table = await (async () => {\nconst CONFIG = { setId: built.setId, ...${JSON.stringify(p.propstar)} };\n${propstar}\n})();`,
       `const card = await (async () => {\n${docCard}\n})();`,
       ...(audit ? [`const audit = ${auditScript('built.setId', expectedOf(entries, 1))};`] : []),
       `return { ...built, table, card${audit ? ', audit' : ''} };`);

@@ -456,6 +456,8 @@ async function rootSelector(page: Page, spec: Spec, scopeSel: string | null) {
     while (el?.parentElement?.closest('[data-helix-part]')?.getAttribute('data-helix-part')?.startsWith(prefix!)) el = el.parentElement.closest('[data-helix-part]');
     return el?.getAttribute('data-helix-part') ?? target;
   }, { target: spec.target, scopeSel });
+  // the scope can be the root itself (FAB's scope is fab-root-wrapper, the part the climb ends on)
+  if (scopeSel && await page.locator(scopeSel).first().evaluate((el, p) => el.matches(`[data-helix-part="${p}"]`), part).catch(() => false)) return scopeSel;
   return `${scopeSel ? scopeSel + ' ' : ''}[data-helix-part="${part}"]`;
 }
 

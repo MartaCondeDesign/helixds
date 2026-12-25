@@ -24,7 +24,7 @@
           "id": "1",
           "size": {
             "w": 400,
-            "h": 56.39
+            "h": 64
           },
           "children": [
             {
@@ -32,7 +32,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 304,
+                "w": 300,
                 "h": 32.39
               },
               "children": [],
@@ -46,10 +46,54 @@
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
+            },
+            {
+              "layer": "side-panel-close",
+              "kind": "frame",
+              "id": "3",
+              "size": {
+                "w": 40,
+                "h": 40
+              },
+              "children": [
+                {
+                  "layer": "icon-button",
+                  "kind": "instance",
+                  "id": "4",
+                  "size": {
+                    "w": 40,
+                    "h": 40
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "IconButton",
+                    "props": {
+                      "icon": "IconX",
+                      "label": "Close",
+                      "size": "l",
+                      "variant": "ghost"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
             }
           ],
           "layout": {
-            "mode": "VERTICAL",
+            "mode": "HORIZONTAL",
             "primary": "MIN",
             "counter": "MIN",
             "wrap": false
@@ -65,65 +109,20 @@
               "figma": "semantic.spacing.component.xl"
             },
             "paddingRight": {
-              "value": 72,
-              "token": null,
-              "figma": null
+              "value": 24,
+              "token": "component.sidePanel.padding",
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingLeft": {
               "value": 24,
               "token": "component.sidePanel.padding",
               "figma": "semantic.spacing.component.xl"
+            },
+            "itemSpacing": {
+              "value": 12,
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             }
-          }
-        },
-        {
-          "layer": "side-panel-close",
-          "kind": "frame",
-          "id": "3",
-          "size": {
-            "w": 40,
-            "h": 40
-          },
-          "children": [
-            {
-              "layer": "icon-button",
-              "kind": "instance",
-              "id": "4",
-              "size": {
-                "w": 40,
-                "h": 40
-              },
-              "children": [],
-              "of": {
-                "component": "IconButton",
-                "props": {
-                  "icon": "IconX",
-                  "label": "Close",
-                  "size": "l",
-                  "variant": "ghost"
-                }
-              },
-              "sizing": {
-                "h": "HUG",
-                "v": "HUG"
-              }
-            }
-          ],
-          "absolute": {
-            "x": 344,
-            "y": 16,
-            "right": 16,
-            "bottom": 664
-          },
-          "layout": {
-            "mode": "HORIZONTAL",
-            "primary": "MIN",
-            "counter": "MIN",
-            "wrap": false
-          },
-          "sizing": {
-            "h": "HUG",
-            "v": "HUG"
           }
         },
         {
@@ -132,7 +131,7 @@
           "id": "5",
           "size": {
             "w": 400,
-            "h": 663.61
+            "h": 656
           },
           "children": [],
           "textAlign": "LEFT",
@@ -185,7 +184,7 @@
       "id": "0",
       "size": {
         "w": 1280,
-        "h": 125.39
+        "h": 133
       },
       "children": [
         {
@@ -194,7 +193,7 @@
           "id": "1",
           "size": {
             "w": 1280,
-            "h": 56.39
+            "h": 64
           },
           "children": [
             {
@@ -202,7 +201,7 @@
               "kind": "text",
               "id": "2",
               "size": {
-                "w": 1184,
+                "w": 1180,
                 "h": 32.39
               },
               "children": [],
@@ -216,10 +215,54 @@
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
+            },
+            {
+              "layer": "side-panel-close",
+              "kind": "frame",
+              "id": "3",
+              "size": {
+                "w": 40,
+                "h": 40
+              },
+              "children": [
+                {
+                  "layer": "icon-button",
+                  "kind": "instance",
+                  "id": "4",
+                  "size": {
+                    "w": 40,
+                    "h": 40
+                  },
+                  "children": [],
+                  "of": {
+                    "component": "IconButton",
+                    "props": {
+                      "icon": "IconX",
+                      "label": "Close",
+                      "size": "l",
+                      "variant": "ghost"
+                    }
+                  },
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "MIN",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "HUG"
+              }
             }
           ],
           "layout": {
-            "mode": "VERTICAL",
+            "mode": "HORIZONTAL",
             "primary": "MIN",
             "counter": "MIN",
             "wrap": false
@@ -235,65 +278,20 @@
               "figma": "semantic.spacing.component.xl"
             },
             "paddingRight": {
-              "value": 72,
-              "token": null,
-              "figma": null
+              "value": 24,
+              "token": "component.sidePanel.padding",
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingLeft": {
               "value": 24,
               "token": "component.sidePanel.padding",
               "figma": "semantic.spacing.component.xl"
+            },
+            "itemSpacing": {
+              "value": 12,
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             }
-          }
-        },
-        {
-          "layer": "side-panel-close",
-          "kind": "frame",
-          "id": "3",
-          "size": {
-            "w": 40,
-            "h": 40
-          },
-          "children": [
-            {
-              "layer": "icon-button",
-              "kind": "instance",
-              "id": "4",
-              "size": {
-                "w": 40,
-                "h": 40
-              },
-              "children": [],
-              "of": {
-                "component": "IconButton",
-                "props": {
-                  "icon": "IconX",
-                  "label": "Close",
-                  "size": "l",
-                  "variant": "ghost"
-                }
-              },
-              "sizing": {
-                "h": "HUG",
-                "v": "HUG"
-              }
-            }
-          ],
-          "absolute": {
-            "x": 1224,
-            "y": 16,
-            "right": 16,
-            "bottom": 69
-          },
-          "layout": {
-            "mode": "HORIZONTAL",
-            "primary": "MIN",
-            "counter": "MIN",
-            "wrap": false
-          },
-          "sizing": {
-            "h": "HUG",
-            "v": "HUG"
           }
         },
         {
@@ -404,7 +402,6 @@
     }
   },
   "warnings": [
-    "side-panel-header paddingRight = 72px comes from no --helix-* token (2 variants)",
     "side-panel-body: its typography comes from no semantic.textStyle — no Text Style to apply (2 variants)"
   ]
 }

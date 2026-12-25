@@ -64,7 +64,8 @@
     "expanded=false, disabled=false, state=focus": {
       "light": {
         "fab-root": {
-          "fill": "#2563eb"
+          "fill": "#2563eb",
+          "ring": "outline"
         },
         "fab-icon": {
           "fill": "#ffffff"
@@ -72,7 +73,8 @@
       },
       "dark": {
         "fab-root": {
-          "fill": "#2563eb"
+          "fill": "#2563eb",
+          "ring": "outline"
         },
         "fab-icon": {
           "fill": "#ffffff"
@@ -154,7 +156,8 @@
     "expanded=true, disabled=false, state=focus": {
       "light": {
         "fab-root": {
-          "fill": "#2563eb"
+          "fill": "#2563eb",
+          "ring": "outline"
         },
         "fab-icon": {
           "fill": "#ffffff"
@@ -162,7 +165,8 @@
       },
       "dark": {
         "fab-root": {
-          "fill": "#2563eb"
+          "fill": "#2563eb",
+          "ring": "outline"
         },
         "fab-icon": {
           "fill": "#ffffff"

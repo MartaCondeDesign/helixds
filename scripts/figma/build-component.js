@@ -81,7 +81,8 @@ const built = await (async () => {
   let page = figma.root.children.find(p => p.name.trim() === BUILD.name);
   if (page) {
     await page.loadAsync();
-    if (page.findAllWithCriteria({ types: ['COMPONENT_SET'] }).some(s => s.name === BUILD.name))
+    // a set, or one component with no variants (Modal) standing on its own
+    if (page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).some(s => s.name === BUILD.name && (s.type === 'COMPONENT_SET' || s.parent?.type !== 'COMPONENT_SET')))
       return { error: `${BUILD.name} already has a component set on its page. The builder only builds new sets: a rebuild deletes the instances other components hold. Rebuild on purpose (delete the old set first, with the owner) or change the set in place.` };
   } else {
     page = figma.createPage(); page.name = BUILD.name;

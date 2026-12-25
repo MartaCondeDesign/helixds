@@ -28,7 +28,7 @@ export const KNOWN: Record<string, string> = {};
 
 /** Core components with no spec yet (2026-12-18). A NEW component isn't in this list: it needs a spec before its commit
  *  (pnpm figma:spec <Name>). Give one of these its spec → take it off. */
-export const NO_SPEC_YET = ['Chart', 'DatePicker', 'DateRangePicker', 'Icon', 'Table'];
+export const NO_SPEC_YET: string[] = [];
 
 /** What figma-map says each component draws: VARIANT name → values and rule, `state` aside. */
 function variantsOf(name: string): Record<string, { values: string[]; rule?: string }> | null {
@@ -62,8 +62,8 @@ export function check() {
 const pascalToKebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 /** A new spec, from the contract and figma-map. */
-export function scaffold(name: string): string {
-  if (SPECS[name]) throw new Error(`${name} already has a spec in scripts/figma/expected-styles.ts`);
+export function scaffold(name: string, opts: { over?: boolean } = {}): string {
+  if (SPECS[name] && !opts.over) throw new Error(`${name} already has a spec in scripts/figma/expected-styles.ts`);
   const fv = variantsOf(name);
   if (!fv) throw new Error(`${name} is not in .ai/maps/figma-map.json: run pnpm docs:figma-map`);
   const contract = read(`contracts/components/${name}.json`);

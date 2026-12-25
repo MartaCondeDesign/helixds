@@ -1617,12 +1617,9 @@
     row-gap:          var(--helix-spacing-2xs);
     box-sizing:       border-box;
     min-height:       var(--helix-select-height);
-    /* Chips centered in the 32px field: padding = (field − chip) / 2 − border, i.e. 4px from the OUTER
-       edge on every side. The chevron side keeps Select's own trailing room. */
-    padding:          calc((var(--helix-select-height) - var(--helix-chip-height-s)) / 2 - var(--helix-borderWidth-thin))
-                      var(--helix-primitive-spacing-250)
-                      calc((var(--helix-select-height) - var(--helix-chip-height-s)) / 2 - var(--helix-borderWidth-thin))
-                      calc((var(--helix-select-height) - var(--helix-chip-height-s)) / 2 - var(--helix-borderWidth-thin));
+    /* Tokens only (owner 2026-12-25): 3xs above and below, 2xs at the start. One row of chips is centered by
+       the min height and align-items; the chevron side keeps Select's own trailing room. */
+    padding:          var(--helix-spacing-3xs) var(--helix-primitive-spacing-250) var(--helix-spacing-3xs) var(--helix-spacing-2xs);
     background-color: var(--helix-select-fill-default);
     border:           var(--helix-borderWidth-thin) solid var(--helix-select-border-default);
     border-radius:    var(--helix-select-radius);
@@ -1662,8 +1659,8 @@
     flex:        1;
     min-width:   40px; /* room to click past the last chip — per-component min-width, not tokenized (CLAUDE.md) */
     height:      var(--helix-chip-height-s);
-    /* With no chips, the placeholder starts 12px inside the border like Select's text. */
-    padding:     0 0 0 calc(var(--helix-primitive-spacing-75) - (var(--helix-select-height) - var(--helix-chip-height-s)) / 2 + var(--helix-borderWidth-thin));
+    /* With no chips, the placeholder starts 12px inside the border like Select's text: 2xs + xs. */
+    padding:     0 0 0 var(--helix-spacing-xs);
     border:      none;
     background:  transparent;
     color:       var(--helix-select-text-value);
@@ -2172,7 +2169,7 @@
     flex-shrink:  0;
     width:        var(--helix-radio-size);
     height:       var(--helix-radio-size);
-    border-radius: 50%;
+    border-radius: var(--helix-radius-full);
     border:       var(--helix-borderWidth-thin) solid var(--helix-radio-border-default);
     background:   var(--helix-radio-fill-default);
     display:      flex;
@@ -2223,7 +2220,7 @@
   [data-helix-part="radio-dot"] {
     width:         6px;
     height:        6px;
-    border-radius: 50%;
+    border-radius: var(--helix-radius-full);
     background:    var(--helix-radio-dot);
     display:       block;
     transform:     scale(0);
@@ -2454,7 +2451,6 @@
   }
 
   [data-helix-part="avatar-initials"] {
-    line-height:  1;
     user-select:  none;
     color:        var(--helix-avatar-text);
   }
@@ -2782,21 +2778,25 @@
     background-color: color-mix(in srgb, var(--helix-modal-overlay) calc(var(--helix-modal-overlay-opacity) * 100%), transparent);
   }
   [data-helix-part="modal-header"] {
-    /* Right-padded clear of the absolutely-positioned close button (inset + its own ~40px box + a
-       small gap), so a long title wraps before it, never runs under it. */
-    padding: var(--helix-modal-padding) calc(var(--helix-modal-closeInset) * 2 + 40px) 0 var(--helix-modal-padding);
+    /* A row: the title, then the close button. The title wraps before the button, so the header needs
+       no padding reserved for it (owner 2026-12-25: no calc() with a hand-typed 40px). */
+    display:     flex;
+    align-items: flex-start;
+    gap:         var(--helix-spacing-s);
+    padding:     var(--helix-modal-padding) var(--helix-modal-padding) 0 var(--helix-modal-padding);
   }
   [data-helix-part="modal-title"] {
     margin:      0;
+    flex:        1;
+    min-width:   0;
     font-family: var(--helix-textStyle-heading-xl-bold-fontFamily); /* "Heading / xl / Bold" in Figma */
     font-size:   var(--helix-modal-titleFontSize);
     font-weight: var(--helix-modal-titleFontWeight);
     line-height: var(--helix-textStyle-heading-xl-bold-lineHeight);
   }
   [data-helix-part="modal-close"] {
-    position: absolute;
-    top:   var(--helix-modal-closeInset);
-    right: var(--helix-modal-closeInset);
+    flex:        none;
+    margin-left: auto;
   }
   [data-helix-part="modal-body"] {
     flex: 1;
@@ -2899,21 +2899,26 @@
     background: transparent;
   }
   [data-helix-part="side-panel-header"] {
-    /* Right-padded clear of the absolutely-positioned close button — same reasoning as Modal's header. */
-    padding: var(--helix-sidePanel-padding) calc(var(--helix-sidePanel-closeInset) * 2 + 40px) 0 var(--helix-sidePanel-padding);
+    /* A row: the title, then the close button. The title wraps before the button, so the header needs
+       no padding reserved for it (owner 2026-12-25: no calc() with a hand-typed 40px). */
+    display:     flex;
+    align-items: flex-start;
+    gap:         var(--helix-spacing-s);
+    padding:     var(--helix-sidePanel-padding) var(--helix-sidePanel-padding) 0 var(--helix-sidePanel-padding);
     flex-shrink: 0;
   }
   [data-helix-part="side-panel-title"] {
     margin:      0;
+    flex:        1;
+    min-width:   0;
     font-family: var(--helix-textStyle-heading-xl-bold-fontFamily); /* "Heading / xl / Bold" in Figma, like Modal's */
     font-size:   var(--helix-sidePanel-titleFontSize);
     font-weight: var(--helix-sidePanel-titleFontWeight);
     line-height: var(--helix-textStyle-heading-xl-bold-lineHeight);
   }
   [data-helix-part="side-panel-close"] {
-    position: absolute;
-    top:   var(--helix-sidePanel-closeInset);
-    right: var(--helix-sidePanel-closeInset);
+    flex:        none;
+    margin-left: auto;
   }
   [data-helix-part="side-panel-body"] {
     padding:  var(--helix-sidePanel-padding);

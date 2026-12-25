@@ -72,17 +72,17 @@
         "fontSize": {
           "value": 12,
           "token": "component.avatar.fontSize.s",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.semibold.lineHeight",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "fontWeight": {
           "value": 600,
           "token": "component.avatar.fontWeight.s",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "fontFamily": {
           "value": "Inter",
@@ -98,17 +98,17 @@
         "fontSize": {
           "value": 12,
           "token": "component.avatar.fontSize.m",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.semibold.lineHeight",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "fontWeight": {
           "value": 600,
           "token": "component.avatar.fontWeight.m",
-          "figma": "caption-semibold"
+          "figma": "textStyle/caption/semibold"
         },
         "fontFamily": {
           "value": "Inter",
@@ -124,17 +124,17 @@
         "fontSize": {
           "value": 14,
           "token": "component.avatar.fontSize.l",
-          "figma": "body-m-semibold"
+          "figma": "textStyle/body/m/semibold"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.semibold.lineHeight",
-          "figma": "body-m-semibold"
+          "figma": "textStyle/body/m/semibold"
         },
         "fontWeight": {
           "value": 600,
           "token": "component.avatar.fontWeight.l",
-          "figma": "body-m-semibold"
+          "figma": "textStyle/body/m/semibold"
         },
         "fontFamily": {
           "value": "Inter",

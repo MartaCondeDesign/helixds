@@ -232,6 +232,7 @@
         "description": "Figma-only axis: CSS pseudo-classes. disabled / isLoading are their own false/true toggles (contracts/figma-conversion.json,  pattern action)."
       }
     ],
+    "childProps": { "options": [{ "component": "IconButton", "property": "icon", "note": "each action: an IconButton instance with its icon (owner 2026-12-25)" }] },
     "structure": "fab-root 48px (size/xl,  radius/full,  fill/primary,  shadow / m,  20px icon) and fab-action 36px (fill/page,  1px border/neutral in the layout,  shadow / s,  16px icon). Icons are swapped per instance (icon / options[].icon).",
     "variantCombinations": "29 variants (2026-10-21): expanded=true × options 2–7 × state default/hover/press/focus = 24 (extra actions above Share / Pencil: Download, UserPlus, Copy, Trash, Star); expanded=false × state = 4 plus disabled collapsed = 1, all at options=2 — collapsed draws no actions and a disabled FAB cannot open. label is the aria-label: no Figma property.",
     "stories": {

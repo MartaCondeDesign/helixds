@@ -29,18 +29,19 @@ const SidePanel = ({
       aria-labelledby={titleId}
       className={cn(className)}
     >
+      {/* The close button sits in the header row, after the title: the title wraps before it, no padding reserve */}
       <div data-helix-part="side-panel-header">
         <h2 data-helix-part="side-panel-title" id={titleId}>{label}</h2>
+        {showCloseButton && (
+          // Wrapped, not passed data-helix-part directly — see Modal.tsx's identical comment: IconButton
+          // spreads ...props after its own hardcoded data-helix-part="icon-button", so passing the same
+          // prop name here would silently detach every IconButton CSS rule, hover included.
+          <span data-helix-part="side-panel-close">
+            {/* Largest available IconButton size (40px button / 20px icon) — same flagged limitation as Modal. */}
+            <IconButton icon={IconX} label="Close" size="l" variant="ghost" onClick={onDismiss} />
+          </span>
+        )}
       </div>
-      {showCloseButton && (
-        // Wrapped, not passed data-helix-part directly — see Modal.tsx's identical comment: IconButton
-        // spreads ...props after its own hardcoded data-helix-part="icon-button", so passing the same
-        // prop name here would silently detach every IconButton CSS rule, hover included.
-        <span data-helix-part="side-panel-close">
-          {/* Largest available IconButton size (40px button / 20px icon) — same flagged limitation as Modal. */}
-          <IconButton icon={IconX} label="Close" size="l" variant="ghost" onClick={onDismiss} />
-        </span>
-      )}
       <div data-helix-part="side-panel-body">{children}</div>
     </dialog>
   );

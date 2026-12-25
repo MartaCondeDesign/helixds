@@ -21,7 +21,7 @@
           "id": "1",
           "size": {
             "w": 7.75,
-            "h": 12
+            "h": 18
           },
           "children": [],
           "textAlign": "LEFT",
@@ -144,7 +144,7 @@
           "id": "1",
           "size": {
             "w": 7.75,
-            "h": 12
+            "h": 18
           },
           "children": [],
           "textAlign": "LEFT",
@@ -267,7 +267,7 @@
           "id": "1",
           "size": {
             "w": 9.03,
-            "h": 14
+            "h": 21
           },
           "children": [],
           "textAlign": "LEFT",
