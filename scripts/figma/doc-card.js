@@ -5,7 +5,7 @@
  * (one entry per page; `pnpm figma:doc-cards [Name…]` prints the list from the .doc.ts files)
  *
  * The card is the page's doc frame (a FRAME named like the component), redrawn as a vertical auto-layout:
- *   doc-header   title (Heading / 3xl / Bold, text/neutral) + description (Body / l / Regular, text/neutral/light, 720px)
+ *   doc-header   title (textStyle/heading/3xl/bold, text/neutral) + description (textStyle/body/l/regular, text/neutral/light, 720px)
  *   doc-divider  1px, border/neutral, edge to edge
  *   doc-body     the ❖ Propstar tables (and any loose component), the main set first; every other set gets
  *                its name above its table (Heading / m / Bold), so a child component (ChartTooltip…) reads as one
@@ -23,7 +23,7 @@
 const CONFIGS = __CONFIG__;
 const V = {}; for (const v of await figma.variables.getLocalVariablesAsync()) V[v.name] = v;
 const TS = Object.fromEntries((await figma.getLocalTextStylesAsync()).map(s => [s.name, s]));
-const STYLE = { title: 'Heading / 3xl / Bold', description: 'Body / l / Regular', subtitle: 'Heading / m / Bold' };
+const STYLE = { title: 'textStyle/heading/3xl/bold', description: 'textStyle/body/l/regular', subtitle: 'textStyle/heading/m/bold' };
 for (const s of Object.values(STYLE)) await figma.loadFontAsync(TS[s].fontName);
 // bound to the variable, with its real light value as the paint's own color (a black placeholder shows when Figma falls back)
 const rgb = n => { const { r, g, b } = V[n].resolveForConsumer(figma.currentPage).value; return { r, g, b }; };

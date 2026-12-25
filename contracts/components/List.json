@@ -13,7 +13,7 @@
     "Choosing one or more items — use RadioGroup, CheckboxGroup or Menu",
     "A few people on one record shown as a stack — use AvatarGroup"
   ],
-  "rationale": "List renders a native <ul> with one <li> per option, so screen readers announce 'list, N items' and the position of each row with nothing hand-rolled. Rows are drawn from an `options` array (the same shape as Tabs, SegmentedControl and Menu) instead of free children, so every row has the same anatomy and Figma's ListItem maps 1:1 to one option. v1 rows are not interactive: actions go in real Buttons/IconButtons inside the row (`actions`), so there is never a clickable row with a button nested inside it. The icon and the avatar are decorative (aria-hidden): the row's label already names it. Rows are separated by a 1px border like Table rows (semantic.color.border.neutral-light), padding 12px × 16px like Table cells (semantic.spacing.component-m / component-l) and a 12px gap between parts (semantic.spacing.component-m); label in Body / s / Medium (text.neutral), description and end text in Caption / Regular (text.neutral-light). Tokens chosen by the owner 2026-12-25, all existing semantic tokens.",
+  "rationale": "List renders a native <ul> with one <li> per option, so screen readers announce 'list, N items' and the position of each row with nothing hand-rolled. Rows are drawn from an `options` array (the same shape as Tabs, SegmentedControl and Menu) instead of free children, so every row has the same anatomy and Figma's ListItem maps 1:1 to one option. v1 rows are not interactive: actions go in real Buttons/IconButtons inside the row (`actions`), so there is never a clickable row with a button nested inside it. The icon and the avatar are decorative (aria-hidden): the row's label already names it. Rows are separated by a 1px border like Table rows (semantic.color.border.neutral.light), padding 12px × 16px like Table cells (semantic.spacing.component.m / component-l) and a 12px gap between parts (semantic.spacing.component.m); label in Body / s / Medium (text.neutral), description and end text in Caption / Regular (text.neutral.light). Tokens chosen by the owner 2026-12-25, all existing semantic tokens.",
   "governance": {
     "mayExtendLocally": [
       "Choose which parts each row shows (icon or avatar, description, end text, actions)",
@@ -102,7 +102,7 @@
   "sizing": {
     "height": {
       "mode": "hug",
-      "note": "Each row hugs its content: 12px top and bottom padding (semantic.spacing.component-m) around the tallest part (a 32px Avatar, two lines of text or a Button)."
+      "note": "Each row hugs its content: 12px top and bottom padding (semantic.spacing.component.m) around the tallest part (a 32px Avatar, two lines of text or a Button)."
     },
     "width": {
       "default": "fill",

@@ -179,7 +179,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -190,7 +190,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -203,7 +203,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -213,7 +213,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -226,7 +226,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-description": {
         "fontSize": {
@@ -249,7 +249,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "orientation=vertical, invalid=false, disabled=true": {
@@ -257,7 +257,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -268,7 +268,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -281,7 +281,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -291,7 +291,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -304,7 +304,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-description": {
         "fontSize": {
@@ -327,7 +327,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "orientation=vertical, invalid=true, disabled=false": {
@@ -335,7 +335,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -346,7 +346,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -359,7 +359,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -369,7 +369,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -382,7 +382,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-error": {
         "fontSize": {
@@ -405,7 +405,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "orientation=horizontal, invalid=false, disabled=false": {
@@ -413,7 +413,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -424,7 +424,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -437,7 +437,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -447,7 +447,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -460,7 +460,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-description": {
         "fontSize": {
@@ -483,7 +483,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "orientation=horizontal, invalid=false, disabled=true": {
@@ -491,7 +491,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -502,7 +502,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -515,7 +515,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -525,7 +525,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -538,7 +538,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-description": {
         "fontSize": {
@@ -561,7 +561,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "orientation=horizontal, invalid=true, disabled=false": {
@@ -569,7 +569,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "checkbox-group-legend": {
@@ -580,7 +580,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -593,7 +593,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-required": {
         "fontSize": {
@@ -603,7 +603,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -616,7 +616,7 @@
           "token": "component.checkbox.text.legendFontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "checkbox-group-error": {
         "fontSize": {
@@ -639,7 +639,7 @@
           "token": "component.checkbox.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

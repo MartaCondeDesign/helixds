@@ -39,7 +39,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -59,7 +59,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -200,9 +200,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -220,7 +220,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -257,7 +257,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -277,7 +277,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -418,7 +418,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -438,7 +438,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -475,7 +475,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -495,7 +495,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -639,7 +639,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -659,7 +659,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -696,7 +696,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -716,7 +716,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -857,9 +857,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -877,7 +877,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -914,7 +914,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -934,7 +934,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -1075,7 +1075,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1095,7 +1095,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -1132,7 +1132,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -1152,7 +1152,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -1296,7 +1296,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -1316,7 +1316,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.checkbox.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     }

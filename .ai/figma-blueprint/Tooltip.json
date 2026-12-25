@@ -21,7 +21,7 @@
         "h": "HUG",
         "v": "HUG"
       },
-      "textStyle": "caption-regular",
+      "textStyle": "textStyle/caption/regular",
       "vars": {
         "text": "semantic.color.text.inverse"
       }
@@ -41,7 +41,7 @@
         "h": "HUG",
         "v": "HUG"
       },
-      "textStyle": "caption-regular",
+      "textStyle": "textStyle/caption/regular",
       "vars": {
         "text": "semantic.color.text.inverse"
       }
@@ -61,7 +61,7 @@
         "h": "HUG",
         "v": "HUG"
       },
-      "textStyle": "caption-regular",
+      "textStyle": "textStyle/caption/regular",
       "vars": {
         "text": "semantic.color.text.inverse"
       }
@@ -81,7 +81,7 @@
         "h": "HUG",
         "v": "HUG"
       },
-      "textStyle": "caption-regular",
+      "textStyle": "textStyle/caption/regular",
       "vars": {
         "text": "semantic.color.text.inverse"
       }

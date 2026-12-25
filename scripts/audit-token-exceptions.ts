@@ -174,6 +174,8 @@ function getNode(dottedPath: string): any {
     node = node?.[key];
     if (node === undefined) throw new Error(`Path not found in tokens.json: ${dottedPath}`);
   }
+  // A reference to a group means its $root token (DTCG 2025.10: color.border.neutral → its base value).
+  if (node && typeof node === 'object' && !('$value' in node) && node.$root) node = node.$root;
   if (typeof node === 'string') return { $value: node };
   if (node === undefined) throw new Error(`Path not found in tokens.json: ${dottedPath}`);
   return node;
@@ -205,6 +207,7 @@ function collectLeaves(node: any, prefix: string[]): Leaf[] {
   if ('$value' in node) return [{ path: prefix.join('.'), value: isAlias(node.$value) ? node.$value : toCss(node.$value, node.$type, { extensions: node.$extensions }) }];
   const out: Leaf[] = [];
   for (const [key, child] of Object.entries(node)) {
+    if (key === '$root') { out.push(...collectLeaves(child, prefix)); continue; } // a group's base value (DTCG 2025.10)
     if (key.startsWith('$')) continue;
     out.push(...collectLeaves(child, [...prefix, key]));
   }

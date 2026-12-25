@@ -42,7 +42,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -62,7 +62,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -112,9 +112,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -183,7 +183,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -213,9 +213,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -233,7 +233,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -275,7 +275,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -295,7 +295,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -345,9 +345,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -416,7 +416,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -446,9 +446,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -466,7 +466,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -512,9 +512,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -583,7 +583,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -613,9 +613,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -633,7 +633,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -684,9 +684,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -755,7 +755,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -785,9 +785,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -805,7 +805,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -842,7 +842,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -862,7 +862,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -912,7 +912,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -957,7 +957,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -1014,7 +1014,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1034,7 +1034,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -1076,7 +1076,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -1096,7 +1096,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -1146,7 +1146,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -1191,7 +1191,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -1248,7 +1248,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1268,7 +1268,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -1314,7 +1314,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -1359,7 +1359,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -1416,7 +1416,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1436,7 +1436,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -1487,7 +1487,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -1532,7 +1532,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -1589,7 +1589,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -1609,7 +1609,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -1646,7 +1646,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -1666,7 +1666,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -1716,9 +1716,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -1788,7 +1788,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -1818,7 +1818,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -1838,7 +1838,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -1880,7 +1880,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -1900,7 +1900,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -1950,9 +1950,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -2022,7 +2022,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -2052,7 +2052,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -2072,7 +2072,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -2118,9 +2118,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -2190,7 +2190,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -2220,7 +2220,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -2240,7 +2240,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -2291,9 +2291,9 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
-                    "text": "semantic.color.text.neutral-lightest"
+                    "text": "semantic.color.text.neutral.lightest"
                   }
                 }
               ],
@@ -2363,7 +2363,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -2393,7 +2393,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -2413,7 +2413,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -2450,7 +2450,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -2470,7 +2470,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -2520,7 +2520,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -2591,7 +2591,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -2621,9 +2621,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -2641,7 +2641,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -2683,7 +2683,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -2703,7 +2703,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -2753,7 +2753,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -2824,7 +2824,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -2854,9 +2854,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -2874,7 +2874,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -2920,7 +2920,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -2991,7 +2991,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -3021,9 +3021,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -3041,7 +3041,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -3092,7 +3092,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -3163,7 +3163,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -3193,9 +3193,9 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
-            "text": "semantic.color.text.neutral-light"
+            "text": "semantic.color.text.neutral.light"
           }
         }
       ],
@@ -3213,7 +3213,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -3250,7 +3250,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -3270,7 +3270,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -3320,7 +3320,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -3365,7 +3365,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -3422,7 +3422,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -3442,7 +3442,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -3484,7 +3484,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -3504,7 +3504,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.disabled"
               }
@@ -3554,7 +3554,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -3599,7 +3599,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -3656,7 +3656,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -3676,7 +3676,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -3722,7 +3722,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -3767,7 +3767,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -3824,7 +3824,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -3844,7 +3844,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -3895,7 +3895,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.disabled"
                   }
@@ -3940,7 +3940,7 @@
               },
               "vars": {
                 "fill": "semantic.color.fill.disabled",
-                "stroke": "semantic.color.border.neutral-light"
+                "stroke": "semantic.color.border.neutral.light"
               }
             },
             {
@@ -3997,7 +3997,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.disabled"
           }
@@ -4017,7 +4017,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -4054,7 +4054,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -4074,7 +4074,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -4124,7 +4124,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -4196,7 +4196,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -4226,7 +4226,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -4246,7 +4246,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -4288,7 +4288,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -4308,7 +4308,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "body-m-medium",
+              "textStyle": "textStyle/body/m/medium",
               "vars": {
                 "text": "semantic.color.text.danger"
               }
@@ -4358,7 +4358,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -4430,7 +4430,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -4460,7 +4460,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -4480,7 +4480,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     },
@@ -4526,7 +4526,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -4598,7 +4598,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -4628,7 +4628,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -4648,7 +4648,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         },
         "width": {
           "value": 320,
@@ -4699,7 +4699,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -4771,7 +4771,7 @@
                 "v": "HUG"
               },
               "vars": {
-                "text": "semantic.color.icon.neutral-light"
+                "text": "semantic.color.icon.neutral.light"
               }
             }
           ],
@@ -4801,7 +4801,7 @@
             "h": "FILL",
             "v": "HUG"
           },
-          "textStyle": "body-s-regular",
+          "textStyle": "textStyle/body/s/regular",
           "vars": {
             "text": "semantic.color.text.danger"
           }
@@ -4821,7 +4821,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       }
     }

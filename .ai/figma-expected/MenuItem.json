@@ -91,7 +91,7 @@
         "paddingTop": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 12,
@@ -101,7 +101,7 @@
         "paddingBottom": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 12,
@@ -122,7 +122,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
@@ -135,7 +135,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     },
     "state=hover": {
@@ -148,7 +148,7 @@
         "paddingTop": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 12,
@@ -158,7 +158,7 @@
         "paddingBottom": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 12,
@@ -179,7 +179,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
@@ -192,7 +192,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     },
     "state=selected": {
@@ -205,7 +205,7 @@
         "paddingTop": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 12,
@@ -215,7 +215,7 @@
         "paddingBottom": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 12,
@@ -236,7 +236,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
@@ -249,7 +249,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       }
     },
     "state=disabled": {
@@ -262,7 +262,7 @@
         "paddingTop": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingRight": {
           "value": 12,
@@ -272,7 +272,7 @@
         "paddingBottom": {
           "value": 4,
           "token": "component.menu.item.paddingY",
-          "figma": "semantic.spacing.component-xs"
+          "figma": "semantic.spacing.component.xs"
         },
         "paddingLeft": {
           "value": 12,
@@ -293,7 +293,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-regular.lineHeight",
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
           "figma": "body-m-regular"
         },
         "fontWeight": {
@@ -306,7 +306,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     }
   }

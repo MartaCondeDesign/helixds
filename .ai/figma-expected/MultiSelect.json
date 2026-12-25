@@ -2682,7 +2682,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -2693,7 +2693,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2703,10 +2703,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -2716,7 +2716,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2726,10 +2726,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -2752,7 +2752,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -2774,7 +2774,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -2787,7 +2787,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=false, hideLabel=false, fullWidth=true": {
@@ -2795,7 +2795,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -2806,7 +2806,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2816,10 +2816,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -2829,7 +2829,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2839,10 +2839,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -2865,7 +2865,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -2887,7 +2887,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -2900,7 +2900,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=false, hideLabel=true, fullWidth=false": {
@@ -2908,7 +2908,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -2919,7 +2919,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2929,10 +2929,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -2942,7 +2942,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -2952,10 +2952,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -2978,7 +2978,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3000,7 +3000,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3013,7 +3013,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=false, hideLabel=true, fullWidth=true": {
@@ -3021,7 +3021,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3032,7 +3032,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3042,10 +3042,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3055,7 +3055,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3065,10 +3065,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3091,7 +3091,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3113,7 +3113,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3126,7 +3126,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=true, hideLabel=false, fullWidth=false": {
@@ -3134,7 +3134,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3145,7 +3145,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3155,10 +3155,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3168,7 +3168,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3178,10 +3178,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3204,7 +3204,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3226,7 +3226,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3239,7 +3239,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=true, hideLabel=false, fullWidth=true": {
@@ -3247,7 +3247,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3258,7 +3258,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3268,10 +3268,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3281,7 +3281,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3291,10 +3291,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3317,7 +3317,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3339,7 +3339,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3352,7 +3352,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=true, hideLabel=true, fullWidth=false": {
@@ -3360,7 +3360,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3371,7 +3371,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3381,10 +3381,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3394,7 +3394,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3404,10 +3404,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3430,7 +3430,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3452,7 +3452,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3465,7 +3465,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=false, disabled=true, hideLabel=true, fullWidth=true": {
@@ -3473,7 +3473,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3484,7 +3484,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3494,10 +3494,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3507,7 +3507,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3517,10 +3517,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3543,7 +3543,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3565,7 +3565,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3578,7 +3578,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=true, disabled=false, hideLabel=false, fullWidth=false": {
@@ -3586,7 +3586,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3597,7 +3597,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3607,10 +3607,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3620,7 +3620,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3630,10 +3630,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3656,7 +3656,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3678,7 +3678,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3691,7 +3691,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=true, disabled=false, hideLabel=false, fullWidth=true": {
@@ -3699,7 +3699,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3710,7 +3710,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3720,10 +3720,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3733,7 +3733,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3743,10 +3743,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3769,7 +3769,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3791,7 +3791,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3804,7 +3804,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=true, disabled=false, hideLabel=true, fullWidth=false": {
@@ -3812,7 +3812,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3823,7 +3823,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3833,10 +3833,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3846,7 +3846,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3856,10 +3856,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3882,7 +3882,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -3904,7 +3904,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -3917,7 +3917,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=empty, invalid=true, disabled=false, hideLabel=true, fullWidth=true": {
@@ -3925,7 +3925,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -3936,7 +3936,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3946,10 +3946,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -3959,7 +3959,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -3969,10 +3969,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-placeholder": {
         "fontSize": {
@@ -3995,7 +3995,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "multi-select-chevron": {
         "width": {
@@ -4017,7 +4017,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4030,7 +4030,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=false, hideLabel=false, fullWidth=false": {
@@ -4038,7 +4038,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4049,7 +4049,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4059,10 +4059,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4072,7 +4072,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4082,10 +4082,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4107,7 +4107,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4120,7 +4120,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=false, hideLabel=false, fullWidth=true": {
@@ -4128,7 +4128,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4139,7 +4139,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4149,10 +4149,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4162,7 +4162,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4172,10 +4172,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4197,7 +4197,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4210,7 +4210,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=false, hideLabel=true, fullWidth=false": {
@@ -4218,7 +4218,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4229,7 +4229,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4239,10 +4239,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4252,7 +4252,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4262,10 +4262,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4287,7 +4287,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4300,7 +4300,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=false, hideLabel=true, fullWidth=true": {
@@ -4308,7 +4308,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4319,7 +4319,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4329,10 +4329,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4342,7 +4342,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4352,10 +4352,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4377,7 +4377,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4390,7 +4390,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=true, hideLabel=false, fullWidth=false": {
@@ -4398,7 +4398,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4409,7 +4409,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4419,10 +4419,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4432,7 +4432,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4442,10 +4442,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4467,7 +4467,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4480,7 +4480,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=true, hideLabel=false, fullWidth=true": {
@@ -4488,7 +4488,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4499,7 +4499,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4509,10 +4509,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4522,7 +4522,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4532,10 +4532,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4557,7 +4557,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4570,7 +4570,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=true, hideLabel=true, fullWidth=false": {
@@ -4578,7 +4578,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4589,7 +4589,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4599,10 +4599,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4612,7 +4612,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4622,10 +4622,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4647,7 +4647,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4660,7 +4660,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=false, disabled=true, hideLabel=true, fullWidth=true": {
@@ -4668,7 +4668,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4679,7 +4679,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4689,10 +4689,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4702,7 +4702,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4712,10 +4712,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4737,7 +4737,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4750,7 +4750,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=true, disabled=false, hideLabel=false, fullWidth=false": {
@@ -4758,7 +4758,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4769,7 +4769,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4779,10 +4779,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4792,7 +4792,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4802,10 +4802,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4827,7 +4827,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4840,7 +4840,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=true, disabled=false, hideLabel=false, fullWidth=true": {
@@ -4848,7 +4848,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4859,7 +4859,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4869,10 +4869,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4882,7 +4882,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4892,10 +4892,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -4917,7 +4917,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -4930,7 +4930,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=true, disabled=false, hideLabel=true, fullWidth=false": {
@@ -4938,7 +4938,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -4949,7 +4949,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4959,10 +4959,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -4972,7 +4972,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -4982,10 +4982,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -5007,7 +5007,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -5020,7 +5020,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "value=selected, invalid=true, disabled=false, hideLabel=true, fullWidth=true": {
@@ -5028,7 +5028,7 @@
         "itemSpacing": {
           "value": 8,
           "token": "component.select.gap",
-          "figma": "semantic.spacing.component-s"
+          "figma": "semantic.spacing.component.s"
         }
       },
       "multi-select-label": {
@@ -5039,7 +5039,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -5049,10 +5049,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-required": {
         "fontSize": {
@@ -5062,7 +5062,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -5072,10 +5072,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-m-medium.fontFamily",
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
           "figma": "body-m-medium"
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "multi-select-chevron": {
         "width": {
@@ -5097,7 +5097,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -5110,7 +5110,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

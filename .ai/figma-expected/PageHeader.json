@@ -51,7 +51,7 @@
         },
         "lineHeight": {
           "value": 43.2,
-          "token": "semantic.textStyle.heading-2xl-bold.lineHeight",
+          "token": "semantic.textStyle.heading.2xl.bold.lineHeight",
           "figma": "heading-2xl-bold"
         },
         "fontWeight": {
@@ -61,10 +61,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.heading-2xl-bold.fontFamily",
+          "token": "semantic.textStyle.heading.2xl.bold.fontFamily",
           "figma": "heading-2xl-bold"
         },
-        "textStyle": "heading-2xl-bold"
+        "textStyle": "textStyle/heading/2xl/bold"
       },
       "page-header-description": {
         "fontSize": {
@@ -74,7 +74,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -84,10 +84,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "level=2": {
@@ -99,7 +99,7 @@
         },
         "lineHeight": {
           "value": 32.4,
-          "token": "semantic.textStyle.heading-xl-bold.lineHeight",
+          "token": "semantic.textStyle.heading.xl.bold.lineHeight",
           "figma": "heading-xl-bold"
         },
         "fontWeight": {
@@ -109,10 +109,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.heading-2xl-bold.fontFamily",
+          "token": "semantic.textStyle.heading.2xl.bold.fontFamily",
           "figma": "heading-2xl-bold"
         },
-        "textStyle": "heading-xl-bold"
+        "textStyle": "textStyle/heading/xl/bold"
       },
       "page-header-description": {
         "fontSize": {
@@ -122,7 +122,7 @@
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -132,10 +132,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

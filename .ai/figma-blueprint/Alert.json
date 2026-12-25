@@ -261,7 +261,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -516,8 +516,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.info-light",
-        "stroke": "semantic.color.border.info-light"
+        "fill": "semantic.color.fill.info.light",
+        "stroke": "semantic.color.border.info.light"
       }
     },
     "variant=success": {
@@ -771,8 +771,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.success-light",
-        "stroke": "semantic.color.border.success-light"
+        "fill": "semantic.color.fill.success.light",
+        "stroke": "semantic.color.border.success.light"
       }
     },
     "variant=warning": {
@@ -1026,8 +1026,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.warning-light",
-        "stroke": "semantic.color.border.warning-light"
+        "fill": "semantic.color.fill.warning.light",
+        "stroke": "semantic.color.border.warning.light"
       }
     },
     "variant=danger": {
@@ -1281,8 +1281,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-light-default",
-        "stroke": "semantic.color.border.danger-light"
+        "fill": "semantic.color.fill.danger.interactive.light.default",
+        "stroke": "semantic.color.border.danger.light"
       }
     }
   },

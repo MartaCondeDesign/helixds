@@ -14,7 +14,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { checkKeyNaming, checkIconAliasNaming, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
+import { checkKeyNaming, checkIconAliasNaming, checkNoDash, checkOpacityStep, checkRelativeLightness } from './token-naming-lib';
 
 const REPORT_ONLY = true;
 
@@ -30,7 +30,7 @@ function walk(node: unknown, pathParts: string[]): void {
   if ('$value' in obj) return; // leaf token — key already checked by the caller
 
   for (const [key, child] of Object.entries(obj)) {
-    if (key.startsWith('$')) continue;
+    if (key.startsWith('$') && key !== '$root') continue;
     const fullPath = [...pathParts, key].join('.');
 
     for (const message of checkKeyNaming(key)) {
@@ -53,6 +53,18 @@ function walk(node: unknown, pathParts: string[]): void {
 
 walk(tokens.semantic, ['semantic']);
 walk(tokens.component, ['component']);
+
+// A dot joins every level of a name (owner 2026-12-25): no key in these layers has a dash.
+const DOT_LAYERS = ['primitive', 'semantic'] as const;
+function walkDashes(node: unknown, pathParts: string[]): void {
+  if (node === null || typeof node !== 'object' || '$value' in (node as object)) return;
+  for (const [key, child] of Object.entries(node as Record<string, unknown>)) {
+    if (key.startsWith('$')) continue;
+    for (const message of checkNoDash(key)) issues.push({ path: [...pathParts, key].join('.'), message, severity: 'error' });
+    walkDashes(child, [...pathParts, key]);
+  }
+}
+for (const layer of DOT_LAYERS) walkDashes(tokens[layer], [layer]);
 
 for (const message of checkRelativeLightness(tokens)) {
   issues.push({ path: 'semantic.color', message, severity: 'error' });

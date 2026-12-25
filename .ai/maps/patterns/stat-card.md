@@ -50,7 +50,7 @@ function StatCard({
         marginBottom:   'var(--helix-spacing-xs)',
       }}>
         <div style={{
-          // semantic.textStyle.label-uppercase — its token description asks for text-transform +
+          // semantic.textStyle.label.uppercase — its token description asks for text-transform +
           // letter-spacing at the call site, so both come from here (letter-spacing from its token).
           fontFamily:     'var(--helix-textStyle-label-uppercase-fontFamily)',
           fontSize:       'var(--helix-textStyle-label-uppercase-fontSize)',
