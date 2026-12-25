@@ -101,7 +101,7 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([#106](https://github.com/MartaCondeDesign/helixds/pull/106))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
-- 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([#105](https://github.com/MartaCondeDesign/helixds/pull/105))
+- 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
