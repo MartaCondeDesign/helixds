@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FrameBlock, label12, StoryHeader, TableFrame } from './_shared';
 // Every list on this page comes from tokens.json through _tokens.tsx — add, rename or change a primitive
 // there and it shows here with no edit. A new primitive category shows at the end of the last story until it gets its own.

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { Accordion, Badge, Card, Chart, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
 import report from '../../../quality/ai-readiness.json';

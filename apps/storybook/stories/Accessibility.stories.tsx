@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconSearch } from '@tabler/icons-react';
 import { Badge, Card, Chart, Input, Menu, SegmentedControl, Select, Table as DataTable, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
 import report from '../../../quality/accessibility.json';

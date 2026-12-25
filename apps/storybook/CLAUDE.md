@@ -51,6 +51,13 @@ instance's vector stroke to the right `icon/*` color variable). Same standing ru
 text via a real named Figma Text Style (`setTextStyleIdAsync`), never a loose `fontSize` variable binding
 on its own — see `figma-sync.json`'s `typographyGapFoundAndFixed...` field for why.
 
+## Storybook as an agent-readable API
+
+Storybook 10 with `@storybook/addon-mcp`: the dev server answers MCP at `http://localhost:6006/mcp` (`docs-list`,
+`docs-show`, `stories-preview`…) and serves `/manifests/components.json`; `storybook build` writes the same manifests
+into `dist/manifests/`, so the public site serves them too. A story file whose `meta.component` is set is a component
+in the manifest; pages without one (Metrics, Foundation…) are listed with a "No component found" entry, which is expected.
+
 ## Every story starts with a title + description — no exceptions
 
 **Every `*.stories.tsx` story's rendered output must open with a `StoryHeader`** (title + description),
@@ -184,6 +191,7 @@ The props table lists the props that are Figma VARIANTs first (variant, size, ch
 (Figma can't interleave variants with other properties, so Storybook follows it). Storybook orders the table by the
 keys of the file's `meta.args`, so list them in that order — adding a prop to `args` (its default) if it has to move.
 Checked by `pnpm figma:story-order` + `pnpm docs:figma-map` (**Storybook order** line, owner's rule 2026-10-21).
+Storybook 10 no longer keeps that order on its own: `argsOrder` in `.storybook/preview.tsx` (an argTypes enhancer) puts it back.
 
 ## The Code → Figma table follows the props table
 

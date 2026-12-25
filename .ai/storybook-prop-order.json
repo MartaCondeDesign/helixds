@@ -27,7 +27,7 @@
     "AvatarGroup": [
       "avatars",
       "size",
-      "max"
+      "maxVisible"
     ],
     "Badge": [
       "variant",
@@ -168,7 +168,7 @@
       "name"
     ],
     "FAB": [
-      "actions",
+      "options",
       "expanded",
       "disabled",
       "icon",

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState } from 'react';
-import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Button, Menu, MenuDoc } from '@helixds/react';
 import type { MenuProps } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';

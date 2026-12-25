@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardDoc } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';
 

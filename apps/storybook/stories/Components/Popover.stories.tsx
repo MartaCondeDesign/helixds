@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, waitFor, within } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { IconInfoCircle } from '@tabler/icons-react';
 import { Popover, PopoverDoc, Button, IconButton } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';
