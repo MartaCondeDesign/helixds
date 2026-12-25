@@ -26,6 +26,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Account Settings: no dividers between sections
   - PageHeader title 24px (Heading / xl / Bold); Account Settings section titles 18px (Heading / l / Bold)
   - Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup
+  - Regenerate figma-map for Tabs orientation
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
   - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
   - Skill: error table names TABLE_OUTER_ROWS (states in rows)
