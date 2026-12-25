@@ -704,7 +704,7 @@
     },
     "Card": {
       "header": {
-        "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 8px of space between them, no divider.",
+        "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 16px of space between them (spacing.component.l, owner 2026-12-25), no divider.",
         "figma": [
           {
             "name": "showHeader",

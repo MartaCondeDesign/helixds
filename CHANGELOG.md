@@ -24,7 +24,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Card: 16px between header and body (spacing.component.l) (latest commit)
+- 2026-12-25 — Regenerate figma-map (latest commit)
+- 2026-12-25 — Card: 16px between header and body (spacing.component.l) ([`bf474bb`](https://github.com/MartaCondeDesign/helixds/commit/bf474bb))
 - 2026-12-25 — Update CHANGELOG.md for #110 ([`da288ea`](https://github.com/MartaCondeDesign/helixds/commit/da288ea))
 - 2026-12-25 — Account Settings: fields capped at 320px, section text at 14px, no icon on Full name ([`6fee55b`](https://github.com/MartaCondeDesign/helixds/commit/6fee55b))
 - 2026-12-25 — Merge branch 'claude/project-thread-902wmr' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-902wmr ([`087683d`](https://github.com/MartaCondeDesign/helixds/commit/087683d))
