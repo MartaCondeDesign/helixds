@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — figma:rehearse and figma:build say the time against the 5-minute goal, and what to fix first by kind (latest commit)
+- 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — figma:rehearse and figma:build say the time against the 5-minute goal, and what to fix first by kind ([`99f64a2`](https://github.com/MartaCondeDesign/helixds/commit/99f64a2))
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`80cd326`](https://github.com/MartaCondeDesign/helixds/commit/80cd326))
 - 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws ([`e079271`](https://github.com/MartaCondeDesign/helixds/commit/e079271))
 - 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`c230d6c`](https://github.com/MartaCondeDesign/helixds/commit/c230d6c))
 - 2026-12-25 — Update CHANGELOG.md for #115 ([`6ef6063`](https://github.com/MartaCondeDesign/helixds/commit/6ef6063))
