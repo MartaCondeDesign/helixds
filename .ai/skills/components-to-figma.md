@@ -987,7 +987,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and splits what still doesn't fit into calls to run in order | builder |
 | A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | hook (`claude-figma-serial-hook.mjs` stops a second call while one runs) |
 | Every icon comes out as a placeholder and a new page lands at the top of the file | the page is called `✨ Icons` (and `🌁 Cover`…), a lookup for `'Icons'` finds nothing | match a page by its name without what comes before it: `p.name.replace(/^[^\p{L}\p{N}]+/u, '').trim() === 'Icons'` | builder (`build-component.js`) and this skill's snippets |
-| The table has `fullWidth` in rows (24 rows × 6 columns for Button) | the layout axes were taken as look axes | rows = the look axes (variant, size…); columns = `fullWidth`/`orientation` outermost, then `state`, then `disabled`/`isLoading` | builder (`TABLE_OUTER_COLUMNS` in `build.ts`), test in `build.test.ts` |
+| The table has the states side by side (columns) | the 2026-12-17 layout, replaced 2026-12-25 | rows = `fullWidth`/`orientation` outermost, then `invalid` > `state` top to bottom, then `disabled`/`isLoading`; columns = the look axes (variant, size…) | builder (`TABLE_OUTER_ROWS` in `build.ts`), test in `build.test.ts` |
 | Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 
 ## References
