@@ -12,8 +12,8 @@
 
 ## Packages
 
-- @helixds/react    — every component, plus globals.css (import '@helixds/react/globals.css')
-- @helixds/tokens  — tokens as CSS custom properties (import '@helixds/tokens/helix.css') + TS constants
+- @helixds/react    — every component, plus globals.css (@import "@helixds/react/globals.css" in the CSS file Tailwind processes; it already includes Tailwind and helix.css)
+- @helixds/tokens  — tokens as CSS custom properties (helix.css, already in globals.css) + TS constants
 - Icons: @tabler/icons-react, always rendered through core's Icon component or a component's icon prop
 
 ## Components
