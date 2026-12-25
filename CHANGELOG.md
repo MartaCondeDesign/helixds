@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Skill: error table names TABLE_OUTER_ROWS (states in rows) (latest commit)
+- 2026-12-25 — Merge the PR's changelog commit (latest commit)
+- 2026-12-25 — Skill: error table names TABLE_OUTER_ROWS (states in rows) ([`db2eed4`](https://github.com/MartaCondeDesign/helixds/commit/db2eed4))
+- 2026-12-25 — Update CHANGELOG.md for #114 ([`8b0ea05`](https://github.com/MartaCondeDesign/helixds/commit/8b0ea05))
 - 2026-12-25 — Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25) ([`0307892`](https://github.com/MartaCondeDesign/helixds/commit/0307892))
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
