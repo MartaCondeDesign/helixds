@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular) (latest commit)
+- 2026-12-25 — Merge branch 'claude/project-thread-640a7y' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-640a7y (latest commit)
+- 2026-12-25 — tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular) ([`40c40e0`](https://github.com/MartaCondeDesign/helixds/commit/40c40e0))
+- 2026-12-25 — Update CHANGELOG.md for #109 ([`f0094f0`](https://github.com/MartaCondeDesign/helixds/commit/f0094f0))
 - 2026-12-25 — Changeset: nombres de token con punto ([`02fcb5f`](https://github.com/MartaCondeDesign/helixds/commit/02fcb5f))
 - 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-640a7y ([`e097a36`](https://github.com/MartaCondeDesign/helixds/commit/e097a36))
 - 2026-12-25 — Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light) ([`650e180`](https://github.com/MartaCondeDesign/helixds/commit/650e180))
