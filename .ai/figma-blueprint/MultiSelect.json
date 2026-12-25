@@ -138,6 +138,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -187,8 +192,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -214,6 +219,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -393,6 +403,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -442,8 +457,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -469,6 +484,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -582,6 +602,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -631,8 +656,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -658,6 +683,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -776,6 +806,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -825,8 +860,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -852,6 +887,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1012,6 +1052,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1026,6 +1069,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1075,8 +1123,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -1102,6 +1150,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1268,6 +1321,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1282,6 +1338,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1331,8 +1392,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -1358,6 +1419,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1458,6 +1524,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1472,6 +1541,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1521,8 +1595,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -1548,6 +1622,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1653,6 +1732,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1667,6 +1749,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1716,8 +1803,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -1743,6 +1830,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1918,6 +2010,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1967,8 +2064,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -1994,6 +2091,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2174,6 +2276,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2223,8 +2330,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -2250,6 +2357,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2364,6 +2476,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2413,8 +2530,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -2440,6 +2557,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2559,6 +2681,11 @@
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2608,8 +2735,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -2635,6 +2762,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2918,8 +3050,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -2945,6 +3077,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3232,8 +3369,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -3259,6 +3396,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3480,8 +3622,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -3507,6 +3649,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3733,8 +3880,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -3760,6 +3907,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3985,6 +4137,9 @@
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4042,8 +4197,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -4069,6 +4224,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4300,6 +4460,9 @@
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4357,8 +4520,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -4384,6 +4547,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4549,6 +4717,9 @@
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4606,8 +4777,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -4633,6 +4804,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4803,6 +4979,9 @@
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4860,8 +5039,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -4887,6 +5066,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5170,8 +5354,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -5197,6 +5381,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5485,8 +5674,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -5512,6 +5701,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5734,8 +5928,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -5761,6 +5955,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5988,8 +6187,8 @@
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
               "value": 3,
@@ -6015,6 +6214,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -9298,7 +9502,6 @@
   },
   "warnings": [
     "multi-select-field paddingTop = 3px comes from no --helix-* token (24 variants)",
-    "multi-select-field paddingRight = 40px comes from no --helix-* token (24 variants)",
     "multi-select-field paddingBottom = 3px comes from no --helix-* token (24 variants)",
     "multi-select-field paddingLeft = 3px comes from no --helix-* token (24 variants)",
     "multi-select-trigger paddingLeft = 9px comes from no --helix-* token (12 variants)"

@@ -28,7 +28,7 @@ export const KNOWN: Record<string, string> = {};
 
 /** Core components with no spec yet (2026-12-18). A NEW component isn't in this list: it needs a spec before its commit
  *  (pnpm figma:spec <Name>). Give one of these its spec → take it off. */
-export const NO_SPEC_YET = ['Chart', 'ChipGroup', 'DatePicker', 'DateRangePicker', 'Icon', 'Table', 'Tabs'];
+export const NO_SPEC_YET = ['Chart', 'DatePicker', 'DateRangePicker', 'Icon', 'Table'];
 
 /** What figma-map says each component draws: VARIANT name → values and rule, `state` aside. */
 function variantsOf(name: string): Record<string, { values: string[]; rule?: string }> | null {

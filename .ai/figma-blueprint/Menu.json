@@ -141,8 +141,14 @@
           "value": 150,
           "token": null,
           "figma": null
+        },
+        "minWidth": {
+          "value": 150,
+          "token": null,
+          "figma": null
         }
       },
+      "shadow": "shadow / m",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -282,8 +288,14 @@
           "value": 150,
           "token": null,
           "figma": null
+        },
+        "minWidth": {
+          "value": 150,
+          "token": null,
+          "figma": null
         }
       },
+      "shadow": "shadow / m",
       "vars": {
         "fill": "semantic.color.fill.page"
       }

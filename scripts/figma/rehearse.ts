@@ -43,11 +43,14 @@ const textStyles = flatKeys(tokens.semantic.textStyle).map(k => {
 const map = JSON.parse(fs.readFileSync(path.join(root, '.ai/maps/figma-map.json'), 'utf8')).components as Record<string, Record<string, { figma: { name: string; type: string; values?: string[] }[] | null }>>;
 // a component with no code of its own (ListItem, MenuItem): its properties as the file has them (pnpm figma:snapshot)
 const figmaProps = JSON.parse(fs.readFileSync(path.join(root, '.ai/figma-props.json'), 'utf8')).components as Record<string, { properties: { name: string; type: string; values?: string[] }[] }>;
-const fileComponents = (names: string[]) => names.map(name => {
+// the size code draws a set at (its blueprint's first variant), so an instance of it is as big here as in Figma
+const sizeOf = (name: string) => { const f = `.ai/figma-blueprint/${name}.json`; if (!fs.existsSync(f)) return undefined; const t = Object.values(JSON.parse(fs.readFileSync(f, 'utf8')).trees ?? {})[0] as { size?: { w: number; h: number } } | undefined; return t?.size; };
+const fileComponents = (names: string[]) => names.map(name => ({ ...fileComponent(name), size: sizeOf(name) }));
+const fileComponent = (name: string) => {
   if (!map[name]) { const props = figmaProps[name]!.properties; return { name, axes: Object.fromEntries(props.filter(p => p.type === 'VARIANT').map(p => [p.name, p.values!])), props: props.filter(p => p.type !== 'VARIANT') }; }
   const props = Object.values(map[name]!).flatMap(p => p.figma ?? []);
   return { name, axes: { ...Object.fromEntries(props.filter(p => p.type === 'VARIANT').map(p => [p.name, p.values!])), state: ['default', 'hover'] }, props: props.filter(p => p.type !== 'VARIANT') };
-});
+};
 
 const iconsIn = (p: Plan) => [...new Set(['IconPlus', ...(JSON.stringify(p.build.variants).match(/"(?:name|icon)":"Icon[A-Za-z0-9]+"/g)?.map(s => s.split('"')[3]!) ?? [])])];
 /** A file as Helix's is before this component is built. */

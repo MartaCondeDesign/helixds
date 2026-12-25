@@ -21,9 +21,6 @@ const blueprints = fs.existsSync(path.join(root, '.ai/figma-blueprint')) ? fs.re
 const calls = (name: string): string[] => JSON.parse(execFileSync('pnpm', ['-s', 'figma:build', name, '--json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 })).calls;
 /** What the audit finds that isn't fixed yet, per component: a new finding fails the test, and so does a fixed one left here. */
 const KNOWN: Record<string, RegExp[]> = {
-  Alert: [/^layout: alert-(label|description) (fontSize|lineHeight|fontWeight)/], // its typography comes from no Text Style in code
-  Checkbox: [/checkbox-description: layer missing/], // code shows the error instead of the description
-  Input: [/input-spinner (fill|width|height)/, /^toggles: (icon\.|iconEnd\.)/],
 };
 // Held to "the audit passes": the components pnpm figma:rehearse found ready, and those whose known findings are listed above.
 // The rest have gaps the builder can't close yet: their list is .ai/maps/figma-builder-coverage.json, not this test.
@@ -36,8 +33,10 @@ for (const name of built) {
     for (const c of all) assert.ok(c.length <= 50_000, `a call of ${c.length} characters`);
     const { result, audits } = await rehearse(all, figma);
     const set = await figma.getNodeByIdAsync(result.setId);
-    assert.equal(set.type, 'COMPONENT_SET');
-    assert.equal(set.children.length, p.build.variants.length);
+    // a component with no VARIANT axis (Modal) is one COMPONENT; every other one a set of its variants
+    const single = p.build.variants.length === 1 && p.build.variants[0]!.name === '';
+    assert.equal(set.type, single ? 'COMPONENT' : 'COMPONENT_SET');
+    if (!single) assert.equal(set.children.length, p.build.variants.length);
     // the page sits at its alphabetical place, after Icons
     const names = figma.root.children.map((n: { name: string }) => n.name);
     const icons = names.indexOf('✨ Icons'); // its name in the real file
@@ -61,8 +60,10 @@ for (const name of built) {
       if (v.glow) assert.deepEqual(node?.effects.map((e: any) => e.spread), [v.glow.spread], `${v.name}: focus glow`);
       else assert.equal(node?.effects.length, 2, `${v.name}: focus ring`);
     }
-    // an absolute layer stays inside its parent at every width (the fullWidth chevron)
-    for (const n of nodes.filter((n: any) => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer'))
+    // an absolute layer stays inside its parent at every width (the fullWidth chevron); a floating surface (it casts a
+    // shadow: an open Popover beside its trigger) hangs outside on purpose, as in the audit
+    const floats = (n: any) => (n.effects ?? []).some((e: any) => e.type === 'DROP_SHADOW' && e.radius > 0) || n.getSharedPluginData('helix', 'outside') === 'code';
+    for (const n of nodes.filter((n: any) => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer' && !floats(n)))
       assert.ok(n.x >= 0 && n.x + n.width <= n.parent.width + 0.5, `${n.name}: x ${n.x} outside its ${n.parent.width}px parent`);
     // a color-mix: a state-layer behind the content, stretched to its frame, at layer opacity
     const mixes = p.build.variants.filter(v => JSON.stringify(v.tree).includes('"stateLayer"'));

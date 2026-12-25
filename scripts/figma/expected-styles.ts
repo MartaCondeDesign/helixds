@@ -103,11 +103,13 @@ export const SPECS: Record<string, Spec> = {
       'input-required': { part: 'input-required', text: true },
       'input-wrapper': { part: 'input-wrapper', fill: true, stroke: true },
       'input-field': { part: 'input-field', placeholder: true },
-      'input-spinner': { part: 'input-spinner', text: true, svg: true },
+      // input-spinner holds a Spinner instance: its drawing's color and size are checked on Spinner's own set
       'input-description': { part: 'input-description', text: true },
       'input-error': { part: 'input-error', text: true },
     },
     target: 'input-field',
+    // both icons rendered, so the builder has the layers icon. / iconEnd. toggle (Storybook maps the name to the Tabler icon)
+    blueprintArgs: { icon: 'Search', iconEnd: 'Eye' },
   },
   FileInput: {
     story: 'components-fileinput--default',
@@ -363,6 +365,30 @@ export const SPECS: Record<string, Spec> = {
   },
   // list sets (list-count): measured once from the story's options; pnpm figma:build draws options 2–7 as instances of
   // the item component (contract figma.childProps), each row's texts and checked / disabled flags from code
+  ChipGroup: {
+    story: 'components-chipgroup--default',
+    axes: { size: ['s', 'm'], disabled: ['false', 'true'] },
+    // options is a list-count axis: measured once from the story's chips, drawn at every count as Chip instances
+    states: ['default'],
+    args: v => ({ size: v.size!, disabled: v.disabled === 'true' }),
+    parts: { '(root)': { part: 'chip-group' } },
+    target: 'chip-group',
+  },
+  Tabs: {
+    story: 'components-tabs--default',
+    // icon. is a VARIANT in Figma (the tab bar with or without icons): its own story. options is a list-count axis
+    axes: { 'icon.': ['false', 'true'] },
+    states: ['default'],
+    args: () => ({}),
+    storyOf: v => (v['icon.'] === 'true' ? 'components-tabs--with-icons' : 'components-tabs--default'),
+    parts: {
+      '(root)': { part: 'tabs-root' },
+      'tabs-list': { part: 'tabs-list', stroke: true },
+      'tabs-indicator': { part: 'tabs-indicator', fill: true },
+      'tabs-panel': { part: 'tabs-panel', text: true },
+    },
+    target: 'tabs-root',
+  },
   Menu: {
     story: 'components-menu--default',
     axes: { multiple: ['false', 'true'] },
@@ -439,6 +465,8 @@ export const SPECS: Record<string, Spec> = {
     axes: { checked: ['false', 'true'], invalid: ['false', 'true'], disabled: ['false', 'true'] },
     states: ['default', 'hover', 'focus'],
     args: v => ({ checked: v.checked === 'true', invalid: v.invalid === 'true', disabled: v.disabled === 'true', required: true }),
+    // the error message rendered (code shows it when invalid), so errorMessage. has its layer
+    blueprintArgs: v => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
     parts: {
       'radio-control': { part: 'radio-control', fill: true, stroke: true },
       'radio-dot': { part: 'radio-dot', fill: true },
@@ -493,7 +521,8 @@ export const SPECS: Record<string, Spec> = {
     axes: { placement: ['top', 'bottom', 'left', 'right'], expanded: ['true'] }, // expanded=false draws only the trigger
     states: ['default'],
     args: v => ({ placement: v.placement!, expanded: true }),
-    parts: { '(root)': { part: 'tooltip-content', fill: true }, 'tooltip-label': { part: 'tooltip-content', text: true } },
+    // measured from tooltip-root, like Popover: the trigger (children, an INSTANCE_SWAP in Figma) and the bubble beside it
+    parts: { 'tooltip-content': { part: 'tooltip-content', fill: true }, 'tooltip-content-text': { part: 'tooltip-content', text: true } },
     target: 'tooltip-content',
   },
   MenuItem: {
@@ -521,6 +550,8 @@ export const SPECS: Record<string, Spec> = {
     parts: { '(root)': { part: 'modal-root', fill: true }, 'modal-title': { part: 'modal-title', text: true }, 'modal-body': { part: 'modal-body', text: true } },
     target: 'modal-root',
     scope: () => '[data-helix-part="modal-root"][open]',
+    // every footer action rendered, so each of the three BOOLEANs has the Button it shows
+    blueprintArgs: { primaryActionLabel: 'Save', secondaryActionLabel: 'Cancel', tertiaryActionLabel: 'Learn more' },
   },
   SidePanel: {
     story: 'components-sidepanel--default',
@@ -643,7 +674,15 @@ const TYPE = { fontSize: 'font-size', lineHeight: 'line-height', fontWeight: 'fo
 
 // The declared value of `prop` in a shorthand: padding 1–4 values, gap row/column, border-radius' first corner.
 function fromShorthand(shorthand: string, value: string, prop: string): string | undefined {
-  const parts = value.match(/(?:[^\s(]+|\([^)]*\))+/g) ?? [];
+  // split on top-level spaces only: `24px calc(var(--x) * 2 + 40px) 0 24px` is four values, whatever the parens hold
+  const parts: string[] = [];
+  let depth = 0, cur = '';
+  for (const ch of value.trim()) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (/\s/.test(ch) && depth === 0) { if (cur) parts.push(cur); cur = ''; } else cur += ch;
+  }
+  if (cur) parts.push(cur);
   const at = (i: number) => parts[i] ?? parts[0];
   if (shorthand === 'padding') {
     const [t, r = t, b = t, l = r] = parts;
@@ -688,7 +727,9 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
       probe.remove();
       return got === getComputedStyle(el).getPropertyValue(prop);
     }, { prop, c });
-    const v = c.match(/var\((--helix-[\w-]+)/)?.[1];
+    // only a value that IS one variable (var(--x), with or without a fallback): a calc() mixing it with a number
+    // (Modal's header: closeInset × 2 + 40px) comes from no single token, so it's reported, never bound to the var inside
+    const v = /^var\(--helix-[\w-]+(,.*)?\)( !important)?$/.test(c.trim()) ? c.match(/var\((--helix-[\w-]+)/)?.[1] : undefined;
     if (same && v) return v;
   }
   return null;

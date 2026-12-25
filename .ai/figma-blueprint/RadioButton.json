@@ -378,7 +378,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 213.59,
+        "w": 106.59,
         "h": 43
       },
       "children": [
@@ -433,7 +433,7 @@
           "kind": "frame",
           "id": "2",
           "size": {
-            "w": 189.59,
+            "w": 82.59,
             "h": 43
           },
           "children": [
@@ -442,7 +442,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 189.59,
+                "w": 82.59,
                 "h": 21
               },
               "children": [
@@ -499,23 +499,23 @@
               }
             },
             {
-              "layer": "radio-item-description",
+              "layer": "radio-item-error",
               "kind": "text",
               "id": "5",
               "size": {
-                "w": 189.59,
+                "w": 82.59,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Up to 3 editors, unlimited viewers",
+              "text": "Error message",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "textStyle": "textStyle/body/s/regular",
               "vars": {
-                "text": "semantic.color.text.neutral.light"
+                "text": "semantic.color.text.danger"
               }
             }
           ],
@@ -1009,7 +1009,7 @@
       "kind": "frame",
       "id": "0",
       "size": {
-        "w": 213.59,
+        "w": 106.59,
         "h": 43
       },
       "children": [
@@ -1105,7 +1105,7 @@
           "kind": "frame",
           "id": "3",
           "size": {
-            "w": 189.59,
+            "w": 82.59,
             "h": 43
           },
           "children": [
@@ -1114,7 +1114,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 189.59,
+                "w": 82.59,
                 "h": 21
               },
               "children": [
@@ -1171,23 +1171,23 @@
               }
             },
             {
-              "layer": "radio-item-description",
+              "layer": "radio-item-error",
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 189.59,
+                "w": 82.59,
                 "h": 18
               },
               "children": [],
               "textAlign": "LEFT",
-              "text": "Up to 3 editors, unlimited viewers",
+              "text": "Error message",
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
               },
               "textStyle": "textStyle/body/s/regular",
               "vars": {
-                "text": "semantic.color.text.neutral.light"
+                "text": "semantic.color.text.danger"
               }
             }
           ],
@@ -1399,8 +1399,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1417,8 +1417,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     },
@@ -1437,8 +1437,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1455,8 +1455,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     },
@@ -1476,8 +1476,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1495,8 +1495,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     },
@@ -1696,8 +1696,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1717,8 +1717,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     },
@@ -1740,8 +1740,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1761,8 +1761,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     },
@@ -1785,8 +1785,8 @@
         "radio-item-required": {
           "text": "#b91c1c"
         },
-        "radio-item-description": {
-          "text": "#475569"
+        "radio-item-error": {
+          "text": "#b91c1c"
         }
       },
       "dark": {
@@ -1807,8 +1807,8 @@
         "radio-item-required": {
           "text": "#fecdd3"
         },
-        "radio-item-description": {
-          "text": "#94a3b8"
+        "radio-item-error": {
+          "text": "#fecdd3"
         }
       }
     }

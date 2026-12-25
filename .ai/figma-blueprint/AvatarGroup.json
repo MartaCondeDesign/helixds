@@ -266,22 +266,63 @@
               "children": [
                 {
                   "layer": "avatar-group-overflow",
-                  "kind": "text",
+                  "kind": "frame",
                   "id": "12",
                   "size": {
                     "w": 24,
                     "h": 24
                   },
-                  "children": [],
-                  "textAlign": "LEFT",
-                  "text": "+2",
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
+                  "children": [
+                    {
+                      "layer": "avatar-group-overflow-text",
+                      "kind": "text",
+                      "id": "12",
+                      "text": "+2",
+                      "size": {
+                        "w": 0,
+                        "h": 0
+                      },
+                      "children": [],
+                      "textAlign": "LEFT",
+                      "sizing": {
+                        "h": "FILL",
+                        "v": "HUG"
+                      },
+                      "textStyle": "textStyle/caption/semibold",
+                      "vars": {
+                        "text": "semantic.color.text.neutral.light"
+                      }
+                    }
+                  ],
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "primary": "MIN",
+                    "counter": "CENTER",
+                    "wrap": false
                   },
-                  "textStyle": "textStyle/caption/semibold",
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
+                    },
+                    "width": {
+                      "value": 24,
+                      "token": "component.avatar.height.s",
+                      "figma": "semantic.size.s"
+                    },
+                    "height": {
+                      "value": 24,
+                      "token": "component.avatar.height.s",
+                      "figma": "semantic.size.s"
+                    }
+                  },
                   "vars": {
-                    "text": "semantic.color.text.neutral.light"
+                    "fill": "semantic.color.fill.secondary.interactive.default"
                   }
                 }
               ],
@@ -592,22 +633,63 @@
               "children": [
                 {
                   "layer": "avatar-group-overflow",
-                  "kind": "text",
+                  "kind": "frame",
                   "id": "12",
                   "size": {
                     "w": 32,
                     "h": 32
                   },
-                  "children": [],
-                  "textAlign": "LEFT",
-                  "text": "+2",
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
+                  "children": [
+                    {
+                      "layer": "avatar-group-overflow-text",
+                      "kind": "text",
+                      "id": "12",
+                      "text": "+2",
+                      "size": {
+                        "w": 0,
+                        "h": 0
+                      },
+                      "children": [],
+                      "textAlign": "LEFT",
+                      "sizing": {
+                        "h": "FILL",
+                        "v": "HUG"
+                      },
+                      "textStyle": "textStyle/caption/semibold",
+                      "vars": {
+                        "text": "semantic.color.text.neutral.light"
+                      }
+                    }
+                  ],
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "primary": "MIN",
+                    "counter": "CENTER",
+                    "wrap": false
                   },
-                  "textStyle": "textStyle/caption/semibold",
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
+                    },
+                    "width": {
+                      "value": 32,
+                      "token": "component.avatar.height.m",
+                      "figma": "semantic.size.m"
+                    },
+                    "height": {
+                      "value": 32,
+                      "token": "component.avatar.height.m",
+                      "figma": "semantic.size.m"
+                    }
+                  },
                   "vars": {
-                    "text": "semantic.color.text.neutral.light"
+                    "fill": "semantic.color.fill.secondary.interactive.default"
                   }
                 }
               ],
@@ -918,22 +1000,63 @@
               "children": [
                 {
                   "layer": "avatar-group-overflow",
-                  "kind": "text",
+                  "kind": "frame",
                   "id": "12",
                   "size": {
                     "w": 40,
                     "h": 40
                   },
-                  "children": [],
-                  "textAlign": "LEFT",
-                  "text": "+2",
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
+                  "children": [
+                    {
+                      "layer": "avatar-group-overflow-text",
+                      "kind": "text",
+                      "id": "12",
+                      "text": "+2",
+                      "size": {
+                        "w": 0,
+                        "h": 0
+                      },
+                      "children": [],
+                      "textAlign": "LEFT",
+                      "sizing": {
+                        "h": "FILL",
+                        "v": "HUG"
+                      },
+                      "textStyle": "textStyle/body/m/semibold",
+                      "vars": {
+                        "text": "semantic.color.text.neutral.light"
+                      }
+                    }
+                  ],
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "primary": "MIN",
+                    "counter": "CENTER",
+                    "wrap": false
                   },
-                  "textStyle": "textStyle/body/m/semibold",
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
+                    },
+                    "width": {
+                      "value": 40,
+                      "token": "component.avatar.height.l",
+                      "figma": "semantic.size.l"
+                    },
+                    "height": {
+                      "value": 40,
+                      "token": "component.avatar.height.l",
+                      "figma": "semantic.size.l"
+                    }
+                  },
                   "vars": {
-                    "text": "semantic.color.text.neutral.light"
+                    "fill": "semantic.color.fill.secondary.interactive.default"
                   }
                 }
               ],
@@ -1006,6 +1129,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#f1f5f9"
+        },
+        "avatar-group-overflow-text": {
           "text": "#475569"
         }
       },
@@ -1028,6 +1154,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#1e293b"
+        },
+        "avatar-group-overflow-text": {
           "text": "#94a3b8"
         }
       }
@@ -1052,6 +1181,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#f1f5f9"
+        },
+        "avatar-group-overflow-text": {
           "text": "#475569"
         }
       },
@@ -1074,6 +1206,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#1e293b"
+        },
+        "avatar-group-overflow-text": {
           "text": "#94a3b8"
         }
       }
@@ -1098,6 +1233,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#f1f5f9"
+        },
+        "avatar-group-overflow-text": {
           "text": "#475569"
         }
       },
@@ -1120,6 +1258,9 @@
         },
         "tooltip-root 4": {},
         "avatar-group-overflow": {
+          "fill": "#1e293b"
+        },
+        "avatar-group-overflow-text": {
           "text": "#94a3b8"
         }
       }

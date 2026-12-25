@@ -26,6 +26,8 @@ import { ICON_STROKE_PX_BY_SIZE } from '../../packages/core/src/components/Icon/
 import type { Blueprint, BpNode, Paint } from './blueprint.ts';
 import { setComponent, delegateOf } from './prop-rule.ts';
 
+const layersOf = (t: BpNode): BpNode[] => [t, ...t.children.flatMap(layersOf)];
+
 const root = path.resolve(import.meta.dirname, '../..');
 const read = <T>(p: string): T => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) as T;
 const has = (p: string) => fs.existsSync(path.join(root, p));
@@ -125,7 +127,10 @@ export function plan(name: string) {
   const axisNames = new Set(axes.map(a => a.name));
   // a list-count axis (options = 2…7, figma-conversion.json → listCount): code is measured once, with the story's rows;
   // each count is drawn from that tree, its rows instances of the item component (contract figma.childProps)
-  const listAxis = axes.find(a => (map[a.name] as any)?.rule === 'list-count');
+  // also any count of a child component's instances (AvatarGroup's avatars = 1…7): a VARIANT of whole numbers that the
+  // contract's figma.childProps names an item for is drawn the same way
+  const counted = (a: { name: string; values: string[] }) => a.values.length > 1 && a.values.every(x => /^\d+$/.test(x)) && !!contract.figma?.childProps?.[a.name.replace(/\.$/, '')]?.[0]?.component;
+  const listAxis = axes.find(a => (map[a.name] as any)?.rule === 'list-count' || counted(a));
   const item: string | undefined = listAxis && contract.figma?.childProps?.[listAxis.name]?.[0]?.component;
   if (listAxis && !item) problems.push(`${listAxis.name}: a list-count axis with no item component — name it in the contract's figma.childProps.${listAxis.name}`);
 
@@ -174,7 +179,11 @@ export function plan(name: string) {
     if (!holder) { problems.push(`${vname}: no repeated rows in the blueprint to draw as ${child} instances — render at least two in the spec's story`); return; }
     const kids = holder.children as Node[];
     const b = base(kids.find((c, i) => kids.findIndex(d => base(d.layer) === base(c.layer)) !== i)!.layer);
-    const rows = kids.filter(c => base(c.layer) === b), at = kids.indexOf(rows[0]!);
+    // a row is a repeated sibling; one that holds something else where the others hold the item (AvatarGroup's "+2"
+    // after its avatars) isn't a row: it stays after them
+    const holds = (r: Node) => layers(r as BpNode).find(x => x.kind === 'instance' && x.of?.component === child) as Node | undefined;
+    const same = kids.filter(c => base(c.layer) === b), anyHolds = same.some(r => holds(r));
+    const rows = same.filter(r => !anyHolds || holds(r)), tail = same.filter(r => !rows.includes(r)), at = kids.indexOf(rows[0]!);
     itemRows.add(b);
     if (!inFigma.has(child) && !figmaProps[child]) problems.push(`${child} is the item of ${name}'s list and isn't in Figma yet: build ${child} first (a placeholder frame stands in)`);
     uses.add(child);
@@ -185,7 +194,9 @@ export function plan(name: string) {
     const make = (row: Node | undefined, i: number): Node => {
       const last = i === n - 1;
       let of: Node['of'];
+      const inner = row && row.kind !== 'instance' ? holds(row) : undefined; // the item wrapped in a row frame (a tooltip around an avatar)
       if (row?.kind === 'instance') of = structuredClone(row.of!);
+      else if (inner) of = structuredClone(inner.of!);
       else {
         const flags = row?.flags ?? restFlags;
         const variant: Record<string, string> = {}, given: Record<string, unknown> = {};
@@ -210,7 +221,7 @@ export function plan(name: string) {
       return { layer: last && lastDiffers ? `${b} (last)` : i ? `${b} ${i + 1}` : b, kind: 'instance', id: row?.id ?? '', size: row?.size ?? rows[0]!.size, sizing: { ...rows[0]!.sizing }, children: [], of } as unknown as Node;
     };
     const drawn = Array.from({ length: n }, (_, i) => make(rows[i], i));
-    holder.children = [...kids.slice(0, at).filter(c => base(c.layer) !== b), ...drawn, ...kids.slice(at).filter(c => base(c.layer) !== b)] as BpNode[];
+    holder.children = [...kids.slice(0, at).filter(c => base(c.layer) !== b), ...drawn, ...tail.map((t, i) => ({ ...t, layer: `${b} (end)${i ? ` ${i + 1}` : ''}` })), ...kids.slice(at).filter(c => base(c.layer) !== b)] as BpNode[];
   }
 
   const variants: { name: string; props: Record<string, string>; ring: boolean; glow?: { layer: string; spread: number }; tree: Node }[] = [];
@@ -304,18 +315,46 @@ export function plan(name: string) {
   const layerNames = new Set(variants.flatMap(v => layers(v.tree).map(n => n.layer)));
   const suffix: Record<string, string> = read<any>('contracts/figma-conversion.json').partSuffix ?? {};
   const kebab = (s: string) => s.replace(/\.$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  // ── which layer a Figma property shows or fills: found by the PART's name, whatever the component's prefix ──
+  // Code names parts after the element, not always after the component (RadioGroup's legend is radio-legend, RadioButton's
+  // label radio-item-label): a candidate is any layer whose name ENDS with the part, the shortest first (radio-description,
+  // the group's, before radio-item-description, an option's). A part can go by another name (label → legend / title,
+  // children → body / content, count → counter, a show* BOOLEAN → the part it shows, an *-button → the part without it),
+  // and a TEXT goes to the text inside the part ({part}-text). value and placeholder are the field's one text.
+  const ALIASES: Record<string, string[]> = {
+    label: ['label', 'legend', 'title', 'header'], children: ['body', 'content', 'panel', 'label', 'title'],
+    count: ['counter', 'count'], max: ['overflow', 'more'], value: ['value', 'field', 'trigger-label', 'input'], placeholder: ['placeholder', 'field', 'trigger-label', 'input'],
+  };
+  const drawnLayers = [...new Map(variants.flatMap(v => layers(v.tree as BpNode)).filter(n => !/ \d+$/.test(n.layer)).map(n => [n.layer, n])).values()];
+  const inInstanceRow = (l: string) => itemRows.has(l.replace(/ \d+$|\s\(last\)$/, ''));
   const layerOf = (figmaName: string, type: string) => {
     const base = figmaName.replace(/\.$/, '');
     if (bp.layerFor?.[base] && layerNames.has(bp.layerFor[base]!)) return bp.layerFor[base]!;
-    const part = base === 'children' ? 'label' : suffix[base] ?? kebab(base);
-    const cands = [`${prefix}-${part}`, `${prefix}-${part}-text`, ...(base === 'children' || base === 'label' ? [`${prefix}-label`, `${prefix}-label-text`, `${prefix}-title`, `${prefix}-content`] : [])];
-    if (type === 'TEXT') { for (const c of cands) if (layerNames.has(c) && variants.some(v => layers(v.tree).some(n => n.layer === c && n.kind === 'text'))) return c; }
-    else if (type === 'INSTANCE_SWAP') { for (const c of cands) if (variants.some(v => layers(v.tree).some(n => n.layer === c && n.kind === 'icon'))) return c; }
-    else for (const c of cands) if (layerNames.has(c)) return c;
-    // the only text layer of a one-label component
-    const texts = [...new Set(variants.flatMap(v => layers(v.tree).filter(n => n.kind === 'text').map(n => n.layer)))];
-    if (type === 'TEXT' && (base === 'children' || base === 'label') && texts.length === 1) return texts[0]!;
-    return cands[0]!;
+    // the layer that shows the text the blueprint rendered this prop with (Modal's secondaryActionLabel 'Cancel': the
+    // Button instance labelled Cancel), when the part isn't named after the prop
+    const shownText = bp.shown?.[base];
+    if (shownText) {
+      const hit = variants.flatMap(v => layers(v.tree as BpNode)).find(n => (n.kind === 'text' && n.text === shownText) || (n.kind === 'instance' && Object.values((n.of as { props?: Record<string, unknown> } | undefined)?.props ?? {}).includes(shownText)));
+      if (hit && (type !== 'TEXT' || hit.kind === 'text')) return hit.layer;
+    }
+    const own = base === 'children' ? 'label' : suffix[base] ?? kebab(base);
+    const stem = own.replace(/^show-/, '').replace(/-(button|text|label)$/, '');
+    const parts = [...new Set([own, stem, ...(ALIASES[base] ?? []), ...(ALIASES[stem] ?? []), ...(ALIASES[own] ?? [])])];
+    const kindOk = (n: BpNode) => type === 'TEXT' ? n.kind === 'text' : type === 'INSTANCE_SWAP' ? n.kind === 'icon' : true;
+    for (const part of parts) {
+      // the component's own name first (input-label), then any layer ending with the part, shortest first
+      const exact = [`${prefix}-${part}`, `${prefix}-${part}-text`].map(c => drawnLayers.find(n => n.layer === c && kindOk(n))).find(Boolean);
+      if (exact) return exact.layer;
+      const ends = drawnLayers.filter(n => !inInstanceRow(n.layer) && (n.layer.endsWith(`-${part}`) || n.layer.endsWith(`-${part}-text`)) && kindOk(n))
+        .sort((a, b) => a.layer.length - b.layer.length);
+      if (ends.length) return ends[0]!.layer;
+    }
+    // the only text layer of a one-label component, the only icon of a one-icon component
+    if (type === 'TEXT' && (base === 'children' || base === 'label')) { const t = drawnLayers.filter(n => n.kind === 'text'); if (t.length === 1) return t[0]!.layer; }
+    if (type === 'INSTANCE_SWAP') { const ic = drawnLayers.filter(n => n.kind === 'icon'); if (ic.length === 1) return ic[0]!.layer; }
+    // a slot for any element (Popover's trigger, Tooltip's children): the one instance the root holds directly
+    if (type === 'INSTANCE_SWAP') { const direct = [...new Set(variants.flatMap(v => (v.tree as BpNode).children.filter(n => n.kind === 'instance').map(n => n.layer)))]; if (direct.length === 1) return direct[0]!; }
+    return `${prefix}-${own}`;
   };
   const showHide: string[] = read<any>('contracts/figma-conversion.json').showHideBooleans ?? [];
   const properties: Prop[] = [];
@@ -325,7 +364,10 @@ export function plan(name: string) {
     const layer = layerOf(f.name, type);
     const def = type === 'BOOLEAN' ? (showHide.includes(f.name) ? defaults[f.name] === 'true' : !(map[p]!.figma ?? []).some(x => x.type === 'INSTANCE_SWAP')) : undefined;
     if (!layerNames.has(layer)) problems.push(`${type} ${f.name}: no layer ${layer} in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured`);
-    const when = bp.propertyWhen?.[f.name];
+    // value and placeholder fill the field's one text: placeholder while the value. axis is empty, value otherwise
+    const valueAxis = axes.find(x => /^value\.?$/.test(x.name) && x.values.includes('empty'));
+    const shared = valueAxis && ['value', 'placeholder'].includes(f.name) && layerOf('value', 'TEXT') === layerOf('placeholder', 'TEXT');
+    const when = bp.propertyWhen?.[f.name] ?? (shared ? { [valueAxis!.name]: f.name === 'placeholder' ? 'empty' : valueAxis!.values.find(x => x !== 'empty')! } : undefined);
     properties.push({ name: f.name, type, ...(def !== undefined ? { default: def } : {}), layer, ...(when ? { when } : {}) });
   }
 
@@ -400,11 +442,11 @@ export function pack(data: unknown) {
 
 /** Only what the script reads: the blueprint's own bookkeeping (ids, measured sizes, token names) stays here. */
 function slim(n: Node): unknown {
-  const { layer, kind, text, icon, of, layout, sizing, absolute, textAlign, bind, textStyle, paint, fixedWidth } = n;
+  const { layer, kind, text, icon, of, layout, sizing, absolute, textAlign, bind, textStyle, paint, fixedWidth, font, shadow, image } = n as Node & { font?: unknown; shadow?: string; image?: boolean };
   return {
     layer, kind, sizing,
     ...(text !== undefined ? { text } : {}), ...(icon ? { icon } : {}), ...(of ? { of } : {}), ...(layout ? { layout } : {}), ...(absolute ? { absolute } : {}),
-    ...(textAlign && textAlign !== 'LEFT' ? { textAlign } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(fixedWidth ? { fixedWidth } : {}),
+    ...(textAlign && textAlign !== 'LEFT' ? { textAlign } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(fixedWidth ? { fixedWidth } : {}), ...(font ? { font } : {}), ...(shadow ? { shadow } : {}), ...(image ? { image } : {}),
     ...(bind ? { bind: Object.fromEntries(Object.entries(bind).map(([k, b]) => [k, { value: b.value, figma: b.figma }])) } : {}),
     ...(paint && Object.keys(paint).length ? { paint } : {}),
     ...(n.children.length ? { children: (n.children as Node[]).map(slim) } : {}),
@@ -449,7 +491,20 @@ export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: st
   // a list's rows are item instances: their layers' colors and sizes are checked on the item's own set, not here
   const ownLayers = <T,>(o: Record<string, Record<string, T>>) => Object.fromEntries(Object.entries(o).map(([k, ls]) => [k, Object.fromEntries(Object.entries(ls).filter(([l]) => !p.itemRows.some(b => l === b || l.startsWith(b + '-'))))]));
   const ownColors = Object.fromEntries(Object.entries(colors as Record<string, { light: Record<string, unknown>; dark: Record<string, unknown> }>).map(([k, c]) => [k, { ...c, light: ownLayers({ x: c.light }).x, dark: ownLayers({ x: c.dark }).x }]));
-  const entries = [...Object.entries(inSet(ownColors)).map(e => ['colors', e] as const), ...Object.entries(inSet(ownLayers(layout))).map(e => ['layout', e] as const)];
+  // a part code SWAPS for another when the blueprint renders its optional parts (Checkbox: the error message takes the
+  // description's place): the variant drawn from the blueprint has the one and not the other, and so does code; the
+  // expected file, measured without those args, still names the other. Only a swap is dropped (the blueprint has a
+  // layer expected lacks AND lacks one it has): a layer the builder fails to draw is still the blueprint's, so it's checked
+  const bpLayers = new Map(p.build.variants.map(v => [v.name, new Set(layersOf(v.tree as BpNode).map(n => n.layer.replace(/ \d+$/, '')))]));
+  const base = (l: string) => l.split(' › ').at(-1)!.trim();
+  const unswapped = <T,>(o: Record<string, Record<string, T>>) => Object.fromEntries(Object.entries(o).map(([k, ls]) => {
+    const bp = bpLayers.get(k); if (!bp) return [k, ls];
+    const exp = new Set(Object.keys(ls).map(base));
+    const gone = [...exp].filter(l => l !== '(root)' && l !== '' && !bp.has(l)), added = [...bp].filter(l => !exp.has(l) && !p.itemRows.some(b => l === b || l.startsWith(b + '-')));
+    return [k, gone.length && added.length ? Object.fromEntries(Object.entries(ls).filter(([l]) => !gone.includes(base(l)))) : ls];
+  }));
+  const unswappedColors = (o: Record<string, { light: Record<string, unknown>; dark: Record<string, unknown> }>) => Object.fromEntries(Object.entries(o).map(([k, c]) => [k, { ...c, light: unswapped({ [k]: c.light })[k]!, dark: unswapped({ [k]: c.dark })[k]! }]));
+  const entries = [...Object.entries(unswappedColors(inSet(ownColors))).map(e => ['colors', e] as const), ...Object.entries(unswapped(inSet(ownLayers(layout)))).map(e => ['layout', e] as const)];
   const expectedOf = (es: typeof entries, part: number) => ({ ...rest, ...(part > 1 ? { part } : {}),
     ...(es.some(e => e[0] === 'colors') ? { colors: Object.fromEntries(es.filter(e => e[0] === 'colors').map(e => e[1])) } : {}),
     ...(es.some(e => e[0] === 'layout') ? { layout: Object.fromEntries(es.filter(e => e[0] === 'layout').map(e => e[1])) } : {}) });

@@ -24,7 +24,7 @@ test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every 
 });
 
 test('a list-count axis gets no axis and no arg, and an existing spec is refused', () => {
-  assert.match(scaffold('Tabs'), /options is a list-count axis/);
-  assert.doesNotMatch(scaffold('Tabs'), /options: v\.|options: \[/);
+  assert.match(scaffold('Chart'), /series is a list-count axis/);
+  assert.doesNotMatch(scaffold('Chart'), /series: v\.|series: \[/);
   assert.throws(() => scaffold('Combobox'), /already has a spec/);
 });

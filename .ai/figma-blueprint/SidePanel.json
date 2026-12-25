@@ -71,8 +71,8 @@
             },
             "paddingLeft": {
               "value": 24,
-              "token": null,
-              "figma": null
+              "token": "component.sidePanel.padding",
+              "figma": "semantic.spacing.component.xl"
             }
           }
         },
@@ -141,6 +141,12 @@
             "h": "FILL",
             "v": "FILL"
           },
+          "font": {
+            "size": 14,
+            "lineHeight": 21,
+            "weight": 400,
+            "family": "Inter"
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -168,6 +174,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -234,8 +241,8 @@
             },
             "paddingLeft": {
               "value": 24,
-              "token": null,
-              "figma": null
+              "token": "component.sidePanel.padding",
+              "figma": "semantic.spacing.component.xl"
             }
           }
         },
@@ -304,6 +311,12 @@
             "h": "FILL",
             "v": "FILL"
           },
+          "font": {
+            "size": 14,
+            "lineHeight": 21,
+            "weight": 400,
+            "family": "Inter"
+          },
           "vars": {
             "text": "semantic.color.text.neutral"
           }
@@ -326,6 +339,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / up",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -391,7 +405,6 @@
   },
   "warnings": [
     "side-panel-header paddingRight = 72px comes from no --helix-* token (2 variants)",
-    "side-panel-header paddingLeft = 24px comes from no --helix-* token (2 variants)",
     "side-panel-body: its typography comes from no semantic.textStyle — no Text Style to apply (2 variants)"
   ]
 }
