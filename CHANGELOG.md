@@ -99,8 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — Guía para agentes: CSS de instalación, ejemplo de import y versión del MCP (#102) ([#102](https://github.com/MartaCondeDesign/helixds/pull/102))
-  - Fix three AI guide details: setup CSS, lint import example, MCP version
+- 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([#106](https://github.com/MartaCondeDesign/helixds/pull/106))
+  - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
