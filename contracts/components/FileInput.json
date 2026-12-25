@@ -11,9 +11,7 @@
     "A large drag-and-drop area with an upload list: no Helix component yet, build a local [CUSTOM] one",
     "Picking from files already on the server: use Select or a Table with selection"
   ],
-
   "rationale": "FileInput wraps the native <input type=\"file\">, so the browser owns the file picker, keyboard (Enter/Space open it), accept and multiple, and the files reach a form or FormData with no extra code. The native control can't be styled, so it is stretched invisibly (opacity 0) over the whole field: a click anywhere opens the picker and a file dropped on the field lands in it natively, with no drag-and-drop code. Under it sits what the user sees: a Button (secondary, s, an instance in Figma) and the chosen file's name. The Button is aria-hidden and out of the tab order, so the native input is the one thing focused and announced (\"Attachment, file upload button, no file chosen\"). Shape chosen by the owner 2026-12-25: a field with a button, not a drop zone, so it is the same size as every form field (m, 32px high, 320px wide; form-field pattern) and lines up with Input and Select. One size, no size prop, like the other fields.",
-
   "governance": {
     "mayExtendLocally": [
       "Choose the label, button text, placeholder and helper text",
@@ -191,7 +189,15 @@
       "unit": "px",
       "note": "One size, m: the shared form-field scale (Input, Select, MultiSelect, Textarea)."
     },
-    "width": {"default": "fixed", "value": 320, "unit": "px", "modes": {"fixed": "320px: every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.", "fill": "fullWidth=true: 100% of the container."}}
+    "width": {
+      "default": "fixed",
+      "value": 320,
+      "unit": "px",
+      "modes": {
+        "fixed": "320px: every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.",
+        "fill": "fullWidth=true: 100% of the container."
+      }
+    }
   },
   "tokenPolicy": {
     "allowed": [
@@ -206,49 +212,269 @@
       "primitive.color"
     ]
   },
-
   "tokens": [
-    {"part": "file-input-root", "label": "gap", "token": "--helix-fileInput-gap", "kind": "space"},
-    {"part": "file-input-label", "label": "font-family", "token": "--helix-textStyle-body-m-medium-fontFamily", "kind": "typography"},
-    {"part": "file-input-label", "label": "font-size", "token": "--helix-fileInput-text-labelFontSize", "kind": "typography"},
-    {"part": "file-input-label", "label": "font-weight", "token": "--helix-fileInput-text-labelFontWeight", "kind": "typography"},
-    {"part": "file-input-label", "label": "text", "token": "--helix-fileInput-text-label", "kind": "color"},
-    {"part": "file-input-label", "label": "line-height", "token": "--helix-textStyle-body-m-medium-lineHeight", "kind": "typography"},
-    {"part": "file-input-required", "label": "text", "token": "--helix-color-text-danger", "kind": "color"},
-    {"part": "file-input-required", "label": "margin-left", "token": "--helix-spacing-3xs", "kind": "space", "axis": "horizontal"},
-    {"part": "file-input-label", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color", "state": "disabled"},
-    {"part": "file-input-required", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color"},
-    {"part": "file-input-description", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color"},
-    {"part": "file-input-wrapper", "label": "gap", "token": "--helix-primitive-spacing-50", "kind": "space"},
-    {"part": "file-input-wrapper", "label": "padding-left", "token": "--helix-primitive-spacing-25", "kind": "space", "axis": "horizontal"},
-    {"part": "file-input-wrapper", "label": "padding-right", "token": "--helix-primitive-spacing-75", "kind": "space", "axis": "horizontal"},
-    {"part": "file-input-wrapper", "label": "fill", "token": "--helix-fileInput-fill-default", "kind": "color"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-borderWidth-thin", "kind": "space"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-default", "kind": "color"},
-    {"part": "file-input-wrapper", "label": "border-radius", "token": "--helix-fileInput-radius", "kind": "radius"},
-    {"part": "file-input-wrapper", "label": "height", "token": "--helix-fileInput-height-m", "kind": "space", "axis": "vertical"},
-    {"part": "file-input-wrapper", "label": "transition", "token": "--helix-primitive-duration-base", "kind": "animation"},
-    {"part": "file-input-wrapper", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-hover", "kind": "color", "state": "hover"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-focus", "kind": "color", "state": "focus"},
-    {"part": "file-input-wrapper", "label": "box-shadow", "token": "--helix-fileInput-shadow-focus", "kind": "shadow", "state": "focus"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-invalid", "kind": "color", "meta": "When invalid"},
-    {"part": "file-input-wrapper", "label": "fill", "token": "--helix-fileInput-fill-disabled", "kind": "color", "state": "disabled"},
-    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-disabled", "kind": "color", "state": "disabled"},
-    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-value", "kind": "color"},
-    {"part": "file-input-value", "label": "font-size", "token": "--helix-fileInput-text-valueFontSize-m", "kind": "typography"},
-    {"part": "file-input-value", "label": "font-weight", "token": "--helix-textStyle-body-m-regular-fontWeight", "kind": "typography"},
-    {"part": "file-input-value", "label": "line-height", "token": "--helix-lineHeight-m", "kind": "typography"},
-    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-placeholder", "kind": "color", "meta": "When empty"},
-    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color", "state": "disabled"},
-    {"part": "file-input-description", "label": "font-size", "token": "--helix-fileInput-text-descriptionFontSize", "kind": "typography"},
-    {"part": "file-input-description", "label": "text", "token": "--helix-fileInput-text-description", "kind": "color"},
-    {"part": "file-input-description", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
-    {"part": "file-input-error", "label": "font-size", "token": "--helix-fileInput-text-errorFontSize", "kind": "typography"},
-    {"part": "file-input-error", "label": "text", "token": "--helix-fileInput-text-error", "kind": "color"},
-    {"part": "file-input-error", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
-    {"part": "file-input-root", "label": "width", "value": "320px", "kind": "space", "axis": "horizontal"},
-    {"part": "file-input-wrapper", "label": "box-shadow", "value": "0 0 0 3px color-mix(in srgb, var(--helix-fileInput-border-invalid) 20%, transparent)", "kind": "shadow", "state": "focus", "meta": "When invalid"}
+    {
+      "part": "file-input-root",
+      "label": "gap",
+      "token": "--helix-fileInput-gap",
+      "kind": "space"
+    },
+    {
+      "part": "file-input-label",
+      "label": "font-family",
+      "token": "--helix-textStyle-body-m-medium-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-label",
+      "label": "font-size",
+      "token": "--helix-fileInput-text-labelFontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-label",
+      "label": "font-weight",
+      "token": "--helix-fileInput-text-labelFontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-label",
+      "label": "text",
+      "token": "--helix-fileInput-text-label",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-label",
+      "label": "line-height",
+      "token": "--helix-textStyle-body-m-medium-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-required",
+      "label": "text",
+      "token": "--helix-color-text-danger",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-required",
+      "label": "margin-left",
+      "token": "--helix-spacing-3xs",
+      "kind": "space",
+      "axis": "horizontal"
+    },
+    {
+      "part": "file-input-label",
+      "label": "text",
+      "token": "--helix-fileInput-text-disabled",
+      "kind": "color",
+      "state": "disabled"
+    },
+    {
+      "part": "file-input-required",
+      "label": "text",
+      "token": "--helix-fileInput-text-disabled",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-description",
+      "label": "text",
+      "token": "--helix-fileInput-text-disabled",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "gap",
+      "token": "--helix-primitive-spacing-50",
+      "kind": "space"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "padding-left",
+      "token": "--helix-primitive-spacing-25",
+      "kind": "space",
+      "axis": "horizontal"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "padding-right",
+      "token": "--helix-primitive-spacing-75",
+      "kind": "space",
+      "axis": "horizontal"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "fill",
+      "token": "--helix-fileInput-fill-default",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-borderWidth-thin",
+      "kind": "space"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-fileInput-border-default",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border-radius",
+      "token": "--helix-fileInput-radius",
+      "kind": "radius"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "height",
+      "token": "--helix-fileInput-height-m",
+      "kind": "space",
+      "axis": "vertical"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "transition",
+      "token": "--helix-primitive-duration-base",
+      "kind": "animation"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "transition",
+      "token": "--helix-primitive-easing-base",
+      "kind": "animation"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-fileInput-border-hover",
+      "kind": "color",
+      "state": "hover"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-fileInput-border-focus",
+      "kind": "color",
+      "state": "focus"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "box-shadow",
+      "token": "--helix-fileInput-shadow-focus",
+      "kind": "shadow",
+      "state": "focus"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-fileInput-border-invalid",
+      "kind": "color",
+      "meta": "When invalid"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "fill",
+      "token": "--helix-fileInput-fill-disabled",
+      "kind": "color",
+      "state": "disabled"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "border",
+      "token": "--helix-fileInput-border-disabled",
+      "kind": "color",
+      "state": "disabled"
+    },
+    {
+      "part": "file-input-value",
+      "label": "text",
+      "token": "--helix-fileInput-text-value",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-value",
+      "label": "font-size",
+      "token": "--helix-fileInput-text-valueFontSize-m",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-value",
+      "label": "font-weight",
+      "token": "--helix-textStyle-body-m-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-value",
+      "label": "line-height",
+      "token": "--helix-lineHeight-m",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-value",
+      "label": "text",
+      "token": "--helix-fileInput-text-placeholder",
+      "kind": "color",
+      "meta": "When empty"
+    },
+    {
+      "part": "file-input-value",
+      "label": "text",
+      "token": "--helix-fileInput-text-disabled",
+      "kind": "color",
+      "state": "disabled"
+    },
+    {
+      "part": "file-input-description",
+      "label": "font-size",
+      "token": "--helix-fileInput-text-descriptionFontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-description",
+      "label": "text",
+      "token": "--helix-fileInput-text-description",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-description",
+      "label": "line-height",
+      "token": "--helix-textStyle-body-s-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-error",
+      "label": "font-size",
+      "token": "--helix-fileInput-text-errorFontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-error",
+      "label": "text",
+      "token": "--helix-fileInput-text-error",
+      "kind": "color"
+    },
+    {
+      "part": "file-input-error",
+      "label": "line-height",
+      "token": "--helix-textStyle-body-s-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "file-input-root",
+      "label": "width",
+      "value": "320px",
+      "kind": "space",
+      "axis": "horizontal"
+    },
+    {
+      "part": "file-input-wrapper",
+      "label": "box-shadow",
+      "value": "0 0 0 3px color-mix(in srgb, var(--helix-fileInput-border-invalid) 20%, transparent)",
+      "kind": "shadow",
+      "state": "focus",
+      "meta": "When invalid"
+    }
   ],
   "a11y": {
     "role": "button (implicit, native file input)",
@@ -372,15 +598,90 @@
     }
   },
   "figma": {
-    "states": ["default", "hover", "focus"],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ],
     "properties": [
       {
         "name": "state",
         "type": "VARIANT",
-        "values": ["default", "hover", "focus"],
+        "values": [
+          "default",
+          "hover",
+          "focus"
+        ],
         "figmaOnly": true,
-        "description": "Figma-only axis: hover/focus are CSS pseudo-classes in code. invalid, disabled and the secondary toggles are their own variants (contracts/figma-conversion.json, pattern form-field)."
+        "description": "Figma-only axis: hover/focus are CSS pseudo-classes in code; dragging a file over the field shows the focus border, so it is drawn as state=focus. invalid, disabled and fullWidth are their own false/true variants (contracts/figma-conversion.json, pattern form-field)."
       }
-    ]
+    ],
+    "propertyMap": {
+      "value": {
+        "codeType": "FileList (the files the user chose, native)",
+        "figma": [
+          {
+            "name": "value.",
+            "type": "VARIANT",
+            "values": [
+              "empty",
+              "filled"
+            ]
+          },
+          {
+            "name": "value",
+            "type": "TEXT"
+          }
+        ],
+        "approved": "2026-12-25",
+        "reason": "like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name"
+      },
+      "multiple": {
+        "codeType": "boolean",
+        "figma": [],
+        "approved": "2026-12-25",
+        "reason": "only changes what the picker lets the user choose; \"3 files\" in the filled field is just its text"
+      },
+      "accept": {
+        "codeType": "string | undefined",
+        "figma": [],
+        "approved": "2026-12-25",
+        "reason": "which file types the picker offers: behaviour, nothing to draw"
+      },
+      "buttonLabel": {
+        "codeType": "string",
+        "figma": [],
+        "approved": "2026-12-25",
+        "reason": "the button is a nested Button instance, as in Alert: the exposed Button's own children property holds its text (a TEXT on FileInput can't reach a nested instance's text)"
+      }
+    },
+    "childProps": {
+      "buttonLabel": [
+        {
+          "component": "Button",
+          "property": "children",
+          "note": "the button's text"
+        }
+      ]
+    },
+    "structure": "file-input-root (8px gap) > file-input-label (text + file-input-required), file-input-wrapper (4px start, 12px end, 8px gap: file-input-button with a Button instance secondary s, file-input-value), file-input-description, file-input-error.",
+    "stories": {
+      "Default": "default",
+      "WithDescription": "description.=true",
+      "Multiple": "description.=true",
+      "Invalid": "invalid=true, errorMessage.=true",
+      "Required": "required=true",
+      "Disabled": "disabled=true, description.=true",
+      "FullWidth": "fullWidth=true",
+      "Chosen": "value.=filled",
+      "Dragging": {
+        "figma": "state=focus",
+        "reason": "dragging a file over the field shows the focus border"
+      },
+      "KeyboardFocus": {
+        "figma": "state=focus",
+        "reason": "keyboard focus: the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    }
   }
 }

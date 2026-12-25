@@ -177,10 +177,11 @@
     },
     {
       "name": "FileInput",
-      "status": "no-blueprint",
+      "status": "ready",
+      "variants": 28,
+      "calls": 2,
       "gaps": [],
-      "findings": [],
-      "note": "pnpm figma:blueprint FileInput"
+      "findings": []
     },
     {
       "name": "Icon",

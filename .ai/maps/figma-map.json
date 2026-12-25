@@ -2148,38 +2148,37 @@
       },
       "multiple": {
         "description": "Lets the user pick several files (native attribute). The field then shows \"N files\".",
-        "figma": [
-          {
-            "name": "multiple",
-            "type": "VARIANT",
-            "values": [
-              "false",
-              "true"
-            ]
-          }
-        ],
-        "codeOnly": false,
-        "rule": "look-boolean",
-        "why": "changes the look → false/true toggle"
+        "figma": null,
+        "codeOnly": true,
+        "rule": "exception",
+        "why": "only changes what the picker lets the user choose; \"3 files\" in the filled field is just its text (approved 2026-12-25)"
       },
       "accept": {
         "description": "File types the picker offers, as the native attribute: \".pdf,image/*\". Say the same in description, since the picker is the only place the browser shows it.",
         "figma": null,
         "codeOnly": true,
-        "rule": "aria-text",
-        "why": "read by screen readers only — no part draws it"
+        "rule": "exception",
+        "why": "which file types the picker offers: behaviour, nothing to draw (approved 2026-12-25)"
       },
       "buttonLabel": {
         "description": "The button's text.",
-        "figma": [
-          {
-            "name": "buttonLabel",
-            "type": "TEXT"
-          }
-        ],
+        "figma": null,
         "codeOnly": false,
-        "rule": "text",
-        "why": "its text"
+        "rule": "exception",
+        "why": "the button is a nested Button instance, as in Alert: the exposed Button's own children property holds its text (a TEXT on FileInput can't reach a nested instance's text) (approved 2026-12-25)",
+        "inChild": [
+          {
+            "component": "Button",
+            "property": "children",
+            "note": "the button's text",
+            "figma": [
+              {
+                "name": "children",
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
       },
       "placeholder": {
         "description": "Text shown while no file is chosen.",
@@ -2247,6 +2246,25 @@
         "codeOnly": true,
         "rule": "skip",
         "why": "an event handler — behaviour, nothing to draw"
+      },
+      "value": {
+        "figma": [
+          {
+            "name": "value.",
+            "type": "VARIANT",
+            "values": [
+              "empty",
+              "filled"
+            ]
+          },
+          {
+            "name": "value",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "exception",
+        "why": "like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name"
       }
     },
     "Icon": {
@@ -5541,58 +5559,64 @@
     },
     "FileInput": {
       "Default": {
-        "figma": null,
+        "figma": "default",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": "every Figma property at its default value"
       },
       "WithDescription": {
-        "figma": null,
+        "figma": "description.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Multiple": {
-        "figma": null,
+        "figma": "description.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Invalid": {
-        "figma": null,
+        "figma": "invalid=true, errorMessage.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Required": {
-        "figma": null,
+        "figma": "required=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "Disabled": {
-        "figma": null,
+        "figma": "disabled=true, description.=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
       },
       "FullWidth": {
-        "figma": null,
+        "figma": "fullWidth=true",
         "layout": false,
-        "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "ok": true,
+        "why": ""
+      },
+      "Chosen": {
+        "figma": "value.=filled",
+        "layout": false,
+        "ok": true,
+        "why": ""
       },
       "Dragging": {
-        "figma": null,
+        "figma": "state=focus",
         "layout": false,
         "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "why": "no Figma property `state` for this component"
       },
       "KeyboardFocus": {
-        "figma": null,
+        "figma": "state=focus",
         "layout": false,
         "ok": false,
-        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+        "why": "no Figma property `state` for this component"
       }
     },
     "Icon": {

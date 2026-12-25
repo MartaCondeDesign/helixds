@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
+- 2026-12-25 — FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer (latest commit)
+- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
   - List stories: imports de Storybook 10
