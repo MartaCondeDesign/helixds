@@ -99,7 +99,13 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — List: nuevo componente (filas de borde a borde sobre ul/li) (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-20ofgz (latest commit)
+- 2026-12-25 — List: nuevo componente (filas de borde a borde sobre ul/li) ([`25f270a`](https://github.com/MartaCondeDesign/helixds/commit/25f270a))
+- 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
+  - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
+- 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
+  - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
+  - Scope: gaps classified by the owner (25 Dec)
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
