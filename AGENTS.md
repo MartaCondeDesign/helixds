@@ -98,6 +98,9 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `TopBar` | layout | The fixed-height chrome bar at the top of a page — search, quick actions, and the current user, always in the same place. |
 <!-- helix:component-inventory:end -->
 
+Helix's seven principles, and which one wins when two clash (in Spanish): [docs/principles.md](docs/principles.md).
+When no rule decides a choice, follow them in that order and say which one you followed.
+
 ## Component hierarchy (enforce this order)
 
 ```

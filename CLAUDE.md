@@ -43,6 +43,8 @@ an ADR (index below); this file only says who decides what and how Claude works.
 
 ## Where each rule lives
 
+The seven principles behind these rules, and which wins when two clash: [docs/principles.md](docs/principles.md).
+
 | Topic | ADR |
 |---|---|
 | Native HTML base, no `<div>` for layout, component hierarchy, a contract first, hover in CSS, charts, Web Components | [ADR-001](docs/ADR/ADR-001-component-foundation.md) |
