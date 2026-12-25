@@ -119,7 +119,7 @@ Within `Primitives` and `Semantic`, variable names still carry a category prefix
 |---------|----------|
 | `Helix / Primitives` | `Primitives` |
 | `Helix / Theme` | `Theme` |
-| `Helix / Caption / Regular` | `Caption / Regular` |
+| `Helix / Caption / Regular` | `textStyle/caption/regular` |
 | `shadow / xs` | `shadow / xs` |
 
 **Color family names in Figma = token names in code.** No translation.
@@ -187,7 +187,7 @@ exactly, and do not invent a second wording in the Figma file.
 | Semantic mobile fontSize | `semantic.fontSize.mobile.*` | `Semantic` | `fontSize/mobile/*` |
 | Semantic lineHeight | `semantic.lineHeight.*` (paired per fontSize rung) — Figma value is an ALIAS to `Primitives.lineHeight/{key}` (resolved px, not the JSON's unitless ratio). One single, pure t-shirt-scale listing, `xs`-`6xl`, no mobile variant (see Phase 5/7) | `Semantic` | `lineHeight/{size}` |
 | Responsive typography | per-breakpoint `fontSize` (`fontSize`'s mobile mode aliases `Semantic.fontSize.mobile.*`, `desktop`/`tablet` alias `Primitives.fontSize/{key}`) + `lineHeight` (all 3 modes alias the same `Primitives.lineHeight/{key}` — present here so fontSize and lineHeight can be bound from the same collection, not because the value differs by breakpoint) | `Responsive` | `fontSize/*`, `lineHeight/*` — 3 modes, **in this order**: desktop / tablet / mobile (`desktop` = mode 0) |
-| Text Styles | Semantic text matrix | — (Text Styles, not variables) | Named `{role} / {weight}` |
+| Text Styles | Semantic text matrix | — (Text Styles, not variables) | Named after the token path with slashes: `textStyle/body/m/regular` (folders) |
 | Effect Styles | `primitive.shadow.*` | — (Effect Styles, not variables) | Named `shadow / {scale}` |
 
 ---
@@ -665,7 +665,7 @@ return { floatVars: typographyTokens.length, stringVars: Object.keys(fontFamilie
 
 ### Phase 6 — Text Styles
 
-Named `{role} / {weight}` — no system prefix. Inter font. Color NOT part of the style.
+Named after the token's path with slashes, `semantic.textStyle.body.m.regular` → `textStyle/body/m/regular`, so Figma files them in folders (owner 2026-12-25; before, `Body / m / Regular`). Inter font. Color NOT part of the style.
 
 **Bind all 4 typography properties — `fontSize`, `fontFamily`, `fontWeight`, and `lineHeight` — to real
 Variables.** Each hits its own platform-specific gotcha along the way:
