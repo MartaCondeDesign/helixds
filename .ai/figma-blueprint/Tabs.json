@@ -6,7 +6,7 @@
   ],
   "ring": "tabs-root",
   "trees": {
-    "icon.=false": {
+    "orientation=horizontal": {
       "layer": "tabs-root",
       "kind": "frame",
       "id": "0",
@@ -48,7 +48,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -150,7 +150,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -213,7 +213,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -328,13 +328,13 @@
         "v": "HUG"
       }
     },
-    "icon.=true": {
+    "orientation=vertical": {
       "layer": "tabs-root",
       "kind": "frame",
       "id": "0",
       "size": {
         "w": 1248,
-        "h": 65
+        "h": 104
       },
       "children": [
         {
@@ -342,8 +342,8 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 1248,
-            "h": 32
+            "w": 70.47,
+            "h": 104
           },
           "children": [
             {
@@ -351,35 +351,14 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 90.47,
+                "w": 70.47,
                 "h": 32
               },
               "children": [
                 {
-                  "layer": "tabs-tab-icon",
-                  "kind": "icon",
-                  "id": "3",
-                  "size": {
-                    "w": 16,
-                    "h": 16
-                  },
-                  "children": [],
-                  "icon": {
-                    "name": "IconLayoutDashboard",
-                    "size": 16
-                  },
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.text.neutral"
-                  }
-                },
-                {
                   "layer": "tabs-tab-label",
                   "kind": "text",
-                  "id": "4",
+                  "id": "3",
                   "size": {
                     "w": 54.47,
                     "h": 18
@@ -391,7 +370,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -399,15 +378,15 @@
                 {
                   "layer": "tabs-indicator",
                   "kind": "frame",
-                  "id": "5",
+                  "id": "4",
                   "size": {
-                    "w": 90.47,
-                    "h": 2
+                    "w": 2,
+                    "h": 32
                   },
                   "children": [],
                   "absolute": {
-                    "x": 0,
-                    "y": 30,
+                    "x": 68,
+                    "y": 0,
                     "right": 0,
                     "bottom": 0
                   },
@@ -418,11 +397,11 @@
                     "wrap": false
                   },
                   "sizing": {
-                    "h": "HUG",
-                    "v": "FIXED"
+                    "h": "FIXED",
+                    "v": "HUG"
                   },
                   "bind": {
-                    "height": {
+                    "width": {
                       "value": 2,
                       "token": "component.tabs.indicatorWidth",
                       "figma": "semantic.borderWidth.thick"
@@ -443,7 +422,7 @@
                 "selected"
               ],
               "sizing": {
-                "h": "HUG",
+                "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
@@ -472,37 +451,16 @@
             {
               "layer": "tabs-tab 2",
               "kind": "frame",
-              "id": "6",
+              "id": "5",
               "size": {
-                "w": 79.61,
+                "w": 70.47,
                 "h": 32
               },
               "children": [
                 {
-                  "layer": "tabs-tab-icon 2",
-                  "kind": "icon",
-                  "id": "7",
-                  "size": {
-                    "w": 16,
-                    "h": 16
-                  },
-                  "children": [],
-                  "icon": {
-                    "name": "IconActivity",
-                    "size": 16
-                  },
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.text.neutral.light"
-                  }
-                },
-                {
                   "layer": "tabs-tab-label 2",
                   "kind": "text",
-                  "id": "8",
+                  "id": "6",
                   "size": {
                     "w": 43.61,
                     "h": 18
@@ -514,7 +472,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -527,7 +485,7 @@
                 "wrap": false
               },
               "sizing": {
-                "h": "HUG",
+                "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
@@ -556,37 +514,16 @@
             {
               "layer": "tabs-tab 3",
               "kind": "frame",
-              "id": "9",
+              "id": "7",
               "size": {
-                "w": 83.08,
+                "w": 70.47,
                 "h": 32
               },
               "children": [
                 {
-                  "layer": "tabs-tab-icon 3",
-                  "kind": "icon",
-                  "id": "10",
-                  "size": {
-                    "w": 16,
-                    "h": 16
-                  },
-                  "children": [],
-                  "icon": {
-                    "name": "IconSettings",
-                    "size": 16
-                  },
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
-                  },
-                  "vars": {
-                    "text": "semantic.color.text.neutral.light"
-                  }
-                },
-                {
                   "layer": "tabs-tab-label 3",
                   "kind": "text",
-                  "id": "11",
+                  "id": "8",
                   "size": {
                     "w": 47.08,
                     "h": 18
@@ -598,7 +535,7 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -611,7 +548,7 @@
                 "wrap": false
               },
               "sizing": {
-                "h": "HUG",
+                "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
@@ -639,13 +576,13 @@
             }
           ],
           "layout": {
-            "mode": "HORIZONTAL",
+            "mode": "VERTICAL",
             "primary": "MIN",
             "counter": "MIN",
             "wrap": false
           },
           "sizing": {
-            "h": "FILL",
+            "h": "HUG",
             "v": "HUG"
           },
           "bind": {
@@ -660,12 +597,12 @@
               "figma": null
             },
             "strokeRightWeight": {
-              "value": 0,
+              "value": 1,
               "token": null,
               "figma": null
             },
             "strokeBottomWeight": {
-              "value": 1,
+              "value": 0,
               "token": null,
               "figma": null
             },
@@ -679,10 +616,10 @@
         {
           "layer": "tabs-panel",
           "kind": "text",
-          "id": "12",
+          "id": "9",
           "size": {
-            "w": 1248,
-            "h": 33
+            "w": 1177.53,
+            "h": 21
           },
           "children": [],
           "textAlign": "LEFT",
@@ -703,7 +640,7 @@
         }
       ],
       "layout": {
-        "mode": "VERTICAL",
+        "mode": "HORIZONTAL",
         "primary": "MIN",
         "counter": "MIN",
         "wrap": false
@@ -715,7 +652,7 @@
     }
   },
   "colors": {
-    "icon.=false": {
+    "orientation=horizontal": {
       "light": {
         "tabs-root": {},
         "tabs-list": {
@@ -765,16 +702,13 @@
         }
       }
     },
-    "icon.=true": {
+    "orientation=vertical": {
       "light": {
         "tabs-root": {},
         "tabs-list": {
           "stroke": "#e2e8f0"
         },
         "tabs-tab": {},
-        "tabs-tab-icon": {
-          "text": "#0f172a"
-        },
         "tabs-tab-label": {
           "text": "#0f172a"
         },
@@ -782,16 +716,10 @@
           "fill": "#2563eb"
         },
         "tabs-tab 2": {},
-        "tabs-tab-icon 2": {
-          "text": "#475569"
-        },
         "tabs-tab-label 2": {
           "text": "#475569"
         },
         "tabs-tab 3": {},
-        "tabs-tab-icon 3": {
-          "text": "#475569"
-        },
         "tabs-tab-label 3": {
           "text": "#475569"
         },
@@ -805,9 +733,6 @@
           "stroke": "#334155"
         },
         "tabs-tab": {},
-        "tabs-tab-icon": {
-          "text": "#f1f5f9"
-        },
         "tabs-tab-label": {
           "text": "#f1f5f9"
         },
@@ -815,16 +740,10 @@
           "fill": "#2563eb"
         },
         "tabs-tab 2": {},
-        "tabs-tab-icon 2": {
-          "text": "#94a3b8"
-        },
         "tabs-tab-label 2": {
           "text": "#94a3b8"
         },
         "tabs-tab 3": {},
-        "tabs-tab-icon 3": {
-          "text": "#94a3b8"
-        },
         "tabs-tab-label 3": {
           "text": "#94a3b8"
         },

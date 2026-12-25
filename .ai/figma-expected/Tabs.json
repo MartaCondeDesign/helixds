@@ -4,7 +4,7 @@
     "default"
   ],
   "colors": {
-    "icon.=false": {
+    "orientation=horizontal": {
       "light": {
         "(root)": {},
         "tabs-list": {
@@ -30,7 +30,7 @@
         }
       }
     },
-    "icon.=true": {
+    "orientation=vertical": {
       "light": {
         "(root)": {},
         "tabs-list": {
@@ -58,7 +58,7 @@
     }
   },
   "layout": {
-    "icon.=false": {
+    "orientation=horizontal": {
       "(root)": {},
       "tabs-panel": {
         "fontSize": {
@@ -83,7 +83,7 @@
         }
       }
     },
-    "icon.=true": {
+    "orientation=vertical": {
       "(root)": {},
       "tabs-panel": {
         "fontSize": {

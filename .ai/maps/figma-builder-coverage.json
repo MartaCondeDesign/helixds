@@ -402,7 +402,7 @@
     {
       "name": "Tabs",
       "status": "ready",
-      "variants": 6,
+      "variants": 12,
       "calls": 1,
       "gaps": [],
       "findings": [],

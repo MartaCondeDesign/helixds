@@ -376,11 +376,10 @@ export const SPECS: Record<string, Spec> = {
   },
   Tabs: {
     story: 'components-tabs--default',
-    // icon. is a VARIANT in Figma (the tab bar with or without icons): its own story. options is a list-count axis
-    axes: { 'icon.': ['false', 'true'] },
+    // options is a list-count axis: measured once from the story's tabs, drawn at every count as TabsItem instances
+    axes: { orientation: ['horizontal', 'vertical'] },
     states: ['default'],
-    args: () => ({}),
-    storyOf: v => (v['icon.'] === 'true' ? 'components-tabs--with-icons' : 'components-tabs--default'),
+    args: v => ({ orientation: v.orientation! }),
     parts: {
       '(root)': { part: 'tabs-root' },
       'tabs-list': { part: 'tabs-list', stroke: true },
