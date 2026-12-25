@@ -6,6 +6,7 @@ pnpm verify:contract && (test -f packages/tokens/dist/helix.css || pnpm -s --fil
 pnpm -s docs:contract-imports && git add contracts/components &&
 pnpm docs:token-exceptions && git add .ai/maps/component-token-exceptions.md &&
 pnpm -s docs:missing-tokens && git add .ai/maps/missing-tokens.json &&
+pnpm -s docs:scope && git add docs/scope.md &&
 pnpm -s analyze:props && git add .ai/maps/props-analysis.json &&
 pnpm docs:figma-map && git add .ai/maps/figma-map.md &&
 pnpm -s figma:spec --check && pnpm -s figma:rehearse >/dev/null && git add .ai/maps/figma-builder-coverage.json .ai/skills/components-to-figma.md &&

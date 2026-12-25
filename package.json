@@ -20,6 +20,7 @@
     "verify:contract": "tsx scripts/verify-contract.ts",
     "verify:contract-tokens": "tsx scripts/verify-contract-tokens.ts",
     "docs:missing-tokens": "tsx scripts/docs-missing-tokens.ts",
+    "docs:scope": "tsx scripts/docs-scope.ts",
     "analyze:props": "tsx scripts/analyze-props.ts",
     "verify:field-sizes": "tsx scripts/verify-field-sizes.ts",
     "verify:spacing-split": "tsx scripts/verify-spacing-split.ts",
