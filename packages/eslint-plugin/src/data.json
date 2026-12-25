@@ -295,6 +295,21 @@
       "onClick",
       "className"
     ],
+    "FileInput": [
+      "label",
+      "hideLabel",
+      "invalid",
+      "disabled",
+      "required",
+      "multiple",
+      "accept",
+      "buttonLabel",
+      "placeholder",
+      "description",
+      "errorMessage",
+      "fullWidth",
+      "onChange"
+    ],
     "Icon": [
       "icon",
       "size",
@@ -804,6 +819,7 @@
     "Chip",
     "DatePicker",
     "DateRangePicker",
+    "FileInput",
     "IconButton",
     "Input",
     "Textarea"
@@ -886,6 +902,9 @@
     "FABAction",
     "FABDoc",
     "FABProps",
+    "FileInput",
+    "FileInputDoc",
+    "FileInputProps",
     "HelixIconComponent",
     "ICON_STROKE_PX_BY_SIZE",
     "Icon",
