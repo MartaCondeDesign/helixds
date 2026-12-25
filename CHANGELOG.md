@@ -20,7 +20,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl) (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl) ([`8cb32e0`](https://github.com/MartaCondeDesign/helixds/commit/8cb32e0))
+- 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
+  - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
+  - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
 - 2026-12-25 — Update CHANGELOG.md for #112 ([`d9eaae6`](https://github.com/MartaCondeDesign/helixds/commit/d9eaae6))
 - 2026-12-25 — List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable ([`031ddc0`](https://github.com/MartaCondeDesign/helixds/commit/031ddc0))
 - 2026-12-25 — List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected ([`2904f80`](https://github.com/MartaCondeDesign/helixds/commit/2904f80))
