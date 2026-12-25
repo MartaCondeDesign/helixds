@@ -24,7 +24,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup (latest commit)
+- 2026-12-25 — Regenerate figma-map for Tabs orientation (latest commit)
+- 2026-12-25 — Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup ([`7df4ab2`](https://github.com/MartaCondeDesign/helixds/commit/7df4ab2))
 - 2026-12-25 — Update CHANGELOG.md for #110 ([`66548b6`](https://github.com/MartaCondeDesign/helixds/commit/66548b6))
 - 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`0ff2ac3`](https://github.com/MartaCondeDesign/helixds/commit/0ff2ac3))
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
