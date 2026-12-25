@@ -174,7 +174,7 @@
         }
       },
       "targetSize": {
-        "fab-root": "smallest 45×45 px",
+        "fab-root": "smallest 44×44 px",
         "fab-action": "smallest 18×18 px"
       },
       "motion": [

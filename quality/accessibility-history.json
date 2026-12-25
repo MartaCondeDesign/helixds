@@ -5573,10 +5573,10 @@
   },
   {
     "date": "2026-12-25",
-    "commit": "6d12fcd",
-    "generatedAt": "2026-12-25T11:24:19.777Z",
+    "commit": "331d856",
+    "generatedAt": "2026-12-25T12:01:57.849Z",
     "score": 100,
-    "meetsMinimum": 42,
+    "meetsMinimum": 43,
     "components": {
       "Accordion": {
         "score": 100,
@@ -5881,6 +5881,23 @@
           "reflow": "n/a",
           "screen-reader": "pass",
           "ai-visual": "pass",
+          "human": "pending"
+        }
+      },
+      "FileInput": {
+        "score": 100,
+        "checks": {
+          "contract": "pass",
+          "keys": "pass",
+          "focus-return": "n/a",
+          "keyboard": "pass",
+          "axe": "pass",
+          "contrast": "pass",
+          "focus-visible": "pass",
+          "target-size": "pass",
+          "reflow": "n/a",
+          "screen-reader": "pass",
+          "ai-visual": "pending",
           "human": "pending"
         }
       },

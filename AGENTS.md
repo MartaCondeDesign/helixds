@@ -73,6 +73,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `DatePicker` | core | Lets users enter one date, by typing it or by picking it on a calendar. |
 | `DateRangePicker` | core | Lets users enter a span of dates, a start and an end, by typing them or by picking them on a two-month calendar. |
 | `FAB` | core | A single, prominent floating action reachable from anywhere in the current view — optionally expanding into 1-3 closely related actions via a speed-dial. |
+| `FileInput` | core | Lets users pick one or more files from their device, or drop them on the field, to attach or upload them. |
 | `Icon` | core | Communicates meaning, action, or status through a recognizable visual symbol. |
 | `IconButton` | core | Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control. |
 | `Input` | core | Allows users to enter a single line of free-form text. |

@@ -176,6 +176,13 @@
       "findings": []
     },
     {
+      "name": "FileInput",
+      "status": "no-blueprint",
+      "gaps": [],
+      "findings": [],
+      "note": "pnpm figma:blueprint FileInput"
+    },
+    {
       "name": "Icon",
       "status": "no-spec",
       "gaps": [],
