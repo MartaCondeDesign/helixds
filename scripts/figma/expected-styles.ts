@@ -338,6 +338,24 @@ export const SPECS: Record<string, Spec> = {
     parts: { '(root)': { part: 'avatar-group-root' }, 'avatar-group-overflow': { part: 'avatar-group-overflow', fill: true }, 'count': { part: 'avatar-group-overflow', text: true } },
     target: 'avatar-group-root',
   },
+  List: {
+    story: 'components-list--default',
+    // options is a list-count axis (how many rows): the builder can't draw it yet (pnpm figma:rehearse)
+    axes: {},
+    states: ['default'],
+    args: () => ({}),
+    parts: {
+      '(root)': { part: 'list-root' },
+      'list-item': { part: 'list-item', stroke: true },
+      'list-item-avatar': { part: 'list-item-avatar' },
+      'list-item-content': { part: 'list-item-content' },
+      'list-item-label': { part: 'list-item-label', text: true },
+      'list-item-description': { part: 'list-item-description', text: true },
+      'list-item-label-end': { part: 'list-item-label-end', text: true },
+      'list-item-actions': { part: 'list-item-actions' },
+    },
+    target: 'list-root',
+  },
   CheckboxGroup: {
     story: 'components-checkboxgroup--default',
     axes: { orientation: ['vertical', 'horizontal'], invalid: ['false', 'true'], disabled: ['false', 'true'] },

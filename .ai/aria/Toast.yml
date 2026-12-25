@@ -32,3 +32,8 @@
 # Playground
 - button "Show toast"
 - region "Notifications"
+
+# Shown
+- region "Notifications":
+  - text: Published Your changes are now live.
+  - button "Dismiss"
