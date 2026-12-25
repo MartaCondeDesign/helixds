@@ -20,19 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([#110](https://github.com/MartaCondeDesign/helixds/pull/110))
-  - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
-  - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)
-  - Account Settings: no dividers between sections
-  - PageHeader title 24px (Heading / xl / Bold); Account Settings section titles 18px (Heading / l / Bold)
-  - Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup
-  - Regenerate figma-map for Tabs orientation
-  - Regenerate manifest after merging main
-  - Account Settings: fields capped at 320px, section text at 14px, no icon on Full name
-  - Card: 16px between header and body (spacing.component.l)
-  - Regenerate figma-map
-  - Regenerate manifest after merging main
-  - Tabs and NavItem labels to 14px (body.m.medium), Helix's base text size
+- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
+  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
 - 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([`41eaabc`](https://github.com/MartaCondeDesign/helixds/commit/41eaabc))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
