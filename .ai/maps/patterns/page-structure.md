@@ -40,6 +40,7 @@ is the reference page; Pages/Projects and Pages/Notifications follow it). Page s
 | Navigation (NavItem) and Tabs | 14px medium | `textStyle.body.m.medium` (`component.navItem.*`, `component.tabs.*`) |
 | Checkbox, Radio and Switch labels | 14px regular | `textStyle.body.m.regular` |
 | Table cells | 14px regular | `textStyle.body.m.regular` (`component.table.cell.*`) |
+| List rows (label, description, end text) | 14px medium / regular | `textStyle.body.m.medium` / `textStyle.body.m.regular` |
 
 Text under 14px is for small parts only: a field's help or error line, badges, table column titles,
 tooltips. A page's own text (titles, descriptions, labels, navigation) never goes under 14px.
