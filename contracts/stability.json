@@ -1011,14 +1011,13 @@
     {
       "name": "FileInput",
       "category": "core",
-      "previousStatus": "draft",
-      "status": "beta",
-      "inFigma": false,
+      "previousStatus": "beta",
+      "status": "stable",
+      "inFigma": true,
       "figma": {
-        "state": "missing",
-        "details": [
-          "Not in Figma yet — done on request"
-        ]
+        "state": "synced",
+        "details": [],
+        "syncedAt": "commit 5915570"
       },
       "checks": {
         "contract": {

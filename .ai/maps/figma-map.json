@@ -5609,14 +5609,14 @@
       "Dragging": {
         "figma": "state=focus",
         "layout": false,
-        "ok": false,
-        "why": "no Figma property `state` for this component"
+        "ok": true,
+        "why": "dragging a file over the field shows the focus border"
       },
       "KeyboardFocus": {
         "figma": "state=focus",
         "layout": false,
-        "ok": false,
-        "why": "no Figma property `state` for this component"
+        "ok": true,
+        "why": "keyboard focus: the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
       }
     },
     "Icon": {
