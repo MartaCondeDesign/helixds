@@ -18,10 +18,17 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 - **Breaking:** `ComponentDoc` no longer has `tokens`.
   **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
 
+### Added
+
+- 2026-12-25 — Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen ([`00e835e`](https://github.com/MartaCondeDesign/helixds/commit/00e835e))
+
 ### Changed & fixed
 
-- 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([#110](https://github.com/MartaCondeDesign/helixds/pull/110))
-  - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr (latest commit)
+- 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
+  - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
+  - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`d008d70`](https://github.com/MartaCondeDesign/helixds/commit/d008d70))
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10

@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "Tabs",
   "version": "0.1.0",
-  "status": "stable",
+  "status": "beta",
   "purpose": "Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows.",
   "import": "import { Tabs } from '@helixds/react';",
   "archetype": "actions-navigation",

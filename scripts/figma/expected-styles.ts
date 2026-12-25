@@ -585,7 +585,7 @@ async function measure(page: Page, spec: Spec, v: Record<string, string>, state:
       if (srOnly || box.width === 0 || box.height === 0 || cs.visibility === 'hidden' || cs.opacity === '0') continue;
       out[layer] = {};
       if (p.fill) out[layer]!.fill = cs.backgroundColor;
-      if (p.stroke) out[layer]!.stroke = parseFloat(cs.borderTopWidth) > 0 ? cs.borderTopColor : 'transparent';
+      if (p.stroke) { const side = (['Top', 'Bottom', 'Left', 'Right'] as const).find(k => parseFloat(cs[`border${k}Width`]) > 0); out[layer]!.stroke = side ? cs[`border${side}Color`] : 'transparent'; } // a one-side border (List rows: bottom only) is still the stroke
       // the focus indicator code draws on this part: an outline (Button: Figma's two-shadow ring) or a spread-only
       // box-shadow glow (form fields: Figma's shadow / focus effect style), in every state that shows it (open too)
       if (p.fill || p.stroke) { const ring = (cs => cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 ? 'outline' : (m => m ? 'glow:' + parseFloat(m[1]) : null)((/inset/.test(cs.boxShadow) ? null : /(?:^|[\s)])0px 0px 0px (\d+(?:\.\d+)?)px/.exec(cs.boxShadow))))(cs); if (ring) out[layer]!.ring = ring; }
