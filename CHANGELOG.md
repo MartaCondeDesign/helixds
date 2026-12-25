@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([#109](https://github.com/MartaCondeDesign/helixds/pull/109))
+- 2026-12-25 — Guía para agentes: CSS de instalación, ejemplo de import y versión del MCP (#102) ([#102](https://github.com/MartaCondeDesign/helixds/pull/102))
+  - Fix three AI guide details: setup CSS, lint import example, MCP version
+- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([`9b72f60`](https://github.com/MartaCondeDesign/helixds/commit/9b72f60))
   - Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts
   - Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light)
   - Changeset: nombres de token con punto
