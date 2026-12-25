@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 241 of 277 code props match Figma exactly.**
-**Story coverage: 216 of 247 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 241 of 290 code props match Figma exactly.**
+**Story coverage: 216 of 256 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -660,6 +660,40 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardSpeedDial` → ✓ `state=focus` — keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `fab-root-wrapper`, `fab-root`, `fab-icon`, `fab-actions`, `fab-action`
+
+### FileInput (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
+| `multiple` | `boolean` | `VARIANT` `multiple` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `accept` | `string \| undefined` | — no Figma property | read by screen readers only — no part draws it · `aria-text` | — |
+| `buttonLabel` | `string` | `TEXT` `buttonLabel` | its text · `text` | ✗ not in Figma |
+| `placeholder` | `string` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `onChange` | `React.ChangeEventHandler<HTMLInputElement> \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+
+**Stories → Figma:** ✗ 9 of 9 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Multiple` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `FullWidth` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Dragging` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `KeyboardFocus` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `file-input-root`, `file-input-label`, `file-input-required`, `file-input-wrapper`, `file-input-button`, `file-input-value`, `file-input-field`, `file-input-description`, `file-input-error`
 
 ### Icon (`v1.0.0`, stable)
 

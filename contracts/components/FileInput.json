@@ -1,0 +1,386 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "FileInput",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Lets users pick one or more files from their device, or drop them on the field, to attach or upload them.",
+  "import": "import { FileInput } from '@helixds/react';",
+  "archetype": "text-input",
+  "neverUseFor": [
+    "Typing a file path or URL: use Input",
+    "A large drag-and-drop area with an upload list: no Helix component yet, build a local [CUSTOM] one",
+    "Picking from files already on the server: use Select or a Table with selection"
+  ],
+
+  "rationale": "FileInput wraps the native <input type=\"file\">, so the browser owns the file picker, keyboard (Enter/Space open it), accept and multiple, and the files reach a form or FormData with no extra code. The native control can't be styled, so it is stretched invisibly (opacity 0) over the whole field: a click anywhere opens the picker and a file dropped on the field lands in it natively, with no drag-and-drop code. Under it sits what the user sees: a Button (secondary, s, an instance in Figma) and the chosen file's name. The Button is aria-hidden and out of the tab order, so the native input is the one thing focused and announced (\"Attachment, file upload button, no file chosen\"). Shape chosen by the owner 2026-12-25: a field with a button, not a drop zone, so it is the same size as every form field (m, 32px high, 320px wide; form-field pattern) and lines up with Input and Select. One size, no size prop, like the other fields.",
+
+  "governance": {
+    "mayExtendLocally": [
+      "Choose the label, button text, placeholder and helper text",
+      "Restrict the file types with accept and allow several files with multiple",
+      "Add product validation (size, type) and its error message through the documented props",
+      "Set fill/hug width for the layout"
+    ],
+    "mustEscalateToDS": [
+      "New sizes or off-scale heights",
+      "A drop-zone look or an upload list with progress",
+      "Changing border, focus-ring or error tokens"
+    ]
+  },
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus"
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "description": "The chosen file fails validation (too big, wrong type). Shows the error border and errorMessage.",
+        "aria": "aria-invalid='true'"
+      },
+      {
+        "name": "disabled",
+        "description": "The field is non-interactive: the picker doesn't open and drops are ignored.",
+        "aria": "disabled (native)"
+      },
+      {
+        "name": "required",
+        "description": "A file must be chosen before form submission.",
+        "aria": "required (native) + aria-required='true'"
+      },
+      {
+        "name": "dragging",
+        "description": "Files are being dragged over the field: it shows the focus border, so the user sees where they will land.",
+        "aria": "none (visual only)"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "file-input-root",
+      "element": "div",
+      "description": "Layout wrapper: label, field, description and error in a column."
+    },
+    {
+      "part": "file-input-label",
+      "element": "label",
+      "description": "Accessible label. Always rendered: visible or sr-only. Sits exactly 8px above the field (.ai/maps/patterns/form-field-spacing.md). Disabled: dims to text.disabled with the rest of the text (.ai/maps/patterns/disabled-state.md).",
+      "optional": true
+    },
+    {
+      "part": "file-input-required",
+      "element": "span",
+      "optional": true,
+      "description": "The required indicator (*) inside the label, text/danger, 2px (spacing/3xs) after the text: shown by `required`. Disabled: dims to text.disabled."
+    },
+    {
+      "part": "file-input-wrapper",
+      "element": "div",
+      "description": "The bordered field, 32px high. Holds the button and the file name, with the native input stretched over it; carries invalid, disabled and dragging data attributes."
+    },
+    {
+      "part": "file-input-button",
+      "element": "span",
+      "description": "Holds the Button component, variant secondary, size s (an instance in Figma). aria-hidden, and the Button has tabIndex -1: the native input under the pointer is what gets clicked and focused. 4px (spacing/25) from the field's start edge, centered vertically."
+    },
+    {
+      "part": "file-input-value",
+      "element": "span",
+      "description": "The chosen file's name, \"N files\" when several, or the placeholder (text/neutral/lightest) when none. One line, cut with an ellipsis. 8px (spacing/50) after the button, 12px (spacing/75) before the end edge."
+    },
+    {
+      "part": "file-input-field",
+      "element": "input",
+      "description": "The native <input type=\"file\">: opacity 0, stretched over the whole wrapper, so it receives clicks, drops and keyboard focus."
+    },
+    {
+      "part": "file-input-description",
+      "element": "p",
+      "description": "Helper text below the field (accepted types, max size). Sits exactly 8px below it (.ai/maps/patterns/form-field-spacing.md). Disabled: dims to text.disabled.",
+      "optional": true
+    },
+    {
+      "part": "file-input-error",
+      "element": "p",
+      "description": "Error message shown when invalid=true.",
+      "optional": true
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible or screen-reader-only label. Required for a11y."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually while keeping it announced by screen readers."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows error state and errorMessage."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Non-interactive state."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks field as required."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Lets the user pick several files (native attribute). The field then shows \"N files\"."
+    },
+    {
+      "name": "accept",
+      "type": "string | undefined",
+      "description": "File types the picker offers, as the native attribute: \".pdf,image/*\". Say the same in description, since the picker is the only place the browser shows it."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "default": "Choose file",
+      "description": "The button's text."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "No file chosen",
+      "description": "Text shown while no file is chosen."
+    },
+    {
+      "name": "description",
+      "type": "string | undefined",
+      "description": "Helper text shown below the field."
+    },
+    {
+      "name": "errorMessage",
+      "type": "string | undefined",
+      "description": "Error text shown when invalid=true."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Expands to container width."
+    },
+    {
+      "name": "onChange",
+      "type": "React.ChangeEventHandler<HTMLInputElement> | undefined",
+      "description": "Called when the chosen files change, by the picker or by a drop. Read them from event.target.files."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "fixed",
+      "values": {
+        "m": 32
+      },
+      "unit": "px",
+      "note": "One size, m: the shared form-field scale (Input, Select, MultiSelect, Textarea)."
+    },
+    "width": {"default": "fixed", "value": 320, "unit": "px", "modes": {"fixed": "320px: every form field shares it and never grows or shrinks with its content (owner's rule 2026-10-21, form-field pattern); max-width 100% so a narrow container can still hold it.", "fill": "fullWidth=true: 100% of the container."}}
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.fill",
+      "color.text",
+      "color.border",
+      "spacing",
+      "radius",
+      "fontSize"
+    ],
+    "forbidden": [
+      "primitive.color"
+    ]
+  },
+
+  "tokens": [
+    {"part": "file-input-root", "label": "gap", "token": "--helix-fileInput-gap", "kind": "space"},
+    {"part": "file-input-label", "label": "font-family", "token": "--helix-textStyle-body-m-medium-fontFamily", "kind": "typography"},
+    {"part": "file-input-label", "label": "font-size", "token": "--helix-fileInput-text-labelFontSize", "kind": "typography"},
+    {"part": "file-input-label", "label": "font-weight", "token": "--helix-fileInput-text-labelFontWeight", "kind": "typography"},
+    {"part": "file-input-label", "label": "text", "token": "--helix-fileInput-text-label", "kind": "color"},
+    {"part": "file-input-label", "label": "line-height", "token": "--helix-textStyle-body-m-medium-lineHeight", "kind": "typography"},
+    {"part": "file-input-required", "label": "text", "token": "--helix-color-text-danger", "kind": "color"},
+    {"part": "file-input-required", "label": "margin-left", "token": "--helix-spacing-3xs", "kind": "space", "axis": "horizontal"},
+    {"part": "file-input-label", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color", "state": "disabled"},
+    {"part": "file-input-required", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color"},
+    {"part": "file-input-description", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color"},
+    {"part": "file-input-wrapper", "label": "gap", "token": "--helix-primitive-spacing-50", "kind": "space"},
+    {"part": "file-input-wrapper", "label": "padding-left", "token": "--helix-primitive-spacing-25", "kind": "space", "axis": "horizontal"},
+    {"part": "file-input-wrapper", "label": "padding-right", "token": "--helix-primitive-spacing-75", "kind": "space", "axis": "horizontal"},
+    {"part": "file-input-wrapper", "label": "fill", "token": "--helix-fileInput-fill-default", "kind": "color"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-borderWidth-thin", "kind": "space"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-default", "kind": "color"},
+    {"part": "file-input-wrapper", "label": "border-radius", "token": "--helix-fileInput-radius", "kind": "radius"},
+    {"part": "file-input-wrapper", "label": "height", "token": "--helix-fileInput-height-m", "kind": "space", "axis": "vertical"},
+    {"part": "file-input-wrapper", "label": "transition", "token": "--helix-primitive-duration-base", "kind": "animation"},
+    {"part": "file-input-wrapper", "label": "transition", "token": "--helix-primitive-easing-base", "kind": "animation"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-hover", "kind": "color", "state": "hover"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-focus", "kind": "color", "state": "focus"},
+    {"part": "file-input-wrapper", "label": "box-shadow", "token": "--helix-fileInput-shadow-focus", "kind": "shadow", "state": "focus"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-invalid", "kind": "color", "meta": "When invalid"},
+    {"part": "file-input-wrapper", "label": "fill", "token": "--helix-fileInput-fill-disabled", "kind": "color", "state": "disabled"},
+    {"part": "file-input-wrapper", "label": "border", "token": "--helix-fileInput-border-disabled", "kind": "color", "state": "disabled"},
+    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-value", "kind": "color"},
+    {"part": "file-input-value", "label": "font-size", "token": "--helix-fileInput-text-valueFontSize-m", "kind": "typography"},
+    {"part": "file-input-value", "label": "font-weight", "token": "--helix-textStyle-body-m-regular-fontWeight", "kind": "typography"},
+    {"part": "file-input-value", "label": "line-height", "token": "--helix-lineHeight-m", "kind": "typography"},
+    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-placeholder", "kind": "color", "meta": "When empty"},
+    {"part": "file-input-value", "label": "text", "token": "--helix-fileInput-text-disabled", "kind": "color", "state": "disabled"},
+    {"part": "file-input-description", "label": "font-size", "token": "--helix-fileInput-text-descriptionFontSize", "kind": "typography"},
+    {"part": "file-input-description", "label": "text", "token": "--helix-fileInput-text-description", "kind": "color"},
+    {"part": "file-input-description", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
+    {"part": "file-input-error", "label": "font-size", "token": "--helix-fileInput-text-errorFontSize", "kind": "typography"},
+    {"part": "file-input-error", "label": "text", "token": "--helix-fileInput-text-error", "kind": "color"},
+    {"part": "file-input-error", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
+    {"part": "file-input-root", "label": "width", "value": "320px", "kind": "space", "axis": "horizontal"},
+    {"part": "file-input-wrapper", "label": "box-shadow", "value": "0 0 0 3px color-mix(in srgb, var(--helix-fileInput-border-invalid) 20%, transparent)", "kind": "shadow", "state": "focus", "meta": "When invalid"}
+  ],
+  "a11y": {
+    "role": "button (implicit, native file input)",
+    "keyboardNav": [
+      "Tab: focuses the field",
+      "Enter / Space: opens the file picker"
+    ],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (AA)",
+      "2.1.1 Keyboard",
+      "2.4.7 Focus Visible",
+      "3.3.1 Error Identification",
+      "3.3.2 Labels or Instructions"
+    ],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button"
+      ],
+      "focus": [
+        {
+          "part": "file-input-wrapper",
+          "when": ":focus-within",
+          "border-color": "var(--helix-fileInput-border-hover)"
+        },
+        {
+          "part": "file-input-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "var(--helix-fileInput-shadow-focus)",
+          "border-color": "var(--helix-fileInput-border-focus)"
+        },
+        {
+          "part": "file-input-wrapper",
+          "when": ":focus-within",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--helix-fileInput-border-invalid) 20%, transparent)"
+        }
+      ],
+      "aria": {
+        "file-input-button": {
+          "aria-hidden": [
+            "true"
+          ]
+        },
+        "file-input-value": {
+          "aria-hidden": [
+            "true"
+          ]
+        },
+        "file-input-field": {
+          "aria-describedby": [
+            "(id)"
+          ],
+          "aria-invalid": [
+            "true"
+          ],
+          "aria-required": [
+            "true"
+          ]
+        },
+        "file-input-required": {
+          "aria-hidden": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "button \"Attachment\"",
+        "button \"Attachment\" [disabled]",
+        "button \"CV\"",
+        "button \"Photos\"",
+        "button \"Signed contract\""
+      ],
+      "contrast": {
+        "file-input-label": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "file-input-value": {
+          "light": "2.34:1 — #94a3b8 on #f1f5f9",
+          "dark": "1.93:1 — #475569 on #1e293b"
+        },
+        "file-input-description": {
+          "light": "2.56:1 — #94a3b8 on #ffffff",
+          "dark": "2.35:1 — #475569 on #0f172a"
+        },
+        "file-input-error": {
+          "light": "6.47:1 — #b91c1c on #ffffff",
+          "dark": "12.65:1 — #fecdd3 on #0f172a"
+        }
+      },
+      "targetSize": {
+        "file-input-field": "smallest 318×30 px"
+      },
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "pass",
+        "focus-return": "n/a",
+        "keyboard": "pass",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-25"
+    }
+  },
+  "figma": {
+    "states": ["default", "hover", "focus"],
+    "properties": [
+      {
+        "name": "state",
+        "type": "VARIANT",
+        "values": ["default", "hover", "focus"],
+        "figmaOnly": true,
+        "description": "Figma-only axis: hover/focus are CSS pseudo-classes in code. invalid, disabled and the secondary toggles are their own variants (contracts/figma-conversion.json, pattern form-field)."
+      }
+    ]
+  }
+}

@@ -2077,6 +2077,178 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "FileInput": {
+      "label": {
+        "description": "Visible or screen-reader-only label. Required for a11y.",
+        "figma": [
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "hideLabel": {
+        "description": "Hides the label visually while keeping it announced by screen readers.",
+        "figma": [
+          {
+            "name": "label.",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "hide-boolean",
+        "why": "shows the label — on = hideLabel off (Figma-only helper)"
+      },
+      "invalid": {
+        "description": "Shows error state and errorMessage.",
+        "figma": [
+          {
+            "name": "invalid",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "disabled": {
+        "description": "Non-interactive state.",
+        "figma": [
+          {
+            "name": "disabled",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "required": {
+        "description": "Marks field as required.",
+        "figma": [
+          {
+            "name": "required",
+            "type": "BOOLEAN"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "show-hide-boolean",
+        "why": "shows / hides a part"
+      },
+      "multiple": {
+        "description": "Lets the user pick several files (native attribute). The field then shows \"N files\".",
+        "figma": [
+          {
+            "name": "multiple",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "accept": {
+        "description": "File types the picker offers, as the native attribute: \".pdf,image/*\". Say the same in description, since the picker is the only place the browser shows it.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "aria-text",
+        "why": "read by screen readers only — no part draws it"
+      },
+      "buttonLabel": {
+        "description": "The button's text.",
+        "figma": [
+          {
+            "name": "buttonLabel",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "placeholder": {
+        "description": "Text shown while no file is chosen.",
+        "figma": [
+          {
+            "name": "placeholder",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "text",
+        "why": "its text"
+      },
+      "description": {
+        "description": "Helper text shown below the field.",
+        "figma": [
+          {
+            "name": "description.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "errorMessage": {
+        "description": "Error text shown when invalid=true.",
+        "figma": [
+          {
+            "name": "errorMessage.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "errorMessage",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "fullWidth": {
+        "description": "Expands to container width.",
+        "figma": [
+          {
+            "name": "fullWidth",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "onChange": {
+        "description": "Called when the chosen files change, by the picker or by a drop. Read them from event.target.files.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "an event handler — behaviour, nothing to draw"
+      }
+    },
     "Icon": {
       "icon": {
         "description": "The icon component to render, passed by reference (e.g. IconPlus), not by name string. Defaults to Tabler's outline set, but accepts any component matching the size/stroke/color/SVG-passthrough shape (see interop note below) — not a Tabler-only prop.",
@@ -5307,6 +5479,62 @@
         "layout": false,
         "ok": true,
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    },
+    "FileInput": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithDescription": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Multiple": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Invalid": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Required": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Disabled": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "FullWidth": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Dragging": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "KeyboardFocus": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Icon": {
