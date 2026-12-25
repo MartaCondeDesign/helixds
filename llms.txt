@@ -8,6 +8,7 @@
 - Scope: @helixds · Token prefix: --helix- · Data attribute prefix: data-helix-
 - Prop vocabulary (canonical names + anti-synonyms): .ai/maps/prop-map.md
 - Rules for agents building with Helix: AGENTS.md
+- Principles, their trade-offs and which wins when two clash (Spanish): docs/principles.md
 
 ## Packages
 
@@ -85,6 +86,10 @@ contracts/manifest.json on every commit.
 - textStyle.*     — display / heading / body / caption / label-uppercase / code styles
 - size.*          — control heights (ADR-002 › Sizes): s 24 · m 32 · l 40 px
 Every color has a light and a dark value; all text/icon pairs are checked for WCAG 2.2 AA in both.
+
+## Scope (docs/scope.md)
+
+- What Helix covers, leaves out and defers, and the gaps contracts cite (FileInput, List, Image, Logo, Illustration) with what to use today. Check it before inventing a component.
 
 ## Architecture decisions (docs/ADR/)
 
