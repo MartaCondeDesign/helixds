@@ -20,7 +20,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([#108](https://github.com/MartaCondeDesign/helixds/pull/108))
+- 2026-12-25 — List: nuevo componente (#107) ([#107](https://github.com/MartaCondeDesign/helixds/pull/107))
+  - List: nuevo componente (filas de borde a borde sobre ul/li)
+  - List: changeset
+  - verify:stable con List y FileInput tras fusionar main
+- 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))

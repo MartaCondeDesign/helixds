@@ -22,6 +22,7 @@ export { Spinner } from './components/Spinner';
 export { Card }       from './components/Card';
 export { Avatar }     from './components/Avatar';
 export { AvatarGroup } from './components/AvatarGroup';
+export { List }       from './components/List';
 export { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from './components/Table';
 export { NavItem }   from './components/NavItem';
 export { FAB }       from './components/FAB';
@@ -68,6 +69,7 @@ export { doc as SpinnerDoc }    from './components/Spinner/Spinner.doc';
 export { doc as CardDoc }       from './components/Card/Card.doc';
 export { doc as AvatarDoc }     from './components/Avatar/Avatar.doc';
 export { doc as AvatarGroupDoc } from './components/AvatarGroup/AvatarGroup.doc';
+export { doc as ListDoc }       from './components/List/List.doc';
 export { doc as TableDoc }      from './components/Table/Table.doc';
 export { doc as NavItemDoc }    from './components/NavItem/NavItem.doc';
 export { doc as FABDoc }        from './components/FAB/FAB.doc';
@@ -112,6 +114,7 @@ export type { SpinnerProps, SpinnerSize }                            from './com
 export type { CardProps, CardPadding }                               from './components/Card';
 export type { AvatarProps, AvatarSize }                              from './components/Avatar';
 export type { AvatarGroupProps, AvatarGroupSize }                    from './components/AvatarGroup';
+export type { ListProps, ListOption }                                from './components/List';
 export type {
   TableProps,
   TableSectionProps,

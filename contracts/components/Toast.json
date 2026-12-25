@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name":    "Toast",
   "version": "0.2.0",
-  "status":  "stable",
+  "status":  "beta",
 
   "purpose": "A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel.",
   "import": "import { Toast, toast } from '@helixds/react';",
@@ -136,10 +136,12 @@
           "light": "7.57:1 — #475569 on #ffffff"
         },
         "toast-title (success)": {
-          "light": "17.85:1 — #0f172a on #ffffff"
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
         },
         "toast-description (success)": {
-          "light": "7.57:1 — #475569 on #ffffff"
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
         },
         "toast-icon (icon info)": {
           "light": "17.85:1 — #0f172a on #ffffff",

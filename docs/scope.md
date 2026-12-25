@@ -17,7 +17,7 @@ que falta.
 ### Componentes
 
 <!-- helix:scope-covered:start -->
-42 componentes, todos en `@helixds/react`.
+43 componentes, todos en `@helixds/react`.
 
 | Familia | Componentes |
 |---|---|
@@ -25,7 +25,7 @@ que falta.
 | Escribir texto (`text-input`) | `DatePicker`, `DateRangePicker`, `FileInput`, `Input`, `Textarea` |
 | Elegir en un formulario (`form-selection`) | `Calendar`, `Checkbox`, `CheckboxGroup`, `Combobox`, `MultiSelect`, `RadioButton`, `RadioGroup`, `SegmentedControl`, `Select`, `Switch` |
 | Mensajes y estado (`feedback-status`) | `Alert`, `Badge`, `Chip`, `ChipGroup`, `Spinner`, `Toast` |
-| Mostrar datos y contenido (`data-display`) | `Accordion`, `Avatar`, `AvatarGroup`, `Card`, `Chart`, `Table` |
+| Mostrar datos y contenido (`data-display`) | `Accordion`, `Avatar`, `AvatarGroup`, `Card`, `Chart`, `List`, `Table` |
 | Capas superpuestas (`overlays`) | `Menu`, `Modal`, `Popover`, `SidePanel`, `Tooltip` |
 | Estructura de página (`layout`) | `AppShell`, `PageHeader`, `SideNav`, `TopBar` |
 | Iconos y símbolos (`foundation`) | `Icon` |
@@ -87,7 +87,6 @@ hueco que no está en esta tabla, o si una fila ya no es un hueco.
 
 | Nombre | Decisión | Qué usar hoy | Citado por |
 |---|---|---|---|
-| `List` | Aplazado | `Table` | `Card`, `AvatarGroup` |
 | `Image` | Fuera de alcance | Un `<img>` con su `alt` | `Avatar`, `Icon` |
 | `Logo` | Fuera de alcance | Un `<img>` o un SVG inline con su nombre accesible | `Avatar`, `Icon` |
 | `Illustration` | Fuera de alcance | Un SVG inline o un `<img>`, con `alt=""` si es decorativa | `Icon` |
