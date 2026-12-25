@@ -1038,6 +1038,68 @@
         }
       ]
     },
+    "List": {
+      "nodeId": "941:463",
+      "type": "COMPONENT_SET",
+      "page": "List",
+      "properties": [
+        {
+          "name": "options",
+          "type": "VARIANT",
+          "values": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        }
+      ]
+    },
+    "ListItem": {
+      "nodeId": "941:4",
+      "type": "COMPONENT",
+      "page": "List",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "avatar.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "icon.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "icon",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "labelEnd.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "labelEnd",
+          "type": "TEXT"
+        },
+        {
+          "name": "actions.",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
     "Menu": {
       "nodeId": "635:990",
       "type": "COMPONENT_SET",

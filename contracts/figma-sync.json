@@ -645,6 +645,41 @@
       }
     },
     {
+      "name": "List",
+      "inFigma": true,
+      "figmaNodeId": "941:2",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-25",
+      "notes": "Built 2026-12-25 by hand (figma:build can't draw list-count axes yet) on its own page \"List\": ListItem component (941:4: label, description./description, avatar. (Avatar m, exposed), icon./icon (16px, stroke 1.5, icon/neutral/light), labelEnd./labelEnd, actions. (IconButton ghost s, exposed); 12/16 padding spacing/component/m and /l, 12 gap, 1px bottom border border/neutral/light inside the layout) composed into the List set (941:463, options 2–7, the Default story's members then more). The last row is named 'list-item (last)' and drops its bottom stroke, like code's :last-child (options=3 is 182px tall, as in Storybook). Propstar table 942:358, doc card 941:3. figma:expected now reads a one-side border (List rows: bottom only).",
+      "compSetId": "941:463",
+      "syncedCommit": "2904f8066adc54c8304ffe9b9b7cc637a8ff47b9",
+      "audit": {
+        "pass": true,
+        "commit": "2904f8066adc54c8304ffe9b9b7cc637a8ff47b9",
+        "date": "2026-12-25",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        },
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM"
+      }
+    },
+    {
       "name": "Menu",
       "inFigma": true,
       "figmaNodeId": "470:2",
