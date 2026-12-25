@@ -8,6 +8,7 @@
 - Scope: @helixds · Token prefix: --helix- · Data attribute prefix: data-helix-
 - Prop vocabulary (canonical names + anti-synonyms): .ai/maps/prop-map.md
 - Rules for agents building with Helix: AGENTS.md
+- Principles, their trade-offs and which wins when two clash (Spanish): docs/principles.md
 
 ## Packages
 
