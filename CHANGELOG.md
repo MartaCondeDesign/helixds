@@ -20,7 +20,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — Merge branch 'claude/project-thread-utt0ws' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-utt0ws (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`c230d6c`](https://github.com/MartaCondeDesign/helixds/commit/c230d6c))
+- 2026-12-25 — Update CHANGELOG.md for #115 ([`6ef6063`](https://github.com/MartaCondeDesign/helixds/commit/6ef6063))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws ([`7581258`](https://github.com/MartaCondeDesign/helixds/commit/7581258))
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
   - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
   - Skill: error table names TABLE_OUTER_ROWS (states in rows)
