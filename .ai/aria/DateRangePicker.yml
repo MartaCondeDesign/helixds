@@ -52,6 +52,8 @@
   - /placeholder: mm/dd/yyyy
   - text: 12/29/2026
 - button "Choose Stay"
+- dialog "Choose Stay":
+  - paragraph: Choose Stay
 - button "After"
 
 # Open
