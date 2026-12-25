@@ -20,13 +20,13 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Changeset: nombres de token con punto (latest commit)
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-640a7y ([`e097a36`](https://github.com/MartaCondeDesign/helixds/commit/e097a36))
-- 2026-12-25 — Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light) ([`650e180`](https://github.com/MartaCondeDesign/helixds/commit/650e180))
+- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([#109](https://github.com/MartaCondeDesign/helixds/pull/109))
+  - Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts
+  - Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light)
+  - Changeset: nombres de token con punto
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
-- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts ([`f34de03`](https://github.com/MartaCondeDesign/helixds/commit/f34de03))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
