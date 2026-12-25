@@ -99,8 +99,9 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-22 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
-  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([#105](https://github.com/MartaCondeDesign/helixds/pull/105))
+  - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
+  - Scope: gaps classified by the owner (25 Dec)
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
