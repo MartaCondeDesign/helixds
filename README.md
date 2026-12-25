@@ -134,6 +134,7 @@ pnpm eval:run               # LLM code-generation evals
 - **`contracts/`** — one `.json` per component; `manifest.json` is the generated index of all of them.
 - **`.ai/`** — prop vocabulary, design patterns, and skills for agents (Figma, tokens, icons).
 - **`docs/ADR/`** — architecture decisions.
+- **`docs/scope.md`** — what Helix covers, leaves out and defers, and what to use instead (`pnpm docs:scope`).
 - **`evals/`** — prompts and outputs from automated evaluation.
 - **`llms.txt`** — index for an LLM to load system context quickly.
 

@@ -85,6 +85,10 @@ contracts/manifest.json on every commit.
 - size.*          — control heights (ADR-002 › Sizes): s 24 · m 32 · l 40 px
 Every color has a light and a dark value; all text/icon pairs are checked for WCAG 2.2 AA in both.
 
+## Scope (docs/scope.md)
+
+- What Helix covers, leaves out and defers, and the gaps contracts cite (FileInput, List, Image, Logo, Illustration) with what to use today. Check it before inventing a component.
+
 ## Architecture decisions (docs/ADR/)
 
 - ADR-001 › Native HTML primitive foundation (native HTML, no primitive kit) · ADR-002 › Token architecture token strategy · ADR-003 AI infrastructure
