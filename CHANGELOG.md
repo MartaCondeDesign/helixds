@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Storybook: página Use with AI (#103) ([#103](https://github.com/MartaCondeDesign/helixds/pull/103))
+- 2026-12-25 — Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99) ([#99](https://github.com/MartaCondeDesign/helixds/pull/99))
+  - Audit Helix with State of AI in Design Systems: audit record and proposed roadmap
+- 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))
   - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
   - Use with AI: spacing.xl junto al botón de copiar
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
