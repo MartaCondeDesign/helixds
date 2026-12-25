@@ -31,7 +31,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Account Settings: fields capped at 320px, section text at 14px, no icon on Full name
   - Card: 16px between header and body (spacing.component.l)
   - Regenerate figma-map
-- 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([#115](https://github.com/MartaCondeDesign/helixds/pull/115))
+- 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([`41eaabc`](https://github.com/MartaCondeDesign/helixds/commit/41eaabc))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
   - figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl)
