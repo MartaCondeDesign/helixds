@@ -20,24 +20,19 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — CLAUDE.md: la gramática de tokens con punto (latest commit)
-- 2026-12-25 — Update CHANGELOG.md for #109 ([`56a31eb`](https://github.com/MartaCondeDesign/helixds/commit/56a31eb))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-640a7y ([`021e6b8`](https://github.com/MartaCondeDesign/helixds/commit/021e6b8))
+- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([#109](https://github.com/MartaCondeDesign/helixds/pull/109))
+  - Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts
+  - Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light)
+  - Changeset: nombres de token con punto
+  - tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular)
+  - CLAUDE.md: la gramática de tokens con punto
 - 2026-12-25 — List: nuevo componente (#107) ([`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82))
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
   - verify:stable con List y FileInput tras fusionar main
-- 2026-12-25 — Update CHANGELOG.md for #109 ([`8bbc084`](https://github.com/MartaCondeDesign/helixds/commit/8bbc084))
-- 2026-12-25 — Merge branch 'claude/project-thread-640a7y' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-640a7y ([`7ea5ab1`](https://github.com/MartaCondeDesign/helixds/commit/7ea5ab1))
-- 2026-12-25 — tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular) ([`40c40e0`](https://github.com/MartaCondeDesign/helixds/commit/40c40e0))
-- 2026-12-25 — Update CHANGELOG.md for #109 ([`f0094f0`](https://github.com/MartaCondeDesign/helixds/commit/f0094f0))
-- 2026-12-25 — Changeset: nombres de token con punto ([`02fcb5f`](https://github.com/MartaCondeDesign/helixds/commit/02fcb5f))
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-640a7y ([`e097a36`](https://github.com/MartaCondeDesign/helixds/commit/e097a36))
-- 2026-12-25 — Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light) ([`650e180`](https://github.com/MartaCondeDesign/helixds/commit/650e180))
 - 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
   - FileInput: componente nuevo para elegir archivos
   - FileInput: changeset
-- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts ([`f34de03`](https://github.com/MartaCondeDesign/helixds/commit/f34de03))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
