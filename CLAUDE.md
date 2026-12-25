@@ -202,7 +202,8 @@ pnpm eval:speed             record those builds (TTFW, agent time, reads, writes
                             review), shown in the Dashboard's Time per process table. `pnpm test:timeline` tests it
 pnpm helix:mcp              @helixds/mcp — MCP server (stdio, registered in .mcp.json): helix_get_contract,
                             helix_search_tokens, helix_validate_snippet, helix_list_components,
-                            helix_get_pattern, helix_get_archetype. Same data as `pnpm helix` (scripts/helix-query-lib.ts)
+                            helix_get_pattern, helix_get_archetype, helix_check_accessibility (axe-core on a URL, local, no account;
+                            needs Playwright's Chromium or Chrome). Same data as `pnpm helix` (scripts/helix-query-lib.ts)
 pnpm test:mcp-installed     pack tokens/react/eslint-plugin/mcp, npm-install the tarballs in a throwaway app and call
                             every MCP tool through `npx @helixds/mcp` there — the server outside the repo (~1 min)
 pnpm helix tokens <concept> find tokens by what they're for ("danger background") — same search as the MCP tool
@@ -220,6 +221,9 @@ pnpm a11y:flows             (Storybook running) sends every form in Storybook wi
                             on the button), every aria-invalid has a linked message, focus never falls to <body> while
                             it runs or after, one announcement per submit at most, a group's error linked on each option.
                             Rules: .ai/maps/patterns/form-validation.md. Runs in CI
+pnpm a11y:pages             (Storybook running) axe-core on the stories `pnpm a11y` skips: Pages/ (WCAG 2.2 AA + page
+                            rules: landmarks, one h1, heading order; light and dark) blocks, documentation (Foundation,
+                            Metrics, Assets, Patterns…) warns. Local, no account (docs/tools/axe-mcp/README.md). Runs in CI
 pnpm test:a11y-flows        tests that check on planted barriers (tabindex=-1, Tab trap, <div> submit, focus left on the
                             button, unlinked message, native disabled while loading, silent success, alerts at once, group-only
                             message): each must be caught

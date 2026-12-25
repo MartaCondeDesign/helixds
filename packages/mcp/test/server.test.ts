@@ -20,10 +20,21 @@ before(async () => {
 after(() => client.close());
 
 describe('@helixds/mcp', () => {
-  it('lists the seven tools, all read-only', async () => {
+  it('lists the eight tools, all read-only', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_get_archetype', 'helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
+    assert.deepEqual(tools.map(t => t.name).sort(), ['helix_check_accessibility', 'helix_get_archetype', 'helix_get_contract', 'helix_get_contracts', 'helix_get_pattern', 'helix_list_components', 'helix_search_tokens', 'helix_validate_snippet']);
     assert.ok(tools.every(t => t.annotations?.readOnlyHint === true));
+  });
+
+  it('helix_check_accessibility runs axe locally on a page and names what fails', async () => {
+    const html = '<!doctype html><html lang="en"><title>t</title><body><main><h1>Sign up</h1><img src="x.png"><input type="email"></main></body></html>';
+    const { data, text } = await call('helix_check_accessibility', { url: `data:text/html,${encodeURIComponent(html)}`, themes: ['light'] });
+    assert.ok(data, text);
+    assert.equal(data.passed, false);
+    const rules = data.violations.light.map((v: { rule: string }) => v.rule);
+    assert.ok(rules.includes('image-alt'), rules.join());
+    assert.ok(rules.includes('label'), rules.join());
+    assert.ok(!rules.includes('region'), 'content inside <main> is in a landmark');
   });
 
   it('helix_get_contract returns props, a11y, rationale and governance', async () => {

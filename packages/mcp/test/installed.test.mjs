@@ -83,4 +83,11 @@ describe('@helixds/mcp installed from its tarball', () => {
     assert.match(errors, /no exported member 'Loader'/);
     assert.match(errors, /'tone' does not exist/);
   });
+
+  it('checks a page with axe locally, or says how to get a browser: never asks for an account', async () => {
+    const r = await call('helix_check_accessibility', { url: 'data:text/html,<html lang="en"><title>t</title><main><h1>Hi</h1><img src="x.png"></main></html>', themes: ['light'] });
+    if (r.isError) assert.match(r.text, /playwright install chromium/, r.text);
+    else assert.ok(r.data.violations.light.some(v => v.rule === 'image-alt'), r.text);
+    assert.doesNotMatch(r.text, /api key required|sign up|deque\.com/i);
+  });
 });
