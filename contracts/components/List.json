@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "List",
   "version": "0.1.0",
-  "status": "beta",
+  "status": "stable",
   "purpose": "Shows a vertical list of related items edge to edge, one row each (a member roster, a file list, a settings list), each row with a label and optional description, icon or avatar, end text and actions.",
   "import": "import { List } from '@helixds/react';",
   "archetype": "data-display",
@@ -256,7 +256,6 @@
         "name": "options",
         "type": "VARIANT",
         "values": [
-          "1",
           "2",
           "3",
           "4",
@@ -265,8 +264,85 @@
           "7"
         ],
         "codeProp": "options",
-        "description": "How many rows the list draws — code draws one ListItem per option."
+        "description": "How many rows the list draws (list-count, owner's rule 2026-10-21): ListItem instances with the Default story's members (Ana García, Pau Torres, Sara Navarro), then more rows at the ListItem's defaults. The last row has no bottom border (:last-child)."
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "codeProp": "options[].label",
+        "description": "On ListItem: the row's label (list-item-label)."
+      },
+      {
+        "name": "description.",
+        "type": "BOOLEAN",
+        "codeProp": "options[].description",
+        "description": "On ListItem: show/hide list-item-description, the second line."
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "codeProp": "options[].description"
+      },
+      {
+        "name": "avatar.",
+        "type": "BOOLEAN",
+        "codeProp": "options[].avatar",
+        "description": "On ListItem: show/hide list-item-avatar, a nested Avatar (m)."
+      },
+      {
+        "name": "icon.",
+        "type": "BOOLEAN",
+        "codeProp": "options[].icon",
+        "description": "On ListItem: show/hide list-item-icon (16px); code draws it only when there is no avatar."
+      },
+      {
+        "name": "icon",
+        "type": "INSTANCE_SWAP",
+        "codeProp": "options[].icon",
+        "description": "On ListItem: which Tabler icon."
+      },
+      {
+        "name": "labelEnd.",
+        "type": "BOOLEAN",
+        "codeProp": "options[].labelEnd",
+        "description": "On ListItem: show/hide list-item-label-end."
+      },
+      {
+        "name": "labelEnd",
+        "type": "TEXT",
+        "codeProp": "options[].labelEnd"
+      },
+      {
+        "name": "actions.",
+        "type": "BOOLEAN",
+        "codeProp": "options[].actions",
+        "description": "On ListItem: show/hide list-item-actions, a nested IconButton (ghost, s), exposed so it can be swapped for a Button, Badge or Switch."
       }
-    ]
+    ],
+    "structure": "ListItem component (no states: rows are not interactive in v1) composed into the List set: list-root vertical, no gap; each list-item 12px top/bottom (spacing/component/m) by 16px sides (spacing/component/l), 12px gap, 1px bottom border border/neutral/light (none on the last row).",
+    "propertyMap": {
+      "label": {
+        "codeType": "string | undefined",
+        "figma": [],
+        "approved": "2026-12-25",
+        "reason": "the list's aria-label: never drawn; the visible text is each row's own label (list-item-label), like SegmentedControl"
+      }
+    },
+    "variantCombinations": "6 variants (2026-12-25): options 2 to 7 (ListItem instances; list-count). No state axis: v1 rows are not interactive. label is the aria-label: no Figma property.",
+    "stories": {
+      "Default": "options=3",
+      "WithIcons": {
+        "figma": "layout",
+        "reason": "each ListItem with avatar.=false, icon.=true and its file icon, no labelEnd or actions"
+      },
+      "WithActions": {
+        "figma": "layout",
+        "reason": "each ListItem's actions instance swapped for a Button, Badge or nothing (labelEnd English): drawn in the child"
+      },
+      "LabelOnly": {
+        "figma": "layout",
+        "reason": "each ListItem with every optional part off"
+      }
+    }
   }
 }

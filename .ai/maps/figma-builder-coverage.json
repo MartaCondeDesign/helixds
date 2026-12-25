@@ -223,10 +223,14 @@
     },
     {
       "name": "List",
-      "status": "no-blueprint",
-      "gaps": [],
-      "findings": [],
-      "note": "pnpm figma:blueprint List"
+      "status": "gaps",
+      "variants": 0,
+      "calls": 0,
+      "gaps": [
+        ": the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
+        "no variant to build"
+      ],
+      "findings": []
     },
     {
       "name": "Menu",
