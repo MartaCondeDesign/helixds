@@ -20,10 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115) ([#115](https://github.com/MartaCondeDesign/helixds/pull/115))
-  - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
-  - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
-  - figma:build draws list sets: options 2-7 as item instances (List, Menu, SegmentedControl)
+- 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([#114](https://github.com/MartaCondeDesign/helixds/pull/114))
+  - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
+  - Skill: error table names TABLE_OUTER_ROWS (states in rows)
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
   - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
   - FileInput in Figma: page built (28 variants, audit passes), synced and stable
