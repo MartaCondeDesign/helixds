@@ -24,7 +24,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Regenerate manifest after merging main (latest commit)
+- 2026-12-25 — Account Settings: fields capped at 320px, section text at 14px, no icon on Full name (latest commit)
+- 2026-12-25 — Merge branch 'claude/project-thread-902wmr' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-902wmr ([`087683d`](https://github.com/MartaCondeDesign/helixds/commit/087683d))
+- 2026-12-25 — Regenerate manifest after merging main ([`ee5fdd2`](https://github.com/MartaCondeDesign/helixds/commit/ee5fdd2))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`abed754`](https://github.com/MartaCondeDesign/helixds/commit/abed754))
 - 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`5bd9992`](https://github.com/MartaCondeDesign/helixds/commit/5bd9992))
 - 2026-12-25 — Update CHANGELOG.md for #110 ([`58bda18`](https://github.com/MartaCondeDesign/helixds/commit/58bda18))
 - 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))

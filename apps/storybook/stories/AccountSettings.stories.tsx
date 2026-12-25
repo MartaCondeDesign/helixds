@@ -53,12 +53,21 @@ const SECTION_TITLE: React.CSSProperties = {
   color: 'var(--helix-color-text-neutral)',
 };
 
+// 14px, the size of the field labels (owner 2026-12-25).
 const BODY_LIGHT: React.CSSProperties = {
   margin: 0,
-  fontSize:   'var(--helix-textStyle-body-s-regular-fontSize)',
-  fontWeight: 'var(--helix-textStyle-body-s-regular-fontWeight)',
-  lineHeight: 'var(--helix-textStyle-body-s-regular-lineHeight)',
+  fontSize:   'var(--helix-textStyle-body-m-regular-fontSize)',
+  fontWeight: 'var(--helix-textStyle-body-m-regular-fontWeight)',
+  lineHeight: 'var(--helix-textStyle-body-m-regular-lineHeight)',
   color: 'var(--helix-color-text-neutral-light)',
+};
+
+// Fields have a maximum width (owner 2026-12-25): a manual value, never a token (owner 2026-12-20, ADR-002).
+// Two columns of it side by side; a lone field (the photo, Language) stops at the same width.
+const FIELD_MAX = 320;
+const FIELD_GRID: React.CSSProperties = {
+  display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(0, ${FIELD_MAX}px))`,
+  gap: 'var(--helix-spacing-m)', alignItems: 'start',
 };
 
 const STACK: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' };
@@ -137,7 +146,7 @@ function ProfileSection() {
       <Section title="Photo" description="Shown next to your name across the workspace.">
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--helix-spacing-l)', flexWrap: 'wrap' }}>
           <Avatar label={form.name || 'Your photo'} size="l" {...(photo ? { src: photo } : {})} />
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ flex: 1, minWidth: 0, maxWidth: FIELD_MAX }}>
             <FileInput
               label="Profile photo"
               accept="image/*"
@@ -155,13 +164,12 @@ function ProfileSection() {
 
       <Section title="Personal details">
         {/* Full name and Email stacked in the first column, Role beside them (owner 2026-12-25). */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--helix-spacing-m)', alignItems: 'start' }}>
+        <div style={FIELD_GRID}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-spacing-m)' }}>
           <Input
             label="Full name"
             required
             fullWidth
-            icon={IconUser}
             value={form.name}
             onChange={e => set('name', e.target.value)}
             invalid={Boolean(errors.name)}
@@ -184,8 +192,8 @@ function ProfileSection() {
       </Section>
 
       <Section title="Preferences">
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--helix-spacing-xl)', flexWrap: 'wrap' }}>
-          <Select label="Language" options={LANGUAGES} value={form.language} onChange={v => set('language', v)} />
+        <div style={FIELD_GRID}>
+          <Select label="Language" fullWidth options={LANGUAGES} value={form.language} onChange={v => set('language', v)} />
           {/* One choice out of three, with its own visible legend: RadioGroup (owner 2026-12-25). */}
           <RadioGroup label="Theme" options={THEMES} value={form.theme} onChange={v => set('theme', v)} />
         </div>
@@ -272,7 +280,7 @@ function SecuritySection() {
       <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Change password">
         <Section title="Password" description="Use at least 8 characters. You stay signed in on this device.">
           <div style={STACK}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--helix-spacing-m)' }}>
+            <div style={FIELD_GRID}>
               <Input
                 label="Current password"
                 type="password"
