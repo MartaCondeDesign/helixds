@@ -20,8 +20,12 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Guía para agentes: CSS de instalación, ejemplo de import y versión del MCP (#102) ([#102](https://github.com/MartaCondeDesign/helixds/pull/102))
-  - Fix three AI guide details: setup CSS, lint import example, MCP version
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/fix-ai-guide-details (latest commit)
+- 2026-12-25 — FileInput: componente nuevo para elegir archivos (#108) ([`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583d))
+  - FileInput: componente nuevo para elegir archivos
+  - FileInput: changeset
+- 2026-12-25 — Update CHANGELOG.md for #102 ([`3594d30`](https://github.com/MartaCondeDesign/helixds/commit/3594d30))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/fix-ai-guide-details ([`8a26f46`](https://github.com/MartaCondeDesign/helixds/commit/8a26f46))
 - 2026-12-25 — AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98) ([`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c91402))
   - Evaluate Helix against the AI-Ready Roadmap guide (Design Systems Surf)
   - Helix goals: purpose, five measurable outcomes and three priorities (docs/goals.md)
@@ -32,11 +36,17 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - axe MCP Server: prueba en Helix, informe y script de escaneo
   - axe sin cuenta: pnpm a11y:pages, helix_check_accessibility y arreglos WCAG en Pages y documentación
   - Foundation/Theme: text.inverse sobre fill.inverse y text.disabled sobre fill.disabled
+- 2026-12-25 — Update CHANGELOG.md for #102 ([`966f91c`](https://github.com/MartaCondeDesign/helixds/commit/966f91c))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/fix-ai-guide-details ([`6a81586`](https://github.com/MartaCondeDesign/helixds/commit/6a81586))
 - 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([`c75e315`](https://github.com/MartaCondeDesign/helixds/commit/c75e315))
   - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
+- 2026-12-25 — Update CHANGELOG.md for #102 ([`3b82ff0`](https://github.com/MartaCondeDesign/helixds/commit/3b82ff0))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/fix-ai-guide-details ([`719e78b`](https://github.com/MartaCondeDesign/helixds/commit/719e78b))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
+- 2026-12-22 — Update CHANGELOG.md for #102 ([`24e9781`](https://github.com/MartaCondeDesign/helixds/commit/24e9781))
+- 2026-12-22 — Fix three AI guide details: setup CSS, lint import example, MCP version ([`a6b5bef`](https://github.com/MartaCondeDesign/helixds/commit/a6b5bef))
 - 2026-12-21 — FAB: actions pasa a options (#96) ([`6d12fcd`](https://github.com/MartaCondeDesign/helixds/commit/6d12fcd))
   - FAB: actions -> options (3.0.0)
 - 2026-12-21 — Props: las diferencias aceptadas cuentan como coincidencia (#95) ([`34a6693`](https://github.com/MartaCondeDesign/helixds/commit/34a6693))
