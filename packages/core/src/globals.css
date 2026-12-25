@@ -2952,10 +2952,10 @@
 
   [data-helix-part="page-header-description"] {
     margin:      var(--helix-primitive-spacing-25) 0 0;
-    font-family: var(--helix-textStyle-body-s-regular-fontFamily); /* "Body / s / Regular" */
+    font-family: var(--helix-textStyle-body-m-regular-fontFamily); /* "Body / m / Regular" */
     font-size:   var(--helix-pageHeader-description-fontSize);
     font-weight: var(--helix-pageHeader-description-fontWeight);
-    line-height: var(--helix-textStyle-body-s-regular-lineHeight);
+    line-height: var(--helix-textStyle-body-m-regular-lineHeight);
     color:       var(--helix-pageHeader-description-color);
   }
 

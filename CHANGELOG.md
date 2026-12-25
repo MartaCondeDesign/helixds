@@ -24,7 +24,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Tabs and NavItem labels to 14px (body.m.medium), Helix's base text size (latest commit)
+- 2026-12-25 — Page text at 14px: PageHeader description and Table cells (body.m.regular); page-structure pattern (latest commit)
+- 2026-12-25 — Tabs and NavItem labels to 14px (body.m.medium), Helix's base text size ([`857c85d`](https://github.com/MartaCondeDesign/helixds/commit/857c85d))
 - 2026-12-25 — Update CHANGELOG.md for #110 ([`0d1a02e`](https://github.com/MartaCondeDesign/helixds/commit/0d1a02e))
 - 2026-12-25 — Merge branch 'claude/project-thread-902wmr' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-902wmr ([`566cfe2`](https://github.com/MartaCondeDesign/helixds/commit/566cfe2))
 - 2026-12-25 — Regenerate manifest after merging main ([`b180f06`](https://github.com/MartaCondeDesign/helixds/commit/b180f06))
