@@ -803,11 +803,13 @@ cells wrong (Avatar and AvatarGroup shipped with stale labels before this rule).
 fails when a header names an axis or value the set doesn't have, a variant sits outside the table, or the table still
 has the old `prop=value` labels.
 
-**Which axis goes where** (owner 2026-12-17, the structure of Button's table in the file, the one every new table follows):
-**rows** are the look axes, outermost first: `variant`, then `size`, then the rest (`checked`, `value.`, `options`…).
-**Columns** are, outermost first: the layout axes `fullWidth` / `orientation`, then `state` (inside `invalid` when there is
-one), then `disabled` and `isLoading` as their own groups at `state=default`. Button: rows variant > size (12),
-columns fullWidth > state · disabled · isLoading (12). `pnpm figma:build` draws it this way (`TABLE_OUTER_COLUMNS`).
+**Which axis goes where** (owner 2026-12-25: states read top to bottom, never side by side; it replaces the 2026-12-17
+layout, which had them as columns). **Rows** are, outermost first: the layout axes `fullWidth` / `orientation`, then
+`invalid` when there is one, then `state` (default, hover, press, focus… one under the other), then `disabled` and
+`isLoading` as their own groups at `state=default`. **Columns** are the look axes, outermost first: `variant`, then
+`size`, then the rest (`checked`, `value.`, `options`…). IconButton (first table drawn this way, 2026-12-25): rows
+state · disabled · isLoading (6), columns variant > size (12). Button: rows fullWidth > state · disabled · isLoading,
+columns variant > size. `pnpm figma:build` draws it this way (`TABLE_OUTER_ROWS`).
 
 - **New table:** `scripts/figma/propstar.js` — CONFIG `{ setId, rows: [{ props }], cols: [{ props }], base }`. A cell
   shows the variant whose props = base + row.props + col.props.
@@ -985,7 +987,7 @@ Every row cost a real session time. Figma's message first, as it prints it, so a
 | `code` too long / the call is refused | `use_figma` takes at most 50 000 characters of code | `pnpm figma:build` minifies and sends each shared tree once, and splits what still doesn't fit into calls to run in order | builder |
 | A parallel batch of `use_figma` calls is lost | the MCP drops parallel writes | send Figma scripts one at a time | hook (`claude-figma-serial-hook.mjs` stops a second call while one runs) |
 | Every icon comes out as a placeholder and a new page lands at the top of the file | the page is called `✨ Icons` (and `🌁 Cover`…), a lookup for `'Icons'` finds nothing | match a page by its name without what comes before it: `p.name.replace(/^[^\p{L}\p{N}]+/u, '').trim() === 'Icons'` | builder (`build-component.js`) and this skill's snippets |
-| The table has `fullWidth` in rows (24 rows × 6 columns for Button) | the layout axes were taken as look axes | rows = the look axes (variant, size…); columns = `fullWidth`/`orientation` outermost, then `state`, then `disabled`/`isLoading` | builder (`TABLE_OUTER_COLUMNS` in `build.ts`), test in `build.test.ts` |
+| The table has the states side by side (columns) | the 2026-12-17 layout, replaced 2026-12-25 | rows = `fullWidth`/`orientation` outermost, then `invalid` > `state` top to bottom, then `disabled`/`isLoading`; columns = the look axes (variant, size…) | builder (`TABLE_OUTER_ROWS` in `build.ts`), test in `build.test.ts` |
 | Text is clipped or wraps oddly | `textAutoResize` left at NONE | `WIDTH_AND_HEIGHT` for a hugging label, `HEIGHT` for a filling one | builder |
 
 ## References
