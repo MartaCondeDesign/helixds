@@ -3030,6 +3030,70 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     LIST
+     Contract: contracts/components/List.json
+     Tokens:   semantic only (owner 2026-12-25): rows like Table's, edge to edge
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="list-root"] {
+    width:      100%;
+    margin:     0;
+    padding:    0;
+    list-style: none;
+  }
+
+  [data-helix-part="list-item"] {
+    display:       flex;
+    align-items:   center;
+    gap:           var(--helix-spacing-component-m);
+    padding:       var(--helix-spacing-component-m) var(--helix-spacing-component-l);
+    border-bottom: 1px solid var(--helix-color-border-neutral-light);
+  }
+  [data-helix-part="list-item"]:last-child {
+    border-bottom: none;
+  }
+
+  [data-helix-part="list-item-icon"],
+  [data-helix-part="list-item-avatar"],
+  [data-helix-part="list-item-actions"] {
+    display:     flex;
+    flex:        none;
+    align-items: center;
+  }
+  [data-helix-part="list-item-icon"] {
+    color: var(--helix-color-icon-neutral-light);
+  }
+
+  [data-helix-part="list-item-content"] {
+    display:        flex;
+    flex:           1;
+    flex-direction: column;
+    min-width:      0;
+  }
+
+  [data-helix-part="list-item-label"] {
+    font-family: var(--helix-textStyle-body-s-medium-fontFamily);
+    font-size:   var(--helix-textStyle-body-s-medium-fontSize);
+    font-weight: var(--helix-textStyle-body-s-medium-fontWeight);
+    line-height: var(--helix-textStyle-body-s-medium-lineHeight);
+    color:       var(--helix-color-text-neutral);
+  }
+
+  [data-helix-part="list-item-description"],
+  [data-helix-part="list-item-label-end"] {
+    font-family: var(--helix-textStyle-caption-regular-fontFamily);
+    font-size:   var(--helix-textStyle-caption-regular-fontSize);
+    font-weight: var(--helix-textStyle-caption-regular-fontWeight);
+    line-height: var(--helix-textStyle-caption-regular-lineHeight);
+    color:       var(--helix-color-text-neutral-light);
+  }
+  [data-helix-part="list-item-label-end"] {
+    flex:        none;
+    white-space: nowrap;
+  }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
      NAV ITEM
      Contract: contracts/components/NavItem.json
      Tokens:   --helix-navItem-*

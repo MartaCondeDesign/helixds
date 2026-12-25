@@ -1,0 +1,272 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "List",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Shows a vertical list of related items edge to edge, one row each (a member roster, a file list, a settings list), each row with a label and optional description, icon or avatar, end text and actions.",
+  "import": "import { List } from '@helixds/react';",
+  "archetype": "data-display",
+  "neverUseFor": [
+    "Records compared across several columns (name, role, status, date) — use Table",
+    "One Card per row — rows are edge to edge by design, never wrap a list item in a Card",
+    "Navigation links — use SideNav / NavItem",
+    "Choosing one or more items — use RadioGroup, CheckboxGroup or Menu",
+    "A few people on one record shown as a stack — use AvatarGroup"
+  ],
+  "rationale": "List renders a native <ul> with one <li> per option, so screen readers announce 'list, N items' and the position of each row with nothing hand-rolled. Rows are drawn from an `options` array (the same shape as Tabs, SegmentedControl and Menu) instead of free children, so every row has the same anatomy and Figma's ListItem maps 1:1 to one option. v1 rows are not interactive: actions go in real Buttons/IconButtons inside the row (`actions`), so there is never a clickable row with a button nested inside it. The icon and the avatar are decorative (aria-hidden): the row's label already names it. Rows are separated by a 1px border like Table rows (semantic.color.border.neutral.light), padding 12px × 16px like Table cells (semantic.spacing.component.m / component-l) and a 12px gap between parts (semantic.spacing.component.m); label in Body / s / Medium (text.neutral), description and end text in Caption / Regular (text.neutral.light). Tokens chosen by the owner 2026-12-25, all existing semantic tokens.",
+  "governance": {
+    "mayExtendLocally": [
+      "Choose which parts each row shows (icon or avatar, description, end text, actions)",
+      "Put Button, IconButton or Badge in a row's actions"
+    ],
+    "mustEscalateToDS": [
+      "Making whole rows clickable or selectable",
+      "Changing the row padding, border or text styles",
+      "Free-form children instead of options"
+    ]
+  },
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "list-root",
+      "element": "ul",
+      "description": "Root — a native <ul>, 100% width of its container, no bullets."
+    },
+    {
+      "part": "list-item",
+      "element": "li",
+      "description": "One row per option: a flex row, border-bottom between rows (none on the last one)."
+    },
+    {
+      "part": "list-item-icon",
+      "element": "span",
+      "description": "Leading Tabler icon (16px) through Icon, decorative (aria-hidden).",
+      "optional": true
+    },
+    {
+      "part": "list-item-avatar",
+      "element": "span",
+      "description": "Leading Avatar (size m), decorative (aria-hidden): the label names the row. Used instead of the icon.",
+      "optional": true
+    },
+    {
+      "part": "list-item-content",
+      "element": "span",
+      "description": "Stacks the label and the description; takes the remaining width."
+    },
+    {
+      "part": "list-item-label",
+      "element": "span",
+      "description": "The row's main text (Body / s / Medium)."
+    },
+    {
+      "part": "list-item-description",
+      "element": "span",
+      "description": "Supporting text under the label (Caption / Regular).",
+      "optional": true
+    },
+    {
+      "part": "list-item-label-end",
+      "element": "span",
+      "description": "Short text at the end of the row: a role, a date, a count (Caption / Regular).",
+      "optional": true
+    },
+    {
+      "part": "list-item-actions",
+      "element": "span",
+      "description": "Trailing slot for Button, IconButton or Badge.",
+      "optional": true
+    }
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "ListOption[]",
+      "required": true,
+      "description": "The rows, in order. Each option: { value, label, description?, icon?, avatar?, labelEnd?, actions? }. value is the row's key; icon is a Tabler icon component; avatar is { label?, src? } (label defaults to the option's label) and wins over icon; labelEnd is short end text; actions is a slot for Button/IconButton/Badge."
+    },
+    {
+      "name": "label",
+      "type": "string | undefined",
+      "description": "Accessible name of the list (aria-label on the <ul>), when the heading above it doesn't already name it."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root <ul>."
+    }
+  ],
+  "sizing": {
+    "height": {
+      "mode": "hug",
+      "note": "Each row hugs its content: 12px top and bottom padding (semantic.spacing.component.m) around the tallest part (a 32px Avatar, two lines of text or a Button)."
+    },
+    "width": {
+      "default": "fill",
+      "note": "Fill: 100% of its container, rows edge to edge like Table."
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "color.text",
+      "color.border",
+      "spacing",
+      "textStyle"
+    ],
+    "forbidden": [
+      "primitive.color",
+      "shadow"
+    ]
+  },
+  "tokens": [
+    {"part": "list-item", "label": "gap", "token": "--helix-spacing-component-m", "kind": "space"},
+    {"part": "list-item", "label": "padding", "token": "--helix-spacing-component-l", "kind": "space"},
+    {"part": "list-item", "label": "border-bottom", "token": "--helix-color-border-neutral-light", "kind": "color"},
+    {"part": "list-item-icon", "label": "icon", "token": "--helix-color-icon-neutral-light", "kind": "color"},
+    {"part": "list-item-label", "label": "font-family", "token": "--helix-textStyle-body-s-medium-fontFamily", "kind": "typography"},
+    {"part": "list-item-label", "label": "font-size", "token": "--helix-textStyle-body-s-medium-fontSize", "kind": "typography"},
+    {"part": "list-item-label", "label": "font-weight", "token": "--helix-textStyle-body-s-medium-fontWeight", "kind": "typography"},
+    {"part": "list-item-label", "label": "line-height", "token": "--helix-textStyle-body-s-medium-lineHeight", "kind": "typography"},
+    {"part": "list-item-label", "label": "text", "token": "--helix-color-text-neutral", "kind": "color"},
+    {"part": "list-item-description", "label": "font-family", "token": "--helix-textStyle-caption-regular-fontFamily", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-family", "token": "--helix-textStyle-caption-regular-fontFamily", "kind": "typography"},
+    {"part": "list-item-description", "label": "font-size", "token": "--helix-textStyle-caption-regular-fontSize", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-size", "token": "--helix-textStyle-caption-regular-fontSize", "kind": "typography"},
+    {"part": "list-item-description", "label": "font-weight", "token": "--helix-textStyle-caption-regular-fontWeight", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-weight", "token": "--helix-textStyle-caption-regular-fontWeight", "kind": "typography"},
+    {"part": "list-item-description", "label": "line-height", "token": "--helix-textStyle-caption-regular-lineHeight", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "line-height", "token": "--helix-textStyle-caption-regular-lineHeight", "kind": "typography"},
+    {"part": "list-item-description", "label": "text", "token": "--helix-color-text-neutral-light", "kind": "color"},
+    {"part": "list-item-label-end", "label": "text", "token": "--helix-color-text-neutral-light", "kind": "color"},
+    {"part": "list-item", "label": "border-bottom", "value": "1px solid var(--helix-color-border-neutral-light)", "kind": "space", "axis": "vertical"}
+  ],
+  "a11y": {
+    "role": "list (implicit — native <ul>/<li>, nothing hand-rolled)",
+    "keyboardNav": [],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.1.1 Non-text Content"
+    ],
+    "notes": [
+      "The row itself is never focusable: focus goes only to the Buttons/IconButtons in its actions.",
+      "Icon and Avatar are aria-hidden — the label already names the row, so the name is never read twice."
+    ],
+    "applied": {
+      "nativeElement": "ul",
+      "innerComponents": [
+        "Button",
+        "IconButton"
+      ],
+      "focus": [
+        {
+          "part": "(its inner controls)",
+          "delegatedTo": [
+            "Button",
+            "IconButton"
+          ],
+          "note": "focus is drawn by Button, IconButton — see their a11y.applied.focus"
+        }
+      ],
+      "aria": {
+        "list-root": {
+          "aria-label": [
+            "Members",
+            "Items",
+            "Settings",
+            "Files"
+          ]
+        },
+        "list-item-avatar": {
+          "aria-hidden": [
+            "true"
+          ]
+        }
+      },
+      "announced": [
+        "list \"Members\"",
+        "list \"Items\"",
+        "list \"Settings\"",
+        "list \"Files\""
+      ],
+      "contrast": {
+        "list-item-label": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "list-item-description": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "list-item-label-end": {
+          "light": "7.57:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "list-item-icon (icon)": {
+          "light": "7.58:1 — #475569 on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        }
+      },
+      "targetSize": {},
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "n/a",
+        "focus-return": "n/a",
+        "keyboard": "n/a",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-25"
+    }
+  },
+  "figma": {
+    "childProps": {
+      "options": [
+        {
+          "component": "ListItem",
+          "property": "label",
+          "note": "each row (its description, icon or avatar, labelEnd and actions on the ListItem)"
+        }
+      ]
+    },
+    "states": [
+      "default"
+    ],
+    "properties": [
+      {
+        "name": "options",
+        "type": "VARIANT",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "codeProp": "options",
+        "description": "How many rows the list draws — code draws one ListItem per option."
+      }
+    ]
+  }
+}

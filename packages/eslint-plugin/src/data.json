@@ -344,6 +344,11 @@
       "fullWidth",
       "onChange"
     ],
+    "List": [
+      "options",
+      "label",
+      "className"
+    ],
     "Menu": [
       "id",
       "expanded",
@@ -920,6 +925,10 @@
     "Input",
     "InputDoc",
     "InputProps",
+    "List",
+    "ListDoc",
+    "ListOption",
+    "ListProps",
     "Menu",
     "MenuDoc",
     "MenuOption",
