@@ -215,6 +215,13 @@
       ]
     },
     {
+      "name": "List",
+      "status": "no-blueprint",
+      "gaps": [],
+      "findings": [],
+      "note": "pnpm figma:blueprint List"
+    },
+    {
       "name": "Menu",
       "status": "no-spec",
       "gaps": [],

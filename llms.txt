@@ -43,6 +43,7 @@ contracts/manifest.json on every commit.
 - Icon (core) — Communicates meaning, action, or status through a recognizable visual symbol.
 - IconButton (core) — Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control.
 - Input (core) — Allows users to enter a single line of free-form text.
+- List (core) — Shows a vertical list of related items edge to edge, one row each (a member roster, a file list, a settings list), each row with a label and optional description, icon or avatar, end text and actions.
 - Menu (core) — A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals).
 - Modal (core) — A centered overlay that interrupts the page for a focused task or decision — blocks interaction with the rest of the page until dismissed.
 - MultiSelect (core) — Lets users choose several values from a predefined list, shown as removable chips inside the field.

@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 241 of 277 code props match Figma exactly.**
-**Story coverage: 216 of 247 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 241 of 280 code props match Figma exactly.**
+**Story coverage: 216 of 251 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -166,7 +166,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `avatar-root`, `avatar-image`, `avatar-initials`
 
-### AvatarGroup (`v0.2.0`, stable)
+### AvatarGroup (`v0.2.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `badge`, `badge-content`, `badge-icon`, `badge-label`
 
-### Button (`v2.1.0`, stable)
+### Button (`v2.1.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -427,7 +427,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `checkbox-group`, `checkbox-group-legend`, `checkbox-group-required`, `checkbox-group-options`, `checkbox-group-description`, `checkbox-group-error`
 
-### Chip (`v2.0.0`, stable)
+### Chip (`v2.0.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -625,7 +625,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `date-range-picker-root`, `date-range-picker-label`, `date-range-picker-required`, `date-range-picker-wrapper`, `date-range-picker-separator`, `date-range-picker-description`, `date-range-picker-error`
 
-### FAB (`v3.0.0`, stable)
+### FAB (`v3.0.0`, beta)
 
 **Pattern:** `action` (.ai/maps/figma-conversion.md)
 
@@ -777,6 +777,24 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `input-root`, `input-label`, `input-required`, `input-wrapper`, `input-icon`, `input-field`, `input-spinner`, `input-icon-end`, `input-description`, `input-error`
 
+### List (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `options` | `ListOption[]` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ not in Figma |
+| `label` | `string \| undefined` | `BOOLEAN` `label.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
+| `label` | `string \| undefined` | `TEXT` `label` | its text · `optional-text` | ✗ not in Figma |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 4 of 4 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithIcons` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `WithActions` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `LabelOnly` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `list-item`, `list-item-avatar`, `list-item-icon`, `list-item-content`, `list-item-label`, `list-item-description`, `list-item-label-end`, `list-item-actions`, `list-root`
+
 ### Menu (`v0.3.0`, stable)
 
 **Pattern:** `overlay` (.ai/maps/figma-conversion.md)
@@ -809,7 +827,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `menu-item`, `menu-item-label`, `menu-item-label-end`, `menu`, `menu-group-divider`, `menu-group-label`
 
-### Modal (`v0.1.0`, stable)
+### Modal (`v0.1.0`, beta)
 
 **Pattern:** `overlay` (.ai/maps/figma-conversion.md)
 
@@ -1161,7 +1179,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `side-nav-root`, `side-nav-brand`, `side-nav-items`, `side-nav-footer`
 
-### SidePanel (`v0.1.0`, stable)
+### SidePanel (`v0.1.0`, beta)
 
 **Pattern:** `overlay` (.ai/maps/figma-conversion.md)
 
@@ -1346,7 +1364,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `textarea-root`, `textarea-label`, `textarea-required`, `textarea-wrapper`, `textarea-field`, `textarea-counter`, `textarea-description`, `textarea-error`
 
-### Toast (`v0.2.0`, stable)
+### Toast (`v0.2.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|

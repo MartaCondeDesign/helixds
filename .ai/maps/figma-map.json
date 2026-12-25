@@ -2446,6 +2446,64 @@
         "why": "the grey hint an empty field shows (text/neutral/lightest) — it was wrongly named value in Figma before"
       }
     },
+    "List": {
+      "options": {
+        "description": "The rows, in order. Each option: { value, label, description?, icon?, avatar?, labelEnd?, actions? }. value is the row's key; icon is a Tabler icon component; avatar is { label?, src? } (label defaults to the option's label) and wins over icon; labelEnd is short end text; actions is a slot for Button/IconButton/Badge.",
+        "figma": [
+          {
+            "name": "options",
+            "type": "VARIANT",
+            "values": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "list-count",
+        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)",
+        "inChild": [
+          {
+            "component": "ListItem",
+            "property": "label",
+            "note": "each row (its description, icon or avatar, labelEnd and actions on the ListItem)",
+            "figma": [
+              {
+                "name": "label",
+                "type": "TEXT"
+              }
+            ]
+          }
+        ]
+      },
+      "label": {
+        "description": "Accessible name of the list (aria-label on the <ul>), when the heading above it doesn't already name it.",
+        "figma": [
+          {
+            "name": "label.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "label",
+            "type": "TEXT"
+          }
+        ],
+        "codeOnly": false,
+        "rule": "optional-text",
+        "why": "shows the part (Figma-only helper) · its text"
+      },
+      "className": {
+        "description": "Additional className for the root <ul>.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Menu": {
       "id": {
         "description": "Listbox element id, referenced by the consumer's trigger via aria-controls/aria-activedescendant.",
@@ -5469,6 +5527,32 @@
         "layout": false,
         "ok": true,
         "why": "keyboard focus — the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)"
+      }
+    },
+    "List": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithIcons": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "WithActions": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "LabelOnly": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Menu": {
