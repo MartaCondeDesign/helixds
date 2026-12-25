@@ -205,7 +205,7 @@
         "itemSpacing": {
           "value": 12,
           "token": "component.calendar.gap",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         }
       },
       "calendar-title": {
@@ -216,7 +216,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -229,7 +229,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "calendar-weekday": {
         "fontSize": {
@@ -252,7 +252,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       },
       "calendar-day-text": {
         "fontSize": {
@@ -275,7 +275,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "range=true": {
@@ -283,7 +283,7 @@
         "itemSpacing": {
           "value": 12,
           "token": "component.calendar.gap",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         }
       },
       "calendar-title": {
@@ -294,7 +294,7 @@
         },
         "lineHeight": {
           "value": 21,
-          "token": "semantic.textStyle.body-m-medium.lineHeight",
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
           "figma": "body-m-medium"
         },
         "fontWeight": {
@@ -307,7 +307,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "calendar-weekday": {
         "fontSize": {
@@ -330,7 +330,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-regular"
+        "textStyle": "textStyle/caption/regular"
       },
       "calendar-day-text": {
         "fontSize": {
@@ -353,7 +353,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

@@ -37,7 +37,7 @@
   "anatomy": [
     { "part": "menu", "element": "div", "description": "Root popup surface. `role=\"listbox\"`. Portaled to document.body." },
     { "part": "menu-group-divider", "element": "div", "description": "Full-width divider before a group, except the first one (nothing above it to separate from). `role=\"separator\"`. Bleeds edge-to-edge past the menu's own padding.", "optional": true },
-    { "part": "menu-group-label", "element": "div", "description": "Non-interactive label for a group of options. Uses semantic.textStyle.label-uppercase, no added letter-spacing.", "optional": true },
+    { "part": "menu-group-label", "element": "div", "description": "Non-interactive label for a group of options. Uses semantic.textStyle.label.uppercase, no added letter-spacing.", "optional": true },
     { "part": "menu-item", "element": "button", "description": "One selectable option. `role=\"option\"`, `aria-selected`." },
     { "part": "menu-item-label-end", "element": "span", "description": "Optional labelEnd: short secondary text on the option's end edge, muted, tabular figures. Takes the selected/disabled color with its option.", "optional": true }
   ],
@@ -87,7 +87,7 @@
     {"part": "menu-item", "label": "Selected text", "token": "--helix-menu-item-text-selected", "kind": "color"},
     {"part": "menu-item", "label": "Disabled text", "token": "--helix-menu-item-text-disabled", "kind": "color", "state": "disabled"},
     {"part": "menu-group-label", "label": "Text color", "token": "--helix-menu-groupLabel-text", "kind": "color"},
-    {"part": "menu-group-label", "label": "fontSize", "token": "--helix-menu-groupLabel-fontSize", "kind": "typography", "meta": "semantic.textStyle.label-uppercase: no added letter-spacing, review feedback removed it"},
+    {"part": "menu-group-label", "label": "fontSize", "token": "--helix-menu-groupLabel-fontSize", "kind": "typography", "meta": "semantic.textStyle.label.uppercase: no added letter-spacing, review feedback removed it"},
     {"part": "menu-group-label", "label": "fontWeight", "token": "--helix-menu-groupLabel-fontWeight", "kind": "typography"},
     {"part": "menu-group-divider", "label": "Divider color", "token": "--helix-menu-groupDivider-color", "kind": "color"},
     {"part": "menu-group-divider", "label": "Margin above", "token": "--helix-menu-groupDivider-marginTop", "kind": "space", "meta": "8px, to whatever precedes it"},

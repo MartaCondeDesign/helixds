@@ -520,7 +520,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -543,7 +543,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -566,7 +566,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, invalid=false, disabled=true": {
@@ -591,7 +591,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -614,7 +614,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -637,7 +637,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, invalid=true, disabled=false": {
@@ -662,7 +662,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -685,7 +685,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -708,7 +708,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, invalid=false, disabled=false": {
@@ -733,7 +733,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -756,7 +756,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -779,7 +779,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, invalid=false, disabled=true": {
@@ -804,7 +804,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -827,7 +827,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -850,7 +850,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, invalid=true, disabled=false": {
@@ -875,7 +875,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-required": {
         "fontSize": {
@@ -898,7 +898,7 @@
           "token": "component.radio.text.labelFontFamily",
           "figma": "body-m-regular"
         },
-        "textStyle": "body-m-regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "radio-item-description": {
         "fontSize": {
@@ -921,7 +921,7 @@
           "token": "component.radio.text.descriptionFontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

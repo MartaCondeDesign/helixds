@@ -876,12 +876,12 @@
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -891,20 +891,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -914,22 +914,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=s, hideLabel=false, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -939,20 +939,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -962,22 +962,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=s, hideLabel=true, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -987,20 +987,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1010,22 +1010,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=s, hideLabel=true, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1035,20 +1035,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1058,22 +1058,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=m, hideLabel=false, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1083,20 +1083,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1106,22 +1106,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=m, hideLabel=false, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1131,20 +1131,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1154,22 +1154,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=m, hideLabel=true, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1179,20 +1179,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1202,22 +1202,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=false, size=m, hideLabel=true, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1227,20 +1227,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1250,22 +1250,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=s, hideLabel=false, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1275,20 +1275,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1298,22 +1298,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=s, hideLabel=false, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1323,20 +1323,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1346,22 +1346,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=s, hideLabel=true, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1371,20 +1371,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1394,22 +1394,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=s, hideLabel=true, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1419,20 +1419,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1442,22 +1442,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=m, hideLabel=false, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1467,20 +1467,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1490,22 +1490,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=m, hideLabel=false, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1515,20 +1515,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1538,22 +1538,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=m, hideLabel=true, disabled=false": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1563,20 +1563,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1586,22 +1586,22 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "checked=true, size=m, hideLabel=true, disabled=true": {
       "switch-label": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1611,20 +1611,20 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       },
       "switch-description": {
         "fontSize": {
           "value": 12,
-          "token": "semantic.textStyle.body-s-regular.fontSize",
+          "token": "semantic.textStyle.body.s.regular.fontSize",
           "figma": "body-s-regular"
         },
         "lineHeight": {
           "value": 18,
-          "token": "semantic.textStyle.body-s-regular.lineHeight",
+          "token": "semantic.textStyle.body.s.regular.lineHeight",
           "figma": "body-s-regular"
         },
         "fontWeight": {
@@ -1634,10 +1634,10 @@
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body-s-regular.fontFamily",
+          "token": "semantic.textStyle.body.s.regular.fontFamily",
           "figma": "body-s-regular"
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

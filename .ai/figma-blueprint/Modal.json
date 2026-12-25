@@ -39,7 +39,7 @@
                 "h": "FILL",
                 "v": "HUG"
               },
-              "textStyle": "heading-xl-bold",
+              "textStyle": "textStyle/heading/xl/bold",
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -59,7 +59,7 @@
             "paddingTop": {
               "value": 24,
               "token": "component.modal.padding",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingRight": {
               "value": 72,
@@ -215,17 +215,17 @@
             "paddingRight": {
               "value": 24,
               "token": "component.modal.padding",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingBottom": {
               "value": 24,
               "token": "component.modal.padding",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             },
             "paddingLeft": {
               "value": 24,
               "token": "component.modal.padding",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             },
             "itemSpacing": {
               "value": 4,

@@ -506,8 +506,8 @@ const PADDING_X_VAR = { s: 'spacing/75', m: 'spacing/100', l: 'spacing/125' }; /
 const FILL_VAR = { primary: 'fill/primary/interactive/default', secondary: 'fill/secondary/interactive/default', danger: 'fill/danger/interactive/default' };
 const TEXT_VAR = { primary: 'text/inverse', secondary: 'text/neutral', ghost: 'text/neutral', danger: 'text/inverse' };
 // Named Text Style per size — derived from tokens.json: component.button.fontSize.s/m alias to
-// semantic.textStyle.caption-semibold.fontSize, component.button.fontSize.l aliases to
-// semantic.textStyle.body-m-semibold.fontSize. Kebab-case key -> Figma name via the Phase 6 convention.
+// semantic.textStyle.caption.semibold.fontSize, component.button.fontSize.l aliases to
+// semantic.textStyle.body.m.semibold.fontSize. Kebab-case key -> Figma name via the Phase 6 convention.
 const TEXT_STYLE = { s: 'Caption / Semibold', m: 'Caption / Semibold', l: 'Body / m / Semibold' };
 
 const primByName = {}, semByName = {}, themeByName = {}, respByName = {};
@@ -579,8 +579,8 @@ a loose per-node binding as a shortcut instead — that's what caused the incide
 `tokens.json`'s `component.{name}.fontSize.{size}` aliases to `semantic.textStyle.{key}.fontSize` — that
 `{key}` is the answer (kebab-case; convert to the Figma name via Phase 6's Title-Case-`/`-joined
 convention). For Button: `component.button.fontSize.s`/`.m` alias to
-`semantic.textStyle.caption-semibold` → `'Caption / Semibold'`; `.l` aliases to
-`semantic.textStyle.body-m-semibold` → `'Body / m / Semibold'`. `contracts/figma-sync.json` records
+`semantic.textStyle.caption.semibold` → `'Caption / Semibold'`; `.l` aliases to
+`semantic.textStyle.body.m.semibold` → `'Body / m / Semibold'`. `contracts/figma-sync.json` records
 whether the live file currently has that applied — check it to catch drift (or confirm the style already
 exists in Figma before you build), not as the source of the name itself.
 

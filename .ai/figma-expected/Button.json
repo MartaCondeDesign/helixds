@@ -2899,12 +2899,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -2938,7 +2938,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=s, disabled=false, isLoading=false, fullWidth=true": {
@@ -2951,12 +2951,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -2990,7 +2990,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=s, disabled=false, isLoading=true, fullWidth=false": {
@@ -3003,12 +3003,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3042,7 +3042,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=s, disabled=false, isLoading=true, fullWidth=true": {
@@ -3055,12 +3055,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3094,7 +3094,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=s, disabled=true, isLoading=false, fullWidth=false": {
@@ -3107,12 +3107,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3146,7 +3146,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -3159,12 +3159,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3198,7 +3198,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -3211,12 +3211,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3250,7 +3250,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=false, fullWidth=true": {
@@ -3263,12 +3263,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3302,7 +3302,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=true, fullWidth=false": {
@@ -3315,12 +3315,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3354,7 +3354,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=true, fullWidth=true": {
@@ -3367,12 +3367,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3406,7 +3406,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=true, isLoading=false, fullWidth=false": {
@@ -3419,12 +3419,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3458,7 +3458,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -3471,12 +3471,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3510,7 +3510,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -3523,12 +3523,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3562,7 +3562,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=false, fullWidth=true": {
@@ -3575,12 +3575,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3614,7 +3614,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=true, fullWidth=false": {
@@ -3627,12 +3627,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3666,7 +3666,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=true, fullWidth=true": {
@@ -3679,12 +3679,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3718,7 +3718,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=primary, size=l, disabled=true, isLoading=false, fullWidth=false": {
@@ -3731,12 +3731,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3770,7 +3770,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=primary, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -3783,12 +3783,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -3822,7 +3822,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -3835,12 +3835,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3874,7 +3874,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=false, fullWidth=true": {
@@ -3887,12 +3887,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3926,7 +3926,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=true, fullWidth=false": {
@@ -3939,12 +3939,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -3978,7 +3978,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=true, fullWidth=true": {
@@ -3991,12 +3991,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4030,7 +4030,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=s, disabled=true, isLoading=false, fullWidth=false": {
@@ -4043,12 +4043,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4082,7 +4082,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -4095,12 +4095,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4134,7 +4134,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -4147,12 +4147,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4186,7 +4186,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=false, fullWidth=true": {
@@ -4199,12 +4199,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4238,7 +4238,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=true, fullWidth=false": {
@@ -4251,12 +4251,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4290,7 +4290,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=true, fullWidth=true": {
@@ -4303,12 +4303,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4342,7 +4342,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=true, isLoading=false, fullWidth=false": {
@@ -4355,12 +4355,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4394,7 +4394,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -4407,12 +4407,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4446,7 +4446,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -4459,12 +4459,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4498,7 +4498,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=false, fullWidth=true": {
@@ -4511,12 +4511,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4550,7 +4550,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=true, fullWidth=false": {
@@ -4563,12 +4563,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4602,7 +4602,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=true, fullWidth=true": {
@@ -4615,12 +4615,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4654,7 +4654,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=l, disabled=true, isLoading=false, fullWidth=false": {
@@ -4667,12 +4667,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4706,7 +4706,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=secondary, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -4719,12 +4719,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -4758,7 +4758,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -4771,12 +4771,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4810,7 +4810,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=false, fullWidth=true": {
@@ -4823,12 +4823,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4862,7 +4862,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=true, fullWidth=false": {
@@ -4875,12 +4875,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4914,7 +4914,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=true, fullWidth=true": {
@@ -4927,12 +4927,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -4966,7 +4966,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=s, disabled=true, isLoading=false, fullWidth=false": {
@@ -4979,12 +4979,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5018,7 +5018,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -5031,12 +5031,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5070,7 +5070,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -5083,12 +5083,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5122,7 +5122,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=false, fullWidth=true": {
@@ -5135,12 +5135,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5174,7 +5174,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=true, fullWidth=false": {
@@ -5187,12 +5187,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5226,7 +5226,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=true, fullWidth=true": {
@@ -5239,12 +5239,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5278,7 +5278,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=true, isLoading=false, fullWidth=false": {
@@ -5291,12 +5291,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5330,7 +5330,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -5343,12 +5343,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5382,7 +5382,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -5395,12 +5395,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5434,7 +5434,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=false, fullWidth=true": {
@@ -5447,12 +5447,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5486,7 +5486,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=true, fullWidth=false": {
@@ -5499,12 +5499,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5538,7 +5538,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=true, fullWidth=true": {
@@ -5551,12 +5551,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5590,7 +5590,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=l, disabled=true, isLoading=false, fullWidth=false": {
@@ -5603,12 +5603,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5642,7 +5642,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=ghost, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -5655,12 +5655,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -5694,7 +5694,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=false, fullWidth=false": {
@@ -5707,12 +5707,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5746,7 +5746,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=false, fullWidth=true": {
@@ -5759,12 +5759,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5798,7 +5798,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=true, fullWidth=false": {
@@ -5811,12 +5811,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5850,7 +5850,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=true, fullWidth=true": {
@@ -5863,12 +5863,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5902,7 +5902,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s, disabled=true, isLoading=false, fullWidth=false": {
@@ -5915,12 +5915,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -5954,7 +5954,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=s, disabled=true, isLoading=false, fullWidth=true": {
@@ -5967,12 +5967,12 @@
         "paddingRight": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "paddingLeft": {
           "value": 12,
           "token": "component.button.padding.x-s",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         },
         "itemSpacing": {
           "value": 8,
@@ -6006,7 +6006,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=false, fullWidth=false": {
@@ -6019,12 +6019,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6058,7 +6058,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=false, fullWidth=true": {
@@ -6071,12 +6071,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6110,7 +6110,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=true, fullWidth=false": {
@@ -6123,12 +6123,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6162,7 +6162,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=true, fullWidth=true": {
@@ -6175,12 +6175,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6214,7 +6214,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=true, isLoading=false, fullWidth=false": {
@@ -6227,12 +6227,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6266,7 +6266,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=m, disabled=true, isLoading=false, fullWidth=true": {
@@ -6279,12 +6279,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-m",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6318,7 +6318,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=false, fullWidth=false": {
@@ -6331,12 +6331,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6370,7 +6370,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=false, fullWidth=true": {
@@ -6383,12 +6383,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6422,7 +6422,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=true, fullWidth=false": {
@@ -6435,12 +6435,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6474,7 +6474,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=true, fullWidth=true": {
@@ -6487,12 +6487,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6526,7 +6526,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=l, disabled=true, isLoading=false, fullWidth=false": {
@@ -6539,12 +6539,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6578,7 +6578,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "variant=danger, size=l, disabled=true, isLoading=false, fullWidth=true": {
@@ -6591,12 +6591,12 @@
         "paddingRight": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "paddingLeft": {
           "value": 16,
           "token": "component.button.padding.x-l",
-          "figma": "semantic.spacing.component-l"
+          "figma": "semantic.spacing.component.l"
         },
         "itemSpacing": {
           "value": 8,
@@ -6630,7 +6630,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     }
   }

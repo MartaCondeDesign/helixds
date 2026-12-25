@@ -205,7 +205,7 @@ export const Table: Story = {
 
 // ── Graph — one component in the middle, what it uses to the left, what it is used by to the right ──
 // Two encodings, one for each question (as in Nathan Curtis's graphs):
-//   what a chip IS → the chip's background: component, subcomponent or composition (chart.series-*-light);
+//   what a chip IS → the chip's background: component, subcomponent or composition (chart.series.*.light);
 //   how it's RELATED → the line's pattern: instance (solid), slot (dashed), example (round dots), one neutral color.
 // Every chip also sits under a group title that names the relationship, so neither color nor pattern is the only cue
 // (WCAG 1.4.1). Every arrow points at the component being used.

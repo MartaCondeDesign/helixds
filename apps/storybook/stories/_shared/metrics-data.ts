@@ -146,7 +146,7 @@ type TokenNode = { [k: string]: unknown };
 const countTokens = (node: unknown): number => {
   if (!node || typeof node !== 'object') return 0;
   if ('$value' in (node as TokenNode)) return 1;
-  return Object.entries(node as TokenNode).filter(([k]) => !k.startsWith('$')).reduce((n, [, v]) => n + countTokens(v), 0);
+  return Object.entries(node as TokenNode).filter(([k]) => k === '$root' || !k.startsWith('$')).reduce((n, [, v]) => n + countTokens(v), 0);
 };
 const semantic = (tokensJson as unknown as { semantic: TokenNode }).semantic;
 const TOKEN_TYPES: Array<{ label: string; groups: string[] }> = [

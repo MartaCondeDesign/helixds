@@ -136,7 +136,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "size=s, src.=true": {
@@ -187,7 +187,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "caption-semibold"
+        "textStyle": "textStyle/caption/semibold"
       }
     },
     "size=m, src.=true": {
@@ -238,7 +238,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-m-semibold"
+        "textStyle": "textStyle/body/m/semibold"
       }
     },
     "size=l, src.=true": {

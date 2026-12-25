@@ -73,8 +73,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=s, disabled=false, isLoading=true": {
@@ -140,8 +140,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=s, disabled=true, isLoading=false": {
@@ -209,7 +209,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=false": {
@@ -276,8 +276,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=m, disabled=false, isLoading=true": {
@@ -343,8 +343,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=m, disabled=true, isLoading=false": {
@@ -412,7 +412,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=false": {
@@ -479,8 +479,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=l, disabled=false, isLoading=true": {
@@ -546,8 +546,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-default",
-        "stroke": "semantic.color.fill.primary-interactive-default"
+        "fill": "semantic.color.fill.primary.interactive.default",
+        "stroke": "semantic.color.fill.primary.interactive.default"
       }
     },
     "variant=primary, size=l, disabled=true, isLoading=false": {
@@ -615,7 +615,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=secondary, size=s, disabled=false, isLoading=false": {
@@ -682,7 +682,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -749,7 +749,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -818,7 +818,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=secondary, size=m, disabled=false, isLoading=false": {
@@ -885,7 +885,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -952,7 +952,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -1021,7 +1021,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=secondary, size=l, disabled=false, isLoading=false": {
@@ -1088,7 +1088,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -1155,7 +1155,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.secondary-interactive-default",
+        "fill": "semantic.color.fill.secondary.interactive.default",
         "stroke": "semantic.color.border.neutral"
       }
     },
@@ -1224,7 +1224,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=ghost, size=s, disabled=false, isLoading=false": {
@@ -1419,7 +1419,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=ghost, size=m, disabled=false, isLoading=false": {
@@ -1614,7 +1614,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=ghost, size=l, disabled=false, isLoading=false": {
@@ -1809,7 +1809,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=false": {
@@ -1876,8 +1876,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=s, disabled=false, isLoading=true": {
@@ -1943,8 +1943,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=s, disabled=true, isLoading=false": {
@@ -2012,7 +2012,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=false": {
@@ -2079,8 +2079,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=m, disabled=false, isLoading=true": {
@@ -2146,8 +2146,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=m, disabled=true, isLoading=false": {
@@ -2215,7 +2215,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=false": {
@@ -2282,8 +2282,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=l, disabled=false, isLoading=true": {
@@ -2349,8 +2349,8 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.danger-interactive-default",
-        "stroke": "semantic.color.fill.danger-interactive-default"
+        "fill": "semantic.color.fill.danger.interactive.default",
+        "stroke": "semantic.color.fill.danger.interactive.default"
       }
     },
     "variant=danger, size=l, disabled=true, isLoading=false": {
@@ -2418,7 +2418,7 @@
       },
       "vars": {
         "fill": "semantic.color.fill.disabled",
-        "stroke": "semantic.color.border.neutral-light"
+        "stroke": "semantic.color.border.neutral.light"
       }
     }
   },

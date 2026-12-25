@@ -33,7 +33,7 @@ type Token = { $value: unknown; $type?: string };
 const leaves = (node: unknown, at: string[] = []): Array<[string, Token]> =>
   !node || typeof node !== 'object' ? []
     : '$value' in node ? [[at.join('.'), node as Token]]
-      : Object.entries(node).flatMap(([k, v]) => (k.startsWith('$') ? [] : leaves(v, [...at, k])));
+      : Object.entries(node).flatMap(([k, v]) => (k === '$root' ? leaves(v, [...at, k]) : k.startsWith('$') ? [] : leaves(v, [...at, k])));
 
 let failed = false;
 const rel = (f: string) => path.relative(root, f);
@@ -89,7 +89,8 @@ for (const [modifier, contexts] of Object.entries(resolver.modifiers)) {
         : token.$value && typeof token.$value === 'object' ? Object.values(token.$value).filter(isAlias) : [];
       for (const ref of refs) {
         const target = ref.slice(1, -1);
-        const hit = byPath.get(target) ?? byPath.get(target.split('.').slice(0, -1).join('.')); // a typography sub-property
+        // A reference to a group means its $root token (DTCG 2025.10); a typography sub-property means its token.
+        const hit = byPath.get(target) ?? byPath.get(`${target}.$root`) ?? byPath.get(target.split('.').slice(0, -1).join('.'));
         if (!hit) problems.push(`${at} → ${ref} doesn't exist`);
         else if (refs.length === 1 && token.$type && hit.$type && hit.$type !== token.$type && hit.$type !== 'typography') {
           problems.push(`${at} ($type ${token.$type}) → ${ref} is a ${hit.$type}`);

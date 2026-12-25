@@ -40,7 +40,7 @@ export type BpNode = {
   absolute?: { x: number; y: number; right?: number; bottom?: number };
   textAlign?: 'LEFT' | 'CENTER' | 'RIGHT';
   bind?: Record<string, Bound>;       // paddingTop… itemSpacing, cornerRadius, strokeWeight, width, height
-  textStyle?: string | null;          // the semantic.textStyle key (caption-semibold)
+  textStyle?: string | null;          // the Text Style's Figma name (textStyle/caption/semibold)
   vars?: { fill?: string; stroke?: string; text?: string }; // the token each color comes from (first state, light) — build.ts prefers it
   children: BpNode[];
 };

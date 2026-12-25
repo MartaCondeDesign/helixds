@@ -20,8 +20,9 @@ const exists = (p: string) => fs.existsSync(path.join(root, p));
 type Leaf = { $value: unknown; $type?: string; $description?: string };
 function flatten(node: Record<string, unknown>, at: string[] = []): { path: string; token: Leaf }[] {
   return Object.entries(node).flatMap(([k, v]) => {
-    if (k.startsWith('$') || !v || typeof v !== 'object') return [];
-    return '$value' in (v as object) ? [{ path: [...at, k].join('.'), token: v as Leaf }] : flatten(v as Record<string, unknown>, [...at, k]);
+    if ((k.startsWith('$') && k !== '$root') || !v || typeof v !== 'object') return [];
+    const where = k === '$root' ? at : [...at, k]; // a $root token is its group's own base value
+    return '$value' in (v as object) ? [{ path: where.join('.'), token: v as Leaf }] : flatten(v as Record<string, unknown>, where);
   });
 }
 

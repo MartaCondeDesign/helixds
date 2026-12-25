@@ -316,7 +316,7 @@ component, run `pnpm docs:manifest` first — the README script trusts `contract
   produced a "Regenerate changelog" commit after every real one (108 of the first 273).
 - `contracts/component.schema.json`    — JSON schema for component contracts
 - `contracts/token-naming.schema.json` — JSON schema for the semantic token key grammar
-  (`{role}[-interactive][-modifier][-state]`) — validates key structure/vocabulary only, not the
+  (`{role}[.interactive][.modifier][.state]`, a dot between levels) — validates key structure/vocabulary only, not the
   relative light/dark-vs-siblings judgment call that `scripts/verify-token-naming.ts` still owns
 - `docs/ADR/`                          — the design system's rules, six ADRs (index above): read the one governing what you touch.
   **`docs/ADR/*.md` is the only home for ADRs — never surface them in Storybook** (no `Decisions/*.mdx`

@@ -110,13 +110,14 @@ export function getComponent(name: string) {
     tokenPolicy: contract.tokenPolicy ?? {},
     accessibility: contract.a11y ?? {},
     dependencies: dependenciesOf(found),
-    suggestedNext: [...(entry.archetype && archetypeFile(entry.archetype) ? [`pnpm helix archetype ${entry.archetype} --json`] : []), `pnpm helix pattern search-filter --json`, `pnpm helix token color.fill.primary-interactive-default --json`],
+    suggestedNext: [...(entry.archetype && archetypeFile(entry.archetype) ? [`pnpm helix archetype ${entry.archetype} --json`] : []), `pnpm helix pattern search-filter --json`, `pnpm helix token color.fill.primary.interactive.default --json`],
   };
 }
 
 function flattenTokens(value: Record<string, unknown>, prefix = ''): Array<{ path: string; token: TokenLeaf }> {
   return Object.entries(value).flatMap(([key, child]) => {
-    const tokenPath = prefix ? `${prefix}.${key}` : key;
+    // A group's $root token (DTCG 2025.10) is the group's own base value: it answers to the group's path.
+    const tokenPath = key === '$root' ? prefix : prefix ? `${prefix}.${key}` : key;
     if (child && typeof child === 'object' && '$value' in child) {
       return [{ path: tokenPath, token: child as TokenLeaf }];
     }
@@ -127,8 +128,10 @@ function flattenTokens(value: Record<string, unknown>, prefix = ''): Array<{ pat
 }
 
 export function getToken(tokenPath: string) {
-  const token = flattenTokens(readJson<Record<string, unknown>>(sources().tokensJson))
-    .find(entry => entry.path === tokenPath || entry.path === `semantic.${tokenPath}`);
+  const all = flattenTokens(readJson<Record<string, unknown>>(sources().tokensJson));
+  const find = (p: string) => all.find(entry => entry.path === p || entry.path === `semantic.${p}`);
+  // Names used to join levels with a dash (color.border.neutral.light); a dot joins them now.
+  const token = find(tokenPath) ?? find(tokenPath.replace(/-/g, '.'));
   if (!token) return undefined;
   return {
     path: token.path.replace(/^semantic\./, ''),
@@ -215,7 +218,7 @@ export function search(query: string) {
 
 // ── Token search by concept ──────────────────────────────────────────────────
 // People and agents describe a token by what it's for ("danger background", "hover border"); token paths use
-// Helix's own grammar (fill.danger-interactive-default). Each concept maps the everyday words to the path
+// Helix's own grammar (fill.danger.interactive.default). Each concept maps the everyday words to the path
 // segment that carries that meaning, so the search can bridge the two vocabularies.
 const CONCEPTS: Record<string, string[]> = {
   fill: ['background', 'bg', 'fill', 'surface', 'backdrop'],
