@@ -99,8 +99,8 @@ split is a heuristic (conventional prefix first, then keywords), not a semver gu
 
 ### Changed & fixed
 
-- 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([#104](https://github.com/MartaCondeDesign/helixds/pull/104))
-  - Storybook 10 with manifests and addon-mcp
+- 2026-12-25 — Principios de Helix: siete principios y su orden si chocan (#106) ([#106](https://github.com/MartaCondeDesign/helixds/pull/106))
+  - Principios de Helix: siete principios con su compromiso, su excepción y su orden si chocan
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
