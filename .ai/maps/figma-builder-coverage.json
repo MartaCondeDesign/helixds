@@ -7,7 +7,9 @@
       "variants": 6,
       "calls": 1,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Alert",
@@ -21,6 +23,11 @@
         "layout: alert-label fontWeight: Figma 400 ≠ code 700 (primitive.fontWeight.bold) (5 variants, e.g. variant=neutral)",
         "layout: alert-description fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (5 variants, e.g. variant=neutral)",
         "layout: alert-description lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (5 variants, e.g. variant=neutral)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "token"
       ]
     },
     {
@@ -33,6 +40,12 @@
         "spacers: avatar-image: empty FRAME used as spacing — use padding/gap bound to a spacing variable (3 variants, e.g. size=m, src.=true)",
         "layout: avatar-initials lineHeight: Figma 18 ≠ code 12 (primitive.lineHeight.normal) (2 variants, e.g. size=s, src.=false)",
         "layout: avatar-initials lineHeight: Figma 21 ≠ code 14 (primitive.lineHeight.normal) (size=l, src.=false)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "token",
+        "layout"
       ]
     },
     {
@@ -47,7 +60,13 @@
         "no variant to build",
         "TEXT max: no layer avatar-group-max in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "axis",
+        "part"
+      ]
     },
     {
       "name": "Badge",
@@ -55,7 +74,9 @@
       "variants": 10,
       "calls": 1,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Button",
@@ -63,7 +84,9 @@
       "variants": 144,
       "calls": 3,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 3,
+      "fits": true
     },
     {
       "name": "Calendar",
@@ -71,7 +94,9 @@
       "variants": 6,
       "calls": 2,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "Card",
@@ -85,6 +110,11 @@
       ],
       "findings": [
         "toggles: showHeader: toggles no layer"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
       ]
     },
     {
@@ -92,7 +122,12 @@
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "Checkbox",
@@ -101,31 +136,29 @@
       "calls": 2,
       "gaps": [],
       "findings": [
-        "parity: checkbox-description: layer missing (18 variants, e.g. checked=false, indeterminate=false, invalid=true, disabled=false, state=default)",
+        "parity: checkbox-description: layer missing (18 variants, e.g. checked=false, disabled=false, invalid=true, indeterminate=false, state=default)",
         "layout: checkbox-description: layer missing (9 variants, e.g. checked=false, disabled=false, invalid=true, indeterminate=false, state=default)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
       ]
     },
     {
       "name": "CheckboxGroup",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 36,
+      "calls": 2,
       "gaps": [
-        "orientation=vertical, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
-        "TEXT label: no layer checkbox-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN description.: no layer checkbox-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT description: no layer checkbox-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN errorMessage.: no layer checkbox-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT errorMessage: no layer checkbox-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "BOOLEAN required: no layer checkbox-group-required in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
+        "TEXT label: no layer checkbox-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
+      ]
     },
     {
       "name": "Chip",
@@ -133,14 +166,21 @@
       "variants": 50,
       "calls": 2,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "ChipGroup",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "Combobox",
@@ -148,21 +188,33 @@
       "variants": 36,
       "calls": 2,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "DatePicker",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "DateRangePicker",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "FAB",
@@ -170,10 +222,17 @@
       "variants": 0,
       "calls": 0,
       "gaps": [
+        "options: a list-count axis with no item component — name it in the contract's figma.childProps.options",
         "no variant to build",
         "INSTANCE_SWAP icon: no layer fab-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "item",
+        "part"
+      ]
     },
     {
       "name": "FileInput",
@@ -181,14 +240,21 @@
       "variants": 28,
       "calls": 2,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "Icon",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "IconButton",
@@ -198,7 +264,12 @@
       "gaps": [
         "INSTANCE_SWAP icon: no layer icon-button-icon in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
+      ]
     },
     {
       "name": "Input",
@@ -220,42 +291,65 @@
         "layout: input-spinner height: Figma 100 ≠ code 16 (4 variants, e.g. value.=empty, invalid=false, isLoading=true, fullWidth=false, disabled=false, state=default)",
         "toggles: icon.: toggles no layer",
         "toggles: iconEnd.: toggles no layer"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part",
+        "layout",
+        "other"
       ]
     },
     {
       "name": "List",
-      "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        ": the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build"
-      ],
-      "findings": []
+      "status": "ready",
+      "variants": 6,
+      "calls": 1,
+      "gaps": [],
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Menu",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 12,
+      "calls": 1,
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Modal",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 1,
+      "calls": 1,
       "gaps": [
-        ": no layer tree in the blueprint",
-        "no variant to build",
-        "TEXT label: no layer modal-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
-        "TEXT children: no layer modal-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN showCloseButton: no layer modal-show-close-button in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN primaryActionLabel: no layer modal-primary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN secondaryActionLabel: no layer modal-secondary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN tertiaryActionLabel: no layer modal-tertiary-action-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [
+        "spacing:  › modal-header: paddingLeft = 24 is a literal — bind a spacing variable",
+        "spacing:  › modal-header: paddingRight = 72 is a literal — bind a spacing variable",
+        "layout:  › modal-close: outside its parent  (x -16, width 100 in 100) — anchor it to its side (constraints)",
+        "layout:  › modal-body fontSize: Figma none ≠ code 14 (primitive.fontSize.m)",
+        "layout:  › modal-body lineHeight: Figma none ≠ code 21 (primitive.lineHeight.normal)",
+        "toggles: showCloseButton: toggles no layer",
+        "toggles: primaryActionLabel: toggles no layer",
+        "toggles: secondaryActionLabel: toggles no layer",
+        "toggles: tertiaryActionLabel: toggles no layer",
+        "names: 1 variant name(s) not in the property order (), e.g. \"\" — rename them"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part",
+        "token",
+        "layout"
+      ]
     },
     {
       "name": "MultiSelect",
@@ -269,6 +363,11 @@
         "spacing: multi-select-field: paddingTop = 3 is a literal — bind a spacing variable (36 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)",
         "spacing: multi-select-field: paddingBottom = 3 is a literal — bind a spacing variable (36 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)",
         "spacing: multi-select-trigger: paddingLeft = 9 is a literal — bind a spacing variable (18 variants, e.g. value=empty, invalid=false, disabled=false, fullWidth=false, state=default)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "token"
       ]
     },
     {
@@ -277,7 +376,9 @@
       "variants": 6,
       "calls": 1,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Popover",
@@ -294,13 +395,19 @@
         "layout: popover-content: outside its parent placement=left, expanded=true (x 195, width 100 in 100) — anchor it to its side (constraints) (placement=left, expanded=true)",
         "layout: popover-content: outside its parent placement=right, expanded=true (x 271, width 100 in 100) — anchor it to its side (constraints) (placement=right, expanded=true)",
         "layout: popover-body-text: layer missing (4 variants, e.g. placement=top, expanded=true)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part",
+        "layout"
       ]
     },
     {
       "name": "RadioButton",
       "status": "gaps",
       "variants": 14,
-      "calls": 1,
+      "calls": 2,
       "gaps": [
         "TEXT label: no layer radio-button-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN description.: no layer radio-button-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
@@ -315,21 +422,20 @@
         "toggles: description.: toggles no layer",
         "toggles: errorMessage.: toggles no layer",
         "toggles: required: toggles no layer"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part",
+        "token"
       ]
     },
     {
       "name": "RadioGroup",
       "status": "gaps",
-      "variants": 0,
-      "calls": 0,
+      "variants": 36,
+      "calls": 2,
       "gaps": [
-        "orientation=vertical, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=vertical, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=false, disabled=true: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "orientation=horizontal, invalid=true, disabled=false: the blueprint has no options — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build",
         "TEXT label: no layer radio-group-label in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN description.: no layer radio-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "TEXT description: no layer radio-group-description in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
@@ -337,14 +443,26 @@
         "TEXT errorMessage: no layer radio-group-error in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "BOOLEAN required: no layer radio-group-required in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [
+        "toggles: description.: toggles no layer",
+        "toggles: errorMessage.: toggles no layer",
+        "toggles: required: toggles no layer"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
+      ]
     },
     {
       "name": "SegmentedControl",
-      "status": "no-spec",
+      "status": "ready",
+      "variants": 12,
+      "calls": 1,
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Select",
@@ -355,7 +473,12 @@
         "TEXT value: no layer select-value in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured",
         "TEXT placeholder: no layer select-placeholder in the blueprint — render that part in the spec's args (scripts/figma/expected-styles.ts) so it's measured"
       ],
-      "findings": []
+      "findings": [],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part"
+      ]
     },
     {
       "name": "SidePanel",
@@ -369,6 +492,12 @@
         "layout: side-panel-close: outside its parent placement=bottom (x 1164, width 100 in 1280) — anchor it to its side (constraints) (placement=bottom)",
         "layout: side-panel-body fontSize: Figma none ≠ code 14 (primitive.fontSize.m) (2 variants, e.g. placement=right)",
         "layout: side-panel-body lineHeight: Figma none ≠ code 21 (primitive.lineHeight.normal) (2 variants, e.g. placement=right)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "token",
+        "layout"
       ]
     },
     {
@@ -377,7 +506,9 @@
       "variants": 10,
       "calls": 1,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Switch",
@@ -385,21 +516,33 @@
       "variants": 16,
       "calls": 1,
       "gaps": [],
-      "findings": []
+      "findings": [],
+      "minutes": 1,
+      "fits": true
     },
     {
       "name": "Table",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "Tabs",
       "status": "no-spec",
       "gaps": [],
       "findings": [],
-      "note": "add a spec in scripts/figma/expected-styles.ts"
+      "note": "add a spec in scripts/figma/expected-styles.ts",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "spec"
+      ]
     },
     {
       "name": "Textarea",
@@ -414,6 +557,12 @@
       "findings": [
         "layout: textarea-counter: outside its parent textarea-wrapper (x -13, width 100 in 100) — anchor it to its side (constraints) (112 variants, e.g. value.=empty, invalid=false, fullWidth=false, resize=vertical, disabled=false, state=default)",
         "toggles: showCount: toggles no layer"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "part",
+        "layout"
       ]
     },
     {
@@ -428,6 +577,11 @@
         "layout: toast-title fontWeight: Figma 400 ≠ code 700 (primitive.fontWeight.bold) (5 variants, e.g. variant=neutral)",
         "layout: toast-description fontSize: Figma none ≠ code 12 (primitive.fontSize.s) (5 variants, e.g. variant=neutral)",
         "layout: toast-description lineHeight: Figma none ≠ code 18 (primitive.lineHeight.normal) (5 variants, e.g. variant=neutral)"
+      ],
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "token"
       ]
     },
     {
@@ -435,7 +589,9 @@
       "status": "fails",
       "gaps": [],
       "findings": [],
-      "note": "in set_layoutSizingHorizontal: HUG can only be set on auto-layout frames and text nodes"
+      "note": "in set_layoutSizingHorizontal: HUG can only be set on auto-layout frames and text nodes",
+      "minutes": 15,
+      "fits": false
     }
   ]
 }

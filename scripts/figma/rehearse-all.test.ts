@@ -27,8 +27,8 @@ test('the table names what to fix, ready rows stay empty', () => {
     { name: 'C', status: 'no-spec', gaps: [], findings: [], note: 'add a spec' },
   ];
   const t = table(rows);
-  assert.match(t, /\| A \| ✓ ready \| 4 · 1 \|  \|/);
+  assert.match(t, /\| A \| ✓ ready \| 4 · 1 \|  \|  \|/);
   assert.match(t, /gap: x \\\| y<br>audit f1<br>audit f2<br>… 1 more/);
-  assert.match(t, /\| C \| · no spec \|  \| add a spec \|/);
+  assert.match(t, /\| C \| · no spec \|  \|  \| add a spec \|/);
   assert.match(t, /1 ready · 1 with gaps/);
 });

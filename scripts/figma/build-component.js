@@ -131,6 +131,8 @@ const built = await (async () => {
       else set[key] = icon ? icon.id : value;
     }
     if (Object.keys(set).length) inst.setProperties(set);
+    // a list's last row without its border (code: :last-child): the instance's own strokes, off
+    if (n.of.noStroke) inst.strokes = [];
     if (expose) exposed.push(inst);
     return inst;
   };
@@ -203,6 +205,8 @@ const built = await (async () => {
     for (const [prop, b] of Object.entries(n.bind ?? {})) {
       if (prop === 'width' || prop === 'height') continue; // after sizing (a bound size is FIXED)
       if (prop === 'strokeWeight') { f.strokeWeight = b.value; if (b.figma) bindNum(f, prop, b, where); continue; }
+      // a border on some sides only (List's rows: bottom): each side's weight, 0 where code has none
+      if (/^stroke(Top|Right|Bottom|Left)Weight$/.test(prop)) { f[prop] = b.value; if (b.value && b.figma) bindNum(f, prop, b, where); continue; }
       f[prop === 'cornerRadius' ? 'cornerRadius' : prop] = b.value;
       bindNum(f, prop, b, where);
     }

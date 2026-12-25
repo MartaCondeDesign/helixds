@@ -228,6 +228,26 @@
               "value": 12,
               "token": "semantic.spacing.component.m",
               "figma": "semantic.spacing.component.m"
+            },
+            "strokeTopWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
+            },
+            "strokeRightWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
+            },
+            "strokeBottomWeight": {
+              "value": 1,
+              "token": null,
+              "figma": null
+            },
+            "strokeLeftWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
             }
           }
         },
@@ -444,6 +464,26 @@
               "value": 12,
               "token": "semantic.spacing.component.m",
               "figma": "semantic.spacing.component.m"
+            },
+            "strokeTopWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
+            },
+            "strokeRightWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
+            },
+            "strokeBottomWeight": {
+              "value": 1,
+              "token": null,
+              "figma": null
+            },
+            "strokeLeftWeight": {
+              "value": 0,
+              "token": null,
+              "figma": null
             }
           }
         },
@@ -679,7 +719,9 @@
     "": {
       "light": {
         "list-root": {},
-        "list-item": {},
+        "list-item": {
+          "stroke": "#f1f5f9"
+        },
         "list-item-avatar": {},
         "list-item-content": {},
         "list-item-label": {
@@ -692,7 +734,9 @@
           "text": "#475569"
         },
         "list-item-actions": {},
-        "list-item 2": {},
+        "list-item 2": {
+          "stroke": "#f1f5f9"
+        },
         "list-item-avatar 2": {},
         "list-item-content 2": {},
         "list-item-label 2": {
@@ -721,7 +765,9 @@
       },
       "dark": {
         "list-root": {},
-        "list-item": {},
+        "list-item": {
+          "stroke": "#1e293b"
+        },
         "list-item-avatar": {},
         "list-item-content": {},
         "list-item-label": {
@@ -734,7 +780,9 @@
           "text": "#94a3b8"
         },
         "list-item-actions": {},
-        "list-item 2": {},
+        "list-item 2": {
+          "stroke": "#1e293b"
+        },
         "list-item-avatar 2": {},
         "list-item-content 2": {},
         "list-item-label 2": {

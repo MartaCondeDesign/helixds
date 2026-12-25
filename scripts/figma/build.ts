@@ -123,6 +123,11 @@ export function plan(name: string) {
   const states: string[] = contract.figma?.states ?? bp.states;
   if (bp.states.length > 1) axes.push({ name: 'state', values: states });
   const axisNames = new Set(axes.map(a => a.name));
+  // a list-count axis (options = 2…7, figma-conversion.json → listCount): code is measured once, with the story's rows;
+  // each count is drawn from that tree, its rows instances of the item component (contract figma.childProps)
+  const listAxis = axes.find(a => (map[a.name] as any)?.rule === 'list-count');
+  const item: string | undefined = listAxis && contract.figma?.childProps?.[listAxis.name]?.[0]?.component;
+  if (listAxis && !item) problems.push(`${listAxis.name}: a list-count axis with no item component — name it in the contract's figma.childProps.${listAxis.name}`);
 
   // ── the variants code measured, named the Figma way ──
   const parse = (k: string) => Object.fromEntries(k.split(', ').filter(Boolean).map(s => s.split('=') as [string, string]));
@@ -153,6 +158,61 @@ export function plan(name: string) {
     return null;
   };
 
+  // ── a list's rows at one count: instances of its item component (Menu → MenuItem, List → ListItem) ──
+  // The rows are the siblings code renders from the list prop (list-item, list-item 2…). Row i takes the texts, parts and
+  // state (aria-checked, disabled) of the row code measured at i; rows past the measured ones are at the item's defaults.
+  // Every row rests at state=default (listCount.itemsAtRest). When code's last row loses its border (:last-child), the
+  // last instance does too, and is named `{row} (last)`.
+  const figmaProps: Record<string, { type: string; properties: { name: string; type: string; values?: string[] }[] }> = has('.ai/figma-props.json') ? read<any>('.ai/figma-props.json').components : {};
+  const itemProps = (child: string) => figmaProps[child]?.properties
+    ?? Object.values(maps[child] ?? {}).flatMap(x => x.figma ?? []);
+  const base = (l: string) => l.replace(/ \d+$/, '');
+  const camelPart = (p: string) => p.replace(/\.$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  const itemRows = new Set<string>(); // the row layers drawn as item instances: their parts are the item's own (its audit)
+  function listRows(tree: Node, n: number, child: string, vname: string) {
+    const holder = layers(tree as BpNode).find(f => f.kind === 'frame' && f.children.some((c, i) => f.children.findIndex(d => base(d.layer) === base(c.layer)) !== i)) as Node | undefined;
+    if (!holder) { problems.push(`${vname}: no repeated rows in the blueprint to draw as ${child} instances — render at least two in the spec's story`); return; }
+    const kids = holder.children as Node[];
+    const b = base(kids.find((c, i) => kids.findIndex(d => base(d.layer) === base(c.layer)) !== i)!.layer);
+    const rows = kids.filter(c => base(c.layer) === b), at = kids.indexOf(rows[0]!);
+    itemRows.add(b);
+    if (!inFigma.has(child) && !figmaProps[child]) problems.push(`${child} is the item of ${name}'s list and isn't in Figma yet: build ${child} first (a placeholder frame stands in)`);
+    uses.add(child);
+    const props = itemProps(child);
+    const lastDiffers = rows.length > 1 && !!rows[0]!.paint?.stroke && !rows.at(-1)!.paint?.stroke;
+    const partOf = (row: Node, prop: string) => layers(row as BpNode).find(x => x !== row && [`${b}-${camelPart(prop)}`, `${b}-${camelPart(prop)}-text`].includes(base(x.layer)));
+    const restFlags = (rows.at(-1)!.flags ?? []).filter(f => f === 'disabled'); // what every row shares (a disabled group), not a selection
+    const make = (row: Node | undefined, i: number): Node => {
+      const last = i === n - 1;
+      let of: Node['of'];
+      if (row?.kind === 'instance') of = structuredClone(row.of!);
+      else {
+        const flags = row?.flags ?? restFlags;
+        const variant: Record<string, string> = {}, given: Record<string, unknown> = {};
+        const hasProp = (p: string) => props.some(x => x.name === p);
+        for (const p of props) {
+          if (p.type === 'VARIANT') {
+            if (p.name === 'state') variant.state = flags.includes('disabled') && !hasProp('disabled') && p.values?.includes('disabled') ? 'disabled' : 'default';
+            else if (['checked', 'selected', 'disabled'].includes(p.name)) variant[p.name] = String(flags.includes(p.name as 'checked'));
+            else if (p.name.endsWith('.') && row) variant[p.name] = String(!!partOf(row, p.name));
+          } else if (!row) continue;
+          else if (p.type === 'TEXT') {
+            const t = row.kind === 'text' && p.name === 'label' ? row : partOf(row, p.name);
+            if (t?.kind === 'text' && t.text) given[p.name] = t.text;
+          } else if (p.type === 'BOOLEAN') given[p.name] = !!partOf(row, p.name);
+          else if (p.type === 'INSTANCE_SWAP') { const ic = partOf(row, p.name); if (ic?.kind === 'icon' && ic.icon?.name) given[p.name] = { icon: ic.icon.name }; }
+        }
+        of = { component: child, variant, props: given as any };
+      }
+      // items inside a list rest at state=default: hover, press and selected are the item's own states (audit check 12)
+      if (of!.variant?.state && ['hover', 'press', 'selected'].includes(of!.variant.state)) of!.variant.state = 'default';
+      if (last && lastDiffers) (of as any).noStroke = true;
+      return { layer: last && lastDiffers ? `${b} (last)` : i ? `${b} ${i + 1}` : b, kind: 'instance', id: row?.id ?? '', size: row?.size ?? rows[0]!.size, sizing: { ...rows[0]!.sizing }, children: [], of } as unknown as Node;
+    };
+    const drawn = Array.from({ length: n }, (_, i) => make(rows[i], i));
+    holder.children = [...kids.slice(0, at).filter(c => base(c.layer) !== b), ...drawn, ...kids.slice(at).filter(c => base(c.layer) !== b)] as BpNode[];
+  }
+
   const variants: { name: string; props: Record<string, string>; ring: boolean; glow?: { layer: string; spread: number }; tree: Node }[] = [];
   const seen = new Set<string>();
   for (const [key, colors] of Object.entries(bp.colors)) {
@@ -160,12 +220,14 @@ export function plan(name: string) {
     const extra = Object.entries(all).filter(([k]) => !axisNames.has(k));
     if (extra.some(([k, v]) => v !== (defaults[k] || 'false'))) continue; // a spec axis Figma doesn't have (hideLabel → BOOLEAN): drawn at its default only
     const props = Object.fromEntries(axes.filter(a => a.name in all).map(a => [a.name, all[a.name]!]));
-    const missing = axes.filter(a => !(a.name in all)).map(a => a.name);
+    const missing = axes.filter(a => !(a.name in all) && a !== listAxis).map(a => a.name);
     if (missing.length) { problems.push(`${key}: the blueprint has no ${missing.join(', ')} — add the axis to the spec in scripts/figma/expected-styles.ts`); continue; }
+    for (const count of listAxis && item ? listAxis.values : [null]) {
+    if (count) props[listAxis!.name] = count;
     const vname = axes.map(a => `${a.name}=${props[a.name]}`).join(', ');
     if (seen.has(vname)) continue; seen.add(vname);
     const treeKey = Object.keys(bp.trees).find(t => { const tp = parse(t); return Object.entries(tp).every(([k, v]) => k in all ? all[k] === v : v === (defaults[k] || 'false')); });
-    if (!treeKey) { problems.push(`${vname}: no layer tree in the blueprint`); continue; }
+    if (treeKey === undefined) { problems.push(`${vname}: no layer tree in the blueprint`); continue; }
     const words = Object.values(props).concat(props.disabled === 'true' ? ['disabled'] : []);
     const tree = structuredClone(bp.trees[treeKey]!) as Node;
     const sw = new Map<string, number>(); // a stroked layer's weight, for its stroke-less variants
@@ -206,6 +268,7 @@ export function plan(name: string) {
       }
       for (const c of n.children as Node[]) annotate(c, n);
     })(tree, null);
+    if (count) listRows(tree, Number(count), item!, vname);
     if (delegated.length && (props.state === 'open' || !(bp.states ?? []).includes('open'))) {
       const at = tree.children.findIndex(c => layers(c).some(n => n.layer === bp.ring || n.layer === `${prefix}-wrapper` || n.layer === `${prefix}-trigger`));
       for (const child of delegated) {
@@ -226,9 +289,13 @@ export function plan(name: string) {
     const glowAt = rings.find(([, x]) => (x as Paint).ring!.startsWith('glow:'));
     const outlined = rings.some(([, x]) => (x as Paint).ring === 'outline');
     const glow = !outlined && glowAt ? { layer: glowAt[0], spread: Number((glowAt[1] as Paint).ring!.slice(5)) } : undefined;
-    variants.push({ name: vname, props, ring: props.state === 'focus' && !glow, ...(glow ? { glow } : {}), tree });
+    variants.push({ name: vname, props: { ...props }, ring: props.state === 'focus' && !glow, ...(glow ? { glow } : {}), tree });
+    }
   }
   if (!variants.length) problems.push('no variant to build');
+  // only the components the drawn variants hold (a list's rows took Avatar and IconButton into ListItem)
+  const held = new Set(variants.flatMap(v => layers(v.tree as BpNode).filter(x => x.kind === 'instance').map(x => x.of!.component)));
+  for (const u of [...uses]) if (!held.has(u)) uses.delete(u);
   // the default variant first: Figma makes the first one the set's default
   const isDefault = (v: { props: Record<string, string> }) => Object.entries(v.props).filter(([k, x]) => (k === 'state' ? x !== 'default' : defaults[k] !== undefined && defaults[k] !== '' && x !== defaults[k])).length;
   variants.sort((a, b) => isDefault(a) - isDefault(b));
@@ -262,24 +329,24 @@ export function plan(name: string) {
     properties.push({ name: f.name, type, ...(def !== undefined ? { default: def } : {}), layer, ...(when ? { when } : {}) });
   }
 
-  // ── Propstar table: rows = the look axes, columns = state (inside invalid), then the flags drawn at default ──
-  // a flag is its own column group only when it's drawn at state=default alone (disabled always; indeterminate on
-  // Checkbox has hover/focus, so there it's a row axis like any other)
+  // ── Propstar table: states top to bottom (owner 2026-12-25): rows = the layout axes (fullWidth, orientation) > invalid >
+  // state, then the flags drawn at default as their own groups; columns = the look axes (variant > size > the rest) ──
+  // a flag is its own row group only when it's drawn at state=default alone (disabled always; indeterminate on
+  // Checkbox has hover/focus, so there it's a column axis like any other)
   const FLAGS = ['disabled', 'isLoading', 'indeterminate'].filter(f => variants.filter(v => v.props[f] === 'true').every(v => (v.props.state ?? 'default') === 'default'));
-  // the layout axes (how wide, which way) are the outermost column group, like Button's table in the file: rows
-  // variant > size, columns fullWidth > state, disabled, isLoading (owner 2026-12-17) — Input, Select, Textarea… and the
-  // groups' orientation are drawn the same way
-  const outerAxes = TABLE_OUTER_COLUMNS.filter(n => axes.some(a => a.name === n));
-  const colAxes = axes.filter(a => a.name === 'state' || a.name === 'invalid').map(a => a.name);
-  const rowAxes = axes.map(a => a.name).filter(a => !colAxes.includes(a) && !FLAGS.includes(a) && !outerAxes.includes(a));
+  // the layout axes (how wide, which way) are the outermost row group: Input, Select, Textarea… and the groups'
+  // orientation are drawn the same way
+  const outerAxes = TABLE_OUTER_ROWS.filter(n => axes.some(a => a.name === n));
+  const stateAxes = axes.filter(a => a.name === 'state' || a.name === 'invalid').map(a => a.name);
+  const lookAxes = axes.map(a => a.name).filter(a => !stateAxes.includes(a) && !FLAGS.includes(a) && !outerAxes.includes(a));
   const product = (ks: string[]) => ks.reduce<Record<string, string>[]>((acc, k) => acc.flatMap(o => axes.find(a => a.name === k)!.values.map(v => ({ ...o, [k]: v }))), [{}]);
   const exists = (p: Record<string, string>) => variants.some(v => Object.entries(p).every(([k, x]) => v.props[k] === x));
   const flagsOff = Object.fromEntries(FLAGS.filter(f => axisNames.has(f)).map(f => [f, 'false']));
-  const rows = product(rowAxes).filter(r => exists(r)).map(props => ({ props }));
-  const cols = product(outerAxes).flatMap(outer => [
-    ...product(colAxes).map(c => ({ props: { ...outer, ...c, ...flagsOff } })),
+  const cols = product(lookAxes).filter(c => exists(c)).map(props => ({ props }));
+  const rows = product(outerAxes).flatMap(outer => [
+    ...product(stateAxes).map(r => ({ props: { ...outer, ...r, ...flagsOff } })),
     ...FLAGS.filter(f => axisNames.has(f)).map(f => ({ props: { ...outer, ...flagsOff, [f]: 'true', ...(axisNames.has('state') ? { state: 'default' } : {}), ...(axisNames.has('invalid') ? { invalid: 'false' } : {}) } })),
-  ]).filter(c => rows.some(r => exists({ ...r.props, ...c.props })));
+  ]).filter(r => cols.some(c => exists({ ...c.props, ...r.props })));
 
   // the layer that draws the focus ring: the contract's focus part when it is a layer, else the spec's target; a hidden
   // native input (Checkbox's) isn't a layer, so its visible control takes the ring
@@ -289,7 +356,7 @@ export function plan(name: string) {
   if (ring !== bp.ring) notes.push(`focus ring drawn on ${ring} (the focus target ${bp.ring} is not a layer)`);
   const docFile = path.join(root, `packages/core/src/components/${name}/${name}.doc.ts`);
   return {
-    problems: [...new Set(problems)], notes, warnings: bp.warnings, states, defaults,
+    problems: [...new Set(problems)], notes, warnings: bp.warnings, states, defaults, itemRows: [...itemRows],
     build: {
       name, rootLayer: bp.trees[Object.keys(bp.trees)[0]!]?.layer, ring,
       iconStroke: ICON_STROKE_PX_BY_SIZE, variants, properties, uses: [...uses],
@@ -300,8 +367,8 @@ export function plan(name: string) {
   };
 }
 
-/** Propstar: the variant axes drawn as the outermost column group, before state (owner 2026-12-17: Button's table). */
-export const TABLE_OUTER_COLUMNS = ['fullWidth', 'orientation'];
+/** Propstar: the layout axes drawn as the outermost row group, before invalid and state (owner 2026-12-25: states top to bottom). */
+export const TABLE_OUTER_ROWS = ['fullWidth', 'orientation'];
 const USE_FIGMA_MAX = 50_000;
 
 const MAX_VARIANTS = 200; // more in one call may time out
@@ -368,12 +435,21 @@ export function scripts(p: ReturnType<typeof plan>, opts: { as: string; name: st
   const axes = new Set(p.build.variants.flatMap(v => Object.keys(v.props)));
   const inSet = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => {
     const pairs = k.split(', ').filter(Boolean).map(x => x.split('=') as [string, string]), extra = pairs.filter(([a]) => !axes.has(a));
-    return extra.some(([a, x]) => x !== (p.defaults[a] || 'false')) ? [] : [[pairs.filter(([a]) => axes.has(a)).map(x => x.join('=')).join(', '), v]];
+    if (extra.some(([a, x]) => x !== (p.defaults[a] || 'false'))) return [];
+    const k2 = pairs.filter(([a]) => axes.has(a)).map(x => x.join('=')).join(', ');
+    // measured without an axis the set has (a list's count: code is measured once, at the story's rows): it holds for
+    // every variant with the rest of its values
+    if (p.build.variants.some(x => x.name === k2)) return [[k2, v]];
+    const own = pairs.filter(([a]) => axes.has(a));
+    return p.build.variants.filter(x => own.every(([a, y]) => x.props[a] === y)).map(x => [x.name, v]);
   })) as Record<string, T>;
   const auditScript = (setId: string, expected: object) =>
     `await (async () => {\n${fill(fill(auditCode, "'__SET_ID__'", setId), '__EXPECTED__', `(({ table, data }) => (function u(x) { return Array.isArray(x) ? x.map(u) : !x || typeof x !== 'object' ? x : '$' in x ? u(table[x.$]) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, u(v)])); })(data))(${JSON.stringify(pack(expected))})`)}\n})()`;
   const findSet = `await (async () => { const p = figma.root.children.find(p => p.name.trim() === ${JSON.stringify(opts.as)}); if (!p) throw new Error('no page ' + ${JSON.stringify(opts.as)}); await p.loadAsync(); return p.findAllWithCriteria({ types: ['COMPONENT_SET'] }).find(s => s.name === ${JSON.stringify(opts.as)}).id; })()`;
-  const entries = [...Object.entries(inSet(colors)).map(e => ['colors', e] as const), ...Object.entries(inSet(layout)).map(e => ['layout', e] as const)];
+  // a list's rows are item instances: their layers' colors and sizes are checked on the item's own set, not here
+  const ownLayers = <T,>(o: Record<string, Record<string, T>>) => Object.fromEntries(Object.entries(o).map(([k, ls]) => [k, Object.fromEntries(Object.entries(ls).filter(([l]) => !p.itemRows.some(b => l === b || l.startsWith(b + '-'))))]));
+  const ownColors = Object.fromEntries(Object.entries(colors as Record<string, { light: Record<string, unknown>; dark: Record<string, unknown> }>).map(([k, c]) => [k, { ...c, light: ownLayers({ x: c.light }).x, dark: ownLayers({ x: c.dark }).x }]));
+  const entries = [...Object.entries(inSet(ownColors)).map(e => ['colors', e] as const), ...Object.entries(inSet(ownLayers(layout))).map(e => ['layout', e] as const)];
   const expectedOf = (es: typeof entries, part: number) => ({ ...rest, ...(part > 1 ? { part } : {}),
     ...(es.some(e => e[0] === 'colors') ? { colors: Object.fromEntries(es.filter(e => e[0] === 'colors').map(e => e[1])) } : {}),
     ...(es.some(e => e[0] === 'layout') ? { layout: Object.fromEntries(es.filter(e => e[0] === 'layout').map(e => e[1])) } : {}) });
@@ -449,6 +525,12 @@ async function main() {
     ...(p.notes.length ? ['', `ℹ colors with more than one token of the same value (picked by the variant's words — check them):`, ...[...new Set(p.notes)].slice(0, 20).map(x => '  ' + x), ...(p.notes.length > 20 ? [`  … ${p.notes.length - 20} more`] : [])] : []),
   ].join('\n');
   console.error(report);
+  // the time this build takes now, against the owner's 5-minute goal, with what to fix first when it doesn't fit
+  {
+    const { verdict } = await import('./estimate.ts');
+    const row = { status: p.problems.length || !p.build.variants.length ? 'gaps' : 'ready', calls: calls.length, gaps: p.problems, findings: [] as string[] };
+    console.error('\n' + verdict(row));
+  }
   if (args.includes('--json')) { console.log(JSON.stringify({ ...p, calls }, null, 2)); return; }
   if (!args.includes('--audit')) {
     // the same calls on a fake Figma first: what the audit would find, before touching the real file

@@ -2073,28 +2073,7 @@
   },
   {
     "date": "2026-12-25",
-    "commit": "5bd9992",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "087683d",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "da288ea",
-    "score": null,
-    "readable": 100,
-    "used": null
-  },
-  {
-    "date": "2026-12-25",
-    "commit": "bf474bb",
+    "commit": "dd55c46",
     "score": null,
     "readable": 100,
     "used": null
