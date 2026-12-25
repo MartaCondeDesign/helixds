@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { expect, within } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { IconDotsVertical, IconFileText, IconPhoto, IconTable, IconBell, IconLock, IconWorld } from '@tabler/icons-react';
 import { Badge, Button, IconButton, List, ListDoc } from '@helixds/react';
 import type { ListOption } from '@helixds/react';

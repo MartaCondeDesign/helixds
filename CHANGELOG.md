@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp (latest commit)
+- 2026-12-25 — List stories: imports de Storybook 10 (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/storybook-10-mcp ([`a8be51b`](https://github.com/MartaCondeDesign/helixds/commit/a8be51b))
 - 2026-12-25 — List: nuevo componente (#107) ([`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82))
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
