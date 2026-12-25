@@ -40,7 +40,7 @@
   ],
 
   "props": [
-    { "name": "header",   "type": "React.ReactNode | undefined", "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 8px of space between them, no divider." },
+    { "name": "header",   "type": "React.ReactNode | undefined", "description": "Optional header content (e.g. a title + action buttons), rendered above the body with 16px of space between them (spacing.component.l, owner 2026-12-25), no divider." },
     { "name": "children", "type": "React.ReactNode", "required": true, "description": "Card body content." },
     { "name": "padding",  "type": "'none' | 'default'", "default": "default", "description": "'none' removes the body's internal padding — use when the content (e.g. a Table) manages its own edge-to-edge spacing." },
     { "name": "className", "type": "string | undefined", "description": "Additional className for the root." }
@@ -67,7 +67,7 @@
     {"part": "card-body", "label": "padding.end", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["end"]},
     {"part": "card-body", "label": "padding.bottom", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["bottom"]},
     {"part": "card-body", "label": "padding.start", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["start"]},
-    {"part": "card-body", "label": "padding.top", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["top"], "meta": "Without a header only: after a header the body starts right below its 8px gap"},
+    {"part": "card-body", "label": "padding.top", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["top"], "meta": "Without a header only: after a header the body starts right below its 16px gap"},
     {"part": "card-header", "label": "padding.top", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["top"]},
     {"part": "card-header", "label": "padding.end", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["end"]},
     {"part": "card-header", "label": "padding.start", "token": "--helix-card-padding", "kind": "space", "paddingSides": ["start"]},
@@ -139,7 +139,7 @@
     },
     "properties": [
       { "name": "padding", "type": "VARIANT", "values": ["default", "none"], "codeProp": "padding", "description": "none: the body goes edge to edge (root has no top padding; a header keeps its own 24px top)." },
-      { "name": "showHeader", "type": "BOOLEAN", "codeProp": "header", "description": "Show/hide part (show-hide-parts.md): the title row. With padding=default the 24px top lives on the root, the header carries only its 8px bottom, so toggling it never moves the body." },
+      { "name": "showHeader", "type": "BOOLEAN", "codeProp": "header", "description": "Show/hide part (show-hide-parts.md): the title row. With padding=default the 24px top lives on the root, the header carries only its 16px bottom, so toggling it never moves the body." },
       { "name": "headerText", "type": "TEXT", "codeProp": "header" },
       { "name": "children", "type": "TEXT", "codeProp": "children" }
     ],

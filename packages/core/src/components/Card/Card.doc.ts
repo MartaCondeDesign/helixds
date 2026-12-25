@@ -12,7 +12,7 @@ export const doc: ComponentDoc = {
   variants: [],
   sizes: [],
   features: [
-    'header: optional title/actions row, 8px above the body, no divider',
+    'header: optional title/actions row, 16px above the body, no divider',
     "padding='none': removes body padding for edge-to-edge content like a Table",
   ],
   examples: [

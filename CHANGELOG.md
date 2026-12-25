@@ -18,29 +18,49 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 - **Breaking:** `ComponentDoc` no longer has `tokens`.
   **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
 
+### Added
+
+- 2026-12-25 — Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen ([`00e835e`](https://github.com/MartaCondeDesign/helixds/commit/00e835e))
+
 ### Changed & fixed
 
-- 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([#110](https://github.com/MartaCondeDesign/helixds/pull/110))
-  - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
-  - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)
-  - Account Settings: no dividers between sections
-  - PageHeader title 24px (Heading / xl / Bold); Account Settings section titles 18px (Heading / l / Bold)
-  - Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup
-  - Regenerate figma-map for Tabs orientation
-  - Regenerate manifest after merging main
-  - Account Settings: fields capped at 320px, section text at 14px, no icon on Full name
+- 2026-12-25 — Card: 16px between header and body (spacing.component.l) (latest commit)
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`da288ea`](https://github.com/MartaCondeDesign/helixds/commit/da288ea))
+- 2026-12-25 — Account Settings: fields capped at 320px, section text at 14px, no icon on Full name ([`6fee55b`](https://github.com/MartaCondeDesign/helixds/commit/6fee55b))
+- 2026-12-25 — Merge branch 'claude/project-thread-902wmr' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-902wmr ([`087683d`](https://github.com/MartaCondeDesign/helixds/commit/087683d))
+- 2026-12-25 — Regenerate manifest after merging main ([`ee5fdd2`](https://github.com/MartaCondeDesign/helixds/commit/ee5fdd2))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`abed754`](https://github.com/MartaCondeDesign/helixds/commit/abed754))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`5bd9992`](https://github.com/MartaCondeDesign/helixds/commit/5bd9992))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`58bda18`](https://github.com/MartaCondeDesign/helixds/commit/58bda18))
 - 2026-12-25 — Storybook: página Use with AI (#103) ([`0775787`](https://github.com/MartaCondeDesign/helixds/commit/0775787))
   - Storybook: Use with AI page (skill, MCP, lint, AGENTS.md, llms.txt)
   - Use with AI: spacing.xl junto al botón de copiar
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`3942a11`](https://github.com/MartaCondeDesign/helixds/commit/3942a11))
+- 2026-12-25 — Merge branch 'claude/project-thread-902wmr' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-902wmr ([`ead10aa`](https://github.com/MartaCondeDesign/helixds/commit/ead10aa))
+- 2026-12-25 — Regenerate figma-map for Tabs orientation ([`1efde7c`](https://github.com/MartaCondeDesign/helixds/commit/1efde7c))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`21d0e70`](https://github.com/MartaCondeDesign/helixds/commit/21d0e70))
+- 2026-12-25 — Tabs: orientation vertical; Account Settings with vertical tabs, no TopBar, one Card per section and Theme as RadioGroup ([`7df4ab2`](https://github.com/MartaCondeDesign/helixds/commit/7df4ab2))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`66548b6`](https://github.com/MartaCondeDesign/helixds/commit/66548b6))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`0ff2ac3`](https://github.com/MartaCondeDesign/helixds/commit/0ff2ac3))
 - 2026-12-25 — Tablas de Figma: estados en vertical (#114) ([`485648e`](https://github.com/MartaCondeDesign/helixds/commit/485648e))
   - Figma tables: states read top to bottom (rows), look axes as columns (owner 2026-12-25)
   - Skill: error table names TABLE_OUTER_ROWS (states in rows)
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`f453968`](https://github.com/MartaCondeDesign/helixds/commit/f453968))
+- 2026-12-25 — PageHeader title 24px (Heading / xl / Bold); Account Settings section titles 18px (Heading / l / Bold) ([`e5216c9`](https://github.com/MartaCondeDesign/helixds/commit/e5216c9))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`1528640`](https://github.com/MartaCondeDesign/helixds/commit/1528640))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`e47ee4a`](https://github.com/MartaCondeDesign/helixds/commit/e47ee4a))
 - 2026-12-25 — FileInput en Figma: página construida, stable (#113) ([`50f503b`](https://github.com/MartaCondeDesign/helixds/commit/50f503b))
   - FileInput: Figma plan in the contract, Chosen story, builder takes a TEXT default from the first variant with its layer
   - FileInput in Figma: page built (28 variants, audit passes), synced and stable
+- 2026-12-25 — Account Settings: no dividers between sections ([`5ecb435`](https://github.com/MartaCondeDesign/helixds/commit/5ecb435))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`058f61e`](https://github.com/MartaCondeDesign/helixds/commit/058f61e))
+- 2026-12-25 — Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like) ([`f1506cd`](https://github.com/MartaCondeDesign/helixds/commit/f1506cd))
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`3a53f37`](https://github.com/MartaCondeDesign/helixds/commit/3a53f37))
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-902wmr ([`26bd257`](https://github.com/MartaCondeDesign/helixds/commit/26bd257))
 - 2026-12-25 — List en Figma: página, ListItem y set options 2–7 (List stable) (#112) ([`a2c09d8`](https://github.com/MartaCondeDesign/helixds/commit/a2c09d8))
   - List: Figma contract (options 2-7, label never drawn) and one-side borders in figma:expected
   - List in Figma: page, ListItem and the List set (options 2-7), audit passed, List stable
+- 2026-12-25 — Update CHANGELOG.md for #110 ([`d008d70`](https://github.com/MartaCondeDesign/helixds/commit/d008d70))
 - 2026-12-25 — Storybook 10 con manifests y MCP (#104) ([`b35071b`](https://github.com/MartaCondeDesign/helixds/commit/b35071b))
   - Storybook 10 with manifests and addon-mcp
   - FileInput stories: imports de Storybook 10
