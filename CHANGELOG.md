@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Figma builder: owner's token choices, specs for every core component, 35 of 39 ready (latest commit)
+- 2026-12-25 — Regenerate figma-map (latest commit)
+- 2026-12-25 — Figma builder: owner's token choices, specs for every core component, 35 of 39 ready ([`e27e5a1`](https://github.com/MartaCondeDesign/helixds/commit/e27e5a1))
 - 2026-12-25 — Update CHANGELOG.md for #117 ([`5488ea0`](https://github.com/MartaCondeDesign/helixds/commit/5488ea0))
 - 2026-12-25 — Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main) ([`b3c7ef3`](https://github.com/MartaCondeDesign/helixds/commit/b3c7ef3))
 - 2026-12-25 — figma:build: 28 de 39 componentes listos para Figma en menos de 5 min ([`7e7d92f`](https://github.com/MartaCondeDesign/helixds/commit/7e7d92f))

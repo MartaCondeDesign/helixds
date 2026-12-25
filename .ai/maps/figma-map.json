@@ -2014,7 +2014,20 @@
         ],
         "codeOnly": false,
         "rule": "list-count",
-        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)"
+        "why": "Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21)",
+        "inChild": [
+          {
+            "component": "IconButton",
+            "property": "icon",
+            "note": "each action: an IconButton instance with its icon (owner 2026-12-25)",
+            "figma": [
+              {
+                "name": "icon",
+                "type": "INSTANCE_SWAP"
+              }
+            ]
+          }
+        ]
       },
       "expanded": {
         "description": "Controlled expanded state. Omit `options` to skip the speed-dial entirely rather than passing expanded with nothing to reveal.",
