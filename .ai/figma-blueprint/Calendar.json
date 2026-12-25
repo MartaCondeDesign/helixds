@@ -74,7 +74,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -94,7 +94,7 @@
                 "itemSpacing": {
                   "value": 24,
                   "token": "component.calendar.monthGap",
-                  "figma": "semantic.spacing.component-xl"
+                  "figma": "semantic.spacing.component.xl"
                 }
               }
             },
@@ -192,9 +192,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -245,9 +245,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -298,9 +298,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -351,9 +351,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -404,9 +404,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -457,9 +457,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -510,9 +510,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -584,7 +584,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -642,7 +642,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -700,7 +700,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -758,7 +758,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -816,7 +816,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -902,7 +902,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -960,7 +960,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1018,7 +1018,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1076,7 +1076,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1134,7 +1134,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.primary"
                           }
@@ -1192,7 +1192,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1250,7 +1250,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1329,7 +1329,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1387,7 +1387,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1445,7 +1445,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1503,7 +1503,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.inverse"
                           }
@@ -1537,7 +1537,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-default"
+                        "fill": "semantic.color.fill.primary.interactive.default"
                       }
                     },
                     {
@@ -1564,7 +1564,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1622,7 +1622,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1680,7 +1680,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1759,7 +1759,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1817,7 +1817,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1875,7 +1875,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1933,7 +1933,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -1991,7 +1991,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2049,7 +2049,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2107,7 +2107,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2186,7 +2186,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2244,7 +2244,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2302,7 +2302,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2360,7 +2360,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2418,7 +2418,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -2498,7 +2498,7 @@
             "itemSpacing": {
               "value": 24,
               "token": "component.calendar.monthGap",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             }
           }
         }
@@ -2517,7 +2517,7 @@
         "itemSpacing": {
           "value": 12,
           "token": "component.calendar.gap",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         }
       }
     },
@@ -2587,7 +2587,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -2607,7 +2607,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -2627,7 +2627,7 @@
                 "itemSpacing": {
                   "value": 24,
                   "token": "component.calendar.monthGap",
-                  "figma": "semantic.spacing.component-xl"
+                  "figma": "semantic.spacing.component.xl"
                 }
               }
             },
@@ -2725,9 +2725,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -2778,9 +2778,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -2831,9 +2831,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -2884,9 +2884,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -2937,9 +2937,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -2990,9 +2990,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -3043,9 +3043,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -3117,7 +3117,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3175,7 +3175,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3233,7 +3233,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3291,7 +3291,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3349,7 +3349,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3435,7 +3435,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3493,7 +3493,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3551,7 +3551,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3609,7 +3609,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3667,7 +3667,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.primary"
                           }
@@ -3725,7 +3725,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3783,7 +3783,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3862,7 +3862,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3920,7 +3920,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -3978,7 +3978,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4036,7 +4036,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4094,7 +4094,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4152,7 +4152,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4210,7 +4210,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4289,7 +4289,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4347,7 +4347,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4405,7 +4405,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.inverse"
                           }
@@ -4444,7 +4444,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-default"
+                        "fill": "semantic.color.fill.primary.interactive.default"
                       }
                     },
                     {
@@ -4471,7 +4471,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4500,7 +4500,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4527,7 +4527,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4556,7 +4556,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4583,7 +4583,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4612,7 +4612,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4639,7 +4639,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4678,7 +4678,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     }
                   ],
@@ -4726,7 +4726,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4765,7 +4765,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4792,7 +4792,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4821,7 +4821,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4848,7 +4848,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4877,7 +4877,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4904,7 +4904,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4933,7 +4933,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -4960,7 +4960,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -4999,7 +4999,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     }
                   ],
@@ -5075,9 +5075,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5128,9 +5128,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5181,9 +5181,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5234,9 +5234,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5287,9 +5287,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5340,9 +5340,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5393,9 +5393,9 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "caption-regular",
+                          "textStyle": "textStyle/caption/regular",
                           "vars": {
-                            "text": "semantic.color.text.neutral-light"
+                            "text": "semantic.color.text.neutral.light"
                           }
                         }
                       ],
@@ -5467,7 +5467,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5506,7 +5506,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -5533,7 +5533,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5572,7 +5572,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     }
                   ],
@@ -5627,7 +5627,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5666,7 +5666,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-light-default"
+                        "fill": "semantic.color.fill.primary.interactive.light.default"
                       }
                     },
                     {
@@ -5693,7 +5693,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.inverse"
                           }
@@ -5732,7 +5732,7 @@
                         }
                       },
                       "vars": {
-                        "fill": "semantic.color.fill.primary-interactive-default"
+                        "fill": "semantic.color.fill.primary.interactive.default"
                       }
                     },
                     {
@@ -5759,7 +5759,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5817,7 +5817,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5875,7 +5875,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5933,7 +5933,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -5991,7 +5991,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6070,7 +6070,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6128,7 +6128,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6186,7 +6186,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6244,7 +6244,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6302,7 +6302,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6360,7 +6360,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6418,7 +6418,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6497,7 +6497,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6555,7 +6555,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6613,7 +6613,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6671,7 +6671,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6729,7 +6729,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6787,7 +6787,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6845,7 +6845,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6924,7 +6924,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -6982,7 +6982,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7040,7 +7040,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7098,7 +7098,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7156,7 +7156,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7214,7 +7214,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7272,7 +7272,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7351,7 +7351,7 @@
                             "h": "HUG",
                             "v": "HUG"
                           },
-                          "textStyle": "body-s-regular",
+                          "textStyle": "textStyle/body/s/regular",
                           "vars": {
                             "text": "semantic.color.text.neutral"
                           }
@@ -7431,7 +7431,7 @@
             "itemSpacing": {
               "value": 24,
               "token": "component.calendar.monthGap",
-              "figma": "semantic.spacing.component-xl"
+              "figma": "semantic.spacing.component.xl"
             }
           }
         }
@@ -7450,7 +7450,7 @@
         "itemSpacing": {
           "value": 12,
           "token": "component.calendar.gap",
-          "figma": "semantic.spacing.component-m"
+          "figma": "semantic.spacing.component.m"
         }
       }
     }

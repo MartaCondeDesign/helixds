@@ -30,7 +30,7 @@
             "h": "HUG",
             "v": "HUG"
           },
-          "textStyle": "caption-semibold",
+          "textStyle": "textStyle/caption/semibold",
           "vars": {
             "text": "semantic.color.text.primary"
           }
@@ -64,7 +64,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     },
     "size=s, src.=true": {
@@ -125,7 +125,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     },
     "size=m, src.=false": {
@@ -152,7 +152,7 @@
             "h": "HUG",
             "v": "HUG"
           },
-          "textStyle": "caption-semibold",
+          "textStyle": "textStyle/caption/semibold",
           "vars": {
             "text": "semantic.color.text.primary"
           }
@@ -186,7 +186,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     },
     "size=m, src.=true": {
@@ -247,7 +247,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     },
     "size=l, src.=false": {
@@ -274,7 +274,7 @@
             "h": "HUG",
             "v": "HUG"
           },
-          "textStyle": "body-m-semibold",
+          "textStyle": "textStyle/body/m/semibold",
           "vars": {
             "text": "semantic.color.text.primary"
           }
@@ -308,7 +308,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     },
     "size=l, src.=true": {
@@ -369,7 +369,7 @@
         }
       },
       "vars": {
-        "fill": "semantic.color.fill.primary-interactive-light-default"
+        "fill": "semantic.color.fill.primary.interactive.light.default"
       }
     }
   },

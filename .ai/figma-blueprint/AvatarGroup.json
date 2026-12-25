@@ -279,9 +279,9 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "caption-semibold",
+                  "textStyle": "textStyle/caption/semibold",
                   "vars": {
-                    "text": "semantic.color.text.neutral-light"
+                    "text": "semantic.color.text.neutral.light"
                   }
                 }
               ],
@@ -605,9 +605,9 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "caption-semibold",
+                  "textStyle": "textStyle/caption/semibold",
                   "vars": {
-                    "text": "semantic.color.text.neutral-light"
+                    "text": "semantic.color.text.neutral.light"
                   }
                 }
               ],
@@ -931,9 +931,9 @@
                     "h": "HUG",
                     "v": "HUG"
                   },
-                  "textStyle": "body-m-semibold",
+                  "textStyle": "textStyle/body/m/semibold",
                   "vars": {
-                    "text": "semantic.color.text.neutral-light"
+                    "text": "semantic.color.text.neutral.light"
                   }
                 }
               ],

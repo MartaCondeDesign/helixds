@@ -236,7 +236,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       }
     },
     "current=true": {
@@ -305,7 +305,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       }
     }
   }

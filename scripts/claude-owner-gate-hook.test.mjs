@@ -46,7 +46,7 @@ describe('claude-owner-gate-hook', () => {
   });
 
   it('asks before the repo CLIs that write a gated file', () => {
-    assert.ok(asks('Bash', { command: 'pnpm token:add semantic.color.text.neutral-lightest "{primitive.color.gray.500}" --type color' }));
+    assert.ok(asks('Bash', { command: 'pnpm token:add semantic.color.text.neutral.lightest "{primitive.color.gray.500}" --type color' }));
     assert.ok(asks('Bash', { command: 'pnpm contract Spinner' }));
   });
 

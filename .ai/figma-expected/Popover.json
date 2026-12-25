@@ -132,7 +132,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       },
       "popover-body-text": {
         "fontSize": {
@@ -155,7 +155,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "placement=bottom, expanded=true": {
@@ -180,7 +180,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       },
       "popover-body-text": {
         "fontSize": {
@@ -203,7 +203,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "placement=left, expanded=true": {
@@ -228,7 +228,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       },
       "popover-body-text": {
         "fontSize": {
@@ -251,7 +251,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     },
     "placement=right, expanded=true": {
@@ -276,7 +276,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-medium"
+        "textStyle": "textStyle/body/s/medium"
       },
       "popover-body-text": {
         "fontSize": {
@@ -299,7 +299,7 @@
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "body-s-regular"
+        "textStyle": "textStyle/body/s/regular"
       }
     }
   }

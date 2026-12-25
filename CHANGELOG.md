@@ -20,7 +20,13 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — List: nuevo componente (#107) ([#107](https://github.com/MartaCondeDesign/helixds/pull/107))
+- 2026-12-25 — Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109) ([#109](https://github.com/MartaCondeDesign/helixds/pull/109))
+  - Tokens: el punto separa cada nivel del nombre (normas) y $root en el build y los scripts
+  - Tokens semánticos y primitivos: el punto separa cada nivel (color.border.neutral.light)
+  - Changeset: nombres de token con punto
+  - tokens-to-figma: los Text Styles se llaman como el token con barras (textStyle/body/m/regular)
+  - CLAUDE.md: la gramática de tokens con punto
+- 2026-12-25 — List: nuevo componente (#107) ([`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82))
   - List: nuevo componente (filas de borde a borde sobre ul/li)
   - List: changeset
   - verify:stable con List y FileInput tras fusionar main

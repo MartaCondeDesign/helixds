@@ -4,12 +4,12 @@
  *
  * Rules (components-to-figma.md → "Bind to variables"): there is no Component collection in Figma, so a
  * property binds to the FIRST non-component token its component.* token aliases (component.button.padding.x-m
- * → semantic.spacing.component-l → bind Semantic `spacing/component/l`, not the primitive under it). Text
- * binds a named Text Style instead: the semantic.textStyle.<key> its fontSize aliases (caption-semibold →
- * "Caption / Semibold").
+ * → semantic.spacing.component.l → bind Semantic `spacing/component/l`, not the primitive under it). Text
+ * binds a named Text Style instead: the semantic.textStyle.<key> its fontSize aliases (caption.semibold →
+ * "textStyle/caption/semibold").
  *
  * Names are compared normalised (lowercase, `/` `-` `.` and spaces all equal), because Figma splits the
- * hyphenated grammar into `/` folders (fill/primary/interactive/default ↔ color.fill.primary-interactive-default)
+ * hyphenated grammar into `/` folders (fill/primary/interactive/default ↔ color.fill.primary.interactive.default)
  * and drops the category prefix inside Theme.
  */
 import fs from 'fs';
@@ -20,17 +20,18 @@ const root = path.resolve(import.meta.dirname, '../..');
 const tokens = JSON.parse(fs.readFileSync(path.join(root, 'packages/tokens/src/tokens.json'), 'utf8'));
 
 // Same naming rule as packages/tokens/src/build.ts (refToCssVar / flatten).
-const cssVarOf = (p: string[]) => '--helix-' + (p[0] === 'primitive' ? p : p.slice(1)).join('-');
+// A $root token (DTCG 2025.10) is its group's base value and takes the group's var.
+const cssVarOf = (p: string[]) => '--helix-' + (p[0] === 'primitive' ? p : p.slice(1)).filter(x => x !== '$root').join('-');
 const byCssVar = new Map<string, { path: string; value: unknown; composite?: boolean }>();
 (function flatten(node: Record<string, unknown>, at: string[]) {
   for (const [k, v] of Object.entries(node)) {
-    if (k.startsWith('$')) continue;
-    if (v && typeof v === 'object' && '$value' in (v as object)) byCssVar.set(cssVarOf([...at, k]), { path: [...at, k].join('.'), value: (v as Token).$value, composite: (v as Token).$type === 'typography' });
+    if (k.startsWith('$') && k !== '$root') continue;
+    if (v && typeof v === 'object' && '$value' in (v as object)) byCssVar.set(cssVarOf([...at, k]), { path: [...at, k].filter(x => x !== '$root').join('.'), value: (v as Token).$value, composite: (v as Token).$type === 'typography' });
     else if (v && typeof v === 'object') flatten(v as Record<string, unknown>, [...at, k]);
   }
 })(tokens, []);
 
-// A reference into a composite token ({semantic.textStyle.caption-semibold.fontSize}): the parent is the
+// A reference into a composite token ({semantic.textStyle.caption.semibold.fontSize}): the parent is the
 // token, the last segment a property of its $value object.
 function resolve(ref: string): { path: string; value: unknown; composite?: boolean } | undefined {
   const parts = ref.split('.');
@@ -52,7 +53,7 @@ function compositeProp(cssVar: string): { path: string; value: unknown } | undef
   return undefined;
 }
 
-/** --helix-button-padding-x-m → ['component.button.padding.x-m', 'semantic.spacing.component-l', 'primitive.spacing.100'] */
+/** --helix-button-padding-x-m → ['component.button.padding.x-m', 'semantic.spacing.component.l', 'primitive.spacing.100'] */
 export function tokenChain(cssVar: string): string[] {
   const chain: string[] = [];
   let cur = byCssVar.get(cssVar) ?? compositeProp(cssVar);
@@ -68,7 +69,10 @@ export function tokenChain(cssVar: string): string[] {
 export function figmaTarget(chain: string[], kind: 'variable' | 'textStyle'): string | null {
   if (kind === 'textStyle') {
     const t = chain.find(p => p.startsWith('semantic.textStyle.'));
-    return t ? t.split('.')[2]! : null; // caption-semibold
+    // The Text Style's Figma name is the token's path with slashes, so Figma files it in folders (owner 2026-12-25):
+    // semantic.textStyle.caption.semibold → textStyle/caption/semibold. A chain can land on one of its properties
+    // (….caption.semibold.fontSize): that segment isn't part of the name.
+    return t ? ['textStyle', ...t.split('.').slice(2).filter(p => !/^(fontFamily|fontSize|fontWeight|letterSpacing|lineHeight)$/.test(p))].join('/') : null;
   }
   return chain.find(p => !p.startsWith('component.')) ?? null;
 }

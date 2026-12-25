@@ -902,7 +902,7 @@
   }
   [data-helix-part="chip"]:disabled { cursor: not-allowed; }
 
-  /* One gray step per state on the neutral variant (fill.secondary-interactive-* ladder). */
+  /* One gray step per state on the neutral variant (fill.secondary.interactive.* ladder). */
   [data-helix-part="chip-shell"][data-variant="neutral"] {
     background:   var(--helix-color-fill-surface);
     color:        var(--helix-color-text-neutral);
