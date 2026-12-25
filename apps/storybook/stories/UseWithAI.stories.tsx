@@ -25,7 +25,7 @@ const textStyle: React.CSSProperties = { margin: 0, fontSize: 14, lineHeight: '2
 const preStyle: React.CSSProperties = {
   margin: 0,
   padding: 'var(--helix-spacing-m)',
-  paddingRight: 'var(--helix-spacing-3xl)',
+  paddingRight: 'var(--helix-spacing-xl)',
   borderRadius: 'var(--helix-radius-m)',
   background: 'var(--helix-color-fill-surface)',
   border: '1px solid var(--helix-color-border-neutral-light)',
