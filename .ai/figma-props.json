@@ -790,6 +790,90 @@
         }
       ]
     },
+    "FileInput": {
+      "nodeId": "944:428",
+      "type": "COMPONENT_SET",
+      "page": "FileInput",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "label.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "errorMessage.",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "errorMessage",
+          "type": "TEXT"
+        },
+        {
+          "name": "value",
+          "type": "TEXT"
+        },
+        {
+          "name": "invalid",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "value.",
+          "type": "VARIANT",
+          "values": [
+            "empty",
+            "filled"
+          ]
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        }
+      ]
+    },
     "IconButton": {
       "nodeId": "419:242",
       "type": "COMPONENT_SET",

@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 243 of 292 code props match Figma exactly.**
-**Story coverage: 220 of 260 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 257 of 293 code props match Figma exactly.**
+**Story coverage: 230 of 261 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -661,37 +661,44 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `fab-root-wrapper`, `fab-root`, `fab-icon`, `fab-actions`, `fab-action`
 
-### FileInput (`v0.1.0`, beta)
+### FileInput (`v0.1.0`, stable)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
-| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
-| `multiple` | `boolean` | `VARIANT` `multiple` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `accept` | `string \| undefined` | — no Figma property | read by screen readers only — no part draws it · `aria-text` | — |
-| `buttonLabel` | `string` | `TEXT` `buttonLabel` | its text · `text` | ✗ not in Figma |
-| `placeholder` | `string` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
-| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `multiple` | `boolean` | — no Figma property | exception, approved 2026-12-25 — only changes what the picker lets the user choose; "3 files" in the filled field is just its text | — |
+| `accept` | `string \| undefined` | — no Figma property | exception, approved 2026-12-25 — which file types the picker offers: behaviour, nothing to draw | — |
+| `buttonLabel` | `string` | — no Figma property | exception, approved 2026-12-25 — the button is a nested Button instance, as in Alert: the exposed Button's own children property holds its text (a TEXT on FileInput can't reach a nested instance's text) | — |
+| `placeholder` | `string` | `TEXT` `placeholder` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✓ |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `onChange` | `React.ChangeEventHandler<HTMLInputElement> \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
+| `value` (native) | `FileList (the files the user chose, native)` | `VARIANT` `value.` = `empty` / `filled` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
+| `value` (native) | `FileList (the files the user chose, native)` | `TEXT` `value` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
 
-**Stories → Figma:** ✗ 9 of 9 without an approved Figma representation
+**Property order:** ✓ same as code
 
-- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `WithDescription` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Multiple` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Invalid` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Required` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Disabled` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `FullWidth` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `Dragging` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
-- `KeyboardFocus` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+**Figma-only `state`:** `default` / `hover` / `focus`
+
+**Stories → Figma:** ✓ all 10 stories
+
+- `Default` → ✓ `default` — every Figma property at its default value
+- `WithDescription` → ✓ `description.=true`
+- `Multiple` → ✓ `description.=true`
+- `Invalid` → ✓ `invalid=true, errorMessage.=true`
+- `Required` → ✓ `required=true`
+- `Disabled` → ✓ `disabled=true, description.=true`
+- `FullWidth` → ✓ `fullWidth=true`
+- `Chosen` → ✓ `value.=filled`
+- `Dragging` → ✓ `state=focus` — dragging a file over the field shows the focus border
+- `KeyboardFocus` → ✓ `state=focus` — keyboard focus: the focus ring is drawn in Figma (owner 2026-10-21: focus states are drawn)
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `file-input-root`, `file-input-label`, `file-input-required`, `file-input-wrapper`, `file-input-button`, `file-input-value`, `file-input-field`, `file-input-description`, `file-input-error`
 
