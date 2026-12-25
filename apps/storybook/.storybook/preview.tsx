@@ -1,6 +1,7 @@
 import * as React from 'react';
-import type { Preview, Decorator } from '@storybook/react';
+import type { Preview, Decorator } from '@storybook/react-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import type { ArgTypesEnhancer, SBType, StrictArgTypes } from 'storybook/internal/types';
 
 // 1. Load Helix tokens (CSS custom properties)
 import '@helixds/tokens/helix.css';
@@ -21,7 +22,32 @@ const withReducedMotion: Decorator = (Story, context) => {
   return Story();
 };
 
+// The props table and Controls list props in the order of the story file's `args` (meta.args first): Figma's
+// order, variants first (apps/storybook/CLAUDE.md › Props in Figma's order). Storybook 8 kept that order;
+// Storybook 10's inferArgTypes puts every arg whose argType has no `type` (no docgen type: value, onChange,
+// placeholder…) first. So this puts the args' order back and gives those args the type inferArgTypes would
+// (string, number, boolean, function, array, object for the rest, undefined included), which keeps them in place. Props with no arg follow.
+const inferredType = (value: unknown): SBType => {
+  if (Array.isArray(value)) return { name: 'array', value: { name: 'other', value: 'unknown' } };
+  const kind = typeof value;
+  if (kind === 'string' || kind === 'number' || kind === 'boolean' || kind === 'function') return { name: kind };
+  return { name: 'object', value: {} };
+};
+const argsOrder: ArgTypesEnhancer = (context) => {
+  const { argTypes, initialArgs = {} } = context;
+  const ordered: StrictArgTypes = {};
+  for (const [key, value] of Object.entries(initialArgs)) {
+    const argType = argTypes[key] ?? { name: key };
+    ordered[key] = argType.type ? argType : { ...argType, type: inferredType(value) };
+  }
+  for (const key of Object.keys(argTypes)) if (!(key in ordered)) ordered[key] = argTypes[key]!;
+  return ordered;
+};
+// After the docgen enhancer (the first pass), before inferArgTypes and inferControls.
+argsOrder.secondPass = true;
+
 const preview: Preview = {
+  argTypesEnhancers: [argsOrder],
   // className is for developers (extra CSS classes on a component's root) — stories use it only to give a
   // field a fixed width. Kept out of the Controls panel so it isn't mistaken for a design property; the
   // value set in a story's args still applies.
@@ -71,7 +97,7 @@ const preview: Preview = {
     },
     // Background is driven by the theme switcher via CSS vars (--helix-color-fill-page).
     // Disabling the fixed backgrounds panel so it doesn't override the token-based body bg.
-    backgrounds: { disable: true },
+    backgrounds: { disabled: true },
     // Docs page settings
     docs: {
       toc: true, // Table of contents in Docs

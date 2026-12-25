@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useMemo, useState } from 'react';
 import { IconSearch, IconCalendar } from '@tabler/icons-react';
 import { Badge, Input, MultiSelect, Select } from '@helixds/react';

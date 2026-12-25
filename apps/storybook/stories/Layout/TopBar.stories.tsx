@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconSearch, IconBell, IconHelp } from '@tabler/icons-react';
 import { TopBar, TopBarDoc, Input, IconButton } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';

@@ -2,7 +2,7 @@
 // AGENTS.md and llms.txt), with every command ready to copy. Roadmap item D3 of the State of AI audit
 // (.state-of-ai/roadmaps/). Every link here must answer 200: they are checked by hand when this page changes.
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, IconButton, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@helixds/react';
 import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { StoryHeader } from './_shared/StoryHeader';

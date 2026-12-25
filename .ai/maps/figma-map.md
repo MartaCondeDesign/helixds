@@ -180,7 +180,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ · in the contract, not in Storybook's props table: `maxVisible`
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `max`
 
 **Only in Figma (approved):** `withOverflow` (BOOLEAN) — shows or hides the +N item — in code it appears on its own when avatars exceed max, so there is no prop to name it after (approved 2026-10-21); `src.` (VARIANT: false / true) — like Avatar's src.: false = every avatar shows initials, true = every avatar shows its photo (code: each entry's src) — change a photo per instance through the nested Avatar (approved 2026-10-21)
 
@@ -643,9 +643,9 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Property order:** ✓ same as code
 
-**Storybook order:** ✗ variant props after the rest: `expanded`, `disabled` — Storybook actions, expanded, disabled, icon, label, onClick, defaultExpanded, onExpandedChange (reorder the story file's meta.args: Figma variants first)
+**Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ in Storybook, not in the contract: `actions` · in the contract, not in Storybook's props table: `options`
+**Storybook props:** ✓ the same props as the contract
 
 **Only in Figma:** ✗ `actions` (VARIANT: 2 / 3 / 4 / 5 / 6 / 7) — no code prop of that name and type (ADR-004): rename it to the code prop, remove it, or record an approved exception in the contract's `figma.figmaOnly`
 
