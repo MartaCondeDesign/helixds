@@ -43,6 +43,7 @@
     "@helixds/react": "workspace:^",
     "@helixds/tokens": "workspace:^",
     "@modelcontextprotocol/sdk": "^1.32.0",
+    "axe-core": "^4.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9",
@@ -50,7 +51,16 @@
     "typescript-eslint": "^8.71.0",
     "zod": "^4.6.5"
   },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "playwright": "1.63.0",
     "tsup": "^8.0.0",
     "tsx": "^4.23.15"
   },
@@ -64,6 +74,8 @@
     "cursor",
     "design-system",
     "react",
-    "design-tokens"
+    "design-tokens",
+    "accessibility",
+    "axe"
   ]
 }
