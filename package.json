@@ -76,7 +76,7 @@
     "docs:manifest": "tsx scripts/generate-component-manifest.ts",
     "test:dependencies": "tsx --test scripts/component-dependencies.test.ts",
     "check:impact": "tsx scripts/check-impact.ts",
-    "test:figma-build": "tsx --test scripts/figma/build.test.ts scripts/figma/rehearse-all.test.ts scripts/figma/spec.test.ts",
+    "test:figma-build": "tsx --test scripts/figma/build.test.ts scripts/figma/rehearse-all.test.ts scripts/figma/spec.test.ts scripts/figma/estimate.test.ts",
     "test:brief": "tsx --test scripts/component-brief.test.ts",
     "test:impact": "tsx --test scripts/check-impact.test.ts",
     "docs:contract-imports": "tsx scripts/sync-contract-imports.ts",

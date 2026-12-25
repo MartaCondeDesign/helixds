@@ -525,6 +525,12 @@ async function main() {
     ...(p.notes.length ? ['', `ℹ colors with more than one token of the same value (picked by the variant's words — check them):`, ...[...new Set(p.notes)].slice(0, 20).map(x => '  ' + x), ...(p.notes.length > 20 ? [`  … ${p.notes.length - 20} more`] : [])] : []),
   ].join('\n');
   console.error(report);
+  // the time this build takes now, against the owner's 5-minute goal, with what to fix first when it doesn't fit
+  {
+    const { verdict } = await import('./estimate.ts');
+    const row = { status: p.problems.length || !p.build.variants.length ? 'gaps' : 'ready', calls: calls.length, gaps: p.problems, findings: [] as string[] };
+    console.error('\n' + verdict(row));
+  }
   if (args.includes('--json')) { console.log(JSON.stringify({ ...p, calls }, null, 2)); return; }
   if (!args.includes('--audit')) {
     // the same calls on a fake Figma first: what the audit would find, before touching the real file
