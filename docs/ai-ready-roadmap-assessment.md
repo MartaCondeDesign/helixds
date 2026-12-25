@@ -30,7 +30,7 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 |---|---|---|---|
 | Define | Goals | ✅ | [docs/goals.md](goals.md): propósito, cinco resultados con su métrica y tres prioridades. |
 | Define | Principles | 🟡 | Las reglas están en los ADR, pero no hay una lista corta de principios con sus compromisos. |
-| Define | Scope | 🟡 | Lo que no existe está repartido (gaps de archetypes, ADR-004, @helixds/wc privado). |
+| Define | Scope | ✅ | [docs/scope.md](scope.md): cubierto, fuera de alcance (con qué usar), aplazado, y `pnpm docs:scope` lo mantiene. |
 | Define | Architecture | ✅ | Paquetes, capas de tokens, jerarquía de componentes y grafo de dependencias. |
 | Define | Ownership | ✅ | Gobernanza en CLAUDE.md, CODEOWNERS y hooks que piden el ok de Marta. |
 | Create | Foundations | ✅ | ADR-002 y ADR-006 dan intención, reglas y límites; Pages las prueba en contexto real. |
@@ -49,7 +49,7 @@ Leyenda: ✅ listo · 🟡 parcial · ❌ falta.
 | Evolve | Deprecation | ❌ | Existe el estado `deprecated`, pero no hay proceso, sustituto ni plazo. |
 | Evolve | Prioritization | 🟡 | Hay señales (missing tokens, errores, impacto), pero no un roadmap que las ordene. |
 
-Resultado: 14 áreas listas, 5 parciales y 1 que falta (Goals, Release y Communication se cerraron el 22 de diciembre). Helix está fuerte donde la guía pone el peso de la IA
+Resultado: 15 áreas listas, 4 parciales y 1 que falta (Goals, Release y Communication se cerraron el 22 de diciembre; Scope, el 25, en #105). Helix está fuerte donde la guía pone el peso de la IA
 (Create, Governance, Metrics) y flojo en lo que conecta Define con Evolve: objetivos medibles, alcance
 explícito, retirada de piezas y priorización.
 
@@ -76,14 +76,12 @@ aplazado (Scope); capas, dependencias y fuentes (Architecture); dueños, derecho
 - **Propuesta**: una lista de cinco a siete principios sacados de los ADR, cada uno con "a cambio de" y
   "excepción", enlazando a su ADR. No añade reglas nuevas.
 
-### Scope 🟡
+### Scope ✅
 
-- **Qué hay**: `gaps` en cada archetype (componentes que los contratos citan y Helix no tiene), ADR-004
-  ("Layout y Pages no se construyen en Figma, por ahora"), `@helixds/wc` privado, la Missing Tokens page.
-- **Carencia**: la cobertura, las exclusiones y lo aplazado no están juntos. Un agente que no encuentra un
-  componente no sabe si es "no existe todavía", "no entra en Helix" o "se compone con otros".
-- **Propuesta**: un `scope` generado desde `contracts/manifest.json` y los `gaps` (como hace
-  `docs:missing-tokens`), con tres listas: cubierto, fuera de alcance (con qué usar en su lugar) y aplazado.
+Cerrado el 25 de diciembre en #105: [docs/scope.md](scope.md) junta lo cubierto (generado desde
+`contracts/manifest.json`), lo que queda fuera de alcance con qué usar en su lugar, lo aplazado y por qué, y
+los gaps que citan los contratos, clasificados por Marta. `pnpm docs:scope` lo mantiene al día en pre-commit
+y CI.
 
 ### Architecture ✅
 
@@ -242,7 +240,7 @@ Más de veinte verificadores en pre-commit, `drift` del manifest, `docs:*` regen
 
 1. **Deprecation** (la única área que falta): proceso, campo en el contrato y regla de lint.
 2. ~~Notas de migración para cambios que rompen~~: hecho el 22 de diciembre (Communication).
-3. **Scope** generado desde el manifest: es barato y evita que un agente invente componentes.
+3. ~~Scope generado desde el manifest~~: hecho el 25 de diciembre (#105).
 4. **Principles**: unas pocas líneas que escribe Marta y que, con los Goals ya escritos, ordenan la priorización.
 5. **Code Connect**, cuando Marta quiera tocar Figma.
 

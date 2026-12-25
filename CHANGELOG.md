@@ -24,7 +24,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ntfrld (latest commit)
+- 2026-12-25 — Assessment: Scope done (#105) (latest commit)
+- 2026-12-25 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ntfrld ([`0c48b88`](https://github.com/MartaCondeDesign/helixds/commit/0c48b88))
 - 2026-12-25 — Alcance de Helix: docs/scope.md y pnpm docs:scope (#105) ([`ae58b67`](https://github.com/MartaCondeDesign/helixds/commit/ae58b67))
   - Scope: what Helix covers, leaves out and defers, in one place (docs/scope.md)
   - Scope: gaps classified by the owner (25 Dec)
