@@ -13,6 +13,9 @@
 A design system built for teams building AI-powered products. Components have explicit contracts,
 predictable token structure, and machine-readable documentation.
 
+What Helix is aiming for, and in what order (in Spanish): [docs/goals.md](docs/goals.md). When nothing else decides a
+choice, prefer the option that serves those goals.
+
 ## Available packages
 
 | Package               | Purpose                              | Install                         |
