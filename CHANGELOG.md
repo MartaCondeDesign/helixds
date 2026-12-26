@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Figma audit: a border may turn with orientation (Tabs list line), Tabs audit passes (latest commit)
+- 2026-12-26 — Figma: la línea de Tabs puede cambiar de lado con orientation (#119) ([#119](https://github.com/MartaCondeDesign/helixds/pull/119))
+  - Figma audit: a border may turn with orientation (Tabs list line), Tabs audit passes
 - 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([`c8e11b5`](https://github.com/MartaCondeDesign/helixds/commit/c8e11b5))
   - Figma: Tabs, NavItem, Table cell and List text at 14 px
   - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
