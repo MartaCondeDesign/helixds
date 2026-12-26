@@ -312,7 +312,8 @@ const built = await (async () => {
     const page0 = varFor('semantic.color.fill-page', THEME), focus = varFor('semantic.color.border-focus', THEME);
     if (!page0 || !focus) { todo.push(`${vname}: fill/page or border/focus missing — no focus ring`); return; }
     const shadow = (v, spread) => figma.variables.setBoundVariableForEffect({ type: 'DROP_SHADOW', color: { ...rgbOf(v, comp), a: 1 }, offset: { x: 0, y: 0 }, radius: 0, spread, visible: true, blendMode: 'NORMAL', showShadowBehindNode: false }, 'color', v);
-    node.effects = [shadow(page0, 2), shadow(focus, 4)];
+    // its own shadow (an Effect Style) stays under the ring: Figma holds a style or a list, so the list takes both
+    node.effects = [...(node.effects ?? []).filter(e => e.type !== 'DROP_SHADOW' || (e.spread || 0) <= 0 || e.radius > 0), shadow(page0, 2), shadow(focus, 4)];
     // a transparent control (ghost) needs a fill to cast the spread: fill/page reads the same (audit parity accepts it)
     if (!node.fills?.length) node.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgbOf(page0, comp) }, 'color', page0)];
     node.clipsContent = true; // Figma only draws a shadow's spread on a clipping frame
@@ -337,8 +338,8 @@ const built = await (async () => {
     if (rs.v === 'FIXED' && v.tree.bind?.height) { comp.resize(comp.width, v.tree.bind.height.value); comp.layoutSizingVertical = 'FIXED'; bindNum(comp, 'height', v.tree.bind.height, v.name); }
     else comp.layoutSizingVertical = 'HUG';
     anchor();
-    if (v.ring) applyRing(comp, v.name);
     await applyShadows();
+    if (v.ring) applyRing(comp, v.name); // after the shadow: a raised control (FAB) keeps its shadow under the ring
     if (v.glow) await applyGlow(comp, v.name, v.glow);
     for (const r of stateLayers.splice(0)) { r.resize(Math.max(1, r.parent.width), Math.max(1, r.parent.height)); r.x = 0; r.y = 0; }
     if (part) comp.setSharedPluginData('helix', 'build', BUILD.name);

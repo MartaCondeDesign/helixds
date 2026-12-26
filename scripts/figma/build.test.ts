@@ -58,7 +58,7 @@ for (const name of built) {
       const layer = v.glow?.layer ?? p.build.ring;
       const node = layer === p.build.rootLayer ? comp : comp.findAll(() => true).find((n: { name: string }) => n.name === layer);
       if (v.glow) assert.deepEqual(node?.effects.map((e: any) => e.spread), [v.glow.spread], `${v.name}: focus glow`);
-      else assert.equal(node?.effects.length, 2, `${v.name}: focus ring`);
+      else assert.equal(node?.effects.filter((e: any) => !e.radius && e.spread > 0).length, 2, `${v.name}: focus ring`); // beside its own shadow, if it has one
     }
     // an absolute layer stays inside its parent at every width (the fullWidth chevron); a floating surface (it casts a
     // shadow: an open Popover beside its trigger) hangs outside on purpose, as in the audit

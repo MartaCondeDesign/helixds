@@ -226,13 +226,13 @@
               "kind": "icon",
               "id": "2",
               "size": {
-                "w": 28.28,
-                "h": 28.28
+                "w": 20,
+                "h": 20
               },
               "children": [],
               "icon": {
                 "name": "IconPlus",
-                "size": 28
+                "size": 20
               },
               "sizing": {
                 "h": "HUG",

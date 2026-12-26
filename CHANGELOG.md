@@ -20,10 +20,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### ⚠️ Breaking changes
 
-- 2026-12-26 — DatePicker and DateRangePicker ready in the Figma builder; closeInset tokens removed (latest commit)
+- 2026-12-26 — DatePicker and DateRangePicker ready in the Figma builder; closeInset tokens removed ([`260186b`](https://github.com/MartaCondeDesign/helixds/commit/260186b))
 
 ### Changed & fixed
 
+- 2026-12-26 — FAB ready in the Figma builder: its own actions, as code draws them (latest commit)
 - 2026-12-25 — Update CHANGELOG.md for #117 ([`fc27163`](https://github.com/MartaCondeDesign/helixds/commit/fc27163))
 - 2026-12-25 — Regenerate figma-map ([`9c2f0a2`](https://github.com/MartaCondeDesign/helixds/commit/9c2f0a2))
 - 2026-12-25 — Figma builder: owner's token choices, specs for every core component, 35 of 39 ready ([`e27e5a1`](https://github.com/MartaCondeDesign/helixds/commit/e27e5a1))

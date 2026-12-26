@@ -96,7 +96,8 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const r = svg.getBoundingClientRect();
       return paths ? `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(r.width)}" height="${Math.round(r.height)}" viewBox="${svg.getAttribute('viewBox') ?? '0 0 24 24'}" fill="none" stroke="#000" stroke-linecap="${svg.getAttribute('stroke-linecap') ?? 'round'}" stroke-linejoin="${svg.getAttribute('stroke-linejoin') ?? 'round'}">${paths}</svg>` : undefined;
     };
-    const iconOf = (svg: Element) => { const r = svg.getBoundingClientRect(); return { name: iconName(svg), size: Math.round(r.width), svg: drawingOf(svg) }; };
+    // its own size, not its box on screen: a turned icon (the FAB's plus at 45° when open) has a wider box than it is
+    const iconOf = (svg: Element) => { const w = parseFloat(getComputedStyle(svg).width); return { name: iconName(svg), size: Math.round(w > 0 ? w : svg.getBoundingClientRect().width), svg: drawingOf(svg) }; };
     const ALIGN: Record<string, string> = { center: 'CENTER', 'flex-end': 'MAX', end: 'MAX', right: 'MAX', 'space-between': 'SPACE_BETWEEN', baseline: 'BASELINE' };
     const modeOf = (el: Element, cs: CSSStyleDeclaration) => {
       if (/flex/.test(cs.display)) return cs.flexDirection.startsWith('column') ? 'VERTICAL' : 'HORIZONTAL';
@@ -129,7 +130,10 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const cs = getComputedStyle(el), r = el.getBoundingClientRect(), pr = parent?.getBoundingClientRect();
       // checked on every layer, table cells included (Calendar's dot under today)
       for (const pe of ['::before', '::after']) { const ps = getComputedStyle(el, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${layer}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
-      const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 }, children: [],
+      // a turned layer (transform: rotate) is drawn at its own size, not its wider box on screen
+      const turned = cs.transform !== 'none' && /^matrix\((?!1, 0, 0, 1,)/.test(cs.transform) && parseFloat(cs.width) > 0;
+      const size = turned ? { w: parseFloat(cs.width), h: parseFloat(cs.height) } : { w: r.width, h: r.height };
+      const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(size.w * 100) / 100, h: Math.round(size.h * 100) / 100 }, children: [],
         grow: parseFloat(cs.flexGrow) || 0, selfAlign: cs.alignSelf, css: { display: cs.display, width: cs.width, textAlign: cs.textAlign } };
       if (el.tagName === 'IMG') out.image = true; // a photo: drawn as an image fill, not an empty frame
       // its gaps to all four sides: Figma anchors it to the nearer side (a chevron at the end stays at the end when the field is wider)

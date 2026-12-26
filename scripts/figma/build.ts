@@ -132,7 +132,8 @@ export function plan(name: string) {
   const counted = (a: { name: string; values: string[] }) => a.values.length > 1 && a.values.every(x => /^\d+$/.test(x)) && !!contract.figma?.childProps?.[a.name.replace(/\.$/, '')]?.[0]?.component;
   const listAxis = axes.find(a => (map[a.name] as any)?.rule === 'list-count' || counted(a));
   const item: string | undefined = listAxis && contract.figma?.childProps?.[listAxis.name]?.[0]?.component;
-  if (listAxis && !item) problems.push(`${listAxis.name}: a list-count axis with no item component — name it in the contract's figma.childProps.${listAxis.name}`);
+  // with no item component (FAB's actions are its own buttons, not another Helix component) each row is drawn as code's
+  // own row: a copy of a measured one, the rows past them one step further (owner 2026-12-26)
 
   // ── the variants code measured, named the Figma way ──
   const parse = (k: string) => Object.fromEntries(k.split(', ').filter(Boolean).map(s => s.split('=') as [string, string]));
@@ -174,11 +175,12 @@ export function plan(name: string) {
   const base = (l: string) => l.replace(/ \d+$/, '');
   const camelPart = (p: string) => p.replace(/\.$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const itemRows = new Set<string>(); // the row layers drawn as item instances: their parts are the item's own (its audit)
-  function listRows(tree: Node, n: number, child: string, vname: string) {
+  function listRows(tree: Node, n: number, child: string | undefined, vname: string) {
     const holder = layers(tree as BpNode).find(f => f.kind === 'frame' && f.children.some((c, i) => f.children.findIndex(d => base(d.layer) === base(c.layer)) !== i)) as Node | undefined;
-    if (!holder) { problems.push(`${vname}: no repeated rows in the blueprint to draw as ${child} instances — render at least two in the spec's story`); return; }
+    if (!holder) { problems.push(`${vname}: no repeated rows in the blueprint to draw${child ? ` as ${child} instances` : ''} — render at least two in the spec's story`); return; }
     const kids = holder.children as Node[];
     const b = base(kids.find((c, i) => kids.findIndex(d => base(d.layer) === base(c.layer)) !== i)!.layer);
+    if (!child) return plainRows(holder, kids, b, n);
     // a row is a repeated sibling; one that holds something else where the others hold the item (AvatarGroup's "+2"
     // after its avatars) isn't a row: it stays after them
     const holds = (r: Node) => layers(r as BpNode).find(x => x.kind === 'instance' && x.of?.component === child) as Node | undefined;
@@ -224,6 +226,21 @@ export function plan(name: string) {
     holder.children = [...kids.slice(0, at).filter(c => base(c.layer) !== b), ...drawn, ...tail.map((t, i) => ({ ...t, layer: `${b} (end)${i ? ` ${i + 1}` : ''}` })), ...kids.slice(at).filter(c => base(c.layer) !== b)] as BpNode[];
   }
 
+  // the rows as code draws them, no instance: row i is code's row i; a row past the measured ones copies the last, its
+  // layers renamed, and an absolute row (FAB's actions stacked above the trigger) sits one more step away
+  function plainRows(holder: Node, kids: Node[], b: string, n: number) {
+    const rows = kids.filter(c => base(c.layer) === b), at = kids.indexOf(rows[0]!);
+    const step = (k: 'x' | 'y' | 'right' | 'bottom') => { const [p, q] = rows.slice(-2).map(r => r.absolute?.[k]); return p != null && q != null ? q - p : 0; };
+    const rename = (x: Node, i: number): Node => ({ ...x, layer: i ? `${base(x.layer)} ${i + 1}` : base(x.layer), children: (x.children as Node[]).map(c => rename(c, i)) } as Node);
+    const drawn = Array.from({ length: n }, (_, i) => {
+      const from = rows[Math.min(i, rows.length - 1)]!, past = i - (rows.length - 1);
+      const row = rename(structuredClone(from), i);
+      if (past > 0 && row.absolute) for (const k of ['x', 'y', 'right', 'bottom'] as const) if (row.absolute[k] != null) row.absolute[k] = row.absolute[k]! + step(k) * past;
+      return row;
+    });
+    holder.children = [...kids.slice(0, at).filter(c => base(c.layer) !== b), ...drawn, ...kids.slice(at).filter(c => base(c.layer) !== b)] as BpNode[];
+  }
+
   const variants: { name: string; props: Record<string, string>; ring: boolean; glow?: { layer: string; spread: number }; tree: Node }[] = [];
   const seen = new Set<string>();
   for (const [key, colors] of Object.entries(bp.colors)) {
@@ -233,7 +250,7 @@ export function plan(name: string) {
     const props = Object.fromEntries(axes.filter(a => a.name in all).map(a => [a.name, all[a.name]!]));
     const missing = axes.filter(a => !(a.name in all) && a !== listAxis).map(a => a.name);
     if (missing.length) { problems.push(`${key}: the blueprint has no ${missing.join(', ')} — add the axis to the spec in scripts/figma/expected-styles.ts`); continue; }
-    for (let count of listAxis && item ? listAxis.values : [null]) {
+    for (let count of listAxis ? listAxis.values : [null]) {
     if (count) props[listAxis!.name] = count;
     const vname = axes.map(a => `${a.name}=${props[a.name]}`).join(', ');
     if (seen.has(vname)) continue; seen.add(vname);
@@ -282,7 +299,7 @@ export function plan(name: string) {
       }
       for (const c of n.children as Node[]) annotate(c, n);
     })(tree, null);
-    if (count) listRows(tree, Number(count), item!, vname);
+    if (count) listRows(tree, Number(count), item, vname);
     if (delegated.length && (props.state === 'open' || !(bp.states ?? []).includes('open'))) {
       const at = tree.children.findIndex(c => layers(c).some(n => n.layer === bp.ring || n.layer === `${prefix}-wrapper` || n.layer === `${prefix}-trigger`));
       for (const child of delegated) {
