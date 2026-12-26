@@ -20,11 +20,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([#120](https://github.com/MartaCondeDesign/helixds/pull/120))
+  - Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem
 - 2026-12-26 — Figma: la línea de Tabs puede cambiar de lado con orientation (#119) ([`416f018`](https://github.com/MartaCondeDesign/helixds/commit/416f018))
   - Figma audit: a border may turn with orientation (Tabs list line), Tabs audit passes
-- 2026-12-26 — Update CHANGELOG.md for #120 ([`7839f31`](https://github.com/MartaCondeDesign/helixds/commit/7839f31))
-- 2026-12-26 — Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem ([`5b9745b`](https://github.com/MartaCondeDesign/helixds/commit/5b9745b))
 - 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([`c8e11b5`](https://github.com/MartaCondeDesign/helixds/commit/c8e11b5))
   - Figma: Tabs, NavItem, Table cell and List text at 14 px
   - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
