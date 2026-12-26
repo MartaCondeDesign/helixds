@@ -186,22 +186,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -209,22 +209,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -232,22 +232,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -264,22 +264,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -287,22 +287,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -310,22 +310,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -342,22 +342,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -365,22 +365,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -388,22 +388,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -420,22 +420,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -443,22 +443,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -466,22 +466,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -498,22 +498,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -521,22 +521,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -544,22 +544,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -576,22 +576,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -599,22 +599,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.radio.text.legendFontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.radio.text.legendFontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.legendFontFamily",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "textStyle": "textStyle/body/m/medium"
       },
@@ -622,22 +622,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.radio.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.radio.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.radio.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.radio.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }

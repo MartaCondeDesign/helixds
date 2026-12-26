@@ -15,7 +15,7 @@ test('a component with a blueprint is rehearsed on the fake Figma', async () => 
 });
 
 test('a component with no spec says what to add first', async () => {
-  const r = await rehearseOne('Tabs');
+  const r = await rehearseOne('Unspecced'); // every core component has a spec now: a name with none
   assert.equal(r.status, 'no-spec');
   assert.match(r.note ?? '', /expected-styles\.ts/);
 });

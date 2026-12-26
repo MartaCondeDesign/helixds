@@ -51,6 +51,12 @@ const built = await (async () => {
   const usedStyles = new Set();
   (function walk(n) { if (n.textStyle) usedStyles.add(n.textStyle); (n.children ?? []).forEach(walk); })({ children: BUILD.variants.map(v => v.tree) });
   await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  // texts with no Text Style (code's own typography): the font for each weight they use
+  const STYLE = { 100: 'Thin', 200: 'Extra Light', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semi Bold', 700: 'Bold', 800: 'Extra Bold', 900: 'Black' };
+  const fontOf = f => ({ family: f.family || 'Inter', style: STYLE[f.weight] ?? 'Regular' });
+  const rawFonts = new Map();
+  (function walk(n) { if (n.font) rawFonts.set(JSON.stringify(fontOf(n.font)), fontOf(n.font)); (n.children ?? []).forEach(walk); })({ children: BUILD.variants.map(v => v.tree) });
+  for (const f of rawFonts.values()) await figma.loadFontAsync(f);
   for (const k of usedStyles) { const s = styleFor(k); if (s) await figma.loadFontAsync(s.fontName); else todo.push(`Text Style for ${k} is missing in Figma (tokens-to-figma Phase 6)`); }
 
   const THEME = ['Theme'];
@@ -61,7 +67,8 @@ const built = await (async () => {
     return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgbOf(v, node) }, 'color', v);
   };
   const bindNum = (node, prop, b, where) => {
-    if (prop === 'width' || prop === 'height') { if (!b.figma) return; }
+    // a size can be a number by hand (ADR-002 › min/max): bound only when code names a token
+    if (['width', 'height', 'minWidth', 'minHeight'].includes(prop)) { if (!b.figma) return; }
     const v = varFor(b.figma);
     if (v) node.setBoundVariable(prop === 'cornerRadius' ? 'topLeftRadius' : prop, v);
     else todo.push(`${where} ${prop}: ${b.figma ? `no Figma variable for ${b.figma}` : `${b.value}px comes from no token`}`);
@@ -74,7 +81,8 @@ const built = await (async () => {
   let page = figma.root.children.find(p => p.name.trim() === BUILD.name);
   if (page) {
     await page.loadAsync();
-    if (page.findAllWithCriteria({ types: ['COMPONENT_SET'] }).some(s => s.name === BUILD.name))
+    // a set, or one component with no variants (Modal) standing on its own
+    if (page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).some(s => s.name === BUILD.name && (s.type === 'COMPONENT_SET' || s.parent?.type !== 'COMPONENT_SET')))
       return { error: `${BUILD.name} already has a component set on its page. The builder only builds new sets: a rebuild deletes the instances other components hold. Rebuild on purpose (delete the old set first, with the owner) or change the set in place.` };
   } else {
     page = figma.createPage(); page.name = BUILD.name;
@@ -145,7 +153,11 @@ const built = await (async () => {
     if (n.kind === 'text') {
       const t = figma.createText(); t.name = n.layer;
       const s = n.textStyle && styleFor(n.textStyle);
-      if (s) t.textStyleId = s.id; else if (n.textStyle !== undefined) todo.push(`${where}: no Text Style`);
+      if (s) t.textStyleId = s.id;
+      else if (n.font) { // no Text Style in code: its own typography, as code draws it
+        t.fontName = fontOf(n.font); t.fontSize = n.font.size; t.lineHeight = { unit: 'PIXELS', value: n.font.lineHeight };
+        todo.push(`${where}: no Text Style in code (drawn at ${n.font.size}/${n.font.lineHeight} ${n.font.weight})`);
+      } else if (n.textStyle !== undefined) todo.push(`${where}: no Text Style`);
       t.characters = n.text || ' ';
       t.textAlignHorizontal = n.textAlign ?? 'LEFT';
       const f = p.text && paintOf(p.text, comp, where); t.fills = f ? [f] : t.fills;
@@ -197,11 +209,14 @@ const built = await (async () => {
     if (n.layout?.wrap && f.layoutMode === 'HORIZONTAL') f.layoutWrap = 'WRAP';
     f.fills = [];
     const fill = p.fill && paintOf(p.fill, comp, where); if (fill) f.fills = [fill];
+    // a photo (<img>): an image fill, a 1×1 grey placeholder the designer replaces (code's photo isn't reachable from Figma)
+    if (n.image) { f.fills = [...f.fills, { type: 'IMAGE', scaleMode: 'FILL', imageHash: placeholder().hash }]; todo.push(`${where}: a photo in code: drop one in the image fill`); }
     if (p.stroke) {
       const s = paintOf(p.stroke, comp, where);
       if (s) { f.strokes = [p.strokeHidden ? { ...s, visible: false } : s]; f.strokeAlign = 'INSIDE'; f.strokesIncludedInLayout = true; }
     }
     if (p.opacity != null) f.opacity = p.opacity;
+    if (n.shadow) shadowed.push([f, n.shadow, where]);
     for (const [prop, b] of Object.entries(n.bind ?? {})) {
       if (prop === 'width' || prop === 'height') continue; // after sizing (a bound size is FIXED)
       if (prop === 'strokeWeight') { f.strokeWeight = b.value; if (b.figma) bindNum(f, prop, b, where); continue; }
@@ -213,9 +228,15 @@ const built = await (async () => {
     for (const c of n.children ?? []) {
       const k = makeNode(c, vname, false, comp);
       f.appendChild(k);
-      if (c.absolute) { k.layoutPositioning = 'ABSOLUTE'; k.x = c.absolute.x; k.y = c.absolute.y; anchored.push([k, c.absolute]); }
+      if (c.kind === 'text') k.textAutoResize = c.sizing.h === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
+      if (c.absolute) {
+        k.layoutPositioning = 'ABSOLUTE'; k.x = c.absolute.x; k.y = c.absolute.y; anchored.push([k, c.absolute]);
+        // placed outside its parent in code too (a tooltip's bubble beside its trigger): marked, so the audit leaves it
+        const a0 = c.absolute; if ([a0.x, a0.y, a0.right, a0.bottom].some(d => d != null && d < -0.5)) k.setSharedPluginData('helix', 'outside', 'code');
+        // a floating frame hugs its content as code does (a close button's box), so it is anchored at its own size
+        if (c.kind === 'frame' && c.layout) { if (c.sizing.h === 'HUG') k.layoutSizingHorizontal = 'HUG'; if (c.sizing.v === 'HUG') k.layoutSizingVertical = 'HUG'; }
+      }
       else {
-        if (c.kind === 'text') k.textAutoResize = c.sizing.h === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
         // an icon is a fixed-size instance: no HUG (its master has no auto layout) and no FILL; another component's instance
         // keeps its own size unless code stretches it
         if (c.kind === 'instance') { if (c.sizing.h === 'FILL') k.layoutSizingHorizontal = 'FILL'; continue; }
@@ -252,9 +273,24 @@ const built = await (async () => {
     for (const [k, a] of anchored.splice(0)) {
       const end = a.right != null && a.right < a.x, bottom = a.bottom != null && a.bottom < a.y;
       const centerV = a.bottom != null && Math.abs(a.bottom - a.y) <= 1;
+      // inset 0 on both sides (NavItem's indicator, an overlay's scrim): as wide / tall as its parent, stretched with it
+      const fillH = a.right != null && Math.abs(a.x) <= 0.5 && Math.abs(a.right) <= 0.5, fillV = a.bottom != null && Math.abs(a.y) <= 0.5 && Math.abs(a.bottom) <= 0.5;
+      if (fillH || fillV) { k.resize(fillH ? k.parent.width : k.width, fillV ? k.parent.height : k.height); k.x = fillH ? 0 : k.x; k.y = fillV ? 0 : k.y; }
+      if (fillH || fillV) { k.constraints = { horizontal: fillH ? 'STRETCH' : 'MIN', vertical: fillV ? 'STRETCH' : 'MIN' }; continue; }
       if (end) k.x = k.parent.width - a.right - k.width;
       if (bottom && !centerV) k.y = k.parent.height - a.bottom - k.height;
       k.constraints = { horizontal: end ? 'MAX' : 'MIN', vertical: centerV ? 'CENTER' : bottom ? 'MAX' : 'MIN' };
+    }
+  };
+  // one grey pixel (PNG), the image every photo layer starts with
+  let ph; const placeholder = () => ph ??= figma.createImage(figma.base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO4c+fOfwAIIgNS6K4fvQAAAABJRU5ErkJggg=='));
+  // elevation: a layer that casts code's shadow gets the Effect Style of that scale (shadow / l, tokens-to-figma Phase 8)
+  const shadowed = [];
+  const effectStyles = await figma.getLocalEffectStylesAsync();
+  const applyShadows = async () => {
+    for (const [f, name, where] of shadowed.splice(0)) {
+      const st = effectStyles.find(s => s.name.replace(/\s/g, '') === name.replace(/\s/g, ''));
+      if (st) await f.setEffectStyleIdAsync(st.id); else todo.push(`${where}: no Effect Style ${name} (tokens-to-figma Phase 8)`);
     }
   };
   // a field's focus glow (code: box-shadow 0 0 0 Npx): the Effect Style whose one shadow has that spread (shadow / focus)
@@ -276,7 +312,8 @@ const built = await (async () => {
     const page0 = varFor('semantic.color.fill-page', THEME), focus = varFor('semantic.color.border-focus', THEME);
     if (!page0 || !focus) { todo.push(`${vname}: fill/page or border/focus missing — no focus ring`); return; }
     const shadow = (v, spread) => figma.variables.setBoundVariableForEffect({ type: 'DROP_SHADOW', color: { ...rgbOf(v, comp), a: 1 }, offset: { x: 0, y: 0 }, radius: 0, spread, visible: true, blendMode: 'NORMAL', showShadowBehindNode: false }, 'color', v);
-    node.effects = [shadow(page0, 2), shadow(focus, 4)];
+    // its own shadow (an Effect Style) stays under the ring: Figma holds a style or a list, so the list takes both
+    node.effects = [...(node.effects ?? []).filter(e => e.type !== 'DROP_SHADOW' || (e.spread || 0) <= 0 || e.radius > 0), shadow(page0, 2), shadow(focus, 4)];
     // a transparent control (ghost) needs a fill to cast the spread: fill/page reads the same (audit parity accepts it)
     if (!node.fills?.length) node.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgbOf(page0, comp) }, 'color', page0)];
     node.clipsContent = true; // Figma only draws a shadow's spread on a clipping frame
@@ -301,7 +338,8 @@ const built = await (async () => {
     if (rs.v === 'FIXED' && v.tree.bind?.height) { comp.resize(comp.width, v.tree.bind.height.value); comp.layoutSizingVertical = 'FIXED'; bindNum(comp, 'height', v.tree.bind.height, v.name); }
     else comp.layoutSizingVertical = 'HUG';
     anchor();
-    if (v.ring) applyRing(comp, v.name);
+    await applyShadows();
+    if (v.ring) applyRing(comp, v.name); // after the shadow: a raised control (FAB) keeps its shadow under the ring
     if (v.glow) await applyGlow(comp, v.name, v.glow);
     for (const r of stateLayers.splice(0)) { r.resize(Math.max(1, r.parent.width), Math.max(1, r.parent.height)); r.x = 0; r.y = 0; }
     if (part) comp.setSharedPluginData('helix', 'build', BUILD.name);
@@ -312,8 +350,11 @@ const built = await (async () => {
   if (part && comps.length !== part.total) return { error: `${comps.length} of ${part.total} variants are on the page: run the parts that are missing (1 to ${part.n - 1}) first, then this one again.` };
   if (part) { comps.sort((a, b) => (b.name === part.first) - (a.name === part.first)); for (const c of comps) c.setSharedPluginData('helix', 'build', ''); }
   // ── ONE combineAsVariants (calling it twice corrupts the set, with no repair API) ──
-  const set = figma.combineAsVariants(comps, doc);
+  // a component with no VARIANT axis (Modal) is one COMPONENT, not a set of one: its properties live on it
+  const single = comps.length === 1 && comps[0].name === '';
+  const set = single ? comps[0] : figma.combineAsVariants(comps, doc);
   set.name = BUILD.name;
+  const members = single ? [set] : set.children;
   set.description = BUILD.setDescription ?? '';
 
   // ── BOOLEAN / TEXT / INSTANCE_SWAP, in order, each wired in every variant ──
@@ -324,9 +365,9 @@ const built = await (async () => {
     let def = prop.default;
     // prop.when: wired only in the variants that match (Combobox's field text: placeholder when empty, value when selected)
     const inScope = c => !prop.when || Object.entries(prop.when).every(([k, v]) => c.variantProperties?.[k] === v);
-    if (prop.type === 'TEXT') def = prop.default ?? (set.children.filter(inScope).map(v => findLayer(v, prop.layer)).find(n => n?.type === 'TEXT')?.characters ?? prop.name); // the first variant that has the layer (errorMessage lives in invalid ones only)
+    if (prop.type === 'TEXT') def = prop.default ?? (members.filter(inScope).map(v => findLayer(v, prop.layer)).find(n => n?.type === 'TEXT')?.characters ?? prop.name); // the first variant that has the layer (errorMessage lives in invalid ones only)
     if (prop.type === 'INSTANCE_SWAP') {
-      const first = set.children.map(c => findLayer(c, prop.layer)).find(n => n?.type === 'INSTANCE');
+      const first = members.map(c => findLayer(c, prop.layer)).find(n => n?.type === 'INSTANCE');
       const main = first && await first.getMainComponentAsync();
       if (!main) { todo.push(`INSTANCE_SWAP ${prop.name}: no icon instance named ${prop.layer} in any variant`); continue; }
       def = main.id;
@@ -335,7 +376,7 @@ const built = await (async () => {
     if (prop.type === 'INSTANCE_SWAP' && iconComps.length) set.editComponentProperty(key, { preferredValues: iconComps.map(c => ({ type: 'COMPONENT', key: c.key })) });
     const field = prop.type === 'TEXT' ? 'characters' : prop.type === 'BOOLEAN' ? 'visible' : 'mainComponent';
     let wired = 0;
-    for (const c of set.children) {
+    for (const c of members) {
       if (!inScope(c)) continue;
       const layer = findLayer(c, prop.layer);
       if (!layer || (prop.type === 'TEXT' && layer.type !== 'TEXT') || (prop.type === 'INSTANCE_SWAP' && layer.type !== 'INSTANCE')) continue;
@@ -345,6 +386,6 @@ const built = await (async () => {
     props.push({ name: prop.name, type: prop.type, layer: prop.layer, wired });
   }
   for (const [layer, r] of refs) layer.componentPropertyReferences = r;
-  return { setId: set.id, pageId: page.id, docId: doc.id, variants: set.children.length, props, todo: [...new Set(todo)] };
+  return { setId: set.id, pageId: page.id, docId: doc.id, variants: members.length, props, todo: [...new Set(todo)] };
 })();
 if (built.error || built.stop) return built;

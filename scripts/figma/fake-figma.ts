@@ -17,7 +17,7 @@ type Any = any;
 let nextId = 1;
 const fontKey = (f: { family: string; style: string }) => `${f.family}/${f.style}`;
 
-export function fakeFigma(opts: { variables: { name: string; collection: string; value: Any; dark?: Any }[]; textStyles: (string | { name: string; [k: string]: Any })[]; icons: string[]; pages?: string[]; components?: { name: string; axes: Record<string, string[]>; props: { name: string; type: string }[] }[] }) {
+export function fakeFigma(opts: { variables: { name: string; collection: string; value: Any; dark?: Any }[]; textStyles: (string | { name: string; [k: string]: Any })[]; icons: string[]; pages?: string[]; components?: { name: string; axes: Record<string, string[]>; props: { name: string; type: string }[]; size?: { w: number; h: number } }[] }) {
   const loaded = new Set<string>();
   const combined = new WeakSet<object>();
   const collections = [...new Set(opts.variables.map(v => v.collection))].map(name => ({ id: `C:${name}`, name, modes: name === 'Theme' ? [{ name: 'light', modeId: 'light' }, { name: 'dark', modeId: 'dark' }] : [{ name: 'value', modeId: 'value' }] }));
@@ -25,10 +25,48 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
   const styles: Any[] = opts.textStyles.map(x => (typeof x === 'string' ? { name: x } : x) as Any).map((x, i) => ({ ...x, id: `S:${i}`, fontName: { family: 'Inter', style: String(x.style ?? x.name.split(/\s*\/\s*/).at(-1)).replace(/^semibold$/i, 'Semi Bold').replace(/^./, (c: string) => c.toUpperCase()) } }));
 
   class N {
-    id = `${nextId++}:1`; name = ''; children: N[] = []; parent: N | null = null; x = 0; y = 0; width = 100; height = 100;
+    id = `${nextId++}:1`; name = ''; children: N[] = []; parent: N | null = null; x = 0; y = 0; _w = 100; _h = 100;
     visible = true; opacity = 1; fills: Any[] = []; strokes: Any[] = []; effects: Any[] = []; boundVariables: Record<string, Any> = {};
     _layoutMode = 'NONE'; _refs: Any = undefined; clipsContent = true; rotation = 0; _data: Record<string, string> = {}; _mode?: string; _loaded = false; _exposed = false;
     constructor(public type: string) {}
+    // width as Figma lays it out, enough for the audit's checks: FILL across a vertical auto layout takes the parent's
+    // inner width, a hugging text its characters' (≈ 0.55 em each); anything else keeps what it was resized to
+    get width(): number {
+      const me = this as Any, p = this.parent as Any;
+      if (me._busyW) return this._w; // FILL inside a HUG parent: Figma resolves it; here it keeps its own width
+      me._busyW = true; try { return this.layoutWidth(); } finally { me._busyW = false; }
+    }
+    private layoutWidth(): number {
+      const me = this as Any, p = this.parent as Any;
+      if (me._sH === 'FILL' && p && p.layoutMode === 'VERTICAL') return p.width - (p.paddingLeft ?? 0) - (p.paddingRight ?? 0);
+      if (this.type === 'TEXT' && (me._sH === 'HUG' || me.textAutoResize === 'WIDTH_AND_HEIGHT')) return Math.round(String(me._chars ?? '').length * (me.fontSize ?? 14) * 0.55 * 100) / 100;
+      // a hugging auto layout: its children's widths, gaps and padding (absolute and hidden children left out)
+      if (me._sH === 'HUG' && this.layoutMode !== 'NONE' && this.type !== 'TEXT') {
+        const kids = this.children.filter(c => c.visible && (c as Any)._pos !== 'ABSOLUTE');
+        const inner = this.layoutMode === 'HORIZONTAL' ? kids.reduce((t, c) => t + c.width, 0) + Math.max(0, kids.length - 1) * (me.itemSpacing ?? 0) : Math.max(0, ...kids.map(c => c.width));
+        return inner + (me.paddingLeft ?? 0) + (me.paddingRight ?? 0);
+      }
+      return this._w;
+    }
+    set width(v: number) { this._w = v; }
+    // the same for height: FILL across a horizontal auto layout, a text's one line, a hugging auto layout's children
+    get height(): number {
+      const me = this as Any;
+      if (me._busyH) return this._h;
+      me._busyH = true; try { return Math.max(this.layoutHeight(), me.minHeight ?? 0); } finally { me._busyH = false; }
+    }
+    private layoutHeight(): number {
+      const me = this as Any, p = this.parent as Any;
+      if (me._sV === 'FILL' && p && p.layoutMode === 'HORIZONTAL') return p.height - (p.paddingTop ?? 0) - (p.paddingBottom ?? 0);
+      if (this.type === 'TEXT' && (me._sV === 'HUG' || me.textAutoResize === 'WIDTH_AND_HEIGHT' || me.textAutoResize === 'HEIGHT')) { const lh = me.lineHeight; return lh?.unit === 'PIXELS' && lh.value ? lh.value : Math.round((me.fontSize ?? 14) * 1.5); }
+      if (me._sV === 'HUG' && this.layoutMode !== 'NONE' && this.type !== 'TEXT') {
+        const kids = this.children.filter(c => c.visible && (c as Any)._pos !== 'ABSOLUTE');
+        const inner = this.layoutMode === 'VERTICAL' ? kids.reduce((t, c) => t + c.height, 0) + Math.max(0, kids.length - 1) * (me.itemSpacing ?? 0) : Math.max(0, ...kids.map(c => c.height));
+        return inner + (me.paddingTop ?? 0) + (me.paddingBottom ?? 0);
+      }
+      return this._h;
+    }
+    set height(v: number) { this._h = v; }
     get layoutMode() { return this._layoutMode; }
     set layoutMode(v: string) { this._layoutMode = v; }
     get absoluteTransform() { let x = this.x, y = this.y; for (let p = this.parent; p && p.type !== 'PAGE'; p = p.parent) { x += p.x; y += p.y; } return [[1, 0, x], [0, 1, y]]; }
@@ -102,8 +140,11 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     get textStyleId() { return this._style; }
     set textStyleId(id: string) { const s = styles.find(x => x.id === id); if (!s) throw new Error('textStyleId: no such style'); if (this._chars && !loaded.has(fontKey(s.fontName))) throw new Error(`in set_textStyleId: Cannot write to node with unloaded font "${s.fontName.family} ${s.fontName.style}"`); this._style = id; this.fontName = s.fontName; }
     get style_() { return styles.find(x => x.id === this._style); }
-    get fontSize() { return this.style_?.fontSize; }
-    get lineHeight() { return { unit: 'PIXELS', value: this.style_?.lineHeight }; }
+    _size?: number; _lh?: { unit: string; value: number };
+    get fontSize() { return this.style_?.fontSize ?? this._size; }
+    set fontSize(v: number) { if (!loaded.has(fontKey(this.fontName))) throw new Error('in set_fontSize: unloaded font'); this._size = v; }
+    get lineHeight() { return this.style_ ? { unit: 'PIXELS', value: this.style_?.lineHeight } : this._lh ?? { unit: 'AUTO' }; }
+    set lineHeight(v: { unit: string; value: number }) { this._lh = v; }
     get fontWeight() { return this.style_?.fontWeight; }
     async setTextStyleIdAsync(id: string) { this.textStyleId = id; }
   }
@@ -121,13 +162,15 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     }
     get defaultVariant() { return this.children[0]; }
     addComponentProperty(name: string, type: string, def: Any) {
-      if (this.type !== 'COMPONENT_SET') throw new Error('in addComponentProperty: Can only add component properties to a component set or a component that is not a variant');
+      if (this.type !== 'COMPONENT_SET' && (this.type !== 'COMPONENT' || this.parent?.type === 'COMPONENT_SET')) throw new Error('in addComponentProperty: Can only add component properties to a component set or a component that is not a variant');
       if (type === 'INSTANCE_SWAP' && typeof def !== 'string') throw new Error('in addComponentProperty: INSTANCE_SWAP default must be a component id');
       const key = `${name}#${nextId++}:0`; this.defs[key] = { type, defaultValue: def }; return key;
     }
     editComponentProperty(key: string, v: Any) { if (!this.defs[key]) throw new Error(`editComponentProperty: no property ${key}`); for (const p of v.preferredValues ?? []) if (!p.key) throw new Error('preferredValues need each component\'s key'); Object.assign(this.defs[key], v); return key; }
   }
-  const effectStyles: Any[] = [{ id: 'S:focus,', name: 'shadow / focus', effects: [{ type: 'DROP_SHADOW', color: { r: 0.15, g: 0.39, b: 0.92, a: 0.25 }, offset: { x: 0, y: 0 }, radius: 0, spread: 3, visible: true }] }];
+  const effectStyles: Any[] = [{ id: 'S:focus,', name: 'shadow / focus', effects: [{ type: 'DROP_SHADOW', color: { r: 0.15, g: 0.39, b: 0.92, a: 0.25 }, offset: { x: 0, y: 0 }, radius: 0, spread: 3, visible: true }] },
+    // the elevation scale tokens-to-figma makes (Phase 8): one drop shadow each
+    ...['xs', 's', 'm', 'l', 'xl'].map((k, i) => ({ id: `S:shadow-${k}`, name: `shadow / ${k}`, effects: [{ type: 'DROP_SHADOW', color: { r: 0, g: 0, b: 0, a: 0.1 }, offset: { x: 0, y: i + 1 }, radius: 2 * (i + 1), spread: 0, visible: true }] }))];
   const root = new N('DOCUMENT');
   let current: N = new N('PAGE');
   for (const name of opts.pages ?? ['Cover', '-', '✨ Icons', '-', 'Button', 'Tooltip']) { const p = new N('PAGE'); p.name = name; root.appendChild(p); }
@@ -140,7 +183,7 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     if (!page) { page = new N('PAGE'); page.name = c.name; root.appendChild(page); }
     const set = new Comp('COMPONENT_SET'); set.name = c.name; page.appendChild(set);
     const combos = Object.entries(c.axes).reduce<string[][]>((acc, [k, vs]) => acc.flatMap(a => vs.map(v => [...a, `${k}=${v}`])), [[]]);
-    for (const combo of combos) { const v = new Comp(); v.name = combo.join(', '); v.layoutMode = 'HORIZONTAL'; set.appendChild(v); combined.add(v); }
+    for (const combo of combos) { const v = new Comp(); v.name = combo.join(', '); v.layoutMode = 'HORIZONTAL'; if (c.size) v.resize(c.size.w, c.size.h); set.appendChild(v); combined.add(v); }
     for (const p of c.props) {
       const key = set.addComponentProperty(p.name, p.type, p.type === 'BOOLEAN' ? false : p.type === 'TEXT' ? 'Label' : icons.children[0]?.id ?? 'none');
       for (const v of set.children) {
@@ -177,6 +220,8 @@ export function fakeFigma(opts: { variables: { name: string; collection: string;
     async loadFontAsync(f: { family: string; style: string }) { loaded.add(fontKey(f)); },
     async getLocalTextStylesAsync() { return styles; },
     async getLocalEffectStylesAsync() { return effectStyles; },
+    base64Decode(b64: string) { return Uint8Array.from(Buffer.from(b64, 'base64')); },
+    createImage(bytes: Uint8Array) { if (!(bytes instanceof Uint8Array) || !bytes.length) throw new Error('in createImage: Expected a Uint8Array'); return { hash: `img${bytes.length}` }; },
     async getStyleByIdAsync(id: string) { return styles.find(s => s.id === id) ?? null; },
     getLocalTextStyles() { throw new Error('getLocalTextStyles is not supported with documentAccess: dynamic-page — use getLocalTextStylesAsync'); },
     async getNodeByIdAsync(id: string) { const all = (n: N): N[] => [n, ...n.children.flatMap(all)]; return all(root).find(n => n.id === id) ?? null; },

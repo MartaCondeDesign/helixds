@@ -132,7 +132,8 @@ if (ringsKnown) for (const variant of VARIANTS) {
 // 10c inside — an absolute layer (a field's chevron) sits inside its parent at every width: fullWidth moves the parent's
 // edge, so a layer placed at code's x for 320px falls outside a 600px field unless it's anchored to its side.
 // A floating surface (it casts a shadow, ADR-002 › Elevation: an open Menu under its field) hangs outside on purpose: skipped
-const floats = n => 'effects' in n && n.effects.some(e => e.type === 'DROP_SHADOW' && e.visible !== false && e.radius > 0);
+// So does a layer code itself places outside its parent (a tooltip's bubble beside its trigger): the builder marks it
+const floats = n => ('effects' in n && n.effects.some(e => e.type === 'DROP_SHADOW' && e.visible !== false && e.radius > 0)) || n.getSharedPluginData('helix', 'outside') === 'code';
 for (const variant of VARIANTS) for (const n of variant.findAll(n => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer' && !floats(n))) {
   const p = n.parent;
   if (!p || !('width' in p)) continue;

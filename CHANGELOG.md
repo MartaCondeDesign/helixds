@@ -20,7 +20,14 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Pages/Projects and Pages/Notifications (#116) ([#116](https://github.com/MartaCondeDesign/helixds/pull/116))
+- 2026-12-26 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([#117](https://github.com/MartaCondeDesign/helixds/pull/117))
+  - figma:build: 28 de 39 componentes listos para Figma en menos de 5 min
+  - Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main)
+  - Figma builder: owner's token choices, specs for every core component, 35 of 39 ready
+  - Regenerate figma-map
+  - DatePicker and DateRangePicker ready in the Figma builder; closeInset tokens removed
+  - FAB ready in the Figma builder: its own actions, as code draws them
+- 2026-12-26 — Pages/Projects and Pages/Notifications (#116) ([`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd29))
   - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
   - Notifications: filter 16px above the Cards, Cards 24px apart
   - Blocks 16px apart on every page, filter 16px above its block (page-structure rule)

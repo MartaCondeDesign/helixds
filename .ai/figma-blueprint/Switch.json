@@ -77,6 +77,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -260,6 +261,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -271,6 +273,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -443,6 +448,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -606,6 +612,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -617,6 +624,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -769,6 +779,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -952,6 +963,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -963,6 +975,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -1135,6 +1150,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -1298,6 +1314,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -1309,6 +1326,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -1461,6 +1481,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -1472,6 +1493,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -1644,6 +1668,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -1655,6 +1680,10 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked",
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -1827,6 +1856,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -1838,6 +1868,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -1990,6 +2023,7 @@
                       "figma": "semantic.size.3xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -2001,6 +2035,10 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked",
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -2153,6 +2191,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -2164,6 +2203,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -2336,6 +2378,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -2347,6 +2390,10 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked",
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -2519,6 +2566,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -2530,6 +2578,9 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"
@@ -2682,6 +2733,7 @@
                       "figma": "semantic.size.xs"
                     }
                   },
+                  "shadow": "shadow / xs",
                   "vars": {
                     "fill": "semantic.color.text.inverse"
                   }
@@ -2693,6 +2745,10 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "checked",
+                "disabled"
+              ],
               "sizing": {
                 "h": "FIXED",
                 "v": "FIXED"

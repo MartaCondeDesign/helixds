@@ -42,6 +42,9 @@ export type BpNode = {
   textAlign?: 'LEFT' | 'CENTER' | 'RIGHT';
   bind?: Record<string, Bound>;       // paddingTop… itemSpacing, cornerRadius, strokeWeight, width, height
   textStyle?: string | null;          // the Text Style's Figma name (textStyle/caption/semibold)
+  image?: boolean;                    // an <img>: an image fill (a placeholder until a designer drops the photo in)
+  shadow?: string;                    // the Effect Style its elevation comes from (shadow / l), from code's box-shadow token
+  font?: { size: number; lineHeight: number; weight: number; family: string }; // a text with no Text Style: code's own typography, drawn as is
   vars?: { fill?: string; stroke?: string; text?: string }; // the token each color comes from (first state, light) — build.ts prefers it
   children: BpNode[];
 };
@@ -53,6 +56,7 @@ export type Blueprint = {
   name: string;
   states: string[];
   propertyWhen?: Record<string, Record<string, string>>; // spec.propertyWhen: a TEXT property wired in some variants only
+  shown?: Record<string, string>;      // the text args the blueprint renders optional parts with: a property's layer is the one showing it
   layerFor?: Record<string, string>;   // spec.layerFor: the layer a Figma property toggles when it isn't named after the prop
   ring: string;                        // the layer that draws the focus ring (spec.focusTarget ?? spec.target)
   trees: Record<string, BpNode>;      // by variant key without state (`variant=primary, size=m`)
@@ -60,7 +64,7 @@ export type Blueprint = {
   warnings: string[];
 };
 
-type Skel = Omit<BpNode, 'bind' | 'textStyle' | 'children' | 'sizing'> & { children: Skel[]; rowWidth?: number; css: Record<string, string>; parentMode?: string; grow: number; selfAlign: string };
+type Skel = Omit<BpNode, 'bind' | 'textStyle' | 'children' | 'sizing'> & { children: Skel[]; intrinsicHeight?: boolean; rowWidth?: number; css: Record<string, string>; parentMode?: string; grow: number; selfAlign: string };
 
 /** Marks every element that becomes a layer with data-figma-bp and returns the tree (runs in the page). */
 async function skeleton(page: Page, rootSel: string, components: string[]) {
@@ -92,7 +96,8 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const r = svg.getBoundingClientRect();
       return paths ? `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(r.width)}" height="${Math.round(r.height)}" viewBox="${svg.getAttribute('viewBox') ?? '0 0 24 24'}" fill="none" stroke="#000" stroke-linecap="${svg.getAttribute('stroke-linecap') ?? 'round'}" stroke-linejoin="${svg.getAttribute('stroke-linejoin') ?? 'round'}">${paths}</svg>` : undefined;
     };
-    const iconOf = (svg: Element) => { const r = svg.getBoundingClientRect(); return { name: iconName(svg), size: Math.round(r.width), svg: drawingOf(svg) }; };
+    // its own size, not its box on screen: a turned icon (the FAB's plus at 45° when open) has a wider box than it is
+    const iconOf = (svg: Element) => { const w = parseFloat(getComputedStyle(svg).width); return { name: iconName(svg), size: Math.round(w > 0 ? w : svg.getBoundingClientRect().width), svg: drawingOf(svg) }; };
     const ALIGN: Record<string, string> = { center: 'CENTER', 'flex-end': 'MAX', end: 'MAX', right: 'MAX', 'space-between': 'SPACE_BETWEEN', baseline: 'BASELINE' };
     const modeOf = (el: Element, cs: CSSStyleDeclaration) => {
       if (/flex/.test(cs.display)) return cs.flexDirection.startsWith('column') ? 'VERTICAL' : 'HORIZONTAL';
@@ -125,8 +130,12 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const cs = getComputedStyle(el), r = el.getBoundingClientRect(), pr = parent?.getBoundingClientRect();
       // checked on every layer, table cells included (Calendar's dot under today)
       for (const pe of ['::before', '::after']) { const ps = getComputedStyle(el, pe); if (!/^(none|normal)$/.test(ps.content) && parseFloat(ps.width) > 0 && parseFloat(ps.height) > 0 && (ps.content !== '""' || parseFloat(ps.borderTopWidth) > 0 || ps.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(ps.backgroundColor))) warnings.push(`${layer}${pe} draws something in CSS: it isn't a layer, add it by hand`); }
-      const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 }, children: [],
+      // a turned layer (transform: rotate) is drawn at its own size, not its wider box on screen
+      const turned = cs.transform !== 'none' && /^matrix\((?!1, 0, 0, 1,)/.test(cs.transform) && parseFloat(cs.width) > 0;
+      const size = turned ? { w: parseFloat(cs.width), h: parseFloat(cs.height) } : { w: r.width, h: r.height };
+      const out: any = { layer: unique(layer), kind, id, size: { w: Math.round(size.w * 100) / 100, h: Math.round(size.h * 100) / 100 }, children: [],
         grow: parseFloat(cs.flexGrow) || 0, selfAlign: cs.alignSelf, css: { display: cs.display, width: cs.width, textAlign: cs.textAlign } };
+      if (el.tagName === 'IMG') out.image = true; // a photo: drawn as an image fill, not an empty frame
       // its gaps to all four sides: Figma anchors it to the nearer side (a chevron at the end stays at the end when the field is wider)
       if (parent && /absolute|fixed/.test(cs.position)) out.absolute = { x: Math.round(r.x - pr!.x), y: Math.round(r.y - pr!.y), right: Math.round(pr!.right - r.right), bottom: Math.round(pr!.bottom - r.bottom) };
       if (kind === 'frame') out.layout = { mode: modeOf(el, cs), primary: ALIGN[cs.justifyContent] ?? 'MIN', counter: ALIGN[cs.alignItems] ?? 'MIN', wrap: cs.flexWrap === 'wrap', stretch: /normal|stretch/.test(cs.alignItems) };
@@ -191,7 +200,19 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
       const svgOnly = kids.length === 1 && (kids[0]!.tagName.toLowerCase() === 'svg' || kids[0]!.getAttribute('data-helix-part') === 'icon-root') && !el.textContent?.trim();
       const cs = getComputedStyle(el);
       if (svgOnly && !boxy(cs)) { const svg = kids[0]!.tagName.toLowerCase() === 'svg' ? kids[0]! : kids[0]!.querySelector('svg')!; return { ...node(el, part, 'icon', parent), icon: iconOf(svg) }; }
-      if (!kids.length && el.textContent?.trim()) return { ...node(el, part, 'text', parent), text: drawn(el.textContent.trim(), el) };
+      // a field first: a <textarea>'s value is also its textContent, and it is still a field, not a text
+      if (!kids.length && el.textContent?.trim() && !/^(input|textarea)$/i.test(el.tagName)) {
+        // a box holding only text (Tooltip's bubble: padding, fill and radius around its words) is a frame holding
+        // `{part}-text`: as a text layer it would lose its box. The component's root is always a frame
+        const painted = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent';
+        if ((!parent || painted) && boxy(cs)) {
+          const me = node(el, part, 'frame', parent);
+          me.layout = { mode: 'HORIZONTAL', primary: cs.textAlign === 'center' ? 'CENTER' : 'MIN', counter: 'CENTER', wrap: false, stretch: false };
+          me.children.push({ layer: unique(`${part}-text`), kind: 'text', id: me.id, text: drawn(el.textContent.trim(), el), size: { w: 0, h: 0 }, children: [], grow: 1, selfAlign: 'auto', css: {}, textAlign: me.textAlign ?? 'LEFT' });
+          return me;
+        }
+        return { ...node(el, part, 'text', parent), text: drawn(el.textContent.trim(), el) };
+      }
       if (!kids.length && /^(input|textarea)$/i.test(el.tagName)) {
         const f = el as HTMLInputElement;
         const text = f.value || f.placeholder || ' ';
@@ -200,7 +221,10 @@ async function skeleton(page: Page, rootSel: string, components: string[]) {
         // input-wrapper) stays one text layer
         if (boxy(cs)) {
           const me = node(el, part, 'frame', parent);
-          me.layout = { mode: 'HORIZONTAL', primary: 'MIN', counter: 'CENTER', wrap: false, stretch: false };
+          // a <textarea>'s text starts at the top; its height comes from rows, not from its text: kept as a min height
+          const multi = /^textarea$/i.test(el.tagName);
+          me.layout = { mode: 'HORIZONTAL', primary: 'MIN', counter: multi ? 'MIN' : 'CENTER', wrap: false, stretch: false };
+          if (multi) me.intrinsicHeight = true;
           me.children.push({ layer: unique(`${part}-text`), kind: 'text', id: me.id, text, size: { w: 0, h: 0 }, children: [], grow: 1, selfAlign: 'auto', css: {}, textAlign: me.textAlign ?? 'LEFT' });
           return me;
         }
@@ -230,7 +254,7 @@ async function inlineStart(tree: BpNode, o: NonNullable<Spec['inlineStart']>, pa
   into.bind = { ...(into.bind ?? {}), paddingLeft: await bindTo(o.paddingLeft), itemSpacing: await bindTo(o.itemSpacing) };
 }
 
-const BOX = { paddingTop: 'padding-top', paddingRight: 'padding-right', paddingBottom: 'padding-bottom', paddingLeft: 'padding-left', itemSpacing: 'gap', cornerRadius: 'border-top-left-radius', strokeWeight: 'border-top-width', width: 'width', height: 'height' } as const;
+const BOX = { paddingTop: 'padding-top', paddingRight: 'padding-right', paddingBottom: 'padding-bottom', paddingLeft: 'padding-left', itemSpacing: 'gap', cornerRadius: 'border-top-left-radius', strokeWeight: 'border-top-width', width: 'width', height: 'height', minWidth: 'min-width', minHeight: 'min-height' } as const;
 const TYPE = ['font-size', 'line-height', 'font-weight', 'font-family'];
 
 async function mark(page: Page, id: string) {
@@ -256,6 +280,8 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
   const cs = (p: string) => page.evaluate(p => getComputedStyle(document.querySelector('[data-figma-measure]')!).getPropertyValue(p), p);
   const bind: Record<string, Bound> = {};
   let textStyle: string | null | undefined;
+  let font: BpNode['font'];
+  let shadow: string | undefined;
   const sizing: BpNode['sizing'] = { h: 'HUG', v: 'HUG' };
   if (s.kind === 'frame') {
     const vertical = s.layout?.mode === 'VERTICAL';
@@ -281,7 +307,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (figmaProp === 'width') sizing.h = 'FIXED';
       if (figmaProp === 'height') sizing.v = 'FIXED';
       // a hand-typed number is allowed for sizes (min/max/width, ADR-002 › Token policy) — never for padding, gap or radius
-      if (!v && !['width', 'height', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token${Number.isFinite(pct) ? ` (code: ${raw})` : ''}`);
+      if (!v && !['width', 'height', 'minWidth', 'minHeight', 'strokeWeight'].includes(figmaProp)) warnings.push(`${key} › ${s.layer} ${figmaProp} = ${value}px comes from no --helix-* token${Number.isFinite(pct) ? ` (code: ${raw})` : ''}`);
     }
   }
   if (s.kind === 'frame') {
@@ -309,7 +335,12 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
         bind[`stroke${k}Weight`] = { value: w, token: chain[0] ?? null, figma: figmaTarget(chain, 'variable') };
       }
     }
+    // its elevation (ADR-002 › Elevation): the shadow token code applies → the Effect Style named after its scale
+    { await mark(page, s.id); const v = await declaredVar(page, cdp, 'box-shadow'); const sh = v ? tokenChain(v).find(p => /^(semantic|primitive)\.shadow\./.test(p)) : undefined; if (sh) shadow = `shadow / ${sh.split('.').at(-1)}`; }
     if (s.rowWidth) { sizing.h = 'FIXED'; bind.width = { value: s.rowWidth, token: null, figma: null }; }
+    // a control whose height comes from an attribute (a <textarea>'s rows), not from its content: its drawn height is
+    // its min height, a number by hand (sizes may be, ADR-002 › min/max)
+    if (s.intrinsicHeight && sizing.v === 'HUG' && s.size.h > (bind.minHeight?.value ?? 0) + 0.5) bind.minHeight = { value: s.size.h, token: null, figma: null };
   }
   if (s.kind === 'icon') for (const p of ['width', 'height'] as const) { // the token that sizes the icon's slot
     const v = await declaredVar(page, cdp, p), chain = v ? tokenChain(v) : [];
@@ -326,7 +357,13 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
       if (!moved) break;
       for (const p of TYPE) { const v = await declaredVar(page, cdp, p); const t = v ? figmaTarget(tokenChain(v), 'textStyle') : null; if (t) { textStyle = t; break; } }
     }
-    if (!textStyle) warnings.push(`${key} › ${s.layer.replace(/ \d+/, '')}: its typography comes from no semantic.textStyle — no Text Style to apply`);
+    if (!textStyle) {
+      warnings.push(`${key} › ${s.layer.replace(/ \d+/, '')}: its typography comes from no semantic.textStyle — no Text Style to apply`);
+      // drawn with code's own size, line height and weight, so Figma looks like code until the owner picks a Text Style
+      await mark(page, s.id);
+      const [size, lh, weight, family] = await Promise.all(['font-size', 'line-height', 'font-weight', 'font-family'].map(cs));
+      font = { size: parseFloat(size!), lineHeight: lh === 'normal' ? Math.round(parseFloat(size!) * 1.2) : parseFloat(lh!), weight: parseInt(weight!, 10), family: family!.split(',')[0]!.replace(/["']/g, '').trim() };
+    }
   }
   // which token each color comes from, in this first state: build.ts uses it when the color matches (a thumb on
   // text/inverse isn't found by searching fill-* tokens); other states are matched by their light/dark pair
@@ -363,7 +400,7 @@ async function measureTree(page: Page, cdp: CDPSession, s: Skel, parentMode: str
   for (const c of s.children) children.push(await measureTree(page, cdp, c, s.kind === 'frame' ? s.layout!.mode : null, !!(s.layout as any)?.stretch, warnings, key));
   const { css: _c, grow: _g, selfAlign: _a, parentMode: _p, rowWidth: _r, ...rest } = s;
   const layout = s.layout ? { mode: s.layout.mode, primary: s.layout.primary, counter: s.layout.counter, wrap: s.layout.wrap } : undefined;
-  return { ...rest, ...(layout ? { layout } : {}), sizing, ...(Object.keys(bind).length ? { bind } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(Object.keys(vars).length ? { vars } : {}), children };
+  return { ...rest, ...(layout ? { layout } : {}), sizing, ...(Object.keys(bind).length ? { bind } : {}), ...(textStyle !== undefined ? { textStyle } : {}), ...(font ? { font } : {}), ...(shadow ? { shadow } : {}), ...(Object.keys(vars).length ? { vars } : {}), children };
 }
 
 /** Computed colors of every marked layer, in the current interaction state and theme. */
@@ -423,6 +460,8 @@ async function rootSelector(page: Page, spec: Spec, scopeSel: string | null) {
     while (el?.parentElement?.closest('[data-helix-part]')?.getAttribute('data-helix-part')?.startsWith(prefix!)) el = el.parentElement.closest('[data-helix-part]');
     return el?.getAttribute('data-helix-part') ?? target;
   }, { target: spec.target, scopeSel });
+  // the scope can be the root itself (FAB's scope is fab-root-wrapper, the part the climb ends on)
+  if (scopeSel && await page.locator(scopeSel).first().evaluate((el, p) => el.matches(`[data-helix-part="${p}"]`), part).catch(() => false)) return scopeSel;
   return `${scopeSel ? scopeSel + ' ' : ''}[data-helix-part="${part}"]`;
 }
 
@@ -432,7 +471,7 @@ async function main() {
   if (!spec) { console.error(`Usage: pnpm figma:blueprint <${Object.keys(SPECS).join('|')}>\n(a component needs a spec in scripts/figma/expected-styles.ts first)`); process.exit(1); }
   const url = process.env.STORYBOOK_URL ?? 'http://localhost:6006';
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); // another installed browser than Playwright's own
-  const bp: Blueprint = { $comment: `Generated by pnpm figma:blueprint ${name} from Storybook — do not hand-edit.`, name, states: spec.states, ring: spec.focusTarget ?? spec.target, ...(spec.layerFor ? { layerFor: spec.layerFor } : {}), ...(spec.propertyWhen ? { propertyWhen: spec.propertyWhen } : {}), trees: {}, colors: {}, warnings: [] };
+  const bp: Blueprint = { $comment: `Generated by pnpm figma:blueprint ${name} from Storybook — do not hand-edit.`, name, states: spec.states, ring: spec.focusTarget ?? spec.target, ...(spec.layerFor ? { layerFor: spec.layerFor } : {}), ...(spec.blueprintArgs && typeof spec.blueprintArgs === 'object' ? { shown: Object.fromEntries(Object.entries(spec.blueprintArgs).filter(([, v]) => typeof v === 'string')) as Record<string, string> } : {}), ...(spec.propertyWhen ? { propertyWhen: spec.propertyWhen } : {}), trees: {}, colors: {}, warnings: [] };
   const components = (JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../contracts/manifest.json'), 'utf8')).components as { name: string; category: string }[]).filter(c => c.name !== name && c.name !== 'Icon' && c.category !== 'layout').map(c => c.name);
   // the visits of one variant (its states) stay together, so its tree is measured once; the variants run in parallel
   // pages (BLUEPRINT_WORKERS, default 4: Combobox went from 3 min 25 s to about a minute) and are written back in visit order

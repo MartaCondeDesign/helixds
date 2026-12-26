@@ -10,7 +10,7 @@ test('a padding that adds spacing tokens in one box is caught', () => {
 test('a sum with anything else (a size, a multiplier, a negative margin) is left alone', () => {
   assert.ok(!isSpacingSum('var(--helix-spacing-2xs)'));
   assert.ok(!isSpacingSum('calc(var(--helix-checkbox-size) + var(--helix-primitive-spacing-50))'));
-  assert.ok(!isSpacingSum('calc(var(--helix-modal-closeInset) * 2 + 40px)'));
+  assert.ok(!isSpacingSum('calc(var(--helix-modal-padding) * 2 + 40px)'));
   assert.ok(!isSpacingSum('calc(-1 * var(--helix-spacing-2xs))'));
 });
 

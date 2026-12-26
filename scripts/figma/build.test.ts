@@ -21,9 +21,6 @@ const blueprints = fs.existsSync(path.join(root, '.ai/figma-blueprint')) ? fs.re
 const calls = (name: string): string[] => JSON.parse(execFileSync('pnpm', ['-s', 'figma:build', name, '--json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 })).calls;
 /** What the audit finds that isn't fixed yet, per component: a new finding fails the test, and so does a fixed one left here. */
 const KNOWN: Record<string, RegExp[]> = {
-  Alert: [/^layout: alert-(label|description) (fontSize|lineHeight|fontWeight)/], // its typography comes from no Text Style in code
-  Checkbox: [/checkbox-description: layer missing/], // code shows the error instead of the description
-  Input: [/input-spinner (fill|width|height)/, /^toggles: (icon\.|iconEnd\.)/],
 };
 // Held to "the audit passes": the components pnpm figma:rehearse found ready, and those whose known findings are listed above.
 // The rest have gaps the builder can't close yet: their list is .ai/maps/figma-builder-coverage.json, not this test.
@@ -36,19 +33,21 @@ for (const name of built) {
     for (const c of all) assert.ok(c.length <= 50_000, `a call of ${c.length} characters`);
     const { result, audits } = await rehearse(all, figma);
     const set = await figma.getNodeByIdAsync(result.setId);
-    assert.equal(set.type, 'COMPONENT_SET');
-    assert.equal(set.children.length, p.build.variants.length);
+    // a component with no VARIANT axis (Modal) is one COMPONENT; every other one a set of its variants
+    const single = p.build.variants.length === 1 && p.build.variants[0]!.name === '';
+    assert.equal(set.type, single ? 'COMPONENT' : 'COMPONENT_SET');
+    if (!single) assert.equal(set.children.length, p.build.variants.length);
     // the page sits at its alphabetical place, after Icons
     const names = figma.root.children.map((n: { name: string }) => n.name);
     const icons = names.indexOf('✨ Icons'); // its name in the real file
     assert.ok(icons >= 0 && names.indexOf(name) > icons, `page order: ${names.join(', ')}`);
     // default variant first
-    assert.equal(set.children[0].name, p.build.variants[0]!.name);
+    if (!single) assert.equal(set.children[0].name, p.build.variants[0]!.name);
     // every visible fill / stroke bound, every non-zero padding / gap bound or reported
     const inner = (n: any): any[] => n.type === 'INSTANCE' ? [n] : [n, ...n.children.flatMap(inner)]; // an instance's layers are its own set's
-    const nodes = set.children.flatMap(inner);
+    const nodes = (single ? [set] : set.children).flatMap(inner);
     for (const n of nodes) {
-      for (const paint of [...(n.fills ?? []), ...(n.strokes ?? [])]) assert.ok(paint.boundVariables?.color, `${n.name}: unbound paint`);
+      for (const paint of [...(n.fills ?? []), ...(n.strokes ?? [])]) if (paint.type !== 'IMAGE') assert.ok(paint.boundVariables?.color, `${n.name}: unbound paint`); // a photo has no color
       if (n.type === 'INSTANCE') continue;
       for (const k of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'itemSpacing']) if (n[k]) assert.ok(n.boundVariables[k] || result.todo.some((t: string) => t.includes(k)), `${n.name} ${k} = ${n[k]} unbound`);
     }
@@ -59,10 +58,12 @@ for (const name of built) {
       const layer = v.glow?.layer ?? p.build.ring;
       const node = layer === p.build.rootLayer ? comp : comp.findAll(() => true).find((n: { name: string }) => n.name === layer);
       if (v.glow) assert.deepEqual(node?.effects.map((e: any) => e.spread), [v.glow.spread], `${v.name}: focus glow`);
-      else assert.equal(node?.effects.length, 2, `${v.name}: focus ring`);
+      else assert.equal(node?.effects.filter((e: any) => !e.radius && e.spread > 0).length, 2, `${v.name}: focus ring`); // beside its own shadow, if it has one
     }
-    // an absolute layer stays inside its parent at every width (the fullWidth chevron)
-    for (const n of nodes.filter((n: any) => n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer'))
+    // an absolute layer stays inside its parent at every width (the fullWidth chevron); a floating surface (it casts a
+    // shadow: an open Popover beside its trigger) hangs outside on purpose, as in the audit
+    const floats = (n: any) => (n.effects ?? []).some((e: any) => e.type === 'DROP_SHADOW' && e.radius > 0) || n.getSharedPluginData('helix', 'outside') === 'code';
+    for (const n of nodes.filter((n: any) => n !== set && n.layoutPositioning === 'ABSOLUTE' && n.name !== 'state-layer' && !floats(n)))
       assert.ok(n.x >= 0 && n.x + n.width <= n.parent.width + 0.5, `${n.name}: x ${n.x} outside its ${n.parent.width}px parent`);
     // a color-mix: a state-layer behind the content, stretched to its frame, at layer opacity
     const mixes = p.build.variants.filter(v => JSON.stringify(v.tree).includes('"stateLayer"'));
@@ -77,13 +78,16 @@ for (const name of built) {
     // properties: as many as planned, each wired somewhere
     for (const prop of result.props) assert.ok(prop.wired > 0 || result.todo.some((t: string) => t.includes(prop.name)), `${prop.type} ${prop.name} wired to nothing`);
     // the table and the card
-    assert.ok(result.table?.table, 'Propstar table');
-    assert.deepEqual(result.table.unplaced, [], 'every variant sits in the table');
+    if (single) assert.equal(result.table, null, 'one component: no table');
+    else {
+      assert.ok(result.table?.table, 'Propstar table');
+      assert.deepEqual(result.table.unplaced, [], 'every variant sits in the table');
+    }
     assert.ok(result.card?.[0]?.card, 'doc card');
     // every nested Helix component is an instance of its own set, with nothing left to do by hand
     const nested = (n: any): any[] => [...(n.kind === 'instance' ? [n] : []), ...n.children.flatMap(nested)];
     for (const v of p.build.variants) for (const n of nested(v.tree)) {
-      const inst = inner(set.children.find((c: any) => c.name === v.name)).find(x => x.name === n.layer);
+      const inst = inner(single ? set : set.children.find((c: any) => c.name === v.name)).find(x => x.name === n.layer);
       assert.equal(inst?.type, 'INSTANCE', `${v.name} › ${n.layer}`);
       assert.equal(inst.main.parent.name, n.of.component);
       for (const [k, x] of Object.entries(n.of.variant)) assert.equal(inst.main.variantProperties[k], x, `${n.layer} ${k}`);

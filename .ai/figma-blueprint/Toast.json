@@ -72,6 +72,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -90,6 +96,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral.light"
@@ -199,6 +211,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -269,6 +282,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -287,6 +306,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral.light"
@@ -396,6 +421,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -466,6 +492,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -484,6 +516,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral.light"
@@ -593,6 +631,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -663,6 +702,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -681,6 +726,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral.light"
@@ -790,6 +841,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }
@@ -860,6 +912,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -878,6 +936,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral.light"
@@ -987,6 +1051,7 @@
           "figma": null
         }
       },
+      "shadow": "shadow / xl",
       "vars": {
         "fill": "semantic.color.fill.page"
       }

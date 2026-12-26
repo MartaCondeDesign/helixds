@@ -93,7 +93,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -130,14 +130,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -181,24 +186,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -214,6 +219,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -348,7 +358,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -385,14 +395,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -436,24 +451,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -469,6 +484,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -537,7 +557,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -574,14 +594,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -625,24 +650,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -658,6 +683,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -731,7 +761,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -768,14 +798,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -819,24 +854,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -852,6 +887,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -981,7 +1021,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -1012,20 +1052,28 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1069,24 +1117,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -1102,6 +1150,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1237,7 +1290,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -1268,20 +1321,28 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1325,24 +1386,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -1358,6 +1419,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1427,7 +1493,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -1458,20 +1524,28 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1515,24 +1589,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -1548,6 +1622,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1622,7 +1701,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -1653,20 +1732,28 @@
                 "counter": "MIN",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1710,24 +1797,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -1743,6 +1830,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -1873,7 +1965,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -1910,14 +2002,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -1961,24 +2058,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -1994,6 +2091,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2129,7 +2231,7 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -2166,14 +2268,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2217,24 +2324,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -2250,6 +2357,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2319,7 +2431,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 275,
+                "w": 274,
                 "h": 24
               },
               "children": [
@@ -2356,14 +2468,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2407,24 +2524,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -2440,6 +2557,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2514,7 +2636,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 1203,
+                "w": 1202,
                 "h": 24
               },
               "children": [
@@ -2551,14 +2673,19 @@
               },
               "bind": {
                 "paddingLeft": {
-                  "value": 9,
-                  "token": null,
-                  "figma": null
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
                 },
                 "height": {
                   "value": 24,
                   "token": "component.chip.height.s",
                   "figma": "semantic.size.s"
+                },
+                "minWidth": {
+                  "value": 40,
+                  "token": null,
+                  "figma": null
                 }
               }
             },
@@ -2602,24 +2729,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -2635,6 +2762,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -2857,7 +2989,7 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
@@ -2912,24 +3044,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -2945,6 +3077,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3171,7 +3308,7 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
@@ -3226,24 +3363,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -3259,6 +3396,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3419,7 +3561,7 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
@@ -3474,24 +3616,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -3507,6 +3649,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3672,7 +3819,7 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
@@ -3727,24 +3874,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -3760,6 +3907,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -3981,10 +4133,13 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4036,24 +4191,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -4069,6 +4224,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4296,10 +4456,13 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4351,24 +4514,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -4384,6 +4547,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4545,10 +4713,13 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4600,24 +4771,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -4633,6 +4804,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -4799,10 +4975,13 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
+              "flags": [
+                "disabled"
+              ],
               "textAlign": "LEFT",
               "text": "2 selected: Design, Frontend",
               "sizing": {
@@ -4854,24 +5033,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -4887,6 +5066,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5109,7 +5293,7 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
@@ -5164,24 +5348,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -5197,6 +5381,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5424,7 +5613,7 @@
               "kind": "text",
               "id": "8",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
@@ -5479,24 +5668,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -5512,6 +5701,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5673,7 +5867,7 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 87.84,
+                "w": 86.84,
                 "h": 24
               },
               "children": [],
@@ -5728,24 +5922,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -5761,6 +5955,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -5927,7 +6126,7 @@
               "kind": "text",
               "id": "6",
               "size": {
-                "w": 1015.84,
+                "w": 1014.84,
                 "h": 24
               },
               "children": [],
@@ -5982,24 +6181,24 @@
           },
           "bind": {
             "paddingTop": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingRight": {
               "value": 40,
-              "token": null,
-              "figma": null
+              "token": "primitive.spacing.250",
+              "figma": "primitive.spacing.250"
             },
             "paddingBottom": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 2,
+              "token": "semantic.spacing.3xs",
+              "figma": "semantic.spacing.3xs"
             },
             "paddingLeft": {
-              "value": 3,
-              "token": null,
-              "figma": null
+              "value": 4,
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "itemSpacing": {
               "value": 4,
@@ -6015,6 +6214,11 @@
               "value": 1,
               "token": null,
               "figma": null
+            },
+            "minHeight": {
+              "value": 32,
+              "token": "component.select.height",
+              "figma": "semantic.size.m"
             }
           },
           "vars": {
@@ -9296,11 +9500,5 @@
       }
     }
   },
-  "warnings": [
-    "multi-select-field paddingTop = 3px comes from no --helix-* token (24 variants)",
-    "multi-select-field paddingRight = 40px comes from no --helix-* token (24 variants)",
-    "multi-select-field paddingBottom = 3px comes from no --helix-* token (24 variants)",
-    "multi-select-field paddingLeft = 3px comes from no --helix-* token (24 variants)",
-    "multi-select-trigger paddingLeft = 9px comes from no --helix-* token (12 variants)"
-  ]
+  "warnings": []
 }

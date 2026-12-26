@@ -103,11 +103,13 @@ export const SPECS: Record<string, Spec> = {
       'input-required': { part: 'input-required', text: true },
       'input-wrapper': { part: 'input-wrapper', fill: true, stroke: true },
       'input-field': { part: 'input-field', placeholder: true },
-      'input-spinner': { part: 'input-spinner', text: true, svg: true },
+      // input-spinner holds a Spinner instance: its drawing's color and size are checked on Spinner's own set
       'input-description': { part: 'input-description', text: true },
       'input-error': { part: 'input-error', text: true },
     },
     target: 'input-field',
+    // both icons rendered, so the builder has the layers icon. / iconEnd. toggle (Storybook maps the name to the Tabler icon)
+    blueprintArgs: { icon: 'Search', iconEnd: 'Eye' },
   },
   FileInput: {
     story: 'components-fileinput--default',
@@ -363,6 +365,100 @@ export const SPECS: Record<string, Spec> = {
   },
   // list sets (list-count): measured once from the story's options; pnpm figma:build draws options 2–7 as instances of
   // the item component (contract figma.childProps), each row's texts and checked / disabled flags from code
+  DatePicker: {
+    story: 'components-datepicker--default',
+    axes: { invalid: ['false', 'true'], disabled: ['false', 'true'], fullWidth: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'open'],
+    args: v => ({ label: 'Date', required: true, description: 'Helper text', invalid: v.invalid === 'true', disabled: v.disabled === 'true', fullWidth: v.fullWidth === 'true' }),
+    // code shows the error instead of the description: only the invalid variants get it
+    blueprintArgs: (v): Record<string, string> => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
+    parts: {
+      '(root)': { part: 'date-picker-root' },
+      'date-picker-label': { part: 'date-picker-label', text: true },
+      'date-picker-required': { part: 'date-picker-required', text: true },
+      'date-picker-wrapper': { part: 'date-picker-wrapper', fill: true, stroke: true },
+      'date-picker-description': { part: 'date-picker-description', text: true },
+      'date-picker-error': { part: 'date-picker-error', text: true },
+    },
+    target: 'date-picker-wrapper',
+    focusTarget: 'date-picker-input', // focus lands in the text field; the wrapper shows it with :focus-within
+  },
+  DateRangePicker: {
+    story: 'components-daterangepicker--default',
+    axes: { invalid: ['false', 'true'], disabled: ['false', 'true'], fullWidth: ['false', 'true'] },
+    states: ['default', 'hover', 'focus', 'open'],
+    args: v => ({ label: 'Dates', required: true, description: 'Helper text', invalid: v.invalid === 'true', disabled: v.disabled === 'true', fullWidth: v.fullWidth === 'true' }),
+    blueprintArgs: (v): Record<string, string> => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
+    parts: {
+      '(root)': { part: 'date-range-picker-root' },
+      'date-range-picker-label': { part: 'date-range-picker-label', text: true },
+      'date-range-picker-required': { part: 'date-range-picker-required', text: true },
+      'date-range-picker-wrapper': { part: 'date-range-picker-wrapper', fill: true, stroke: true },
+      'date-range-picker-separator': { part: 'date-range-picker-separator', text: true, svg: true },
+      'date-range-picker-description': { part: 'date-range-picker-description', text: true },
+      'date-range-picker-error': { part: 'date-range-picker-error', text: true },
+    },
+    target: 'date-range-picker-wrapper',
+    focusTarget: 'date-range-picker-start', // focus lands in the text field; the wrapper shows it with :focus-within
+  },
+  Table: {
+    story: 'components-table--default',
+    // no VARIANT of its own in Figma (a COMPONENT): its rows are TableRow instances, hover is the row's own state
+    axes: {},
+    states: ['default'],
+    args: () => ({}),
+    parts: {
+      // header cells and cells are TableHeaderCell / TableCell instances: their texts are checked on their own components
+      '(root)': { part: 'table', fill: true, stroke: true },
+    },
+    target: 'table',
+  },
+  Icon: {
+    story: 'components-icon--default',
+    // Icon has no set of its own: the ✨ Icons page holds one COMPONENT per Tabler icon (icons-to-figma). Its spec
+    // measures the drawing's size and color so the audit checks every instance against code
+    axes: {},
+    states: ['default'],
+    args: () => ({}),
+    parts: { '(root)': { part: 'icon-root' } }, // its color is the instance's: set where it is used
+    target: 'icon-root',
+  },
+  Chart: {
+    story: 'components-chart--default',
+    // categories and series are list-count axes: measured once from the story, drawn at every count
+    axes: { variant: ['line', 'area', 'bar', 'stacked-bar', 'donut', 'timeline'] },
+    states: ['default', 'hover'],
+    args: v => ({ variant: v.variant! }),
+    parts: {
+      '(root)': { part: 'chart-root' },
+      'chart-legend': { part: 'chart-legend' },
+      'chart-legend-swatch': { part: 'chart-legend-swatch', fill: true },
+    },
+    target: 'chart-canvas',
+  },
+  ChipGroup: {
+    story: 'components-chipgroup--default',
+    axes: { size: ['s', 'm'], disabled: ['false', 'true'] },
+    // options is a list-count axis: measured once from the story's chips, drawn at every count as Chip instances
+    states: ['default'],
+    args: v => ({ size: v.size!, disabled: v.disabled === 'true' }),
+    parts: { '(root)': { part: 'chip-group' } },
+    target: 'chip-group',
+  },
+  Tabs: {
+    story: 'components-tabs--default',
+    // options is a list-count axis: measured once from the story's tabs, drawn at every count as TabsItem instances
+    axes: { orientation: ['horizontal', 'vertical'] },
+    states: ['default'],
+    args: v => ({ orientation: v.orientation! }),
+    parts: {
+      '(root)': { part: 'tabs-root' },
+      'tabs-list': { part: 'tabs-list', stroke: true },
+      'tabs-indicator': { part: 'tabs-indicator', fill: true },
+      'tabs-panel': { part: 'tabs-panel', text: true },
+    },
+    target: 'tabs-root',
+  },
   Menu: {
     story: 'components-menu--default',
     axes: { multiple: ['false', 'true'] },
@@ -439,6 +535,8 @@ export const SPECS: Record<string, Spec> = {
     axes: { checked: ['false', 'true'], invalid: ['false', 'true'], disabled: ['false', 'true'] },
     states: ['default', 'hover', 'focus'],
     args: v => ({ checked: v.checked === 'true', invalid: v.invalid === 'true', disabled: v.disabled === 'true', required: true }),
+    // the error message rendered (code shows it when invalid), so errorMessage. has its layer
+    blueprintArgs: v => (v.invalid === 'true' ? { errorMessage: 'Error message' } : {}),
     parts: {
       'radio-control': { part: 'radio-control', fill: true, stroke: true },
       'radio-dot': { part: 'radio-dot', fill: true },
@@ -493,7 +591,8 @@ export const SPECS: Record<string, Spec> = {
     axes: { placement: ['top', 'bottom', 'left', 'right'], expanded: ['true'] }, // expanded=false draws only the trigger
     states: ['default'],
     args: v => ({ placement: v.placement!, expanded: true }),
-    parts: { '(root)': { part: 'tooltip-content', fill: true }, 'tooltip-label': { part: 'tooltip-content', text: true } },
+    // measured from tooltip-root, like Popover: the trigger (children, an INSTANCE_SWAP in Figma) and the bubble beside it
+    parts: { 'tooltip-content': { part: 'tooltip-content', fill: true }, 'tooltip-content-text': { part: 'tooltip-content', text: true } },
     target: 'tooltip-content',
   },
   MenuItem: {
@@ -521,6 +620,8 @@ export const SPECS: Record<string, Spec> = {
     parts: { '(root)': { part: 'modal-root', fill: true }, 'modal-title': { part: 'modal-title', text: true }, 'modal-body': { part: 'modal-body', text: true } },
     target: 'modal-root',
     scope: () => '[data-helix-part="modal-root"][open]',
+    // every footer action rendered, so each of the three BOOLEANs has the Button it shows
+    blueprintArgs: { primaryActionLabel: 'Save', secondaryActionLabel: 'Cancel', tertiaryActionLabel: 'Learn more' },
   },
   SidePanel: {
     story: 'components-sidepanel--default',
@@ -643,12 +744,25 @@ const TYPE = { fontSize: 'font-size', lineHeight: 'line-height', fontWeight: 'fo
 
 // The declared value of `prop` in a shorthand: padding 1–4 values, gap row/column, border-radius' first corner.
 function fromShorthand(shorthand: string, value: string, prop: string): string | undefined {
-  const parts = value.match(/(?:[^\s(]+|\([^)]*\))+/g) ?? [];
+  // split on top-level spaces only: `24px calc(var(--x) * 2 + 40px) 0 24px` is four values, whatever the parens hold
+  const parts: string[] = [];
+  let depth = 0, cur = '';
+  for (const ch of value.trim()) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (/\s/.test(ch) && depth === 0) { if (cur) parts.push(cur); cur = ''; } else cur += ch;
+  }
+  if (cur) parts.push(cur);
   const at = (i: number) => parts[i] ?? parts[0];
   if (shorthand === 'padding') {
     const [t, r = t, b = t, l = r] = parts;
     return { 'padding-top': t, 'padding-right': r, 'padding-bottom': b, 'padding-left': l }[prop];
   }
+  // the logical ones, left to right: inline = left right, block = top bottom (DatePicker's padding-inline: s 2xs)
+  if (shorthand === 'padding-inline') return { 'padding-left': at(0), 'padding-right': at(1) }[prop];
+  if (shorthand === 'padding-block') return { 'padding-top': at(0), 'padding-bottom': at(1) }[prop];
+  if (shorthand === 'padding-inline-start' || shorthand === 'padding-inline-end') return prop === (shorthand.endsWith('start') ? 'padding-left' : 'padding-right') ? value : undefined;
+  if (shorthand === 'padding-block-start' || shorthand === 'padding-block-end') return prop === (shorthand.endsWith('start') ? 'padding-top' : 'padding-bottom') ? value : undefined;
   if (shorthand === 'gap' && (prop === 'row-gap' || prop === 'column-gap')) return prop === 'row-gap' ? at(0) : at(1);
   if (shorthand === 'border-radius') {
     const [tl, tr = tl, br = tl, bl = tr] = parts;
@@ -658,7 +772,7 @@ function fromShorthand(shorthand: string, value: string, prop: string): string |
   if ((shorthand === 'background' && prop === 'background-color') || (/^border(-top|-color)?$/.test(shorthand) && prop === 'border-top-color')) return value.match(/var\([^()]*(?:\([^()]*\))?[^()]*\)/)?.[0];
   return undefined;
 }
-const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding'], 'padding-right': ['padding'], 'padding-bottom': ['padding'], 'padding-left': ['padding'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'border-top-right-radius': ['border-radius'], 'border-bottom-left-radius': ['border-radius'], 'border-bottom-right-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
+const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding', 'padding-block', 'padding-block-start'], 'padding-right': ['padding', 'padding-inline', 'padding-inline-end'], 'padding-bottom': ['padding', 'padding-block', 'padding-block-end'], 'padding-left': ['padding', 'padding-inline', 'padding-inline-start'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'border-top-right-radius': ['border-radius'], 'border-bottom-left-radius': ['border-radius'], 'border-bottom-right-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
 
 /** Which --helix-* variable sets `prop` on the element marked [data-figma-measure]: every declaration the
  *  cascade matched for it (inline first, then the most specific rule), and the first whose value — resolved
@@ -688,7 +802,9 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
       probe.remove();
       return got === getComputedStyle(el).getPropertyValue(prop);
     }, { prop, c });
-    const v = c.match(/var\((--helix-[\w-]+)/)?.[1];
+    // only a value that IS one variable (var(--x), with or without a fallback): a calc() mixing it with a number
+    // (a header padding × 2 + 40px) comes from no single token, so it's reported, never bound to the var inside
+    const v = /^var\(--helix-[\w-]+(,.*)?\)( !important)?$/.test(c.trim()) ? c.match(/var\((--helix-[\w-]+)/)?.[1] : undefined;
     if (same && v) return v;
   }
   return null;
@@ -697,7 +813,7 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
 async function measureLayout(page: Page, cdp: CDPSession, spec: Spec, scope: string | null) {
   const out: Record<string, Record<string, Measured | string>> = {};
   for (const [layer, p] of Object.entries(spec.parts)) {
-    const isIcon = /icon|chevron|indicator-mark|spinner/.test(p.part); // a chevron is an icon too (Accordion, Select, MultiSelect), and so is a spinner (Input)
+    const isIcon = !!p.svg || /icon|chevron|indicator-mark|spinner/.test(p.part); // an svg slot (DateRangePicker's separator arrow), a chevron is an icon too (Accordion, Select, MultiSelect), and so is a spinner (Input)
     const kinds = { box: layer === '(root)', icon: isIcon, type: !!(p.text || p.placeholder) && !isIcon };
     if (!kinds.box && !kinds.icon && !kinds.type) continue;
     const found = await page.evaluate(({ part, scope, svg }) => {

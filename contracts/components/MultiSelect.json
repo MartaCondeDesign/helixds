@@ -135,7 +135,8 @@
     {"part": "multi-select-error", "label": "line-height", "token": "--helix-textStyle-body-s-regular-lineHeight", "kind": "typography"},
     {"part": "multi-select-root", "label": "width", "value": "320px", "kind": "space", "axis": "horizontal"},
     {"part": "multi-select-trigger", "label": "box-shadow", "value": "0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent)", "kind": "shadow", "state": "focus"},
-    {"part": "multi-select-field", "label": "box-shadow", "value": "0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent)", "kind": "shadow", "meta": "When open"}
+    {"part": "multi-select-field", "label": "box-shadow", "value": "0 0 0 3px color-mix(in srgb, var(--helix-select-border-focus) 20%, transparent)", "kind": "shadow", "meta": "When open"},
+    {"part": "multi-select-trigger", "label": "padding", "token": "--helix-spacing-xs", "kind": "space"}
   ],
 
   "a11y": {
@@ -227,7 +228,7 @@
         }
       },
       "targetSize": {
-        "multi-select-trigger": "smallest 88×24 px"
+        "multi-select-trigger": "smallest 87×24 px"
       },
       "motion": [
         "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"

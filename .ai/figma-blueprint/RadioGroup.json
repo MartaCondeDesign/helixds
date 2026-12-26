@@ -115,9 +115,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -265,9 +265,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -297,9 +297,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -439,9 +439,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -580,9 +580,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -858,9 +858,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1009,9 +1009,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -1041,9 +1041,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1183,9 +1183,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1325,9 +1325,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1604,9 +1604,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1755,9 +1755,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -1787,9 +1787,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -1929,9 +1929,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -2071,9 +2071,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -2350,9 +2350,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -2500,9 +2500,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -2532,9 +2532,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -2674,9 +2674,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -2815,9 +2815,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3093,9 +3093,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3244,9 +3244,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -3276,9 +3276,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3418,9 +3418,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3560,9 +3560,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3839,9 +3839,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -3990,9 +3990,9 @@
                       },
                       "bind": {
                         "cornerRadius": {
-                          "value": 3,
-                          "token": null,
-                          "figma": null
+                          "value": 9999,
+                          "token": "semantic.radius.full",
+                          "figma": "semantic.radius.full"
                         },
                         "width": {
                           "value": 6,
@@ -4022,9 +4022,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -4164,9 +4164,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -4306,9 +4306,9 @@
                   },
                   "bind": {
                     "cornerRadius": {
-                      "value": 8,
-                      "token": null,
-                      "figma": null
+                      "value": 9999,
+                      "token": "semantic.radius.full",
+                      "figma": "semantic.radius.full"
                     },
                     "strokeWeight": {
                       "value": 1,
@@ -5271,11 +5271,5 @@
       }
     }
   },
-  "warnings": [
-    "radio-control cornerRadius = 8px comes from no --helix-* token (code: 50%) (6 variants)",
-    "radio-control 2 cornerRadius = 8px comes from no --helix-* token (code: 50%) (6 variants)",
-    "radio-dot cornerRadius = 3px comes from no --helix-* token (code: 50%) (6 variants)",
-    "radio-control 3 cornerRadius = 8px comes from no --helix-* token (code: 50%) (6 variants)",
-    "radio-control 4 cornerRadius = 8px comes from no --helix-* token (code: 50%) (6 variants)"
-  ]
+  "warnings": []
 }
