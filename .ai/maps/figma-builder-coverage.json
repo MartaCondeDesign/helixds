@@ -35,10 +35,10 @@
       "name": "AvatarGroup",
       "status": "ready",
       "variants": 21,
-      "calls": 1,
+      "calls": 2,
       "gaps": [],
       "findings": [],
-      "minutes": 1,
+      "minutes": 2,
       "fits": true
     },
     {
@@ -83,30 +83,13 @@
     },
     {
       "name": "Chart",
-      "status": "gaps",
-      "variants": 0,
-      "calls": 0,
-      "gaps": [
-        "variant=line, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=line, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=area, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=area, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=bar, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=bar, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=stacked-bar, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=stacked-bar, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=donut, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=donut, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=timeline, state=default: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "variant=timeline, state=hover: the blueprint has no series — add the axis to the spec in scripts/figma/expected-styles.ts",
-        "no variant to build"
-      ],
+      "status": "ready",
+      "variants": 347,
+      "calls": 5,
+      "gaps": [],
       "findings": [],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "axis"
-      ]
+      "minutes": 5,
+      "fits": true
     },
     {
       "name": "Checkbox",

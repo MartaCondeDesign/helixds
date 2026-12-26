@@ -67,6 +67,11 @@ pnpm helix brief <Name>     everything to read before building or changing a com
                             reading the contract for the contract hook)
 pnpm figma:blueprint <Name> (Storybook running) each variant's layers, auto layout, bound tokens, text styles, icons and
                             light/dark colors, read from code → .ai/figma-blueprint/{Name}.json
+pnpm figma:images <Name>    (Storybook running) a part code draws on a <canvas> (Chart, spec `images`) as one PNG per Figma
+                            variant → .ai/figma-images/{Name}/ (git-ignored, ~40 s for Chart's 347). figma:build draws
+                            that part as an image fill; after the build, `--batches <result.json>` gives the layers to
+                            fill 60 at a time for the Figma MCP's upload_assets, `--post <batch> <urls.json>` sends them
+                            (owner 2026-12-26: a picture doesn't follow dark mode)
 pnpm figma:build <Name>     the use_figma script that builds the whole new set from the blueprint + figma-map: page,
                             variants, bindings, other Helix components as instances, one combineAsVariants, properties,
                             Propstar table, doc card, and the Phase 6 audit at the end. Prints the plan, its gaps and what

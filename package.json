@@ -109,6 +109,7 @@
     "prepare": "husky && tsx scripts/generate-changelog.ts",
     "figma:expected": "tsx scripts/figma/expected-styles.ts",
     "figma:blueprint": "tsx scripts/figma/blueprint.ts",
+    "figma:images": "tsx scripts/figma/images.ts",
     "figma:build": "tsx scripts/figma/build.ts",
     "figma:rehearse": "tsx scripts/figma/rehearse-all.ts",
     "figma:spec": "tsx scripts/figma/spec.ts",

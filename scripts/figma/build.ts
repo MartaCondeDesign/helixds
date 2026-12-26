@@ -25,6 +25,7 @@ import path from 'path';
 import { ICON_STROKE_PX_BY_SIZE } from '../../packages/core/src/components/Icon/iconStroke.ts';
 import type { Blueprint, BpNode, Paint } from './blueprint.ts';
 import { setComponent, delegateOf } from './prop-rule.ts';
+import { SPECS } from './expected-styles.ts';
 
 const layersOf = (t: BpNode): BpNode[] => [t, ...t.children.flatMap(layersOf)];
 
@@ -130,6 +131,7 @@ export function plan(name: string) {
   // also any count of a child component's instances (AvatarGroup's avatars = 1…7): a VARIANT of whole numbers that the
   // contract's figma.childProps names an item for is drawn the same way
   const counted = (a: { name: string; values: string[] }) => a.values.length > 1 && a.values.every(x => /^\d+$/.test(x)) && !!contract.figma?.childProps?.[a.name.replace(/\.$/, '')]?.[0]?.component;
+  const images = SPECS[name]?.images;
   const listAxis = axes.find(a => (map[a.name] as any)?.rule === 'list-count' || counted(a));
   const item: string | undefined = listAxis && contract.figma?.childProps?.[listAxis.name]?.[0]?.component;
   // with no item component (FAB's actions are its own buttons, not another Helix component) each row is drawn as code's
@@ -248,10 +250,14 @@ export function plan(name: string) {
     const extra = Object.entries(all).filter(([k]) => !axisNames.has(k));
     if (extra.some(([k, v]) => v !== (defaults[k] || 'false'))) continue; // a spec axis Figma doesn't have (hideLabel → BOOLEAN): drawn at its default only
     const props = Object.fromEntries(axes.filter(a => a.name in all).map(a => [a.name, all[a.name]!]));
-    const missing = axes.filter(a => !(a.name in all) && a !== listAxis).map(a => a.name);
+    // a part code draws on a canvas (Chart): one variant per picture figma:images rendered, each with its own counts
+    const combos = images ? images.combos().filter(c => Object.entries(all).every(([k, v]) => !(k in c.props) || c.props[k] === v)) : null;
+    const missing = axes.filter(a => !(a.name in all) && a !== listAxis && !combos?.some(c => a.name in c.props)).map(a => a.name);
     if (missing.length) { problems.push(`${key}: the blueprint has no ${missing.join(', ')} — add the axis to the spec in scripts/figma/expected-styles.ts`); continue; }
-    for (let count of listAxis ? listAxis.values : [null]) {
+    for (const run of combos ? combos.map(combo => ({ count: null as string | null, combo })) : (listAxis ? listAxis.values : [null]).map(count => ({ count, combo: null }))) {
+    let count = run.count; const combo = run.combo;
     if (count) props[listAxis!.name] = count;
+    if (combo) Object.assign(props, combo.props);
     const vname = axes.map(a => `${a.name}=${props[a.name]}`).join(', ');
     if (seen.has(vname)) continue; seen.add(vname);
     const treeKey = Object.keys(bp.trees).find(t => { const tp = parse(t); return Object.entries(tp).every(([k, v]) => k in all ? all[k] === v : v === (defaults[k] || 'false')); });
@@ -300,6 +306,17 @@ export function plan(name: string) {
       for (const c of n.children as Node[]) annotate(c, n);
     })(tree, null);
     if (count) listRows(tree, Number(count), item, vname);
+    if (combo) {
+      const pic = layers(tree as BpNode).find(n => n.layer === images!.part) as Node | undefined;
+      if (!pic) problems.push(`${vname}: no ${images!.part} layer to draw the picture in`);
+      // '@variant': the variant's own name, filled in by the script, so every canvas layer is the same and is sent once
+      else { pic.kind = 'frame'; pic.children = []; (pic as any).image = '@variant'; delete pic.layout; }
+      const child: string | undefined = contract.figma?.childProps?.[combo.rows.axis]?.[0]?.component;
+      listRows(tree, combo.rows.names.length, child, vname);
+      // each row's name, as the picture shows it (Series 1…, a donut's slices)
+      let i = 0;
+      for (const n of layers(tree as BpNode) as Node[]) if (n.kind === 'instance' && n.of?.component === child) (n.of as any).props = { ...(n.of as any).props, label: combo.rows.names[i++] };
+    }
     if (delegated.length && (props.state === 'open' || !(bp.states ?? []).includes('open'))) {
       const at = tree.children.findIndex(c => layers(c).some(n => n.layer === bp.ring || n.layer === `${prefix}-wrapper` || n.layer === `${prefix}-trigger`));
       for (const child of delegated) {
