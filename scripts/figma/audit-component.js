@@ -162,7 +162,9 @@ for (const variant of VARIANTS) {
     const has = Array.isArray(n.strokes) && n.strokes.length > 0;
     // per-side borders (a bottom-only divider) have a mixed strokeWeight: compare the four sides instead
     const weight = typeof n.strokeWeight === 'symbol' ? [n.strokeTopWeight, n.strokeRightWeight, n.strokeBottomWeight, n.strokeLeftWeight].join('/') : `${n.strokeWeight}`;
-    (strokeByLayer[key] ??= []).push(has ? weight : 'none');
+    // grouped by orientation: a border that turns with the layout (Tabs' list line: bottom when horizontal, right
+    // when vertical, as code draws it) is the same border on another side, not a state adding one (owner 2026-12-26)
+    ((strokeByLayer[key] ??= {})[variant.variantProperties?.orientation ?? ''] ??= []).push(has ? weight : 'none');
     // code is border-box: the border takes space (1 border + padding = the distance to the content). An
     // auto-layout frame whose stroke sits outside the layout is 2px narrower and its content 1px closer to
     // the edge than in code — Badge, Input and Textarea had exactly this.
@@ -174,9 +176,14 @@ for (const variant of VARIANTS) {
   };
   visit(variant);
 }
-for (const [layer, weights] of Object.entries(strokeByLayer)) {
-  const set_ = [...new Set(weights)];
-  if (set_.length > 1) issues.border.push(`${layer}: border ${set_.join(' / ')} across variants — keep the border in every state and change only its color`);
+for (const [layer, byOrientation] of Object.entries(strokeByLayer)) {
+  const groups = Object.values(byOrientation).map(w => [...new Set(w)]);
+  const bad = groups.find(g => g.length > 1);
+  if (bad) { issues.border.push(`${layer}: border ${bad.join(' / ')} across variants — keep the border in every state and change only its color`); continue; }
+  // across orientations the same border may sit on another side: same presence, same side weights in any order
+  const sides = w => w === 'none' ? 'none' : w.split('/').map(Number).sort((x, y) => x - y).join('/');
+  const all = [...new Set(groups.map(g => g[0]))];
+  if (all.length > 1 && new Set(all.map(sides)).size > 1) issues.border.push(`${layer}: border ${all.join(' / ')} across orientations — the same border, turned with the layout, is the only difference allowed`);
 }
 
 // 4 states

@@ -1265,12 +1265,12 @@
       "variantsMatch": true,
       "tokensMatch": true,
       "lastChecked": "2026-12-26",
-      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Mirrored to the Community file (figmaCommunityFileKey) the same day: page 767:136, TabsItem 767:168, Tabs 767:447; audit passed there too. PANEL → SLOT 2026-12-05 (owner): the panel is the code's children slot. Community file: every Tabs variant's text panel replaced by a native SLOT property `children` (layer children, padding-top bound to spacing/component/m like before), empty by default — Figma draws an empty drop zone; doc-card description = new purpose. Audit passed there (auditCommunity). The official file is now 7w45 (owner 2026-12-05): its audit is the audit; 8iTi is retired. UPDATED 2026-12-26 (owner asked): TabsItem tabs-tab-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. REBUILT 2026-12-26 (owner chose to rebuild): new VARIANT orientation (horizontal|vertical) on Tabs and on TabsItem, both sets rebuilt from scratch with one combineAsVariants each and the old sets 767:447 / 767:168 deleted (no instances outside their page in this file; library consumers lose the link). TabsItem 966:199: selected x state x orientation, 14 variants; vertical puts the 2px indicator on the right edge. Tabs 966:840: options 2-7 x icon. x orientation, 24 variants + children SLOT; vertical = tabs-list column (width of its widest tab, items fill) with its 1px line on the right, slot with paddingLeft spacing/component/m. Propstar tables redrawn.",
+      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Mirrored to the Community file (figmaCommunityFileKey) the same day: page 767:136, TabsItem 767:168, Tabs 767:447; audit passed there too. PANEL → SLOT 2026-12-05 (owner): the panel is the code's children slot. Community file: every Tabs variant's text panel replaced by a native SLOT property `children` (layer children, padding-top bound to spacing/component/m like before), empty by default — Figma draws an empty drop zone; doc-card description = new purpose. Audit passed there (auditCommunity). The official file is now 7w45 (owner 2026-12-05): its audit is the audit; 8iTi is retired. UPDATED 2026-12-26 (owner asked): TabsItem tabs-tab-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. REBUILT 2026-12-26 (owner chose to rebuild): new VARIANT orientation (horizontal|vertical) on Tabs and on TabsItem, both sets rebuilt from scratch with one combineAsVariants each and the old sets 767:447 / 767:168 deleted (no instances outside their page in this file; library consumers lose the link). TabsItem 966:199: selected x state x orientation, 14 variants; vertical puts the 2px indicator on the right edge. Tabs 966:840: options 2-7 x icon. x orientation, 24 variants + children SLOT; vertical = tabs-list column (width of its widest tab, items fill) with its 1px line on the right, slot with paddingLeft spacing/component/m. Propstar tables redrawn. AUDIT PASSED 2026-12-26 after the owner's border rule (same border, turned with orientation).",
       "compSetId": "966:840",
       "syncedCommit": "53aa8e4408904e98a57aceb064d84c6d89e7e528",
       "audit": {
-        "pass": false,
-        "commit": "ec8439238466c97cbf95cb640b9215c42cf6e909",
+        "pass": true,
+        "commit": "c8e11b53258a82b393512ae5871012ad5d44c589",
         "date": "2026-12-26",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "setId": "966:840",
@@ -1280,7 +1280,7 @@
           "spacers": 0,
           "states": 0,
           "parity": 0,
-          "border": 1,
+          "border": 0,
           "fallback": 0,
           "layout": 0,
           "binding": 0,
@@ -1292,12 +1292,7 @@
           "toggles": 0,
           "names": 0
         },
-        "issues": {
-          "border": [
-            "tabs-list: border 0/0/1/0 / 0/1/0/0 across variants"
-          ]
-        },
-        "note": "Structural checks only (Tabs has no blueprint/spec yet, so no color or layout parity). The one border finding is tabs-list: bottom 1px when horizontal, right 1px when vertical, as code draws it; waiting on the owner to decide whether the audit should accept a border that moves with orientation. TabsItem (966:199) passed the full audit, every count 0."
+        "note": "Full generated audit (pnpm figma:build Tabs --audit, light and dark color parity + layout): passed, every count 0. The owner decided (2026-12-26) that across an orientation axis the same border may sit on another side: tabs-list has a 1px bottom line when horizontal and a 1px right line when vertical, as code draws it. The panel is the children SLOT, whose layer Figma names after its property, so the spec maps the layer children to the part tabs-panel. TabsItem (966:199) passed the full audit, every count 0."
       }
     },
     {

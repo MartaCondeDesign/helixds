@@ -35,10 +35,10 @@
       "name": "AvatarGroup",
       "status": "ready",
       "variants": 21,
-      "calls": 1,
+      "calls": 2,
       "gaps": [],
       "findings": [],
-      "minutes": 1,
+      "minutes": 2,
       "fits": true
     },
     {
