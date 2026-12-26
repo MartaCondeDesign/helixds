@@ -26,6 +26,7 @@ import { setComponent, delegateOf } from './prop-rule.ts';
 
 export type State = 'default' | 'hover' | 'press' | 'focus' | 'disabled' | 'invalid' | 'loading' | 'open' | 'checked' | 'indeterminate';
 export type PartSpec = { part: string; fill?: boolean; stroke?: boolean; text?: boolean; placeholder?: boolean; svg?: boolean }; // svg: size is the icon inside the slot, not the padded slot
+export type ImageCombo = { props: Record<string, string>; args: Record<string, unknown>; rows: { axis: string; names: string[] } };
 export type Spec = {
   story: string;                              // a story rendering exactly one instance from its args
   axes: Record<string, string[]>;             // Figma variant axes (besides state) -> values
@@ -52,6 +53,10 @@ export type Spec = {
   /** pnpm figma:blueprint only: extra story args that render every optional part (an icon, an error message), so the
    *  blueprint has a layer for each BOOLEAN / INSTANCE_SWAP property to toggle. Colors measured here are unaffected. */
   blueprintArgs?: Record<string, string | boolean> | ((v: Record<string, string>) => Record<string, string | boolean>);
+  /** A part code draws on a <canvas> (Chart): no layers to measure, so `pnpm figma:images` renders it as a picture for
+   *  every Figma variant (`combos`: its props, the story args that draw it, and the list whose rows the variant shows)
+   *  and figma:build draws that part as an image fill, its rows instances of the list's item (owner 2026-12-26). */
+  images?: { part: string; combos: () => ImageCombo[] };
   /** pnpm figma:build only: the layer a Figma property shows or fills, when code's part isn't named after the prop
    *  (Alert's `dismissible` shows alert-close). */
   layerFor?: Record<string, string>;
@@ -425,16 +430,18 @@ export const SPECS: Record<string, Spec> = {
   },
   Chart: {
     story: 'components-chart--default',
-    // categories and series are list-count axes: measured once from the story, drawn at every count
+    // categories and series are list-count axes: the layers are measured once, from a story with several legend rows
     axes: { variant: ['line', 'area', 'bar', 'stacked-bar', 'donut', 'timeline'] },
     states: ['default', 'hover'],
     args: v => ({ variant: v.variant! }),
+    locate: v => ({ story: v.variant === 'donut' ? 'components-chart--donut' : 'components-chart--stacked-bar', scope: '[data-helix-part="chart-root"]' }),
     parts: {
       '(root)': { part: 'chart-root' },
       'chart-legend': { part: 'chart-legend' },
       'chart-legend-swatch': { part: 'chart-legend-swatch', fill: true },
     },
     target: 'chart-canvas',
+    images: { part: 'chart-canvas', combos: chartCombos },
   },
   ChipGroup: {
     story: 'components-chipgroup--default',
@@ -961,3 +968,26 @@ async function main() {
 }
 // Run as a command (pnpm figma:expected), not when pnpm figma:blueprint imports the specs.
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();
+
+// Chart's Figma variants (347): every type at 2–12 categories × 1–6 series (the donut: one series, its categories in the
+// legend), plus hover once per type at its story's counts. Sample data is fixed, so a picture only changes with its code.
+function chartCombos(): ImageCombo[] {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const sources = ['Search', 'Direct', 'Social', 'Referral', 'Email', 'Ads', 'Partners', 'Events', 'Video', 'Podcast', 'Print', 'Other'];
+  const names = ['Series 1', 'Series 2', 'Series 3', 'Series 4', 'Series 5', 'Series 6'];
+  const value = (c: number, s: number) => 20 + ((c * 37 + s * 53 + c * s * 11) % 60);
+  const one = (variant: string, cats: number, series: number, state: string): ImageCombo => {
+    const donut = variant === 'donut';
+    const categories = (donut ? sources : months).slice(0, cats);
+    const data = Array.from({ length: donut ? 1 : series }, (_, s) => ({ name: donut ? 'Visits' : names[s]!, data: categories.map((_, c) => value(c, s)) }));
+    return { props: { variant, categories: String(cats), series: String(donut ? 1 : series), state },
+      args: { variant, categories, series: data, label: 'Chart', height: 280 },
+      rows: donut ? { axis: 'categories', names: categories } : { axis: 'series', names: data.map(d => d.name) } };
+  };
+  const out: ImageCombo[] = [];
+  for (const variant of ['line', 'area', 'bar', 'stacked-bar', 'donut', 'timeline']) {
+    for (let c = 2; c <= 12; c++) for (let s = 1; s <= (variant === 'donut' ? 1 : 6); s++) out.push(one(variant, c, s, 'default'));
+    out.push(one(variant, variant === 'donut' ? 4 : 6, variant === 'bar' ? 2 : variant === 'stacked-bar' ? 3 : 1, 'hover'));
+  }
+  return out;
+}

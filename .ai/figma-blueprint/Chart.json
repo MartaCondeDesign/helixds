@@ -57,7 +57,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 108.13,
+                "w": 64.28,
                 "h": 28
               },
               "children": [
@@ -102,7 +102,237 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Active users",
+                  "text": "High",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 2",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 83.7,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 2",
+                  "kind": "frame",
+                  "id": "6",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 2-text",
+                  "kind": "text",
+                  "id": "5",
+                  "text": "Medium",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 3",
+              "kind": "frame",
+              "id": "7",
+              "size": {
+                "w": 61.59,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 3",
+                  "kind": "frame",
+                  "id": "8",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 3-text",
+                  "kind": "text",
+                  "id": "7",
+                  "text": "Low",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -248,7 +478,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 108.13,
+                "w": 64.28,
                 "h": 28
               },
               "children": [
@@ -293,7 +523,237 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Active users",
+                  "text": "High",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 2",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 83.7,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 2",
+                  "kind": "frame",
+                  "id": "6",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 2-text",
+                  "kind": "text",
+                  "id": "5",
+                  "text": "Medium",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 3",
+              "kind": "frame",
+              "id": "7",
+              "size": {
+                "w": 61.59,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 3",
+                  "kind": "frame",
+                  "id": "8",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 3-text",
+                  "kind": "text",
+                  "id": "7",
+                  "text": "Low",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -439,7 +899,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 108.13,
+                "w": 64.28,
                 "h": 28
               },
               "children": [
@@ -484,7 +944,237 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Active users",
+                  "text": "High",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 2",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 83.7,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 2",
+                  "kind": "frame",
+                  "id": "6",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 2-text",
+                  "kind": "text",
+                  "id": "5",
+                  "text": "Medium",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 3",
+              "kind": "frame",
+              "id": "7",
+              "size": {
+                "w": 61.59,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 3",
+                  "kind": "frame",
+                  "id": "8",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 3-text",
+                  "kind": "text",
+                  "id": "7",
+                  "text": "Low",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -630,7 +1320,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 108.13,
+                "w": 64.28,
                 "h": 28
               },
               "children": [
@@ -675,7 +1365,237 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Active users",
+                  "text": "High",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 2",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 83.7,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 2",
+                  "kind": "frame",
+                  "id": "6",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 2-text",
+                  "kind": "text",
+                  "id": "5",
+                  "text": "Medium",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 3",
+              "kind": "frame",
+              "id": "7",
+              "size": {
+                "w": 61.59,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 3",
+                  "kind": "frame",
+                  "id": "8",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 3-text",
+                  "kind": "text",
+                  "id": "7",
+                  "text": "Low",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -821,7 +1741,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 58.69,
+                "w": 77.83,
                 "h": 28
               },
               "children": [
@@ -866,7 +1786,7 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Jan",
+                  "text": "Search",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -936,7 +1856,7 @@
               "kind": "frame",
               "id": "5",
               "size": {
-                "w": 58.95,
+                "w": 71.67,
                 "h": 28
               },
               "children": [
@@ -981,7 +1901,7 @@
                   "layer": "chart-legend-item 2-text",
                   "kind": "text",
                   "id": "5",
-                  "text": "Feb",
+                  "text": "Direct",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -1051,7 +1971,7 @@
               "kind": "frame",
               "id": "7",
               "size": {
-                "w": 60.11,
+                "w": 72.31,
                 "h": 28
               },
               "children": [
@@ -1096,7 +2016,7 @@
                   "layer": "chart-legend-item 3-text",
                   "kind": "text",
                   "id": "7",
-                  "text": "Mar",
+                  "text": "Social",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -1166,7 +2086,7 @@
               "kind": "frame",
               "id": "9",
               "size": {
-                "w": 58.16,
+                "w": 82.5,
                 "h": 28
               },
               "children": [
@@ -1211,237 +2131,7 @@
                   "layer": "chart-legend-item 4-text",
                   "kind": "text",
                   "id": "9",
-                  "text": "Apr",
-                  "size": {
-                    "w": 0,
-                    "h": 0
-                  },
-                  "children": [],
-                  "textAlign": "LEFT",
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
-                  },
-                  "textStyle": "textStyle/body/s/regular",
-                  "vars": {
-                    "text": "semantic.color.text.neutral.light"
-                  }
-                }
-              ],
-              "layout": {
-                "mode": "HORIZONTAL",
-                "primary": "MIN",
-                "counter": "CENTER",
-                "wrap": false
-              },
-              "sizing": {
-                "h": "HUG",
-                "v": "FILL"
-              },
-              "bind": {
-                "paddingTop": {
-                  "value": 4,
-                  "token": "semantic.spacing.2xs",
-                  "figma": "semantic.spacing.2xs"
-                },
-                "paddingRight": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "paddingBottom": {
-                  "value": 4,
-                  "token": "semantic.spacing.2xs",
-                  "figma": "semantic.spacing.2xs"
-                },
-                "paddingLeft": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "itemSpacing": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "cornerRadius": {
-                  "value": 6,
-                  "token": "semantic.radius.m",
-                  "figma": "semantic.radius.m"
-                },
-                "strokeWeight": {
-                  "value": 1,
-                  "token": null,
-                  "figma": null
-                }
-              }
-            },
-            {
-              "layer": "chart-legend-item 5",
-              "kind": "frame",
-              "id": "11",
-              "size": {
-                "w": 62.16,
-                "h": 28
-              },
-              "children": [
-                {
-                  "layer": "chart-legend-swatch 5",
-                  "kind": "frame",
-                  "id": "12",
-                  "size": {
-                    "w": 12,
-                    "h": 12
-                  },
-                  "children": [],
-                  "layout": {
-                    "mode": "VERTICAL",
-                    "primary": "MIN",
-                    "counter": "MIN",
-                    "wrap": false
-                  },
-                  "sizing": {
-                    "h": "FIXED",
-                    "v": "FIXED"
-                  },
-                  "bind": {
-                    "cornerRadius": {
-                      "value": 2,
-                      "token": "semantic.radius.xs",
-                      "figma": "semantic.radius.xs"
-                    },
-                    "width": {
-                      "value": 12,
-                      "token": "semantic.spacing.s",
-                      "figma": "semantic.spacing.s"
-                    },
-                    "height": {
-                      "value": 12,
-                      "token": "semantic.spacing.s",
-                      "figma": "semantic.spacing.s"
-                    }
-                  }
-                },
-                {
-                  "layer": "chart-legend-item 5-text",
-                  "kind": "text",
-                  "id": "11",
-                  "text": "May",
-                  "size": {
-                    "w": 0,
-                    "h": 0
-                  },
-                  "children": [],
-                  "textAlign": "LEFT",
-                  "sizing": {
-                    "h": "HUG",
-                    "v": "HUG"
-                  },
-                  "textStyle": "textStyle/body/s/regular",
-                  "vars": {
-                    "text": "semantic.color.text.neutral.light"
-                  }
-                }
-              ],
-              "layout": {
-                "mode": "HORIZONTAL",
-                "primary": "MIN",
-                "counter": "CENTER",
-                "wrap": false
-              },
-              "sizing": {
-                "h": "HUG",
-                "v": "FILL"
-              },
-              "bind": {
-                "paddingTop": {
-                  "value": 4,
-                  "token": "semantic.spacing.2xs",
-                  "figma": "semantic.spacing.2xs"
-                },
-                "paddingRight": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "paddingBottom": {
-                  "value": 4,
-                  "token": "semantic.spacing.2xs",
-                  "figma": "semantic.spacing.2xs"
-                },
-                "paddingLeft": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "itemSpacing": {
-                  "value": 8,
-                  "token": "semantic.spacing.xs",
-                  "figma": "semantic.spacing.xs"
-                },
-                "cornerRadius": {
-                  "value": 6,
-                  "token": "semantic.radius.m",
-                  "figma": "semantic.radius.m"
-                },
-                "strokeWeight": {
-                  "value": 1,
-                  "token": null,
-                  "figma": null
-                }
-              }
-            },
-            {
-              "layer": "chart-legend-item 6",
-              "kind": "frame",
-              "id": "13",
-              "size": {
-                "w": 59.05,
-                "h": 28
-              },
-              "children": [
-                {
-                  "layer": "chart-legend-swatch 6",
-                  "kind": "frame",
-                  "id": "14",
-                  "size": {
-                    "w": 12,
-                    "h": 12
-                  },
-                  "children": [],
-                  "layout": {
-                    "mode": "VERTICAL",
-                    "primary": "MIN",
-                    "counter": "MIN",
-                    "wrap": false
-                  },
-                  "sizing": {
-                    "h": "FIXED",
-                    "v": "FIXED"
-                  },
-                  "bind": {
-                    "cornerRadius": {
-                      "value": 2,
-                      "token": "semantic.radius.xs",
-                      "figma": "semantic.radius.xs"
-                    },
-                    "width": {
-                      "value": 12,
-                      "token": "semantic.spacing.s",
-                      "figma": "semantic.spacing.s"
-                    },
-                    "height": {
-                      "value": 12,
-                      "token": "semantic.spacing.s",
-                      "figma": "semantic.spacing.s"
-                    }
-                  }
-                },
-                {
-                  "layer": "chart-legend-item 6-text",
-                  "kind": "text",
-                  "id": "13",
-                  "text": "Jun",
+                  "text": "Referral",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -1587,7 +2277,7 @@
               "kind": "frame",
               "id": "3",
               "size": {
-                "w": 108.13,
+                "w": 64.28,
                 "h": 28
               },
               "children": [
@@ -1632,7 +2322,237 @@
                   "layer": "chart-legend-item-text",
                   "kind": "text",
                   "id": "3",
-                  "text": "Active users",
+                  "text": "High",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 2",
+              "kind": "frame",
+              "id": "5",
+              "size": {
+                "w": 83.7,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 2",
+                  "kind": "frame",
+                  "id": "6",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 2-text",
+                  "kind": "text",
+                  "id": "5",
+                  "text": "Medium",
+                  "size": {
+                    "w": 0,
+                    "h": 0
+                  },
+                  "children": [],
+                  "textAlign": "LEFT",
+                  "sizing": {
+                    "h": "HUG",
+                    "v": "HUG"
+                  },
+                  "textStyle": "textStyle/body/s/regular",
+                  "vars": {
+                    "text": "semantic.color.text.neutral.light"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "HORIZONTAL",
+                "primary": "MIN",
+                "counter": "CENTER",
+                "wrap": false
+              },
+              "sizing": {
+                "h": "HUG",
+                "v": "FILL"
+              },
+              "bind": {
+                "paddingTop": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingRight": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "paddingBottom": {
+                  "value": 4,
+                  "token": "semantic.spacing.2xs",
+                  "figma": "semantic.spacing.2xs"
+                },
+                "paddingLeft": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "itemSpacing": {
+                  "value": 8,
+                  "token": "semantic.spacing.xs",
+                  "figma": "semantic.spacing.xs"
+                },
+                "cornerRadius": {
+                  "value": 6,
+                  "token": "semantic.radius.m",
+                  "figma": "semantic.radius.m"
+                },
+                "strokeWeight": {
+                  "value": 1,
+                  "token": null,
+                  "figma": null
+                }
+              }
+            },
+            {
+              "layer": "chart-legend-item 3",
+              "kind": "frame",
+              "id": "7",
+              "size": {
+                "w": 61.59,
+                "h": 28
+              },
+              "children": [
+                {
+                  "layer": "chart-legend-swatch 3",
+                  "kind": "frame",
+                  "id": "8",
+                  "size": {
+                    "w": 12,
+                    "h": 12
+                  },
+                  "children": [],
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "wrap": false
+                  },
+                  "sizing": {
+                    "h": "FIXED",
+                    "v": "FIXED"
+                  },
+                  "bind": {
+                    "cornerRadius": {
+                      "value": 2,
+                      "token": "semantic.radius.xs",
+                      "figma": "semantic.radius.xs"
+                    },
+                    "width": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    },
+                    "height": {
+                      "value": 12,
+                      "token": "semantic.spacing.s",
+                      "figma": "semantic.spacing.s"
+                    }
+                  }
+                },
+                {
+                  "layer": "chart-legend-item 3-text",
+                  "kind": "text",
+                  "id": "7",
+                  "text": "Low",
                   "size": {
                     "w": 0,
                     "h": 0
@@ -1741,6 +2661,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1752,6 +2686,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1767,6 +2715,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1778,6 +2740,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1793,6 +2769,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1804,6 +2794,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1819,6 +2823,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1830,6 +2848,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1845,6 +2877,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1856,6 +2902,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1871,6 +2931,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1882,6 +2956,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1897,6 +2985,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1908,6 +3010,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1923,6 +3039,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -1934,6 +3064,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -1970,20 +3114,6 @@
         },
         "chart-legend-item 4-text": {
           "text": "#475569"
-        },
-        "chart-legend-item 5": {},
-        "chart-legend-swatch 5": {
-          "fill": "#1d4ed8"
-        },
-        "chart-legend-item 5-text": {
-          "text": "#475569"
-        },
-        "chart-legend-item 6": {},
-        "chart-legend-swatch 6": {
-          "fill": "#64748b"
-        },
-        "chart-legend-item 6-text": {
-          "text": "#475569"
         }
       },
       "dark": {
@@ -2016,20 +3146,6 @@
           "fill": "#dbeafe"
         },
         "chart-legend-item 4-text": {
-          "text": "#94a3b8"
-        },
-        "chart-legend-item 5": {},
-        "chart-legend-swatch 5": {
-          "fill": "#3b82f6"
-        },
-        "chart-legend-item 5-text": {
-          "text": "#94a3b8"
-        },
-        "chart-legend-item 6": {},
-        "chart-legend-swatch 6": {
-          "fill": "#94a3b8"
-        },
-        "chart-legend-item 6-text": {
           "text": "#94a3b8"
         }
       }
@@ -2066,20 +3182,6 @@
         },
         "chart-legend-item 4-text": {
           "text": "#475569"
-        },
-        "chart-legend-item 5": {},
-        "chart-legend-swatch 5": {
-          "fill": "#1d4ed8"
-        },
-        "chart-legend-item 5-text": {
-          "text": "#475569"
-        },
-        "chart-legend-item 6": {},
-        "chart-legend-swatch 6": {
-          "fill": "#64748b"
-        },
-        "chart-legend-item 6-text": {
-          "text": "#475569"
         }
       },
       "dark": {
@@ -2113,20 +3215,6 @@
         },
         "chart-legend-item 4-text": {
           "text": "#94a3b8"
-        },
-        "chart-legend-item 5": {},
-        "chart-legend-swatch 5": {
-          "fill": "#3b82f6"
-        },
-        "chart-legend-item 5-text": {
-          "text": "#94a3b8"
-        },
-        "chart-legend-item 6": {},
-        "chart-legend-swatch 6": {
-          "fill": "#94a3b8"
-        },
-        "chart-legend-item 6-text": {
-          "text": "#94a3b8"
         }
       }
     },
@@ -2141,6 +3229,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -2152,6 +3254,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }
@@ -2167,6 +3283,20 @@
         },
         "chart-legend-item-text": {
           "text": "#475569"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#1e3a8a"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#475569"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#3b82f6"
+        },
+        "chart-legend-item 3-text": {
+          "text": "#475569"
         }
       },
       "dark": {
@@ -2178,6 +3308,20 @@
           "fill": "#2563eb"
         },
         "chart-legend-item-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 2": {},
+        "chart-legend-swatch 2": {
+          "fill": "#bfdbfe"
+        },
+        "chart-legend-item 2-text": {
+          "text": "#94a3b8"
+        },
+        "chart-legend-item 3": {},
+        "chart-legend-swatch 3": {
+          "fill": "#60a5fa"
+        },
+        "chart-legend-item 3-text": {
           "text": "#94a3b8"
         }
       }

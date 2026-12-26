@@ -210,7 +210,9 @@ const built = await (async () => {
     f.fills = [];
     const fill = p.fill && paintOf(p.fill, comp, where); if (fill) f.fills = [fill];
     // a photo (<img>): an image fill, a 1×1 grey placeholder the designer replaces (code's photo isn't reachable from Figma)
-    if (n.image) { f.fills = [...f.fills, { type: 'IMAGE', scaleMode: 'FILL', imageHash: placeholder().hash }]; todo.push(`${where}: a photo in code: drop one in the image fill`); }
+    // a canvas drawn as a picture (Chart): its picture is uploaded onto this layer after the build (pnpm figma:images)
+    if (typeof n.image === 'string') { f.fills = [...f.fills, { type: 'IMAGE', scaleMode: 'FIT', imageHash: placeholder().hash }]; pictures.push({ variant: n.image === '@variant' ? vname : n.image, id: f.id }); }
+    else if (n.image) { f.fills = [...f.fills, { type: 'IMAGE', scaleMode: 'FILL', imageHash: placeholder().hash }]; todo.push(`${where}: a photo in code: drop one in the image fill`); }
     if (p.stroke) {
       const s = paintOf(p.stroke, comp, where);
       if (s) { f.strokes = [p.strokeHidden ? { ...s, visible: false } : s]; f.strokeAlign = 'INSIDE'; f.strokesIncludedInLayout = true; }
@@ -285,6 +287,7 @@ const built = await (async () => {
   // one grey pixel (PNG), the image every photo layer starts with
   let ph; const placeholder = () => ph ??= figma.createImage(figma.base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO4c+fOfwAIIgNS6K4fvQAAAABJRU5ErkJggg=='));
   // elevation: a layer that casts code's shadow gets the Effect Style of that scale (shadow / l, tokens-to-figma Phase 8)
+  const pictures = [];
   const shadowed = [];
   const effectStyles = await figma.getLocalEffectStylesAsync();
   const applyShadows = async () => {
@@ -346,7 +349,7 @@ const built = await (async () => {
     comps.push(comp);
   }
   for (const inst of exposed) inst.isExposedInstance = true; // its properties show on this component's own panel
-  if (part && part.i < part.n) return { stop: true, part: `${part.i} of ${part.n}`, variants: `${comps.length} of ${part.total} drawn`, next: `run part ${part.i + 1}`, todo: [...new Set(todo)] };
+  if (part && part.i < part.n) return { stop: true, part: `${part.i} of ${part.n}`, variants: `${comps.length} of ${part.total} drawn`, next: `run part ${part.i + 1}`, todo: [...new Set(todo)], ...(pictures.length ? { images: pictures } : {}) };
   if (part && comps.length !== part.total) return { error: `${comps.length} of ${part.total} variants are on the page: run the parts that are missing (1 to ${part.n - 1}) first, then this one again.` };
   if (part) { comps.sort((a, b) => (b.name === part.first) - (a.name === part.first)); for (const c of comps) c.setSharedPluginData('helix', 'build', ''); }
   // ── ONE combineAsVariants (calling it twice corrupts the set, with no repair API) ──
@@ -386,6 +389,6 @@ const built = await (async () => {
     props.push({ name: prop.name, type: prop.type, layer: prop.layer, wired });
   }
   for (const [layer, r] of refs) layer.componentPropertyReferences = r;
-  return { setId: set.id, pageId: page.id, docId: doc.id, variants: members.length, props, todo: [...new Set(todo)] };
+  return { setId: set.id, pageId: page.id, docId: doc.id, variants: members.length, props, todo: [...new Set(todo)], ...(pictures.length ? { images: pictures } : {}) };
 })();
 if (built.error || built.stop) return built;
