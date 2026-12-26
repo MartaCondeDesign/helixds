@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem (latest commit)
+- 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([#120](https://github.com/MartaCondeDesign/helixds/pull/120))
+  - Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem
 - 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([`c8e11b5`](https://github.com/MartaCondeDesign/helixds/commit/c8e11b5))
   - Figma: Tabs, NavItem, Table cell and List text at 14 px
   - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
