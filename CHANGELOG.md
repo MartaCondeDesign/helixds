@@ -7,20 +7,13 @@ one version). Entries come from commit subjects; the breaking/added/changed spli
 (conventional prefix first, then keywords), not a semver guarantee. **Migration notes** are written by hand
 in each breaking change's changeset (.changeset/README.md › Breaking changes) and say what to change.
 
-## [Unreleased] - not on npm yet (published: 0.2.1)
-
-### Migration notes
-
-- **Breaking:** AvatarGroup's `max` prop is now `maxVisible`. `max` stays the latest value a user can pick (Calendar, DatePicker, DateRangePicker) (#97).
-  **Migration:** rename the prop, `<AvatarGroup max={3} />` → `<AvatarGroup maxVisible={3} />`. Same meaning: how many avatars show before the `+N`.
-- **Breaking:** FAB's `actions` prop is now `options`, the name Menu uses for its list. `actions` stays PageHeader's slot, so one name no longer means two things (#96).
-  **Migration:** rename the prop, `<FAB actions={items} />` → `<FAB options={items} />`. Each entry keeps its shape (`FABAction`).
-- **Breaking:** `ComponentDoc` no longer has `tokens`.
-  **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
+## [Unreleased] - not on npm yet (published: 0.3.0)
 
 ### Changed & fixed
 
-- 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([#120](https://github.com/MartaCondeDesign/helixds/pull/120))
+- 2026-12-26 — Version Packages (#71) ([#71](https://github.com/MartaCondeDesign/helixds/pull/71))
+  - Version Packages
+- 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
   - Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem
 - 2026-12-26 — Figma: la línea de Tabs puede cambiar de lado con orientation (#119) ([`416f018`](https://github.com/MartaCondeDesign/helixds/commit/416f018))
   - Figma audit: a border may turn with orientation (Tabs list line), Tabs audit passes
