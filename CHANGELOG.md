@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([#118](https://github.com/MartaCondeDesign/helixds/pull/118))
+- 2026-12-26 — Figma audit: a border may turn with orientation (Tabs list line), Tabs audit passes (latest commit)
+- 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([`c8e11b5`](https://github.com/MartaCondeDesign/helixds/commit/c8e11b5))
   - Figma: Tabs, NavItem, Table cell and List text at 14 px
   - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
 - 2026-12-26 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([`f6158ad`](https://github.com/MartaCondeDesign/helixds/commit/f6158ad))

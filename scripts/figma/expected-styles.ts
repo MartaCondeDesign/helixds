@@ -455,7 +455,9 @@ export const SPECS: Record<string, Spec> = {
       '(root)': { part: 'tabs-root' },
       'tabs-list': { part: 'tabs-list', stroke: true },
       'tabs-indicator': { part: 'tabs-indicator', fill: true },
-      'tabs-panel': { part: 'tabs-panel', text: true },
+      // the panel is a native Figma SLOT: Figma names a slot's layer after its property (children), so the layer can't
+      // be called tabs-panel; its text is the story's content, not Tabs' own paint (owner 2026-12-26)
+      children: { part: 'tabs-panel' },
     },
     target: 'tabs-root',
   },

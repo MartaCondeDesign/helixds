@@ -13,9 +13,7 @@
         "tabs-indicator": {
           "fill": "#2563eb"
         },
-        "tabs-panel": {
-          "fill": "#0f172a"
-        }
+        "children": {}
       },
       "dark": {
         "(root)": {},
@@ -25,9 +23,7 @@
         "tabs-indicator": {
           "fill": "#2563eb"
         },
-        "tabs-panel": {
-          "fill": "#f1f5f9"
-        }
+        "children": {}
       }
     },
     "orientation=vertical": {
@@ -39,9 +35,7 @@
         "tabs-indicator": {
           "fill": "#2563eb"
         },
-        "tabs-panel": {
-          "fill": "#0f172a"
-        }
+        "children": {}
       },
       "dark": {
         "(root)": {},
@@ -51,62 +45,16 @@
         "tabs-indicator": {
           "fill": "#2563eb"
         },
-        "tabs-panel": {
-          "fill": "#f1f5f9"
-        }
+        "children": {}
       }
     }
   },
   "layout": {
     "orientation=horizontal": {
-      "(root)": {},
-      "tabs-panel": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
-          "token": null,
-          "figma": null
-        },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
-          "figma": null
-        }
-      }
+      "(root)": {}
     },
     "orientation=vertical": {
-      "(root)": {},
-      "tabs-panel": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
-          "token": null,
-          "figma": null
-        },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
-          "figma": null
-        }
-      }
+      "(root)": {}
     }
   }
 }
