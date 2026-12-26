@@ -24,7 +24,13 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — FAB ready in the Figma builder: its own actions, as code draws them (latest commit)
+- 2026-12-26 — Merge remote-tracking branch 'origin/main' into claude/project-thread-utt0ws (latest commit)
+- 2026-12-26 — FAB ready in the Figma builder: its own actions, as code draws them ([`c4fc219`](https://github.com/MartaCondeDesign/helixds/commit/c4fc219))
+- 2026-12-26 — Pages/Projects and Pages/Notifications (#116) ([`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd29))
+  - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
+  - Notifications: filter 16px above the Cards, Cards 24px apart
+  - Blocks 16px apart on every page, filter 16px above its block (page-structure rule)
+  - List text at 14px: label body.m.medium, description and end text body.m.regular
 - 2026-12-25 — Update CHANGELOG.md for #117 ([`fc27163`](https://github.com/MartaCondeDesign/helixds/commit/fc27163))
 - 2026-12-25 — Regenerate figma-map ([`9c2f0a2`](https://github.com/MartaCondeDesign/helixds/commit/9c2f0a2))
 - 2026-12-25 — Figma builder: owner's token choices, specs for every core component, 35 of 39 ready ([`e27e5a1`](https://github.com/MartaCondeDesign/helixds/commit/e27e5a1))

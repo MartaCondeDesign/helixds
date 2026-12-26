@@ -3077,19 +3077,19 @@
   }
 
   [data-helix-part="list-item-label"] {
-    font-family: var(--helix-textStyle-body-s-medium-fontFamily);
-    font-size:   var(--helix-textStyle-body-s-medium-fontSize);
-    font-weight: var(--helix-textStyle-body-s-medium-fontWeight);
-    line-height: var(--helix-textStyle-body-s-medium-lineHeight);
+    font-family: var(--helix-textStyle-body-m-medium-fontFamily);
+    font-size:   var(--helix-textStyle-body-m-medium-fontSize);
+    font-weight: var(--helix-textStyle-body-m-medium-fontWeight);
+    line-height: var(--helix-textStyle-body-m-medium-lineHeight);
     color:       var(--helix-color-text-neutral);
   }
 
   [data-helix-part="list-item-description"],
   [data-helix-part="list-item-label-end"] {
-    font-family: var(--helix-textStyle-caption-regular-fontFamily);
-    font-size:   var(--helix-textStyle-caption-regular-fontSize);
-    font-weight: var(--helix-textStyle-caption-regular-fontWeight);
-    line-height: var(--helix-textStyle-caption-regular-lineHeight);
+    font-family: var(--helix-textStyle-body-m-regular-fontFamily);
+    font-size:   var(--helix-textStyle-body-m-regular-fontSize);
+    font-weight: var(--helix-textStyle-body-m-regular-fontWeight);
+    line-height: var(--helix-textStyle-body-m-regular-lineHeight);
     color:       var(--helix-color-text-neutral-light);
   }
   [data-helix-part="list-item-label-end"] {
