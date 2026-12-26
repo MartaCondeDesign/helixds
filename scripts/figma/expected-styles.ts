@@ -464,7 +464,7 @@ export const SPECS: Record<string, Spec> = {
   },
   TabsItem: {
     story: 'components-tabs--default',
-    axes: { selected: ['false', 'true'] },
+    axes: { selected: ['false', 'true'], orientation: ['horizontal', 'vertical'] }, // orientation: the indicator moves to the right edge (owner 2026-12-26)
     states: ['default', 'hover', 'focus', 'disabled'],
     args: () => ({}),
     parts: { 'tabs-tab-label': { part: 'tabs-tab-label', text: true }, 'tabs-indicator': { part: 'tabs-indicator', fill: true } },
@@ -473,7 +473,7 @@ export const SPECS: Record<string, Spec> = {
     locate: (v, s) => {
       if (s === 'disabled') return { story: 'components-tabs--with-disabled-tab', scope: '[data-helix-part="tabs-tab"]:disabled' };
       const sel = v.selected === 'true' ? '[data-helix-part="tabs-tab"][aria-selected="true"]' : '[data-helix-part="tabs-tab"][aria-selected="false"]:not(:disabled)';
-      return { story: 'components-tabs--default', scope: sel };
+      return { story: v.orientation === 'vertical' ? 'components-tabs--vertical' : 'components-tabs--default', scope: sel };
     },
   },
   Popover: {

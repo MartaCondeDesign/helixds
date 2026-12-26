@@ -326,7 +326,7 @@
           "vertical"
         ],
         "codeProp": "orientation",
-        "description": "On Tabs: horizontal, the row above the slot; vertical, a column to its left with the line on its right edge."
+        "description": "On Tabs and on TabsItem (owner 2026-12-26). On Tabs: horizontal, the row above the slot; vertical, a column to its left with the line on its right edge. On TabsItem: where the selected tab's indicator sits, under the tab (horizontal) or on its right edge (vertical); a Figma instance can't move that layer, so the item carries the axis too."
       },
       {
         "name": "selected",

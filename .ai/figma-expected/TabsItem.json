@@ -7,7 +7,7 @@
     "disabled"
   ],
   "colors": {
-    "selected=false, state=default": {
+    "selected=false, orientation=horizontal, state=default": {
       "light": {
         "tabs-tab-label": {
           "fill": "#475569"
@@ -19,7 +19,7 @@
         }
       }
     },
-    "selected=false, state=hover": {
+    "selected=false, orientation=horizontal, state=hover": {
       "light": {
         "tabs-tab-label": {
           "fill": "#0f172a"
@@ -31,7 +31,7 @@
         }
       }
     },
-    "selected=false, state=focus": {
+    "selected=false, orientation=horizontal, state=focus": {
       "light": {
         "tabs-tab-label": {
           "fill": "#475569"
@@ -43,7 +43,7 @@
         }
       }
     },
-    "selected=false, state=disabled": {
+    "selected=false, orientation=horizontal, state=disabled": {
       "light": {
         "tabs-tab-label": {
           "fill": "#94a3b8"
@@ -55,7 +55,55 @@
         }
       }
     },
-    "selected=true, state=default": {
+    "selected=false, orientation=vertical, state=default": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#475569"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#94a3b8"
+        }
+      }
+    },
+    "selected=false, orientation=vertical, state=hover": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#0f172a"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#f1f5f9"
+        }
+      }
+    },
+    "selected=false, orientation=vertical, state=focus": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#475569"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#94a3b8"
+        }
+      }
+    },
+    "selected=false, orientation=vertical, state=disabled": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#94a3b8"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#475569"
+        }
+      }
+    },
+    "selected=true, orientation=horizontal, state=default": {
       "light": {
         "tabs-tab-label": {
           "fill": "#0f172a"
@@ -73,7 +121,7 @@
         }
       }
     },
-    "selected=true, state=hover": {
+    "selected=true, orientation=horizontal, state=hover": {
       "light": {
         "tabs-tab-label": {
           "fill": "#0f172a"
@@ -91,7 +139,61 @@
         }
       }
     },
-    "selected=true, state=focus": {
+    "selected=true, orientation=horizontal, state=focus": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#0f172a"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#f1f5f9"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      }
+    },
+    "selected=true, orientation=vertical, state=default": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#0f172a"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#f1f5f9"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      }
+    },
+    "selected=true, orientation=vertical, state=hover": {
+      "light": {
+        "tabs-tab-label": {
+          "fill": "#0f172a"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      },
+      "dark": {
+        "tabs-tab-label": {
+          "fill": "#f1f5f9"
+        },
+        "tabs-indicator": {
+          "fill": "#2563eb"
+        }
+      }
+    },
+    "selected=true, orientation=vertical, state=focus": {
       "light": {
         "tabs-tab-label": {
           "fill": "#0f172a"
@@ -111,54 +213,104 @@
     }
   },
   "layout": {
-    "selected=false": {
+    "selected=false, orientation=horizontal": {
       "tabs-tab-label": {
         "fontSize": {
-          "value": 12,
+          "value": 14,
           "token": "component.tabs.fontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
-          "value": 18,
+          "value": 21,
           "token": "primitive.lineHeight.normal",
           "figma": null
         },
         "fontWeight": {
           "value": 500,
           "token": "component.tabs.fontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "textStyle/body/s/medium"
+        "textStyle": "textStyle/body/m/medium"
       }
     },
-    "selected=true": {
+    "selected=false, orientation=vertical": {
       "tabs-tab-label": {
         "fontSize": {
-          "value": 12,
+          "value": 14,
           "token": "component.tabs.fontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
-          "value": 18,
+          "value": 21,
           "token": "primitive.lineHeight.normal",
           "figma": null
         },
         "fontWeight": {
           "value": 500,
           "token": "component.tabs.fontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "textStyle/body/s/medium"
+        "textStyle": "textStyle/body/m/medium"
+      }
+    },
+    "selected=true, orientation=horizontal": {
+      "tabs-tab-label": {
+        "fontSize": {
+          "value": 14,
+          "token": "component.tabs.fontSize",
+          "figma": "textStyle/body/m/medium"
+        },
+        "lineHeight": {
+          "value": 21,
+          "token": "primitive.lineHeight.normal",
+          "figma": null
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.tabs.fontWeight",
+          "figma": "textStyle/body/m/medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "textStyle/body/m/medium"
+      }
+    },
+    "selected=true, orientation=vertical": {
+      "tabs-tab-label": {
+        "fontSize": {
+          "value": 14,
+          "token": "component.tabs.fontSize",
+          "figma": "textStyle/body/m/medium"
+        },
+        "lineHeight": {
+          "value": 21,
+          "token": "primitive.lineHeight.normal",
+          "figma": null
+        },
+        "fontWeight": {
+          "value": 500,
+          "token": "component.tabs.fontWeight",
+          "figma": "textStyle/body/m/medium"
+        },
+        "fontFamily": {
+          "value": "Inter",
+          "token": "primitive.fontFamily.sans",
+          "figma": null
+        },
+        "textStyle": "textStyle/body/m/medium"
       }
     }
   }

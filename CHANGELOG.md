@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Figma: Tabs, NavItem, Table cell and List text at 14 px (latest commit)
+- 2026-12-26 — Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical) (latest commit)
+- 2026-12-26 — Figma: Tabs, NavItem, Table cell and List text at 14 px ([`ec84392`](https://github.com/MartaCondeDesign/helixds/commit/ec84392))
 - 2026-12-26 — Pages/Projects and Pages/Notifications (#116) ([`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd29))
   - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
   - Notifications: filter 16px above the Cards, Cards 24px apart
