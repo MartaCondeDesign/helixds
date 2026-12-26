@@ -98,7 +98,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#475569"
@@ -117,7 +118,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#94a3b8"
@@ -260,7 +262,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#475569"
@@ -279,7 +282,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#94a3b8"
@@ -488,7 +492,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#475569"
@@ -504,7 +509,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#94a3b8"
@@ -626,7 +632,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#475569"
@@ -642,7 +649,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "date-range-picker-separator": {
           "fill": "#94a3b8"
@@ -740,24 +748,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       },
@@ -840,24 +838,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       },
@@ -940,24 +928,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       },
@@ -1040,24 +1018,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       },
@@ -1140,24 +1108,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       }
@@ -1217,24 +1175,14 @@
         "textStyle": "textStyle/body/m/medium"
       },
       "date-range-picker-separator": {
-        "fontSize": {
-          "value": 14,
-          "token": "primitive.fontSize.m",
-          "figma": null
-        },
-        "lineHeight": {
-          "value": 21,
-          "token": "primitive.lineHeight.normal",
-          "figma": null
-        },
-        "fontWeight": {
-          "value": 400,
+        "width": {
+          "value": 16,
           "token": null,
           "figma": null
         },
-        "fontFamily": {
-          "value": "Inter",
-          "token": "primitive.fontFamily.sans",
+        "height": {
+          "value": 16,
+          "token": null,
           "figma": null
         }
       }

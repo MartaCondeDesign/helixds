@@ -18,13 +18,18 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 - **Breaking:** `ComponentDoc` no longer has `tokens`.
   **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
 
+### ⚠️ Breaking changes
+
+- 2026-12-26 — DatePicker and DateRangePicker ready in the Figma builder; closeInset tokens removed (latest commit)
+
 ### Changed & fixed
 
-- 2026-12-25 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([#117](https://github.com/MartaCondeDesign/helixds/pull/117))
-  - figma:build: 28 de 39 componentes listos para Figma en menos de 5 min
-  - Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main)
-  - Figma builder: owner's token choices, specs for every core component, 35 of 39 ready
-  - Regenerate figma-map
+- 2026-12-25 — Update CHANGELOG.md for #117 ([`fc27163`](https://github.com/MartaCondeDesign/helixds/commit/fc27163))
+- 2026-12-25 — Regenerate figma-map ([`9c2f0a2`](https://github.com/MartaCondeDesign/helixds/commit/9c2f0a2))
+- 2026-12-25 — Figma builder: owner's token choices, specs for every core component, 35 of 39 ready ([`e27e5a1`](https://github.com/MartaCondeDesign/helixds/commit/e27e5a1))
+- 2026-12-25 — Update CHANGELOG.md for #117 ([`5488ea0`](https://github.com/MartaCondeDesign/helixds/commit/5488ea0))
+- 2026-12-25 — Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main) ([`b3c7ef3`](https://github.com/MartaCondeDesign/helixds/commit/b3c7ef3))
+- 2026-12-25 — figma:build: 28 de 39 componentes listos para Figma en menos de 5 min ([`7e7d92f`](https://github.com/MartaCondeDesign/helixds/commit/7e7d92f))
 - 2026-12-25 — Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110) ([`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2f))
   - Add Pages/Account Settings: Tabs, FileInput, Switch, SegmentedControl, Modal and Toast in one screen
   - Account Settings: sections without Cards, titled on the page and split by a line (Stripe-like)

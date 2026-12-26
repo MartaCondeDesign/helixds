@@ -381,6 +381,7 @@ export const SPECS: Record<string, Spec> = {
       'date-picker-error': { part: 'date-picker-error', text: true },
     },
     target: 'date-picker-wrapper',
+    focusTarget: 'date-picker-input', // focus lands in the text field; the wrapper shows it with :focus-within
   },
   DateRangePicker: {
     story: 'components-daterangepicker--default',
@@ -393,11 +394,12 @@ export const SPECS: Record<string, Spec> = {
       'date-range-picker-label': { part: 'date-range-picker-label', text: true },
       'date-range-picker-required': { part: 'date-range-picker-required', text: true },
       'date-range-picker-wrapper': { part: 'date-range-picker-wrapper', fill: true, stroke: true },
-      'date-range-picker-separator': { part: 'date-range-picker-separator', text: true },
+      'date-range-picker-separator': { part: 'date-range-picker-separator', text: true, svg: true },
       'date-range-picker-description': { part: 'date-range-picker-description', text: true },
       'date-range-picker-error': { part: 'date-range-picker-error', text: true },
     },
     target: 'date-range-picker-wrapper',
+    focusTarget: 'date-range-picker-start', // focus lands in the text field; the wrapper shows it with :focus-within
   },
   Table: {
     story: 'components-table--default',
@@ -756,6 +758,11 @@ function fromShorthand(shorthand: string, value: string, prop: string): string |
     const [t, r = t, b = t, l = r] = parts;
     return { 'padding-top': t, 'padding-right': r, 'padding-bottom': b, 'padding-left': l }[prop];
   }
+  // the logical ones, left to right: inline = left right, block = top bottom (DatePicker's padding-inline: s 2xs)
+  if (shorthand === 'padding-inline') return { 'padding-left': at(0), 'padding-right': at(1) }[prop];
+  if (shorthand === 'padding-block') return { 'padding-top': at(0), 'padding-bottom': at(1) }[prop];
+  if (shorthand === 'padding-inline-start' || shorthand === 'padding-inline-end') return prop === (shorthand.endsWith('start') ? 'padding-left' : 'padding-right') ? value : undefined;
+  if (shorthand === 'padding-block-start' || shorthand === 'padding-block-end') return prop === (shorthand.endsWith('start') ? 'padding-top' : 'padding-bottom') ? value : undefined;
   if (shorthand === 'gap' && (prop === 'row-gap' || prop === 'column-gap')) return prop === 'row-gap' ? at(0) : at(1);
   if (shorthand === 'border-radius') {
     const [tl, tr = tl, br = tl, bl = tr] = parts;
@@ -765,7 +772,7 @@ function fromShorthand(shorthand: string, value: string, prop: string): string |
   if ((shorthand === 'background' && prop === 'background-color') || (/^border(-top|-color)?$/.test(shorthand) && prop === 'border-top-color')) return value.match(/var\([^()]*(?:\([^()]*\))?[^()]*\)/)?.[0];
   return undefined;
 }
-const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding'], 'padding-right': ['padding'], 'padding-bottom': ['padding'], 'padding-left': ['padding'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'border-top-right-radius': ['border-radius'], 'border-bottom-left-radius': ['border-radius'], 'border-bottom-right-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
+const SHORTHAND: Record<string, string[]> = { 'padding-top': ['padding', 'padding-block', 'padding-block-start'], 'padding-right': ['padding', 'padding-inline', 'padding-inline-end'], 'padding-bottom': ['padding', 'padding-block', 'padding-block-end'], 'padding-left': ['padding', 'padding-inline', 'padding-inline-start'], 'row-gap': ['gap'], 'column-gap': ['gap'], 'border-top-left-radius': ['border-radius'], 'border-top-right-radius': ['border-radius'], 'border-bottom-left-radius': ['border-radius'], 'border-bottom-right-radius': ['border-radius'], 'background-color': ['background'], 'border-top-color': ['border', 'border-top', 'border-color'] };
 
 /** Which --helix-* variable sets `prop` on the element marked [data-figma-measure]: every declaration the
  *  cascade matched for it (inline first, then the most specific rule), and the first whose value — resolved
@@ -796,7 +803,7 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
       return got === getComputedStyle(el).getPropertyValue(prop);
     }, { prop, c });
     // only a value that IS one variable (var(--x), with or without a fallback): a calc() mixing it with a number
-    // (Modal's header: closeInset × 2 + 40px) comes from no single token, so it's reported, never bound to the var inside
+    // (a header padding × 2 + 40px) comes from no single token, so it's reported, never bound to the var inside
     const v = /^var\(--helix-[\w-]+(,.*)?\)( !important)?$/.test(c.trim()) ? c.match(/var\((--helix-[\w-]+)/)?.[1] : undefined;
     if (same && v) return v;
   }
@@ -806,7 +813,7 @@ export async function declaredVar(page: Page, cdp: CDPSession, prop: string): Pr
 async function measureLayout(page: Page, cdp: CDPSession, spec: Spec, scope: string | null) {
   const out: Record<string, Record<string, Measured | string>> = {};
   for (const [layer, p] of Object.entries(spec.parts)) {
-    const isIcon = /icon|chevron|indicator-mark|spinner/.test(p.part); // a chevron is an icon too (Accordion, Select, MultiSelect), and so is a spinner (Input)
+    const isIcon = !!p.svg || /icon|chevron|indicator-mark|spinner/.test(p.part); // an svg slot (DateRangePicker's separator arrow), a chevron is an icon too (Accordion, Select, MultiSelect), and so is a spinner (Input)
     const kinds = { box: layer === '(root)', icon: isIcon, type: !!(p.text || p.placeholder) && !isIcon };
     if (!kinds.box && !kinds.icon && !kinds.type) continue;
     const found = await page.evaluate(({ part, scope, svg }) => {

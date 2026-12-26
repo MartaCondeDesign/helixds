@@ -7,7 +7,7 @@
     "focus",
     "open"
   ],
-  "ring": "date-range-picker-wrapper",
+  "ring": "date-range-picker-start",
   "trees": {
     "invalid=false, disabled=false, fullWidth=false": {
       "layer": "date-range-picker-root",
@@ -211,13 +211,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -490,13 +490,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -773,13 +773,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -1062,13 +1062,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -1337,13 +1337,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -1617,13 +1617,13 @@
           "bind": {
             "paddingRight": {
               "value": 4,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.2xs",
+              "figma": "semantic.spacing.2xs"
             },
             "paddingLeft": {
               "value": 12,
-              "token": null,
-              "figma": null
+              "token": "semantic.spacing.s",
+              "figma": "semantic.spacing.s"
             },
             "itemSpacing": {
               "value": 4,
@@ -1816,7 +1816,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#64748b"
@@ -1843,7 +1844,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#94a3b8"
@@ -2042,7 +2044,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#64748b"
@@ -2069,7 +2072,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#94a3b8"
@@ -2378,7 +2382,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#64748b"
@@ -2405,7 +2410,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#94a3b8"
@@ -2604,7 +2610,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#64748b"
@@ -2631,7 +2638,8 @@
         },
         "date-range-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         },
         "date-range-picker-start": {
           "text": "#94a3b8"
@@ -2705,8 +2713,5 @@
       }
     }
   },
-  "warnings": [
-    "date-range-picker-wrapper paddingRight = 4px comes from no --helix-* token (6 variants)",
-    "date-range-picker-wrapper paddingLeft = 12px comes from no --helix-* token (6 variants)"
-  ]
+  "warnings": []
 }

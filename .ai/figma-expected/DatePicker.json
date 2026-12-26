@@ -86,7 +86,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-picker-description": {
           "fill": "#475569"
@@ -102,7 +103,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
         },
         "date-picker-description": {
           "fill": "#94a3b8"
@@ -224,28 +226,14 @@
         },
         "date-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#3b82f6",
+          "ring": "glow:3"
         },
         "date-picker-description": {
           "fill": "#475569"
         }
       },
-      "dark": {
-        "(root)": {},
-        "date-picker-label": {
-          "fill": "#f1f5f9"
-        },
-        "date-picker-required": {
-          "fill": "#fecdd3"
-        },
-        "date-picker-wrapper": {
-          "fill": "#0f172a",
-          "stroke": "#334155"
-        },
-        "date-picker-description": {
-          "fill": "#94a3b8"
-        }
-      }
+      "dark": {}
     },
     "invalid=false, disabled=false, fullWidth=true, state=open": {
       "light": {
@@ -418,7 +406,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         }
       },
       "dark": {
@@ -431,7 +420,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         }
       }
     },
@@ -532,7 +522,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "glow:3"
         }
       },
       "dark": {
@@ -545,7 +536,8 @@
         },
         "date-picker-wrapper": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "glow:3"
         }
       }
     },

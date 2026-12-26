@@ -160,50 +160,23 @@
     },
     {
       "name": "DatePicker",
-      "status": "gaps",
+      "status": "ready",
       "variants": 18,
       "calls": 2,
       "gaps": [],
-      "findings": [
-        "spacing: date-picker-wrapper: paddingLeft = 12 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "spacing: date-picker-wrapper: paddingRight = 4 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "ring: invalid=false, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=false, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=true, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=true, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token",
-        "other"
-      ]
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "DateRangePicker",
-      "status": "gaps",
+      "status": "ready",
       "variants": 18,
       "calls": 2,
       "gaps": [],
-      "findings": [
-        "spacing: date-range-picker-wrapper: paddingLeft = 12 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "spacing: date-range-picker-wrapper: paddingRight = 4 is a literal — bind a spacing variable (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "layout: date-range-picker-separator fontSize: Figma none ≠ code 14 (primitive.fontSize.m) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "layout: date-range-picker-separator lineHeight: Figma auto ≠ code 21 (primitive.lineHeight.normal) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "layout: date-range-picker-separator fontWeight: Figma none ≠ code 400 (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "layout: date-range-picker-separator fontFamily: Figma none ≠ code Inter (primitive.fontFamily.sans) (18 variants, e.g. invalid=false, disabled=false, fullWidth=false, state=default)",
-        "ring: invalid=false, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=false, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=true, disabled=false, fullWidth=false, state=focus: a focus ring in Figma where code shows none",
-        "ring: invalid=true, disabled=false, fullWidth=true, state=focus: a focus ring in Figma where code shows none"
-      ],
-      "minutes": 15,
-      "fits": false,
-      "blockers": [
-        "token",
-        "layout",
-        "other"
-      ]
+      "findings": [],
+      "minutes": 2,
+      "fits": true
     },
     {
       "name": "FAB",
