@@ -1,5 +1,16 @@
 # @helixds/mcp
 
+## 0.3.0
+
+### Patch Changes
+
+- [#102](https://github.com/MartaCondeDesign/helixds/pull/102) [`98f3fab`](https://github.com/MartaCondeDesign/helixds/commit/98f3fab67575c9ae78ea345d7437aa04f30ff224) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - The MCP server tells clients its real version (read from its package.json, it said 0.1.0). AGENTS.md: the setup step matches getting-started (one `@import "@helixds/react/globals.css"`, which already includes Tailwind and helix.css), and the lint example shows a real wrong import path (`@helix/react` → `@helixds/react`).
+
+- Updated dependencies [[`98f3fab`](https://github.com/MartaCondeDesign/helixds/commit/98f3fab67575c9ae78ea345d7437aa04f30ff224), [`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c9140292086aec72572d1b397ad5138c80faffc), [`9d941c7`](https://github.com/MartaCondeDesign/helixds/commit/9d941c7f29f229536dd0829cfbd5039907825d04), [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5), [`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadfddd360c5af8adb19726c28c4d808b331e), [`8c91402`](https://github.com/MartaCondeDesign/helixds/commit/8c9140292086aec72572d1b397ad5138c80faffc), [`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583db6ca7da213fcd9ba88701adead3ceb698), [`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd291cf097091e83d7f04b0e341a9bd4efc53), [`a5a8e82`](https://github.com/MartaCondeDesign/helixds/commit/a5a8e82f4bc428254e85d06d1ac28e9695d24f81), [`cbaf7d6`](https://github.com/MartaCondeDesign/helixds/commit/cbaf7d61b7ecf5e46bf0a1820d26da08fe8c7d7e), [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5), [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5), [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5), [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5), [`9b72f60`](https://github.com/MartaCondeDesign/helixds/commit/9b72f60089cccd062143658ff90f83eaf9ace73a), [`1c3ba59`](https://github.com/MartaCondeDesign/helixds/commit/1c3ba59d7b6ee39d222856279f567e6107cf5767)]:
+  - @helixds/react@0.3.0
+  - @helixds/tokens@0.3.0
+  - @helixds/eslint-plugin@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes

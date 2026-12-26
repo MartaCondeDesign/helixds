@@ -1,5 +1,27 @@
 # @helixds/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- [#69](https://github.com/MartaCondeDesign/helixds/pull/69) [`e89dadf`](https://github.com/MartaCondeDesign/helixds/commit/e89dadfddd360c5af8adb19726c28c4d808b331e) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - New components: `Calendar`, `DatePicker` and `DateRangePicker`, with the `component.calendar.*` tokens.
+
+- [#108](https://github.com/MartaCondeDesign/helixds/pull/108) [`100583d`](https://github.com/MartaCondeDesign/helixds/commit/100583db6ca7da213fcd9ba88701adead3ceb698) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - New `FileInput`: a form field to choose one or more files (or drop them on it), the same size as every other field. It wraps the native file input, so `accept`, `multiple`, the keyboard and form submission work as the browser does. New tokens: `component.fileInput.*`, the same aliases as `component.input`.
+
+- [#109](https://github.com/MartaCondeDesign/helixds/pull/109) [`9b72f60`](https://github.com/MartaCondeDesign/helixds/commit/9b72f60089cccd062143658ff90f83eaf9ace73a) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - **Breaking (token names, not CSS):** a dot joins every level of a semantic or primitive token's name: `color.border.neutral-light` is now `color.border.neutral.light`, `spacing.component-xs` is `spacing.component.xs`, `textStyle.body-m-regular` is `textStyle.body.m.regular`. A base value with tones beside it moves into its group's DTCG 2025.10 `$root` (`color.border.neutral`). Every CSS variable keeps its name and value.
+
+  **Migration:** CSS needs nothing. Aliases in a DTCG file and the TypeScript constants follow the new paths: `tokens.semantic.color.border['neutral-light']` → `tokens.semantic.color.border.neutral.light`, `tokens.semantic.color.border.neutral` → `tokens.semantic.color.border.neutral.$root`.
+
+### Patch Changes
+
+- [#110](https://github.com/MartaCondeDesign/helixds/pull/110) [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - Card: 16px between the header and the body (`component.card.header.paddingBottom` → `semantic.spacing.component.l`), up from 8px (owner 2026-12-25).
+
+- [#110](https://github.com/MartaCondeDesign/helixds/pull/110) [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - PageHeader's description and Table's cells go from 12px to 14px (`component.pageHeader.description.*` and `component.table.cell.*` now alias `textStyle.body.m.regular`): 14px is Helix's base text size. The page structure and type scale are written down in `.ai/maps/patterns/page-structure.md`.
+
+- [#110](https://github.com/MartaCondeDesign/helixds/pull/110) [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - PageHeader's page title (level 1) is now 24px, Heading / xl / Bold (`component.pageHeader.title.fontSize.1` → `semantic.textStyle.heading.xl.bold`), down from 32px (owner 2026-12-25).
+
+- [#110](https://github.com/MartaCondeDesign/helixds/pull/110) [`e4d6f2f`](https://github.com/MartaCondeDesign/helixds/commit/e4d6f2fc5fdb57173ff2aa5f2508c9518f4efea5) Thanks [@MartaCondeDesign](https://github.com/MartaCondeDesign)! - Tabs and NavItem labels go from 12px to 14px (`component.tabs.fontSize/fontWeight` and `component.navItem.fontSize/fontWeight` now alias `textStyle.body.m.medium`), the same size as field labels: 14px is Helix's base text size.
+
 ## 0.2.1
 
 ## 0.2.0
