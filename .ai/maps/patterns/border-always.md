@@ -32,7 +32,9 @@ shrank). One border, always there, keeps every state the exact same size.
   "no visible border" binds the stroke to the same Theme variable as the fill underneath — the stroke is
   still there, so the frame keeps its size.
 - **Checked by:** `scripts/figma/audit-component.js` (check 6, `border`) — fails when a layer has a stroke
-  in some variants and none, or a different weight, in others.
+  in some variants and none, or a different weight, in others. One exception (owner 2026-12-26): across an
+  `orientation` axis the same border may sit on another side, as code turns it with the layout (Tabs' list line
+  is at the bottom when horizontal and on the right when vertical). Same width, only the side changes.
 
 ## Applies to
 

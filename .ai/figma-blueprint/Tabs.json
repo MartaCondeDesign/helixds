@@ -29,7 +29,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 70.47,
+                "w": 79.55,
                 "h": 32
               },
               "children": [
@@ -38,8 +38,8 @@
                   "kind": "text",
                   "id": "3",
                   "size": {
-                    "w": 54.47,
-                    "h": 18
+                    "w": 63.55,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -58,7 +58,7 @@
                   "kind": "frame",
                   "id": "4",
                   "size": {
-                    "w": 70.47,
+                    "w": 79.55,
                     "h": 2
                   },
                   "children": [],
@@ -131,7 +131,7 @@
               "kind": "frame",
               "id": "5",
               "size": {
-                "w": 59.61,
+                "w": 66.88,
                 "h": 32
               },
               "children": [
@@ -140,8 +140,8 @@
                   "kind": "text",
                   "id": "6",
                   "size": {
-                    "w": 43.61,
-                    "h": 18
+                    "w": 50.88,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -194,7 +194,7 @@
               "kind": "frame",
               "id": "7",
               "size": {
-                "w": 63.08,
+                "w": 70.92,
                 "h": 32
               },
               "children": [
@@ -203,8 +203,8 @@
                   "kind": "text",
                   "id": "8",
                   "size": {
-                    "w": 47.08,
-                    "h": 18
+                    "w": 54.92,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -342,7 +342,7 @@
           "kind": "frame",
           "id": "1",
           "size": {
-            "w": 70.47,
+            "w": 79.55,
             "h": 104
           },
           "children": [
@@ -351,7 +351,7 @@
               "kind": "frame",
               "id": "2",
               "size": {
-                "w": 70.47,
+                "w": 79.55,
                 "h": 32
               },
               "children": [
@@ -360,8 +360,8 @@
                   "kind": "text",
                   "id": "3",
                   "size": {
-                    "w": 54.47,
-                    "h": 18
+                    "w": 63.55,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -385,7 +385,7 @@
                   },
                   "children": [],
                   "absolute": {
-                    "x": 68,
+                    "x": 78,
                     "y": 0,
                     "right": 0,
                     "bottom": 0
@@ -453,7 +453,7 @@
               "kind": "frame",
               "id": "5",
               "size": {
-                "w": 70.47,
+                "w": 79.55,
                 "h": 32
               },
               "children": [
@@ -462,8 +462,8 @@
                   "kind": "text",
                   "id": "6",
                   "size": {
-                    "w": 43.61,
-                    "h": 18
+                    "w": 50.88,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -516,7 +516,7 @@
               "kind": "frame",
               "id": "7",
               "size": {
-                "w": 70.47,
+                "w": 79.55,
                 "h": 32
               },
               "children": [
@@ -525,8 +525,8 @@
                   "kind": "text",
                   "id": "8",
                   "size": {
-                    "w": 47.08,
-                    "h": 18
+                    "w": 54.92,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "CENTER",
@@ -618,7 +618,7 @@
           "kind": "text",
           "id": "9",
           "size": {
-            "w": 1177.53,
+            "w": 1168.45,
             "h": 21
           },
           "children": [],
