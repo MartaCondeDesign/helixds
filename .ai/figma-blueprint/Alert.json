@@ -76,6 +76,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -94,6 +100,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
@@ -331,6 +343,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -349,6 +367,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
@@ -586,6 +610,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -604,6 +634,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
@@ -841,6 +877,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -859,6 +901,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"
@@ -1096,6 +1144,12 @@
                 "h": "FILL",
                 "v": "HUG"
               },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 700,
+                "family": "Inter"
+              },
               "vars": {
                 "text": "semantic.color.text.neutral"
               }
@@ -1114,6 +1168,12 @@
               "sizing": {
                 "h": "FILL",
                 "v": "HUG"
+              },
+              "font": {
+                "size": 12,
+                "lineHeight": 18,
+                "weight": 400,
+                "family": "Inter"
               },
               "vars": {
                 "text": "semantic.color.text.neutral"

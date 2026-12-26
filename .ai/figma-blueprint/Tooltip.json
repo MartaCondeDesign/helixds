@@ -7,131 +7,567 @@
   "ring": "tooltip-content",
   "trees": {
     "placement=top, expanded=true": {
-      "layer": "tooltip-content",
-      "kind": "text",
+      "layer": "tooltip-root",
+      "kind": "frame",
       "id": "0",
       "size": {
-        "w": 52.38,
-        "h": 26
+        "w": 32,
+        "h": 32
       },
-      "children": [],
-      "textAlign": "LEFT",
-      "text": "Delete",
+      "children": [
+        {
+          "layer": "icon-button",
+          "kind": "instance",
+          "id": "1",
+          "size": {
+            "w": 32,
+            "h": 32
+          },
+          "children": [],
+          "of": {
+            "component": "IconButton",
+            "props": {
+              "icon": "IconTrash",
+              "label": "Delete",
+              "aria-describedby": "helix-tooltip-4"
+            }
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        },
+        {
+          "layer": "tooltip-content",
+          "kind": "frame",
+          "id": "2",
+          "size": {
+            "w": 52.38,
+            "h": 26
+          },
+          "children": [
+            {
+              "layer": "tooltip-content-text",
+              "kind": "text",
+              "id": "2",
+              "text": "Delete",
+              "size": {
+                "w": 0,
+                "h": 0
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "textStyle": "textStyle/caption/regular",
+              "vars": {
+                "text": "semantic.color.text.inverse"
+              }
+            }
+          ],
+          "absolute": {
+            "x": -8,
+            "y": 36,
+            "right": -12,
+            "bottom": -30
+          },
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingRight": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "paddingBottom": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingLeft": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "cornerRadius": {
+              "value": 4,
+              "token": "component.tooltip.radius",
+              "figma": "semantic.radius.s"
+            }
+          },
+          "shadow": "shadow / s",
+          "vars": {
+            "fill": "semantic.color.fill.inverse"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
       "sizing": {
         "h": "HUG",
         "v": "HUG"
-      },
-      "textStyle": "textStyle/caption/regular",
-      "vars": {
-        "text": "semantic.color.text.inverse"
       }
     },
     "placement=bottom, expanded=true": {
-      "layer": "tooltip-content",
-      "kind": "text",
+      "layer": "tooltip-root",
+      "kind": "frame",
       "id": "0",
       "size": {
-        "w": 52.38,
-        "h": 26
+        "w": 32,
+        "h": 32
       },
-      "children": [],
-      "textAlign": "LEFT",
-      "text": "Delete",
+      "children": [
+        {
+          "layer": "icon-button",
+          "kind": "instance",
+          "id": "1",
+          "size": {
+            "w": 32,
+            "h": 32
+          },
+          "children": [],
+          "of": {
+            "component": "IconButton",
+            "props": {
+              "icon": "IconTrash",
+              "label": "Delete",
+              "aria-describedby": "helix-tooltip-4"
+            }
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        },
+        {
+          "layer": "tooltip-content",
+          "kind": "frame",
+          "id": "2",
+          "size": {
+            "w": 52.38,
+            "h": 26
+          },
+          "children": [
+            {
+              "layer": "tooltip-content-text",
+              "kind": "text",
+              "id": "2",
+              "text": "Delete",
+              "size": {
+                "w": 0,
+                "h": 0
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "textStyle": "textStyle/caption/regular",
+              "vars": {
+                "text": "semantic.color.text.inverse"
+              }
+            }
+          ],
+          "absolute": {
+            "x": -8,
+            "y": 36,
+            "right": -12,
+            "bottom": -30
+          },
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingRight": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "paddingBottom": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingLeft": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "cornerRadius": {
+              "value": 4,
+              "token": "component.tooltip.radius",
+              "figma": "semantic.radius.s"
+            }
+          },
+          "shadow": "shadow / s",
+          "vars": {
+            "fill": "semantic.color.fill.inverse"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
       "sizing": {
         "h": "HUG",
         "v": "HUG"
-      },
-      "textStyle": "textStyle/caption/regular",
-      "vars": {
-        "text": "semantic.color.text.inverse"
       }
     },
     "placement=left, expanded=true": {
-      "layer": "tooltip-content",
-      "kind": "text",
+      "layer": "tooltip-root",
+      "kind": "frame",
       "id": "0",
       "size": {
-        "w": 52.38,
-        "h": 26
+        "w": 32,
+        "h": 32
       },
-      "children": [],
-      "textAlign": "LEFT",
-      "text": "Delete",
+      "children": [
+        {
+          "layer": "icon-button",
+          "kind": "instance",
+          "id": "1",
+          "size": {
+            "w": 32,
+            "h": 32
+          },
+          "children": [],
+          "of": {
+            "component": "IconButton",
+            "props": {
+              "icon": "IconTrash",
+              "label": "Delete",
+              "aria-describedby": "helix-tooltip-5"
+            }
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        },
+        {
+          "layer": "tooltip-content",
+          "kind": "frame",
+          "id": "2",
+          "size": {
+            "w": 52.38,
+            "h": 26
+          },
+          "children": [
+            {
+              "layer": "tooltip-content-text",
+              "kind": "text",
+              "id": "2",
+              "text": "Delete",
+              "size": {
+                "w": 0,
+                "h": 0
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "textStyle": "textStyle/caption/regular",
+              "vars": {
+                "text": "semantic.color.text.inverse"
+              }
+            }
+          ],
+          "absolute": {
+            "x": 36,
+            "y": 3,
+            "right": -56,
+            "bottom": 3
+          },
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingRight": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "paddingBottom": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingLeft": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "cornerRadius": {
+              "value": 4,
+              "token": "component.tooltip.radius",
+              "figma": "semantic.radius.s"
+            }
+          },
+          "shadow": "shadow / s",
+          "vars": {
+            "fill": "semantic.color.fill.inverse"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
       "sizing": {
         "h": "HUG",
         "v": "HUG"
-      },
-      "textStyle": "textStyle/caption/regular",
-      "vars": {
-        "text": "semantic.color.text.inverse"
       }
     },
     "placement=right, expanded=true": {
-      "layer": "tooltip-content",
-      "kind": "text",
+      "layer": "tooltip-root",
+      "kind": "frame",
       "id": "0",
       "size": {
-        "w": 52.38,
-        "h": 26
+        "w": 32,
+        "h": 32
       },
-      "children": [],
-      "textAlign": "LEFT",
-      "text": "Delete",
+      "children": [
+        {
+          "layer": "icon-button",
+          "kind": "instance",
+          "id": "1",
+          "size": {
+            "w": 32,
+            "h": 32
+          },
+          "children": [],
+          "of": {
+            "component": "IconButton",
+            "props": {
+              "icon": "IconTrash",
+              "label": "Delete",
+              "aria-describedby": "helix-tooltip-5"
+            }
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        },
+        {
+          "layer": "tooltip-content",
+          "kind": "frame",
+          "id": "2",
+          "size": {
+            "w": 52.38,
+            "h": 26
+          },
+          "children": [
+            {
+              "layer": "tooltip-content-text",
+              "kind": "text",
+              "id": "2",
+              "text": "Delete",
+              "size": {
+                "w": 0,
+                "h": 0
+              },
+              "children": [],
+              "textAlign": "LEFT",
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              },
+              "textStyle": "textStyle/caption/regular",
+              "vars": {
+                "text": "semantic.color.text.inverse"
+              }
+            }
+          ],
+          "absolute": {
+            "x": 36,
+            "y": 3,
+            "right": -56,
+            "bottom": 3
+          },
+          "layout": {
+            "mode": "HORIZONTAL",
+            "primary": "MIN",
+            "counter": "CENTER",
+            "wrap": false
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          },
+          "bind": {
+            "paddingTop": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingRight": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "paddingBottom": {
+              "value": 4,
+              "token": "component.tooltip.padding-y",
+              "figma": "semantic.spacing.component.xs"
+            },
+            "paddingLeft": {
+              "value": 8,
+              "token": "component.tooltip.padding-x",
+              "figma": "semantic.spacing.component.s"
+            },
+            "cornerRadius": {
+              "value": 4,
+              "token": "component.tooltip.radius",
+              "figma": "semantic.radius.s"
+            }
+          },
+          "shadow": "shadow / s",
+          "vars": {
+            "fill": "semantic.color.fill.inverse"
+          }
+        }
+      ],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "primary": "MIN",
+        "counter": "MIN",
+        "wrap": false
+      },
       "sizing": {
         "h": "HUG",
         "v": "HUG"
-      },
-      "textStyle": "textStyle/caption/regular",
-      "vars": {
-        "text": "semantic.color.text.inverse"
       }
     }
   },
   "colors": {
     "placement=top, expanded=true": {
       "light": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       },
       "dark": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       }
     },
     "placement=bottom, expanded=true": {
       "light": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       },
       "dark": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       }
     },
     "placement=left, expanded=true": {
       "light": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       },
       "dark": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       }
     },
     "placement=right, expanded=true": {
       "light": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       },
       "dark": {
+        "tooltip-root": {},
         "tooltip-content": {
+          "fill": "#0f172a"
+        },
+        "tooltip-content-text": {
           "text": "#ffffff"
         }
       }

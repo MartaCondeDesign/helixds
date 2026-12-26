@@ -6,72 +6,72 @@
   "colors": {
     "placement=top, expanded=true": {
       "light": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       },
       "dark": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       }
     },
     "placement=bottom, expanded=true": {
       "light": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       },
       "dark": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       }
     },
     "placement=left, expanded=true": {
       "light": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       },
       "dark": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       }
     },
     "placement=right, expanded=true": {
       "light": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       },
       "dark": {
-        "(root)": {
+        "tooltip-content": {
           "fill": "#0f172a"
         },
-        "tooltip-label": {
+        "tooltip-content-text": {
           "fill": "#ffffff"
         }
       }
@@ -79,209 +79,101 @@
   },
   "layout": {
     "placement=top, expanded=true": {
-      "(root)": {
-        "paddingTop": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingRight": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "paddingBottom": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingLeft": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "cornerRadius": {
-          "value": 4,
-          "token": "component.tooltip.radius",
-          "figma": "semantic.radius.s"
-        }
-      },
-      "tooltip-label": {
+      "tooltip-content-text": {
         "fontSize": {
           "value": 12,
           "token": "component.tooltip.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.tooltip.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=bottom, expanded=true": {
-      "(root)": {
-        "paddingTop": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingRight": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "paddingBottom": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingLeft": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "cornerRadius": {
-          "value": 4,
-          "token": "component.tooltip.radius",
-          "figma": "semantic.radius.s"
-        }
-      },
-      "tooltip-label": {
+      "tooltip-content-text": {
         "fontSize": {
           "value": 12,
           "token": "component.tooltip.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.tooltip.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=left, expanded=true": {
-      "(root)": {
-        "paddingTop": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingRight": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "paddingBottom": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingLeft": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "cornerRadius": {
-          "value": 4,
-          "token": "component.tooltip.radius",
-          "figma": "semantic.radius.s"
-        }
-      },
-      "tooltip-label": {
+      "tooltip-content-text": {
         "fontSize": {
           "value": 12,
           "token": "component.tooltip.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.tooltip.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "textStyle": "textStyle/caption/regular"
       }
     },
     "placement=right, expanded=true": {
-      "(root)": {
-        "paddingTop": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingRight": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "paddingBottom": {
-          "value": 4,
-          "token": "component.tooltip.padding-y",
-          "figma": "semantic.spacing.component.xs"
-        },
-        "paddingLeft": {
-          "value": 8,
-          "token": "component.tooltip.padding-x",
-          "figma": "semantic.spacing.component.s"
-        },
-        "cornerRadius": {
-          "value": 4,
-          "token": "component.tooltip.radius",
-          "figma": "semantic.radius.s"
-        }
-      },
-      "tooltip-label": {
+      "tooltip-content-text": {
         "fontSize": {
           "value": 12,
           "token": "component.tooltip.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.tooltip.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "textStyle": "textStyle/caption/regular"
       }

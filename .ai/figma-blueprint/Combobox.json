@@ -1061,6 +1061,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1321,6 +1324,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1515,6 +1521,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -1714,6 +1723,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -3781,6 +3793,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -4041,6 +4056,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -4235,6 +4253,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"
@@ -4434,6 +4455,9 @@
                 "counter": "CENTER",
                 "wrap": false
               },
+              "flags": [
+                "disabled"
+              ],
               "sizing": {
                 "h": "FILL",
                 "v": "FIXED"

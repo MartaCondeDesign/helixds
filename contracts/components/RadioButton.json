@@ -126,7 +126,9 @@
     {"part": "radio-input", "label": "margin", "value": "-1px", "kind": "space"},
     {"part": "radio-control", "label": "outline", "value": "2px solid var(--helix-radio-border-focus)", "kind": "space", "state": "focus"},
     {"part": "radio-dot", "label": "width", "value": "6px", "kind": "space", "axis": "horizontal"},
-    {"part": "radio-dot", "label": "height", "value": "6px", "kind": "space", "axis": "vertical"}
+    {"part": "radio-dot", "label": "height", "value": "6px", "kind": "space", "axis": "vertical"},
+    {"part": "radio-control", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"},
+    {"part": "radio-dot", "label": "border-radius", "token": "--helix-radius-full", "kind": "radius"}
   ],
 
   "a11y": {

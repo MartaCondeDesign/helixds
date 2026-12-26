@@ -142,6 +142,7 @@
               "figma": null
             }
           },
+          "shadow": "shadow / l",
           "vars": {
             "fill": "semantic.color.fill.page"
           }
@@ -294,6 +295,7 @@
               "figma": null
             }
           },
+          "shadow": "shadow / l",
           "vars": {
             "fill": "semantic.color.fill.page"
           }
@@ -446,6 +448,7 @@
               "figma": null
             }
           },
+          "shadow": "shadow / l",
           "vars": {
             "fill": "semantic.color.fill.page"
           }
@@ -598,6 +601,7 @@
               "figma": null
             }
           },
+          "shadow": "shadow / l",
           "vars": {
             "fill": "semantic.color.fill.page"
           }

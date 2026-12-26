@@ -42,21 +42,22 @@ const Modal = ({
       aria-labelledby={titleId}
       className={cn(className)}
     >
+      {/* The close button sits in the header row, after the title: the title wraps before it, no padding reserve */}
       <div data-helix-part="modal-header">
         <h2 data-helix-part="modal-title" id={titleId}>{label}</h2>
+        {showCloseButton && (
+          // Wrapped, not passed data-helix-part directly: IconButton spreads ...props AFTER its own
+          // hardcoded data-helix-part="icon-button" (see IconButton.tsx), so a same-named prop here
+          // would silently overwrite it and detach every IconButton CSS rule — hover included — since
+          // they're all keyed off that exact attribute. The wrapper span carries the positioning
+          // instead, leaving IconButton's own anatomy attribute intact.
+          <span data-helix-part="modal-close">
+            {/* Largest available IconButton size (40px button / 20px icon) — there's no IconButton
+                size that reaches a 32px icon today; see the conversation this shipped from. */}
+            <IconButton icon={IconX} label="Close" size="l" variant="ghost" onClick={onDismiss} />
+          </span>
+        )}
       </div>
-      {showCloseButton && (
-        // Wrapped, not passed data-helix-part directly: IconButton spreads ...props AFTER its own
-        // hardcoded data-helix-part="icon-button" (see IconButton.tsx), so a same-named prop here
-        // would silently overwrite it and detach every IconButton CSS rule — hover included — since
-        // they're all keyed off that exact attribute. The wrapper span carries the positioning
-        // instead, leaving IconButton's own anatomy attribute intact.
-        <span data-helix-part="modal-close">
-          {/* Largest available IconButton size (40px button / 20px icon) — there's no IconButton
-              size that reaches a 32px icon today; see the conversation this shipped from. */}
-          <IconButton icon={IconX} label="Close" size="l" variant="ghost" onClick={onDismiss} />
-        </span>
-      )}
       <div data-helix-part="modal-body">{children}</div>
       {hasFooter && (
         <div data-helix-part="modal-footer">

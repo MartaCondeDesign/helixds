@@ -20,9 +20,19 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([#118](https://github.com/MartaCondeDesign/helixds/pull/118))
-  - Figma: Tabs, NavItem, Table cell and List text at 14 px
-  - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
+- 2026-12-26 — Merge remote-tracking branch 'origin/main' into claude/figma-text-14-1798276272 (latest commit)
+- 2026-12-26 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([`f6158ad`](https://github.com/MartaCondeDesign/helixds/commit/f6158ad))
+  - figma:build: 28 de 39 componentes listos para Figma en menos de 5 min
+  - Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main)
+  - Figma builder: owner's token choices, specs for every core component, 35 of 39 ready
+  - Regenerate figma-map
+  - DatePicker and DateRangePicker ready in the Figma builder; closeInset tokens removed
+  - FAB ready in the Figma builder: its own actions, as code draws them
+- 2026-12-26 — Update CHANGELOG.md for #118 ([`fcc7e4a`](https://github.com/MartaCondeDesign/helixds/commit/fcc7e4a))
+- 2026-12-26 — Merge branch 'claude/figma-text-14-1798276272' of https://github.com/MartaCondeDesign/helixds into claude/figma-text-14-1798276272 ([`d9050ad`](https://github.com/MartaCondeDesign/helixds/commit/d9050ad))
+- 2026-12-26 — Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical) ([`75a0757`](https://github.com/MartaCondeDesign/helixds/commit/75a0757))
+- 2026-12-26 — Update CHANGELOG.md for #118 ([`9589c26`](https://github.com/MartaCondeDesign/helixds/commit/9589c26))
+- 2026-12-26 — Figma: Tabs, NavItem, Table cell and List text at 14 px ([`ec84392`](https://github.com/MartaCondeDesign/helixds/commit/ec84392))
 - 2026-12-26 — Pages/Projects and Pages/Notifications (#116) ([`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd29))
   - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
   - Notifications: filter 16px above the Cards, Cards 24px apart

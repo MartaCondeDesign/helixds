@@ -16,7 +16,7 @@ test('figma:spec --check: every core component has a spec, the ones not done yet
 });
 
 test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every optional part', () => {
-  const s = scaffold('DatePicker');
+  const s = scaffold('DatePicker', { over: true }); // every core component has a spec now: written again, as for a new one
   assert.match(s, /axes: \{ invalid: \['false', 'true'\], disabled: \['false', 'true'\], fullWidth: \['false', 'true'\] \}/);
   assert.match(s, /states: \['default', 'hover', 'focus', 'open'\]/);
   assert.match(s, /blueprintArgs: \{[^}]*errorMessage: 'Error message'/);
@@ -24,7 +24,7 @@ test('figma:spec <Name> writes every Figma VARIANT as an axis and renders every 
 });
 
 test('a list-count axis gets no axis and no arg, and an existing spec is refused', () => {
-  assert.match(scaffold('Tabs'), /options is a list-count axis/);
-  assert.doesNotMatch(scaffold('Tabs'), /options: v\.|options: \[/);
+  assert.match(scaffold('Chart', { over: true }), /series is a list-count axis/);
+  assert.doesNotMatch(scaffold('Chart', { over: true }), /series: v\.|series: \[/);
   assert.throws(() => scaffold('Combobox'), /already has a spec/);
 });

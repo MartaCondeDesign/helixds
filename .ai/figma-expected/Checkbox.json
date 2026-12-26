@@ -74,7 +74,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#ffffff",
-          "stroke": "#e2e8f0"
+          "stroke": "#e2e8f0",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -89,7 +90,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#0f172a",
-          "stroke": "#334155"
+          "stroke": "#334155",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -202,7 +204,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#ffffff",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -217,7 +220,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#0f172a",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -298,7 +302,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -313,7 +318,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -426,7 +432,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -441,7 +448,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -522,7 +530,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -537,7 +546,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#2563eb"
+          "stroke": "#2563eb",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -650,7 +660,8 @@
       "light": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#dc2626"
+          "stroke": "#dc2626",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#0f172a"
@@ -665,7 +676,8 @@
       "dark": {
         "checkbox-control": {
           "fill": "#2563eb",
-          "stroke": "#f87171"
+          "stroke": "#f87171",
+          "ring": "outline"
         },
         "checkbox-text": {
           "fill": "#f1f5f9"
@@ -685,22 +697,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -708,22 +720,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -731,22 +743,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -756,22 +768,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -779,22 +791,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -802,22 +814,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -827,22 +839,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -850,22 +862,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -873,22 +885,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -898,22 +910,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -921,22 +933,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -944,22 +956,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -969,22 +981,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -992,22 +1004,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1015,22 +1027,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -1040,22 +1052,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1063,22 +1075,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1086,22 +1098,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -1111,22 +1123,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1134,22 +1146,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1157,22 +1169,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -1182,22 +1194,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1205,22 +1217,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1228,22 +1240,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
@@ -1253,22 +1265,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1276,22 +1288,22 @@
         "fontSize": {
           "value": 14,
           "token": "component.checkbox.text.labelFontSize",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
           "value": 21,
           "token": "component.checkbox.text.labelLineHeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.labelFontWeight",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.labelFontFamily",
-          "figma": "body-m-regular"
+          "figma": "textStyle/body/m/regular"
         },
         "textStyle": "textStyle/body/m/regular"
       },
@@ -1299,22 +1311,22 @@
         "fontSize": {
           "value": 12,
           "token": "component.checkbox.text.descriptionFontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
           "token": "component.checkbox.text.descriptionLineHeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontWeight": {
           "value": 400,
           "token": "component.checkbox.text.descriptionFontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "component.checkbox.text.descriptionFontFamily",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "textStyle": "textStyle/body/s/regular"
       }
