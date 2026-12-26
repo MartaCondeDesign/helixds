@@ -13,7 +13,7 @@
     "Choosing one or more items — use RadioGroup, CheckboxGroup or Menu",
     "A few people on one record shown as a stack — use AvatarGroup"
   ],
-  "rationale": "List renders a native <ul> with one <li> per option, so screen readers announce 'list, N items' and the position of each row with nothing hand-rolled. Rows are drawn from an `options` array (the same shape as Tabs, SegmentedControl and Menu) instead of free children, so every row has the same anatomy and Figma's ListItem maps 1:1 to one option. v1 rows are not interactive: actions go in real Buttons/IconButtons inside the row (`actions`), so there is never a clickable row with a button nested inside it. The icon and the avatar are decorative (aria-hidden): the row's label already names it. Rows are separated by a 1px border like Table rows (semantic.color.border.neutral.light), padding 12px × 16px like Table cells (semantic.spacing.component.m / component-l) and a 12px gap between parts (semantic.spacing.component.m); label in Body / s / Medium (text.neutral), description and end text in Caption / Regular (text.neutral.light). Tokens chosen by the owner 2026-12-25, all existing semantic tokens.",
+  "rationale": "List renders a native <ul> with one <li> per option, so screen readers announce 'list, N items' and the position of each row with nothing hand-rolled. Rows are drawn from an `options` array (the same shape as Tabs, SegmentedControl and Menu) instead of free children, so every row has the same anatomy and Figma's ListItem maps 1:1 to one option. v1 rows are not interactive: actions go in real Buttons/IconButtons inside the row (`actions`), so there is never a clickable row with a button nested inside it. The icon and the avatar are decorative (aria-hidden): the row's label already names it. Rows are separated by a 1px border like Table rows (semantic.color.border.neutral.light), padding 12px × 16px like Table cells (semantic.spacing.component.m / component-l) and a 12px gap between parts (semantic.spacing.component.m); label in Body / m / Medium (text.neutral), description and end text in Body / m / Regular, all 14px, Helix's base size (owner 2026-12-25) (text.neutral.light). Tokens chosen by the owner 2026-12-25, all existing semantic tokens.",
   "governance": {
     "mayExtendLocally": [
       "Choose which parts each row shows (icon or avatar, description, end text, actions)",
@@ -60,18 +60,18 @@
     {
       "part": "list-item-label",
       "element": "span",
-      "description": "The row's main text (Body / s / Medium)."
+      "description": "The row's main text (Body / m / Medium, 14px)."
     },
     {
       "part": "list-item-description",
       "element": "span",
-      "description": "Supporting text under the label (Caption / Regular).",
+      "description": "Supporting text under the label (Body / m / Regular, 14px).",
       "optional": true
     },
     {
       "part": "list-item-label-end",
       "element": "span",
-      "description": "Short text at the end of the row: a role, a date, a count (Caption / Regular).",
+      "description": "Short text at the end of the row: a role, a date, a count (Body / m / Regular, 14px).",
       "optional": true
     },
     {
@@ -126,19 +126,19 @@
     {"part": "list-item", "label": "padding", "token": "--helix-spacing-component-l", "kind": "space"},
     {"part": "list-item", "label": "border-bottom", "token": "--helix-color-border-neutral-light", "kind": "color"},
     {"part": "list-item-icon", "label": "icon", "token": "--helix-color-icon-neutral-light", "kind": "color"},
-    {"part": "list-item-label", "label": "font-family", "token": "--helix-textStyle-body-s-medium-fontFamily", "kind": "typography"},
-    {"part": "list-item-label", "label": "font-size", "token": "--helix-textStyle-body-s-medium-fontSize", "kind": "typography"},
-    {"part": "list-item-label", "label": "font-weight", "token": "--helix-textStyle-body-s-medium-fontWeight", "kind": "typography"},
-    {"part": "list-item-label", "label": "line-height", "token": "--helix-textStyle-body-s-medium-lineHeight", "kind": "typography"},
+    {"part": "list-item-label", "label": "font-family", "token": "--helix-textStyle-body-m-medium-fontFamily", "kind": "typography"},
+    {"part": "list-item-label", "label": "font-size", "token": "--helix-textStyle-body-m-medium-fontSize", "kind": "typography"},
+    {"part": "list-item-label", "label": "font-weight", "token": "--helix-textStyle-body-m-medium-fontWeight", "kind": "typography"},
+    {"part": "list-item-label", "label": "line-height", "token": "--helix-textStyle-body-m-medium-lineHeight", "kind": "typography"},
     {"part": "list-item-label", "label": "text", "token": "--helix-color-text-neutral", "kind": "color"},
-    {"part": "list-item-description", "label": "font-family", "token": "--helix-textStyle-caption-regular-fontFamily", "kind": "typography"},
-    {"part": "list-item-label-end", "label": "font-family", "token": "--helix-textStyle-caption-regular-fontFamily", "kind": "typography"},
-    {"part": "list-item-description", "label": "font-size", "token": "--helix-textStyle-caption-regular-fontSize", "kind": "typography"},
-    {"part": "list-item-label-end", "label": "font-size", "token": "--helix-textStyle-caption-regular-fontSize", "kind": "typography"},
-    {"part": "list-item-description", "label": "font-weight", "token": "--helix-textStyle-caption-regular-fontWeight", "kind": "typography"},
-    {"part": "list-item-label-end", "label": "font-weight", "token": "--helix-textStyle-caption-regular-fontWeight", "kind": "typography"},
-    {"part": "list-item-description", "label": "line-height", "token": "--helix-textStyle-caption-regular-lineHeight", "kind": "typography"},
-    {"part": "list-item-label-end", "label": "line-height", "token": "--helix-textStyle-caption-regular-lineHeight", "kind": "typography"},
+    {"part": "list-item-description", "label": "font-family", "token": "--helix-textStyle-body-m-regular-fontFamily", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-family", "token": "--helix-textStyle-body-m-regular-fontFamily", "kind": "typography"},
+    {"part": "list-item-description", "label": "font-size", "token": "--helix-textStyle-body-m-regular-fontSize", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-size", "token": "--helix-textStyle-body-m-regular-fontSize", "kind": "typography"},
+    {"part": "list-item-description", "label": "font-weight", "token": "--helix-textStyle-body-m-regular-fontWeight", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "font-weight", "token": "--helix-textStyle-body-m-regular-fontWeight", "kind": "typography"},
+    {"part": "list-item-description", "label": "line-height", "token": "--helix-textStyle-body-m-regular-lineHeight", "kind": "typography"},
+    {"part": "list-item-label-end", "label": "line-height", "token": "--helix-textStyle-body-m-regular-lineHeight", "kind": "typography"},
     {"part": "list-item-description", "label": "text", "token": "--helix-color-text-neutral-light", "kind": "color"},
     {"part": "list-item-label-end", "label": "text", "token": "--helix-color-text-neutral-light", "kind": "color"},
     {"part": "list-item", "label": "border-bottom", "value": "1px solid var(--helix-color-border-neutral-light)", "kind": "space", "axis": "vertical"}
