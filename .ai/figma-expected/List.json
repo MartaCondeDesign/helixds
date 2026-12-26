@@ -48,72 +48,72 @@
       "(root)": {},
       "list-item-label": {
         "fontSize": {
-          "value": 12,
-          "token": "semantic.textStyle.body.s.medium.fontSize",
-          "figma": "textStyle/body/s/medium"
+          "value": 14,
+          "token": "semantic.textStyle.body.m.medium.fontSize",
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
-          "value": 18,
-          "token": "semantic.textStyle.body.s.medium.lineHeight",
-          "figma": "textStyle/body/s/medium"
+          "value": 21,
+          "token": "semantic.textStyle.body.m.medium.lineHeight",
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
-          "token": "semantic.textStyle.body.s.medium.fontWeight",
-          "figma": "textStyle/body/s/medium"
+          "token": "semantic.textStyle.body.m.medium.fontWeight",
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.body.s.medium.fontFamily",
-          "figma": "textStyle/body/s/medium"
+          "token": "semantic.textStyle.body.m.medium.fontFamily",
+          "figma": "textStyle/body/m/medium"
         },
-        "textStyle": "textStyle/body/s/medium"
+        "textStyle": "textStyle/body/m/medium"
       },
       "list-item-description": {
         "fontSize": {
-          "value": 12,
-          "token": "semantic.textStyle.caption.regular.fontSize",
-          "figma": "textStyle/caption/regular"
+          "value": 14,
+          "token": "semantic.textStyle.body.m.regular.fontSize",
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
-          "value": 18,
-          "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "textStyle/caption/regular"
+          "value": 21,
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
-          "token": "semantic.textStyle.caption.regular.fontWeight",
-          "figma": "textStyle/caption/regular"
+          "token": "semantic.textStyle.body.m.regular.fontWeight",
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "textStyle/caption/regular"
+          "token": "semantic.textStyle.body.m.regular.fontFamily",
+          "figma": "textStyle/body/m/regular"
         },
-        "textStyle": "textStyle/caption/regular"
+        "textStyle": "textStyle/body/m/regular"
       },
       "list-item-label-end": {
         "fontSize": {
-          "value": 12,
-          "token": "semantic.textStyle.caption.regular.fontSize",
-          "figma": "textStyle/caption/regular"
+          "value": 14,
+          "token": "semantic.textStyle.body.m.regular.fontSize",
+          "figma": "textStyle/body/m/regular"
         },
         "lineHeight": {
-          "value": 18,
-          "token": "semantic.textStyle.caption.regular.lineHeight",
-          "figma": "textStyle/caption/regular"
+          "value": 21,
+          "token": "semantic.textStyle.body.m.regular.lineHeight",
+          "figma": "textStyle/body/m/regular"
         },
         "fontWeight": {
           "value": 400,
-          "token": "semantic.textStyle.caption.regular.fontWeight",
-          "figma": "textStyle/caption/regular"
+          "token": "semantic.textStyle.body.m.regular.fontWeight",
+          "figma": "textStyle/body/m/regular"
         },
         "fontFamily": {
           "value": "Inter",
-          "token": "semantic.textStyle.caption.regular.fontFamily",
-          "figma": "textStyle/caption/regular"
+          "token": "semantic.textStyle.body.m.regular.fontFamily",
+          "figma": "textStyle/body/m/regular"
         },
-        "textStyle": "textStyle/caption/regular"
+        "textStyle": "textStyle/body/m/regular"
       }
     }
   }

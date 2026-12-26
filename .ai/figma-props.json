@@ -1,5 +1,5 @@
 {
-  "$comment": "Snapshot of every Helix component property in the Figma file (7w45h4vr4gBrsPKIkj3TfM), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-25. Never edit by hand: run the read again after changing a component in Figma.",
+  "$comment": "Snapshot of every Helix component property in the Figma file (7w45h4vr4gBrsPKIkj3TfM), read by scripts/figma/read-props.js through the Figma MCP and written by pnpm figma:snapshot on 2026-12-26. Never edit by hand: run the read again after changing a component in Figma.",
   "components": {
     "Accordion": {
       "nodeId": "468:42",
@@ -1794,7 +1794,7 @@
       ]
     },
     "Tabs": {
-      "nodeId": "767:447",
+      "nodeId": "966:840",
       "type": "COMPONENT_SET",
       "page": "Tabs",
       "properties": [
@@ -1821,11 +1821,19 @@
             "false",
             "true"
           ]
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "values": [
+            "horizontal",
+            "vertical"
+          ]
         }
       ]
     },
     "TabsItem": {
-      "nodeId": "767:168",
+      "nodeId": "966:199",
       "type": "COMPONENT_SET",
       "page": "Tabs",
       "properties": [
@@ -1857,6 +1865,14 @@
             "hover",
             "focus",
             "disabled"
+          ]
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "values": [
+            "horizontal",
+            "vertical"
           ]
         }
       ]

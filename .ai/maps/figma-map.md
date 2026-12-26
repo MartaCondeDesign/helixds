@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 257 of 294 code props match Figma exactly.**
+**Parity today: 258 of 294 code props match Figma exactly.**
 **Story coverage: 231 of 262 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -1340,7 +1340,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `defaultValue` | `string \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `((value: string) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `children` | `React.ReactNode \| undefined` | `SLOT` `children` | exception, approved 2026-12-05 — the panel is a free slot (owner 2026-12-05): a native Figma SLOT named children under the tab row — drop any content in it, or leave it empty for only the tabs | ✓ |
-| `orientation` | `'horizontal' \| 'vertical'` | `VARIANT` `orientation` = `horizontal` / `vertical` | same values as code · `union` | ✗ missing |
+| `orientation` | `'horizontal' \| 'vertical'` | `VARIANT` `orientation` = `horizontal` / `vertical` | same values as code · `union` | ✓ |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
 **Property order:** ✓ same as code

@@ -20,7 +20,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-26 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([#117](https://github.com/MartaCondeDesign/helixds/pull/117))
+- 2026-12-26 — Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118) ([#118](https://github.com/MartaCondeDesign/helixds/pull/118))
+  - Figma: Tabs, NavItem, Table cell and List text at 14 px
+  - Figma: Tabs and TabsItem rebuilt with orientation (horizontal, vertical)
+- 2026-12-26 — figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117) ([`f6158ad`](https://github.com/MartaCondeDesign/helixds/commit/f6158ad))
   - figma:build: 28 de 39 componentes listos para Figma en menos de 5 min
   - Tabs: la spec mide sus dos orientaciones (VARIANT nuevo en main)
   - Figma builder: owner's token choices, specs for every core component, 35 of 39 ready
