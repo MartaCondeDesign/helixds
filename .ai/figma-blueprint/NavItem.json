@@ -14,7 +14,7 @@
       "id": "0",
       "size": {
         "w": 1248,
-        "h": 34
+        "h": 37
       },
       "children": [
         {
@@ -43,8 +43,8 @@
           "kind": "text",
           "id": "2",
           "size": {
-            "w": 62.59,
-            "h": 18
+            "w": 73.02,
+            "h": 21
           },
           "children": [],
           "textAlign": "LEFT",
@@ -53,7 +53,7 @@
             "h": "HUG",
             "v": "HUG"
           },
-          "textStyle": "textStyle/body/s/medium",
+          "textStyle": "textStyle/body/m/medium",
           "vars": {
             "text": "semantic.color.text.neutral.light"
           }
@@ -108,7 +108,7 @@
       "id": "0",
       "size": {
         "w": 1248,
-        "h": 34
+        "h": 37
       },
       "children": [
         {
@@ -117,7 +117,7 @@
           "id": "1",
           "size": {
             "w": 1248,
-            "h": 34
+            "h": 37
           },
           "children": [],
           "absolute": {
@@ -178,8 +178,8 @@
           "kind": "text",
           "id": "3",
           "size": {
-            "w": 62.59,
-            "h": 18
+            "w": 73.02,
+            "h": 21
           },
           "children": [],
           "textAlign": "LEFT",
@@ -188,7 +188,7 @@
             "h": "HUG",
             "v": "HUG"
           },
-          "textStyle": "textStyle/body/s/medium",
+          "textStyle": "textStyle/body/m/medium",
           "vars": {
             "text": "semantic.color.text.link.hover"
           }

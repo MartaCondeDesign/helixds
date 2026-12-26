@@ -57,7 +57,8 @@
     "current=false, state=focus": {
       "light": {
         "(root)": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "nav-item-icon": {
           "fill": "#475569"
@@ -68,7 +69,8 @@
       },
       "dark": {
         "(root)": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "nav-item-icon": {
           "fill": "#94a3b8"
@@ -141,7 +143,8 @@
     "current=true, state=focus": {
       "light": {
         "(root)": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "nav-item-indicator": {
           "fill": "#dbeafe"
@@ -155,7 +158,8 @@
       },
       "dark": {
         "(root)": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "nav-item-indicator": {
           "fill": "#1e40af"
@@ -217,26 +221,26 @@
       },
       "nav-item-label": {
         "fontSize": {
-          "value": 12,
+          "value": 14,
           "token": "component.navItem.fontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
-          "value": 18,
+          "value": 21,
           "token": "primitive.lineHeight.normal",
           "figma": null
         },
         "fontWeight": {
           "value": 500,
           "token": "component.navItem.fontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "textStyle/body/s/medium"
+        "textStyle": "textStyle/body/m/medium"
       }
     },
     "current=true": {
@@ -286,26 +290,26 @@
       },
       "nav-item-label": {
         "fontSize": {
-          "value": 12,
+          "value": 14,
           "token": "component.navItem.fontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
-          "value": 18,
+          "value": 21,
           "token": "primitive.lineHeight.normal",
           "figma": null
         },
         "fontWeight": {
           "value": 500,
           "token": "component.navItem.fontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
           "token": "primitive.fontFamily.sans",
           "figma": null
         },
-        "textStyle": "textStyle/body/s/medium"
+        "textStyle": "textStyle/body/m/medium"
       }
     }
   }

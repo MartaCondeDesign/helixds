@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-25 — Pages/Projects and Pages/Notifications (#116) ([#116](https://github.com/MartaCondeDesign/helixds/pull/116))
+- 2026-12-26 — Figma: Tabs, NavItem, Table cell and List text at 14 px (latest commit)
+- 2026-12-26 — Pages/Projects and Pages/Notifications (#116) ([`75ddd29`](https://github.com/MartaCondeDesign/helixds/commit/75ddd29))
   - Pages/Projects and Pages/Notifications, sharing one page frame with Account Settings
   - Notifications: filter 16px above the Cards, Cards 24px apart
   - Blocks 16px apart on every page, filter 16px above its block (page-structure rule)

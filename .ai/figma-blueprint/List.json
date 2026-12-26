@@ -12,7 +12,7 @@
       "id": "0",
       "size": {
         "w": 1248,
-        "h": 182
+        "h": 200
       },
       "children": [
         {
@@ -21,7 +21,7 @@
           "id": "1",
           "size": {
             "w": 1248,
-            "h": 61
+            "h": 67
           },
           "children": [
             {
@@ -72,8 +72,8 @@
               "kind": "frame",
               "id": "4",
               "size": {
-                "w": 1087.86,
-                "h": 36
+                "w": 1081.83,
+                "h": 42
               },
               "children": [
                 {
@@ -81,8 +81,8 @@
                   "kind": "text",
                   "id": "5",
                   "size": {
-                    "w": 1087.86,
-                    "h": 18
+                    "w": 1081.83,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -91,7 +91,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -101,8 +101,8 @@
                   "kind": "text",
                   "id": "6",
                   "size": {
-                    "w": 1087.86,
-                    "h": 18
+                    "w": 1081.83,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -111,7 +111,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/caption/regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -133,8 +133,8 @@
               "kind": "text",
               "id": "7",
               "size": {
-                "w": 36.14,
-                "h": 18
+                "w": 42.17,
+                "h": 21
               },
               "children": [],
               "textAlign": "LEFT",
@@ -143,7 +143,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "textStyle/caption/regular",
+              "textStyle": "textStyle/body/m/regular",
               "vars": {
                 "text": "semantic.color.text.neutral.light"
               }
@@ -257,7 +257,7 @@
           "id": "10",
           "size": {
             "w": 1248,
-            "h": 61
+            "h": 67
           },
           "children": [
             {
@@ -308,8 +308,8 @@
               "kind": "frame",
               "id": "13",
               "size": {
-                "w": 1091,
-                "h": 36
+                "w": 1085.5,
+                "h": 42
               },
               "children": [
                 {
@@ -317,8 +317,8 @@
                   "kind": "text",
                   "id": "14",
                   "size": {
-                    "w": 1091,
-                    "h": 18
+                    "w": 1085.5,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -327,7 +327,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -337,8 +337,8 @@
                   "kind": "text",
                   "id": "15",
                   "size": {
-                    "w": 1091,
-                    "h": 18
+                    "w": 1085.5,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -347,7 +347,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/caption/regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -369,8 +369,8 @@
               "kind": "text",
               "id": "16",
               "size": {
-                "w": 33,
-                "h": 18
+                "w": 38.5,
+                "h": 21
               },
               "children": [],
               "textAlign": "LEFT",
@@ -379,7 +379,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "textStyle/caption/regular",
+              "textStyle": "textStyle/body/m/regular",
               "vars": {
                 "text": "semantic.color.text.neutral.light"
               }
@@ -493,7 +493,7 @@
           "id": "19",
           "size": {
             "w": 1248,
-            "h": 60
+            "h": 66
           },
           "children": [
             {
@@ -543,8 +543,8 @@
               "kind": "frame",
               "id": "22",
               "size": {
-                "w": 1084.91,
-                "h": 36
+                "w": 1078.39,
+                "h": 42
               },
               "children": [
                 {
@@ -552,8 +552,8 @@
                   "kind": "text",
                   "id": "23",
                   "size": {
-                    "w": 1084.91,
-                    "h": 18
+                    "w": 1078.39,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -562,7 +562,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/body/s/medium",
+                  "textStyle": "textStyle/body/m/medium",
                   "vars": {
                     "text": "semantic.color.text.neutral"
                   }
@@ -572,8 +572,8 @@
                   "kind": "text",
                   "id": "24",
                   "size": {
-                    "w": 1084.91,
-                    "h": 18
+                    "w": 1078.39,
+                    "h": 21
                   },
                   "children": [],
                   "textAlign": "LEFT",
@@ -582,7 +582,7 @@
                     "h": "FILL",
                     "v": "HUG"
                   },
-                  "textStyle": "textStyle/caption/regular",
+                  "textStyle": "textStyle/body/m/regular",
                   "vars": {
                     "text": "semantic.color.text.neutral.light"
                   }
@@ -604,8 +604,8 @@
               "kind": "text",
               "id": "25",
               "size": {
-                "w": 39.09,
-                "h": 18
+                "w": 45.61,
+                "h": 21
               },
               "children": [],
               "textAlign": "LEFT",
@@ -614,7 +614,7 @@
                 "h": "HUG",
                 "v": "HUG"
               },
-              "textStyle": "textStyle/caption/regular",
+              "textStyle": "textStyle/body/m/regular",
               "vars": {
                 "text": "semantic.color.text.neutral.light"
               }
