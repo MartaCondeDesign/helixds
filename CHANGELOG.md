@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (latest commit)
+- 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([#121](https://github.com/MartaCondeDesign/helixds/pull/121))
+  - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
   - Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem
 - 2026-12-26 — Figma: la línea de Tabs puede cambiar de lado con orientation (#119) ([`416f018`](https://github.com/MartaCondeDesign/helixds/commit/416f018))
