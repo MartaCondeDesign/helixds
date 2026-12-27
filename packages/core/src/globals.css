@@ -3465,6 +3465,36 @@
     border-start-end-radius: var(--helix-calendar-day-radius);
     border-end-end-radius:   var(--helix-calendar-day-radius);
   }
+  /* The span is painted as one band, with no hairline between days (owner 2026-12-27). Each day used to paint
+     its own fill, and when the calendar is scaled (browser zoom, a transform) the two anti-aliased edges left a
+     thin line where they meet. Now each day in the span also paints the band on a layer under its number,
+     reaching a little into the next day and the day below when they are in the span too: the later
+     day paints over it, so there is always band under the seam. The chosen days (start, end) sit one layer
+     higher, so the band reaching into them stays hidden under their fill. The layer is a real <span>, not a
+     ::before: axe can't measure text over a pseudo-element's fill, and the span's days would drop out of the
+     contrast check. */
+  [data-helix-part="calendar-day"][data-in-range] { z-index: 0; }
+  [data-helix-part="calendar-day"][data-selected] { z-index: 1; }
+  [data-helix-part="calendar-day"] > [data-span-band] {
+    position:         absolute;
+    inset:            0;
+    z-index:          -1;
+    pointer-events:   none;
+    border-radius:    inherit;
+    background-color: var(--helix-calendar-day-fill-range);
+  }
+  [data-helix-part="calendar-day"][data-span-next] > [data-span-band] {
+    inset-inline-end:   calc(-1 * var(--helix-borderWidth-thin));
+  }
+  [data-helix-part="calendar-day"][data-span-below] > [data-span-band] {
+    inset-block-end:    calc(-1 * var(--helix-borderWidth-thin));
+  }
+  [data-helix-part="calendar-day"][data-span-after-start] > [data-span-band] {
+    inset-inline-start: calc(-1 * var(--helix-borderWidth-thin));
+  }
+  [data-helix-part="calendar-day"][data-span-below-start] > [data-span-band] {
+    inset-block-start:  calc(-1 * var(--helix-borderWidth-thin));
+  }
   [data-helix-part="calendar-day"][data-disabled] {
     color:  var(--helix-calendar-day-text-disabled);
     cursor: not-allowed;
@@ -3474,7 +3504,7 @@
   [data-helix-part="calendar-day"]:focus-visible {
     outline:        2px solid var(--helix-calendar-day-border-focus);
     outline-offset: -2px;
-    z-index:        1;
+    z-index:        2;
   }
   [data-helix-part="calendar-day"][data-selected]:focus-visible {
     outline-offset: 1px;

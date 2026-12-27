@@ -165,7 +165,8 @@
     {"part": "calendar-day", "label": "fill", "token": "--helix-calendar-day-today-dot-selected", "kind": "color", "meta": "When selected"},
     {"part": "calendar-day", "label": "fill", "token": "--helix-calendar-day-fill-selected-hover", "kind": "color", "state": "hover", "meta": "When selected"},
     {"part": "calendar-day", "label": "outline", "token": "--helix-calendar-day-border-focus", "kind": "space", "state": "focus"},
-    {"part": "calendar-day", "label": "outline", "value": "2px solid var(--helix-calendar-day-border-focus)", "kind": "space", "state": "focus"}
+    {"part": "calendar-day", "label": "outline", "value": "2px solid var(--helix-calendar-day-border-focus)", "kind": "space", "state": "focus"},
+    {"part": "calendar-day", "label": "inset-inline-end", "token": "--helix-borderWidth-thin", "kind": "space", "axis": "horizontal", "meta": "Span band overlap into the next day and the day below, so no hairline shows between them"}
   ],
   "a11y": {
     "role": "group (named by label) holding one role=grid per month (WAI-ARIA Date Picker Dialog grid) - see rationale.",

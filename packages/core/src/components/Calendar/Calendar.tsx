@@ -245,10 +245,17 @@ const Calendar = React.forwardRef<CalendarHandle, CalendarProps>(
                             // The span is drawn as a band per week row: each row's band ends rounded, like a chosen day.
                             data-row-start={span && inSpan(date) && (d === 0 || date.getDate() === 1) ? 'true' : undefined}
                             data-row-end={span && inSpan(date) && (d === 6 || isSameDay(addDays(date, 1), startOfMonth(addMonths(date, 1)))) ? 'true' : undefined}
+                            // Where the band reaches a neighbour that is also in the span, it overlaps it slightly, so no
+                            // hairline shows between two days when the calendar is scaled (zoom, a transform).
+                            data-span-next={span && inSpan(date) && !isEdge && d < 6 && inSpan(addDays(date, 1)) && addDays(date, 1).getMonth() === date.getMonth() ? 'true' : undefined}
+                            data-span-below={span && inSpan(date) && !isEdge && inSpan(addDays(date, 7)) && addDays(date, 7).getMonth() === date.getMonth() ? 'true' : undefined}
+                            data-span-after-start={span && inSpan(date) && !isEdge && d > 0 && isSameDay(addDays(date, -1), span.start) ? 'true' : undefined}
+                            data-span-below-start={span && inSpan(date) && !isEdge && isSameDay(addDays(date, -7), span.start) && addDays(date, -7).getMonth() === date.getMonth() ? 'true' : undefined}
                             onClick={() => select(date)}
                             onFocus={() => setFocused(date)}
                             onPointerEnter={range ? () => setHovered(date) : undefined}
                           >
+                            {span && inSpan(date) && !isEdge && <span data-span-band aria-hidden="true" />}
                             {date.getDate()}
                           </td>
                         );
