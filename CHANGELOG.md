@@ -25,7 +25,10 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([#128](https://github.com/MartaCondeDesign/helixds/pull/128))
+- 2026-12-28 — Foundation: quitar el ejemplo grande de Glass y Sizing pasa a Size (#127) ([#127](https://github.com/MartaCondeDesign/helixds/pull/127))
+  - Foundation › Color: sin el ejemplo grande de Glass
+  - Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002
+- 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([`f12cf77`](https://github.com/MartaCondeDesign/helixds/commit/f12cf77))
   - Evals: ronda 3 (28 dic)
 - 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
