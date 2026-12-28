@@ -20,15 +20,14 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Added
 
-- 2026-12-28 — Add glass tokens: semantic.blur.glass and semantic.opacity.glass ([`2652a41`](https://github.com/MartaCondeDesign/helixds/commit/2652a41))
+- 2026-12-28 — Add glass tokens: blur.glass and opacity.glass (#124) ([#124](https://github.com/MartaCondeDesign/helixds/pull/124))
+  - Add glass tokens: semantic.blur.glass and semantic.opacity.glass
 
 ### Changed & fixed
 
-- 2026-12-28 — Merge remote-tracking branch 'origin/main' into claude/project-thread-s268fg (latest commit)
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
   - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
   - eslint-plugin: datos al día con Morph y los tokens nuevos
-- 2026-12-28 — Update CHANGELOG.md for #124 ([`b8eb583`](https://github.com/MartaCondeDesign/helixds/commit/b8eb583))
 - 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
   - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
