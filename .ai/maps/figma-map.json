@@ -2850,6 +2850,22 @@
         "rule": "skip",
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       },
+      "variant": {
+        "description": "The footer primary action's Button variant: danger for a destructive decision (delete, remove), so the confirming button is red. Owner 2026-12-28.",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "primary",
+              "danger"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
       "primaryActionLabel": {
         "description": "Footer primary action button label. Omit (with secondaryActionLabel) to render no footer.",
         "figma": [

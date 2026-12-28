@@ -623,9 +623,9 @@ export const SPECS: Record<string, Spec> = {
   // fails), so measuring after it is safe.
   Modal: {
     story: 'components-modal--opened',
-    axes: {},
+    axes: { variant: ['primary', 'danger'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ variant: v.variant! }),
     parts: { '(root)': { part: 'modal-root', fill: true }, 'modal-title': { part: 'modal-title', text: true }, 'modal-body': { part: 'modal-body', text: true } },
     target: 'modal-root',
     scope: () => '[data-helix-part="modal-root"][open]',

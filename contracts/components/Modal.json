@@ -52,6 +52,7 @@
     { "name": "onDismiss",             "type": "() => void", "required": true, "description": "Called when the modal should close — the close (X) button, Escape, or a backdrop click. Modal does not close itself; the consumer sets `expanded` to false in response." },
     { "name": "showCloseButton",       "type": "boolean",  "default": "true", "description": "Whether to render the header's close (X) button." },
     { "name": "closeOnBackdropClick",  "type": "boolean",  "default": "true", "description": "Whether clicking the backdrop dismisses the modal." },
+    { "name": "variant",               "type": "'primary' | 'danger'", "default": "primary", "description": "The footer primary action's Button variant: danger for a destructive decision (delete, remove), so the confirming button is red. Owner 2026-12-28." },
     { "name": "primaryActionLabel",    "type": "string | undefined", "description": "Footer primary action button label. Omit (with secondaryActionLabel) to render no footer." },
     { "name": "onPrimaryAction",       "type": "(() => void) | undefined", "description": "Primary action handler." },
     { "name": "secondaryActionLabel",  "type": "string | undefined", "description": "Footer secondary action button label, to the primary's left." },
@@ -178,6 +179,7 @@
     "states": ["default"],
     "properties": [
       { "name": "label", "type": "TEXT", "codeProp": "label" },
+      { "name": "variant", "type": "VARIANT", "values": ["primary", "danger"], "codeProp": "variant", "description": "The primary footer Button's variant (primary or danger)." },
       { "name": "content", "type": "TEXT", "codeProp": "children" },
       { "name": "showCloseButton", "type": "BOOLEAN", "codeProp": "showCloseButton" },
       {

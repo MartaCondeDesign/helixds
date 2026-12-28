@@ -368,6 +368,7 @@
       "onDismiss",
       "showCloseButton",
       "closeOnBackdropClick",
+      "variant",
       "primaryActionLabel",
       "onPrimaryAction",
       "secondaryActionLabel",

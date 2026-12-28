@@ -234,7 +234,7 @@
     {
       "name": "Modal",
       "status": "ready",
-      "variants": 1,
+      "variants": 2,
       "calls": 1,
       "gaps": [],
       "findings": [],

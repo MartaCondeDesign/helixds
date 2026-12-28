@@ -48,6 +48,7 @@ export function DeleteAccount({ onDelete }: { onDelete: () => void }) {
         label="Delete your account?"
         expanded={confirming}
         onDismiss={() => setConfirming(false)}
+        variant="danger"
         primaryActionLabel="Delete account"
         onPrimaryAction={() => { setConfirming(false); onDelete(); }}
         secondaryActionLabel="Cancel"

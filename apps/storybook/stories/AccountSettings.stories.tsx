@@ -319,6 +319,7 @@ function SecuritySection() {
         label="Delete your account?"
         expanded={confirmDelete}
         onDismiss={() => setConfirmDelete(false)}
+        variant="danger"
         primaryActionLabel="Delete account"
         onPrimaryAction={() => { setConfirmDelete(false); toast.info('Account deletion requested', 'We sent a confirmation link to your email.'); }}
         secondaryActionLabel="Cancel"
