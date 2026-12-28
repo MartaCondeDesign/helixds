@@ -841,16 +841,16 @@
     {
       "name": "Modal",
       "inFigma": true,
-      "figmaNodeId": "471:2",
+      "figmaNodeId": "990:51",
       "variantsMatch": true,
       "tokensMatch": true,
       "lastChecked": "2026-12-28",
-      "notes": "AUDITED + RECORDED 2026-10-20 (first time): title Heading / xl / Bold (24px — owner raised it from l, tokens + Figma); footer gap rebound to spacing/2xs (code's modal.footerGap). Colors light+dark from .ai/figma-expected/Modal.json (Opened story). Passed. UPDATED 2026-10-21 by the conversion standard v1.4: props renamed to code (children, *ActionLabel) and the three action Buttons exposed. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. Fixed 2026-12-28 in place: header is a row like code (title fills, close button after it, gap spacing/s, padding spacing/component/xl top and sides); title-clear-of-close and title-gap wrappers removed, close no longer absolute. Audit passed. Variant danger (PR 122) not drawn yet.",
-      "compSetId": "471:6",
-      "syncedCommit": "86772eed3c4b1d3134cbc2fb413faee4ccefb22a",
+      "notes": "AUDITED + RECORDED 2026-10-20 (first time): title Heading / xl / Bold (24px — owner raised it from l, tokens + Figma); footer gap rebound to spacing/2xs (code's modal.footerGap). Colors light+dark from .ai/figma-expected/Modal.json (Opened story). Passed. UPDATED 2026-10-21 by the conversion standard v1.4: props renamed to code (children, *ActionLabel) and the three action Buttons exposed. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. Fixed 2026-12-28 in place: header is a row like code (title fills, close button after it, gap spacing/s, padding spacing/component/xl top and sides); title-clear-of-close and title-gap wrappers removed, close no longer absolute. Audit passed. Variant danger (PR 122) not drawn yet. VARIANT 2026-12-28 (owner chose \"Prop variant en Modal\" with values primary | danger): the Modal component (471:6) became variant=primary of the set 990:51, with variant=danger (990:17) beside it, where the footer primary-action Button instance is variant=danger. Every property kept, Propstar table 990:52 (variant in columns). Phase 6 audit passed.",
+      "compSetId": "990:51",
+      "syncedCommit": "da2b7d390bb48e3243a9e6ccfeda7f2a1bf548fa",
       "audit": {
         "pass": true,
-        "commit": "86772eed3c4b1d3134cbc2fb413faee4ccefb22a",
+        "commit": "da2b7d390bb48e3243a9e6ccfeda7f2a1bf548fa",
         "date": "2026-12-28",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "counts": {

@@ -1338,8 +1338,8 @@
       ]
     },
     "Modal": {
-      "nodeId": "471:6",
-      "type": "COMPONENT",
+      "nodeId": "990:51",
+      "type": "COMPONENT_SET",
       "page": "Modal",
       "properties": [
         {
@@ -1365,6 +1365,14 @@
         {
           "name": "tertiaryActionLabel",
           "type": "BOOLEAN"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "primary",
+            "danger"
+          ]
         }
       ]
     },
