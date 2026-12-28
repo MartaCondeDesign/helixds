@@ -4120,4 +4120,28 @@
   @media (prefers-reduced-motion: reduce) {
     [data-helix-part="toast"] { transition: none !important; transform: none !important; filter: none !important; }
   }
+
+  /* ── Morph (container transform): packages/core/src/lib/morph, .ai/maps/patterns/morph.md
+     Both views share one grid cell, so the box keeps the room of the larger one and nothing below jumps.
+     The view not shown keeps its layout (the engine measures it) but is hidden and inert. */
+  [data-helix-part="morph"] {
+    position: relative;
+    display:  inline-grid;
+  }
+  [data-helix-part="morph-collapsed"],
+  [data-helix-part="morph-expanded"] {
+    position:     relative;
+    z-index:      1;
+    grid-area:    1 / 1;
+    justify-self: start;
+    align-self:   start;
+  }
+  [data-helix-part="morph"] > [data-active="false"] { visibility: hidden; }
+  [data-helix-part="morph-layer"] {
+    position:       absolute;
+    inset:          0;
+    pointer-events: none;
+    z-index:        2;
+  }
+  [data-helix-part="morph-layer"]:first-child { z-index: 0; }
 }
