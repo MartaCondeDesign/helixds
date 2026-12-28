@@ -396,6 +396,17 @@ Rules for every component that uses Motion:
 See [`.ai/maps/patterns/motion-effects.md`](../../.ai/maps/patterns/motion-effects.md) for the current
 component↔effect table and usage checklist.
 
+#### Morph (container transform)
+
+**Added 2026-12-28 (owner).** One element reshaping into another (a button opening into a search field or a
+card) goes through `<Morph>` in `@helixds/react`, never per component. It pairs parts by their
+`data-helix-part` names (icon with icon, text with text; text that starts with the same words keeps them and
+grows), so the effect is the same on every pair and the pairs live in the effect, not in each contract. Its
+timings are two tokens of their own, `semantic.duration.morph` (400ms, opening; closing uses
+`semantic.duration.slower`) and `semantic.easing.emphasized`, plus `exit`/`enter` for what has no pair. It
+uses the Web Animations API, not Motion: Motion's `layoutId` only reaches parts that are Motion elements.
+Rules: [`.ai/maps/patterns/morph.md`](../../.ai/maps/patterns/morph.md).
+
 #### One-off CSS motion
 
 Not every animation goes through Motion. A single, self-contained gesture (a shake on `invalid`, an

@@ -491,8 +491,8 @@ Unlike color, motion values split across two homes depending on whether the dest
 custom property at all — the naming vocabulary is shared, the storage mechanism isn't:
 
 - **CSS-expressible values** (duration, easing, transform, and now blur) are real `tokens.json` entries
-  under `semantic.*`, same as everywhere else: `semantic.duration.{instant,fast,base,slow,slower}`,
-  `semantic.easing.{base,in,out,gentle}`, `semantic.transform.{lift,scale}.{s,m,l}`, and
+  under `semantic.*`, same as everywhere else: `semantic.duration.{instant,fast,base,slow,slower,morph}`,
+  `semantic.easing.{base,in,out,gentle,emphasized}`, `semantic.transform.{lift,scale}.{s,m,l}`, and
   `semantic.blur.{enter}`. None of these have a role/modifier/state axis like color does — they're flat
   named scales (a short enum with a `$description` each), so there's no grammar schema to write for them
   the way `contracts/token-naming.schema.json` formalizes color's `{role}[.interactive][.modifier][.state]`.
