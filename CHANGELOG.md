@@ -25,7 +25,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([#122](https://github.com/MartaCondeDesign/helixds/pull/122))
+- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
+  - Figma drift: a token rename or a squashed sync commit is no longer drift
+  - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
+  - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
+- 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
   - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
   - Evals: CHANGELOG.md como en la rama (lo regenera el CI)
@@ -37,9 +41,6 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Evals: index named in AGENTS.md, package manifest with package paths, toast.error lint, List roster → Table, save-feedback and relative-import fixes
   - Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color)
   - Text: color disabled back (owner 2026-12-28), below AA in the Colors story
-- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
-  - Figma drift: a token rename or a squashed sync commit is no longer drift
-  - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
 - 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
   - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
