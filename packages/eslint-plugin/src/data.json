@@ -938,6 +938,8 @@
     "Modal",
     "ModalDoc",
     "ModalProps",
+    "Morph",
+    "MorphProps",
     "MultiSelect",
     "MultiSelectDoc",
     "MultiSelectOption",
