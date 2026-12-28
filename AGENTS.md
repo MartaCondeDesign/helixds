@@ -94,6 +94,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `SideNav` | layout | The persistent vertical navigation rail of an app shell — brand mark, primary nav entries, and a footer slot for the current user. |
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
 | `Spinner` | core | Shows that something is loading or an action is in progress, as a small turning symbol inside a control or on its own. |
+| `Stack` | layout | Lays its children out in one column or one row with a token gap between them: the fields of a form, the blocks of a page, a group of buttons or a row of chips. |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
 | `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
@@ -305,10 +306,15 @@ These came up when an agent was asked to build with Helix without reading the co
   `label` (not `title`/`name`; but `Button` takes its text as children, never `label`), `checked` (not `active`/`selected`), `current` (not `active`). Full list:
   `.ai/maps/prop-map.md`.
 - **Icons by reference** — `icon={IconPlus}`, never `icon={<IconPlus />}`, never a raw `<IconPlus />`.
+- **Place things with `Stack`, not a `<div>` with `style`** — `<Stack gap="m">` for form fields,
+  `<Stack orientation="horizontal" gap="2xs">` for buttons or chips. In the 28 Dec 2026 round, 14 of 15 answers
+  wrote `<div style={{ display: 'flex', gap }}>` instead.
+- **A destructive Modal is `variant="danger"`** — the primary footer button turns red; don't build your own footer
+  in the body.
 
 ## What agents should NOT do
 
 - Use `style={{ color: '#xxx' }}` — always use token CSS variables
-- Create a `<div>` grid without importing a Helix layout component first
+- Lay out with a `<div>` and `style={{ display: 'flex' }}` — use `Stack` (`orientation`, `gap`, `align`, `wrap`)
 - Use `onPress` — prefer `onClick` (prop-map canonical)
 - Use Figma prop names directly — they may not match Helix contracts

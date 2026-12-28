@@ -17,7 +17,7 @@ que falta.
 ### Componentes
 
 <!-- helix:scope-covered:start -->
-43 componentes, todos en `@helixds/react`.
+44 componentes, todos en `@helixds/react`.
 
 | Familia | Componentes |
 |---|---|
@@ -27,7 +27,7 @@ que falta.
 | Mensajes y estado (`feedback-status`) | `Alert`, `Badge`, `Chip`, `ChipGroup`, `Spinner`, `Toast` |
 | Mostrar datos y contenido (`data-display`) | `Accordion`, `Avatar`, `AvatarGroup`, `Card`, `Chart`, `List`, `Table` |
 | Capas superpuestas (`overlays`) | `Menu`, `Modal`, `Popover`, `SidePanel`, `Tooltip` |
-| Estructura de página (`layout`) | `AppShell`, `PageHeader`, `SideNav`, `TopBar` |
+| Estructura de página (`layout`) | `AppShell`, `PageHeader`, `SideNav`, `Stack`, `TopBar` |
 | Iconos y símbolos (`foundation`) | `Icon` |
 <!-- helix:scope-covered:end -->
 

@@ -496,6 +496,14 @@
       "label",
       "className"
     ],
+    "Stack": [
+      "children",
+      "orientation",
+      "gap",
+      "align",
+      "wrap",
+      "className"
+    ],
     "Switch": [
       "label",
       "hideLabel",
@@ -982,6 +990,10 @@
     "SpinnerDoc",
     "SpinnerProps",
     "SpinnerSize",
+    "Stack",
+    "StackDoc",
+    "StackGap",
+    "StackProps",
     "Switch",
     "SwitchDoc",
     "SwitchProps",

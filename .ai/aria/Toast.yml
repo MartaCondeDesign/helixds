@@ -16,6 +16,10 @@
   - button "Dismiss"
   - text: Published Your changes are now live.
   - button "Dismiss"
+  - text: Published Your changes are now live.
+  - button "Dismiss"
+  - text: Published Your changes are now live.
+  - button "Dismiss"
 
 # Opened
 - button "Show toasts"
@@ -35,5 +39,7 @@
 
 # Shown
 - region "Notifications":
+  - text: Published Your changes are now live.
+  - button "Dismiss"
   - text: Published Your changes are now live.
   - button "Dismiss"

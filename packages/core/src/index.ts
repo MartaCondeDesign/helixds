@@ -45,6 +45,7 @@ export { TopBar }     from './layout/TopBar';
 export { SideNav }    from './layout/SideNav';
 export { AppShell }   from './layout/AppShell';
 export { PageHeader } from './layout/PageHeader';
+export { Stack }      from './layout/Stack';
 
 // Docs
 export { doc as ButtonDoc }   from './components/Button/Button.doc';
@@ -90,6 +91,7 @@ export { doc as TopBarDoc }     from './layout/TopBar/TopBar.doc';
 export { doc as SideNavDoc }    from './layout/SideNav/SideNav.doc';
 export { doc as AppShellDoc }   from './layout/AppShell/AppShell.doc';
 export { doc as PageHeaderDoc } from './layout/PageHeader/PageHeader.doc';
+export { doc as StackDoc }      from './layout/Stack/Stack.doc';
 
 // Types
 export type { ButtonProps, ButtonVariant, ButtonSize }               from './components/Button';
@@ -141,6 +143,7 @@ export type { TopBarProps }                                          from './lay
 export type { SideNavProps }                                         from './layout/SideNav';
 export type { AppShellProps }                                        from './layout/AppShell';
 export type { PageHeaderProps, PageHeaderLevel }                     from './layout/PageHeader';
+export type { StackProps, StackGap } from './layout/Stack';
 export type { ComponentDoc, ComponentTokenRow }                      from './lib/component-doc';
 
 // Utilities

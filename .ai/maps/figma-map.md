@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 258 of 295 code props match Figma exactly.**
-**Story coverage: 231 of 262 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 258 of 299 code props match Figma exactly.**
+**Story coverage: 231 of 267 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -818,7 +818,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `input-root`, `input-label`, `input-required`, `input-wrapper`, `input-icon`, `input-field`, `input-spinner`, `input-icon-end`, `input-description`, `input-error`
 
-### List (`v0.1.0`, stable)
+### List (`v0.1.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -1038,7 +1038,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `popover-root`, `popover-content`, `popover-title`, `popover-body`
 
-### RadioButton (`v0.1.0`, stable)
+### RadioButton (`v0.1.0`, beta)
 
 **Pattern:** `checkable` (.ai/maps/figma-conversion.md)
 
@@ -1078,7 +1078,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `radio-item`, `radio-control`, `radio-dot`, `radio-item-content`, `radio-item-label`, `radio-item-required`, `radio-item-description`, `radio-item-error`
 
-### RadioGroup (`v0.1.0`, stable)
+### RadioGroup (`v0.1.0`, beta)
 
 **Pattern:** `group` (.ai/maps/figma-conversion.md)
 
@@ -1275,6 +1275,27 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `spinner`
 
+### Stack (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `orientation` | `'vertical' \| 'horizontal'` | `VARIANT` `orientation` = `vertical` / `horizontal` | same values as code · `union` | ✗ not in Figma |
+| `gap` | `'3xs' \| '2xs' \| 'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `VARIANT` `gap` = `3xs` / `2xs` / `xs` / `s` / `m` / `l` / `xl` | same values as code · `union` | ✗ not in Figma |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | `VARIANT` `align` = `start` / `center` / `end` / `stretch` | same values as code · `union` | ✗ not in Figma |
+| `wrap` | `boolean` | `VARIANT` `wrap` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Horizontal` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Wrap` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Nested` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Gaps` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `stack-root`
+
 ### Switch (`v0.1.1`, beta)
 
 **Pattern:** `checkable` (.ai/maps/figma-conversion.md)
@@ -1409,7 +1430,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `textarea-root`, `textarea-label`, `textarea-required`, `textarea-wrapper`, `textarea-field`, `textarea-counter`, `textarea-description`, `textarea-error`
 
-### Toast (`v0.2.0`, beta)
+### Toast (`v0.2.0`, draft)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|

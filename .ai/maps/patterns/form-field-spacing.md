@@ -64,6 +64,9 @@ leaves to the consumer/pattern. Three distinct gaps, not to be confused with eac
    24px (`primitive.spacing.150`), deliberately larger than #1/#2 so a scan of the page reads the
    block boundaries before the field boundaries within them.
 
+**Who applies them: `Stack`.** `<Stack gap="m">` holds one block's header and fields (#1 and #2, 16px),
+and `<Stack gap="l">` holds the blocks (#3, 24px). Never a `<div>` with a `style` gap (owner 2026-12-28).
+
 **Block header typography: `semantic.textStyle.heading.m.bold`** (14px, bold, normal case) —
 not the smaller, muted, uppercase "eyebrow" treatment `Menu`'s own group label uses
 (`label-uppercase`, a different, much quieter role for a popup listbox, not a full page section).

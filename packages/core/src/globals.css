@@ -2928,6 +2928,34 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     STACK
+     Contract: contracts/components/Stack.json
+     Tokens:   --helix-spacing-* (the semantic scale, picked by the gap prop)
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="stack-root"] {
+    display:        flex;
+    flex-direction: column;
+    align-items:    stretch;
+    gap:            var(--helix-spacing-m);
+    min-width:      0; /* a nested stack can shrink, so long content wraps instead of overflowing (1.4.10) */
+  }
+  [data-helix-part="stack-root"][data-orientation="horizontal"] { flex-direction: row; }
+  [data-helix-part="stack-root"][data-wrap]                     { flex-wrap: wrap; }
+
+  [data-helix-part="stack-root"][data-align="start"]  { align-items: flex-start; }
+  [data-helix-part="stack-root"][data-align="center"] { align-items: center; }
+  [data-helix-part="stack-root"][data-align="end"]    { align-items: flex-end; }
+
+  [data-helix-part="stack-root"][data-gap="3xs"] { gap: var(--helix-spacing-3xs); }
+  [data-helix-part="stack-root"][data-gap="2xs"] { gap: var(--helix-spacing-2xs); }
+  [data-helix-part="stack-root"][data-gap="xs"]  { gap: var(--helix-spacing-xs); }
+  [data-helix-part="stack-root"][data-gap="s"]   { gap: var(--helix-spacing-s); }
+  [data-helix-part="stack-root"][data-gap="l"]   { gap: var(--helix-spacing-l); }
+  [data-helix-part="stack-root"][data-gap="xl"]  { gap: var(--helix-spacing-xl); }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
      PAGE HEADER
      Contract: contracts/components/PageHeader.json
      Tokens:   --helix-pageHeader-*

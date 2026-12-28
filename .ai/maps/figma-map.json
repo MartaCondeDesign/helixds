@@ -4197,6 +4197,93 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Stack": {
+      "children": {
+        "description": "The elements to lay out, in order.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "orientation": {
+        "description": "vertical stacks the children in a column, horizontal places them in a row.",
+        "figma": [
+          {
+            "name": "orientation",
+            "type": "VARIANT",
+            "values": [
+              "vertical",
+              "horizontal"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "gap": {
+        "description": "The space between children, from the semantic spacing scale: 3xs 2px, 2xs 4px (a group of buttons or chips), xs 8px, s 12px, m 16px (between form fields), l 24px, xl 32px.",
+        "figma": [
+          {
+            "name": "gap",
+            "type": "VARIANT",
+            "values": [
+              "3xs",
+              "2xs",
+              "xs",
+              "s",
+              "m",
+              "l",
+              "xl"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "align": {
+        "description": "How the children line up across the stack: their horizontal position in a vertical stack, their vertical position in a horizontal one.",
+        "figma": [
+          {
+            "name": "align",
+            "type": "VARIANT",
+            "values": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "wrap": {
+        "description": "Lets a horizontal stack wrap onto the next line (a row of chips). The same gap applies between lines.",
+        "figma": [
+          {
+            "name": "wrap",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Switch": {
       "label": {
         "description": "Visible label text.",
@@ -6274,6 +6361,38 @@
         "layout": true,
         "ok": true,
         "why": ""
+      }
+    },
+    "Stack": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Horizontal": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Wrap": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Nested": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Gaps": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Switch": {
