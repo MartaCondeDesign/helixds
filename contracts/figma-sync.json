@@ -651,14 +651,15 @@
       "figmaNodeId": "941:2",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-12-26",
-      "notes": "Built 2026-12-25 by hand (figma:build can't draw list-count axes yet) on its own page \"List\": ListItem component (941:4: label, description./description, avatar. (Avatar m, exposed), icon./icon (16px, stroke 1.5, icon/neutral/light), labelEnd./labelEnd, actions. (IconButton ghost s, exposed); 12/16 padding spacing/component/m and /l, 12 gap, 1px bottom border border/neutral/light inside the layout) composed into the List set (941:463, options 2–7, the Default story's members then more). The last row is named 'list-item (last)' and drops its bottom stroke, like code's :last-child (options=3 is 182px tall, as in Storybook). Propstar table 942:358, doc card 941:3. figma:expected now reads a one-side border (List rows: bottom only). UPDATED 2026-12-26 (owner asked): ListItem label body/m/medium, description and labelEnd body/m/regular -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above.",
+      "lastChecked": "2026-12-28",
+      "notes": "Built 2026-12-25 by hand (figma:build can't draw list-count axes yet) on its own page \"List\": ListItem component (941:4: label, description./description, avatar. (Avatar m, exposed), icon./icon (16px, stroke 1.5, icon/neutral/light), labelEnd./labelEnd, actions. (IconButton ghost s, exposed); 12/16 padding spacing/component/m and /l, 12 gap, 1px bottom border border/neutral/light inside the layout) composed into the List set (941:463, options 2–7, the Default story's members then more). The last row is named 'list-item (last)' and drops its bottom stroke, like code's :last-child (options=3 is 182px tall, as in Storybook). Propstar table 942:358, doc card 941:3. figma:expected now reads a one-side border (List rows: bottom only). UPDATED 2026-12-26 (owner asked): ListItem label body/m/medium, description and labelEnd body/m/regular -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. Audit passed 2026-12-28 (14 px label from 26 dic).",
       "compSetId": "941:463",
-      "syncedCommit": "2904f8066adc54c8304ffe9b9b7cc637a8ff47b9",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "2904f8066adc54c8304ffe9b9b7cc637a8ff47b9",
-        "date": "2026-12-25",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -676,8 +677,7 @@
           "docCard": 0,
           "toggles": 0,
           "names": 0
-        },
-        "fileKey": "7w45h4vr4gBrsPKIkj3TfM"
+        }
       }
     },
     {
@@ -831,16 +831,15 @@
       "figmaNodeId": "327:12",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-12-26",
-      "notes": "Built 2026-08-25 on its own Figma page (\"NavItem\") — current true/false, matching the `current` prop. Fill, text, icon color, radius bound to real variables against component.navItem.*; icon is a real \"Home\" instance from the Icons page. Property: label (TEXT). REVIEWED 2026-10-02: code moved the current-state fill onto an animated nav-item-indicator layer (same token, same look) — no visual change, nothing to update. REBUILT 2026-10-03 as current (false/true) x state (default/hover/focus), 6 variants; icon BOOLEAN (default true) + icon swap INSTANCE_SWAP; padding 8/12 (spacing/xs, spacing/s), gap spacing/xs, radius/m, Body / s / Medium; current fill on the root (code: sliding indicator); colors from .ai/figma-expected/NavItem.json; audit passed; Propstar table 432:897. SideNav's 4 NavItem instances swapped onto the new set (labels kept) before the old set 327:12 was deleted. FIX 2026-10-03: nav-item-icon instances resized 24 -> 16px (code renders Icon size 16); height now 34, same as code. UPDATED 2026-10-20 to the tinted current item with a blue bar (code b266608): current=true root is transparent; a nav-item-indicator frame (absolute, stretches, radius/m, fill/primary/interactive/light/hover) holds a 4px nav-item-indicator-bar (width Semantic spacing/2xs, radius/full, fill/primary/interactive/default) at the left edge — code's indicator + its ::before; current label text/link/hover. Paddings/gap rebound to Primitives spacing/50 + spacing/75 (code uses the primitives directly). Audit (with layout + binding) passed; the icon color is now read from the icon's vector stroke. RE-AUDITED + RECORDED 2026-10-21: code's current indicator is square on the left (radius-none) and navItem-radius on the right — already drawn so in Figma (nav-item-indicator: radius/none left, radius/m right). 6 variants, audit passed light/dark. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. UPDATED 2026-12-26 (owner asked): nav-item-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above.",
+      "lastChecked": "2026-12-28",
+      "notes": "Built 2026-08-25 on its own Figma page (\"NavItem\") — current true/false, matching the `current` prop. Fill, text, icon color, radius bound to real variables against component.navItem.*; icon is a real \"Home\" instance from the Icons page. Property: label (TEXT). REVIEWED 2026-10-02: code moved the current-state fill onto an animated nav-item-indicator layer (same token, same look) — no visual change, nothing to update. REBUILT 2026-10-03 as current (false/true) x state (default/hover/focus), 6 variants; icon BOOLEAN (default true) + icon swap INSTANCE_SWAP; padding 8/12 (spacing/xs, spacing/s), gap spacing/xs, radius/m, Body / s / Medium; current fill on the root (code: sliding indicator); colors from .ai/figma-expected/NavItem.json; audit passed; Propstar table 432:897. SideNav's 4 NavItem instances swapped onto the new set (labels kept) before the old set 327:12 was deleted. FIX 2026-10-03: nav-item-icon instances resized 24 -> 16px (code renders Icon size 16); height now 34, same as code. UPDATED 2026-10-20 to the tinted current item with a blue bar (code b266608): current=true root is transparent; a nav-item-indicator frame (absolute, stretches, radius/m, fill/primary/interactive/light/hover) holds a 4px nav-item-indicator-bar (width Semantic spacing/2xs, radius/full, fill/primary/interactive/default) at the left edge — code's indicator + its ::before; current label text/link/hover. Paddings/gap rebound to Primitives spacing/50 + spacing/75 (code uses the primitives directly). Audit (with layout + binding) passed; the icon color is now read from the icon's vector stroke. RE-AUDITED + RECORDED 2026-10-21: code's current indicator is square on the left (radius-none) and navItem-radius on the right — already drawn so in Figma (nav-item-indicator: radius/none left, radius/m right). 6 variants, audit passed light/dark. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. UPDATED 2026-12-26 (owner asked): nav-item-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. Audit passed 2026-12-28 (14 px label from 26 dic).",
       "compSetId": "432:28",
-      "syncedCommit": "b87be36ced84c279d17546b37c42e552d421bf76",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "b87be36ced84c279d17546b37c42e552d421bf76",
-        "date": "2026-12-05",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
-        "setId": "432:28",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -852,6 +851,7 @@
           "layout": 0,
           "binding": 0,
           "clip": 0,
+          "ring": 0,
           "propstar": 0,
           "lists": 0,
           "docCard": 0,
@@ -918,16 +918,15 @@
       "figmaNodeId": "802:2064",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-12-05",
-      "notes": "BUILT + AUDITED 2026-12-05 (first time), like Tooltip (owner): placement top/bottom/left/right × expanded=true, plus top/expanded=false (trigger only); trigger INSTANCE_SWAP (Button/IconButton), label + children TEXT. Audit on the 4 open variants (.ai/figma-expected/Popover.json, expanded=true). Mirrored to the Community file (figmaCommunityFileKey) the same day: page 769:2982, set 769:3041; audit passed there too. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0.",
+      "lastChecked": "2026-12-28",
+      "notes": "BUILT + AUDITED 2026-12-05 (first time), like Tooltip (owner): placement top/bottom/left/right × expanded=true, plus top/expanded=false (trigger only); trigger INSTANCE_SWAP (Button/IconButton), label + children TEXT. Audit on the 4 open variants (.ai/figma-expected/Popover.json, expanded=true). Mirrored to the Community file (figmaCommunityFileKey) the same day: page 769:2982, set 769:3041; audit passed there too. RE-AUDITED 2026-12-05 in the one Figma file (7w45…) against today’s code (.ai/figma-expected regenerated): passed, every count 0. Re-audited 2026-12-28: max-width calc change has no visual effect; passed.",
       "compSetId": "769:3041",
-      "syncedCommit": "b87be36ced84c279d17546b37c42e552d421bf76",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "b87be36ced84c279d17546b37c42e552d421bf76",
-        "date": "2026-12-05",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
-        "setId": "769:3041",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -939,6 +938,7 @@
           "layout": 0,
           "binding": 0,
           "clip": 0,
+          "ring": 0,
           "propstar": 0,
           "lists": 0,
           "docCard": 0,
@@ -977,41 +977,15 @@
       "figmaNodeId": "459:2",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-10-20",
-      "notes": "AUDITED + RECORDED 2026-10-20 (first time): checked × state (default/hover/focus/invalid/disabled), colors light+dark from .ai/figma-expected/RadioButton.json, Body / m / Regular label; passed. REBUILT 2026-10-20 by the conversion standard (contracts/figma-conversion.json, pattern checkable): set 595:282 = checked × invalid × disabled (false/true) × state (default/hover/focus) = 14 variants (disabled only at default, valid), from detached instances of the old 10. New radio-item-required part (* text/danger, spacing/3xs; text/disabled when disabled), label in a radio-item-label row. Properties: label, required, description + description text, errorMessage + errorMessage text. Full audit passed in light and dark with every BOOLEAN on. Propstar table 595:283. UPDATED 2026-10-20: invalid + hover keeps border/danger (code fix, owner-approved).",
+      "lastChecked": "2026-12-28",
+      "notes": "AUDITED + RECORDED 2026-10-20 (first time): checked × state (default/hover/focus/invalid/disabled), colors light+dark from .ai/figma-expected/RadioButton.json, Body / m / Regular label; passed. REBUILT 2026-10-20 by the conversion standard (contracts/figma-conversion.json, pattern checkable): set 595:282 = checked × invalid × disabled (false/true) × state (default/hover/focus) = 14 variants (disabled only at default, valid), from detached instances of the old 10. New radio-item-required part (* text/danger, spacing/3xs; text/disabled when disabled), label in a radio-item-label row. Properties: label, required, description + description text, errorMessage + errorMessage text. Full audit passed in light and dark with every BOOLEAN on. Propstar table 595:283. UPDATED 2026-10-20: invalid + hover keeps border/danger (code fix, owner-approved). Re-audited 2026-12-28: radius 50% → semantic.radius.full, same circle; passed.",
       "compSetId": "595:282",
-      "syncedCommit": "25f8b55926c024959c3ada0a7109e76dc39cbfb1",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "25f8b55926c024959c3ada0a7109e76dc39cbfb1",
-        "date": "2026-10-20",
-        "counts": {
-          "colors": 0,
-          "spacing": 0,
-          "spacers": 0,
-          "states": 0,
-          "parity": 0,
-          "border": 0,
-          "fallback": 0,
-          "layout": 0,
-          "binding": 0
-        }
-      }
-    },
-    {
-      "name": "RadioGroup",
-      "inFigma": true,
-      "figmaNodeId": "297:3",
-      "variantsMatch": true,
-      "tokensMatch": true,
-      "lastChecked": "2026-10-21",
-      "notes": "Built 2026-08-24 on its own Figma page (\"RadioGroup\") — a single radio control (the option-level unit RadioGroup renders per RadioOption): unchecked/checked x disabled, plus invalid (5 total). Fill, border, dot color, size bound to real variables against component.radio.*. Not modeled: the group-level layout (orientation, multiple options) — only the individual radio control's states. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:35) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: same gap — only radio-control (the circle) existed, no label. Added a radio-item-label layer to all 5 variants and wired a TEXT property 'label' (5/5). Grid reflowed. Reviewed 2026-08-24: `description` (per-option secondary text) not built — same class of gap as Switch. The bigger structural gap remains unchanged: this models one radio option, not the full group (label/options/orientation). REBUILT 2026-10-02 from scratch (old set merged control and label): radio-item > [radio-control 16px circle, 1px border, radio-dot 6px] + radio-item-label 'Body / m / Regular', 8px gap. Disabled: fill/disabled, border text/disabled, dot icon/disabled, label text/disabled. Still models one option, not the group. REBUILT 2026-10-03 as checked (unchecked/checked) x state (default/hover/focus/invalid/disabled), 10 variants, colors from .ai/figma-expected/RadioGroup.json; audit passed; Propstar table 426:2. Still one option, not the group. RE-AUDITED 2026-10-20 with layout + binding checks — passed. RE-RECORDED at c210161: form labels/legends now use their text style's line-height (owner's decision 2026-10-20) — the label isn't part of this Figma set, so its audit (re-run with layout + binding) is unchanged and passes. REBUILT 2026-10-20 by the conversion standard (pattern group): the old set was a single radio option, not a group. Set 600:1218 = orientation × invalid × disabled (6 variants, no state axis), built from detached CheckboxGroup variants with the options swapped to RadioButton instances (Free, Pro checked, Team, Enterprise). radio-legend (text + radio-required), radio-options 12px, radio-description / radio-error indented 24px. Properties: label, required, description + text, errorMessage + text. Audit passed light/dark. Propstar table 600:1219. RE-SYNCED 2026-10-21: the invalid-hover CSS fix touches radio-group selectors but the group draws no hover of its own (each RadioButton carries it) — nothing to change in Figma. OPTIONS 2026-10-21: options 2–7 list-count VARIANT (owner's rule) — 36 variants, each built from its twin (detach + createComponentFromNode), RadioButton instances Free, Pro (checked), Team, Enterprise, Education, Nonprofit, Custom. Propstar regenerated (rows options, cols invalid/disabled by orientation). Audit passed light/dark on all 36.",
-      "compSetId": "600:1218",
-      "syncedCommit": "3defb1bfa52348e54bc4abfa0fa1d97240d196cb",
-      "audit": {
-        "pass": true,
-        "commit": "3defb1bfa52348e54bc4abfa0fa1d97240d196cb",
-        "date": "2026-10-21",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -1023,24 +997,30 @@
           "layout": 0,
           "binding": 0,
           "clip": 0,
-          "propstar": 0
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
         }
       }
     },
     {
-      "name": "SegmentedControl",
+      "name": "RadioGroup",
       "inFigma": true,
-      "figmaNodeId": "462:2",
+      "figmaNodeId": "297:3",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-10-20",
-      "notes": "AUDITED + RECORDED 2026-10-20 (first time) on the stateful SegmentedControlItem set (462:22: checked × default/hover/focus/disabled, label colors light+dark from .ai/figma-expected/SegmentedControlItem.json); the SegmentedControl set (462:37) composes 3 items on fill/secondary/interactive/default. Passed. RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 2 variants (disabled), items inside follow.",
-      "compSetId": "462:37",
-      "syncedCommit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
+      "lastChecked": "2026-12-28",
+      "notes": "Built 2026-08-24 on its own Figma page (\"RadioGroup\") — a single radio control (the option-level unit RadioGroup renders per RadioOption): unchecked/checked x disabled, plus invalid (5 total). Fill, border, dot color, size bound to real variables against component.radio.*. Not modeled: the group-level layout (orientation, multiple options) — only the individual radio control's states. STRUCTURAL FIX 2026-08-24: originally built as loose independent COMPONENT nodes (violating .ai/skills/components-to-figma.md Phase 3) with title/description nested inside the clipping frame (clipsContent defaults true, so anything above y=0 was invisible) and, for Input/Select, missing counterAxisAlignItems (text top-aligned instead of centered) plus a fixed width instead of hug. Fixed: combined into a single COMPONENT_SET (303:35) via figma.combineAsVariants, anatomy layers renamed to match {Name}.tsx's real data-helix-part values, title/description shifted into positive-Y space, and (Input/Select/Textarea) sizing corrected to hug-width per the code's actual fit-content default. PHASE 4 2026-08-24: same gap — only radio-control (the circle) existed, no label. Added a radio-item-label layer to all 5 variants and wired a TEXT property 'label' (5/5). Grid reflowed. Reviewed 2026-08-24: `description` (per-option secondary text) not built — same class of gap as Switch. The bigger structural gap remains unchanged: this models one radio option, not the full group (label/options/orientation). REBUILT 2026-10-02 from scratch (old set merged control and label): radio-item > [radio-control 16px circle, 1px border, radio-dot 6px] + radio-item-label 'Body / m / Regular', 8px gap. Disabled: fill/disabled, border text/disabled, dot icon/disabled, label text/disabled. Still models one option, not the group. REBUILT 2026-10-03 as checked (unchecked/checked) x state (default/hover/focus/invalid/disabled), 10 variants, colors from .ai/figma-expected/RadioGroup.json; audit passed; Propstar table 426:2. Still one option, not the group. RE-AUDITED 2026-10-20 with layout + binding checks — passed. RE-RECORDED at c210161: form labels/legends now use their text style's line-height (owner's decision 2026-10-20) — the label isn't part of this Figma set, so its audit (re-run with layout + binding) is unchanged and passes. REBUILT 2026-10-20 by the conversion standard (pattern group): the old set was a single radio option, not a group. Set 600:1218 = orientation × invalid × disabled (6 variants, no state axis), built from detached CheckboxGroup variants with the options swapped to RadioButton instances (Free, Pro checked, Team, Enterprise). radio-legend (text + radio-required), radio-options 12px, radio-description / radio-error indented 24px. Properties: label, required, description + text, errorMessage + text. Audit passed light/dark. Propstar table 600:1219. RE-SYNCED 2026-10-21: the invalid-hover CSS fix touches radio-group selectors but the group draws no hover of its own (each RadioButton carries it) — nothing to change in Figma. OPTIONS 2026-10-21: options 2–7 list-count VARIANT (owner's rule) — 36 variants, each built from its twin (detach + createComponentFromNode), RadioButton instances Free, Pro (checked), Team, Enterprise, Education, Nonprofit, Custom. Propstar regenerated (rows options, cols invalid/disabled by orientation). Audit passed light/dark on all 36. Re-audited 2026-12-28 with RadioButton; passed.",
+      "compSetId": "600:1218",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "551b5d44e435795ccdcc5145dc7692b521aa835e",
-        "date": "2026-10-20",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -1050,7 +1030,49 @@
           "border": 0,
           "fallback": 0,
           "layout": 0,
-          "binding": 0
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        }
+      }
+    },
+    {
+      "name": "SegmentedControl",
+      "inFigma": true,
+      "figmaNodeId": "462:2",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-28",
+      "notes": "AUDITED + RECORDED 2026-10-20 (first time) on the stateful SegmentedControlItem set (462:22: checked × default/hover/focus/disabled, label colors light+dark from .ai/figma-expected/SegmentedControlItem.json); the SegmentedControl set (462:37) composes 3 items on fill/secondary/interactive/default. Passed. RE-AXED 2026-10-21 by the conversion standard v1.4 (pattern action, scripts/figma/reaxis.js): 2 variants (disabled), items inside follow. Fixed 2026-12-28: root paddings and gap were bound to spacing/2xs; rebound to spacing/component/xs (the token code uses, same 4 px) in all 24 variants. Audit passed.",
+      "compSetId": "462:37",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+      "audit": {
+        "pass": true,
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
         }
       }
     },
@@ -1242,41 +1264,15 @@
       "figmaNodeId": "437:21",
       "variantsMatch": true,
       "tokensMatch": true,
-      "lastChecked": "2026-12-26",
-      "notes": "Built 2026-08-25 on its own Figma page (\"Table\") — a single static composition (header row + 3 data rows), not a variant grid: Table/TableHead/TableBody/TableRow/TableHeaderCell/TableCell have no variant or size prop in code, so there's no axis to model as Variant properties. Header text uses \"Caption / Semibold\" + text/neutral/lightest; cell text uses \"Body / s / Regular\" + text/neutral; row divider bound to border/neutral/light — matches component.table.* exactly. REVIEWED 2026-10-02: only drag-to-reorder/hover CSS changed — no resting visual change. REBUILT 2026-10-03: TableHeaderCell (437:2, 8/16 padding, Label / Uppercase + UPPER + 5% letter-spacing, text/neutral/lightest, bottom border border/neutral/light), TableCell (437:4, 12/16 padding, Body / s / Regular, text/neutral), TableRow set (437:20, state default/hover, hover fill/secondary/interactive/default, bottom border), Table composition (437:21) — last row without border like code. Old rows were 34px tall (cell padding 8 instead of 12) — now 43 (code 42.5). Colors measured in Storybook light+dark; audit passed; TableRow property table 437:88. Code: header letter-spacing 0.05em -> var(--helix-primitive-letterSpacing-wide). UPDATED 2026-12-26 (owner asked): TableCell content (TableHeaderCell stays 12, column titles not asked) -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above.",
+      "lastChecked": "2026-12-28",
+      "notes": "Built 2026-08-25 on its own Figma page (\"Table\") — a single static composition (header row + 3 data rows), not a variant grid: Table/TableHead/TableBody/TableRow/TableHeaderCell/TableCell have no variant or size prop in code, so there's no axis to model as Variant properties. Header text uses \"Caption / Semibold\" + text/neutral/lightest; cell text uses \"Body / s / Regular\" + text/neutral; row divider bound to border/neutral/light — matches component.table.* exactly. REVIEWED 2026-10-02: only drag-to-reorder/hover CSS changed — no resting visual change. REBUILT 2026-10-03: TableHeaderCell (437:2, 8/16 padding, Label / Uppercase + UPPER + 5% letter-spacing, text/neutral/lightest, bottom border border/neutral/light), TableCell (437:4, 12/16 padding, Body / s / Regular, text/neutral), TableRow set (437:20, state default/hover, hover fill/secondary/interactive/default, bottom border), Table composition (437:21) — last row without border like code. Old rows were 34px tall (cell padding 8 instead of 12) — now 43 (code 42.5). Colors measured in Storybook light+dark; audit passed; TableRow property table 437:88. Code: header letter-spacing 0.05em -> var(--helix-primitive-letterSpacing-wide). UPDATED 2026-12-26 (owner asked): TableCell content (TableHeaderCell stays 12, column titles not asked) -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. Fixed 2026-12-28: the last body row instance (no bottom border, like :last-child in code) renamed \"TableRow (last)\" so the border check reads it apart. Audit passed.",
       "compSetId": "437:21",
-      "syncedCommit": "f29e71a6a7a327ac0c01b489029e6154db196372",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
       "audit": {
         "pass": true,
-        "commit": "f29e71a6a7a327ac0c01b489029e6154db196372",
-        "date": "2026-10-03",
-        "counts": {
-          "colors": 0,
-          "spacing": 0,
-          "spacers": 0,
-          "states": 0,
-          "parity": 0,
-          "border": 0,
-          "fallback": 0
-        }
-      }
-    },
-    {
-      "name": "Tabs",
-      "inFigma": true,
-      "figmaNodeId": "799:179",
-      "variantsMatch": true,
-      "tokensMatch": true,
-      "lastChecked": "2026-12-26",
-      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Mirrored to the Community file (figmaCommunityFileKey) the same day: page 767:136, TabsItem 767:168, Tabs 767:447; audit passed there too. PANEL → SLOT 2026-12-05 (owner): the panel is the code's children slot. Community file: every Tabs variant's text panel replaced by a native SLOT property `children` (layer children, padding-top bound to spacing/component/m like before), empty by default — Figma draws an empty drop zone; doc-card description = new purpose. Audit passed there (auditCommunity). The official file is now 7w45 (owner 2026-12-05): its audit is the audit; 8iTi is retired. UPDATED 2026-12-26 (owner asked): TabsItem tabs-tab-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. REBUILT 2026-12-26 (owner chose to rebuild): new VARIANT orientation (horizontal|vertical) on Tabs and on TabsItem, both sets rebuilt from scratch with one combineAsVariants each and the old sets 767:447 / 767:168 deleted (no instances outside their page in this file; library consumers lose the link). TabsItem 966:199: selected x state x orientation, 14 variants; vertical puts the 2px indicator on the right edge. Tabs 966:840: options 2-7 x icon. x orientation, 24 variants + children SLOT; vertical = tabs-list column (width of its widest tab, items fill) with its 1px line on the right, slot with paddingLeft spacing/component/m. Propstar tables redrawn. AUDIT PASSED 2026-12-26 after the owner's border rule (same border, turned with orientation).",
-      "compSetId": "966:840",
-      "syncedCommit": "53aa8e4408904e98a57aceb064d84c6d89e7e528",
-      "audit": {
-        "pass": true,
-        "commit": "c8e11b53258a82b393512ae5871012ad5d44c589",
-        "date": "2026-12-26",
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
         "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
-        "setId": "966:840",
         "counts": {
           "colors": 0,
           "spacing": 0,
@@ -1294,8 +1290,42 @@
           "docCard": 0,
           "toggles": 0,
           "names": 0
-        },
-        "note": "Full generated audit (pnpm figma:build Tabs --audit, light and dark color parity + layout): passed, every count 0. The owner decided (2026-12-26) that across an orientation axis the same border may sit on another side: tabs-list has a 1px bottom line when horizontal and a 1px right line when vertical, as code draws it. The panel is the children SLOT, whose layer Figma names after its property, so the spec maps the layer children to the part tabs-panel. TabsItem (966:199) passed the full audit, every count 0."
+        }
+      }
+    },
+    {
+      "name": "Tabs",
+      "inFigma": true,
+      "figmaNodeId": "799:179",
+      "variantsMatch": true,
+      "tokensMatch": true,
+      "lastChecked": "2026-12-28",
+      "notes": "BUILT + AUDITED 2026-12-05 (first time), like SegmentedControl (owner): the stateful TabsItem set (799:211: selected × default/hover/focus, plus disabled at selected=false; label colors light+dark from .ai/figma-expected/TabsItem.json) composed into Tabs (801:457: options 2–7 × icon.). Passed. Mirrored to the Community file (figmaCommunityFileKey) the same day: page 767:136, TabsItem 767:168, Tabs 767:447; audit passed there too. PANEL → SLOT 2026-12-05 (owner): the panel is the code's children slot. Community file: every Tabs variant's text panel replaced by a native SLOT property `children` (layer children, padding-top bound to spacing/component/m like before), empty by default — Figma draws an empty drop zone; doc-card description = new purpose. Audit passed there (auditCommunity). The official file is now 7w45 (owner 2026-12-05): its audit is the audit; 8iTi is retired. UPDATED 2026-12-26 (owner asked): TabsItem tabs-tab-label -> 14 px text style, in place, no variant change; every instance on its page follows (14 px, 21 high); heights match code (Tabs 32, NavItem 37, List row 67, text cell 45). Full audit not re-run: the recorded audit is still the one above. REBUILT 2026-12-26 (owner chose to rebuild): new VARIANT orientation (horizontal|vertical) on Tabs and on TabsItem, both sets rebuilt from scratch with one combineAsVariants each and the old sets 767:447 / 767:168 deleted (no instances outside their page in this file; library consumers lose the link). TabsItem 966:199: selected x state x orientation, 14 variants; vertical puts the 2px indicator on the right edge. Tabs 966:840: options 2-7 x icon. x orientation, 24 variants + children SLOT; vertical = tabs-list column (width of its widest tab, items fill) with its 1px line on the right, slot with paddingLeft spacing/component/m. Propstar tables redrawn. AUDIT PASSED 2026-12-26 after the owner's border rule (same border, turned with orientation). Audit passed 2026-12-28 (14 px label).",
+      "compSetId": "966:840",
+      "syncedCommit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+      "audit": {
+        "pass": true,
+        "commit": "de93879c468e14364140e960b4a196c4ca7bb0cc",
+        "date": "2026-12-28",
+        "fileKey": "7w45h4vr4gBrsPKIkj3TfM",
+        "counts": {
+          "colors": 0,
+          "spacing": 0,
+          "spacers": 0,
+          "states": 0,
+          "parity": 0,
+          "border": 0,
+          "fallback": 0,
+          "layout": 0,
+          "binding": 0,
+          "clip": 0,
+          "ring": 0,
+          "propstar": 0,
+          "lists": 0,
+          "docCard": 0,
+          "toggles": 0,
+          "names": 0
+        }
       }
     },
     {

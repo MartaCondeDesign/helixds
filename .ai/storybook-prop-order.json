@@ -177,6 +177,21 @@
       "defaultExpanded",
       "onExpandedChange"
     ],
+    "FileInput": [
+      "invalid",
+      "fullWidth",
+      "disabled",
+      "hideLabel",
+      "label",
+      "onChange",
+      "multiple",
+      "accept",
+      "buttonLabel",
+      "placeholder",
+      "required",
+      "description",
+      "errorMessage"
+    ],
     "Icon": [
       "icon",
       "size",
@@ -211,6 +226,10 @@
       "description",
       "errorMessage",
       "invalidAttempt"
+    ],
+    "List": [
+      "options",
+      "label"
     ],
     "Menu": [
       "options",
@@ -351,6 +370,7 @@
       "children"
     ],
     "Tabs": [
+      "orientation",
       "options",
       "label",
       "value",

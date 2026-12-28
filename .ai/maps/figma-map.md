@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 258 of 294 code props match Figma exactly.**
+**Parity today: 256 of 294 code props match Figma exactly.**
 **Story coverage: 231 of 262 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -683,7 +683,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `value` (native) | `FileList (the files the user chose, native)` | `VARIANT` `value.` = `empty` / `filled` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
 | `value` (native) | `FileList (the files the user chose, native)` | `TEXT` `value` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
 
-**Property order:** ✓ same as code
+**Property order:** ✗ Figma invalid, disabled, fullWidth, value., state, ·, label, label., required, placeholder, description., description, errorMessage., errorMessage, value — code invalid, fullWidth, disabled, value., state, ·, label., label, placeholder, required, description., description, errorMessage., errorMessage, value
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `value`
 
 **Figma-only `state`:** `default` / `hover` / `focus`
 
@@ -827,6 +831,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
 **Property order:** ✓ same as code
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
 
 **Stories → Figma:** ✓ all 4 stories
 
@@ -1343,11 +1351,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `orientation` | `'horizontal' \| 'vertical'` | `VARIANT` `orientation` = `horizontal` / `vertical` | same values as code · `union` | ✓ |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
-**Property order:** ✓ same as code
+**Property order:** ✗ Figma options, orientation, · — code orientation, options, ·
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ · in the contract, not in Storybook's props table: `orientation`
+**Storybook props:** ✓ the same props as the contract
 
 **Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 
