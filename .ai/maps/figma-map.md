@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 258 of 299 code props match Figma exactly.**
-**Story coverage: 231 of 267 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 258 of 301 code props match Figma exactly.**
+**Story coverage: 231 of 271 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -1383,6 +1383,25 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
+
+### Text (`v0.1.0`, beta)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `variant` | `'display-6xl-bold' \| 'display-5xl-bold' \| 'heading-4xl-bold' \| 'heading-3xl-bold' \| 'heading-2xl-bold' \| 'heading-xl-bold' \| 'heading-l-bold' \| 'heading-m-bold' \| 'body-l-regular' \| 'body-l-medium' \| 'body-m-regular' \| 'body-m-medium' \| 'body-m-semibold' \| 'body-s-regular' \| 'body-s-medium' \| 'caption-regular' \| 'caption-semibold' \| 'label-uppercase' \| 'code-regular'` | `VARIANT` `variant` = `display-6xl-bold` / `display-5xl-bold` / `heading-4xl-bold` / `heading-3xl-bold` / `heading-2xl-bold` / `heading-xl-bold` / `heading-l-bold` / `heading-m-bold` / `body-l-regular` / `body-l-medium` / `body-m-regular` / `body-m-medium` / `body-m-semibold` / `body-s-regular` / `body-s-medium` / `caption-regular` / `caption-semibold` / `label-uppercase` / `code-regular` | same values as code · `union` | ✗ not in Figma |
+| `as` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `VARIANT` `as` = `h1` / `h2` / `h3` / `h4` / `h5` / `h6` / `p` / `span` | same values as code · `union` | ✗ not in Figma |
+| `color` | `'neutral' \| 'neutral-light' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'info' \| 'inverse'` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 4 of 4 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Styles` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Colors` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `FormHeading` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `text-root`
 
 ### Textarea (`v1.0.0`, beta)
 

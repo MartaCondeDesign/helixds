@@ -16,7 +16,8 @@ Helix's props are not the ones other libraries use, so guessed props usually don
    with `onDismiss`; toast's methods are the variants (`toast.danger`, never `toast.error`).
 4. **No component takes `style`.** Place things with `Stack` (`<Stack gap="m">` for fields,
    `<Stack orientation="horizontal" gap="2xs">` for buttons); people or records with more than one detail
-   (email, role, status) go in a `Table`, not a `List`.
+   (email, role, status) go in a `Table`, not a `List`. A loose title or paragraph is a `Text`
+   (`<Text as="h1" variant="heading-xl-bold">`), never a `style` with `fontSize`.
 5. Spacing and color come from `--helix-*` tokens, never raw `px`/hex.
 
 Full guide: [`AGENTS.md`](./AGENTS.md) · prop vocabulary: `dist/prop-map.md`.

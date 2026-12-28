@@ -6313,10 +6313,10 @@
   },
   {
     "date": "2026-12-28",
-    "commit": "cd65d72",
-    "generatedAt": "2026-12-28T17:12:20.426Z",
+    "commit": "ebf72a6",
+    "generatedAt": "2026-12-28T18:51:39.213Z",
     "score": 100,
-    "meetsMinimum": 44,
+    "meetsMinimum": 45,
     "components": {
       "Accordion": {
         "score": 100,
@@ -6988,6 +6988,23 @@
           "keys": "pass",
           "focus-return": "n/a",
           "keyboard": "pass",
+          "axe": "pass",
+          "contrast": "pass",
+          "focus-visible": "pass",
+          "target-size": "pass",
+          "reflow": "n/a",
+          "screen-reader": "pass",
+          "ai-visual": "pending",
+          "human": "pending"
+        }
+      },
+      "Text": {
+        "score": 100,
+        "checks": {
+          "contract": "pass",
+          "keys": "n/a",
+          "focus-return": "n/a",
+          "keyboard": "n/a",
           "axe": "pass",
           "contrast": "pass",
           "focus-visible": "pass",

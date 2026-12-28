@@ -362,6 +362,18 @@
       "fits": true
     },
     {
+      "name": "Text",
+      "status": "no-blueprint",
+      "gaps": [],
+      "findings": [],
+      "note": "pnpm figma:blueprint Text",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "blueprint"
+      ]
+    },
+    {
       "name": "Textarea",
       "status": "ready",
       "variants": 112,

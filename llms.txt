@@ -63,6 +63,7 @@ contracts/manifest.json on every commit.
 - Switch (core) — Lets users toggle a single setting on or off, with the change taking effect immediately.
 - Table (core) — Displays tabular data edge-to-edge — rows and columns of related records, e.g.
 - Tabs (core) — Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows.
+- Text (core) — Shows a title or a paragraph that no other component holds, in one of Helix's text styles: a form's heading, a section's intro, a caption under a chart.
 - Textarea (core) — Lets users enter multi-line free-form text.
 - Toast (core) — A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel.
 - Tooltip (core) — Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text.

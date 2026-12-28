@@ -99,6 +99,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
 | `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
+| `Text` | core | Shows a title or a paragraph that no other component holds, in one of Helix's text styles: a form's heading, a section's intro, a caption under a chart. |
 | `Textarea` | core | Lets users enter multi-line free-form text. |
 | `Toast` | core | A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel. |
 | `Tooltip` | core | Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text. |
@@ -310,6 +311,9 @@ These came up when an agent was asked to build with Helix without reading the co
 - **Place things with `Stack`, not a `<div>` with `style`** — `<Stack gap="m">` for form fields,
   `<Stack orientation="horizontal" gap="2xs">` for buttons or chips. In the 28 Dec 2026 round, 14 of 15 answers
   wrote `<div style={{ display: 'flex', gap }}>` instead.
+- **Loose titles and paragraphs are `Text`, not a styled `<h1>` or `<p>`** — `<Text as="h1" variant="heading-xl-bold">`
+  for a form's title, `<Text color="neutral-light">` for a secondary line. `variant` is the text style (the same
+  name as its token), `as` is the element. In the 28 Dec 2026 round the last inline styles were all typography.
 - **A destructive Modal is `variant="danger"`** — the primary footer button turns red; don't build your own footer
   in the body.
 
@@ -317,5 +321,6 @@ These came up when an agent was asked to build with Helix without reading the co
 
 - Use `style={{ color: '#xxx' }}` — always use token CSS variables
 - Lay out with a `<div>` and `style={{ display: 'flex' }}` — use `Stack` (`orientation`, `gap`, `align`, `wrap`)
+- Style text with `style={{ fontSize, fontWeight }}` — use `Text` (`variant`, `as`, `color`)
 - Use `onPress` — prefer `onClick` (prop-map canonical)
 - Use Figma prop names directly — they may not match Helix contracts

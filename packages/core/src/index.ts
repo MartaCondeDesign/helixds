@@ -46,6 +46,7 @@ export { SideNav }    from './layout/SideNav';
 export { AppShell }   from './layout/AppShell';
 export { PageHeader } from './layout/PageHeader';
 export { Stack }      from './layout/Stack';
+export { Text }       from './components/Text';
 
 // Motion
 export { Morph }      from './lib/morph';
@@ -95,6 +96,7 @@ export { doc as SideNavDoc }    from './layout/SideNav/SideNav.doc';
 export { doc as AppShellDoc }   from './layout/AppShell/AppShell.doc';
 export { doc as PageHeaderDoc } from './layout/PageHeader/PageHeader.doc';
 export { doc as StackDoc }      from './layout/Stack/Stack.doc';
+export { doc as TextDoc }       from './components/Text/Text.doc';
 
 // Types
 export type { ButtonProps, ButtonVariant, ButtonSize }               from './components/Button';
@@ -147,6 +149,7 @@ export type { SideNavProps }                                         from './lay
 export type { AppShellProps }                                        from './layout/AppShell';
 export type { PageHeaderProps, PageHeaderLevel }                     from './layout/PageHeader';
 export type { StackProps, StackGap } from './layout/Stack';
+export type { TextProps, TextVariant, TextColor } from './components/Text';
 export type { ComponentDoc, ComponentTokenRow }                      from './lib/component-doc';
 
 // Utilities

@@ -17,7 +17,7 @@ que falta.
 ### Componentes
 
 <!-- helix:scope-covered:start -->
-44 componentes, todos en `@helixds/react`.
+45 componentes, todos en `@helixds/react`.
 
 | Familia | Componentes |
 |---|---|
@@ -28,7 +28,7 @@ que falta.
 | Mostrar datos y contenido (`data-display`) | `Accordion`, `Avatar`, `AvatarGroup`, `Card`, `Chart`, `List`, `Table` |
 | Capas superpuestas (`overlays`) | `Menu`, `Modal`, `Popover`, `SidePanel`, `Tooltip` |
 | Estructura de página (`layout`) | `AppShell`, `PageHeader`, `SideNav`, `Stack`, `TopBar` |
-| Iconos y símbolos (`foundation`) | `Icon` |
+| Iconos y símbolos (`foundation`) | `Icon`, `Text` |
 <!-- helix:scope-covered:end -->
 
 Para elegir entre ellos, el playbook de cada familia (`.ai/maps/archetypes/{familia}.md`) tiene el árbol de

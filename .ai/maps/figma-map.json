@@ -4540,6 +4540,84 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Text": {
+      "children": {
+        "description": "The text.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "variant": {
+        "description": "The text style, named like its token and its Figma text style: heading-xl-bold 24px (a page's H1), heading-l-bold 18px (a section's H2), body-m-regular 14px (the base text), caption-regular 12px.",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "display-6xl-bold",
+              "display-5xl-bold",
+              "heading-4xl-bold",
+              "heading-3xl-bold",
+              "heading-2xl-bold",
+              "heading-xl-bold",
+              "heading-l-bold",
+              "heading-m-bold",
+              "body-l-regular",
+              "body-l-medium",
+              "body-m-regular",
+              "body-m-medium",
+              "body-m-semibold",
+              "body-s-regular",
+              "body-s-medium",
+              "caption-regular",
+              "caption-semibold",
+              "label-uppercase",
+              "code-regular"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "as": {
+        "description": "The HTML element. A heading level follows the page outline, never the size: never skip a level to get a smaller text.",
+        "figma": [
+          {
+            "name": "as",
+            "type": "VARIANT",
+            "values": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "p",
+              "span"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "color": {
+        "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, inverse on a dark fill.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Textarea": {
       "label": {
         "description": "Visible or screen-reader-only label. Required for a11y.",
@@ -6489,6 +6567,32 @@
         "layout": true,
         "ok": true,
         "why": "keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05"
+      }
+    },
+    "Text": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Styles": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Colors": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "FormHeading": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Textarea": {

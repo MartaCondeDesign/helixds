@@ -25,19 +25,33 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([#122](https://github.com/MartaCondeDesign/helixds/pull/122))
-  - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
-  - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
-  - Evals: CHANGELOG.md como en la rama (lo regenera el CI)
-  - List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge
-  - Modal: variant danger pone en rojo el botón principal del pie
-  - Stack: componente de layout para apilar en columna o fila con un gap de tokens
-  - Toast: la prueba de teclado espera a sus propios toasts
-  - Evals: segunda ronda del 28 dic, con Stack (5 pantallas + stack-basic × 4 niveles × 3)
-  - Evals: index named in AGENTS.md, package manifest with package paths, toast.error lint, List roster → Table, save-feedback and relative-import fixes
+- 2026-12-28 — Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color) (latest commit)
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`848716d`](https://github.com/MartaCondeDesign/helixds/commit/848716d))
+- 2026-12-28 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ay6275 ([`ebf72a6`](https://github.com/MartaCondeDesign/helixds/commit/ebf72a6))
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
   - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
   - eslint-plugin: datos al día con Morph y los tokens nuevos
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`d501197`](https://github.com/MartaCondeDesign/helixds/commit/d501197))
+- 2026-12-28 — Evals: index named in AGENTS.md, package manifest with package paths, toast.error lint, List roster → Table, save-feedback and relative-import fixes ([`5a02082`](https://github.com/MartaCondeDesign/helixds/commit/5a02082))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`c3f6b7d`](https://github.com/MartaCondeDesign/helixds/commit/c3f6b7d))
+- 2026-12-28 — Evals: segunda ronda del 28 dic, con Stack (5 pantallas + stack-basic × 4 niveles × 3) ([`7b6b336`](https://github.com/MartaCondeDesign/helixds/commit/7b6b336))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`881b6fc`](https://github.com/MartaCondeDesign/helixds/commit/881b6fc))
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`d23f6be`](https://github.com/MartaCondeDesign/helixds/commit/d23f6be))
+- 2026-12-28 — Toast: la prueba de teclado espera a sus propios toasts ([`21c79b6`](https://github.com/MartaCondeDesign/helixds/commit/21c79b6))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`62ef87d`](https://github.com/MartaCondeDesign/helixds/commit/62ef87d))
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`3e76673`](https://github.com/MartaCondeDesign/helixds/commit/3e76673))
+- 2026-12-28 — Stack: componente de layout para apilar en columna o fila con un gap de tokens ([`6e38026`](https://github.com/MartaCondeDesign/helixds/commit/6e38026))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`65da0d3`](https://github.com/MartaCondeDesign/helixds/commit/65da0d3))
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`cd65d72`](https://github.com/MartaCondeDesign/helixds/commit/cd65d72))
+- 2026-12-28 — Modal: variant danger pone en rojo el botón principal del pie ([`a1e965f`](https://github.com/MartaCondeDesign/helixds/commit/a1e965f))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`cf524f5`](https://github.com/MartaCondeDesign/helixds/commit/cf524f5))
+- 2026-12-28 — List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge ([`b9b63d0`](https://github.com/MartaCondeDesign/helixds/commit/b9b63d0))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`7d029c5`](https://github.com/MartaCondeDesign/helixds/commit/7d029c5))
+- 2026-12-28 — Evals: CHANGELOG.md como en la rama (lo regenera el CI) ([`9c065d7`](https://github.com/MartaCondeDesign/helixds/commit/9c065d7))
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28 ([`e13fc42`](https://github.com/MartaCondeDesign/helixds/commit/e13fc42))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`5d927e4`](https://github.com/MartaCondeDesign/helixds/commit/5d927e4))
+- 2026-12-28 — Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3) ([`0927b4d`](https://github.com/MartaCondeDesign/helixds/commit/0927b4d))
+- 2026-12-28 — Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto ([`f0ef0cf`](https://github.com/MartaCondeDesign/helixds/commit/f0ef0cf))
 - 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
   - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))

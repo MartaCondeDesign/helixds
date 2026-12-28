@@ -1,0 +1,853 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Text",
+  "version": "0.1.0",
+  "status": "beta",
+  "purpose": "Shows a title or a paragraph that no other component holds, in one of Helix's text styles: a form's heading, a section's intro, a caption under a chart.",
+  "import": "import { Text } from '@helixds/react';",
+  "archetype": "foundation",
+  "neverUseFor": [
+    "A page's title and description — use PageHeader",
+    "A section title on a surface — use Card's header",
+    "A field's label, help or error text — use the field's label, description and errorMessage props",
+    "A status word in a pill — use Badge",
+    "Disabled text — only a disabled control shows it (ADR-006 exempts disabled controls, not text): its color is below AA",
+    "Spacing between blocks — Text has no margin; use Stack"
+  ],
+  "rationale": "In the 28 Dec 2026 eval rounds the inline style left after Stack was all typography: agents wrote fontSize, fontWeight, lineHeight and margin: 0 by hand on a loose heading or paragraph, because no Helix component drew one (4 of 15 answers with npm install). Text applies one of the existing text styles (semantic.textStyle.*) and one of the existing text colors (semantic.color.text.*), with no new token. variant takes the text style's own name, the same as the token and the Figma text style (heading-xl-bold = textStyle.heading.xl.bold), so one name works everywhere (owner 2026-12-28). The HTML element is a separate prop, as, so the heading level follows the page outline and never the size (WCAG 1.3.1): an h2 can be small and a big number can be a p. The margin is always 0: the space around text comes from Stack's gap.",
+  "governance": {
+    "mayExtendLocally": [
+      "Pick any text style and text color for loose text",
+      "Choose the heading level that fits the page outline"
+    ],
+    "mustEscalateToDS": [
+      "A font size, weight or line height outside the text styles",
+      "A text color outside semantic.color.text.*",
+      "Truncation, clamping or responsive sizes"
+    ]
+  },
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "text-root",
+      "element": "h1–h6, p or span (the as prop)",
+      "description": "The text itself, a native element with the text style and color applied and no margin."
+    }
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The text."
+    },
+    {
+      "name": "variant",
+      "type": "'display-6xl-bold' | 'display-5xl-bold' | 'heading-4xl-bold' | 'heading-3xl-bold' | 'heading-2xl-bold' | 'heading-xl-bold' | 'heading-l-bold' | 'heading-m-bold' | 'body-l-regular' | 'body-l-medium' | 'body-m-regular' | 'body-m-medium' | 'body-m-semibold' | 'body-s-regular' | 'body-s-medium' | 'caption-regular' | 'caption-semibold' | 'label-uppercase' | 'code-regular'",
+      "default": "body-m-regular",
+      "description": "The text style, named like its token and its Figma text style: heading-xl-bold 24px (a page's H1), heading-l-bold 18px (a section's H2), body-m-regular 14px (the base text), caption-regular 12px."
+    },
+    {
+      "name": "as",
+      "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'",
+      "default": "p",
+      "description": "The HTML element. A heading level follows the page outline, never the size: never skip a level to get a smaller text."
+    },
+    {
+      "name": "color",
+      "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'inverse'",
+      "default": "neutral",
+      "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, inverse on a dark fill."
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "description": "Additional className for the root."
+    }
+  ],
+  "sizing": {
+    "width": {
+      "default": "hug",
+      "modes": {
+        "hug": "span hugs its text inline.",
+        "fill": "h1–h6 and p fill their container's width like any block, and the text wraps."
+      }
+    }
+  },
+  "tokenPolicy": {
+    "allowed": [
+      "textStyle",
+      "color.text"
+    ],
+    "forbidden": [
+      "primitive.color",
+      "primitive.fontSize"
+    ]
+  },
+  "tokens": [
+    {
+      "part": "text-root",
+      "label": "fontFamily (display-6xl-bold)",
+      "token": "--helix-textStyle-display-6xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (display-6xl-bold)",
+      "token": "--helix-textStyle-display-6xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (display-6xl-bold)",
+      "token": "--helix-textStyle-display-6xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (display-6xl-bold)",
+      "token": "--helix-textStyle-display-6xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (display-6xl-bold)",
+      "token": "--helix-textStyle-display-6xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (display-5xl-bold)",
+      "token": "--helix-textStyle-display-5xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (display-5xl-bold)",
+      "token": "--helix-textStyle-display-5xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (display-5xl-bold)",
+      "token": "--helix-textStyle-display-5xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (display-5xl-bold)",
+      "token": "--helix-textStyle-display-5xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (display-5xl-bold)",
+      "token": "--helix-textStyle-display-5xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-4xl-bold)",
+      "token": "--helix-textStyle-heading-4xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-4xl-bold)",
+      "token": "--helix-textStyle-heading-4xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-4xl-bold)",
+      "token": "--helix-textStyle-heading-4xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-4xl-bold)",
+      "token": "--helix-textStyle-heading-4xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-4xl-bold)",
+      "token": "--helix-textStyle-heading-4xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-3xl-bold)",
+      "token": "--helix-textStyle-heading-3xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-3xl-bold)",
+      "token": "--helix-textStyle-heading-3xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-3xl-bold)",
+      "token": "--helix-textStyle-heading-3xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-3xl-bold)",
+      "token": "--helix-textStyle-heading-3xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-3xl-bold)",
+      "token": "--helix-textStyle-heading-3xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-2xl-bold)",
+      "token": "--helix-textStyle-heading-2xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-2xl-bold)",
+      "token": "--helix-textStyle-heading-2xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-2xl-bold)",
+      "token": "--helix-textStyle-heading-2xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-2xl-bold)",
+      "token": "--helix-textStyle-heading-2xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-2xl-bold)",
+      "token": "--helix-textStyle-heading-2xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-xl-bold)",
+      "token": "--helix-textStyle-heading-xl-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-xl-bold)",
+      "token": "--helix-textStyle-heading-xl-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-xl-bold)",
+      "token": "--helix-textStyle-heading-xl-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-xl-bold)",
+      "token": "--helix-textStyle-heading-xl-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-xl-bold)",
+      "token": "--helix-textStyle-heading-xl-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-l-bold)",
+      "token": "--helix-textStyle-heading-l-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-l-bold)",
+      "token": "--helix-textStyle-heading-l-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-l-bold)",
+      "token": "--helix-textStyle-heading-l-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-l-bold)",
+      "token": "--helix-textStyle-heading-l-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-l-bold)",
+      "token": "--helix-textStyle-heading-l-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (heading-m-bold)",
+      "token": "--helix-textStyle-heading-m-bold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (heading-m-bold)",
+      "token": "--helix-textStyle-heading-m-bold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (heading-m-bold)",
+      "token": "--helix-textStyle-heading-m-bold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (heading-m-bold)",
+      "token": "--helix-textStyle-heading-m-bold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (heading-m-bold)",
+      "token": "--helix-textStyle-heading-m-bold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-l-regular)",
+      "token": "--helix-textStyle-body-l-regular-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-l-regular)",
+      "token": "--helix-textStyle-body-l-regular-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-l-regular)",
+      "token": "--helix-textStyle-body-l-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-l-regular)",
+      "token": "--helix-textStyle-body-l-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-l-regular)",
+      "token": "--helix-textStyle-body-l-regular-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-l-medium)",
+      "token": "--helix-textStyle-body-l-medium-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-l-medium)",
+      "token": "--helix-textStyle-body-l-medium-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-l-medium)",
+      "token": "--helix-textStyle-body-l-medium-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-l-medium)",
+      "token": "--helix-textStyle-body-l-medium-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-l-medium)",
+      "token": "--helix-textStyle-body-l-medium-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-m-regular)",
+      "token": "--helix-textStyle-body-m-regular-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-m-regular)",
+      "token": "--helix-textStyle-body-m-regular-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-m-regular)",
+      "token": "--helix-textStyle-body-m-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-m-regular)",
+      "token": "--helix-textStyle-body-m-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-m-regular)",
+      "token": "--helix-textStyle-body-m-regular-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-m-medium)",
+      "token": "--helix-textStyle-body-m-medium-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-m-medium)",
+      "token": "--helix-textStyle-body-m-medium-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-m-medium)",
+      "token": "--helix-textStyle-body-m-medium-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-m-medium)",
+      "token": "--helix-textStyle-body-m-medium-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-m-medium)",
+      "token": "--helix-textStyle-body-m-medium-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-m-semibold)",
+      "token": "--helix-textStyle-body-m-semibold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-m-semibold)",
+      "token": "--helix-textStyle-body-m-semibold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-m-semibold)",
+      "token": "--helix-textStyle-body-m-semibold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-m-semibold)",
+      "token": "--helix-textStyle-body-m-semibold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-m-semibold)",
+      "token": "--helix-textStyle-body-m-semibold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-s-regular)",
+      "token": "--helix-textStyle-body-s-regular-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-s-regular)",
+      "token": "--helix-textStyle-body-s-regular-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-s-regular)",
+      "token": "--helix-textStyle-body-s-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-s-regular)",
+      "token": "--helix-textStyle-body-s-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-s-regular)",
+      "token": "--helix-textStyle-body-s-regular-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (body-s-medium)",
+      "token": "--helix-textStyle-body-s-medium-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (body-s-medium)",
+      "token": "--helix-textStyle-body-s-medium-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (body-s-medium)",
+      "token": "--helix-textStyle-body-s-medium-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (body-s-medium)",
+      "token": "--helix-textStyle-body-s-medium-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (body-s-medium)",
+      "token": "--helix-textStyle-body-s-medium-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (caption-regular)",
+      "token": "--helix-textStyle-caption-regular-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (caption-regular)",
+      "token": "--helix-textStyle-caption-regular-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (caption-regular)",
+      "token": "--helix-textStyle-caption-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (caption-regular)",
+      "token": "--helix-textStyle-caption-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (caption-regular)",
+      "token": "--helix-textStyle-caption-regular-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (caption-semibold)",
+      "token": "--helix-textStyle-caption-semibold-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (caption-semibold)",
+      "token": "--helix-textStyle-caption-semibold-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (caption-semibold)",
+      "token": "--helix-textStyle-caption-semibold-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (caption-semibold)",
+      "token": "--helix-textStyle-caption-semibold-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (caption-semibold)",
+      "token": "--helix-textStyle-caption-semibold-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (label-uppercase)",
+      "token": "--helix-textStyle-label-uppercase-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (label-uppercase)",
+      "token": "--helix-textStyle-label-uppercase-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (label-uppercase)",
+      "token": "--helix-textStyle-label-uppercase-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (label-uppercase)",
+      "token": "--helix-textStyle-label-uppercase-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (label-uppercase)",
+      "token": "--helix-textStyle-label-uppercase-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontFamily (code-regular)",
+      "token": "--helix-textStyle-code-regular-fontFamily",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontSize (code-regular)",
+      "token": "--helix-textStyle-code-regular-fontSize",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "fontWeight (code-regular)",
+      "token": "--helix-textStyle-code-regular-fontWeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "lineHeight (code-regular)",
+      "token": "--helix-textStyle-code-regular-lineHeight",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "letterSpacing (code-regular)",
+      "token": "--helix-textStyle-code-regular-letterSpacing",
+      "kind": "typography"
+    },
+    {
+      "part": "text-root",
+      "label": "color (neutral)",
+      "token": "--helix-color-text-neutral",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (neutral-light)",
+      "token": "--helix-color-text-neutral-light",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (primary)",
+      "token": "--helix-color-text-primary",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (danger)",
+      "token": "--helix-color-text-danger",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (success)",
+      "token": "--helix-color-text-success",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (warning)",
+      "token": "--helix-color-text-warning",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (info)",
+      "token": "--helix-color-text-info",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
+      "label": "color (inverse)",
+      "token": "--helix-color-text-inverse",
+      "kind": "color"
+    }
+  ],
+  "a11y": {
+    "role": "the native element's own (heading level 1–6 for h1–h6, none for p and span)",
+    "keyboardNav": [],
+    "wcag": [
+      "1.3.1 Info and Relationships",
+      "1.4.3 Contrast (Minimum)",
+      "1.4.4 Resize Text",
+      "1.4.12 Text Spacing"
+    ],
+    "applied": {
+      "nativeElement": "h1–h6, p or span (the as prop)",
+      "innerComponents": [
+        "Button",
+        "Input"
+      ],
+      "focus": [
+        {
+          "part": "(its inner controls)",
+          "delegatedTo": [
+            "Button",
+            "Input"
+          ],
+          "note": "focus is drawn by Button, Input — see their a11y.applied.focus"
+        }
+      ],
+      "aria": {},
+      "announced": [
+        "heading \"Create your account\" [level=1]"
+      ],
+      "contrast": {
+        "text-root (body-m-regular)": {
+          "light": "5.01:1 — #15803d on #ffffff",
+          "dark": "6.96:1 — #94a3b8 on #0f172a"
+        },
+        "text-root (heading-xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (display-6xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (display-5xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (heading-4xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (heading-3xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (heading-2xl-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (heading-l-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (heading-m-bold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-l-regular)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-l-medium)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-m-medium)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-m-semibold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-s-regular)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (body-s-medium)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (caption-regular)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (caption-semibold)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (label-uppercase)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        },
+        "text-root (code-regular)": {
+          "light": "17.85:1 — #0f172a on #ffffff",
+          "dark": "16.29:1 — #f1f5f9 on #0f172a"
+        }
+      },
+      "targetSize": {},
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "n/a",
+        "focus-return": "n/a",
+        "keyboard": "n/a",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "n/a",
+        "screen-reader": "pass",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-28"
+    }
+  },
+  "figma": {
+    "states": [
+      "default"
+    ],
+    "properties": [],
+    "structure": "Not built in Figma yet (Figma is touched only when the owner asks). Its values match the Figma text styles one to one (heading-xl-bold = textStyle/heading/xl/bold)."
+  }
+}

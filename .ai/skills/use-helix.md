@@ -54,6 +54,7 @@ Props marked required (`label` on most form controls) are required; leaving one 
 | Loading | `isLoading` | `loading` |
 | Errors on a field | `invalid` + `errorMessage` on the field itself | a hand-built error `<p>` |
 | Placing things in a column or a row | `Stack` (`orientation`, `gap="2xs"…"xl"`, `align`, `wrap`) | a `<div style={{ display: 'flex', gap }}>` |
+| A loose title or paragraph | `Text` (`as="h1"…"p"`, `variant="heading-xl-bold"…"caption-regular"`, `color`) | `<h1 style={{ fontSize }}>`, `<p style={{ color }}>` |
 | Any Helix component | no `style` prop — space it with a `Stack` around it | `style={{ marginTop }}` on `Card`, `Button`… |
 
 ### Step 3 — Layout and spacing only through tokens

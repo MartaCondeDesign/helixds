@@ -530,6 +530,13 @@
       "orientation",
       "className"
     ],
+    "Text": [
+      "children",
+      "variant",
+      "as",
+      "color",
+      "className"
+    ],
     "Textarea": [
       "label",
       "description",
@@ -1017,6 +1024,11 @@
     "TabsOption",
     "TabsOrientation",
     "TabsProps",
+    "Text",
+    "TextColor",
+    "TextDoc",
+    "TextProps",
+    "TextVariant",
     "Textarea",
     "TextareaDoc",
     "TextareaProps",
