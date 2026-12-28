@@ -20,13 +20,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge (latest commit)
-- 2026-12-28 — Update CHANGELOG.md for #122 ([`7d029c5`](https://github.com/MartaCondeDesign/helixds/commit/7d029c5))
-- 2026-12-28 — Evals: CHANGELOG.md como en la rama (lo regenera el CI) ([`9c065d7`](https://github.com/MartaCondeDesign/helixds/commit/9c065d7))
-- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28 ([`e13fc42`](https://github.com/MartaCondeDesign/helixds/commit/e13fc42))
-- 2026-12-28 — Update CHANGELOG.md for #122 ([`5d927e4`](https://github.com/MartaCondeDesign/helixds/commit/5d927e4))
-- 2026-12-28 — Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3) ([`0927b4d`](https://github.com/MartaCondeDesign/helixds/commit/0927b4d))
-- 2026-12-28 — Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto ([`f0ef0cf`](https://github.com/MartaCondeDesign/helixds/commit/f0ef0cf))
+- 2026-12-28 — Evals: medir bien al agente que solo tiene npm install, y ronda del 28 dic (#122) ([#122](https://github.com/MartaCondeDesign/helixds/pull/122))
+  - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
+  - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
+  - Evals: CHANGELOG.md como en la rama (lo regenera el CI)
+  - List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge
 - 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
   - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
