@@ -20,11 +20,13 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Added
 
-- 2026-12-28 — Add glass tokens: blur.glass and opacity.glass (#124) ([#124](https://github.com/MartaCondeDesign/helixds/pull/124))
+- 2026-12-28 — Add glass tokens: blur.glass and opacity.glass (#124) ([`606bfc9`](https://github.com/MartaCondeDesign/helixds/commit/606bfc9))
   - Add glass tokens: semantic.blur.glass and semantic.opacity.glass
 
 ### Changed & fixed
 
+- 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([#126](https://github.com/MartaCondeDesign/helixds/pull/126))
+  - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
   - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
   - eslint-plugin: datos al día con Morph y los tokens nuevos
