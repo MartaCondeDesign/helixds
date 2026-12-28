@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Modal: variant danger pone en rojo el botón principal del pie (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 (latest commit)
+- 2026-12-28 — Modal: variant danger pone en rojo el botón principal del pie ([`a1e965f`](https://github.com/MartaCondeDesign/helixds/commit/a1e965f))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`cf524f5`](https://github.com/MartaCondeDesign/helixds/commit/cf524f5))
 - 2026-12-28 — List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge ([`b9b63d0`](https://github.com/MartaCondeDesign/helixds/commit/b9b63d0))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`7d029c5`](https://github.com/MartaCondeDesign/helixds/commit/7d029c5))
 - 2026-12-28 — Evals: CHANGELOG.md como en la rama (lo regenera el CI) ([`9c065d7`](https://github.com/MartaCondeDesign/helixds/commit/9c065d7))
