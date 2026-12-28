@@ -25,7 +25,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Merge remote-tracking branch 'origin/main' into claude/project-thread-yt71ce (latest commit)
+- 2026-12-28 — Foundation: quitar el ejemplo grande de Glass y Sizing pasa a Size (#127) ([#127](https://github.com/MartaCondeDesign/helixds/pull/127))
+  - Foundation › Color: sin el ejemplo grande de Glass
+  - Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002
 - 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
   - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
@@ -38,13 +40,6 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Evals: index named in AGENTS.md, package manifest with package paths, toast.error lint, List roster → Table, save-feedback and relative-import fixes
   - Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color)
   - Text: color disabled back (owner 2026-12-28), below AA in the Colors story
-- 2026-12-28 — Update CHANGELOG.md for #127 ([`d21f7b9`](https://github.com/MartaCondeDesign/helixds/commit/d21f7b9))
-- 2026-12-28 — Merge remote-tracking branch 'origin/claude/project-thread-yt71ce' into claude/project-thread-yt71ce ([`82fd835`](https://github.com/MartaCondeDesign/helixds/commit/82fd835))
-- 2026-12-28 — Merge branch 'claude/project-thread-yt71ce' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-yt71ce ([`f32b6d6`](https://github.com/MartaCondeDesign/helixds/commit/f32b6d6))
-- 2026-12-28 — Update CHANGELOG.md for #127 ([`ffd5476`](https://github.com/MartaCondeDesign/helixds/commit/ffd5476))
-- 2026-12-28 — Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002 ([`1929077`](https://github.com/MartaCondeDesign/helixds/commit/1929077))
-- 2026-12-28 — Update CHANGELOG.md for #127 ([`aab88e3`](https://github.com/MartaCondeDesign/helixds/commit/aab88e3))
-- 2026-12-28 — Foundation › Color: sin el ejemplo grande de Glass ([`8d7e52c`](https://github.com/MartaCondeDesign/helixds/commit/8d7e52c))
 - 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
   - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
