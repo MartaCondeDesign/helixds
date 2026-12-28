@@ -15,7 +15,7 @@ On the profile page, after someone saves their changes, let them know it worked 
 - [ ] Confirms with a toast, `toast.success(`
 - [ ] Mounts the toast container `<Toast` once
 - [ ] Shows the save in progress on the button with `isLoading`
-- [ ] Does NOT block the page with a `Modal` — a toast doesn't interrupt
+- [ ] Does NOT block the page with a `<Modal` — a toast doesn't interrupt
 
 # Invalid patterns (auto-fail)
 

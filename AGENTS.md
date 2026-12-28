@@ -4,7 +4,8 @@
 
 > **Before writing any JSX with `@helixds/react`: read each component's real props first** — the
 > `use-helix` skill, `helix_get_contracts` (MCP), or the contract shipped in the package
-> (`node_modules/@helixds/react/dist/contracts/<Name>.json`, vocabulary in `dist/prop-map.md`). Never guess a prop:
+> (`node_modules/@helixds/react/dist/contracts/<Name>.json`; the index of every component and the path to its
+> contract is `dist/contracts/manifest.json`, vocabulary in `dist/prop-map.md`). Never guess a prop:
 > Helix names differ from other libraries (`Button` takes its text as children, not `label`; form
 > controls require `label`; `Select` takes `options`). Use only `--helix-*` tokens for spacing and color.
 

@@ -8,6 +8,7 @@
   "archetype": "data-display",
   "neverUseFor": [
     "Records compared across several columns (name, role, status, date) — use Table",
+    "A team or member roster with more than one detail per person (email, role…) — use Table, an Avatar in the name cell",
     "One Card per row — rows are edge to edge by design, never wrap a list item in a Card",
     "Navigation links — use SideNav / NavItem",
     "Choosing one or more items — use RadioGroup, CheckboxGroup or Menu",
