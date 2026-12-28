@@ -411,5 +411,48 @@
         "totalTokens": 5293498
       }
     ]
+  },
+  {
+    "id": "2026-12-28T17-27-31",
+    "date": "2026-12-28T17:33:47.328Z",
+    "commit": "3e76673",
+    "runs": 3,
+    "tasks": [
+      "screen-delete-account",
+      "screen-notification-settings",
+      "screen-save-feedback",
+      "screen-signup-errors",
+      "screen-team-members",
+      "stack-basic"
+    ],
+    "levels": [
+      {
+        "variant": "agents-isolated",
+        "label": "agents-md",
+        "answers": 18,
+        "passRate": 0.5,
+        "meanScore": 0.6851851851851852,
+        "tokensPerAnswer": 101827.27777777778,
+        "totalTokens": 1832891
+      },
+      {
+        "variant": "mcp",
+        "label": "mcp",
+        "answers": 18,
+        "passRate": 0.9444444444444444,
+        "meanScore": 0.9888888888888889,
+        "tokensPerAnswer": 209425.61111111112,
+        "totalTokens": 3769661
+      },
+      {
+        "variant": "baseline",
+        "label": "full repo",
+        "answers": 18,
+        "passRate": 1,
+        "meanScore": 1,
+        "tokensPerAnswer": 203964.33333333334,
+        "totalTokens": 3671358
+      }
+    ]
   }
 ]

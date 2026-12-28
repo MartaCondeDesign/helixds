@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-28T14:51:30.796Z",
+  "generatedAt": "2026-12-28T17:38:51.404Z",
   "sources": {
-    "stabilityGeneratedAt": "2026-12-25T17:56:19.335Z",
-    "evalRuns": 90,
-    "lastEvalRunAt": "2026-12-28T14:51:09.755Z",
-    "weeklyEvalRuns": 90,
+    "stabilityGeneratedAt": "2026-12-28T17:24:41.957Z",
+    "evalRuns": 162,
+    "lastEvalRunAt": "2026-12-28T17:37:19.913Z",
+    "weeklyEvalRuns": 162,
     "improvementRecords": 0,
     "unscoredComponents": []
   },
   "components": {
-    "total": 43,
+    "total": 44,
     "byStatus": {
-      "draft": 0,
-      "beta": 30,
-      "stable": 13
+      "draft": 1,
+      "beta": 32,
+      "stable": 11
     },
     "failedCriteria": [
       {
@@ -39,7 +39,7 @@
       {
         "id": "keyboard",
         "label": "Keyboard",
-        "failed": 0
+        "failed": 1
       },
       {
         "id": "contrast",
@@ -59,18 +59,18 @@
     ]
   },
   "figma": {
-    "synced": 9,
-    "stale": 27,
+    "synced": 6,
+    "stale": 30,
     "missing": 3,
-    "exempt": 4
+    "exempt": 5
   },
   "tokens": {
     "defined": 919
   },
   "evals": {
-    "generations": 45,
-    "passRate": 0.7555555555555555,
-    "promptsCovered": 5,
+    "generations": 54,
+    "passRate": 0.8148148148148148,
+    "promptsCovered": 6,
     "globalChecks": [
       {
         "id": "hardcoded-color",
@@ -81,14 +81,14 @@
       {
         "id": "hardcoded-size",
         "label": "Hardcoded px/rem value",
-        "failed": 2,
-        "rate": 0.044444444444444446
+        "failed": 0,
+        "rate": 0
       },
       {
         "id": "inline-style",
         "label": "Inline style={{…}}",
-        "failed": 41,
-        "rate": 0.9111111111111111
+        "failed": 4,
+        "rate": 0.07407407407407407
       },
       {
         "id": "raw-icon",
@@ -111,8 +111,8 @@
       {
         "id": "raw-div",
         "label": "<div> instead of a Helix layout component",
-        "failed": 27,
-        "rate": 0.6
+        "failed": 0,
+        "rate": 0
       },
       {
         "id": "raw-native-control",
@@ -123,14 +123,14 @@
       {
         "id": "doesnt-compile",
         "label": "Doesn't compile against Helix's real types (tsc)",
-        "failed": 14,
-        "rate": 0.3111111111111111
+        "failed": 11,
+        "rate": 0.2037037037037037
       },
       {
         "id": "invented-prop",
         "label": "Invented or wrong prop (helix/unknown-prop, helix/prop-vocabulary, or tsc: prop does not exist)",
-        "failed": 7,
-        "rate": 0.15555555555555556
+        "failed": 8,
+        "rate": 0.14814814814814814
       }
     ],
     "basis": {
@@ -140,7 +140,7 @@
         "at": 1793292657000
       },
       "olderExcluded": 0,
-      "superseded": 0
+      "superseded": 45
     },
     "ladder": [
       {
@@ -169,23 +169,23 @@
         "variant": "agents-isolated",
         "label": "agents-md",
         "detail": "Only AGENTS.md — no repo",
-        "answers": 15,
-        "tasks": 5,
-        "passRate": 0.4,
-        "meanScore": 0.7222222222222222,
-        "tokensPerAnswer": 102386.26666666666,
-        "totalTokens": 1535794
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.45454545454545453,
+        "meanScore": 0.702020202020202,
+        "tokensPerAnswer": 102081.36363636363,
+        "totalTokens": 3368685
       },
       {
         "variant": "mcp",
         "label": "mcp",
         "detail": "Only the Helix MCP tools — no guide, no repo",
-        "answers": 15,
-        "tasks": 5,
-        "passRate": 0.9333333333333333,
-        "meanScore": 0.9777777777777777,
-        "tokensPerAnswer": 292512.73333333334,
-        "totalTokens": 4387691
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.9393939393939394,
+        "meanScore": 0.9838383838383838,
+        "tokensPerAnswer": 247192.48484848486,
+        "totalTokens": 8157352
       },
       {
         "variant": "lint-loop",
@@ -202,12 +202,12 @@
         "variant": "baseline",
         "label": "full repo",
         "detail": "Everything together: AGENTS.md and the whole Helix repo",
-        "answers": 15,
-        "tasks": 5,
-        "passRate": 0.9333333333333333,
-        "meanScore": 0.9866666666666667,
-        "tokensPerAnswer": 352899.86666666664,
-        "totalTokens": 5293498
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.9696969696969697,
+        "meanScore": 0.9939393939393939,
+        "tokensPerAnswer": 271662.30303030304,
+        "totalTokens": 8964856
       }
     ],
     "daily": [
@@ -230,53 +230,125 @@
       {
         "date": "2026-12-28",
         "variant": "agents-isolated",
-        "answers": 15,
-        "scoreSum": 10.833333333333334,
-        "passed": 6,
+        "answers": 33,
+        "scoreSum": 23.166666666666664,
+        "passed": 15,
         "tasks": [
           "screen-delete-account",
           "screen-notification-settings",
           "screen-save-feedback",
           "screen-signup-errors",
-          "screen-team-members"
+          "screen-team-members",
+          "stack-basic"
         ],
-        "tokenSum": 1535794,
-        "measured": 15
+        "tokenSum": 3368685,
+        "measured": 33
       },
       {
         "date": "2026-12-28",
         "variant": "mcp",
-        "answers": 15,
-        "scoreSum": 14.666666666666666,
-        "passed": 14,
+        "answers": 33,
+        "scoreSum": 32.46666666666667,
+        "passed": 31,
         "tasks": [
           "screen-delete-account",
           "screen-notification-settings",
           "screen-save-feedback",
           "screen-signup-errors",
-          "screen-team-members"
+          "screen-team-members",
+          "stack-basic"
         ],
-        "tokenSum": 4387691,
-        "measured": 15
+        "tokenSum": 8157352,
+        "measured": 33
       },
       {
         "date": "2026-12-28",
         "variant": "baseline",
-        "answers": 15,
-        "scoreSum": 14.8,
-        "passed": 14,
+        "answers": 33,
+        "scoreSum": 32.8,
+        "passed": 32,
         "tasks": [
           "screen-delete-account",
           "screen-notification-settings",
           "screen-save-feedback",
           "screen-signup-errors",
-          "screen-team-members"
+          "screen-team-members",
+          "stack-basic"
         ],
-        "tokenSum": 5293498,
-        "measured": 15
+        "tokenSum": 8964856,
+        "measured": 33
       }
     ],
     "improvements": [
+      {
+        "id": "2026-12-28T17-27-31",
+        "date": "2026-12-28T17:33:47.328Z",
+        "previous": "2026-12-28T08-48-38",
+        "commit": "3e76673",
+        "commits": [
+          "Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto",
+          "Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)",
+          "Update CHANGELOG.md for #122",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28",
+          "Evals: CHANGELOG.md como en la rama (lo regenera el CI)",
+          "Update CHANGELOG.md for #122",
+          "List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge",
+          "Update CHANGELOG.md for #122",
+          "Modal: variant danger pone en rojo el botón principal del pie",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275",
+          "Update CHANGELOG.md for #122",
+          "Stack: componente de layout para apilar en columna o fila con un gap de tokens",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275"
+        ],
+        "uncommitted": false,
+        "tasksCompared": 5,
+        "levels": [
+          {
+            "variant": "agents-isolated",
+            "label": "agents-md",
+            "before": {
+              "answers": 15,
+              "passRate": 0.4,
+              "meanScore": 0.7222222222222222
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 0.4,
+              "meanScore": 0.6222222222222222
+            }
+          },
+          {
+            "variant": "mcp",
+            "label": "mcp",
+            "before": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9777777777777777
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9866666666666667
+            }
+          },
+          {
+            "variant": "baseline",
+            "label": "full repo",
+            "before": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9866666666666667
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 1,
+              "meanScore": 1
+            }
+          }
+        ],
+        "verdict": "worse",
+        "meanDelta": -0.025925925925925908
+      },
       {
         "id": "2026-12-28T08-48-38",
         "date": "2026-12-28T08:57:24.736Z",
@@ -897,26 +969,69 @@
             "totalTokens": 5293498
           }
         ]
+      },
+      {
+        "id": "2026-12-28T17-27-31",
+        "date": "2026-12-28T17:33:47.328Z",
+        "commit": "3e76673",
+        "runs": 3,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members",
+          "stack-basic"
+        ],
+        "levels": [
+          {
+            "variant": "agents-isolated",
+            "label": "agents-md",
+            "answers": 18,
+            "passRate": 0.5,
+            "meanScore": 0.6851851851851852,
+            "tokensPerAnswer": 101827.27777777778,
+            "totalTokens": 1832891
+          },
+          {
+            "variant": "mcp",
+            "label": "mcp",
+            "answers": 18,
+            "passRate": 0.9444444444444444,
+            "meanScore": 0.9888888888888889,
+            "tokensPerAnswer": 209425.61111111112,
+            "totalTokens": 3769661
+          },
+          {
+            "variant": "baseline",
+            "label": "full repo",
+            "answers": 18,
+            "passRate": 1,
+            "meanScore": 1,
+            "tokensPerAnswer": 203964.33333333334,
+            "totalTokens": 3671358
+          }
+        ]
       }
     ]
   },
   "accessibility": {
     "score": 1,
-    "meetsMinimum": 43,
-    "generatedAt": "2026-12-25T19:59:59.454Z"
+    "meetsMinimum": 44,
+    "generatedAt": "2026-12-28T17:12:20.426Z"
   },
   "governance": {
-    "total": 43,
-    "complete": 43,
+    "total": 44,
+    "complete": 44,
     "rate": 1,
     "incomplete": []
   },
-  "healthScore": 0.6810713575829855,
+  "healthScore": 0.6960113960113959,
   "healthScoreBreakdown": {
-    "componentReadiness": 0.3023255813953488,
-    "figmaAlignment": 0.23076923076923078,
-    "agentReliability": 0.7555555555555555,
-    "ruleCompliance": 0.7977777777777778,
+    "componentReadiness": 0.25,
+    "figmaAlignment": 0.15384615384615385,
+    "agentReliability": 0.8148148148148148,
+    "ruleCompliance": 0.9574074074074073,
     "governanceCoverage": 1,
     "accessibility": 1
   },
@@ -924,9 +1039,9 @@
     "from": "2026-12-21",
     "to": "2026-12-28",
     "evals": {
-      "generations": 45,
-      "passRate": 0.7555555555555555,
-      "promptsCovered": 5,
+      "generations": 54,
+      "passRate": 0.8148148148148148,
+      "promptsCovered": 6,
       "globalChecks": [
         {
           "id": "hardcoded-color",
@@ -937,14 +1052,14 @@
         {
           "id": "hardcoded-size",
           "label": "Hardcoded px/rem value",
-          "failed": 2,
-          "rate": 0.044444444444444446
+          "failed": 0,
+          "rate": 0
         },
         {
           "id": "inline-style",
           "label": "Inline style={{…}}",
-          "failed": 41,
-          "rate": 0.9111111111111111
+          "failed": 4,
+          "rate": 0.07407407407407407
         },
         {
           "id": "raw-icon",
@@ -967,8 +1082,8 @@
         {
           "id": "raw-div",
           "label": "<div> instead of a Helix layout component",
-          "failed": 27,
-          "rate": 0.6
+          "failed": 0,
+          "rate": 0
         },
         {
           "id": "raw-native-control",
@@ -979,14 +1094,14 @@
         {
           "id": "doesnt-compile",
           "label": "Doesn't compile against Helix's real types (tsc)",
-          "failed": 14,
-          "rate": 0.3111111111111111
+          "failed": 11,
+          "rate": 0.2037037037037037
         },
         {
           "id": "invented-prop",
           "label": "Invented or wrong prop (helix/unknown-prop, helix/prop-vocabulary, or tsc: prop does not exist)",
-          "failed": 7,
-          "rate": 0.15555555555555556
+          "failed": 8,
+          "rate": 0.14814814814814814
         }
       ]
     }
