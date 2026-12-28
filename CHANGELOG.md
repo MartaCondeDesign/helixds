@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Added
 
-- 2026-12-28 — Add glass tokens: semantic.blur.glass and semantic.opacity.glass (latest commit)
+- 2026-12-28 — Add glass tokens: blur.glass and opacity.glass (#124) ([#124](https://github.com/MartaCondeDesign/helixds/pull/124))
+  - Add glass tokens: semantic.blur.glass and semantic.opacity.glass
 
 ### Changed & fixed
 
