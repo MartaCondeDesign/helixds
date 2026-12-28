@@ -79,7 +79,7 @@ export function resolvedCss(token: TokenLeaf): { alias?: string; css: string } {
 // ── Previews: each draws the token through its CSS var ──────────────────
 
 export type PreviewKind =
-  | 'swatch' | 'bar' | 'square' | 'radius' | 'border' | 'blur' | 'shadow' | 'fontSize' | 'fontWeight'
+  | 'swatch' | 'bar' | 'square' | 'radius' | 'border' | 'blur' | 'opacity' | 'shadow' | 'fontSize' | 'fontWeight'
   | 'lineHeight' | 'letterSpacing' | 'fontFamily' | 'duration' | 'easing' | 'lift' | 'scale' | 'none';
 
 const box: React.CSSProperties = {
@@ -124,6 +124,7 @@ export function TokenPreview({ kind, row }: { kind: PreviewKind; row: TokenRow }
     case 'radius': return <div style={{ ...box, width: 64, height: 64, borderRadius: v }} />;
     case 'border': return <div style={{ ...box, border: `${v} solid var(--helix-color-border-neutral-dark)` }} />;
     case 'blur': return <span style={{ ...sample, fontSize: 18, filter: `blur(${v})` }}>Helix</span>;
+    case 'opacity': return <div style={{ ...box, background: 'var(--helix-color-fill-primary)', opacity: v }} />;
     case 'shadow': return <div style={{ ...box, border: 'none', boxShadow: v, margin: 'var(--helix-spacing-s)' }} />;
     case 'fontSize': return <span style={{ ...sample, fontSize: v, lineHeight: 1.2 }}>Aa</span>;
     case 'fontWeight': return <span style={{ ...sample, fontSize: 18, fontWeight: v as React.CSSProperties['fontWeight'] }}>Helix DS</span>;
@@ -220,7 +221,7 @@ export const CLAIMED = {
   // Foundation/Semantic — plus color (Foundation/Theme) and textStyle (Foundation/Text Styles)
   semantic: [
     'color', 'textStyle', 'spacing', 'radius', 'size', 'borderWidth', 'shadow', 'fontSize', 'lineHeight',
-    'duration', 'easing', 'transform', 'blur',
+    'duration', 'easing', 'transform', 'blur', 'opacity',
   ],
 } as const;
 
