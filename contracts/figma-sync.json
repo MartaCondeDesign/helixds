@@ -73,7 +73,8 @@
     },
     {
       "name": "AppShell",
-      "inFigma": true,
+      "inFigma": false,
+      "notInFigmaNote": "Checked 2026-12-28 in the Figma file of record (7w45…): no page and no node with this entry's ids. It was built 2026-08-25 in the retired file (8iTi…) and never carried over. Layout components stay out of Figma (owner decision 2026-10-21, confirmed 2026-12-28): verify-stable reads it as exempt.",
       "figmaNodeId": "334:4",
       "variantsMatch": true,
       "tokensMatch": true,
@@ -885,7 +886,8 @@
     },
     {
       "name": "PageHeader",
-      "inFigma": true,
+      "inFigma": false,
+      "notInFigmaNote": "Checked 2026-12-28 in the Figma file of record (7w45…): no page and no node with this entry's ids. It was built 2026-08-25 in the retired file (8iTi…) and never carried over. Layout components stay out of Figma (owner decision 2026-10-21, confirmed 2026-12-28): verify-stable reads it as exempt.",
       "figmaNodeId": "328:26",
       "variantsMatch": true,
       "tokensMatch": true,
@@ -1111,7 +1113,8 @@
     },
     {
       "name": "SideNav",
-      "inFigma": true,
+      "inFigma": false,
+      "notInFigmaNote": "Checked 2026-12-28 in the Figma file of record (7w45…): no page and no node with this entry's ids. It was built 2026-08-25 in the retired file (8iTi…) and never carried over. Layout components stay out of Figma (owner decision 2026-10-21, confirmed 2026-12-28): verify-stable reads it as exempt.",
       "figmaNodeId": "332:4",
       "variantsMatch": true,
       "tokensMatch": true,
@@ -1408,7 +1411,8 @@
     },
     {
       "name": "TopBar",
-      "inFigma": true,
+      "inFigma": false,
+      "notInFigmaNote": "Checked 2026-12-28 in the Figma file of record (7w45…): no page and no node with this entry's ids. It was built 2026-08-25 in the retired file (8iTi…) and never carried over. Layout components stay out of Figma (owner decision 2026-10-21, confirmed 2026-12-28): verify-stable reads it as exempt.",
       "figmaNodeId": "333:4",
       "variantsMatch": true,
       "tokensMatch": true,
