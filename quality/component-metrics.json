@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T17:07:01.343Z",
-  "commit": "5ea16f8",
+  "generatedAt": "2026-12-28T14:51:30.777Z",
+  "commit": "f0ef0cf",
   "components": {
     "Accordion": {
       "tokenReferences": 0,
@@ -29,19 +29,25 @@
     "Badge": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 13,
+      "hardcodedDimensions": 4,
       "tokenCoverage": 0
     },
     "Button": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 7,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
+    },
+    "Calendar": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
     },
     "Card": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 2,
+      "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
     "Chart": {
@@ -63,39 +69,57 @@
       "tokenCoverage": null
     },
     "Chip": {
-      "tokenReferences": 16,
+      "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 0,
-      "tokenCoverage": 1
+      "hardcodedDimensions": 4,
+      "tokenCoverage": 0
     },
     "ChipGroup": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
+    },
+    "Combobox": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
-    "Combobox": {
+    "DatePicker": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
+    },
+    "DateRangePicker": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
+    },
+    "FAB": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
-    "FAB": {
+    "FileInput": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 5,
-      "tokenCoverage": 0
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
     },
     "Icon": {
       "tokenReferences": 1,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 9,
-      "tokenCoverage": 0.1
+      "hardcodedDimensions": 6,
+      "tokenCoverage": 0.14285714285714285
     },
     "IconButton": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 4,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
     "Input": {
@@ -104,22 +128,28 @@
       "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
+    "List": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
+      "tokenCoverage": 0
+    },
     "Menu": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 3,
+      "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
     "Modal": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 5,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
     "MultiSelect": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 6,
+      "hardcodedDimensions": 3,
       "tokenCoverage": 0
     },
     "NavItem": {
@@ -131,8 +161,8 @@
     "Popover": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 1,
-      "tokenCoverage": 0
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
     },
     "RadioButton": {
       "tokenReferences": 0,
@@ -143,8 +173,8 @@
     "RadioGroup": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 1,
-      "tokenCoverage": 0
+      "hardcodedDimensions": 0,
+      "tokenCoverage": null
     },
     "SegmentedControl": {
       "tokenReferences": 0,
@@ -155,13 +185,19 @@
     "Select": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 7,
+      "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
     "SidePanel": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
+      "tokenCoverage": 0
+    },
+    "Spinner": {
+      "tokenReferences": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
     "Switch": {
@@ -185,7 +221,7 @@
     "Textarea": {
       "tokenReferences": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 2,
+      "hardcodedDimensions": 1,
       "tokenCoverage": 0
     },
     "Toast": {
