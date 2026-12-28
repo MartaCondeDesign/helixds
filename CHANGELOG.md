@@ -25,7 +25,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([#122](https://github.com/MartaCondeDesign/helixds/pull/122))
+- 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([#128](https://github.com/MartaCondeDesign/helixds/pull/128))
+  - Evals: ronda 3 (28 dic)
+- 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
   - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
   - Evals: CHANGELOG.md como en la rama (lo regenera el CI)
