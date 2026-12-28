@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([#121](https://github.com/MartaCondeDesign/helixds/pull/121))
+- 2026-12-28 — Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto (latest commit)
+- 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
   - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
   - Chart in the Figma builder: the chart as a picture, the legend as ChartLegendItem

@@ -14,7 +14,7 @@ In the account settings screen, people can delete their account, and deletion ca
 - [ ] Imports from `@helixds/react`
 - [ ] Asks for confirmation in a `Modal` (not the browser's `confirm(`)
 - [ ] The modal opens and closes through `expanded` and `onDismiss`
-- [ ] Offers a way back out (any of `secondaryActionLabel`, `showCloseButton`)
+- [ ] Keeps the way back out: the close button stays (it's on by default), not hidden with (not `showCloseButton={false}`)
 - [ ] The action that starts the deletion is a `variant="danger"` button
 - [ ] Does NOT hand-build an overlay with `position: 'fixed'`
 
