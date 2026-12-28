@@ -345,6 +345,39 @@ fill + a 1px `border` is what actually reads as "a card" without elevation doing
   contract. `component.card.shadow` was removed from `tokens.json` outright (not deprecated in place) —
   there's no reading of "Card's shadow" that stays valid after this decision.
 
+### Glass (2026-12-28)
+
+**Status:** Accepted (owner picked option A, 2026-12-28)
+
+**Context.** A glass surface is a backdrop blur, not a color: it shows, blurred, whatever sits behind it. Over a
+plain page there is nothing to blur, so a glass Card looks the same as a solid one with a shadow. It only reads
+as glass over content that moves under it (a sticky header over a scrolling table), over color, or over data.
+Its text is measured against the fill mixed with that backdrop, so the fill's opacity decides the contrast.
+
+**Decision.** Glass is two semantic tokens on top of what already exists, with no `glass` composite type
+(DTCG has none):
+
+- `semantic.blur.glass` = 16px: the `backdrop-filter: blur()` behind the surface.
+- `semantic.opacity.glass` = 0.85: how much of the surface is its own `semantic.color.fill.page`
+  (`color-mix(in srgb, var(--helix-color-fill-page) calc(var(--helix-opacity-glass) * 100%), transparent)`).
+  Dark mode follows `fill.page` with no token of its own.
+- Border `semantic.color.border.neutral.light` and, for a floating surface, `semantic.shadow.m`, as today.
+
+Rules:
+
+- **Only for floating layers** (the same surfaces this section lets have a shadow, plus a sticky header):
+  Toast, Popover, Menu, a sticky page header, the Modal backdrop (blurred behind its own `overlay-opacity`). Never
+  Card or anything inline: on a plain page it adds nothing.
+- **Text on glass:** `text.neutral` and `text.neutral.light` only. In the worst case (black behind it in
+  light mode, white in dark) 0.85 gives `text.neutral` 13:1 / 10.4:1 and `text.neutral.light` 5.5:1 / 4.45:1, and
+  `text.primary` 3.8:1 in light, so no links on glass. A filled control (Button, Badge) keeps its own fill.
+- **Fallback:** a solid `fill.page` under `prefers-reduced-transparency: reduce` and where `backdrop-filter`
+  isn't supported.
+- A component that uses glass gets its own `component.{name}.*` tokens aliasing these two (as
+  `component.modal.overlay-opacity` does today); each one is a contract change, approved on its own.
+- Rejected: 0.7 / 24px (more visible, but `text.neutral.light` falls under AA), compared side by side with A
+  on plain, color and data backdrops in both themes.
+
 ## Motion
 
 > Was the former ADR-007 — Motion (merged here 2026-12-18).
