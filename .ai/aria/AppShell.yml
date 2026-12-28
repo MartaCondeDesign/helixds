@@ -54,16 +54,6 @@
   - paragraph: Manage members and their access to the Helix workspace.
 
 # Keyboard Navigation
-- navigation:
-  - strong: Helix DS
-  - link "Dashboard":
-    - /url: "#"
-  - link "Team":
-    - /url: "#"
-  - link "Settings":
-    - /url: "#"
-  - img "Marta Conde": M
-  - text: Marta Conde Admin
 - banner:
   - button "Navigation menu"
   - text: Search

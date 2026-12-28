@@ -15,6 +15,7 @@ const Modal = ({
   onDismiss,
   showCloseButton = true,
   closeOnBackdropClick = true,
+  variant = 'primary',
   primaryActionLabel,
   onPrimaryAction,
   secondaryActionLabel,
@@ -73,7 +74,7 @@ const Modal = ({
               <Button variant="secondary" onClick={() => onSecondaryAction?.()}>{secondaryActionLabel}</Button>
             )}
             {primaryActionLabel && (
-              <Button variant="primary" onClick={() => onPrimaryAction?.()}>{primaryActionLabel}</Button>
+              <Button variant={variant} onClick={() => onPrimaryAction?.()}>{primaryActionLabel}</Button>
             )}
           </div>
         </div>

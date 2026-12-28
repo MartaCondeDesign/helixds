@@ -4,7 +4,8 @@
 
 > **Before writing any JSX with `@helixds/react`: read each component's real props first** — the
 > `use-helix` skill, `helix_get_contracts` (MCP), or the contract shipped in the package
-> (`node_modules/@helixds/react/dist/contracts/<Name>.json`, vocabulary in `dist/prop-map.md`). Never guess a prop:
+> (`node_modules/@helixds/react/dist/contracts/<Name>.json`; the index of every component and the path to its
+> contract is `dist/contracts/manifest.json`, vocabulary in `dist/prop-map.md`). Never guess a prop:
 > Helix names differ from other libraries (`Button` takes its text as children, not `label`; form
 > controls require `label`; `Select` takes `options`). Use only `--helix-*` tokens for spacing and color.
 
@@ -80,7 +81,7 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `Icon` | core | Communicates meaning, action, or status through a recognizable visual symbol. |
 | `IconButton` | core | Triggers an action via a single icon, with no visible text label — a toolbar action, a row action, a close/dismiss control. |
 | `Input` | core | Allows users to enter a single line of free-form text. |
-| `List` | core | Shows a vertical list of related items edge to edge, one row each (a member roster, a file list, a settings list), each row with a label and optional description, icon or avatar, end text and actions. |
+| `List` | core | Shows a vertical list of related items edge to edge, one row each (a file list, a settings list, a notification feed), each row with a label and optional description, icon or avatar, end text and actions. |
 | `Menu` | core | A Helix-styled, portaled popup listbox anchored to a trigger element — the internal primitive Select uses instead of a native <select> dropdown, and the foundation for any future popup list (a context menu, a DatePicker's own internals). |
 | `Modal` | core | A centered overlay that interrupts the page for a focused task or decision — blocks interaction with the rest of the page until dismissed. |
 | `MultiSelect` | core | Lets users choose several values from a predefined list, shown as removable chips inside the field. |
@@ -94,9 +95,11 @@ All components import from `@helixds/react`. Generated from `contracts/manifest.
 | `SideNav` | layout | The persistent vertical navigation rail of an app shell — brand mark, primary nav entries, and a footer slot for the current user. |
 | `SidePanel` | core | A modal panel anchored to the right edge of the viewport, for a persistent secondary task alongside — but still blocking — the main page (details, a form, a filter builder). |
 | `Spinner` | core | Shows that something is loading or an action is in progress, as a small turning symbol inside a control or on its own. |
+| `Stack` | layout | Lays its children out in one column or one row with a token gap between them: the fields of a form, the blocks of a page, a group of buttons or a row of chips. |
 | `Switch` | core | Lets users toggle a single setting on or off, with the change taking effect immediately. |
 | `Table` | core | Displays tabular data edge-to-edge — rows and columns of related records, e.g. |
 | `Tabs` | core | Switches between sections of related content inside one page: a row of tabs, with an optional panel slot under it for whatever the selected tab shows. |
+| `Text` | core | Shows a title or a paragraph that no other component holds, in one of Helix's text styles: a form's heading, a section's intro, a caption under a chart. |
 | `Textarea` | core | Lets users enter multi-line free-form text. |
 | `Toast` | core | A Sonner-style stacking notification, fixed to the top-right corner, triggered imperatively (toast.success('Saved')) from anywhere — not tied to a piece of UI state the consumer renders conditionally, unlike Modal/SidePanel. |
 | `Tooltip` | core | Reveals a short, non-interactive text label for whatever it wraps, on hover or keyboard focus — identifies an ambiguous control (an icon-only button, an avatar) without adding permanent visible text. |
@@ -305,10 +308,19 @@ These came up when an agent was asked to build with Helix without reading the co
   `label` (not `title`/`name`; but `Button` takes its text as children, never `label`), `checked` (not `active`/`selected`), `current` (not `active`). Full list:
   `.ai/maps/prop-map.md`.
 - **Icons by reference** — `icon={IconPlus}`, never `icon={<IconPlus />}`, never a raw `<IconPlus />`.
+- **Place things with `Stack`, not a `<div>` with `style`** — `<Stack gap="m">` for form fields,
+  `<Stack orientation="horizontal" gap="2xs">` for buttons or chips. In the 28 Dec 2026 round, 14 of 15 answers
+  wrote `<div style={{ display: 'flex', gap }}>` instead.
+- **Loose titles and paragraphs are `Text`, not a styled `<h1>` or `<p>`** — `<Text as="h1" variant="heading-xl-bold">`
+  for a form's title, `<Text color="neutral-light">` for a secondary line. `variant` is the text style (the same
+  name as its token), `as` is the element. In the 28 Dec 2026 round the last inline styles were all typography.
+- **A destructive Modal is `variant="danger"`** — the primary footer button turns red; don't build your own footer
+  in the body.
 
 ## What agents should NOT do
 
 - Use `style={{ color: '#xxx' }}` — always use token CSS variables
-- Create a `<div>` grid without importing a Helix layout component first
+- Lay out with a `<div>` and `style={{ display: 'flex' }}` — use `Stack` (`orientation`, `gap`, `align`, `wrap`)
+- Style text with `style={{ fontSize, fontWeight }}` — use `Text` (`variant`, `as`, `color`)
 - Use `onPress` — prefer `onClick` (prop-map canonical)
 - Use Figma prop names directly — they may not match Helix contracts

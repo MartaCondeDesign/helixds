@@ -12,8 +12,13 @@ Helix's props are not the ones other libraries use, so guessed props usually don
    use it, and the import line. The list of components: `dist/contracts/manifest.json`.
 2. **Import everything from `@helixds/react`** — never `@helix/…` or `@helix-ds/…`.
 3. Common mistakes: Button's text is its children (not `label`); form controls require `label`;
-   `PageHeader` takes `label` (not `title`); `Select` takes `options`; `Card` takes no `style`.
-4. Spacing and color come from `--helix-*` tokens, never raw `px`/hex.
+   `PageHeader` takes `label` (not `title`); `Select` takes `options`; `Modal` opens with `expanded` and closes
+   with `onDismiss`; toast's methods are the variants (`toast.danger`, never `toast.error`).
+4. **No component takes `style`.** Place things with `Stack` (`<Stack gap="m">` for fields,
+   `<Stack orientation="horizontal" gap="2xs">` for buttons); people or records with more than one detail
+   (email, role, status) go in a `Table`, not a `List`. A loose title or paragraph is a `Text`
+   (`<Text as="h1" variant="heading-xl-bold">`), never a `style` with `fontSize`.
+5. Spacing and color come from `--helix-*` tokens, never raw `px`/hex.
 
 Full guide: [`AGENTS.md`](./AGENTS.md) · prop vocabulary: `dist/prop-map.md`.
 

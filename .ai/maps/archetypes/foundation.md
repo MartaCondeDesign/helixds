@@ -1,16 +1,16 @@
 ---
 archetype: foundation
-title: Icons and symbols
-question: "I need a symbol. Is it an Icon, and how?"
-components: [Icon]
-boundary: [IconButton, Tooltip, Avatar, Button]
+title: Icons, symbols and text
+question: "I need a symbol or a loose piece of text. Is it an Icon or a Text, and how?"
+components: [Icon, Text]
+boundary: [IconButton, Tooltip, Avatar, Button, PageHeader, Card, Badge]
 gaps: [Illustration, Image, Logo]
 ---
 
-# Archetype: Icons and symbols
+# Archetype: Icons, symbols and text
 
-The building block other components render through. There is one member today, `Icon`; the family is where
-anything symbolic that isn't a control goes. Its contract says what it is; this playbook says where it stops.
+The building blocks other components render through: `Icon` for a symbol and `Text` for a loose title or
+paragraph. The family is where anything symbolic or typographic that isn't a control goes. Its contract says what it is; this playbook says where it stops.
 
 **Evidence tags.** Every rule ends with where it comes from:
 `[Name.neverUseFor]`, `[Name.purpose]`, `[Name.rationale]` = written in that component's approved contract ·
@@ -28,6 +28,10 @@ Ask in order; the first yes wins.
 4. Is it a decorative illustration? → not an `Icon` (`Illustration` is a gap). [Icon.neverUseFor]
 5. Is it a person or an entity? → `Avatar`. [Avatar.purpose]
 6. Any other symbol → `Icon`, never a raw Tabler tag. [Icon.rationale]
+7. Is it a page's title and description? → `PageHeader`, not `Text`. [Text.neverUseFor]
+8. Is it a section title on a surface? → `Card`'s header. [Text.neverUseFor]
+9. Is it a field's label, help or error? → the field's own props. [Text.neverUseFor]
+10. Any other loose title or paragraph → `Text`, with the element in `as` and the size in `variant`, never a styled `<h1>` or `<p>`. [Text.rationale]
 
 ## Side by side
 
@@ -44,6 +48,9 @@ Ask in order; the first yes wins.
 - A brand logo as an `Icon` → `Image` / `Logo` (gaps). [Icon.neverUseFor]
 - An illustration as an `Icon` → `Illustration` (gap). [Icon.neverUseFor]
 - An `Icon` alone conveying information → text or a label beside it. [Icon.purpose]
+- `style={{ fontSize, fontWeight }}` on a heading or paragraph → `Text` with a `variant` (the text style). [Text.rationale]
+- A smaller heading level to get a smaller text → the right `as` level and a smaller `variant`. [Text.rationale]
+- `margin` on text → `Stack`'s `gap` around it. [Text.neverUseFor]
 
 ## Gaps — referenced by contracts, not in Helix
 

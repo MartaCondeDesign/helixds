@@ -83,12 +83,20 @@ function prepareInstalledApp(): string {
   const packs = fs.mkdtempSync(path.join(os.tmpdir(), 'helix-eval-packs-'));
   const versions: Record<string, string> = {};
   for (const [name, dir] of [['@helixds/tokens', 'packages/tokens'], ['@helixds/react', 'packages/core']] as const) {
+    // Build first: `pnpm pack` packs what's on disk, and without a build the package has no dist/ (no types,
+    // no contracts, no AGENTS.md), so the agent gets far less than `npm install` gives a team. That happened in
+    // the 28 Dec 2026 round: 15 answers made against a README pointing at files that weren't there.
+    execFileSync('pnpm', ['run', 'build'], { cwd: path.join(repoRoot, dir), stdio: 'ignore' });
     // From the package's own dir: `pnpm --filter … pack` isn't supported by this pnpm. Prints the tarball path.
     const out = execFileSync('pnpm', ['pack', '--pack-destination', packs], { cwd: path.join(repoRoot, dir), encoding: 'utf8' });
     const tarball = out.trim().split('\n').pop()!.trim();
     const dest = path.join(app, 'node_modules', ...name.split('/'));
     fs.mkdirSync(dest, { recursive: true });
     execFileSync('tar', ['-xzf', tarball, '-C', dest, '--strip-components', '1']);
+    // Never measure against a half-built package: what package.json's `files` promises must be in it.
+    const pkg = JSON.parse(fs.readFileSync(path.join(dest, 'package.json'), 'utf8'));
+    const missing = ((pkg.files ?? []) as string[]).filter(f => !f.startsWith('!') && !fs.existsSync(path.join(dest, f)));
+    if (missing.length) throw new Error(`${name} packed without ${missing.join(', ')}: its build didn't produce them.`);
     versions[name] = JSON.parse(fs.readFileSync(path.join(dest, 'package.json'), 'utf8')).version;
   }
   fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({

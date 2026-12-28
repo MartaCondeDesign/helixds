@@ -61,5 +61,17 @@
     "description": "npm install — Only @helixds/react installed in an empty app — no guide, no MCP",
     "createdAt": "2026-10-09T18:17:55.365Z",
     "commit": "00ef583-dirty"
+  },
+  {
+    "id": "installed-built",
+    "description": "npm install con el paquete compilado (dist, contratos, AGENTS.md)",
+    "createdAt": "2026-12-28T14:47:52.531Z",
+    "commit": "f0ef0cf"
+  },
+  {
+    "id": "installed-stack",
+    "description": "npm install compilado, con Stack, Modal danger, Table y Alert",
+    "createdAt": "2026-12-28T17:33:48.157Z",
+    "commit": "3e76673"
   }
 ]
