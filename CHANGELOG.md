@@ -20,7 +20,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28 (latest commit)
+- 2026-12-28 — Evals: CHANGELOG.md como en la rama (lo regenera el CI) (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28 ([`e13fc42`](https://github.com/MartaCondeDesign/helix-ds/commit/e13fc42))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`5d927e4`](https://github.com/MartaCondeDesign/helix-ds/commit/5d927e4))
 - 2026-12-28 — Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3) ([`0927b4d`](https://github.com/MartaCondeDesign/helix-ds/commit/0927b4d))
 - 2026-12-28 — Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto ([`f0ef0cf`](https://github.com/MartaCondeDesign/helix-ds/commit/f0ef0cf))
