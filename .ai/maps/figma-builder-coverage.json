@@ -234,7 +234,7 @@
     {
       "name": "Modal",
       "status": "ready",
-      "variants": 1,
+      "variants": 2,
       "calls": 1,
       "gaps": [],
       "findings": [],
@@ -360,6 +360,18 @@
       "findings": [],
       "minutes": 1,
       "fits": true
+    },
+    {
+      "name": "Text",
+      "status": "no-blueprint",
+      "gaps": [],
+      "findings": [],
+      "note": "pnpm figma:blueprint Text",
+      "minutes": 15,
+      "fits": false,
+      "blockers": [
+        "blueprint"
+      ]
     },
     {
       "name": "Textarea",

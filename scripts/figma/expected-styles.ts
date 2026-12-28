@@ -139,6 +139,14 @@ export const SPECS: Record<string, Spec> = {
     layerFor: { placeholder: 'file-input-value', value: 'file-input-value', label: 'file-input-label-text' },
     blueprintArgs: { required: true, description: 'Description', errorMessage: 'Error message' },
   },
+  Text: {
+    story: 'components-text--default',
+    axes: { variant: ['display-6xl-bold', 'display-5xl-bold', 'heading-4xl-bold', 'heading-3xl-bold', 'heading-2xl-bold', 'heading-xl-bold', 'heading-l-bold', 'heading-m-bold', 'body-l-regular', 'body-l-medium', 'body-m-regular', 'body-m-medium', 'body-m-semibold', 'body-s-regular', 'body-s-medium', 'caption-regular', 'caption-semibold', 'label-uppercase', 'code-regular'], as: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span'] },
+    states: ['default'],
+    args: v => ({ variant: v.variant!, as: v.as! }),
+    parts: { '(root)': { part: 'text-root', text: true } },
+    target: 'text-root',
+  },
   Textarea: {
     story: 'components-textarea--with-character-count',
     axes: { 'value.': ['empty', 'filled'], invalid: ['false', 'true'], disabled: ['false', 'true'], hideLabel: ['false', 'true'], fullWidth: ['false', 'true'], resize: ['none', 'vertical', 'horizontal', 'both'] },
@@ -623,9 +631,9 @@ export const SPECS: Record<string, Spec> = {
   // fails), so measuring after it is safe.
   Modal: {
     story: 'components-modal--opened',
-    axes: {},
+    axes: { variant: ['primary', 'danger'] },
     states: ['default'],
-    args: () => ({}),
+    args: v => ({ variant: v.variant! }),
     parts: { '(root)': { part: 'modal-root', fill: true }, 'modal-title': { part: 'modal-title', text: true }, 'modal-body': { part: 'modal-body', text: true } },
     target: 'modal-root',
     scope: () => '[data-helix-part="modal-root"][open]',

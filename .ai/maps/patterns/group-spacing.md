@@ -1,7 +1,7 @@
 ---
 name: group-spacing
 category: layout
-components: [Button, IconButton, Chip, Badge]
+components: [Button, IconButton, Chip, Badge, Stack]
 when: "Placing several elements of the same kind one after another — a button group, a row of chips, a set of badges."
 ---
 
@@ -31,14 +31,14 @@ One value everywhere also means any group looks the same wherever it appears.
 ## Code
 
 ```tsx
-<div style={{ display: 'flex', gap: 'var(--helix-spacing-2xs)' }}>
+<Stack orientation="horizontal" gap="2xs">
   <Button variant="secondary">Cancel</Button>
   <Button variant="primary">Save</Button>
-</div>
+</Stack>
 
-<div aria-label="Active filters" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--helix-spacing-2xs)' }}>
+<Stack orientation="horizontal" gap="2xs" wrap>
   {filters.map(f => <Chip key={f.key} label={f.label} dismissible onDismiss={() => remove(f.key)} />)}
-</div>
+</Stack>
 ```
 
 ## Where it's applied

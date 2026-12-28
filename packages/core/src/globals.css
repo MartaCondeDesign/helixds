@@ -2928,6 +2928,79 @@
 
 
   /* ════════════════════════════════════════════════════════════════════════
+     TEXT
+     Contract: contracts/components/Text.json
+     Tokens:   --helix-textStyle-* (variant) · --helix-color-text-* (color)
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="text-root"] {
+    margin: 0; /* the space around text comes from Stack's gap */
+    font-family: var(--helix-textStyle-body-m-regular-fontFamily);
+    font-size: var(--helix-textStyle-body-m-regular-fontSize);
+    font-weight: var(--helix-textStyle-body-m-regular-fontWeight);
+    line-height: var(--helix-textStyle-body-m-regular-lineHeight);
+    letter-spacing: var(--helix-textStyle-body-m-regular-letterSpacing);
+    color: var(--helix-color-text-neutral);
+    overflow-wrap: anywhere; /* a long word wraps instead of overflowing (1.4.10) */
+  }
+  [data-helix-part="text-root"][data-variant="display-6xl-bold"] { font-family: var(--helix-textStyle-display-6xl-bold-fontFamily); font-size: var(--helix-textStyle-display-6xl-bold-fontSize); font-weight: var(--helix-textStyle-display-6xl-bold-fontWeight); line-height: var(--helix-textStyle-display-6xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-display-6xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="display-5xl-bold"] { font-family: var(--helix-textStyle-display-5xl-bold-fontFamily); font-size: var(--helix-textStyle-display-5xl-bold-fontSize); font-weight: var(--helix-textStyle-display-5xl-bold-fontWeight); line-height: var(--helix-textStyle-display-5xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-display-5xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-4xl-bold"] { font-family: var(--helix-textStyle-heading-4xl-bold-fontFamily); font-size: var(--helix-textStyle-heading-4xl-bold-fontSize); font-weight: var(--helix-textStyle-heading-4xl-bold-fontWeight); line-height: var(--helix-textStyle-heading-4xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-4xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-3xl-bold"] { font-family: var(--helix-textStyle-heading-3xl-bold-fontFamily); font-size: var(--helix-textStyle-heading-3xl-bold-fontSize); font-weight: var(--helix-textStyle-heading-3xl-bold-fontWeight); line-height: var(--helix-textStyle-heading-3xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-3xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-2xl-bold"] { font-family: var(--helix-textStyle-heading-2xl-bold-fontFamily); font-size: var(--helix-textStyle-heading-2xl-bold-fontSize); font-weight: var(--helix-textStyle-heading-2xl-bold-fontWeight); line-height: var(--helix-textStyle-heading-2xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-2xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-xl-bold"] { font-family: var(--helix-textStyle-heading-xl-bold-fontFamily); font-size: var(--helix-textStyle-heading-xl-bold-fontSize); font-weight: var(--helix-textStyle-heading-xl-bold-fontWeight); line-height: var(--helix-textStyle-heading-xl-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-xl-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-l-bold"] { font-family: var(--helix-textStyle-heading-l-bold-fontFamily); font-size: var(--helix-textStyle-heading-l-bold-fontSize); font-weight: var(--helix-textStyle-heading-l-bold-fontWeight); line-height: var(--helix-textStyle-heading-l-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-l-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="heading-m-bold"] { font-family: var(--helix-textStyle-heading-m-bold-fontFamily); font-size: var(--helix-textStyle-heading-m-bold-fontSize); font-weight: var(--helix-textStyle-heading-m-bold-fontWeight); line-height: var(--helix-textStyle-heading-m-bold-lineHeight); letter-spacing: var(--helix-textStyle-heading-m-bold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-l-regular"] { font-family: var(--helix-textStyle-body-l-regular-fontFamily); font-size: var(--helix-textStyle-body-l-regular-fontSize); font-weight: var(--helix-textStyle-body-l-regular-fontWeight); line-height: var(--helix-textStyle-body-l-regular-lineHeight); letter-spacing: var(--helix-textStyle-body-l-regular-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-l-medium"] { font-family: var(--helix-textStyle-body-l-medium-fontFamily); font-size: var(--helix-textStyle-body-l-medium-fontSize); font-weight: var(--helix-textStyle-body-l-medium-fontWeight); line-height: var(--helix-textStyle-body-l-medium-lineHeight); letter-spacing: var(--helix-textStyle-body-l-medium-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-m-medium"] { font-family: var(--helix-textStyle-body-m-medium-fontFamily); font-size: var(--helix-textStyle-body-m-medium-fontSize); font-weight: var(--helix-textStyle-body-m-medium-fontWeight); line-height: var(--helix-textStyle-body-m-medium-lineHeight); letter-spacing: var(--helix-textStyle-body-m-medium-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-m-semibold"] { font-family: var(--helix-textStyle-body-m-semibold-fontFamily); font-size: var(--helix-textStyle-body-m-semibold-fontSize); font-weight: var(--helix-textStyle-body-m-semibold-fontWeight); line-height: var(--helix-textStyle-body-m-semibold-lineHeight); letter-spacing: var(--helix-textStyle-body-m-semibold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-s-regular"] { font-family: var(--helix-textStyle-body-s-regular-fontFamily); font-size: var(--helix-textStyle-body-s-regular-fontSize); font-weight: var(--helix-textStyle-body-s-regular-fontWeight); line-height: var(--helix-textStyle-body-s-regular-lineHeight); letter-spacing: var(--helix-textStyle-body-s-regular-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="body-s-medium"] { font-family: var(--helix-textStyle-body-s-medium-fontFamily); font-size: var(--helix-textStyle-body-s-medium-fontSize); font-weight: var(--helix-textStyle-body-s-medium-fontWeight); line-height: var(--helix-textStyle-body-s-medium-lineHeight); letter-spacing: var(--helix-textStyle-body-s-medium-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="caption-regular"] { font-family: var(--helix-textStyle-caption-regular-fontFamily); font-size: var(--helix-textStyle-caption-regular-fontSize); font-weight: var(--helix-textStyle-caption-regular-fontWeight); line-height: var(--helix-textStyle-caption-regular-lineHeight); letter-spacing: var(--helix-textStyle-caption-regular-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="caption-semibold"] { font-family: var(--helix-textStyle-caption-semibold-fontFamily); font-size: var(--helix-textStyle-caption-semibold-fontSize); font-weight: var(--helix-textStyle-caption-semibold-fontWeight); line-height: var(--helix-textStyle-caption-semibold-lineHeight); letter-spacing: var(--helix-textStyle-caption-semibold-letterSpacing); }
+  [data-helix-part="text-root"][data-variant="label-uppercase"] { font-family: var(--helix-textStyle-label-uppercase-fontFamily); font-size: var(--helix-textStyle-label-uppercase-fontSize); font-weight: var(--helix-textStyle-label-uppercase-fontWeight); line-height: var(--helix-textStyle-label-uppercase-lineHeight); letter-spacing: var(--helix-textStyle-label-uppercase-letterSpacing); text-transform: uppercase; }
+  [data-helix-part="text-root"][data-variant="code-regular"] { font-family: var(--helix-textStyle-code-regular-fontFamily); font-size: var(--helix-textStyle-code-regular-fontSize); font-weight: var(--helix-textStyle-code-regular-fontWeight); line-height: var(--helix-textStyle-code-regular-lineHeight); letter-spacing: var(--helix-textStyle-code-regular-letterSpacing); }
+
+  [data-helix-part="text-root"][data-color="neutral-light"] { color: var(--helix-color-text-neutral-light); }
+  [data-helix-part="text-root"][data-color="primary"] { color: var(--helix-color-text-primary); }
+  [data-helix-part="text-root"][data-color="danger"] { color: var(--helix-color-text-danger); }
+  [data-helix-part="text-root"][data-color="success"] { color: var(--helix-color-text-success); }
+  [data-helix-part="text-root"][data-color="warning"] { color: var(--helix-color-text-warning); }
+  [data-helix-part="text-root"][data-color="info"] { color: var(--helix-color-text-info); }
+  [data-helix-part="text-root"][data-color="disabled"] { color: var(--helix-color-text-disabled); }
+  [data-helix-part="text-root"][data-color="inverse"] { color: var(--helix-color-text-inverse); }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
+     STACK
+     Contract: contracts/components/Stack.json
+     Tokens:   --helix-spacing-* (the semantic scale, picked by the gap prop)
+     ════════════════════════════════════════════════════════════════════════ */
+
+  [data-helix-part="stack-root"] {
+    display:        flex;
+    flex-direction: column;
+    align-items:    stretch;
+    gap:            var(--helix-spacing-m);
+    min-width:      0; /* a nested stack can shrink, so long content wraps instead of overflowing (1.4.10) */
+  }
+  [data-helix-part="stack-root"][data-orientation="horizontal"] { flex-direction: row; }
+  [data-helix-part="stack-root"][data-wrap]                     { flex-wrap: wrap; }
+
+  [data-helix-part="stack-root"][data-align="start"]  { align-items: flex-start; }
+  [data-helix-part="stack-root"][data-align="center"] { align-items: center; }
+  [data-helix-part="stack-root"][data-align="end"]    { align-items: flex-end; }
+
+  [data-helix-part="stack-root"][data-gap="3xs"] { gap: var(--helix-spacing-3xs); }
+  [data-helix-part="stack-root"][data-gap="2xs"] { gap: var(--helix-spacing-2xs); }
+  [data-helix-part="stack-root"][data-gap="xs"]  { gap: var(--helix-spacing-xs); }
+  [data-helix-part="stack-root"][data-gap="s"]   { gap: var(--helix-spacing-s); }
+  [data-helix-part="stack-root"][data-gap="l"]   { gap: var(--helix-spacing-l); }
+  [data-helix-part="stack-root"][data-gap="xl"]  { gap: var(--helix-spacing-xl); }
+
+
+  /* ════════════════════════════════════════════════════════════════════════
      PAGE HEADER
      Contract: contracts/components/PageHeader.json
      Tokens:   --helix-pageHeader-*

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-15T17:07:01.343Z",
-  "commit": "5ea16f8",
+  "generatedAt": "2026-12-28T17:38:51.385Z",
+  "commit": "3e76673",
   "totals": {
-    "tokenRefs": 18,
+    "tokenRefs": 2,
     "hardcodedColors": 1,
-    "hardcodedDimensions": 84,
+    "hardcodedDimensions": 51,
     "componentsWithGaps": 23,
-    "coverage": 0.17475728155339806
+    "coverage": 0.037037037037037035
   },
   "components": [
     {
@@ -41,21 +41,28 @@
       "component": "Badge",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 13,
+      "hardcodedDimensions": 4,
       "coverage": 0
     },
     {
       "component": "Button",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 7,
+      "hardcodedDimensions": 3,
       "coverage": 0
+    },
+    {
+      "component": "Calendar",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
     },
     {
       "component": "Card",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 2,
+      "hardcodedDimensions": 1,
       "coverage": 0
     },
     {
@@ -81,44 +88,65 @@
     },
     {
       "component": "Chip",
-      "tokenRefs": 16,
+      "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 0,
-      "coverage": 1
+      "hardcodedDimensions": 4,
+      "coverage": 0
     },
     {
       "component": "ChipGroup",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
+    },
+    {
+      "component": "Combobox",
       "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 1,
       "coverage": 0
     },
     {
-      "component": "Combobox",
+      "component": "DatePicker",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
+    },
+    {
+      "component": "DateRangePicker",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 0,
+      "coverage": null
+    },
+    {
+      "component": "FAB",
       "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
-      "component": "FAB",
+      "component": "FileInput",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 5,
-      "coverage": 0
+      "hardcodedDimensions": 0,
+      "coverage": null
     },
     {
       "component": "Icon",
       "tokenRefs": 1,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 9,
-      "coverage": 0.1
+      "hardcodedDimensions": 6,
+      "coverage": 0.14285714285714285
     },
     {
       "component": "IconButton",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 4,
+      "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
@@ -129,24 +157,31 @@
       "coverage": 0
     },
     {
+      "component": "List",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
+      "coverage": 0
+    },
+    {
       "component": "Menu",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 3,
+      "hardcodedDimensions": 1,
       "coverage": 0
     },
     {
       "component": "Modal",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 5,
+      "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
       "component": "MultiSelect",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 6,
+      "hardcodedDimensions": 3,
       "coverage": 0
     },
     {
@@ -160,8 +195,8 @@
       "component": "Popover",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 1,
-      "coverage": 0
+      "hardcodedDimensions": 0,
+      "coverage": null
     },
     {
       "component": "RadioButton",
@@ -174,8 +209,8 @@
       "component": "RadioGroup",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 1,
-      "coverage": 0
+      "hardcodedDimensions": 0,
+      "coverage": null
     },
     {
       "component": "SegmentedControl",
@@ -188,7 +223,7 @@
       "component": "Select",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 7,
+      "hardcodedDimensions": 1,
       "coverage": 0
     },
     {
@@ -196,6 +231,13 @@
       "tokenRefs": 0,
       "hardcodedColors": 0,
       "hardcodedDimensions": 2,
+      "coverage": 0
+    },
+    {
+      "component": "Spinner",
+      "tokenRefs": 0,
+      "hardcodedColors": 0,
+      "hardcodedDimensions": 1,
       "coverage": 0
     },
     {
@@ -223,7 +265,7 @@
       "component": "Textarea",
       "tokenRefs": 0,
       "hardcodedColors": 0,
-      "hardcodedDimensions": 2,
+      "hardcodedDimensions": 1,
       "coverage": 0
     },
     {

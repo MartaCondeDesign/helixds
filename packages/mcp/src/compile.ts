@@ -74,6 +74,11 @@ const host: ts.CompilerHost = {
 
 // "Cannot find name 'x'" / "… Did you mean 'y'?"
 const MISSING_NAME = new Set([2304, 2552]);
+// "Cannot find module './ProfilePage'": the snippet lives at a virtual path, so a file of the app's own
+// (a relative import) can never resolve. That's the app's code, not a Helix mistake: never counted.
+const MISSING_MODULE = 2307;
+const isRelativeImportError = (d: ts.Diagnostic) =>
+  d.code === MISSING_MODULE && /Cannot find module '\.\.?\//.test(ts.flattenDiagnosticMessageText(d.messageText, ' '));
 
 export interface CompileOptions {
   /**
@@ -96,6 +101,7 @@ export function compileSnippet(code: string, { allowMissingLocals = false }: Com
   const file = program.getSourceFile(SNIPPET)!;
   // Only the snippet's own errors: core's internals are checked by core's own typecheck.
   const diagnostics = [...program.getSyntacticDiagnostics(file), ...program.getSemanticDiagnostics(file)]
+    .filter(d => !isRelativeImportError(d))
     .filter(d => !(allowMissingLocals && MISSING_NAME.has(d.code) && /^Cannot find name '[a-z_$]/.test(ts.flattenDiagnosticMessageText(d.messageText, ' '))));
   const compileErrors = diagnostics.map(d => {
     const { line, character } = d.file && d.start !== undefined ? d.file.getLineAndCharacterOfPosition(d.start) : { line: 0, character: 0 };

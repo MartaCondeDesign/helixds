@@ -49,11 +49,13 @@ Props marked required (`label` on most form controls) are required; leaving one 
 | `Input`, `Select`, `Textarea`, `Checkbox`… | `label` is **required** (`hideLabel` hides it visually on Input/Select/Textarea) | omitting `label`, a separate `<label>` |
 | `Select` | `options={[{ value, label }]}`; `onChange` receives the **value** | `<option>` children; `e.target.value` |
 | `PageHeader` | `label` (+ `description`, `actions`) | `title` |
-| `Modal` | `label`, `expanded`, `onDismiss`, children | `open`/`isOpen`, `onClose`, `title` |
+| `Modal` | `label`, `expanded`, `onDismiss`, children; `variant="danger"` for a destructive decision (red primary button) | `open`/`isOpen`, `onClose`, `title`; a footer of your own in the body |
 | Any action | `onClick` | `onPress`, `onTap` |
 | Loading | `isLoading` | `loading` |
 | Errors on a field | `invalid` + `errorMessage` on the field itself | a hand-built error `<p>` |
-| Any Helix component | no `style` prop — space it from a wrapping `<div style={{ … token … }}>` | `style={{ marginTop }}` on `Card`, `Button`… |
+| Placing things in a column or a row | `Stack` (`orientation`, `gap="2xs"…"xl"`, `align`, `wrap`) | a `<div style={{ display: 'flex', gap }}>` |
+| A loose title or paragraph | `Text` (`as="h1"…"p"`, `variant="heading-xl-bold"…"caption-regular"`, `color`) | `<h1 style={{ fontSize }}>`, `<p style={{ color }}>` |
+| Any Helix component | no `style` prop — space it with a `Stack` around it | `style={{ marginTop }}` on `Card`, `Button`… |
 
 ### Step 3 — Layout and spacing only through tokens
 
@@ -63,7 +65,8 @@ No raw `px`/`rem`/hex anywhere — not in `style={{}}`, not in CSS:
   `--helix-spacing-component-*` (inside a component) / `--helix-spacing-layout-*` (between sections).
 - Colors: semantic tokens only, e.g. `var(--helix-color-text-neutral-light)`,
   `var(--helix-color-fill-surface)`. Find one with `helix_search_tokens` or in `@helixds/tokens/helix.css`.
-- Prefer a Helix layout component (`Card`, `AppShell`, `PageHeader`) over a styled `<div>`.
+- Place things with `Stack`, never a styled `<div>`: `<Stack gap="m">` for form fields (16px), `<Stack orientation="horizontal" gap="2xs">` for a group of buttons or chips (4px), `gap="l"`/`"xl"` between blocks. `gap` takes only the spacing scale.
+- The page itself: `AppShell`, `PageHeader`; a surface with a border: `Card`.
 
 ### Step 4 — Validate before finishing
 

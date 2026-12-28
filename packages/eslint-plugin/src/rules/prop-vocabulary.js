@@ -4,6 +4,7 @@
  *   <Button onPress={save}>        → onClick
  *   <Badge variant="error" />      → variant="danger"
  *   <Button size="sm">             → size="s"
+ *   toast.error('Failed')          → toast.danger (toast's methods are the variant names)
  *
  * Only on components imported from @helixds/react, and only when that component actually documents the
  * canonical prop — so `onPress` on a Card (which has no onClick prop) is left alone. A few anti-synonyms are
@@ -26,12 +27,32 @@ export default {
     messages: {
       prop: "`{{wrong}}` is not a Helix prop — {{component}} uses `{{canonical}}`.",
       value: '`{{prop}}="{{wrong}}"` is not a Helix value — use `{{prop}}="{{canonical}}"`.',
+      toast: '`toast.{{wrong}}` doesn\'t exist — Helix\'s toast methods are the variant names: `toast.{{canonical}}`.',
     },
   },
   create(context) {
     const imports = helixImports();
+    // `toast` imported from @helixds/react (under any local name): its methods are the variants
+    // (neutral, info, success, warning, danger), so toast.error is variant="error" by another road.
+    const toastNames = new Set();
+    const toastMethods = new Set(['neutral', 'info', 'success', 'warning', 'danger', 'dismiss']);
+    const variantSynonyms = data.valueSynonyms.variant ?? {};
     return {
-      ImportDeclaration: imports.ImportDeclaration,
+      ImportDeclaration(node) {
+        imports.ImportDeclaration(node);
+        if (node.source.value !== '@helixds/react') return;
+        for (const spec of node.specifiers) {
+          if (spec.type === 'ImportSpecifier' && spec.imported.name === 'toast') toastNames.add(spec.local.name);
+        }
+      },
+      MemberExpression(node) {
+        if (node.object.type !== 'Identifier' || !toastNames.has(node.object.name)) return;
+        if (node.computed || node.property.type !== 'Identifier') return;
+        const wrong = node.property.name;
+        const canonical = variantSynonyms[wrong];
+        if (!canonical || toastMethods.has(wrong)) return;
+        context.report({ node: node.property, messageId: 'toast', data: { wrong, canonical }, fix: fixer => fixer.replaceText(node.property, canonical) });
+      },
       JSXOpeningElement(node) {
         const component = imports.resolve(node);
         if (!component) return;

@@ -153,8 +153,7 @@
     "applied": {
       "nativeElement": "div",
       "innerComponents": [
-        "Chip",
-        "Menu"
+        "Chip"
       ],
       "focus": [
         {
