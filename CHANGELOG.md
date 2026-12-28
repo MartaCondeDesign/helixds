@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Toast: la prueba de teclado espera a sus propios toasts (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 (latest commit)
+- 2026-12-28 — Toast: la prueba de teclado espera a sus propios toasts ([`21c79b6`](https://github.com/MartaCondeDesign/helixds/commit/21c79b6))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`62ef87d`](https://github.com/MartaCondeDesign/helixds/commit/62ef87d))
 - 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`3e76673`](https://github.com/MartaCondeDesign/helixds/commit/3e76673))
 - 2026-12-28 — Stack: componente de layout para apilar en columna o fila con un gap de tokens ([`6e38026`](https://github.com/MartaCondeDesign/helixds/commit/6e38026))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`65da0d3`](https://github.com/MartaCondeDesign/helixds/commit/65da0d3))
