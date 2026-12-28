@@ -70,4 +70,4 @@ only works on parts that are Motion elements, which would mean changing every co
 the two real views and animates stand-ins with the Web Animations API instead, so it needs nothing from the
 components but their `data-helix-part` names.
 
-See it: Storybook › Foundation › Semantic › Motion (Morph demo, with the timeline).
+See it: Storybook › Foundation › Semantic › Motion, table Effect (a small animation of the morph).
