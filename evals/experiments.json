@@ -73,5 +73,11 @@
     "description": "npm install compilado, con Stack, Modal danger, Table y Alert",
     "createdAt": "2026-12-28T17:33:48.157Z",
     "commit": "3e76673"
+  },
+  {
+    "id": "installed-index",
+    "description": "npm install compilado, con el índice citado en AGENTS.md (5a02082)",
+    "createdAt": "2026-12-28T18:31:09.079Z",
+    "commit": "d501197"
   }
 ]
