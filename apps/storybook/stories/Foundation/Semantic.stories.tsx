@@ -1,15 +1,11 @@
-import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StoryHeader } from './_shared';
 // Every list on this page comes from tokens.json through _tokens.tsx — rows, values and $description. Add,
 // rename or change a semantic token there and it shows here with no edit; previews draw through the token's
 // own CSS var, so they follow a value change and the light/dark toolbar. A new semantic category lands in
 // the end of the last story (Motion) until it gets its own.
-import { CLAIMED, OtherTokens, TokenTable, type TokenRow } from './_tokens';
-
-// The Morph demo uses @helixds/react, which verify:storybook-tokens can't load in Node: loaded lazily, the page
-// renders there without it (see _morph.tsx).
-const MorphDemo = React.lazy(() => import('./_morph'));
+import { CLAIMED, EffectTable, MorphPreview, OtherTokens, TokenTable, type TokenRow } from './_tokens';
+import { ColorPage } from './_color';
 
 const meta: Meta = {
   title: 'Foundation/Semantic',
@@ -18,6 +14,11 @@ const meta: Meta = {
 
 export default meta;
 type Story = StoryObj;
+
+// Semantic color, with Glass inside it (owner 2026-12-28: every semantic token on this page, color first).
+export const Color: Story = {
+  render: () => <ColorPage />,
+};
 
 
 // semantic.spacing holds two scales: the t-shirt one (xs, m…) and the older context one (component-*, layout-*).
@@ -80,37 +81,6 @@ export const Typography: Story = {
   ),
 };
 
-// The glass surface: color.fill.page mixed with what is behind it at opacity.glass, over a backdrop blurred by
-// blur.glass. Drawn over color so the blur has something to show: on a plain page it looks like any solid card.
-const glassBackdrop = [
-  'radial-gradient(circle at 20% 35%, var(--helix-primitive-color-blue-500) 0 22%, transparent 23%)',
-  'radial-gradient(circle at 75% 70%, var(--helix-primitive-color-violet-500) 0 26%, transparent 27%)',
-  'radial-gradient(circle at 60% 15%, var(--helix-primitive-color-orange-400) 0 13%, transparent 14%)',
-  'var(--helix-color-fill-page)',
-].join(', ');
-
-export const Glass: Story = {
-  render: () => (
-    <div>
-      <StoryHeader title="Glass" description="A floating layer over content that moves or has color (sticky header, Toast, Popover, Menu, Modal backdrop): color.fill.page at opacity.glass over a backdrop blurred by blur.glass. Not for static cards on a plain page, where there is nothing to blur (ADR-002 › Glass)." />
-      <div style={{ position: 'relative', height: 200, borderRadius: 'var(--helix-radius-l)', overflow: 'hidden', background: glassBackdrop, display: 'grid', placeItems: 'center', marginBottom: 'var(--helix-spacing-l)' }}>
-        <div style={{
-          width: 280, padding: 'var(--helix-spacing-l)', borderRadius: 'var(--helix-radius-l)',
-          background: 'color-mix(in srgb, var(--helix-color-fill-page) calc(var(--helix-opacity-glass) * 100%), transparent)',
-          backdropFilter: 'blur(var(--helix-blur-glass))', WebkitBackdropFilter: 'blur(var(--helix-blur-glass))',
-          border: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)', boxShadow: 'var(--helix-shadow-m)',
-          color: 'var(--helix-color-text-neutral)',
-        }}>
-          <strong>Glass surface</strong>
-          <div style={{ color: 'var(--helix-color-text-neutral-light)' }}>Text keeps AA over any backdrop.</div>
-        </div>
-      </div>
-      <TokenTable title="Blur" path="semantic.blur" preview="blur" only={row => row.key === 'glass'} />
-      <TokenTable title="Opacity" path="semantic.opacity" preview="opacity" />
-    </div>
-  ),
-};
-
 export const Motion: Story = {
   render: () => (
     <div>
@@ -119,7 +89,12 @@ export const Motion: Story = {
       <TokenTable title="Easing" path="semantic.easing" preview="easing" />
       <TokenTable title="Transform" path="semantic.transform" preview={row => (row.key.startsWith('lift.') ? 'lift' : 'scale')} />
       <TokenTable title="Blur" path="semantic.blur" preview="blur" only={row => row.key !== 'glass'} />
-      <React.Suspense fallback={null}><MorphDemo /></React.Suspense>
+      <EffectTable title="Effect" rows={[{
+        name: 'morph',
+        preview: <MorphPreview />,
+        value: ['duration.morph to open', 'duration.slower to close', 'easing.emphasized', 'duration.exit / enter: parts with no pair'],
+        description: 'One element reshapes into another (a button into a search field or a card). Its box travels; parts of the same kind (icon with icon, text with text) travel with it; the rest fades. Use <Morph> from @helixds/react: it finds the pairs itself. Rules: .ai/maps/patterns/morph.md.',
+      }]} />
       {/* A semantic category with no story yet shows here; nothing while every category has one. */}
       <OtherTokens layer="semantic" claimed={CLAIMED.semantic} />
     </div>

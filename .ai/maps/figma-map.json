@@ -4604,7 +4604,7 @@
         "why": "same values as code"
       },
       "color": {
-        "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, inverse on a dark fill.",
+        "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, disabled for text that belongs to something unavailable (below AA contrast: the owner kept it, 2026-12-28), inverse on a dark fill.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",

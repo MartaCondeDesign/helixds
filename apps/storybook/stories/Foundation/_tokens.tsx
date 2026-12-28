@@ -206,6 +206,73 @@ export function TokenTable({ path, preview, title, label, only }: {
   return title ? <TableGroup title={title}>{table}</TableGroup> : table;
 }
 
+// ── Effects: a motion made of several tokens ─────────────────────────────
+
+/**
+ * Morph in miniature: a small button (a dot for its icon, a bar for its label) opens into a field and back.
+ * The box, the dot and the bar travel together on duration.morph (opening) or duration.slower (closing) with
+ * easing.emphasized; the bar's extra length arrives after duration.exit, like the words a longer text adds.
+ */
+export function MorphPreview() {
+  const open = useReplay();
+  const travel = `var(${open ? '--helix-duration-morph' : '--helix-duration-slower'}) var(--helix-easing-emphasized)`;
+  const t = (...props: string[]) => props.map(p => `${p} ${travel}`).join(', ');
+  return (
+    <div aria-hidden="true" style={{ position: 'relative', width: 96, height: 20 }}>
+      <div style={{
+        position: 'absolute', left: 0, top: 0, height: 20, width: open ? 96 : 40, boxSizing: 'border-box',
+        borderRadius: 'var(--helix-radius-s)', borderStyle: 'solid', borderWidth: 'var(--helix-borderWidth-thin)',
+        background: open ? 'var(--helix-color-fill-page)' : 'var(--helix-color-fill-primary-interactive-default)',
+        borderColor: open ? 'var(--helix-color-border-neutral)' : 'var(--helix-color-fill-primary-interactive-default)',
+        transition: t('width', 'background-color', 'border-color'),
+      }} />
+      <div style={{
+        position: 'absolute', top: 7, left: open ? 6 : 7, width: 6, height: 6, borderRadius: 'var(--helix-radius-full)',
+        background: open ? 'var(--helix-color-icon-neutral-light)' : 'var(--helix-color-text-inverse)', transition: t('left', 'background-color'),
+      }} />
+      <div style={{
+        position: 'absolute', top: 8, left: open ? 16 : 17, height: 4, borderRadius: 'var(--helix-radius-full)', overflow: 'hidden',
+        width: open ? 68 : 16, background: open ? 'var(--helix-color-text-neutral-lightest)' : 'var(--helix-color-text-inverse)',
+        transition: `${t('left', 'background-color')}, width var(--helix-duration-enter) var(--helix-easing-emphasized) ${open ? 'var(--helix-duration-exit)' : '0s'}`,
+      }} />
+    </div>
+  );
+}
+
+export type EffectRow = { name: string; preview: React.ReactNode; value: string[]; description: string };
+
+/** Same frame and columns as TokenTable, for an effect: its name, a small animation, the tokens it uses. */
+export function EffectTable({ title, rows }: { title: string; rows: EffectRow[] }) {
+  return (
+    <TableGroup title={title}>
+      <TableFrame>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr style={{ background: 'var(--helix-color-fill-surface)' }}>
+            <th style={th}>Effect</th>
+            <th style={th}>Preview</th>
+            <th style={th}>Tokens</th>
+            <th style={{ ...th, borderRight: 'none' }}>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row.name} style={{ borderTop: '1px solid var(--helix-color-border-neutral-light)' }}>
+              <td style={td}><code style={{ ...code, fontSize: 12, color: 'var(--helix-color-text-neutral)' }}>{row.name}</code></td>
+              <td style={td}>{row.preview}</td>
+              <td style={td}>{row.value.map(v => <div key={v} style={code}>{v}</div>)}</td>
+              <td style={{ ...td, borderRight: 'none' }}>
+                <span style={{ fontSize: 12, color: 'var(--helix-color-text-neutral-light)' }}>{row.description}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </TableFrame>
+    </TableGroup>
+  );
+}
+
 /**
  * The categories that have a page of their own. A category in tokens.json that isn't here is new: it shows at
  * the end of the file's last story, and `pnpm verify:storybook-tokens` (pre-commit) prints a warning asking to
@@ -218,7 +285,7 @@ export const CLAIMED = {
     'color', 'spacing', 'size', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'fontFamily',
     'shadow', 'duration', 'easing', 'zIndex', 'breakpoint',
   ],
-  // Foundation/Semantic — plus color (Foundation/Theme) and textStyle (Foundation/Text Styles)
+  // Foundation/Semantic (color first, with glass inside it) — plus textStyle (Foundation/Text Styles)
   semantic: [
     'color', 'textStyle', 'spacing', 'radius', 'size', 'borderWidth', 'shadow', 'fontSize', 'lineHeight',
     'duration', 'easing', 'transform', 'blur', 'opacity',

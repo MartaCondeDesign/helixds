@@ -1,19 +1,12 @@
 import { useEffect, useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconFolder } from '@tabler/icons-react';
 import { SectionHead, StoryHeader, TableFrame } from './_shared';
+import { TokenTable } from './_tokens';
 // Imported directly from source (not dist/index.ts, which only holds resolved values) so this table
 // reflects $value (the primitive it aliases) and $description automatically on every token change —
 // no hardcoded list to keep in sync by hand. resolveJsonModule is enabled in tsconfig.json.
 import tokensJson from '../../../../packages/tokens/src/tokens.json';
 
-const meta: Meta = {
-  title: 'Foundation/Theme',
-  parameters: { layout: 'padded' },
-};
-
-export default meta;
-type Story = StoryObj;
 
 type ColorToken = { $value: string; $type: string; $description?: string };
 /** One surface's tokens by their name under it, levels joined by dots (`neutral.light`); a group's $root token
@@ -158,18 +151,7 @@ function ColorTable({ kind, tokens, hexes }: { kind: ColorKind; tokens: ColorGro
   );
 }
 
-export const Color: Story = {
-  render: () => <ColorPage />,
-  parameters: {
-    docs: {
-      description: {
-        story: 'The Theme collection: every semantic color token, the primitive it aliases, and its usage description (both read live from `tokens.json`, so this table updates automatically on any token change). Switch light/dark with the theme button in the toolbar. Component tokens (`--helix-button-*`, `--helix-input-*`…) are internal implementation; never use them outside their component.',
-      },
-    },
-  },
-};
-
-function ColorPage() {
+export function ColorPage() {
   const hexes = useResolvedHexes();
   return (
     <div style={{ maxWidth: 760 }}>
@@ -185,7 +167,44 @@ function ColorPage() {
             <ColorTable kind={kind} tokens={semanticColor[kind]} hexes={hexes} />
           </div>
         ))}
+        <GlassSection />
       </div>
+    </div>
+  );
+}
+
+// The glass surface: color.fill.page mixed with what is behind it at opacity.glass, over a backdrop blurred by
+// blur.glass. Drawn over color so the blur has something to show: on a plain page it looks like any solid card.
+const glassBackdrop = [
+  'radial-gradient(circle at 20% 35%, var(--helix-primitive-color-blue-500) 0 22%, transparent 23%)',
+  'radial-gradient(circle at 75% 70%, var(--helix-primitive-color-violet-500) 0 26%, transparent 27%)',
+  'radial-gradient(circle at 60% 15%, var(--helix-primitive-color-orange-400) 0 13%, transparent 14%)',
+  'var(--helix-color-fill-page)',
+].join(', ');
+
+// Glass sits with color (owner 2026-12-28): it is a color treatment, page fill at opacity.glass over a blurred backdrop.
+function GlassSection() {
+  return (
+    <div>
+      <SectionHead title="Glass" />
+      <p style={{ fontSize: 13, color: 'var(--helix-color-text-neutral-light)', margin: '0 0 var(--helix-spacing-m)' }}>
+        A floating layer over content that moves or has color (sticky header, Toast, Popover, Menu, Modal backdrop): color.fill.page at
+        opacity.glass over a backdrop blurred by blur.glass. Not for static cards on a plain page, where there is nothing to blur (ADR-002 › Glass).
+      </p>
+      <div style={{ position: 'relative', height: 200, borderRadius: 'var(--helix-radius-l)', overflow: 'hidden', background: glassBackdrop, display: 'grid', placeItems: 'center', marginBottom: 'var(--helix-spacing-l)' }}>
+        <div style={{
+          width: 280, padding: 'var(--helix-spacing-l)', borderRadius: 'var(--helix-radius-l)',
+          background: 'color-mix(in srgb, var(--helix-color-fill-page) calc(var(--helix-opacity-glass) * 100%), transparent)',
+          backdropFilter: 'blur(var(--helix-blur-glass))', WebkitBackdropFilter: 'blur(var(--helix-blur-glass))',
+          border: 'var(--helix-borderWidth-thin) solid var(--helix-color-border-neutral-light)', boxShadow: 'var(--helix-shadow-m)',
+          color: 'var(--helix-color-text-neutral)',
+        }}>
+          <strong>Glass surface</strong>
+          <div style={{ color: 'var(--helix-color-text-neutral-light)' }}>Text keeps AA over any backdrop.</div>
+        </div>
+      </div>
+      <TokenTable title="Blur" path="semantic.blur" preview="blur" only={row => row.key === 'glass'} />
+      <TokenTable title="Opacity" path="semantic.opacity" preview="opacity" />
     </div>
   );
 }

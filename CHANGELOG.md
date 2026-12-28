@@ -25,8 +25,11 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 (latest commit)
+- 2026-12-28 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ay6275 (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`02c2782`](https://github.com/MartaCondeDesign/helixds/commit/02c2782))
 - 2026-12-28 — Text: color disabled back (owner 2026-12-28), below AA in the Colors story ([`da30e15`](https://github.com/MartaCondeDesign/helixds/commit/da30e15))
+- 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
+  - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`7681a8a`](https://github.com/MartaCondeDesign/helixds/commit/7681a8a))
 - 2026-12-28 — Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color) ([`eae4b4d`](https://github.com/MartaCondeDesign/helixds/commit/eae4b4d))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`848716d`](https://github.com/MartaCondeDesign/helixds/commit/848716d))

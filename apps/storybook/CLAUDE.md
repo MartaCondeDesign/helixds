@@ -227,9 +227,9 @@ flat list of token categories:
 - `Primitives.stories.tsx` — raw, role-agnostic scales. Never what components actually bind to.
 - `Semantic.stories.tsx` — the tokens components actually consume. Shows `$description` for every token,
   read directly from `packages/tokens/src/tokens.json` so the visible copy stays in sync with the source.
-- `Theme.stories.tsx` — semantic color only, with a working light/dark toggle
-  (`document.documentElement.setAttribute('data-theme', ...)`, matching the `:root[data-theme="dark"]`
-  selector `packages/tokens/src/build.ts` actually emits).
+  Color comes first; Motion ends with an Effect table (`EffectTable`, `MorphPreview` in `_tokens.tsx`).
+- `_color.tsx` — the semantic color tables (with Glass inside, owner 2026-12-28), shown as the first story of
+  `Semantic.stories.tsx` (Foundation/Semantic › Color).
 - `TextStyles.stories.tsx` — the named `{role} / {size} / {weight}` combinations mirroring Figma's Text
   Styles.
 - `_tokens.tsx` — reads `tokens.json`: `tokenRows(path)`, `TokenTable`, the CSS-var previews, and `OtherTokens`,
