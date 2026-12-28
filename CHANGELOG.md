@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Stack: componente de layout para apilar en columna o fila con un gap de tokens (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 (latest commit)
+- 2026-12-28 — Stack: componente de layout para apilar en columna o fila con un gap de tokens ([`6e38026`](https://github.com/MartaCondeDesign/helixds/commit/6e38026))
+- 2026-12-28 — Update CHANGELOG.md for #122 ([`65da0d3`](https://github.com/MartaCondeDesign/helixds/commit/65da0d3))
 - 2026-12-28 — Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275 ([`cd65d72`](https://github.com/MartaCondeDesign/helixds/commit/cd65d72))
 - 2026-12-28 — Modal: variant danger pone en rojo el botón principal del pie ([`a1e965f`](https://github.com/MartaCondeDesign/helixds/commit/a1e965f))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`cf524f5`](https://github.com/MartaCondeDesign/helixds/commit/cf524f5))
