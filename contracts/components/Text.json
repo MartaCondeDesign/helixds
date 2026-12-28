@@ -853,6 +853,6 @@
       "default"
     ],
     "properties": [],
-    "structure": "Not built in Figma yet (Figma is touched only when the owner asks). Its values match the Figma text styles one to one (heading-xl-bold = textStyle/heading/xl/bold)."
+    "structure": "Not built in Figma, by the owner's choice (2026-12-28, \"Sin componente: texto con Text Style\"): in Figma Text is a native text layer with the matching Text Style and a Theme text color variable, so no component duplicates them. Its values match the Figma text styles one to one (heading-xl-bold = textStyle/heading/xl/bold), and color = the text/* variable of the same name."
   }
 }
