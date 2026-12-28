@@ -114,6 +114,10 @@ own in `tokens.json`. The grammar of a color key under its surface is `{role}[.i
 - **Figma names don't change**: variables keep `/` and `-` (`color/border/neutral-light`) and the builder reads both
   forms as one name. Renaming the Figma variables is a separate step, done only when the owner asks.
 - `pnpm verify:tokens` reports a key with a dash.
+- **A token type has one name in every layer (owner 2026-12-28).** The category is the same word in `primitive.*`
+  and `semantic.*` (`primitive.size` and `semantic.size`, `primitive.spacing` and `semantic.spacing`), never two
+  forms of it (`space` and `spacing`, `size` and `sizing`). Storybook's Foundation pages use that same word as their
+  title, so Primitives › Size and Semantic › Size, not Sizing.
 
 ### Off-scale distances: one box per token (2026-12-18)
 

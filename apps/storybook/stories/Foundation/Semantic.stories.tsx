@@ -43,10 +43,10 @@ export const Radius: Story = {
   ),
 };
 
-export const Sizing: Story = {
+export const Size: Story = {
   render: () => (
     <div>
-      <StoryHeader title="Sizing" description="semantic.size: the shared t-shirt height ladder for Button and Input/Select (ADR-002 › Sizes)." />
+      <StoryHeader title="Size" description="semantic.size: the shared t-shirt height ladder for Button and Input/Select (ADR-002 › Sizes)." />
       <TokenTable path="semantic.size" preview="square" />
     </div>
   ),
