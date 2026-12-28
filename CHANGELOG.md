@@ -25,7 +25,12 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([#128](https://github.com/MartaCondeDesign/helixds/pull/128))
+- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
+  - Figma drift: a token rename or a squashed sync commit is no longer drift
+  - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
+  - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
+  - Figma: Modal variant primary | danger as a set, audited
+- 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([`f12cf77`](https://github.com/MartaCondeDesign/helixds/commit/f12cf77))
   - Evals: ronda 3 (28 dic)
 - 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
