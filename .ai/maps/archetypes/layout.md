@@ -2,14 +2,14 @@
 archetype: layout
 title: Page structure
 question: "Where does each part of the page go?"
-components: [AppShell, PageHeader, SideNav, TopBar]
+components: [AppShell, PageHeader, SideNav, TopBar, Stack]
 boundary: [NavItem, Card, Button, Tabs]
 gaps: []
 ---
 
 # Archetype: Page structure
 
-The pieces every screen is built from: the shell, the navigation rail, the top bar and the header of each
+The pieces every screen is built from: the shell, the navigation rail, the top bar, the header of each view and the Stack that places what goes inside it
 view. Each component's contract says what it is on its own; this playbook puts them side by side. They live
 in code and Storybook only — not in Figma, for now (ADR-004 › Layout and Pages are not built in Figma).
 
@@ -30,6 +30,7 @@ Ask in order; the first yes wins.
 5. The title of the view, its description and its main actions? → `PageHeader`, once per view. [PageHeader.purpose] [PageHeader.neverUseFor]
 6. Switching between sections inside one page? → `Tabs` (actions-navigation archetype), not the `SideNav`. [SideNav.neverUseFor] [Tabs.purpose]
 7. The title of a card or a panel? → `Card`'s own header, not a `PageHeader`. [PageHeader.neverUseFor]
+8. Placing things in a column or a row inside the page (form fields, blocks, a group of buttons, a row of chips)? → `Stack`, with a `gap` from the spacing scale. [Stack.purpose]
 
 ## Side by side
 
@@ -48,6 +49,9 @@ Ask in order; the first yes wins.
 - The page title in the `TopBar` → `PageHeader`, inside the main content. [TopBar.neverUseFor]
 - Primary navigation in the `TopBar` → `SideNav`. [TopBar.neverUseFor]
 - A `Button` or a plain `<a>` among `SideNav`'s entries → `NavItem`. [SideNav.neverUseFor]
+- A `<div>` with `style={{ display: 'flex', gap }}` → `Stack`. [Stack.rationale]
+- A `Stack` with a fill, a border and padding → `Card`. [Stack.neverUseFor]
+- A `Stack` for the outer frame of the app page → `AppShell`. [Stack.neverUseFor]
 - Breadcrumbs in the `SideNav` or the `PageHeader` → neither: they're per-page wayfinding. [SideNav.neverUseFor] [PageHeader.neverUseFor]
 - A `PageHeader` repeated in a list → once per view. [PageHeader.neverUseFor]
 - A `Card` as the page's structure → `AppShell`. [Card.neverUseFor]

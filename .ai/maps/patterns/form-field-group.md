@@ -1,7 +1,7 @@
 ---
 name: form-field-group
 category: form
-components: [Input, Button, Badge]
+components: [Input, Button, Alert]
 when: "A form with 2-6 fields, a submit action, and optional inline validation."
 ---
 
@@ -16,7 +16,7 @@ when: "A form with 2-6 fields, a submit action, and optional inline validation."
 
 ```
 ┌─────────────────────────────────────────┐
-│  [Badge variant="danger"]               │  Auth error — only when submit fails
+│  [Alert variant="danger"]               │  Auth error — only when submit fails
 │                                         │
 │  Email *                                │  Input, required
 │  ┌─────────────────────────────────┐    │
@@ -39,13 +39,13 @@ when: "A form with 2-6 fields, a submit action, and optional inline validation."
 |-----------|-----------------------------------------------|
 | Input     | All form fields                               |
 | Button    | Submit (primary) + Cancel/secondary (secondary)|
-| Badge     | Top-level form error after failed submit      |
+| Alert     | Top-level form error after failed submit      |
 
 ## Code
 
 ```tsx
 import { useRef, useState } from 'react';
-import { Input, Button, Badge } from '@helixds/react';
+import { Input, Button, Alert } from '@helixds/react';
 import { IconMail, IconLock } from '@tabler/icons-react';
 
 function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: string }) => Promise<void> }) {
@@ -80,8 +80,8 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
   return (
     <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--helix-primitive-spacing-125)', maxWidth: '360px' }}>
 
-      {/* Always rendered, so the server's answer is announced when it appears */}
-      <span role="alert">{formError && <Badge variant="danger" label={formError} />}</span>
+      {/* Alert danger is role="alert" itself: the server's answer is announced once, when it appears */}
+      {formError && <Alert variant="danger" label={formError} />}
 
       <Input
         ref={emailRef}
@@ -111,7 +111,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
 
       <div style={{ display: 'flex', gap: 'var(--helix-spacing-2xs)', justifyContent: 'flex-end' }}>
         <Button variant="secondary" type="button" onClick={() => {}}>Cancel</Button>
-        <Button variant="primary" type="submit" isLoading={loading}>Sign in</Button>
+        <Button variant="primary" type="submit" isLoading={isLoading}>Sign in</Button>
       </div>
     </form>
   );
@@ -122,7 +122,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
 
 1. One primary button maximum per form
 2. Cancel is always `variant="secondary"`, not ghost (ghost is invisible in context)
-3. Form-level errors → `Badge variant="danger"` at top
+3. Form-level errors → `Alert variant="danger"` at top (owner 2026-12-28: Badge is a record's status and truncates at 24 characters)
 4. Field-level errors → `errorMessage` prop on Input with `invalid` state
 5. Always use `required` + `aria-required` via the Input's `required` prop
 6. Never disable the submit button to prevent submission — use `isLoading` + server validation
@@ -131,7 +131,7 @@ function LoginForm({ onSubmit }: { onSubmit: (data: { email: string; password: s
 ## Anti-patterns
 
 - ❌ `<input className="border border-red-500" />` — use `<Input invalid errorMessage="..." />`
-- ❌ Generic `<div style={{ color: 'red' }}>Error</div>` — use `<Badge variant="danger" />`
+- ❌ Generic `<div style={{ color: 'red' }}>Error</div>` — use `<Alert variant="danger" label="…" />`
 - ❌ `loading` prop — use `isLoading`
 - ❌ `onPress` on Button — use `onClick`
 - ❌ `type="primary"` — use `variant="primary"`

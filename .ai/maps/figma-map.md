@@ -5,8 +5,8 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 258 of 294 code props match Figma exactly.**
-**Story coverage: 231 of 262 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
+**Parity today: 258 of 301 code props match Figma exactly.**
+**Story coverage: 231 of 271 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
 
@@ -818,7 +818,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `input-root`, `input-label`, `input-required`, `input-wrapper`, `input-icon`, `input-field`, `input-spinner`, `input-icon-end`, `input-description`, `input-error`
 
-### List (`v0.1.0`, stable)
+### List (`v0.1.0`, beta)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
@@ -881,6 +881,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `onDismiss` | `() => void` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `showCloseButton` | `boolean` | `BOOLEAN` `showCloseButton` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `closeOnBackdropClick` | `boolean` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `variant` | `'primary' \| 'danger'` | `VARIANT` `variant` = `primary` / `danger` | same values as code · `union` | ✗ missing |
 | `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel` | exception, approved 2026-10-21 — the primary action is a nested Button instance: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Modal can't reach a nested instance's text | ✓ |
 | `onPrimaryAction` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `secondaryActionLabel` | `string \| undefined` | `BOOLEAN` `secondaryActionLabel` | exception, approved 2026-10-21 — the secondary action is a nested Button instance: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Modal can't reach a nested instance's text | ✓ |
@@ -893,7 +894,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✓ the same props as the contract
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `variant`
 
 **Stories → Figma:** ✓ all 6 stories
 
@@ -1037,7 +1038,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `popover-root`, `popover-content`, `popover-title`, `popover-body`
 
-### RadioButton (`v0.1.0`, stable)
+### RadioButton (`v0.1.0`, beta)
 
 **Pattern:** `checkable` (.ai/maps/figma-conversion.md)
 
@@ -1077,7 +1078,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `radio-item`, `radio-control`, `radio-dot`, `radio-item-content`, `radio-item-label`, `radio-item-required`, `radio-item-description`, `radio-item-error`
 
-### RadioGroup (`v0.1.0`, stable)
+### RadioGroup (`v0.1.0`, beta)
 
 **Pattern:** `group` (.ai/maps/figma-conversion.md)
 
@@ -1274,6 +1275,27 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `spinner`
 
+### Stack (`v0.1.0`, stable)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `orientation` | `'vertical' \| 'horizontal'` | `VARIANT` `orientation` = `vertical` / `horizontal` | same values as code · `union` | ✗ not in Figma |
+| `gap` | `'3xs' \| '2xs' \| 'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `VARIANT` `gap` = `3xs` / `2xs` / `xs` / `s` / `m` / `l` / `xl` | same values as code · `union` | ✗ not in Figma |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | `VARIANT` `align` = `start` / `center` / `end` / `stretch` | same values as code · `union` | ✗ not in Figma |
+| `wrap` | `boolean` | `VARIANT` `wrap` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Horizontal` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Wrap` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Nested` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Gaps` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `stack-root`
+
 ### Switch (`v0.1.1`, beta)
 
 **Pattern:** `checkable` (.ai/maps/figma-conversion.md)
@@ -1361,6 +1383,25 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 - `KeyboardNavigation` → ✓ layout of existing variants — keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
+
+### Text (`v0.1.0`, draft)
+
+| Code prop | Code type | Figma property | Why | Figma today |
+|---|---|---|---|---|
+| `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
+| `variant` | `'display-6xl-bold' \| 'display-5xl-bold' \| 'heading-4xl-bold' \| 'heading-3xl-bold' \| 'heading-2xl-bold' \| 'heading-xl-bold' \| 'heading-l-bold' \| 'heading-m-bold' \| 'body-l-regular' \| 'body-l-medium' \| 'body-m-regular' \| 'body-m-medium' \| 'body-m-semibold' \| 'body-s-regular' \| 'body-s-medium' \| 'caption-regular' \| 'caption-semibold' \| 'label-uppercase' \| 'code-regular'` | `VARIANT` `variant` = `display-6xl-bold` / `display-5xl-bold` / `heading-4xl-bold` / `heading-3xl-bold` / `heading-2xl-bold` / `heading-xl-bold` / `heading-l-bold` / `heading-m-bold` / `body-l-regular` / `body-l-medium` / `body-m-regular` / `body-m-medium` / `body-m-semibold` / `body-s-regular` / `body-s-medium` / `caption-regular` / `caption-semibold` / `label-uppercase` / `code-regular` | same values as code · `union` | ✗ not in Figma |
+| `as` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `VARIANT` `as` = `h1` / `h2` / `h3` / `h4` / `h5` / `h6` / `p` / `span` | same values as code · `union` | ✗ not in Figma |
+| `color` | `'neutral' \| 'neutral-light' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'info' \| 'disabled' \| 'inverse'` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+
+**Stories → Figma:** ✗ 4 of 4 without an approved Figma representation
+
+- `Default` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Styles` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `Colors` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+- `FormHeading` → ✗ no Figma representation recorded — ask the owner (contract figma.stories)
+
+**Anatomy layers** (Figma layer name = `data-helix-part` value): `text-root`
 
 ### Textarea (`v1.0.0`, beta)
 

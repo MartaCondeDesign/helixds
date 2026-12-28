@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-15T17:07:01.366Z",
+  "generatedAt": "2026-12-28T17:38:51.404Z",
   "sources": {
-    "stabilityGeneratedAt": "2026-12-15T17:06:57.393Z",
-    "evalRuns": 0,
-    "lastEvalRunAt": null,
-    "weeklyEvalRuns": 0,
+    "stabilityGeneratedAt": "2026-12-28T17:24:41.957Z",
+    "evalRuns": 162,
+    "lastEvalRunAt": "2026-12-28T17:37:19.913Z",
+    "weeklyEvalRuns": 162,
     "improvementRecords": 0,
     "unscoredComponents": []
   },
   "components": {
-    "total": 37,
+    "total": 44,
     "byStatus": {
-      "draft": 0,
-      "beta": 0,
-      "stable": 37
+      "draft": 1,
+      "beta": 32,
+      "stable": 11
     },
     "failedCriteria": [
       {
@@ -39,7 +39,7 @@
       {
         "id": "keyboard",
         "label": "Keyboard",
-        "failed": 0
+        "failed": 1
       },
       {
         "id": "contrast",
@@ -59,78 +59,78 @@
     ]
   },
   "figma": {
-    "synced": 33,
-    "stale": 0,
-    "missing": 0,
-    "exempt": 4
+    "synced": 6,
+    "stale": 30,
+    "missing": 3,
+    "exempt": 5
   },
   "tokens": {
-    "defined": 871
+    "defined": 919
   },
   "evals": {
-    "generations": 0,
-    "passRate": null,
-    "promptsCovered": 0,
+    "generations": 54,
+    "passRate": 0.8148148148148148,
+    "promptsCovered": 6,
     "globalChecks": [
       {
         "id": "hardcoded-color",
         "label": "Hardcoded color (#hex, rgb(), hsl())",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "hardcoded-size",
         "label": "Hardcoded px/rem value",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "inline-style",
         "label": "Inline style={{…}}",
-        "failed": 0,
-        "rate": null
+        "failed": 4,
+        "rate": 0.07407407407407407
       },
       {
         "id": "raw-icon",
         "label": "Raw <IconXxx> tag instead of the Icon component / icon prop",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "icon-element-prop",
         "label": "icon={<IconXxx />} instead of icon={IconXxx}",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "on-press",
         "label": "onPress instead of onClick",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "raw-div",
         "label": "<div> instead of a Helix layout component",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "raw-native-control",
         "label": "Native <button>/<input>/<select>/<textarea> instead of the Helix component",
         "failed": 0,
-        "rate": null
+        "rate": 0
       },
       {
         "id": "doesnt-compile",
         "label": "Doesn't compile against Helix's real types (tsc)",
-        "failed": 0,
-        "rate": null
+        "failed": 11,
+        "rate": 0.2037037037037037
       },
       {
         "id": "invented-prop",
         "label": "Invented or wrong prop (helix/unknown-prop, helix/prop-vocabulary, or tsc: prop does not exist)",
-        "failed": 0,
-        "rate": null
+        "failed": 8,
+        "rate": 0.14814814814814814
       }
     ],
     "basis": {
@@ -140,19 +140,19 @@
         "at": 1793292657000
       },
       "olderExcluded": 0,
-      "superseded": 0
+      "superseded": 45
     },
     "ladder": [
       {
         "variant": "no-context",
         "label": "no help (control)",
         "detail": "No Helix guide, no repo — expected to fail",
-        "answers": 0,
-        "tasks": 0,
-        "passRate": null,
-        "meanScore": null,
-        "tokensPerAnswer": null,
-        "totalTokens": null
+        "answers": 15,
+        "tasks": 5,
+        "passRate": 0,
+        "meanScore": 0.28444444444444444,
+        "tokensPerAnswer": 68901.8,
+        "totalTokens": 1033527
       },
       {
         "variant": "llms-txt",
@@ -169,23 +169,23 @@
         "variant": "agents-isolated",
         "label": "agents-md",
         "detail": "Only AGENTS.md — no repo",
-        "answers": 0,
-        "tasks": 0,
-        "passRate": null,
-        "meanScore": null,
-        "tokensPerAnswer": null,
-        "totalTokens": null
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.45454545454545453,
+        "meanScore": 0.702020202020202,
+        "tokensPerAnswer": 102081.36363636363,
+        "totalTokens": 3368685
       },
       {
         "variant": "mcp",
         "label": "mcp",
         "detail": "Only the Helix MCP tools — no guide, no repo",
-        "answers": 0,
-        "tasks": 0,
-        "passRate": null,
-        "meanScore": null,
-        "tokensPerAnswer": null,
-        "totalTokens": null
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.9393939393939394,
+        "meanScore": 0.9838383838383838,
+        "tokensPerAnswer": 247192.48484848486,
+        "totalTokens": 8157352
       },
       {
         "variant": "lint-loop",
@@ -202,16 +202,306 @@
         "variant": "baseline",
         "label": "full repo",
         "detail": "Everything together: AGENTS.md and the whole Helix repo",
-        "answers": 0,
-        "tasks": 0,
-        "passRate": null,
-        "meanScore": null,
-        "tokensPerAnswer": null,
-        "totalTokens": null
+        "answers": 33,
+        "tasks": 6,
+        "passRate": 0.9696969696969697,
+        "meanScore": 0.9939393939393939,
+        "tokensPerAnswer": 271662.30303030304,
+        "totalTokens": 8964856
       }
     ],
-    "daily": [],
+    "daily": [
+      {
+        "date": "2026-12-28",
+        "variant": "no-context",
+        "answers": 15,
+        "scoreSum": 4.266666666666667,
+        "passed": 0,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members"
+        ],
+        "tokenSum": 1033527,
+        "measured": 15
+      },
+      {
+        "date": "2026-12-28",
+        "variant": "agents-isolated",
+        "answers": 33,
+        "scoreSum": 23.166666666666664,
+        "passed": 15,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members",
+          "stack-basic"
+        ],
+        "tokenSum": 3368685,
+        "measured": 33
+      },
+      {
+        "date": "2026-12-28",
+        "variant": "mcp",
+        "answers": 33,
+        "scoreSum": 32.46666666666667,
+        "passed": 31,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members",
+          "stack-basic"
+        ],
+        "tokenSum": 8157352,
+        "measured": 33
+      },
+      {
+        "date": "2026-12-28",
+        "variant": "baseline",
+        "answers": 33,
+        "scoreSum": 32.8,
+        "passed": 32,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members",
+          "stack-basic"
+        ],
+        "tokenSum": 8964856,
+        "measured": 33
+      }
+    ],
     "improvements": [
+      {
+        "id": "2026-12-28T17-27-31",
+        "date": "2026-12-28T17:33:47.328Z",
+        "previous": "2026-12-28T08-48-38",
+        "commit": "3e76673",
+        "commits": [
+          "Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto",
+          "Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)",
+          "Update CHANGELOG.md for #122",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helix-ds into evals-2026-12-28",
+          "Evals: CHANGELOG.md como en la rama (lo regenera el CI)",
+          "Update CHANGELOG.md for #122",
+          "List: una lista de miembros con varios datos es Table; error de envío con Alert, no Badge",
+          "Update CHANGELOG.md for #122",
+          "Modal: variant danger pone en rojo el botón principal del pie",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275",
+          "Update CHANGELOG.md for #122",
+          "Stack: componente de layout para apilar en columna o fila con un gap de tokens",
+          "Merge branch 'claude/project-thread-ay6275' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-ay6275"
+        ],
+        "uncommitted": false,
+        "tasksCompared": 5,
+        "levels": [
+          {
+            "variant": "agents-isolated",
+            "label": "agents-md",
+            "before": {
+              "answers": 15,
+              "passRate": 0.4,
+              "meanScore": 0.7222222222222222
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 0.4,
+              "meanScore": 0.6222222222222222
+            }
+          },
+          {
+            "variant": "mcp",
+            "label": "mcp",
+            "before": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9777777777777777
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9866666666666667
+            }
+          },
+          {
+            "variant": "baseline",
+            "label": "full repo",
+            "before": {
+              "answers": 15,
+              "passRate": 0.9333333333333333,
+              "meanScore": 0.9866666666666667
+            },
+            "after": {
+              "answers": 15,
+              "passRate": 1,
+              "meanScore": 1
+            }
+          }
+        ],
+        "verdict": "worse",
+        "meanDelta": -0.025925925925925908
+      },
+      {
+        "id": "2026-12-28T08-48-38",
+        "date": "2026-12-28T08:57:24.736Z",
+        "previous": "2026-10-09T17-29-57",
+        "commit": "c05ac08",
+        "commits": [
+          "feat: AI Readiness 85/100 after a 3-rep screen round; page speaks in dates, not hashes",
+          "feat: \"npm install\" eval level; publish-ready packages that point agents to their contracts",
+          "chore(evals): register the npm install level as an experiment",
+          "chore: mark every Helix package private — not published",
+          "fix(storybook): Color page follows the toolbar theme — no switch of its own",
+          "chore: take the \"npm install\" level off the ladder; fix the onPress risk label",
+          "chore(evals): the no-context level is labelled as the control group, expected to fail",
+          "feat(metrics): health score's agent signals use current answers only — 63.2 → 80.2",
+          "feat(a11y): visible focus, target size and reflow checks — and the bugs they found",
+          "fix(a11y): TopBar and AppShell reflow at 320 px — no component fails a criterion now",
+          "feat(a11y): a new component can't land without its accessibility contract and keyboard tests",
+          "a11y: focus return after Escape — Tooltip (React + WC) no longer blurs its trigger; play tests assert focus for Modal, SidePanel, Select, MultiSelect, Tooltip; verify:a11y-contracts rule 5",
+          "a11y: screen-reader check — ariaSnapshot per story vs contract role (verify:stable criterion 4, .ai/aria/*.yml); Opened stories so overlays are audited open; Menu listbox gets an accessible name; checks scan body (portals); target size skips covered targets, focus check skips already-open triggers",
+          "a11y: AI visual review (pnpm a11y:visual, advisory) and recorded human screen-reader review (pnpm a11y:review → contract a11y.humanReview); both reported by verify:stable; component skill updated",
+          "figma: audit sizes, typography and the CORRECT variable — figma:expected measures layout + token per property (CSS cascade via CDP, token-chain.ts); audit-component.js checks 8 layout + 9 binding; figma:audit runs over Figma REST (CI weekly, FIGMA_TOKEN secret) and feeds verify:stable",
+          "a11y: pnpm a11y — every accessibility check per component, each runnable alone (pnpm a11y:<check> [Name,…]); Storybook Data/Accessibility page; shared contract rules; Accordion announces group",
+          "a11y: per-component accessibility score + average feeds Design System Health; Metrics page lists the 6 health signals; Accessibility page: single search-and-pick field, score column; AI visual review on all 33 (prompt corrected for 2.5.3 / ghost false positives)",
+          "a11y: each contract carries its own results (a11y.results: score, meetsMinimum, every check, written by pnpm a11y only on change); CLAUDE.md rules 13–15 (fixes use existing tokens chosen by the owner; human review never scored; a11y gate + report on new components); skill updated",
+          "storybook a11y page: component list spans the whole search field (Menu names itself from a control inside its anchor); score column shows the badge only; 'failing' counts scored checks only",
+          "storybook a11y page: pass/fail/n/a/pending counts in their own column",
+          "fix(Chart): hidden data table no longer stretches the page (visually hidden on a wrapper div — a table ignores height/overflow); missing values read 'No data' instead of 0. a11y CLI: pnpm a11y <Name> and pnpm a11y all <Name> both work",
+          "a11y: daily history (quality/accessibility-history.json, one entry per day from pnpm a11y) + 'By day' on Data/Accessibility — pick a day, see its score and what changed since the previous test; Proposals/Table reorder — options A, B, C and C+A to try (keyboard + no-drag reorder, WCAG 2.1.1 / 2.5.7)",
+          "a11y(Table reorder pattern): keyboard grip + row ⋯ move menu (WCAG 2.1.1 / 2.5.7) in Components/Table DragReorder and Pages/Team Dashboard, shared in _shared/row-reorder.tsx; proposals removed; pattern doc updated",
+          "fix(NavItem): current item is a solid pill — fill.primary-interactive-default + text/icon.inverse (the primary Button pair, chosen 2026-10-11): 5.17:1 against the nav in light, 3.45:1 in dark (was 1.09 / 1.72), white text 5.17:1 — WCAG 1.4.1 / 1.4.11",
+          "verify:stable — NavItem back to beta until its Figma component gets the new current-item colors",
+          "a11y: contract results written readable (one entry per line, after wcag); pnpm a11y refreshes the package copy of the contracts (dist/contracts) so it never lags behind",
+          "a11y.applied in every contract — the accessibility layer each component applies, read from the real code: focus rule and its tokens (or the inner components that draw it), ARIA per part, what a screen reader announces, measured contrast for text AND icons in light and dark, smallest target, reduced motion. Written by pnpm a11y; verify:a11y-contracts fails a contract without it",
+          "Charts: all-blue palette and draw-in motion; NavItem: tinted current item with a blue bar; one motion family (#2)",
+          "Remove blog images from the repo — they live on the Desktop; ignore docs/blog/ (#3)",
+          "Evals: record answer duration and post the eval score on a PR (#1)",
+          "Motion: transitions.dev effects on Toast, Menu, Button and the donut Chart (#5)",
+          "AI guardrails for every agent, and tokens on the DTCG 2025.10 standard (#6)",
+          "Storybook shows every token, and a quality snapshot for 2026-10-14 (#7)",
+          "Storybook's token pages read tokens.json, enforced in pre-commit; changelog shows squashed changes (#8)",
+          "No empty \"Other tokens\" pages; a new token category raises a warning to review (#9)",
+          "CHANGELOG.md gets each pull request's entry inside the PR (#10)",
+          "Remove a tsx cache file committed by mistake; ignore tsx-0/ (#11)",
+          "Changelog page: a PR's changes line up with its title (#12)",
+          "CI runs the pre-commit checks on every PR; bench results lose personal paths (#13)",
+          "Eval gallery: prose answers no longer break Storybook's build (#14)",
+          "Packages ready for npm (mcp and wc stay private) (#15)",
+          "@helixds/mcp runs from npm (npx @helixds/mcp) (#16)",
+          "Open-source readiness: releases, contributing, public Storybook (#17)",
+          "Docs in their launch wording: npm install, MCP via npx (#18)",
+          "Storybook-tokens gate test no longer breaks a running Storybook (#20)",
+          "Stories: Controls work, or say there are none (#21)",
+          "Figma in sync with code: all 33 components stable (#19)",
+          "Fix main's CI: regenerate the lint plugin's data (#22)",
+          "View in Figma opens the public Figma Community file (#23)",
+          "Figma scope: Community copy after each sync; no Layout or Pages in Figma (#24)",
+          "Storybook deploy builds @helixds/tokens before @helixds/react (#27)",
+          "Changelog bot re-runs CI on its own commit, so main can require CI (#29)",
+          "Remove the illustrations, keep their motion tokens (#25)",
+          "Figma in sync: form fields and NavItem audited — 33 of 33 stable (#28)",
+          "AppShell: SideNav divider + collapsed SideNav with a menu button (#26)",
+          "Changelog commits are pushed by a GitHub App, so CI runs on them (#31)",
+          "The changelog GitHub App is set up (#32)",
+          "Easier to find on npm and GitHub; releases go through the changelog app (#33)",
+          "docs/github-app.md: the app needs Pull requests read and write (#34)",
+          "Figma component pages: one doc card with a real description (#35)",
+          "Storybook: drop Eval Gallery, hide AI Readiness, Status only Overview, white batch action bar (#36)",
+          "Component dependency graph: manifest, MCP, Storybook page and impact check (#37)",
+          "Usage page: Uses / Used by, colored relationships, card mirrors Used by, searchable picker (#39)",
+          "Usage graph: Uses left / Used by right, chip colors by type, 3-box card (#40)",
+          "Usage graph: card boxes side by side, graph in a rounded card, simpler legend (#41)",
+          "Add Combobox and use it as the Usage graph picker (#42)",
+          "Archetype playbooks, Popover and Tabs (code + Figma) (#44)",
+          "Consolidate ADRs: one per system-wide topic (#45)",
+          "Combobox in Figma, Popover + Tabs (panel as a slot), one Figma file of record (#43)",
+          "Version Packages (#38)",
+          "Approve the four proposed archetype rules (#46)",
+          "Changelog: keep open PRs' CHANGELOG.md in step with main (#47)",
+          "verify:stable: stable keyboard tests (static build) + Toast's duration in production (#48)",
+          "Sync Figma for the beta components (36/36 stable) (#50)",
+          "Alert, dark tints .900, eval:timeline, and the hide-boolean Figma rule (#51)",
+          "Fix main's build (Alert) + Chart responsive in Figma (#52)",
+          "Chart: keep the draw-in order on first load (#4)",
+          "Version Packages (#49)",
+          "Storybook metrics: Agent speed (TTFW, build time per component) + All metrics (#53)",
+          "Metrics: Dashboard + Catalogue, Agent speed Dashboard + Timeline, Figma TTFW fix (#54)",
+          "Metrics section: Overview, Health, Components, AI + black-and-white timeline (#55)",
+          "Metrics: Health Score dashboard, one name per metric, colored AI Speed timeline (#57)",
+          "Metrics: one table block, UI Kit card, clearer trends and AI Speed (#58)",
+          "Metrics: Over time switches, hugging badges, steady AI Readability columns, aligned eval tables (#60)",
+          "Storybook text without em or en dashes, guarded by verify:no-dashes (#61)",
+          "AI Speed: recover August and October builds, fix eval:speed (#62)",
+          "AI Speed timeline without em or en dashes, checked by verify:no-dashes (#64)",
+          "AI Speed: Helix timeline controls and build-by-build dashboard (#63)",
+          "Foundation: bordered token tables, one block per color family, icon tiles (#65)",
+          "Figma in one call: blueprint + build, helix brief, contract templates (#67)",
+          "DatePicker, DateRangePicker and Calendar (#69)",
+          "AI Speed Timeline: aligned report, controls on one line (#66)",
+          "Record every session's tool errors; a monthly report with proposals (#68)",
+          "AI Speed: estimated time per component, green/red change badges (#70)",
+          "Keyboard-only safety nets for forms (a11y:flows) + Button keeps focus while loading (#72)",
+          "DateRangePicker arrow after the start date, dot under today (#74)",
+          "AI Speed by process, and faster Figma builds (#73)",
+          "Figma tables follow Button's layout; skills find the ✨ Icons page (#75)",
+          "AI Speed: one row per component, every component in one chart, month by month (#76)",
+          "AI Speed: aligned older versions; Chart with thin bars and diagonal names (#78)",
+          "Spinner component, used by Button, IconButton and Input (code and Figma) (#77)",
+          "Tokens panel reads each component's contract (#79)",
+          "Spinner: a circular three-quarter arc (#80)",
+          "AI Speed charts: series names without \"(min)\" (#82)",
+          "Foundation › Missing Tokens: every value with no token, by category (#81)",
+          "figma:build draws Combobox; figma:rehearse shows what the builder can draw (#83)",
+          "Rule 3 enforced: an off-scale padding is split across boxes (Chip's dismiss 4px + 2px) (#84)",
+          "Twelve ADRs become six; design rules move out of CLAUDE.md, which keeps governance (#85)",
+          "Metrics › Props: prop discordances across the catalogue, Prop Consistency in the Health Score (#86)",
+          "Metrics › Props polish: tile tooltips, white tiles, gray sort arrows, aligned opened rows (#88)",
+          "Metrics › Props: selectable tiles across the page, table in its own card, whole rows open (#91)",
+          "Props: hover más visible en las cards (#92)",
+          "AvatarGroup: max pasa a maxVisible (#97)",
+          "figma:diff grades Figma changes; reserved prop names (ideas from Spectacular) (#87)",
+          "Props: filtro arriba a la derecha y toggle debajo (#93)",
+          "max-width siempre en px, nunca con token (#94)",
+          "Props: las diferencias aceptadas cuentan como coincidencia (#95)",
+          "FAB: actions pasa a options (#96)",
+          "Alcance de Helix: docs/scope.md y pnpm docs:scope (#105)",
+          "Principios de Helix: siete principios y su orden si chocan (#106)",
+          "axe MCP Server: prueba en Helix (#101)",
+          "AI-Ready Roadmap: evaluación, objetivos, y Release y Communication (#98)",
+          "FileInput: componente nuevo para elegir archivos (#108)",
+          "List: nuevo componente (#107)",
+          "Tokens: el punto separa cada nivel del nombre (color.border.neutral.light) (#109)",
+          "Guía para agentes: CSS de instalación, ejemplo de import y versión del MCP (#102)",
+          "Storybook 10 con manifests y MCP (#104)",
+          "List en Figma: página, ListItem y set options 2–7 (List stable) (#112)",
+          "FileInput en Figma: página construida, stable (#113)",
+          "Tablas de Figma: estados en vertical (#114)",
+          "Storybook: página Use with AI (#103)",
+          "figma:build dibuja listas: options 2–7 como instancias del hijo (List, Menu, SegmentedControl) (#115)",
+          "Auditoría de Helix con State of AI in Design Systems (y roadmap propuesto) (#99)",
+          "Pages/Account Settings: a settings screen with FileInput, Tabs and Switch (#110)",
+          "Pages/Projects and Pages/Notifications (#116)",
+          "figma:build: 28 de 39 componentes en Figma en menos de 5 min (#117)",
+          "Figma: 14 px text, and Tabs rebuilt with vertical orientation (#118)",
+          "Figma: la línea de Tabs puede cambiar de lado con orientation (#119)",
+          "Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120)",
+          "Calendar: el tramo del rango sin líneas entre días (#121)"
+        ],
+        "uncommitted": false,
+        "tasksCompared": 0,
+        "levels": [],
+        "verdict": "not comparable",
+        "meanDelta": null
+      },
       {
         "id": "2026-10-09T17-29-57",
         "date": "2026-10-09T17:34:39.971Z",
@@ -628,96 +918,190 @@
             "totalTokens": 1944027
           }
         ]
+      },
+      {
+        "id": "2026-12-28T08-48-38",
+        "date": "2026-12-28T08:57:24.736Z",
+        "commit": "c05ac08",
+        "runs": 3,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members"
+        ],
+        "levels": [
+          {
+            "variant": "no-context",
+            "label": "no help (control)",
+            "answers": 15,
+            "passRate": 0,
+            "meanScore": 0.28444444444444444,
+            "tokensPerAnswer": 68901.8,
+            "totalTokens": 1033527
+          },
+          {
+            "variant": "agents-isolated",
+            "label": "agents-md",
+            "answers": 15,
+            "passRate": 0.4,
+            "meanScore": 0.7222222222222222,
+            "tokensPerAnswer": 102386.26666666666,
+            "totalTokens": 1535794
+          },
+          {
+            "variant": "mcp",
+            "label": "mcp",
+            "answers": 15,
+            "passRate": 0.7333333333333333,
+            "meanScore": 0.9444444444444444,
+            "tokensPerAnswer": 292512.73333333334,
+            "totalTokens": 4387691
+          },
+          {
+            "variant": "baseline",
+            "label": "full repo",
+            "answers": 15,
+            "passRate": 0.8,
+            "meanScore": 0.9644444444444444,
+            "tokensPerAnswer": 352899.86666666664,
+            "totalTokens": 5293498
+          }
+        ]
+      },
+      {
+        "id": "2026-12-28T17-27-31",
+        "date": "2026-12-28T17:33:47.328Z",
+        "commit": "3e76673",
+        "runs": 3,
+        "tasks": [
+          "screen-delete-account",
+          "screen-notification-settings",
+          "screen-save-feedback",
+          "screen-signup-errors",
+          "screen-team-members",
+          "stack-basic"
+        ],
+        "levels": [
+          {
+            "variant": "agents-isolated",
+            "label": "agents-md",
+            "answers": 18,
+            "passRate": 0.5,
+            "meanScore": 0.6851851851851852,
+            "tokensPerAnswer": 101827.27777777778,
+            "totalTokens": 1832891
+          },
+          {
+            "variant": "mcp",
+            "label": "mcp",
+            "answers": 18,
+            "passRate": 0.9444444444444444,
+            "meanScore": 0.9888888888888889,
+            "tokensPerAnswer": 209425.61111111112,
+            "totalTokens": 3769661
+          },
+          {
+            "variant": "baseline",
+            "label": "full repo",
+            "answers": 18,
+            "passRate": 1,
+            "meanScore": 1,
+            "tokensPerAnswer": 203964.33333333334,
+            "totalTokens": 3671358
+          }
+        ]
       }
     ]
   },
   "accessibility": {
     "score": 1,
-    "meetsMinimum": 37,
-    "generatedAt": "2026-12-15T14:56:02.233Z"
+    "meetsMinimum": 44,
+    "generatedAt": "2026-12-28T17:12:20.426Z"
   },
   "governance": {
-    "total": 37,
-    "complete": 37,
+    "total": 44,
+    "complete": 44,
     "rate": 1,
     "incomplete": []
   },
-  "healthScore": 1,
+  "healthScore": 0.6960113960113959,
   "healthScoreBreakdown": {
-    "componentReadiness": 1,
-    "figmaAlignment": 1,
-    "agentReliability": null,
-    "ruleCompliance": 1,
+    "componentReadiness": 0.25,
+    "figmaAlignment": 0.15384615384615385,
+    "agentReliability": 0.8148148148148148,
+    "ruleCompliance": 0.9574074074074073,
     "governanceCoverage": 1,
     "accessibility": 1
   },
   "weekly": {
-    "from": "2026-12-08",
-    "to": "2026-12-15",
+    "from": "2026-12-21",
+    "to": "2026-12-28",
     "evals": {
-      "generations": 0,
-      "passRate": null,
-      "promptsCovered": 0,
+      "generations": 54,
+      "passRate": 0.8148148148148148,
+      "promptsCovered": 6,
       "globalChecks": [
         {
           "id": "hardcoded-color",
           "label": "Hardcoded color (#hex, rgb(), hsl())",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "hardcoded-size",
           "label": "Hardcoded px/rem value",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "inline-style",
           "label": "Inline style={{…}}",
-          "failed": 0,
-          "rate": null
+          "failed": 4,
+          "rate": 0.07407407407407407
         },
         {
           "id": "raw-icon",
           "label": "Raw <IconXxx> tag instead of the Icon component / icon prop",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "icon-element-prop",
           "label": "icon={<IconXxx />} instead of icon={IconXxx}",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "on-press",
           "label": "onPress instead of onClick",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "raw-div",
           "label": "<div> instead of a Helix layout component",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "raw-native-control",
           "label": "Native <button>/<input>/<select>/<textarea> instead of the Helix component",
           "failed": 0,
-          "rate": null
+          "rate": 0
         },
         {
           "id": "doesnt-compile",
           "label": "Doesn't compile against Helix's real types (tsc)",
-          "failed": 0,
-          "rate": null
+          "failed": 11,
+          "rate": 0.2037037037037037
         },
         {
           "id": "invented-prop",
           "label": "Invented or wrong prop (helix/unknown-prop, helix/prop-vocabulary, or tsc: prop does not exist)",
-          "failed": 0,
-          "rate": null
+          "failed": 8,
+          "rate": 0.14814814814814814
         }
       ]
     }

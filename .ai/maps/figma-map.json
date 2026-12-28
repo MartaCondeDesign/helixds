@@ -2850,6 +2850,22 @@
         "rule": "skip",
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       },
+      "variant": {
+        "description": "The footer primary action's Button variant: danger for a destructive decision (delete, remove), so the confirming button is red. Owner 2026-12-28.",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "primary",
+              "danger"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
       "primaryActionLabel": {
         "description": "Footer primary action button label. Omit (with secondaryActionLabel) to render no footer.",
         "figma": [
@@ -4181,6 +4197,93 @@
         "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
       }
     },
+    "Stack": {
+      "children": {
+        "description": "The elements to lay out, in order.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "orientation": {
+        "description": "vertical stacks the children in a column, horizontal places them in a row.",
+        "figma": [
+          {
+            "name": "orientation",
+            "type": "VARIANT",
+            "values": [
+              "vertical",
+              "horizontal"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "gap": {
+        "description": "The space between children, from the semantic spacing scale: 3xs 2px, 2xs 4px (a group of buttons or chips), xs 8px, s 12px, m 16px (between form fields), l 24px, xl 32px.",
+        "figma": [
+          {
+            "name": "gap",
+            "type": "VARIANT",
+            "values": [
+              "3xs",
+              "2xs",
+              "xs",
+              "s",
+              "m",
+              "l",
+              "xl"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "align": {
+        "description": "How the children line up across the stack: their horizontal position in a vertical stack, their vertical position in a horizontal one.",
+        "figma": [
+          {
+            "name": "align",
+            "type": "VARIANT",
+            "values": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "wrap": {
+        "description": "Lets a horizontal stack wrap onto the next line (a row of chips). The same gap applies between lines.",
+        "figma": [
+          {
+            "name": "wrap",
+            "type": "VARIANT",
+            "values": [
+              "false",
+              "true"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "look-boolean",
+        "why": "changes the look → false/true toggle"
+      },
+      "className": {
+        "description": "Additional className for the root.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
     "Switch": {
       "label": {
         "description": "Visible label text.",
@@ -4431,6 +4534,84 @@
       },
       "className": {
         "description": "Additional className for the root element.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      }
+    },
+    "Text": {
+      "children": {
+        "description": "The text.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "nested",
+        "why": "another component or free content placed inside — not a property"
+      },
+      "variant": {
+        "description": "The text style, named like its token and its Figma text style: heading-xl-bold 24px (a page's H1), heading-l-bold 18px (a section's H2), body-m-regular 14px (the base text), caption-regular 12px.",
+        "figma": [
+          {
+            "name": "variant",
+            "type": "VARIANT",
+            "values": [
+              "display-6xl-bold",
+              "display-5xl-bold",
+              "heading-4xl-bold",
+              "heading-3xl-bold",
+              "heading-2xl-bold",
+              "heading-xl-bold",
+              "heading-l-bold",
+              "heading-m-bold",
+              "body-l-regular",
+              "body-l-medium",
+              "body-m-regular",
+              "body-m-medium",
+              "body-m-semibold",
+              "body-s-regular",
+              "body-s-medium",
+              "caption-regular",
+              "caption-semibold",
+              "label-uppercase",
+              "code-regular"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "as": {
+        "description": "The HTML element. A heading level follows the page outline, never the size: never skip a level to get a smaller text.",
+        "figma": [
+          {
+            "name": "as",
+            "type": "VARIANT",
+            "values": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "p",
+              "span"
+            ]
+          }
+        ],
+        "codeOnly": false,
+        "rule": "union",
+        "why": "same values as code"
+      },
+      "color": {
+        "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, disabled for text that belongs to something unavailable (below AA contrast: the owner kept it, 2026-12-28), inverse on a dark fill.",
+        "figma": null,
+        "codeOnly": true,
+        "rule": "skip",
+        "why": "wiring or configuration (ids, refs, limits, classes) — nothing a designer sets"
+      },
+      "className": {
+        "description": "Additional className for the root.",
         "figma": null,
         "codeOnly": true,
         "rule": "skip",
@@ -6260,6 +6441,38 @@
         "why": ""
       }
     },
+    "Stack": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Horizontal": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Wrap": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Nested": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Gaps": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      }
+    },
     "Switch": {
       "Default": {
         "figma": "checked=false",
@@ -6354,6 +6567,32 @@
         "layout": true,
         "ok": true,
         "why": "keyboard focus is drawn on the TabsItem inside it (state=focus) — owner 2026-12-05"
+      }
+    },
+    "Text": {
+      "Default": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Styles": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "Colors": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
+      },
+      "FormHeading": {
+        "figma": null,
+        "layout": false,
+        "ok": false,
+        "why": "no Figma representation recorded — ask the owner (contract figma.stories)"
       }
     },
     "Textarea": {

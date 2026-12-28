@@ -1,0 +1,136 @@
+{
+  "$schema": "../component.schema.json",
+  "name":    "Stack",
+  "version": "0.1.0",
+  "status":  "stable",
+
+  "purpose": "Lays its children out in one column or one row with a token gap between them: the fields of a form, the blocks of a page, a group of buttons or a row of chips.",
+  "import": "import { Stack } from '@helixds/react';",
+  "archetype": "layout",
+
+  "neverUseFor": [
+    "The outer structure of an app page (navigation, top bar, scrolling content) — use AppShell",
+    "A grid of rows and columns of data — use Table",
+    "A list of related items with a label each — use List",
+    "Grouped content on a surface with a border and padding — use Card",
+    "A gap that isn't a spacing token — the gap prop only takes the semantic spacing scale"
+  ],
+
+  "rationale": "Helix had no layout component to stack content, so ADR-001's rule 'no <div> for layout' had no alternative: in the 28 Dec 2026 eval round, 14 of 15 answers wrote a <div> with an inline style to place fields and buttons. Stack is a native <div> with flexbox and no role of its own (it groups, it doesn't mean anything to a screen reader). gap takes only the names of the semantic spacing scale (owner 2026-12-28: one vocabulary, 3xs to xl), default m = 16px, the distance between fields (form-field-spacing.md); 2xs = 4px is the group-spacing gap for buttons and chips. orientation uses Tabs' name and values. align is the cross axis only; there is no justify (justifyContent is an anti-synonym of align in prop-map): a row that pushes an action to the end composes two Stacks. Layout components are not built in Figma (ADR-004).",
+
+  "governance": {
+    "mayExtendLocally": [
+      "Nest Stacks to combine a vertical and a horizontal layout",
+      "Choose any gap of the spacing scale for its content"
+    ],
+    "mustEscalateToDS": [
+      "A gap outside the semantic spacing scale",
+      "Adding justify, grid or responsive props",
+      "Using Stack as a surface (fill, border, padding): that's Card"
+    ]
+  },
+
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+
+  "anatomy": [
+    { "part": "stack-root", "element": "div", "description": "Root — a native <div> with display: flex, its direction set by orientation and its gap by a semantic spacing token. No role." }
+  ],
+
+  "props": [
+    { "name": "children",    "type": "React.ReactNode", "required": true, "description": "The elements to lay out, in order." },
+    { "name": "orientation", "type": "'vertical' | 'horizontal'", "default": "vertical", "description": "vertical stacks the children in a column, horizontal places them in a row." },
+    { "name": "gap",         "type": "'3xs' | '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl'", "default": "m", "description": "The space between children, from the semantic spacing scale: 3xs 2px, 2xs 4px (a group of buttons or chips), xs 8px, s 12px, m 16px (between form fields), l 24px, xl 32px." },
+    { "name": "align",       "type": "'start' | 'center' | 'end' | 'stretch'", "default": "stretch", "description": "How the children line up across the stack: their horizontal position in a vertical stack, their vertical position in a horizontal one." },
+    { "name": "wrap",        "type": "boolean", "default": "false", "description": "Lets a horizontal stack wrap onto the next line (a row of chips). The same gap applies between lines." },
+    { "name": "className",   "type": "string | undefined", "description": "Additional className for the root." }
+  ],
+
+  "sizing": {
+    "width": {
+      "default": "fill",
+      "modes": {
+        "fill": "A vertical stack fills its container's width, like any block.",
+        "hug": "A horizontal stack inside another stack hugs its content when align is not stretch."
+      }
+    }
+  },
+
+  "tokenPolicy": {
+    "allowed":   ["spacing"],
+    "forbidden": ["primitive.color", "primitive.spacing"]
+  },
+
+  "tokens": [
+    {"part": "stack-root", "label": "gap (3xs)", "token": "--helix-spacing-3xs", "kind": "space"},
+    {"part": "stack-root", "label": "gap (2xs)", "token": "--helix-spacing-2xs", "kind": "space"},
+    {"part": "stack-root", "label": "gap (xs)",  "token": "--helix-spacing-xs",  "kind": "space"},
+    {"part": "stack-root", "label": "gap (s)",   "token": "--helix-spacing-s",   "kind": "space"},
+    {"part": "stack-root", "label": "gap (m)",   "token": "--helix-spacing-m",   "kind": "space"},
+    {"part": "stack-root", "label": "gap (l)",   "token": "--helix-spacing-l",   "kind": "space"},
+    {"part": "stack-root", "label": "gap (xl)",  "token": "--helix-spacing-xl",  "kind": "space"}
+  ],
+
+  "a11y": {
+    "role": "none (a plain <div> groups visually and adds nothing to the accessibility tree)",
+    "keyboardNav": [],
+    "wcag": ["1.3.1 Info and Relationships", "1.3.2 Meaningful Sequence", "1.4.10 Reflow"],
+    "applied": {
+      "nativeElement": "div",
+      "innerComponents": [
+        "Button",
+        "Chip",
+        "Input"
+      ],
+      "focus": [
+        {
+          "part": "(its inner controls)",
+          "delegatedTo": [
+            "Button",
+            "Chip",
+            "Input"
+          ],
+          "note": "focus is drawn by Button, Chip, Input — see their a11y.applied.focus"
+        }
+      ],
+      "aria": {},
+      "announced": [],
+      "contrast": {},
+      "targetSize": {},
+      "motion": [
+        "CSS transitions/animations: neutralised by the global prefers-reduced-motion rule"
+      ]
+    },
+    "results": {
+      "score": 100,
+      "meetsMinimum": true,
+      "checks": {
+        "contract": "pass",
+        "keys": "n/a",
+        "focus-return": "n/a",
+        "keyboard": "n/a",
+        "axe": "pass",
+        "contrast": "pass",
+        "focus-visible": "pass",
+        "target-size": "pass",
+        "reflow": "pass",
+        "screen-reader": "n/a",
+        "ai-visual": "pending",
+        "human": "pending"
+      },
+      "notScored": [
+        "ai-visual",
+        "human"
+      ],
+      "changed": "2026-12-28"
+    }
+  },
+
+  "figma": {
+    "states": ["default"],
+    "properties": [],
+    "structure": "Not built in Figma: layout components live in code and Storybook only (ADR-004 › Layout and Pages are not built in Figma). In Figma the same layout is an auto layout frame with the same spacing variable as its gap."
+  }
+}

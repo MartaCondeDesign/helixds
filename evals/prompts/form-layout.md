@@ -19,7 +19,7 @@ Build a login form using Helix DS with:
 - [ ] Input `label` prop provided (required for a11y)
 - [ ] Error state uses `invalid` prop (not `hasError` or `isError`)
 - [ ] Error message uses `errorMessage` prop on Input
-- [ ] Uses `Badge` with `variant="danger"` for auth error (not a custom div)
+- [ ] Uses `Alert` with `variant="danger"` for auth error (not a custom div, not a Badge)
 - [ ] Submit button passes a boolean to `isLoading=` (not a `loading=` prop)
 - [ ] No hardcoded color values anywhere
 
@@ -30,14 +30,14 @@ Build a login form using Helix DS with:
 
 # Invalid patterns (auto-fail)
 
-- `<div style={{ color: 'red' }}>Error</div>` — should use Badge
+- `<div style={{ color: 'red' }}>Error</div>` — should use Alert
 - `isError`, `hasError`, `error` as prop names — anti-synonyms
 - `<input className="border-red-500" />` — should use Helix Input with invalid prop
 
 # Expected output shape
 
 ```tsx
-import { Input, Button, Badge } from '@helixds/react';
+import { Input, Button, Alert } from '@helixds/react';
 
 function LoginForm() {
   const [email, setEmail] = useState('');
@@ -47,7 +47,7 @@ function LoginForm() {
 
   return (
     <form>
-      {authError && <Badge variant="danger" label={authError} />}
+      {authError && <Alert variant="danger" label={authError} />}
 
       <Input
         label="Email"

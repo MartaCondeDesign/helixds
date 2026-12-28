@@ -31,7 +31,29 @@ fs.mkdirSync(contractsOut, { recursive: true });
 const componentsDir = path.join(root, 'contracts/components');
 const contracts = fs.readdirSync(componentsDir).filter(f => f.endsWith('.json'));
 for (const file of contracts) fs.copyFileSync(path.join(componentsDir, file), path.join(contractsOut, file));
-fs.copyFileSync(path.join(root, 'contracts/manifest.json'), path.join(contractsOut, 'manifest.json'));
+// The package's index: one entry per component with the path to its contract INSIDE the package
+// (node_modules/@helixds/react/dist/contracts/<Name>.json). The repo's manifest points at repo paths
+// (contracts/components/…, packages/core/src/…) that an app doesn't have, so they're rewritten or left out.
+const repoManifest = JSON.parse(fs.readFileSync(path.join(root, 'contracts/manifest.json'), 'utf8'));
+const packageManifest = {
+  $comment: 'Every Helix component: read its contract (exact props, which are required, when not to use it) before using it. Paths are relative to node_modules/@helixds/react/.',
+  count: repoManifest.components.length,
+  components: repoManifest.components.map(c => ({
+    name: c.name,
+    category: c.category,
+    archetype: c.archetype,
+    status: c.status,
+    purpose: c.purpose,
+    import: `import { ${c.name} } from '@helixds/react';`,
+    contract: `dist/contracts/${c.name}.json`,
+    // who uses whom, for helix_get_contract's impact line (the MCP reads this file in an app)
+    dependsOn: c.dependsOn,
+    dependents: c.dependents,
+    subcomponents: c.subcomponents,
+    impact: c.impact,
+  })),
+};
+fs.writeFileSync(path.join(contractsOut, 'manifest.json'), JSON.stringify(packageManifest, null, 2) + '\n');
 fs.copyFileSync(path.join(root, '.ai/maps/prop-map.md'), path.join(dist, 'prop-map.md'));
 const patternsDir = path.join(root, '.ai/maps/patterns');
 const patternsOut = path.join(dist, 'patterns');

@@ -368,6 +368,7 @@
       "onDismiss",
       "showCloseButton",
       "closeOnBackdropClick",
+      "variant",
       "primaryActionLabel",
       "onPrimaryAction",
       "secondaryActionLabel",
@@ -495,6 +496,14 @@
       "label",
       "className"
     ],
+    "Stack": [
+      "children",
+      "orientation",
+      "gap",
+      "align",
+      "wrap",
+      "className"
+    ],
     "Switch": [
       "label",
       "hideLabel",
@@ -519,6 +528,13 @@
       "onChange",
       "children",
       "orientation",
+      "className"
+    ],
+    "Text": [
+      "children",
+      "variant",
+      "as",
+      "color",
       "className"
     ],
     "Textarea": [
@@ -983,6 +999,10 @@
     "SpinnerDoc",
     "SpinnerProps",
     "SpinnerSize",
+    "Stack",
+    "StackDoc",
+    "StackGap",
+    "StackProps",
     "Switch",
     "SwitchDoc",
     "SwitchProps",
@@ -1004,6 +1024,11 @@
     "TabsOption",
     "TabsOrientation",
     "TabsProps",
+    "Text",
+    "TextColor",
+    "TextDoc",
+    "TextProps",
+    "TextVariant",
     "Textarea",
     "TextareaDoc",
     "TextareaProps",

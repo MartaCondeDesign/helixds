@@ -48,6 +48,7 @@ export const WithFooterActions: Story = {
   argTypes: { secondaryActionLabel: { control: false } }, // the story sets these actions itself
   args: {
     label: 'Delete project',
+    variant: 'danger',
     children: "This can't be undone. The project and all its data will be permanently removed.",
   },
   render: (args) => {
@@ -73,6 +74,7 @@ export const WithTertiaryAction: Story = {
   argTypes: { secondaryActionLabel: { control: false }, tertiaryActionLabel: { control: false } }, // the story sets these actions itself
   args: {
     label: 'Delete project',
+    variant: 'danger',
     children: "This can't be undone. The project and all its data will be permanently removed.",
   },
   render: (args) => {

@@ -13,6 +13,8 @@ export interface ModalProps {
   showCloseButton?: boolean;
   /** Whether clicking the backdrop dismisses the modal. Default: true */
   closeOnBackdropClick?: boolean;
+  /** The footer primary action's Button variant: `danger` for a destructive decision (delete, remove). Default: primary */
+  variant?: 'primary' | 'danger';
   /** Label for the footer's primary (rightmost) action button. Omit to render no footer action buttons. */
   primaryActionLabel?: string;
   /** Handler for the primary action button. */

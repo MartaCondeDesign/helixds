@@ -17,6 +17,8 @@ const helix = "import { Button, Badge, Card, Input, PageHeader } from '@helixds/
 
 tester.run('prop-vocabulary', plugin.rules['prop-vocabulary'], {
   valid: [
+    "import { toast } from '@helixds/react';\ntoast.danger('Failed');",
+    "import { toast } from 'sonner';\ntoast.error('Failed');",  // not Helix's toast
     helix + '<Button onClick={save}>Save</Button>',
     helix + '<Button type="submit" variant="primary">Save</Button>',  // native passthrough, not variant
     helix + '<Input name="email" label="Email" />',
@@ -25,6 +27,11 @@ tester.run('prop-vocabulary', plugin.rules['prop-vocabulary'], {
     "import { Button } from './my-button';\n<Button onPress={save} />",
   ],
   invalid: [
+    {
+      code: "import { toast as t } from '@helixds/react';\nt.error('Failed');",
+      output: "import { toast as t } from '@helixds/react';\nt.danger('Failed');",
+      errors: [{ messageId: 'toast' }],
+    },
     {
       // From the evals: PageHeader takes no HTML attributes, so `title` is just the wrong name for `label`.
       code: helix + '<PageHeader title="Team" />',
