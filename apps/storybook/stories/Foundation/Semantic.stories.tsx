@@ -1,3 +1,4 @@
+import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StoryHeader } from './_shared';
 // Every list on this page comes from tokens.json through _tokens.tsx — rows, values and $description. Add,
@@ -5,6 +6,10 @@ import { StoryHeader } from './_shared';
 // own CSS var, so they follow a value change and the light/dark toolbar. A new semantic category lands in
 // the end of the last story (Motion) until it gets its own.
 import { CLAIMED, OtherTokens, TokenTable, type TokenRow } from './_tokens';
+
+// The Morph demo uses @helixds/react, which verify:storybook-tokens can't load in Node: loaded lazily, the page
+// renders there without it (see _morph.tsx).
+const MorphDemo = React.lazy(() => import('./_morph'));
 
 const meta: Meta = {
   title: 'Foundation/Semantic',
@@ -83,6 +88,7 @@ export const Motion: Story = {
       <TokenTable title="Easing" path="semantic.easing" preview="easing" />
       <TokenTable title="Transform" path="semantic.transform" preview={row => (row.key.startsWith('lift.') ? 'lift' : 'scale')} />
       <TokenTable title="Blur" path="semantic.blur" preview="blur" />
+      <React.Suspense fallback={null}><MorphDemo /></React.Suspense>
       {/* A semantic category with no story yet shows here; nothing while every category has one. */}
       <OtherTokens layer="semantic" claimed={CLAIMED.semantic} />
     </div>
