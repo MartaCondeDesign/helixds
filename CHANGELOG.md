@@ -20,7 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([#123](https://github.com/MartaCondeDesign/helixds/pull/123))
+- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
+  - Figma drift: a token rename or a squashed sync commit is no longer drift
+- 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
   - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
   - eslint-plugin: datos al día con Morph y los tokens nuevos
 - 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
