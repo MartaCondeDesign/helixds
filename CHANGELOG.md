@@ -25,7 +25,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002 (latest commit)
+- 2026-12-28 — Merge branch 'claude/project-thread-yt71ce' of https://github.com/MartaCondeDesign/helixds into claude/project-thread-yt71ce (latest commit)
+- 2026-12-28 — Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002 ([`1929077`](https://github.com/MartaCondeDesign/helixds/commit/1929077))
+- 2026-12-28 — Update CHANGELOG.md for #127 ([`aab88e3`](https://github.com/MartaCondeDesign/helixds/commit/aab88e3))
 - 2026-12-28 — Foundation › Color: sin el ejemplo grande de Glass ([`8d7e52c`](https://github.com/MartaCondeDesign/helixds/commit/8d7e52c))
 - 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
   - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
