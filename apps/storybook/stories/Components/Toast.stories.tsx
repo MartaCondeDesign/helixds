@@ -82,9 +82,10 @@ export const KeyboardReach: Story = {
     toast.success('Published', 'Your changes are now live.');
     toast.info('Update available', { description: 'A new version is ready: refresh to update.' }); // Sonner-style form
     const page = within(canvasElement.ownerDocument.body);
+    // Wait for THIS story's toasts: a toast left over from the story before can already make two Dismiss buttons
+    await expect(await page.findByText('A new version is ready: refresh to update.')).toBeInTheDocument();
     await waitFor(() => expect(page.getAllByRole('button', { name: 'Dismiss' })).toHaveLength(2));
     const [first, second] = page.getAllByRole('button', { name: 'Dismiss' });
-    await expect(page.getByText('A new version is ready: refresh to update.')).toBeInTheDocument();
 
     // Tab reaches each visible toast's close button, in order
     trigger.focus();
