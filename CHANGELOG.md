@@ -20,9 +20,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — eslint-plugin: datos al día con Morph y los tokens nuevos (latest commit)
-- 2026-12-28 — Update CHANGELOG.md for #123 ([`864626f`](https://github.com/MartaCondeDesign/helixds/commit/864626f))
-- 2026-12-28 — Morph: efecto botón a buscador/card con partes compartidas, y sus tokens ([`0b50ba2`](https://github.com/MartaCondeDesign/helixds/commit/0b50ba2))
+- 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([#123](https://github.com/MartaCondeDesign/helixds/pull/123))
+  - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
+  - eslint-plugin: datos al día con Morph y los tokens nuevos
 - 2026-12-27 — Calendar: el tramo del rango sin líneas entre días (#121) ([`c05ac08`](https://github.com/MartaCondeDesign/helixds/commit/c05ac08))
   - Calendar: el tramo del rango sin líneas entre días
 - 2026-12-26 — Chart en Figma: la gráfica como imagen (39 de 39 listos) (#120) ([`9a870ac`](https://github.com/MartaCondeDesign/helixds/commit/9a870ac))
