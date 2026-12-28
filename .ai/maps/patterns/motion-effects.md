@@ -1,7 +1,7 @@
 ---
 name: motion-effects
 category: motion
-components: [FAB, Switch, Button, IconButton, Checkbox, RadioGroup, Chip, NavItem, Input, Menu, Toast, Chart]
+components: [FAB, Switch, Button, IconButton, Checkbox, RadioGroup, Chip, NavItem, Input, Menu, Toast, Chart, Morph]
 when: "Deciding whether a component should use a Motion-based animation, and how."
 ---
 
@@ -27,6 +27,7 @@ doesn't blend SVG silhouettes into one shape. Don't reach for Motion expecting t
 
 | Component | What | Status |
 |-----------|------|--------|
+| `Morph` (any pair, e.g. `Button` into `Input` or `Card`) | Container transform: the box travels, shared parts (icon with icon, text with text, by `data-helix-part`) travel with it, the rest fades. `semantic.duration.morph` opening, `slower` closing, `easing.emphasized`. | Shipped 2026-12-28, **not Motion**: Web Animations API on stand-ins of the two real views (`packages/core/src/lib/morph`). Rules and why: [`morph.md`](morph.md). Reduced motion: instant swap. |
 | `FAB`     | Speed-dial expand/collapse — `AnimatePresence` + `motion.button` per action (fade/scale/slide, not a shape merge), plus a squish-and-release `animate={{ scale }}` bounce on the trigger when it collapses. | Shipped. |
 | `Switch`  | Thumb position — `motion.span` + spring `animate`/`transition`. | Shipped. |
 | Table rows / Cards | Drag-reorder — `Reorder.Group`/`Reorder.Item`, `as="tbody"`/`as="tr"` for table rows. | **Storybook-only pattern**. Try it interactively in `Components/Table`'s `DragReorder` story (`apps/storybook/stories/Components/Table.stories.tsx`, `DragRow`), or in context in `apps/storybook/stories/Dashboard.stories.tsx` (`MemberRow`, `handleReorder`). Not a shipped Table/Card prop — do not wire this into the real contracts without a follow-up decision, same status the earlier Bend spike had. **Two things every drag row must do:** `e.preventDefault()` in the grip's `onPointerDown` before `dragControls.start(e)` (otherwise the browser selects the text of every row the pointer crosses), and `data-dragging` on the `Reorder.Item` via `onDragStart`/`onDragEnd` (Table's CSS then keeps that row highlighted and switches off the other rows' hover fill + transition — without it, rows sliding under the pointer flash). **And it must be accessible (WCAG 2.1.1 + 2.5.7) — drag alone fails both:** use `apps/storybook/stories/_shared/row-reorder.tsx`: `ReorderGrip` (the grip is a real IconButton that also works from the keyboard: Space picks up, ↑/↓ move, Space drops, Escape cancels), `RowMoveMenu` (the row's ⋯ menu: Move to top / up / down / to bottom — the no-drag alternative), `ReorderInstructions` + `useReorderAnnouncer` (polite live region with the new position). Focus returns to the moved row. Chosen 2026-10-11 (option C + A). |

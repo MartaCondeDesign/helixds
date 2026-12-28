@@ -46,6 +46,9 @@ export { SideNav }    from './layout/SideNav';
 export { AppShell }   from './layout/AppShell';
 export { PageHeader } from './layout/PageHeader';
 
+// Motion
+export { Morph }      from './lib/morph';
+
 // Docs
 export { doc as ButtonDoc }   from './components/Button/Button.doc';
 export { doc as IconButtonDoc } from './components/IconButton/IconButton.doc';
@@ -145,3 +148,4 @@ export type { ComponentDoc, ComponentTokenRow }                      from './lib
 
 // Utilities
 export { cn } from './lib/utils';
+export type { MorphProps }                                           from './lib/morph';
