@@ -25,7 +25,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Foundation › Color: quitar el ejemplo grande de Glass (#127) ([#127](https://github.com/MartaCondeDesign/helixds/pull/127))
+- 2026-12-28 — Foundation: quitar el ejemplo grande de Glass y Sizing pasa a Size (#127) ([#127](https://github.com/MartaCondeDesign/helixds/pull/127))
   - Foundation › Color: sin el ejemplo grande de Glass
 - 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
   - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
