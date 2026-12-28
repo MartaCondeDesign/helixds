@@ -27,6 +27,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 - 2026-12-28 — Foundation: quitar el ejemplo grande de Glass y Sizing pasa a Size (#127) ([#127](https://github.com/MartaCondeDesign/helixds/pull/127))
   - Foundation › Color: sin el ejemplo grande de Glass
+  - Foundation: Semantic › Sizing pasa a Size, y la regla en ADR-002
 - 2026-12-28 — Foundation: Color en Semantic con Glass dentro, el Morph en una tabla y orden alfabético (#126) ([`4d3f46b`](https://github.com/MartaCondeDesign/helixds/commit/4d3f46b))
   - Foundation: Color en Semantic con Glass dentro, Morph en una tabla y orden alfabético
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
