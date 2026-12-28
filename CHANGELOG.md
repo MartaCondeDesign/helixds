@@ -30,6 +30,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
   - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
   - Figma: Modal variant primary | danger as a set, audited
+  - Text: no Figma component, a text layer with its Text Style (owner 2026-12-28)
 - 2026-12-28 — Evals: ronda 3 (28 dic) (#128) ([`f12cf77`](https://github.com/MartaCondeDesign/helixds/commit/f12cf77))
   - Evals: ronda 3 (28 dic)
 - 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
