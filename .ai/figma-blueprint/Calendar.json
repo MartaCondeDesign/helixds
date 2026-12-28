@@ -1515,6 +1515,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4417,6 +4420,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4483,6 +4489,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4539,6 +4548,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4595,6 +4607,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4651,6 +4666,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4738,6 +4756,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4804,6 +4825,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4860,6 +4884,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4916,6 +4943,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -4972,6 +5002,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -5479,6 +5512,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -5545,6 +5581,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -5639,6 +5678,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -5705,6 +5747,9 @@
                         "counter": "CENTER",
                         "wrap": false
                       },
+                      "flags": [
+                        "selected"
+                      ],
                       "sizing": {
                         "h": "FIXED",
                         "v": "FIXED"
@@ -10660,6 +10705,18 @@
     }
   },
   "warnings": [
-    "calendar-day::after draws something in CSS: it isn't a layer, add it by hand"
+    "calendar-day::after draws something in CSS: it isn't a layer, add it by hand",
+    "<span> inside calendar-day 23 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 23",
+    "<span> inside calendar-day 24 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 24",
+    "<span> inside calendar-day 25 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 25",
+    "<span> inside calendar-day 26 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 26",
+    "<span> inside calendar-day 27 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 27",
+    "<span> inside calendar-day 28 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 28",
+    "<span> inside calendar-day 29 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 29",
+    "<span> inside calendar-day 30 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 30",
+    "<span> inside calendar-day 31 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 31",
+    "<span> inside calendar-day 32 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 32",
+    "<span> inside calendar-day 33 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 33",
+    "<span> inside calendar-day 34 draws a box (padding/border/background) but has no data-helix-part: its children were hoisted into calendar-day 34"
   ]
 }

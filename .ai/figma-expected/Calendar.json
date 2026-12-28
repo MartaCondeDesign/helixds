@@ -80,7 +80,8 @@
           "fill": "#475569"
         },
         "calendar-day": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "calendar-day-text": {
           "fill": "#0f172a"
@@ -95,7 +96,8 @@
           "fill": "#94a3b8"
         },
         "calendar-day": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "calendar-day-text": {
           "fill": "#f1f5f9"
@@ -176,7 +178,8 @@
           "fill": "#475569"
         },
         "calendar-day": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "calendar-day-text": {
           "fill": "#0f172a"
@@ -191,7 +194,8 @@
           "fill": "#94a3b8"
         },
         "calendar-day": {
-          "fill": "none"
+          "fill": "none",
+          "ring": "outline"
         },
         "calendar-day-text": {
           "fill": "#f1f5f9"
@@ -212,17 +216,17 @@
         "fontSize": {
           "value": 14,
           "token": "component.calendar.title.fontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.calendar.title.fontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -235,7 +239,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.calendar.weekday.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -245,7 +249,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.calendar.weekday.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -258,7 +262,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.calendar.day.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -268,7 +272,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.calendar.day.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -290,17 +294,17 @@
         "fontSize": {
           "value": 14,
           "token": "component.calendar.title.fontSize",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "lineHeight": {
           "value": 21,
           "token": "semantic.textStyle.body.m.medium.lineHeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontWeight": {
           "value": 500,
           "token": "component.calendar.title.fontWeight",
-          "figma": "body-m-medium"
+          "figma": "textStyle/body/m/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -313,7 +317,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.calendar.weekday.fontSize",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -323,7 +327,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.calendar.weekday.fontWeight",
-          "figma": "caption-regular"
+          "figma": "textStyle/caption/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -336,7 +340,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.calendar.day.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -346,7 +350,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.calendar.day.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
