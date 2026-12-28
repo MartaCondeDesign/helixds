@@ -1384,14 +1384,14 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Anatomy layers** (Figma layer name = `data-helix-part` value): `tabs-root`, `tabs-list`, `tabs-tab`, `tabs-tab-icon`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`
 
-### Text (`v0.1.0`, beta)
+### Text (`v0.1.0`, draft)
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
 | `children` | `React.ReactNode` | — no Figma property | another component or free content placed inside — not a property · `nested` | — |
 | `variant` | `'display-6xl-bold' \| 'display-5xl-bold' \| 'heading-4xl-bold' \| 'heading-3xl-bold' \| 'heading-2xl-bold' \| 'heading-xl-bold' \| 'heading-l-bold' \| 'heading-m-bold' \| 'body-l-regular' \| 'body-l-medium' \| 'body-m-regular' \| 'body-m-medium' \| 'body-m-semibold' \| 'body-s-regular' \| 'body-s-medium' \| 'caption-regular' \| 'caption-semibold' \| 'label-uppercase' \| 'code-regular'` | `VARIANT` `variant` = `display-6xl-bold` / `display-5xl-bold` / `heading-4xl-bold` / `heading-3xl-bold` / `heading-2xl-bold` / `heading-xl-bold` / `heading-l-bold` / `heading-m-bold` / `body-l-regular` / `body-l-medium` / `body-m-regular` / `body-m-medium` / `body-m-semibold` / `body-s-regular` / `body-s-medium` / `caption-regular` / `caption-semibold` / `label-uppercase` / `code-regular` | same values as code · `union` | ✗ not in Figma |
 | `as` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `VARIANT` `as` = `h1` / `h2` / `h3` / `h4` / `h5` / `h6` / `p` / `span` | same values as code · `union` | ✗ not in Figma |
-| `color` | `'neutral' \| 'neutral-light' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'info' \| 'inverse'` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
+| `color` | `'neutral' \| 'neutral-light' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'info' \| 'disabled' \| 'inverse'` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
 **Stories → Figma:** ✗ 4 of 4 without an approved Figma representation

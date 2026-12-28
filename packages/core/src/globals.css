@@ -2968,6 +2968,7 @@
   [data-helix-part="text-root"][data-color="success"] { color: var(--helix-color-text-success); }
   [data-helix-part="text-root"][data-color="warning"] { color: var(--helix-color-text-warning); }
   [data-helix-part="text-root"][data-color="info"] { color: var(--helix-color-text-info); }
+  [data-helix-part="text-root"][data-color="disabled"] { color: var(--helix-color-text-disabled); }
   [data-helix-part="text-root"][data-color="inverse"] { color: var(--helix-color-text-inverse); }
 
 

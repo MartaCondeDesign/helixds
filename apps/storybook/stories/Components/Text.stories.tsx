@@ -3,7 +3,7 @@ import { Text, TextDoc, Stack, Input, Button } from '@helixds/react';
 import { createComponentDocsParameters } from '../_shared/component-docs';
 
 const VARIANTS = ['display-6xl-bold', 'display-5xl-bold', 'heading-4xl-bold', 'heading-3xl-bold', 'heading-2xl-bold', 'heading-xl-bold', 'heading-l-bold', 'heading-m-bold', 'body-l-regular', 'body-l-medium', 'body-m-regular', 'body-m-medium', 'body-m-semibold', 'body-s-regular', 'body-s-medium', 'caption-regular', 'caption-semibold', 'label-uppercase', 'code-regular'] as const;
-const COLORS = ['neutral', 'neutral-light', 'primary', 'danger', 'success', 'warning', 'info', 'inverse'] as const;
+const COLORS = ['neutral', 'neutral-light', 'primary', 'danger', 'success', 'warning', 'info', 'disabled', 'inverse'] as const;
 
 const meta: Meta<typeof Text> = {
   title:     'Components/Text',

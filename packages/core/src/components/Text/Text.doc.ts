@@ -34,7 +34,7 @@ export const doc: ComponentDoc = {
   sizes: [],
   features: [
     'as: h1 to h6, p or span, default p',
-    'color: neutral, neutral-light, primary, danger, success, warning, info or inverse, default neutral',
+    'color: neutral, neutral-light, primary, danger, success, warning, info, disabled or inverse, default neutral',
     'No margin: the space around the text comes from Stack',
   ],
   examples: [

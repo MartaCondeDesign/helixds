@@ -6313,10 +6313,10 @@
   },
   {
     "date": "2026-12-28",
-    "commit": "ebf72a6",
-    "generatedAt": "2026-12-28T18:51:39.213Z",
+    "commit": "eae4b4d",
+    "generatedAt": "2026-12-28T18:57:32.284Z",
     "score": 100,
-    "meetsMinimum": 45,
+    "meetsMinimum": 44,
     "components": {
       "Accordion": {
         "score": 100,
@@ -6999,14 +6999,14 @@
         }
       },
       "Text": {
-        "score": 100,
+        "score": 83,
         "checks": {
           "contract": "pass",
           "keys": "n/a",
           "focus-return": "n/a",
           "keyboard": "n/a",
           "axe": "pass",
-          "contrast": "pass",
+          "contrast": "fail",
           "focus-visible": "pass",
           "target-size": "pass",
           "reflow": "n/a",

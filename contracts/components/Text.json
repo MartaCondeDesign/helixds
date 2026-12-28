@@ -2,7 +2,7 @@
   "$schema": "../component.schema.json",
   "name": "Text",
   "version": "0.1.0",
-  "status": "beta",
+  "status": "draft",
   "purpose": "Shows a title or a paragraph that no other component holds, in one of Helix's text styles: a form's heading, a section's intro, a caption under a chart.",
   "import": "import { Text } from '@helixds/react';",
   "archetype": "foundation",
@@ -11,7 +11,6 @@
     "A section title on a surface — use Card's header",
     "A field's label, help or error text — use the field's label, description and errorMessage props",
     "A status word in a pill — use Badge",
-    "Disabled text — only a disabled control shows it (ADR-006 exempts disabled controls, not text): its color is below AA",
     "Spacing between blocks — Text has no margin; use Stack"
   ],
   "rationale": "In the 28 Dec 2026 eval rounds the inline style left after Stack was all typography: agents wrote fontSize, fontWeight, lineHeight and margin: 0 by hand on a loose heading or paragraph, because no Helix component drew one (4 of 15 answers with npm install). Text applies one of the existing text styles (semantic.textStyle.*) and one of the existing text colors (semantic.color.text.*), with no new token. variant takes the text style's own name, the same as the token and the Figma text style (heading-xl-bold = textStyle.heading.xl.bold), so one name works everywhere (owner 2026-12-28). The HTML element is a separate prop, as, so the heading level follows the page outline and never the size (WCAG 1.3.1): an h2 can be small and a big number can be a p. The margin is always 0: the space around text comes from Stack's gap.",
@@ -58,9 +57,9 @@
     },
     {
       "name": "color",
-      "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'inverse'",
+      "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'disabled' | 'inverse'",
       "default": "neutral",
-      "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, inverse on a dark fill."
+      "description": "The text color, from semantic.color.text.*: neutral for body text, neutral-light for secondary text, danger, success, warning, info for status, disabled for text that belongs to something unavailable (below AA contrast: the owner kept it, 2026-12-28), inverse on a dark fill."
     },
     {
       "name": "className",
@@ -702,6 +701,12 @@
     },
     {
       "part": "text-root",
+      "label": "color (disabled)",
+      "token": "--helix-color-text-disabled",
+      "kind": "color"
+    },
+    {
+      "part": "text-root",
       "label": "color (inverse)",
       "token": "--helix-color-text-inverse",
       "kind": "color"
@@ -738,8 +743,8 @@
       ],
       "contrast": {
         "text-root (body-m-regular)": {
-          "light": "5.01:1 — #15803d on #ffffff",
-          "dark": "6.96:1 — #94a3b8 on #0f172a"
+          "light": "2.56:1 — #94a3b8 on #ffffff",
+          "dark": "2.35:1 — #475569 on #0f172a"
         },
         "text-root (heading-xl-bold)": {
           "light": "17.85:1 — #0f172a on #ffffff",
@@ -820,15 +825,15 @@
       ]
     },
     "results": {
-      "score": 100,
-      "meetsMinimum": true,
+      "score": 83,
+      "meetsMinimum": false,
       "checks": {
         "contract": "pass",
         "keys": "n/a",
         "focus-return": "n/a",
         "keyboard": "n/a",
         "axe": "pass",
-        "contrast": "pass",
+        "contrast": "fail",
         "focus-visible": "pass",
         "target-size": "pass",
         "reflow": "n/a",

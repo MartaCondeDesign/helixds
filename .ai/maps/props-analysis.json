@@ -2865,7 +2865,7 @@
         {
           "component": "Text",
           "kind": "enum",
-          "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'inverse'",
+          "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'disabled' | 'inverse'",
           "values": [
             "neutral",
             "neutral-light",
@@ -2874,6 +2874,7 @@
             "success",
             "warning",
             "info",
+            "disabled",
             "inverse"
           ]
         }
@@ -7421,7 +7422,7 @@
         },
         {
           "name": "color",
-          "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'inverse'",
+          "type": "'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'disabled' | 'inverse'",
           "kind": "enum",
           "values": [
             "neutral",
@@ -7431,6 +7432,7 @@
             "success",
             "warning",
             "info",
+            "disabled",
             "inverse"
           ],
           "sharedWith": 1,

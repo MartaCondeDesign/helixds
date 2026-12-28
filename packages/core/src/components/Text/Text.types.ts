@@ -23,7 +23,7 @@ export type TextVariant =
   | 'code-regular';
 
 /** A text color from semantic.color.text.*. */
-export type TextColor = 'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'inverse';
+export type TextColor = 'neutral' | 'neutral-light' | 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'disabled' | 'inverse';
 
 export interface TextProps {
   /** The text. */

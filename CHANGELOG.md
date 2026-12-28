@@ -25,7 +25,8 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color) (latest commit)
+- 2026-12-28 — Text: color disabled back (owner 2026-12-28), below AA in the Colors story (latest commit)
+- 2026-12-28 — Text: a loose title or paragraph in one of Helix's text styles (variant = text style, as = element, color = text color) ([`eae4b4d`](https://github.com/MartaCondeDesign/helixds/commit/eae4b4d))
 - 2026-12-28 — Update CHANGELOG.md for #122 ([`848716d`](https://github.com/MartaCondeDesign/helixds/commit/848716d))
 - 2026-12-28 — Merge remote-tracking branch 'origin/main' into claude/project-thread-ay6275 ([`ebf72a6`](https://github.com/MartaCondeDesign/helixds/commit/ebf72a6))
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))

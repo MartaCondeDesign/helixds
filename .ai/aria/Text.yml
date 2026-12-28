@@ -9,6 +9,7 @@
 - paragraph: success
 - paragraph: warning
 - paragraph: info
+- paragraph: disabled
 
 # Default
 - paragraph: The quick brown fox jumps over the lazy dog
