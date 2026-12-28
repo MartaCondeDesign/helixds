@@ -29,6 +29,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
   - Figma drift: a token rename or a squashed sync commit is no longer drift
   - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
   - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
+  - Figma: Modal variant primary | danger as a set, audited
 - 2026-12-28 — Evals: ronda del 28 dic y lo que sale de ella (Table, Alert, Modal danger) (#122) ([`dc8f13a`](https://github.com/MartaCondeDesign/helixds/commit/dc8f13a))
   - Evals: el agente con npm install recibe el paquete compilado y el Modal de borrar cuenta acepta la X por defecto
   - Evals: ronda del 28 dic (5 pantallas × 5 niveles × 3)
