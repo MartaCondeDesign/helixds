@@ -27,6 +27,7 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 - 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
   - Figma drift: a token rename or a squashed sync commit is no longer drift
+  - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
 - 2026-12-28 — Morph: botón a buscador o card con partes compartidas, y sus tokens (#123) ([`2fb12e7`](https://github.com/MartaCondeDesign/helixds/commit/2fb12e7))
   - Morph: efecto botón a buscador/card con partes compartidas, y sus tokens
   - eslint-plugin: datos al día con Morph y los tokens nuevos
