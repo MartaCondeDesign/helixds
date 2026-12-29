@@ -7,16 +7,7 @@ one version). Entries come from commit subjects; the breaking/added/changed spli
 (conventional prefix first, then keywords), not a semver guarantee. **Migration notes** are written by hand
 in each breaking change's changeset (.changeset/README.md › Breaking changes) and say what to change.
 
-## [Unreleased] - not on npm yet (published: 0.2.1)
-
-### Migration notes
-
-- **Breaking:** AvatarGroup's `max` prop is now `maxVisible`. `max` stays the latest value a user can pick (Calendar, DatePicker, DateRangePicker) (#97).
-  **Migration:** rename the prop, `<AvatarGroup max={3} />` → `<AvatarGroup maxVisible={3} />`. Same meaning: how many avatars show before the `+N`.
-- **Breaking:** FAB's `actions` prop is now `options`, the name Menu uses for its list. `actions` stays PageHeader's slot, so one name no longer means two things (#96).
-  **Migration:** rename the prop, `<FAB actions={items} />` → `<FAB options={items} />`. Each entry keeps its shape (`FABAction`).
-- **Breaking:** `ComponentDoc` no longer has `tokens`.
-  **Migration:** take the rows out of `doc.tokens` in the `.doc.ts` and list them in the component contract's `tokens` (`contracts/components/{Name}.json`), each one a `ComponentTokenRow`; the panel reads them from there. Inside Helix, `pnpm verify:contract-tokens --fix` adds the rows the CSS uses.
+## [Unreleased] - not on npm yet (published: 0.3.0)
 
 ### Added
 
@@ -25,7 +16,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
+- 2026-12-29 — Version Packages (#71) ([#71](https://github.com/MartaCondeDesign/helixds/pull/71))
+  - Version Packages
+- 2026-12-29 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([`7624bab`](https://github.com/MartaCondeDesign/helixds/commit/7624bab))
   - Figma drift: a token rename or a squashed sync commit is no longer drift
   - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
   - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
