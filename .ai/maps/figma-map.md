@@ -5,7 +5,7 @@
 Every Helix component prop, the Figma property it must be (same name, same kind), and what the Figma file has
 today. **Read by:** `.ai/skills/components-to-figma.md` (mandatory pre-read) · Figma-parity audit.
 
-**Parity today: 258 of 301 code props match Figma exactly.**
+**Parity today: 285 of 304 code props match Figma exactly.**
 **Story coverage: 231 of 271 Storybook stories say how Figma represents them** (**Stories → Figma:** per component).
 
 ## Code prop → Figma property: the standard
@@ -263,8 +263,8 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
-| `range` | `boolean` | `VARIANT` `range` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
+| `range` | `boolean` | `VARIANT` `range` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `value` | `Date \| DateRange \| null \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `Date \| DateRange \| null \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: Date \| DateRange) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
@@ -272,9 +272,13 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
+**Property order:** ✓ same as code
+
 **Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
+
+**Figma-only `state`:** `default` / `hover` / `focus`
 
 **Stories → Figma:** ✗ 5 of 5 without an approved Figma representation
 
@@ -544,29 +548,33 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
 | `value` | `Date \| null \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `Date \| null \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: Date \| null) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
-| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
-| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
+| `placeholder` | `string \| undefined` | `TEXT` `placeholder` | its text · `text` | ✓ |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✓ |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
+**Property order:** ✓ same as code
+
 **Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
+
+**Figma-only `state`:** `default` / `hover` / `focus` / `open`
 
 **Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
 
@@ -587,28 +595,32 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 | Code prop | Code type | Figma property | Why | Figma today |
 |---|---|---|---|---|
-| `label` | `string` | `TEXT` `label` | its text · `text` | ✗ not in Figma |
+| `label` | `string` | `TEXT` `label` | its text · `text` | ✓ |
 | `value` | `DateRange \| undefined` | — no Figma property | the value code works with — not a design property · `skip` | — |
 | `defaultValue` | `DateRange \| undefined` | — no Figma property | the uncontrolled twin of `value` — only the starting value, Figma shows that prop · `skip` | — |
 | `onChange` | `(value: DateRange) => void \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `min` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `max` | `Date \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✗ not in Figma |
-| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✗ not in Figma |
-| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✗ not in Figma |
-| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✗ not in Figma |
-| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✗ not in Figma |
+| `description` | `string \| undefined` | `BOOLEAN` `description.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `description` | `string \| undefined` | `TEXT` `description` | its text · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `BOOLEAN` `errorMessage.` | shows the part (Figma-only helper) · `optional-text` | ✓ |
+| `errorMessage` | `string \| undefined` | `TEXT` `errorMessage` | its text · `optional-text` | ✓ |
+| `invalid` | `boolean` | `VARIANT` `invalid` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `disabled` | `boolean` | `VARIANT` `disabled` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `required` | `boolean` | `BOOLEAN` `required` | shows / hides a part · `show-hide-boolean` | ✓ |
+| `fullWidth` | `boolean` | `VARIANT` `fullWidth` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
+| `hideLabel` | `boolean` | `BOOLEAN` `label.` | shows the label — on = hideLabel off (Figma-only helper) · `hide-boolean` | ✓ |
 | `id` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `name` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 | `className` | `string \| undefined` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
 
+**Property order:** ✓ same as code
+
 **Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
+
+**Figma-only `state`:** `default` / `hover` / `focus` / `open`
 
 **Stories → Figma:** ✗ 10 of 10 without an approved Figma representation
 
@@ -633,7 +645,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 |---|---|---|---|---|
 | `icon` | `TablerIcon` | `INSTANCE_SWAP` `icon` | which icon · `icon` | ✓ |
 | `label` | `string` | — no Figma property | read by screen readers only — no part draws it · `aria-text` | — |
-| `options` | `Array<{ icon: TablerIcon; label: string; onClick: () => void }>` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✗ missing |
+| `options` | `Array<{ icon: TablerIcon; label: string; onClick: () => void }>` | `VARIANT` `options` = `2` / `3` / `4` / `5` / `6` / `7` | Figma can't loop over data: the designer picks how many items the instance shows (owner's rule 2026-10-21) · `list-count` | ✓ |
 | `expanded` | `boolean \| undefined` | `VARIANT` `expanded` = `false` / `true` | changes the look → false/true toggle · `look-boolean` | ✓ |
 | `defaultExpanded` | `boolean` | — no Figma property | the uncontrolled twin of `expanded` — only the starting value, Figma shows that prop · `skip` | — |
 | `onExpandedChange` | `((expanded: boolean) => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
@@ -646,8 +658,6 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 **Storybook order:** ✓ Figma variants first, then the rest
 
 **Storybook props:** ✓ the same props as the contract
-
-**Only in Figma:** ✗ `actions` (VARIANT: 2 / 3 / 4 / 5 / 6 / 7) — no code prop of that name and type (ADR-004): rename it to the code prop, remove it, or record an approved exception in the contract's `figma.figmaOnly`
 
 **Figma-only `state`:** `default` / `hover` / `press` / `focus`
 
@@ -683,7 +693,11 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `value` (native) | `FileList (the files the user chose, native)` | `VARIANT` `value.` = `empty` / `filled` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
 | `value` (native) | `FileList (the files the user chose, native)` | `TEXT` `value` | exception, approved 2026-12-25 — like Input and Select: value. picks empty (the placeholder shows, text/neutral/lightest) or filled (a chosen file's name, text/neutral); value is that name | ✓ |
 
-**Property order:** ✓ same as code
+**Property order:** ✗ Figma invalid, disabled, fullWidth, value., state, ·, label, label., required, placeholder, description., description, errorMessage., errorMessage, value — code invalid, fullWidth, disabled, value., state, ·, label., label, placeholder, required, description., description, errorMessage., errorMessage, value
+
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✗ · in the contract, not in Storybook's props table: `value`
 
 **Figma-only `state`:** `default` / `hover` / `focus`
 
@@ -828,6 +842,10 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Property order:** ✓ same as code
 
+**Storybook order:** ✓ Figma variants first, then the rest
+
+**Storybook props:** ✓ the same props as the contract
+
 **Stories → Figma:** ✓ all 4 stories
 
 - `Default` → ✓ `options=3`
@@ -881,7 +899,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 | `onDismiss` | `() => void` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `showCloseButton` | `boolean` | `BOOLEAN` `showCloseButton` | shows / hides a part · `show-hide-boolean` | ✓ |
 | `closeOnBackdropClick` | `boolean` | — no Figma property | wiring or configuration (ids, refs, limits, classes) — nothing a designer sets · `skip` | — |
-| `variant` | `'primary' \| 'danger'` | `VARIANT` `variant` = `primary` / `danger` | same values as code · `union` | ✗ missing |
+| `variant` | `'primary' \| 'danger'` | `VARIANT` `variant` = `primary` / `danger` | same values as code · `union` | ✓ |
 | `primaryActionLabel` | `string \| undefined` | `BOOLEAN` `primaryActionLabel` | exception, approved 2026-10-21 — the primary action is a nested Button instance: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Modal can't reach a nested instance's text | ✓ |
 | `onPrimaryAction` | `(() => void) \| undefined` | — no Figma property | an event handler — behaviour, nothing to draw · `skip` | — |
 | `secondaryActionLabel` | `string \| undefined` | `BOOLEAN` `secondaryActionLabel` | exception, approved 2026-10-21 — the secondary action is a nested Button instance: the BOOLEAN shows it and the exposed Button's own children property holds its text — a TEXT on the Modal can't reach a nested instance's text | ✓ |
@@ -1369,7 +1387,7 @@ is `state` (CSS pseudo-classes) — `disabled`, `invalid`, `checked`… are neve
 
 **Storybook order:** ✓ Figma variants first, then the rest
 
-**Storybook props:** ✗ · in the contract, not in Storybook's props table: `orientation`
+**Storybook props:** ✓ the same props as the contract
 
 **Only in Figma (approved):** `icon.` (VARIANT: false / true) — Storybook's WithIcons story: every tab shows its icon — one toggle on the set (false = text only, true = icon + text); the item's own icon. / icon stay on TabsItem (owner 2026-12-05, like SegmentedControl) (approved 2026-12-05)
 

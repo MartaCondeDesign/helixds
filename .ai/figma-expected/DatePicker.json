@@ -233,7 +233,23 @@
           "fill": "#475569"
         }
       },
-      "dark": {}
+      "dark": {
+        "(root)": {},
+        "date-picker-label": {
+          "fill": "#f1f5f9"
+        },
+        "date-picker-required": {
+          "fill": "#fecdd3"
+        },
+        "date-picker-wrapper": {
+          "fill": "#0f172a",
+          "stroke": "#60a5fa",
+          "ring": "glow:3"
+        },
+        "date-picker-description": {
+          "fill": "#94a3b8"
+        }
+      }
     },
     "invalid=false, disabled=false, fullWidth=true, state=open": {
       "light": {

@@ -83,10 +83,30 @@ function asCss(node: any): any {
   return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, asCss(v)]));
 }
 
+// A token name as its levels, whatever separates them: the dot rule (owner 2026-12-25, PR 109) renamed
+// `semantic.spacing.component-l` to `semantic.spacing.component.l` and `$root` leaves are the group's own value, so
+// neither is a design change. Without this, every component synced before PR 109 read as "tokens changed" (11 false ⚠
+// on 2026-12-28) though no value moved.
+const levels = (name: string) => name.split(/[.-]/).filter(l => l && l !== '$root').join('.');
+const normAlias = (v: any) => (typeof v === 'string' ? v.replace(/\{([^}]+)\}/g, (_, ref) => `{${levels(ref)}}`) : v);
+
+/** A component's tokens as `level.level = value` lines, sorted — the same whatever the names' separators. */
+function flatTokens(node: any, at: string[] = [], out: string[] = []): string[] {
+  if (!node || typeof node !== 'object') return out;
+  if ('$value' in node) {
+    const { $value, $extensions, $description, ...rest } = node;
+    out.push(`${levels(at.join('.'))} = ${JSON.stringify(normAlias($value), (_, v) => normAlias(v))}${Object.keys(rest).length ? ' ' + JSON.stringify(rest) : ''}`);
+    return out;
+  }
+  for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') || k === '$root') flatTokens(v, [...at, k], out);
+  return out;
+}
+
 export function tokensFor(json: string | null, name: string): string {
   if (!json) return '';
   const key = name.charAt(0).toLowerCase() + name.slice(1);
-  return JSON.stringify(asCss(JSON.parse(json).component?.[key] ?? null));
+  const group = JSON.parse(json).component?.[key];
+  return group ? JSON.stringify(flatTokens(asCss(group)).sort()) : 'null';
 }
 
 // Props with no visual representation in Figma — event handlers, ARIA wiring, form plumbing, DOM passthrough.
@@ -116,10 +136,14 @@ export function typesVisual(src: string | null): string {
 
 /** The commit Figma was last synced against: explicit `syncedCommit`, else the last commit on `lastChecked`'s day. */
 function baselineRev(entry: any): string | null {
-  if (entry.syncedCommit) return entry.syncedCommit;
+  if (entry.syncedCommit && commitExists(entry.syncedCommit)) return entry.syncedCommit;
+  // A syncedCommit made on a branch that was squash-merged no longer exists once the branch is deleted: every file read
+  // at it came back null and the component read as "tokens and contract changed" (Alert, Combobox, Select, Textarea on
+  // 2026-12-28). Fall back to main as it stood at the end of lastChecked's day.
   if (!entry.lastChecked) return null;
-  return git(`rev-list -1 --before="${entry.lastChecked} 23:59:59" HEAD`) || null;
+  try { return git(`rev-list -1 --before="${entry.lastChecked} 23:59:59" HEAD`) || null; } catch { return null; }
 }
+const commitExists = (rev: string) => { try { git(`cat-file -e ${rev}^{commit}`); return true; } catch { return false; } };
 
 /** From this audit date on, a component also needs a passing audit of the Figma Community file (auditCommunity). */
 const COMMUNITY_AUDIT_SINCE = '2026-12-05';
@@ -165,7 +189,8 @@ export function figmaCheck(name: string, contractPath: string, figmaEntry: any |
     return { state: 'drift', details: [`Storybook stories with no approved Figma representation (${unmapped.length}): ${unmapped.join(', ')} — ask the owner, record it in the contract's figma.stories (.ai/maps/figma-map.md)`] };
   }
   const rev = baselineRev(figmaEntry);
-  const syncedAt = figmaEntry.syncedCommit ? `commit ${String(figmaEntry.syncedCommit).slice(0, 7)}` : figmaEntry.lastChecked;
+  const syncedAt = figmaEntry.syncedCommit && rev === figmaEntry.syncedCommit ? `commit ${String(figmaEntry.syncedCommit).slice(0, 7)}`
+    : figmaEntry.syncedCommit ? `${figmaEntry.lastChecked} (commit ${String(figmaEntry.syncedCommit).slice(0, 7)} no longer exists)` : figmaEntry.lastChecked;
   if (!rev) return { state: 'drift', details: ['No sync point recorded in figma-sync.json — re-check it against code'], syncedAt };
 
   const contractNow = readNow(contractPath);

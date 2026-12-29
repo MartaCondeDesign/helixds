@@ -115,7 +115,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.titleFontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "lineHeight": {
           "value": 18,
@@ -125,7 +125,7 @@
         "fontWeight": {
           "value": 500,
           "token": "component.popover.titleFontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -138,7 +138,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -148,7 +148,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.popover.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -163,7 +163,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.titleFontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "lineHeight": {
           "value": 18,
@@ -173,7 +173,7 @@
         "fontWeight": {
           "value": 500,
           "token": "component.popover.titleFontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -186,7 +186,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -196,7 +196,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.popover.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -211,7 +211,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.titleFontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "lineHeight": {
           "value": 18,
@@ -221,7 +221,7 @@
         "fontWeight": {
           "value": 500,
           "token": "component.popover.titleFontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -234,7 +234,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -244,7 +244,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.popover.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
@@ -259,7 +259,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.titleFontSize",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "lineHeight": {
           "value": 18,
@@ -269,7 +269,7 @@
         "fontWeight": {
           "value": 500,
           "token": "component.popover.titleFontWeight",
-          "figma": "body-s-medium"
+          "figma": "textStyle/body/s/medium"
         },
         "fontFamily": {
           "value": "Inter",
@@ -282,7 +282,7 @@
         "fontSize": {
           "value": 12,
           "token": "component.popover.fontSize",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "lineHeight": {
           "value": 18,
@@ -292,7 +292,7 @@
         "fontWeight": {
           "value": 400,
           "token": "component.popover.fontWeight",
-          "figma": "body-s-regular"
+          "figma": "textStyle/body/s/regular"
         },
         "fontFamily": {
           "value": "Inter",
