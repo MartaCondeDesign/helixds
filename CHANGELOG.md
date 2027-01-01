@@ -25,7 +25,9 @@ in each breaking change's changeset (.changeset/README.md › Breaking changes) 
 
 ### Changed & fixed
 
-- 2026-12-28 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([#125](https://github.com/MartaCondeDesign/helixds/pull/125))
+- 2027-01-01 — Errores de sesión 2026-12: resumen y propuestas (#129) ([#129](https://github.com/MartaCondeDesign/helixds/pull/129))
+  - Errores de sesión 2026-12: resumen y propuestas
+- 2026-12-29 — Figma vs código: detector sin falsos avisos y componentes al día (#125) ([`7624bab`](https://github.com/MartaCondeDesign/helixds/commit/7624bab))
   - Figma drift: a token rename or a squashed sync commit is no longer drift
   - Figma: audits recorded for List, NavItem, Tabs, Popover, RadioButton, RadioGroup, SegmentedControl, Table
   - Figma: build Calendar, DatePicker and DateRangePicker; fix drift in Card, Switch, Modal, SidePanel, MultiSelect, FAB and Tabs
